@@ -1,3 +1,32 @@
+## D3-OPT-FINITE-OBJECTIVE-BEAM-001 — cross-profile beam and neighborhood audit (2026-11-28)
+
+Expected TTK and fixed-window DPS now use a smaller general search beam than other goals: 256 total states, 64 per filled-slot count, and 24 per theme, compared with 512 / 128 / 48 elsewhere. The finite objectives have an exact encounter-refinement stage after the proxy beam, so the shortlist is tuned separately. Tennokai proxy search retains its own smaller limits. This change is shared across weapon profiles and does not add weapon-specific scoring rules.
+
+An ablation tested a 128 / 32 / 16 finite beam. It reduced Braton Prime's fixed-window score by 3.7% and Lex Prime's by 4.3%, so that setting was rejected. At 256 / 64 / 24, three-run fixed-window comparisons retained the same winner and score as the earlier 512-state runs for all four repeated profiles:
+
+| Profile | Prior 512-state median | 256-state median | Change |
+| --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 16.379s | 11.4749s | −29.9% |
+| Cedo / Normal Attack | 14.0225s | 11.5906s | −17.3% |
+| Lex Prime / Normal Attack | 16.2039s | 12.3422s | −23.8% |
+| Broken War / Normal Attack | No matched three-run baseline | 10.4110s | Not compared |
+
+The current 256-state run times were Braton 12.6863 / 11.2770 / 11.4749 seconds, Cedo 11.8884 / 11.0793 / 11.5906, Lex 13.1405 / 12.3422 / 12.1711, and Broken War 10.9506 / 10.4110 / 10.0568. All repeated runs returned the same selected build and score. Fixed-window conditions were Grineer, 2,000,000 Health / 0 Shields / 0 Overguard / 2,700 Armor, Realistic state, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search.
+
+Two separate 12-profile exact one-mod neighborhood checks found no improvement to the optimizer winner at this beam setting:
+
+- Fixed-window DPS: **4,047** legal additions, removals, and replacements across seed `20261144`. The audit uses its fixture defaults of Grineer / 2,000,000 Health / 0 Shields / 0 Overguard / 3,000 Armor / Realistic / eight slots / three-Forma limit / no Arcane or Exilus search.
+- Expected TTK: **3,878** legal one-mod alternatives across seed `20261127`, at Grineer / 100,000 Health / 0 Shields / 0 Overguard / 3,000 Armor / Realistic / eight slots / three-Forma limit / no Arcane or Exilus search.
+
+The corpus spans rifles, shotguns, pistols, melee, beams, launchers, and other attack profiles; exact fixture lists and per-profile scores are in the audit scripts' output. These are one-mod local-neighborhood checks, not exhaustive search over all legal builds. The timing and stability evidence supports 256 as a better speed/quality balance than 512 or 128 on these fixtures, not general global optimality or Underframe parity. The full 1,099-test repository suite completed before this beam change and has not been rerun against it.
+
+Reproduce the one-mod audits with:
+
+```powershell
+.\node_modules\.bin\tsx.cmd scripts/auditFixedWindowDpsCorpus.ts --seed=20261144 --runs=1
+.\node_modules\.bin\tsx.cmd scripts/auditExpectedTtkCorpus.ts --seed=20261127
+```
+
 ## D3-OPT-POSTFIX-REPOSITORY-SUITE-001 — cross-weapon optimizer validation (2026-11-28)
 
 After PR #464 corrected an obsolete Battacor Alt-Fire expectation and raised the measured max-Forma test budget, the post-fix repository run completed with **62/62 files and 1,099/1,099 tests passing**. Command: `npx vitest run --configLoader runner --no-cache --reporter=verbose`. Vitest reported 6,286.89s wall duration (about 104.8 minutes). The run had no failed assertions or test timeouts.

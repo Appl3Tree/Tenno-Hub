@@ -2725,6 +2725,11 @@ function getCapacityAwarePolarities(
 const BEAM_WIDTH = 512;
 const BEAM_WIDTH_PER_FILLED_COUNT = 128;
 const BEAM_WIDTH_PER_THEME = 48;
+// Expected TTK and fixed-window DPS use an exact encounter-refinement phase
+// after this proxy beam, so tune their shortlist breadth independently.
+const FINITE_ENCOUNTER_BEAM_WIDTH = 256;
+const FINITE_ENCOUNTER_BEAM_WIDTH_PER_FILLED_COUNT = 64;
+const FINITE_ENCOUNTER_BEAM_WIDTH_PER_THEME = 24;
 const EXPECTED_ENCOUNTER_SEED_LIMIT = 12;
 const COMBO_REFINE_SHORTLIST = 10;
 const COMBO_REFINE_MAX_SWAPS = 3;
@@ -2898,9 +2903,17 @@ function beamSearch(
         ? extraCapacitySlots.reduce((total, extra) => total + effectiveDrain(extra.mod, extra.polarity, extra.rank), 0)
         : 0;
     const scoreEffectsScratch: (ModEffect | null)[] = [];
-    const beamWidth = useTennokaiSearchProxy ? 10 : BEAM_WIDTH;
-    const beamWidthPerFilledCount = useTennokaiSearchProxy ? 6 : BEAM_WIDTH_PER_FILLED_COUNT;
-    const beamWidthPerTheme = useTennokaiSearchProxy ? 3 : BEAM_WIDTH_PER_THEME;
+    const beamWidth = useTennokaiSearchProxy
+        ? 10
+        : isFiniteEncounterGoal(goal) ? FINITE_ENCOUNTER_BEAM_WIDTH : BEAM_WIDTH;
+    const beamWidthPerFilledCount = useTennokaiSearchProxy
+        ? 6
+        : isFiniteEncounterGoal(goal)
+            ? FINITE_ENCOUNTER_BEAM_WIDTH_PER_FILLED_COUNT
+            : BEAM_WIDTH_PER_FILLED_COUNT;
+    const beamWidthPerTheme = useTennokaiSearchProxy
+        ? 3
+        : isFiniteEncounterGoal(goal) ? FINITE_ENCOUNTER_BEAM_WIDTH_PER_THEME : BEAM_WIDTH_PER_THEME;
     const stateHasTennokaiEnablement = (state: BeamState) => state.mods.some((mod, index) => {
         if (!mod) return false;
         const rank = state.ranks[index] ?? mod.fusionLimit;
