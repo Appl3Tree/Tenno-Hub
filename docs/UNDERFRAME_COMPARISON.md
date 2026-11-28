@@ -2,6 +2,12 @@
 
 Research checkpoint: 2026-11-22. This comparison records verifiable product and architecture differences; it does not claim general numerical superiority from one paired fixture.
 
+## Braton Prime common-model replay (2026-11-28)
+
+A read-only current comparison captured an Underframe Braton Prime list and rescored it alongside Tenno-Hub's full-catalog Expected TTK winner. The shared target was Grineer with 83,818 Health and 2,700 Armor. Tenno-Hub selected Malignant Force R3, High Voltage R3, Rime Rounds R3, Vile Acceleration R5, Galvanized Aptitude R10, Spectral Serration R10, Galvanized Chamber R10, and Spring-Loaded Chamber R5 (59/60 capacity, 3 Forma), scoring 0.590854s / 141,859.17 modeled DPS. The Underframe list was High Voltage R3, Infected Clip R5, Thermite Rounds R3, Galvanized Chamber R10, Vile Acceleration R5, Galvanized Aptitude R10, Vital Sense R5, and Radiated Reload R3 (59/60, 3 Forma), scoring 0.769146s / 108,975.37 modeled DPS in the same Tenno-Hub scorer. The current Tenno-Hub build is about 23.2% faster by this one modeled TTK comparison.
+
+This is a common-model list replay, not optimizer-objective parity. Underframe Auto Build's documented default maximizes mean DPS over seeded five-second simulations; Tenno-Hub searched Expected TTK. The exact captured list and Tenno-Hub rescoring do not reproduce Underframe's private damage engine or establish overall optimizer superiority, global optimality, or live-game accuracy. The comparison is tracked with its objective boundary in [the benchmark log](../BUILD_PLANNER_BENCHMARK.md#d3-opt-underframe-braton-common-model-001--current-captured-list-replay-2026-11-28).
+
 ## Evidence and limits
 
 - The live [Underframe site](https://www.underframe.site/) was reviewed through its current indexed UI and featured-build pages. Its visible controls include weapon/build editing, share links, target and external-buff configuration, a simulation calculator, Auto Build, Riven tools, and Incarnon options. A saved Braton Prime fixture was also opened in Codex's in-app browser and its target/result controls were click-tested with rendered captures; broader browser interaction coverage remains open.

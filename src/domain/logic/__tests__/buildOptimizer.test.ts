@@ -4595,8 +4595,13 @@ describe("build optimizer scoring", () => {
             .find((entry) => entry.name === "Shivering Contagion");
         expect(shiveringContagion).toBeDefined();
         expect(shiveringContagion!.hasDamageEffect).toBe(false);
-        expect(getUnmodeledDamageEffectLines(shiveringContagion!, shiveringContagion!.fusionLimit))
-            .toContain("On Cold Status Effect: 100% chance to spread that status to other enemies within 6m.");
+        const spreadChanceByRank = [17, 33, 50, 67, 84, 100];
+        spreadChanceByRank.forEach((spreadChance, rank) => {
+            expect(getUnmodeledDamageEffectLines(shiveringContagion!, rank).join(" "))
+                .toContain(`Shivering Contagion R${rank} has a ${spreadChance}% chance`);
+        });
+        expect(getUnmodeledDamageEffectSourceUrl(shiveringContagion!))
+            .toBe("https://wiki.warframe.com/w/Shivering_Contagion");
 
         const result = optimizeBuild(
             withSelectedAttack(weapon!, weapon!.attacks.findIndex((attack) => attack.name === "Normal Attack")),
