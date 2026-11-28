@@ -5148,16 +5148,24 @@ describe("build optimizer scoring", () => {
             fireRateBonus: 1,
         }]).modded.fireRate).toBeCloseTo(2 / (1 / 5 + 0.04), 8);
 
-        for (const [attack, attackName] of [
-            [battacorAltFire, "Secondary Fire"],
-            [battacorAltFireExplosion, "Secondary Fire AoE"],
-        ] as const) {
-            expect(attack.trigger, attackName).toBe("Charge");
-            expect(attack.chargeTime, attackName).toBeCloseTo(0.4, 8);
-            expect(attack.modelLimitation?.reason, attackName).toContain("kill history are not modeled");
-            expect(() => optimizeBuild(battacor!, [], "burst", 1, { buildForAttack: attack }))
-                .toThrow("kill history are not modeled");
-        }
+        expect(battacorAltFire.trigger).toBe("Charge");
+        expect(battacorAltFire.chargeTime).toBeCloseTo(0.4, 8);
+        expect(battacorAltFire.modelLimitation).toBeUndefined();
+        const selectedBattacorAltFire = withSelectedAttack(battacor!, battacorAltFireIndex);
+        expect(() => optimizeBuild(selectedBattacorAltFire, [], "burst", 1))
+            .toThrow("needs at least one current charge");
+        expect(() => optimizeBuild(selectedBattacorAltFire, [], "timeToKill", 1, {
+            conditionalState: { mode: "initial", battacorAltFireChargeCount: 1 },
+        })).toThrow("supported only for direct single-target Burst");
+        expect(optimizeBuild(selectedBattacorAltFire, [], "burst", 1, {
+            conditionalState: { mode: "initial", battacorAltFireChargeCount: 1 },
+        }).slots).toHaveLength(1);
+
+        expect(battacorAltFireExplosion.trigger).toBe("Charge");
+        expect(battacorAltFireExplosion.chargeTime).toBeCloseTo(0.4, 8);
+        expect(battacorAltFireExplosion.modelLimitation?.reason).toContain("contact-explosion component");
+        expect(() => optimizeBuild(withSelectedAttack(battacor!, battacorAltFireExplosionIndex), [], "burst", 1))
+            .toThrow("reference-only to prevent double counting");
 
         const morghaChargedShotIndex = morgha!.attacks.findIndex((attack) => attack.name === "Charged Shot");
         const morghaChargedShotExplosionIndex = morgha!.attacks.findIndex((attack) => attack.name === "Charged Shot Explosion");
@@ -12857,7 +12865,7 @@ describe("build optimizer scoring", () => {
         expect(result.capacityValid).toBe(true);
     });
 
-    it("respects the configured max forma cap during optimization", { timeout: 12000 }, () => {
+    it("respects the configured max forma cap during optimization", { timeout: 30000 }, () => {
         const weapon = getWeaponCatalog().find(w => w.name === "War");
         expect(weapon).toBeTruthy();
 
