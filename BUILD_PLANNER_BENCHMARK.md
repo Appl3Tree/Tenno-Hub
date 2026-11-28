@@ -1,3 +1,20 @@
+## D3-OPT-UNDERFRAME-LEX-CURRENT-SOURCE-001 — Lex Prime fixed-window replay (2026-11-28)
+
+The captured [Lex Prime Underframe list](scripts/fixtures/underframeLexPrimeFixedWindowCapture.json) was rescored against Grineer / 2,000,000 Health / 0 Shields / 0 Overguard / 2,700 Armor in Realistic state with eight slots, a Catalyst, up to three Forma, no Exilus or Arcane optimization, and deterministic `[0,5s)` single-target damage. This aligns the weapon, attack, target, and objective with the recent Braton Prime fixed-window comparison; it uses Tenno-Hub's scorer for both lists rather than Underframe's private simulator.
+
+The captured list is legal at 59/60 capacity with three Forma and scores 7,542.1636 DPS / 37,710.8178 damage. The current full-pool optimizer selected Barrel Diffusion R5, Frostbite R3, Pistol Pestilence R3, Primed Heated Charge R10, Primed Expel Grineer R10, Primed Target Cracker R10, Semi-Pistol Cannonade R5, and Creeping Bullseye R5. This build is legal at 60/60 with three Forma and scores 43,079.7517 DPS / 215,398.7583 damage. Three runs returned the same build and score, evaluating 397 candidates each in 16.4464s, 16.2039s, and 16.1023s (16.2039s median). The full candidate pool contained 107 mods, 65 eligible for this damage score.
+
+An exact legal one-mod add/remove/replacement neighborhood around the captured list checked 301 builds. Its best move replaced Anemic Agility R5 with Semi-Pistol Cannonade R5, scoring 25,361.9054 DPS / 126,809.5268 damage, 236.3% above the captured-list score. This proves the captured list is not a one-mod local optimum under this Tenno-Hub scorer. No neighborhood audit was run around the Tenno-Hub optimizer result, so this does not establish local or global optimality for that result.
+
+Reproduce the three-run comparison and separate captured-list neighborhood with:
+
+```powershell
+.\node_modules\.bin\tsx.cmd scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3 --runs=3 --baseline-file=scripts/fixtures/underframeLexPrimeFixedWindowCapture.json --optimizer-only
+.\node_modules\.bin\tsx.cmd scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeFixedWindowCapture.json
+```
+
+The target survives the scored window. Underframe Auto Build convergence, native Underframe score semantics, objective parity, live-game accuracy, and global optimizer quality are not established. The comparison measures the existing capture under the shared local scorer and does not alter any Underframe saved build.
+
 ## D3-MOD-HARKONAR-SCOPE-COMBO-DURATION-001 — rank-aware sniper combo boundary (2026-11-28)
 
 The current [Harkonar Scope Wiki page](https://wiki.warframe.com/w/Harkonar_Scope) lists +2/+4/+6/+8/+10/+12 seconds of Sniper Rifle Shot Combo duration at R0–R5. Its current Update 38 note says the duration bonus also applies while unscoped. The sniper combo uses successful hit history, decreases after a delay or a missed shot, and reaches damage milestones as its count increases. The planner does not model these sniper-specific events or their timer.
