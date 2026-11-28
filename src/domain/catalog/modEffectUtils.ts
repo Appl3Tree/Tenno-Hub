@@ -44,6 +44,7 @@ export const SWIPE_MOD_PATH = "/Lotus/Types/Friendly/Pets/CatbrowPetPrecepts/Cat
 export const SENTIENT_BARRAGE_MOD_PATH = "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveBattacorAugmentMod";
 export const SPRING_LOADED_BLADE_MOD_PATH = "/Lotus/Upgrades/Mods/Syndicate/MeleeRangeOnProcMod";
 export const BHISAJ_BAL_MOD_PATH = "/Lotus/Upgrades/Mods/Rifle/Event/ParisHealOnStatusMod";
+const SHIVERING_CONTAGION_MOD_PATH = "/Lotus/Upgrades/Mods/Rifle/WeaponSpreadFreezeProcsMod";
 const HOLSTERED_RELOAD_MOD_WIKI_URLS: Record<string, string> = {
     "/Lotus/Upgrades/Mods/PvPMods/Pistol/PassiveReloadMod": "https://wiki.warframe.com/w/Eject_Magazine",
     "/Lotus/Upgrades/Mods/PvPMods/Shotgun/PassiveReloadMod": "https://wiki.warframe.com/w/Lock_and_Load",
@@ -325,10 +326,17 @@ export function getUnmodeledDamageEffectLines(
     const lines = (mod.unparsedStatsByRank?.[rank] ?? [])
         .filter((line) => mod.path !== BLOODTHIRST_MOD_PATH &&
             mod.path !== NAPALM_GRENADES_MOD_PATH &&
+            !(mod.path === SHIVERING_CONTAGION_MOD_PATH && /^On Cold Status Effect:/i.test(line)) &&
             !(mod.path === BHISAJ_BAL_MOD_PATH && /^Restore \d+ Health for every 3 Status effects\.?$/i.test(line)) &&
             !(supportedVolatileVariantSequence && mod.path === VOLATILE_VARIANT_MOD_PATH) &&
             !(truthFlameCycleScope && /^CURSE:/i.test(line)) &&
             DAMAGE_RELEVANT_UNPARSED_STAT.test(line));
+    if (mod.path === SHIVERING_CONTAGION_MOD_PATH) {
+        const rankText = (mod.unparsedStatsByRank?.[rank] ?? []).find((line) =>
+            /^On Cold Status Effect:\s*\d+% chance to spread that status to other enemies within 6m\.?$/i.test(line));
+        const spreadChance = rankText?.match(/^On Cold Status Effect:\s*(\d+)% chance/i)?.[1];
+        lines.push(`Shivering Contagion R${rank} has a ${spreadChance ? `${spreadChance}%` : "rank-scaled"} chance to spread the same number of Cold Status Effects to enemies within 6m of the initially affected enemy. The planner does not track neighbor positions or propagated Cold statuses across later attacks, so this effect is unscored and Auto Optimize skips the mod. The Wiki also documents bugged interactions with Cold from other sources; linked weapons, companions, and abilities are not represented. Wiki: https://wiki.warframe.com/w/Shivering_Contagion`);
+    }
     if (mod.path === BHISAJ_BAL_MOD_PATH) {
         const healText = (mod.unparsedStatsByRank?.[rank] ?? []).find((line) =>
             /^Restore \d+ Health for every 3 Status effects\.?$/i.test(line));
@@ -693,6 +701,9 @@ export function getUnmodeledDamageEffectSourceUrl(mod: {
     path?: string;
     unparsedStatsByRank?: string[][];
 }): string | undefined {
+    if (mod.path === SHIVERING_CONTAGION_MOD_PATH) {
+        return "https://wiki.warframe.com/w/Shivering_Contagion";
+    }
     if (mod.path === SPRING_LOADED_BLADE_MOD_PATH) {
         return "https://wiki.warframe.com/w/Spring-Loaded_Blade";
     }

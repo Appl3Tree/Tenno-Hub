@@ -1,3 +1,34 @@
+## D3-MOD-SHIVERING-CONTAGION-DISPOSITION-001 — rank-aware spread disclosure (2026-11-28)
+
+The [Shivering Contagion Wiki page](https://wiki.warframe.com/w/Shivering_Contagion) lists spread chances of 17/33/50/67/84/100% at R0–R5 and says that a Cold Status Effect can spread the same number of Cold status effects to enemies within 6m of the initially affected enemy. The page also notes bugged interactions with Cold from other sources. The planner has no neighbor geometry or propagated-status history, and it does not link the selected weapon to companion or other Cold sources.
+
+The Mod Builder now replaces the raw parsed warning with a rank-aware explanation and direct Wiki link. It states that the effect remains unscored and Auto Optimize skips it because area geometry and later status propagation are not simulated. No damage or optimizer score changed.
+
+The focused rank/source/exclusion regression passes 1/1. Test-project TypeScript, focused ESLint, `npm run validate:sources`, the mod-effect coverage audit, `git diff --check`, and the 994-module production build pass. Coverage remains 699 weapon profiles / 527 of 600 mod records parsed / 73 without parsed effects / 73 conservative candidates (56 partial, 17 fully unparsed). Current-source IAB preview timed out on localhost and the Vite-advertised network address; rendered verification remains open. This evidence is about source-backed explanation and exclusion only, not in-game spread behavior.
+
+## D3-OPT-UNDERFRAME-BRATON-COMMON-MODEL-001 — current captured list replay (2026-11-28)
+
+The read-only comparison script evaluated Braton Prime against Grineer with 83,818 Health and 2,700 Armor, using Expected TTK. Tenno-Hub's current full-catalog optimizer selected Malignant Force R3, High Voltage R3, Rime Rounds R3, Vile Acceleration R5, Galvanized Aptitude R10, Spectral Serration R10, Galvanized Chamber R10, and Spring-Loaded Chamber R5. The build is legal at 59/60 capacity with 3 Forma and scores 0.590854s Expected TTK (141,859.17 modeled DPS).
+
+The captured Underframe list—High Voltage R3, Infected Clip R5, Thermite Rounds R3, Galvanized Chamber R10, Vile Acceleration R5, Galvanized Aptitude R10, Vital Sense R5, and Radiated Reload R3—is also legal at 59/60 with 3 Forma. Rescoring that exact list in the same Tenno-Hub model gives 0.769146s Expected TTK (108,975.37 modeled DPS). In this one common-model replay, Tenno-Hub's selected build is about 23.2% faster by modeled TTK.
+
+This is not an objective-matched optimizer comparison: public Underframe source says default Auto Build searches mean DPS over seeded five-second simulations, while Tenno-Hub selected its build for Expected TTK. Underframe's private damage core also prevents independently reproducing its native score here. These figures compare one captured list under Tenno-Hub's calculator and are not evidence of general superiority, exact parity, global optimality, or live-game accuracy. A separate observed Perigale saved fixture was −20/60 capacity and is excluded as illegal.
+
+## D3-OPT-FULLPOOL-REPRESENTATIVE-BASELINES-001 — realistic and special-mechanic full-pool runs (2026-11-28)
+
+Commands were run serially on Windows x64, Node 22.16.0, with 28 logical CPUs. Both used the benchmark runner's Mod Builder candidate pool after expert-variant deduplication, realistic conditional state, Grineer faction presets, rank 30, Catalyst, up to three Forma, and no Arcane or Exilus optimization. Each case was repeated three times; all runs returned exactly the same score and mod/rank set. These are controlled local baselines, not comparisons against a code change.
+
+```powershell
+.\node_modules\.bin\tsx.cmd scripts\benchmarkBuildOptimizer.ts --weapon="Braton Prime" --goal=burst --runs=3 --no-arcane --no-exilus --realistic
+.\node_modules\.bin\tsx.cmd scripts\benchmarkBuildOptimizer.ts --weapon="Kuva Kohm" --attack="Fully Spooled" --goal=timeToKill --runs=3 --no-arcane --no-exilus --realistic
+```
+
+Braton Prime Normal Attack Burst used 106 candidate mods. Its stable build was Malignant Force R3, Primed Cryo Rounds R10, Hellfire R5, Vital Sense R5, Galvanized Chamber R10, Galvanized Aptitude R10, and Vile Acceleration R5. It scored `111,956.801338` on every run, used 58/60 capacity and 3 Forma, and took 20.383–20.904 seconds (20.826 second median). The filter also selected the runner's energy-gated Primary Overcharge case; it returned the same build/score with a 20.610 second median. Arcane and Exilus search were disabled in both cases.
+
+Kuva Kohm Fully Spooled uses the Wiki Auto-Spool pellet/status/ammo sequence and Expected TTK objective; it is the special-mechanic finite-sequence fixture. Its 104-candidate pool returned Galvanized Savvy R10, Primed Charged Shell R10, Contagious Spread R5, Blaze R3, Frail Momentum R5, Primed Ravage R10, Galvanized Hell R10, and Shotgun Barrage R5. Every run scored `291,069.531753`, with 39,357.303371 modeled DPS, 0.635206s expected TTK, and 181 optimizer candidates evaluated. The build used 74/80 capacity and 2 Forma. Runtime was 16.990–17.673 seconds (17.245 second median).
+
+The stable winners and legality checks establish repeatable outputs for these local fixtures. The timings do not isolate an implementation change, are not a broad host/device latency result, and do not establish global optimality or Underframe parity. No safe performance change is justified by this sample; continue profiling only with exact build/score protection.
+
 ## D3-OPT-IMPORT-BHISAJ-BAL-001 — optimizer candidate-screening runtime and utility boundary (2026-11-28)
 
 `buildOptimizerCore.ts` imported the misspelled `THERMOMAGNETIC_SHELLS_MOD_PATH`; the catalog exports `THERMAGNETIC_SHELLS_MOD_PATH`. The nonexistent import was erased from the transformed module while its references remained, so candidate screening threw a runtime `ReferenceError` during Auto Optimize. Correcting the import restores the shared candidate-screening path.
