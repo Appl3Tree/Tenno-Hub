@@ -1,3 +1,9 @@
+## D3-MOD-MOTUS-IMPACT-DISCLOSURE-001 — rank-aware aerial reach explanation (2026-11-28)
+
+The [Motus Impact Wiki page](https://wiki.warframe.com/w/Motus_Impact) lists +0.5/+1/+1.5/+2m Melee Range for aerial attacks at ranks R0–R3. It separately lists the Motus Set's 33/67/100% chance to ignore knockdowns while airborne at one/two/three set pieces. The planner's melee attack profiles do not identify aerial attacks or target positions, so the added reach cannot be translated into a hit or damage result; the set bonus is also outside weapon damage scoring.
+
+The Mod Builder now replaces the generic raw warning for Motus Impact with a selected-rank explanation and direct Wiki link. It explicitly keeps the reach and set effects unscored and says Auto Optimize skips the mod. No damage or optimizer score changed. A focused regression covers all four ranks, the source link, and exclusion from optimization. The focused test, focused ESLint, source validation, test-project TypeScript, and 994-module production build pass. The audit remains at 527/600 parsed mod records and 73 conservative candidates (56 partial / 17 fully unparsed). Release and deployed IAB review are pending. This explanation verifies sourced ranks and UI scope, not aerial reach behavior in the live game.
+
 ## D3-MOD-SHIVERING-CONTAGION-DISPOSITION-001 — rank-aware spread disclosure (2026-11-28)
 
 The [Shivering Contagion Wiki page](https://wiki.warframe.com/w/Shivering_Contagion) lists spread chances of 17/33/50/67/84/100% at R0–R5 and says that a Cold Status Effect can spread the same number of Cold status effects to enemies within 6m of the initially affected enemy. The page also notes bugged interactions with Cold from other sources. The planner has no neighbor geometry or propagated-status history, and it does not link the selected weapon to companion or other Cold sources.
