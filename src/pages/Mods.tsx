@@ -3155,7 +3155,7 @@ function ModsPage() {
                                 key={entry.path}
                                 className="mt-1"
                                 popover
-                                buttonLabel="Edit ranks"
+                                buttonLabel="Copies by rank"
                                 ariaLabel="Edit owned mod copies by rank"
                                 maxRank={maxRank}
                                 rankCounts={rankInventory.rankCounts}
