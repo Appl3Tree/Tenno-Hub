@@ -4,6 +4,8 @@ The current [Harkonar Scope Wiki page](https://wiki.warframe.com/w/Harkonar_Scop
 
 The Mod Builder now shows the selected rank's duration, links the Wiki, and explains that the bonus contributes no score and is excluded from Auto Optimize. No damage or optimizer score changed. A focused regression verifies every rank, the source link, and the Burst optimizer exclusion. The focused test passes 1/1; focused ESLint, source validation, the mod-effect coverage audit, test-project TypeScript via the production build, and a 994-module production build pass. The full repository suite was not rerun. Audit counts remain 699 weapon profiles, 527/600 parsed mod records, 73 without parsed effects, and 73 conservative candidates (56 partial, 17 fully unparsed).
 
+PR [#457](https://github.com/Appl3Tree/Tenno-Hub/pull/457) merged as `715f8ab7884b029a03ce78efa5b91beba485d19e`; Pages run [#536](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/46155892132) succeeded. Deployed in-app review at `?version=715f8ab` selected Rubico Prime / Harkonar Scope R5 and confirmed the +12s rank, Wiki link, and explicit unscored / Auto Optimize exclusion. Optimize Build replaced the unscored mod with scored mods, and the temporary configuration was reset without saving. This verifies the deployed explanation and exclusion path, not in-game sniper combo behavior.
+
 This closes the source-backed explanation gap only. A sniper Shot Combo timeline, scoped hit/miss behavior, timer expiry, and multiplier progression remain unmodeled; Underframe parity and live-game behavior are not established.
 
 ## D3-MOD-MOTUS-IMPACT-DISCLOSURE-001 — rank-aware aerial reach explanation (2026-11-28)
