@@ -4093,6 +4093,31 @@ describe("build optimizer scoring", () => {
         expect(result.slots).toEqual([null]);
     });
 
+    it("discloses Harkonar Scope's rank-specific sniper combo duration and excludes it from scoring", () => {
+        const sniper = getWeaponCatalog().find((weapon) => weapon.name === "Rubico Prime");
+        expect(sniper).toBeDefined();
+        const harkonarScope = getModsForWeapon(sniper!).find((candidate) => candidate.name === "Harkonar Scope");
+        expect(harkonarScope).toBeDefined();
+        expect(harkonarScope!.path).toBe("/Lotus/Upgrades/Mods/Rifle/Event/ProjectNightwatch/VulkarNightwatchMod");
+        expect(harkonarScope!.fusionLimit).toBe(5);
+        expect(getUnmodeledDamageEffectSourceUrl(harkonarScope!)).toBe(
+            "https://wiki.warframe.com/w/Harkonar_Scope",
+        );
+
+        const rankSeconds = [2, 4, 6, 8, 10, 12];
+        for (let rank = 0; rank <= harkonarScope!.fusionLimit; rank++) {
+            const seconds = rankSeconds[rank];
+            expect(harkonarScope!.effectsByRank[rank].comboDurationBonus).toBe(seconds);
+            expect(getUnmodeledDamageEffectLines(harkonarScope!, rank, { selectedGoal: "burst" })).toEqual([
+                `Harkonar Scope R${rank} adds +${seconds}s to the Sniper Rifle Shot Combo duration, including while unscoped. The planner does not simulate sniper-shot hit or miss history, combo expiration, or combo-multiplier milestones, so this effect contributes no score and Auto Optimize skips this mod. Wiki: https://wiki.warframe.com/w/Harkonar_Scope`,
+            ]);
+        }
+
+        const result = optimizeBuild(sniper!, [harkonarScope!], "burst", 1, { allowForma: false });
+        expect(result.capacityValid).toBe(true);
+        expect(result.slots).toEqual([null]);
+    });
+
     it("selects Magnetic Strike for a shielded Corpus target", () => {
         const claw = getWeaponCatalog().find((weapon) => weapon.name === "Chesa Claws");
         expect(claw).toBeDefined();

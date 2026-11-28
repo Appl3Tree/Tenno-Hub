@@ -23,6 +23,7 @@ export const SEPSIS_CLAWS_MOD_PATH = "/Lotus/Upgrades/Mods/Sentinel/Kubrow/Beast
 export const SHOCKING_CLAWS_MOD_PATH = "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowElectricConversionMod";
 export const BELL_RINGER_MOD_PATH = "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastKnockdownWeaponMod";
 export const MOTUS_IMPACT_MOD_PATH = "/Lotus/Upgrades/Mods/Sets/Raptor/RaptorModC";
+export const HARKONAR_SCOPE_MOD_PATH = "/Lotus/Upgrades/Mods/Rifle/Event/ProjectNightwatch/VulkarNightwatchMod";
 export const BLOODTHIRST_MOD_PATH = "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastDrainingBiteMod";
 export const VILE_DISCHARGE_MOD_PATH = "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveEmbolistAugmentMod";
 export const SENTIENT_INCISION_MOD_PATH = "/Lotus/Upgrades/Mods/Melee/Event/Nightwave/NightwaveVenatoAugmentMod";
@@ -339,6 +340,14 @@ export function getUnmodeledDamageEffectLines(
         const rangeMeters = rankText?.match(/\+([\d.]+)m/i)?.[1];
         lines.push(`Motus Impact R${rank} adds ${rangeMeters ? `+${rangeMeters}m` : "rank-scaled"} Melee Range to aerial attacks only. This is reach rather than damage; the planner has no aerial melee attack profile or target positions to determine whether added reach changes a hit, so the effect is unscored and Auto Optimize skips this mod. The Motus Set's separate chance to ignore knockdowns while airborne depends on equipped set pieces and is outside weapon damage scoring. Wiki: https://wiki.warframe.com/w/Motus_Impact`);
     }
+    if (mod.path === HARKONAR_SCOPE_MOD_PATH) {
+        const comboDurationSeconds = mod.effectsByRank?.[rank]?.comboDurationBonus ?? mod.effect?.comboDurationBonus;
+        const durationSeconds = Number.isFinite(comboDurationSeconds) ? comboDurationSeconds as number : undefined;
+        const duration = durationSeconds === undefined
+            ? "a rank-scaled duration"
+            : `${durationSeconds >= 0 ? "+" : ""}${durationSeconds}s`;
+        lines.push(`Harkonar Scope R${rank} adds ${duration} to the Sniper Rifle Shot Combo duration, including while unscoped. The planner does not simulate sniper-shot hit or miss history, combo expiration, or combo-multiplier milestones, so this effect contributes no score and Auto Optimize skips this mod. Wiki: https://wiki.warframe.com/w/Harkonar_Scope`);
+    }
     if (mod.path === SHIVERING_CONTAGION_MOD_PATH) {
         const rankText = (mod.unparsedStatsByRank?.[rank] ?? []).find((line) =>
             /^On Cold Status Effect:\s*\d+% chance to spread that status to other enemies within 6m\.?$/i.test(line));
@@ -635,7 +644,8 @@ export function getUnmodeledDamageEffectLines(
     }
     const hasComboDurationEffect = (effect?.comboDurationBonus ?? 0) !== 0 ||
         (effect?.comboDurationBaseBonus ?? 0) !== 0;
-    if (hasComboDurationEffect && context?.selectedGoal !== "tennokaiDps" && context?.selectedGoal !== "burst") {
+    if (hasComboDurationEffect && mod.path !== HARKONAR_SCOPE_MOD_PATH &&
+        context?.selectedGoal !== "tennokaiDps" && context?.selectedGoal !== "burst") {
         lines.push("Combo Duration changes the weapon's combo timeout. This objective does not simulate that timer's expiration, so Auto Optimize skips this mod.");
     }
     if ((effect?.comboCountChanceBonus ?? 0) !== 0 && mod.path !== RELENTLESS_COMBINATION_MOD_PATH) {
@@ -711,6 +721,9 @@ export function getUnmodeledDamageEffectSourceUrl(mod: {
 }): string | undefined {
     if (mod.path === MOTUS_IMPACT_MOD_PATH) {
         return "https://wiki.warframe.com/w/Motus_Impact";
+    }
+    if (mod.path === HARKONAR_SCOPE_MOD_PATH) {
+        return "https://wiki.warframe.com/w/Harkonar_Scope";
     }
     if (mod.path === SHIVERING_CONTAGION_MOD_PATH) {
         return "https://wiki.warframe.com/w/Shivering_Contagion";
