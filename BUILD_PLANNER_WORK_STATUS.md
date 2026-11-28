@@ -4,14 +4,14 @@ Last updated: 2026-11-28
 
 This is the concise continuation checkpoint for the active Damage 3.0 / Build Planner objective. Read it before starting new work. `AGENTS.md` remains the detailed task history and acceptance criteria; do not reopen completed entries unless fresh evidence shows a regression.
 
-## CURRENT WORKING CHECKPOINT — 2026-11-28 (Mods owned-rank editor clarified)
+## CURRENT WORKING CHECKPOINT — 2026-11-28 (Mods owned-rank controls deployed and verified)
 
-- **Mods page ownership:** The served Mods page already had a per-rank editor behind each row's **Edit ranks** button. Fresh IAB review expanded Abating Link and saw independent R0–R3 count fields and a total. The shared store path sets exact rank counts, recomputes the total and highest owned rank, and preserves the inventory update timestamp. No inventory values were changed.
-- **Discoverability change:** the Mods-page button now reads **Copies by rank**, making the control's purpose explicit. This does not change rank storage or Owned Only optimization behavior.
-- **Validation:** `modRankInventory.test.ts` passes 2/2 and `npm run build` passes (994 modules). Focused ESLint on `Mods.tsx` still reports six existing errors in unrelated code locations (1183, 1195, 1209, 1439, 1492, 1527); none point to the changed row. The temporary Vite preview on port 5181 could not be reached through IAB, so this new label has not yet received a current-source rendered review.
-- **Local serving:** `http://localhost/Tenno-Hub/` remains reachable at `version=2bf6faea`; Mods shows the old **Edit ranks** label and the expanded R0–R3 editor. Arcanes still has the legacy single-rank selector, while current-source evidence at `ccc60d75` showed the separate R0–R5 editor. No account inventory was changed. The host is reachable but stale; local current-source rendering remains open.
-- **Pending scope choice:** finisher scoring has an outstanding choice between a bounded single-target Ground Finisher Burst estimate and a full timed finisher event model. No finisher scoring work has started; continue with that decision before choosing a scoring scope.
-- **Next:** publish the wording clarification, then verify it in-app from the deployed build. Continue finisher work after the pending scope reply and retain repository-wide validation, Underframe parity, global optimizer quality/latency, and live-game accuracy as open.
+- **Release:** PR [#460](https://github.com/Appl3Tree/Tenno-Hub/pull/460) merged as `d2c15284dde3e9ba07448c9509934e9156322dcf`; Pages run [#539](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/46158890917) succeeded.
+- **Mods page ownership:** Deployed IAB review at `?version=d2c1528` confirmed the row action says **Copies by rank**. Abating Link expands to independent R0–R3 counts, and Adaptation expands to an R0–R10 grid with the total visible. No inventory values were changed. The underlying store already updates exact rank counts, total quantity, highest owned rank, and inventory timestamp; Owned Only continues to consume that exact distribution.
+- **Validation:** `modRankInventory.test.ts` passes 2/2 and `npm run build` passes (994 modules). Focused ESLint on `Mods.tsx` still reports six existing errors in unrelated code locations (1183, 1195, 1209, 1439, 1492, 1527); none point to the changed row. Deployed rendered review is complete.
+- **Local serving:** `http://localhost/Tenno-Hub/` remains reachable at stale `version=2bf6faea`. It has the per-rank Mods editor behind the older **Edit ranks** label, but Arcanes still has the legacy single-rank selector; current source has the separate R0–R5 Arcane copy editor. Keep the host mapping open, and do not reimplement the already deployed Mod rank editor without fresh regression evidence.
+- **Pending scope choice:** finisher scoring still has an outstanding choice between a bounded single-target Ground Finisher Burst estimate and a full timed finisher event model. No finisher scoring work has started.
+- **Next:** continue source-backed mod triage and optimizer comparisons while the finisher scope is unresolved. Keep full-suite validation, Underframe parity, global optimizer quality/latency, local host mapping, and live-game accuracy open.
 
 ## PREVIOUS CHECKPOINT — 2026-11-28 (Harkonar Scope deployed and reviewed)
 
