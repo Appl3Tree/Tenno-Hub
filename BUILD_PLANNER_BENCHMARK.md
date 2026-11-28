@@ -1,3 +1,11 @@
+## D3-OPT-POSTFIX-REPOSITORY-SUITE-001 — cross-weapon optimizer validation (2026-11-28)
+
+After PR #464 corrected an obsolete Battacor Alt-Fire expectation and raised the measured max-Forma test budget, the post-fix repository run completed with **62/62 files and 1,099/1,099 tests passing**. Command: `npx vitest run --configLoader runner --no-cache --reporter=verbose`. Vitest reported 6,286.89s wall duration (about 104.8 minutes). The run had no failed assertions or test timeouts.
+
+The broad exact-search cases passed across weapon classes and objectives. Representative durations: five-mod/five-slot mixed R1–R3 Expected-TTK oracle, 956.30s; five-mod/five-slot R1–R2 oracle, 653.31s; Cedo/Broken War mixed R1–R3 five-slot oracle, 484.95s; six-mod/four-/five-slot R1-owned Expected TTK + five-second DPS oracle, 418.72s; eight-mod/five-slot max-rank Expected TTK + five-second DPS oracle, 338.25s; optimized nine-candidate/five-slot oracle, 15.76s. The max-Forma case passed in 16.03s within its updated 30s limit.
+
+The 6,286.89s is full test-suite time, not production optimizer request latency. It does show that exhaustive randomized/owned-rank validation has a substantial cost, which must be tracked separately from app runtime. No application scoring changed in this reconciliation. User priority is now shared optimizer mathematics, cross-weapon quality, and latency against objective-matched Underframe results; individual weapon/mod mechanic work is paused. The current run establishes an exactness baseline, not native Underframe parity, global optimality, or gameplay accuracy.
+
 ## D3-OPT-UNDERFRAME-CEDO-CURRENT-SOURCE-001 — Cedo fixed-window replay (2026-11-28)
 
 The captured [Cedo Underframe list](scripts/fixtures/underframeCedoFixedWindowCapture.json) was rescored against Grineer / 2,000,000 Health / 0 Shields / 0 Overguard / 2,700 Armor in Realistic state with eight slots, a Catalyst, up to three Forma, no Exilus or Arcane optimization, and deterministic `[0,5s)` single-target damage. This matches the current Lex Prime and Braton Prime fixed-window comparison settings and uses Tenno-Hub's scorer for both lists, not Underframe's private simulator.
