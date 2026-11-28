@@ -1,3 +1,20 @@
+## D3-OPT-UNDERFRAME-CEDO-CURRENT-SOURCE-001 — Cedo fixed-window replay (2026-11-28)
+
+The captured [Cedo Underframe list](scripts/fixtures/underframeCedoFixedWindowCapture.json) was rescored against Grineer / 2,000,000 Health / 0 Shields / 0 Overguard / 2,700 Armor in Realistic state with eight slots, a Catalyst, up to three Forma, no Exilus or Arcane optimization, and deterministic `[0,5s)` single-target damage. This matches the current Lex Prime and Braton Prime fixed-window comparison settings and uses Tenno-Hub's scorer for both lists, not Underframe's private simulator.
+
+The captured list is legal at 60/60 capacity with three Forma and scores 13,071.1674 DPS / 65,355.8370 damage. The current full-pool optimizer selected Primed Cleanse Grineer R10, Hell's Chamber R5, Primed Charged Shell R10, Toxic Barrage R3, Scattering Inferno R3, Vigilante Armaments R5, Shotgun Barrage R5, and Primed Point Blank R10. This build is legal at 58/60 with three Forma and scores 34,578.6246 DPS / 172,893.1232 damage. Three runs returned the same build and score, evaluating 373 candidates each in 14.5564s, 13.9618s, and 14.0225s (14.0225s median). The full candidate pool contained 104 mods, 63 eligible for this damage score.
+
+An exact legal one-mod add/remove/replacement neighborhood around the captured list checked 317 builds. Its best move replaced Galvanized Savvy R10 with Primed Ammo Stock R10, scoring 22,111.3267 DPS / 110,556.6335 damage, 69.2% above the captured-list score. This shows the captured list is not a one-mod local optimum under this Tenno-Hub scorer. No neighborhood audit was run around the Tenno-Hub optimizer result, so no local or global optimality claim is made for that result.
+
+Reproduce the three-run comparison and separate captured-list neighborhood with:
+
+```powershell
+.\node_modules\.bin\tsx.cmd scripts/auditFixedWindowDpsFullPool.ts --weapon="Cedo" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3 --runs=3 --baseline-file=scripts/fixtures/underframeCedoFixedWindowCapture.json --optimizer-only
+.\node_modules\.bin\tsx.cmd scripts/auditFixedWindowDpsFullPool.ts --weapon="Cedo" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeCedoFixedWindowCapture.json
+```
+
+The target survives the scored window. Underframe Auto Build convergence, native Underframe score semantics, objective parity, live-game accuracy, and global optimizer quality remain unverified. The comparison uses the existing capture under the shared local scorer and does not alter any Underframe saved build.
+
 ## D3-OPT-UNDERFRAME-LEX-CURRENT-SOURCE-001 — Lex Prime fixed-window replay (2026-11-28)
 
 The captured [Lex Prime Underframe list](scripts/fixtures/underframeLexPrimeFixedWindowCapture.json) was rescored against Grineer / 2,000,000 Health / 0 Shields / 0 Overguard / 2,700 Armor in Realistic state with eight slots, a Catalyst, up to three Forma, no Exilus or Arcane optimization, and deterministic `[0,5s)` single-target damage. This aligns the weapon, attack, target, and objective with the recent Braton Prime fixed-window comparison; it uses Tenno-Hub's scorer for both lists rather than Underframe's private simulator.
