@@ -1,3 +1,11 @@
+## D3-OPT-IMPORT-BHISAJ-BAL-001 — optimizer candidate-screening runtime and utility boundary (2026-11-28)
+
+`buildOptimizerCore.ts` imported the misspelled `THERMOMAGNETIC_SHELLS_MOD_PATH`; the catalog exports `THERMAGNETIC_SHELLS_MOD_PATH`. The nonexistent import was erased from the transformed module while its references remained, so candidate screening threw a runtime `ReferenceError` during Auto Optimize. Correcting the import restores the shared candidate-screening path.
+
+Bhisaj-Bal's generated six-rank table lists +15% through +90% Status Chance and 50 through 300 Health restored per three Status effects. The [Wiki page](https://wiki.warframe.com/w/Bhisaj-Bal) says Multishot and Punch Through status procs count individually, while multiple status effects from one hit above 100% Status Chance count as one trigger. The conservative keyword audit had treated the healing sentence as an unknown combat effect and blocked the whole augment. The planner now explains the heal as utility-only and does not simulate its proc counter or healing; its parsed Status Chance remains eligible for scoring and Auto Optimize. This does not claim modeled healing or proc-trigger timing.
+
+The focused Bhisaj-Bal all-rank/optimizer regression and an existing optimizer snapshot regression pass 2/2. Test-project TypeScript, focused ESLint, `npm run validate:sources`, the mod-effect coverage audit, `git diff --check`, and a 994-module production build pass. Coverage remains 527/600 records with parsed effects, 73 without effects, and 73 conservative candidates (56 partial, 17 fully unparsed). The complete `buildOptimizer.test.ts` file produced no output for about 2.5 minutes and was stopped without a result; the earlier full repository run was likewise inconclusive. Release and rendered review remain pending.
+
 ## D3-MOD-SPRING-LOADED-BLADE-RANGE-DISPOSITION-001 — timed reach boundary (2026-11-28)
 
 The generated public mod data lists Spring-Loaded Blade's six ranks as +0.2/+0.3/+0.5/+0.7/+0.8/+1 Range for 4/8/12/16/20/24 seconds, triggered on Status Effect and capped at two stacks. The [Spring-Loaded Blade Wiki page](https://wiki.warframe.com/w/Spring-Loaded_Blade) describes the temporary melee-range effect after inflicting a Status Effect with that weapon.

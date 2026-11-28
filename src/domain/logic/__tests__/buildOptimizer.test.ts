@@ -15001,6 +15001,33 @@ describe("Critical Precision and Unseen Dread optimizer scope", () => {
         expect(getUnmodeledDamageEffectBadgeLabel(amalgamJavlok, "picker")).toContain("Magazine Capacity remains optimizer-eligible");
         expect(getUnmodeledDamageEffectSourceUrl(amalgamJavlok)).toBe("https://wiki.warframe.com/w/Amalgam_Javlok_Magazine_Warp");
     });
+
+    it("keeps Bhisaj-Bal Status Chance optimizer-eligible while disclosing its unsimulated healing trigger", () => {
+        const parisPrime = getWeaponCatalog().find((weapon) => weapon.name === "Paris Prime")!;
+        const bhisajBal = getModsForWeapon(parisPrime).find((mod) => mod.name === "Bhisaj-Bal")!;
+        expect(bhisajBal).toBeDefined();
+        expect(bhisajBal.effectsByRank.map((effect) => effect.statusChanceBonus)).toEqual([
+            0.15, 0.3, 0.45, 0.6, 0.75, 0.9,
+        ]);
+
+        for (const [rank, expectedHealing] of [50, 100, 150, 200, 250, 300].entries()) {
+            const lines = getUnmodeledDamageEffectLines(bhisajBal, rank, {
+                selectedWeaponName: "Paris Prime",
+                selectedAttackName: "Normal Attack",
+                selectedAttackIsAreaDamage: false,
+                selectedGoal: "burst",
+            }).join(" ");
+            expect(lines).toContain(`Bhisaj-Bal R${rank} adds the parsed Status Chance bonus`);
+            expect(lines).toContain(`${expectedHealing} Health per 3 status effects`);
+            expect(lines).toContain("multiple status effects from one hit above 100% Status Chance count as one trigger");
+            expect(getUnmodeledDamageEffectSourceUrl(bhisajBal)).toBe("https://wiki.warframe.com/w/Bhisaj-Bal");
+        }
+
+        const result = optimizeBuild(withSelectedAttack(parisPrime, 0), [bhisajBal], "burst", 1, basicOptions);
+        expect(result.slots.some((mod) => mod?.name === "Bhisaj-Bal")).toBe(true);
+        expect(getUnmodeledDamageEffectBadgeLabel(bhisajBal, "slot")).toContain("Status Chance scored");
+        expect(getUnmodeledDamageEffectBadgeLabel(bhisajBal, "picker")).toContain("healing trigger not simulated");
+    });
 });
 
 describe("seeded Burst and Scaling optimizer oracles", () => {

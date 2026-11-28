@@ -43,6 +43,7 @@ export const STATIC_DISCHARGE_MOD_PATH = "/Lotus/Upgrades/Mods/Melee/Event/Corpu
 export const SWIPE_MOD_PATH = "/Lotus/Types/Friendly/Pets/CatbrowPetPrecepts/CatbrowSwipePrecept";
 export const SENTIENT_BARRAGE_MOD_PATH = "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveBattacorAugmentMod";
 export const SPRING_LOADED_BLADE_MOD_PATH = "/Lotus/Upgrades/Mods/Syndicate/MeleeRangeOnProcMod";
+export const BHISAJ_BAL_MOD_PATH = "/Lotus/Upgrades/Mods/Rifle/Event/ParisHealOnStatusMod";
 const HOLSTERED_RELOAD_MOD_WIKI_URLS: Record<string, string> = {
     "/Lotus/Upgrades/Mods/PvPMods/Pistol/PassiveReloadMod": "https://wiki.warframe.com/w/Eject_Magazine",
     "/Lotus/Upgrades/Mods/PvPMods/Shotgun/PassiveReloadMod": "https://wiki.warframe.com/w/Lock_and_Load",
@@ -324,9 +325,16 @@ export function getUnmodeledDamageEffectLines(
     const lines = (mod.unparsedStatsByRank?.[rank] ?? [])
         .filter((line) => mod.path !== BLOODTHIRST_MOD_PATH &&
             mod.path !== NAPALM_GRENADES_MOD_PATH &&
+            !(mod.path === BHISAJ_BAL_MOD_PATH && /^Restore \d+ Health for every 3 Status effects\.?$/i.test(line)) &&
             !(supportedVolatileVariantSequence && mod.path === VOLATILE_VARIANT_MOD_PATH) &&
             !(truthFlameCycleScope && /^CURSE:/i.test(line)) &&
             DAMAGE_RELEVANT_UNPARSED_STAT.test(line));
+    if (mod.path === BHISAJ_BAL_MOD_PATH) {
+        const healText = (mod.unparsedStatsByRank?.[rank] ?? []).find((line) =>
+            /^Restore \d+ Health for every 3 Status effects\.?$/i.test(line));
+        const healAmount = healText?.match(/^Restore (\d+) Health for every 3 Status effects\.?$/i)?.[1];
+        lines.push(`Bhisaj-Bal R${rank} adds the parsed Status Chance bonus. Its ${healAmount ? `${healAmount} Health per 3 status effects` : "rank-scaled Health restore per 3 status effects"} is utility-only and is not simulated. Multishot and Punch Through status procs count individually for its trigger, while multiple status effects from one hit above 100% Status Chance count as one trigger. The parsed Status Chance remains eligible for scoring and Auto Optimize. Wiki: https://wiki.warframe.com/w/Bhisaj-Bal`);
+    }
     if (mod.path === SPRING_LOADED_BLADE_MOD_PATH) {
         const rankText = (mod.unparsedStatsByRank?.[rank] ?? []).find((line) =>
             /^On Status Effect:\s*\+[\d.]+\s+Range for \d+s\. Stacks up to \d+ times\.$/i.test(line));
@@ -672,6 +680,9 @@ export function getUnmodeledDamageEffectBadgeLabel(
     if (mod.path === AMALGAM_JAVLOK_MAGAZINE_WARP_MOD_PATH) {
         return "Linked Sword-and-Shield combo effect unscored; Magazine Capacity remains optimizer-eligible";
     }
+    if (mod.path === BHISAJ_BAL_MOD_PATH) {
+        return "Status Chance scored; healing trigger not simulated";
+    }
     return surface === "slot"
         ? "Unscored effect; Auto Optimize skips this mod"
         : "Unscored effect; optimizer excludes";
@@ -684,6 +695,9 @@ export function getUnmodeledDamageEffectSourceUrl(mod: {
 }): string | undefined {
     if (mod.path === SPRING_LOADED_BLADE_MOD_PATH) {
         return "https://wiki.warframe.com/w/Spring-Loaded_Blade";
+    }
+    if (mod.path === BHISAJ_BAL_MOD_PATH) {
+        return "https://wiki.warframe.com/w/Bhisaj-Bal";
     }
     if (mod.path === ENERGY_CHANNEL_MOD_PATH) {
         return "https://wiki.warframe.com/w/Energy_Channel";

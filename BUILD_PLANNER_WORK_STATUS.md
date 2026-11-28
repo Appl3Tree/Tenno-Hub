@@ -4,7 +4,16 @@ Last updated: 2026-11-28
 
 This is the concise continuation checkpoint for the active Damage 3.0 / Build Planner objective. Read it before starting new work. `AGENTS.md` remains the detailed task history and acceptance criteria; do not reopen completed entries unless fresh evidence shows a regression.
 
-## CURRENT WORKING CHECKPOINT — 2026-11-28 (Spring-Loaded Blade release reconciled)
+## CURRENT WORKING CHECKPOINT — 2026-11-28 (Optimizer runtime and Bhisaj-Bal eligibility fix in progress)
+
+- **Optimizer runtime correction:** `buildOptimizerCore.ts` imported `THERMOMAGNETIC_SHELLS_MOD_PATH`, but the catalog exports `THERMAGNETIC_SHELLS_MOD_PATH`. Candidate screening threw a `ReferenceError` whenever Auto Optimize ran. The import spelling is corrected, and an existing optimizer snapshot regression now executes successfully.
+- **Bhisaj-Bal disposition:** the mod's six Status Chance ranks (+15% through +90%) are parsed. The healing sentence was treated as an unmodeled damage effect because it contains “Status effects,” blocking the entire augment from Auto Optimize. Its rank-specific Health restore (50–300 per three status effects) is now described as unsimulated utility; parsed Status Chance remains eligible. The explanation includes the Wiki's distinctions for Multishot/Punch Through and multiple status effects from one hit above 100% Status Chance.
+- **Validation:** the focused Bhisaj-Bal regression and an existing optimizer snapshot regression pass 2/2. Test-project TypeScript and a 994-module production build pass; focused ESLint, source validation, mod-effect audit, and `git diff --check` pass. Audit totals remain 527/600 parsed effects, 73 without parsed effects, and 73 candidates (56 partial / 17 fully unparsed).
+- **Long-suite status:** the complete `buildOptimizer.test.ts` file remained silent for about 2.5 minutes and was stopped without a summary; it is inconclusive. A prior repository-wide attempt also stopped silently after 7.5 minutes. Neither is a pass.
+- **Release/review:** PR, deployment, and IAB review are pending.
+- **Next:** release this bounded fix and verify the optimizer warning and Bhisaj-Bal selection in the deployed IAB. Keep repository-wide validation, Underframe matched parity, global optimizer quality/latency, finisher-event scoring, local serving, and live-game accuracy open.
+
+## PREVIOUS CHECKPOINT — 2026-11-28 (Spring-Loaded Blade release reconciled)
 
 - **Disposition:** Spring-Loaded Blade's public rank data lists a Status Effect trigger, a rank-specific Range amount and duration, and a two-stack cap. The planner does not track timed Range stacks or whether increased reach changes the selected strike's target coverage. Its effect remains unscored and Auto Optimize excludes the mod.
 - **Change:** the mod card now gives a rank-specific explanation and direct Wiki link, including the selected amount, duration, and stack cap. A focused optimizer regression checks all six rank records and confirms a Spring-Loaded Blade-only search leaves the slot empty; scoring is unchanged.
