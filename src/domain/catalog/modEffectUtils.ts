@@ -22,6 +22,7 @@ export const CHILLING_CLAWS_MOD_PATH = "/Lotus/Upgrades/Mods/Sentinel/Kubrow/Bea
 export const SEPSIS_CLAWS_MOD_PATH = "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowToxicConversionMod";
 export const SHOCKING_CLAWS_MOD_PATH = "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/KubrowElectricConversionMod";
 export const BELL_RINGER_MOD_PATH = "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastKnockdownWeaponMod";
+export const MOTUS_IMPACT_MOD_PATH = "/Lotus/Upgrades/Mods/Sets/Raptor/RaptorModC";
 export const BLOODTHIRST_MOD_PATH = "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastDrainingBiteMod";
 export const VILE_DISCHARGE_MOD_PATH = "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveEmbolistAugmentMod";
 export const SENTIENT_INCISION_MOD_PATH = "/Lotus/Upgrades/Mods/Melee/Event/Nightwave/NightwaveVenatoAugmentMod";
@@ -326,11 +327,18 @@ export function getUnmodeledDamageEffectLines(
     const lines = (mod.unparsedStatsByRank?.[rank] ?? [])
         .filter((line) => mod.path !== BLOODTHIRST_MOD_PATH &&
             mod.path !== NAPALM_GRENADES_MOD_PATH &&
+            !(mod.path === MOTUS_IMPACT_MOD_PATH && /^Increase range of aerial melee attacks by \+[\d.]+m\.?$/i.test(line)) &&
             !(mod.path === SHIVERING_CONTAGION_MOD_PATH && /^On Cold Status Effect:/i.test(line)) &&
             !(mod.path === BHISAJ_BAL_MOD_PATH && /^Restore \d+ Health for every 3 Status effects\.?$/i.test(line)) &&
             !(supportedVolatileVariantSequence && mod.path === VOLATILE_VARIANT_MOD_PATH) &&
             !(truthFlameCycleScope && /^CURSE:/i.test(line)) &&
             DAMAGE_RELEVANT_UNPARSED_STAT.test(line));
+    if (mod.path === MOTUS_IMPACT_MOD_PATH) {
+        const rankText = (mod.unparsedStatsByRank?.[rank] ?? []).find((line) =>
+            /^Increase range of aerial melee attacks by \+[\d.]+m\.?$/i.test(line));
+        const rangeMeters = rankText?.match(/\+([\d.]+)m/i)?.[1];
+        lines.push(`Motus Impact R${rank} adds ${rangeMeters ? `+${rangeMeters}m` : "rank-scaled"} Melee Range to aerial attacks only. This is reach rather than damage; the planner has no aerial melee attack profile or target positions to determine whether added reach changes a hit, so the effect is unscored and Auto Optimize skips this mod. The Motus Set's separate chance to ignore knockdowns while airborne depends on equipped set pieces and is outside weapon damage scoring. Wiki: https://wiki.warframe.com/w/Motus_Impact`);
+    }
     if (mod.path === SHIVERING_CONTAGION_MOD_PATH) {
         const rankText = (mod.unparsedStatsByRank?.[rank] ?? []).find((line) =>
             /^On Cold Status Effect:\s*\d+% chance to spread that status to other enemies within 6m\.?$/i.test(line));
@@ -701,6 +709,9 @@ export function getUnmodeledDamageEffectSourceUrl(mod: {
     path?: string;
     unparsedStatsByRank?: string[][];
 }): string | undefined {
+    if (mod.path === MOTUS_IMPACT_MOD_PATH) {
+        return "https://wiki.warframe.com/w/Motus_Impact";
+    }
     if (mod.path === SHIVERING_CONTAGION_MOD_PATH) {
         return "https://wiki.warframe.com/w/Shivering_Contagion";
     }

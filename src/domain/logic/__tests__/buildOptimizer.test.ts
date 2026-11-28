@@ -4068,6 +4068,31 @@ describe("build optimizer scoring", () => {
         expect(result.slots).toEqual([null]);
     });
 
+    it("discloses rank-specific Motus Impact aerial reach and keeps it out of damage optimization", () => {
+        const melee = getWeaponCatalog().find((weapon) => weapon.name === "Broken War");
+        expect(melee).toBeDefined();
+        const motusImpact = getModsForWeapon(melee!).find((candidate) => candidate.name === "Motus Impact");
+        expect(motusImpact).toBeDefined();
+        expect(motusImpact!.path).toBe("/Lotus/Upgrades/Mods/Sets/Raptor/RaptorModC");
+        expect(motusImpact!.fusionLimit).toBe(3);
+        expect(getUnmodeledDamageEffectSourceUrl(motusImpact!)).toBe("https://wiki.warframe.com/w/Motus_Impact");
+
+        const rankRangeMeters = ["0.5", "1", "1.5", "2"];
+        for (let rank = 0; rank <= motusImpact!.fusionLimit; rank++) {
+            const range = rankRangeMeters[rank];
+            expect(motusImpact!.unparsedStatsByRank?.[rank]).toContain(
+                `Increase range of aerial melee attacks by +${range}m.`,
+            );
+            expect(getUnmodeledDamageEffectLines(motusImpact!, rank)).toEqual([
+                `Motus Impact R${rank} adds +${range}m Melee Range to aerial attacks only. This is reach rather than damage; the planner has no aerial melee attack profile or target positions to determine whether added reach changes a hit, so the effect is unscored and Auto Optimize skips this mod. The Motus Set's separate chance to ignore knockdowns while airborne depends on equipped set pieces and is outside weapon damage scoring. Wiki: https://wiki.warframe.com/w/Motus_Impact`,
+            ]);
+        }
+
+        const result = optimizeBuild(melee!, [motusImpact!], "burst", 1, { allowForma: false });
+        expect(result.capacityValid).toBe(true);
+        expect(result.slots).toEqual([null]);
+    });
+
     it("selects Magnetic Strike for a shielded Corpus target", () => {
         const claw = getWeaponCatalog().find((weapon) => weapon.name === "Chesa Claws");
         expect(claw).toBeDefined();
@@ -7082,7 +7107,7 @@ describe("build optimizer scoring", () => {
             let exhaustiveBest = debugScoreBuild(scoringWeapon, [], "burst", scenario.targetFaction, null, scenario.targetProfileOverride);
             let exhaustiveBestNames: string[] = [];
             const checkedPlacementKeys = new Set<string>();
-            const hasElementContribution = (effect: ModEffect | undefined) =>
+            const hasElementContribution = (effect: Partial<Pick<ModEffect, "heatBonus" | "coldBonus" | "electricityBonus" | "toxinBonus">> | undefined) =>
                 (effect?.heatBonus ?? 0) > 0 ||
                 (effect?.coldBonus ?? 0) > 0 ||
                 (effect?.electricityBonus ?? 0) > 0 ||
