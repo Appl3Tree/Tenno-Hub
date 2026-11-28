@@ -1,0 +1,15 @@
+{
+  "weaponName": "Braton Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Read-only Underframe Braton Prime list used in D3-OPT-UNDERFRAME-BRATON-COMMON-MODEL-001, captured in the in-app browser on 2026-11-28. This records the visible list; it does not claim a verified Auto Build convergence result.",
+  "underframeMods": [
+    { "name": "High Voltage", "rank": 3 },
+    { "name": "Infected Clip", "rank": 5 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Galvanized Chamber", "rank": 10 },
+    { "name": "Vile Acceleration", "rank": 5 },
+    { "name": "Galvanized Aptitude", "rank": 10 },
+    { "name": "Vital Sense", "rank": 5 },
+    { "name": "Radiated Reload", "rank": 3 }
+  ]
+}

@@ -14,6 +14,23 @@ The captured Underframe list—High Voltage R3, Infected Clip R5, Thermite Round
 
 This is not an objective-matched optimizer comparison: public Underframe source says default Auto Build searches mean DPS over seeded five-second simulations, while Tenno-Hub selected its build for Expected TTK. Underframe's private damage core also prevents independently reproducing its native score here. These figures compare one captured list under Tenno-Hub's calculator and are not evidence of general superiority, exact parity, global optimality, or live-game accuracy. A separate observed Perigale saved fixture was −20/60 capacity and is excluded as illegal.
 
+## D3-OPT-UNDERFRAME-BRATON-FIXED-WINDOW-REPLAY-001 — five-second common-model rescore (2026-11-28)
+
+To align the search horizon with Underframe's documented default five-second mean-DPS objective, the recorded Braton Prime list was rescored with Tenno-Hub's deterministic `[0,5s)` `windowDps` objective. The test target is Grineer / 2,000,000 Health / 0 Shields / 0 Overguard / 2,700 Armor, Realistic state, eight slots, rank-30 Catalyst, up to three Forma, and no Arcane or Exilus. The target survives the window, so the score is not capped by killing it early. This high-health fixture intentionally differs from the 83,818-Health Expected TTK comparison.
+
+The visible Underframe list is preserved in `scripts/fixtures/underframeBratonCurrentCapture.json`: High Voltage R3, Infected Clip R5, Thermite R3, Galvanized Chamber R10, Vile Acceleration R5, Galvanized Aptitude R10, Vital Sense R5, and Radiated Reload R3. Its list origin as a converged Auto Build winner was not verified. Tenno-Hub's full-pool search used 106 compatible catalog candidates (62 eligible for exact damage scoring), refined 261 candidates, and returned Malignant Force R3, Rime Rounds R3, Thermite Rounds R3, Primed Bane of Grineer R10, Heavy Caliber R10, Magnetic Capacity R3, Split Chamber R5, and Vile Acceleration R5. This build is legal at 60/60 capacity with three Forma and scores 34,033.3389 DPS / 170,166.6943 damage.
+
+The captured list is also legal with three Forma at 59/60 capacity; its score in the same Tenno-Hub model is 5,027.6906 DPS / 25,138.4530 damage. The optimizer result is 6.769 times that common-model score. A separate exact full-pool one-mod audit scored 226 legal additions, removals, and replacements around the Tenno-Hub result. None improved the score; replacing Heavy Caliber with Serration tied it. Three optimizer runs were deterministic at 34,033.3389 DPS and took 15.802–16.519 seconds (16.379-second median). The one-mod audit used one optimizer run and did not search Arcane, Exilus, ranks, Forma alternatives, or multi-mod neighborhoods.
+
+This improves the objective alignment over the Expected TTK replay by comparing the same five-second damage-rate objective in one common Tenno-Hub model. It does not compare Underframe's native private simulator score, verify that Underframe Auto Build produced the captured list, or establish broad optimizer superiority, global optimality, or gameplay accuracy. The current Tenno-Hub scoring method is deterministic mean-field, while Underframe's documented search averages seeded simulations; the score semantics therefore still differ.
+
+Reproduce the three-run score comparison and the separate one-mod audit with:
+
+```powershell
+.\node_modules\.bin\tsx.cmd scripts\auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=2700 --shields=0 --overguard=0 --state=realistic --slots=8 --forma=3 --runs=3 --baseline-file=scripts/fixtures/underframeBratonCurrentCapture.json --optimizer-only
+.\node_modules\.bin\tsx.cmd scripts\auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=2700 --shields=0 --overguard=0 --state=realistic --slots=8 --forma=3 --runs=1
+```
+
 ## D3-OPT-FULLPOOL-REPRESENTATIVE-BASELINES-001 — realistic and special-mechanic full-pool runs (2026-11-28)
 
 Commands were run serially on Windows x64, Node 22.16.0, with 28 logical CPUs. Both used the benchmark runner's Mod Builder candidate pool after expert-variant deduplication, realistic conditional state, Grineer faction presets, rank 30, Catalyst, up to three Forma, and no Arcane or Exilus optimization. Each case was repeated three times; all runs returned exactly the same score and mod/rank set. These are controlled local baselines, not comparisons against a code change.
