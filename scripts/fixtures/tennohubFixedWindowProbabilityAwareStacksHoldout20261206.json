@@ -1,0 +1,924 @@
+{
+  "assumptions": {
+    "seed": 20261206,
+    "randomGenerator": "Mulberry32; one uniform candidate selected per listed stratum, in listed order",
+    "faction": "Grineer",
+    "target": {
+      "health": 2000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "realistic",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "mainSlots": 8,
+    "catalyst": true,
+    "masteryRank": 30,
+    "formaLimit": 3,
+    "exilusOptimization": false,
+    "arcaneOptimization": false,
+    "neighborAudit": "exact legal one-mod add/remove/replacement from the optimizer baseline",
+    "optimizerRunsPerFixture": 1,
+    "distance": "Attack-specific falloff distance is set only for the Mausolon (Archwing) fixture (250m, within its Wiki-listed 300m maximum)."
+  },
+  "fixtures": [
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "Incarnon secondary",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "Incarnon explosive",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "explosive primary",
+      "weapon": "Tenet Envoy",
+      "attack": "Rocket Explosion",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "Archgun",
+      "weapon": "Corvas Prime",
+      "attack": "Charged Shot",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "companion weapon",
+      "weapon": "Helstrum",
+      "attack": "Explosion",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    }
+  ],
+  "results": [
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 60,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "capacity": {
+        "used": 59,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 30700.013425714093,
+      "damageInWindow": 153500.06712857046,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 591,
+      "exactLegalOneModNeighbors": 218,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 29473.09193865229,
+        "damageInWindow": 147365.45969326145,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Serration",
+          "incoming": "Amalgam Serration"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 13296.8
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 60,
+      "optimizerBuild": [
+        {
+          "name": "Primed Cleanse Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Hell's Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Primed Charged Shell",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Scattering Inferno",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        }
+      ],
+      "capacity": {
+        "used": 58,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 27512.18021457058,
+      "damageInWindow": 137560.9010728529,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 771,
+      "exactLegalOneModNeighbors": 345,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 26341.293423396477,
+        "damageInWindow": 131706.46711698239,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Shotgun Barrage",
+          "incoming": "Frail Momentum"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 11854.7
+    },
+    {
+      "category": "Incarnon secondary",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 63,
+      "optimizerBuild": [
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        }
+      ],
+      "capacity": {
+        "used": 60,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 55169.45985347789,
+      "damageInWindow": 275847.29926738946,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 646,
+      "exactLegalOneModNeighbors": 275,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 49179.51393610476,
+        "damageInWindow": 245897.56968052383,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Primed Expel Grineer",
+          "incoming": "Hornet Strike"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 11520.6
+    },
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selection": "fixed",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 61,
+      "optimizerBuild": [
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Hata-Satya",
+          "rank": 5
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "capacity": {
+        "used": 56,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 45554.46316220029,
+      "damageInWindow": 227772.31581100146,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 772,
+      "exactLegalOneModNeighbors": 396,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 45546.07187508278,
+        "damageInWindow": 227730.3593754139,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Wildfire",
+          "incoming": "Thermite Rounds"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 17362.8
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "True Steel",
+          "rank": 5
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Melee Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "capacity": {
+        "used": 56,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 5071.253346151693,
+      "damageInWindow": 25356.266730758467,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 725,
+      "exactLegalOneModNeighbors": 355,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 4946.695945949437,
+        "damageInWindow": 24733.479729747185,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Organ Shatter",
+          "incoming": "Amalgam Organ Shatter"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 11183.2
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 63,
+      "optimizerBuild": [
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        }
+      ],
+      "capacity": {
+        "used": 65,
+        "limit": 80,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 54832.37706897732,
+      "damageInWindow": 274161.8853448866,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 630,
+      "exactLegalOneModNeighbors": 420,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 54677.03047937968,
+        "damageInWindow": 273385.1523968984,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Scorch",
+          "incoming": "Primed Pistol Gambit"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 13123.4
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selection": "fixed",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 101,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        }
+      ],
+      "capacity": {
+        "used": 50,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 97782.76522026463,
+      "damageInWindow": 488913.8261013231,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 703,
+      "exactLegalOneModNeighbors": 381,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 94092.87915262692,
+        "damageInWindow": 470464.3957631346,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Serration",
+          "incoming": "Amalgam Serration"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 11327.1
+    },
+    {
+      "category": "Incarnon explosive",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selection": "fixed",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 61,
+      "optimizerBuild": [
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "capacity": {
+        "used": 60,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 11579.214420304323,
+      "damageInWindow": 57896.07210152161,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 568,
+      "exactLegalOneModNeighbors": 253,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 10807.0178307851,
+        "damageInWindow": 54035.0891539255,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Split Chamber",
+          "incoming": "Galvanized Chamber"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 17794.1
+    },
+    {
+      "category": "explosive primary",
+      "weapon": "Tenet Envoy",
+      "attack": "Rocket Explosion",
+      "selection": "seeded",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 61,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "capacity": {
+        "used": 62,
+        "limit": 80,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 40930.66751881386,
+      "damageInWindow": 204653.3375940693,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 838,
+      "exactLegalOneModNeighbors": 404,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 40265.69267461266,
+        "damageInWindow": 201328.4633730633,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Hellfire",
+          "incoming": "Thermite Rounds"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 12344
+    },
+    {
+      "category": "Archgun",
+      "weapon": "Corvas Prime",
+      "attack": "Charged Shot",
+      "selection": "seeded",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 38,
+      "eligibleFullPoolCandidates": 35,
+      "optimizerBuild": [
+        {
+          "name": "Primed Rubedo-Lined Barrel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Parallax Scope",
+          "rank": 3
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Hypothermic Shell",
+          "rank": 3
+        },
+        {
+          "name": "Primed Combustion Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Hollowed Bullets",
+          "rank": 3
+        },
+        {
+          "name": "Automatic Trigger",
+          "rank": 5
+        }
+      ],
+      "capacity": {
+        "used": 56,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 126532.72892904576,
+      "damageInWindow": 632663.6446452287,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 496,
+      "exactLegalOneModNeighbors": 182,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 124506.54629270057,
+        "damageInWindow": 622532.7314635029,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Primed Venomous Clip",
+          "incoming": "Contamination Casing"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 6789.2
+    },
+    {
+      "category": "companion weapon",
+      "weapon": "Helstrum",
+      "attack": "Explosion",
+      "selection": "seeded",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 103,
+      "eligibleFullPoolCandidates": 60,
+      "optimizerBuild": [
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        }
+      ],
+      "capacity": {
+        "used": 59,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 277.19688664419425,
+      "damageInWindow": 1385.9844332209714,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 623,
+      "exactLegalOneModNeighbors": 306,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 276.78778650604414,
+        "damageInWindow": 1383.9389325302207,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Hammer Shot",
+          "incoming": "Rifle Aptitude"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 11321.4
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "selection": "seeded",
+      "attackDistanceMeters": null,
+      "listedMaximumRangeMeters": null,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "True Steel",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Voltaic Strike",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "capacity": {
+        "used": 59,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "damagePerSecond": 36624.4364170456,
+      "damageInWindow": 183122.182085228,
+      "timeToKillSeconds": null,
+      "optimizerCandidatesEvaluated": 676,
+      "exactLegalOneModNeighbors": 324,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 35644.606304703666,
+        "damageInWindow": 178223.03152351832,
+        "timeToKillSeconds": null,
+        "arcane": null,
+        "change": {
+          "kind": "replace",
+          "outgoing": "Organ Shatter",
+          "incoming": "Amalgam Organ Shatter"
+        }
+      },
+      "improvement": false,
+      "elapsedMs": 11075.5
+    }
+  ]
+}

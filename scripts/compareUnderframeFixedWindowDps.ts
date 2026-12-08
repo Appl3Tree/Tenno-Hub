@@ -14,9 +14,12 @@ import {
     countPolarityChanges,
     effectiveDrain,
     fitsWithinCapacity,
+    totalModCapacity,
     type CapacityConfig,
 } from "../src/domain/logic/capacityCalc";
 import { calculateBuild, type ConditionalState } from "../src/domain/logic/damageCalc";
+import { EXTERNAL_STATUS_TYPE_OPTIONS, normalizeExternalStatusTypes } from "../src/domain/logic/uniqueStatusRules";
+import { STATUS_DAMAGE_TYPES, type StatusDamageType } from "../src/domain/logic/damageRuleset";
 
 interface ModRequest {
     name: string;
@@ -26,6 +29,7 @@ interface ModRequest {
 interface Fixture {
     weaponName: string;
     attackName?: string;
+    captureContext?: string;
     /** Run only when explicitly selected because its native readout used a non-default target/state. */
     readoutOnly?: boolean;
     distanceMeters?: number;
@@ -76,6 +80,43 @@ const FIXTURES: Fixture[] = [
             { name: "Lethal Torrent", rank: 5 },
             { name: "Frostbite", rank: 3 },
         ],
+    },
+    {
+        weaponName: "Lex Prime",
+        attackName: "Normal Attack",
+        readoutOnly: true,
+        underframeObservedCapacityAfterAutoPolarize: "0/60; 3 Forma",
+        underframeMods: [
+            { name: "Jolt", rank: 3 },
+            { name: "Ice Storm", rank: 3 },
+            { name: "Primed Heated Charge", rank: 10 },
+            { name: "Galvanized Diffusion", rank: 10 },
+            { name: "Galvanized Shot", rank: 10 },
+            { name: "Primed Expel Grineer", rank: 10 },
+            { name: "Semi-Pistol Cannonade", rank: 5 },
+            { name: "Frostbite", rank: 3 },
+        ],
+        underframeNativeTargetPools: {
+            faction: "Grineer",
+            health: 2_100_000_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+        },
+        underframeNativeReadout: {
+            capturedAt: "2026-11-28",
+            diagnostic: "Jolt R3 replaces Pistol Pestilence R3 to remove Viral while retaining +60% elemental damage and +60% Status Chance; total listed damage and Status Chance are unchanged, while the combined element changes to Magnetic.",
+            conditionals: { "Galvanized Diffusion": "4/4", "Galvanized Shot": "3/3" },
+            accurateAmmo: true,
+            headshots: false,
+            arcanesEnabled: false,
+            luckAveraged: {
+                dps: 127_882,
+                rawAverageDamagePerShot: 41_661,
+                dotAverageDamagePerShot: 16_661,
+                targetArmor: 0,
+            },
+        },
     },
     {
         weaponName: "Broken War",
@@ -143,8 +184,23 @@ function numericOption(name: string, fallback: number): number {
 }
 
 const requestedWeapon = process.argv.find((arg) => arg.startsWith("--weapon="))?.slice(9)?.trim().toLowerCase();
+const requestedFixtureFile = process.argv.find((arg) => arg.startsWith("--fixture-file="))?.slice("--fixture-file=".length);
+const requestedFixture = requestedFixtureFile
+    ? JSON.parse(await readFile(requestedFixtureFile, "utf8")) as Fixture
+    : null;
+const contextWeaponName = (requestedWeapon ?? requestedFixture?.weaponName.trim().toLowerCase()) ?? "";
 const TARGET_FACTION = stringOption("faction", "Grineer");
-const defaultHealth = requestedWeapon === "braton prime" ? 2_000_000 : 100_000;
+const requestedTargetImmuneStatusTypes = stringOption("immune-statuses", "")
+    .split(",")
+    .map((status) => status.trim().toLowerCase())
+    .filter(Boolean);
+const invalidTargetImmuneStatusTypes = requestedTargetImmuneStatusTypes.filter((status) =>
+    !STATUS_DAMAGE_TYPES.includes(status as StatusDamageType),
+);
+if (invalidTargetImmuneStatusTypes.length > 0) {
+    throw new Error(`Unsupported --immune-statuses value(s): ${invalidTargetImmuneStatusTypes.join(", ")}`);
+}
+const defaultHealth = contextWeaponName === "braton prime" ? 2_000_000 : 100_000;
 const TARGET = {
     description: `${TARGET_FACTION} custom target: ${numericOption("health", defaultHealth).toLocaleString()} Health / ${numericOption("armor", 3_000).toLocaleString()} Armor`,
     health: numericOption("health", defaultHealth),
@@ -152,31 +208,57 @@ const TARGET = {
     overguard: numericOption("overguard", 0),
     armor: numericOption("armor", 3_000),
     toxinBypassesShields: true,
+    ...(requestedTargetImmuneStatusTypes.length > 0
+        ? { statusImmuneTypes: new Set(requestedTargetImmuneStatusTypes as StatusDamageType[]) }
+        : {}),
 };
-const defaultConditionalState = requestedWeapon === "braton prime" ? "custom" : "realistic";
+const defaultConditionalState = contextWeaponName === "braton prime" ? "custom" : "realistic";
 const conditionalStateMode = stringOption("state", defaultConditionalState);
 const conditionalStateModes: readonly ConditionalState["mode"][] = ["initial", "realistic", "fullyStacked", "custom"];
 if (!conditionalStateModes.includes(conditionalStateMode as ConditionalState["mode"])) {
     throw new Error(`Unsupported --state=${conditionalStateMode}; choose initial, realistic, fullyStacked, or custom.`);
 }
-const defaultExternalStacks = requestedWeapon === "braton prime" ? 5 : 0;
+const defaultExternalStacks = contextWeaponName === "braton prime" ? 5 : 0;
 const requestedExternalStacks = numericOption("stacks", defaultExternalStacks);
 if (!Number.isInteger(requestedExternalStacks) || requestedExternalStacks < 0) {
     throw new Error("--stacks must be a non-negative integer");
 }
+const rawExternalStatusTypes = stringOption("external-statuses", "")
+    .split(",")
+    .map((status) => status.trim().toLowerCase())
+    .filter(Boolean);
+const validExternalStatusTypes = new Set(EXTERNAL_STATUS_TYPE_OPTIONS.map(({ type }) => type));
+const invalidExternalStatusTypes = rawExternalStatusTypes.filter((status) =>
+    !validExternalStatusTypes.has(status as typeof EXTERNAL_STATUS_TYPE_OPTIONS[number]["type"]),
+);
+if (invalidExternalStatusTypes.length > 0) {
+    throw new Error(`Unsupported --external-statuses value(s): ${invalidExternalStatusTypes.join(", ")}`);
+}
+const externalStatusTypes = normalizeExternalStatusTypes(rawExternalStatusTypes);
 const CONDITIONAL_STATE: ConditionalState = {
     mode: conditionalStateMode as ConditionalState["mode"],
     ...(conditionalStateMode === "custom" ? { externalStacks: requestedExternalStacks } : {}),
+    ...(externalStatusTypes.length > 0 ? { externalStatusTypes } : {}),
 };
 const MAX_FORMA = 3;
-const CAPACITY_CONFIG: CapacityConfig = {
-    weaponRank: 30,
-    hasCatalyst: true,
-    masteryRank: 30,
-    canOverLevel: false,
-};
+function getCapacityConfig(weapon: WeaponEntry): CapacityConfig {
+    return {
+        weaponRank: weapon.canOverLevel ? 40 : 30,
+        hasCatalyst: true,
+        masteryRank: 30,
+        canOverLevel: weapon.canOverLevel,
+    };
+}
 const requestedRuns = Number(process.argv.find((arg) => arg.startsWith("--runs="))?.slice(7) ?? 3);
 const RUNS = Number.isInteger(requestedRuns) && requestedRuns > 0 ? requestedRuns : 3;
+const SKIP_OPTIMIZER = process.argv.includes("--skip-optimizer");
+const DIAGNOSTIC_STATUS_TICK_INHERITANCE = process.argv.includes("--diagnostic-status-tick-inheritance");
+const DIAGNOSTIC_STATUS_PROC_TIME_INHERITANCE = process.argv.includes("--diagnostic-status-proc-time-inheritance");
+const DIAGNOSTIC_HARD_WINDOW_STOP = process.argv.includes("--diagnostic-hard-window-stop");
+const DIAGNOSTIC_SINGLE_ATTACK = process.argv.includes("--diagnostic-single-attack");
+if (DIAGNOSTIC_STATUS_TICK_INHERITANCE && DIAGNOSTIC_STATUS_PROC_TIME_INHERITANCE) {
+    throw new Error("Choose one status-inheritance diagnostic at a time");
+}
 const requestedDistanceValue = process.argv.find((arg) => arg.startsWith("--distance="))?.slice(11);
 const requestedDistanceMeters = requestedDistanceValue === undefined ? undefined : Number(requestedDistanceValue);
 if (requestedDistanceMeters !== undefined && (!Number.isFinite(requestedDistanceMeters) || requestedDistanceMeters < 0)) {
@@ -196,9 +278,13 @@ function getWeapon(name: string, attackName = "Normal Attack") {
 }
 
 const fixturesToRun = requestedWeapon
-    ? FIXTURES.filter((fixture) => getWeaponDisplayName(getWeapon(fixture.weaponName, fixture.attackName).weapon)
+    ? requestedFixture
+        ? [requestedFixture]
+        : FIXTURES.filter((fixture) => getWeaponDisplayName(getWeapon(fixture.weaponName, fixture.attackName).weapon)
         .toLowerCase() === requestedWeapon || fixture.weaponName.toLowerCase() === requestedWeapon)
-    : FIXTURES.filter((fixture) => !fixture.readoutOnly);
+    : requestedFixture
+        ? [requestedFixture]
+        : FIXTURES.filter((fixture) => !fixture.readoutOnly);
 if (requestedWeapon && fixturesToRun.length === 0) throw new Error(`No captured fixture matches --weapon=${requestedWeapon}`);
 
 function getMod(name: string, rank: number, compatibleMods: ReturnType<typeof getModsForWeapon>) {
@@ -218,12 +304,13 @@ function evaluateFixedBuild(
 ) {
     const mods = fixture.underframeMods.map(({ name, rank }) => getMod(name, rank, compatibleMods));
     const ranks = fixture.underframeMods.map(({ rank }) => rank);
-    const assignment = assignModsToSlots(mods, ranks, weapon.polarities, weapon.baseSlotCount, true);
+    const capacityConfig = getCapacityConfig(weapon);
+    const assignment = assignModsToSlots(mods, ranks, weapon.polarities, weapon.baseSlotCount, true, MAX_FORMA);
     const polarityPlan = minimizePolaritiesByCapacity(
         weapon.polarities,
         assignment.slotMods,
         assignment.slotRanks,
-        CAPACITY_CONFIG,
+        capacityConfig,
         [],
         undefined,
         MAX_FORMA,
@@ -235,7 +322,7 @@ function evaluateFixedBuild(
     const uniqueNames = mods.map((mod) => (mod.uniqueName ?? mod.name).toLowerCase());
     const incompatibilityGroups = mods.map((mod) => mod.incompatibilityGroup).filter((group): group is string => !!group);
     const legal = fitsWithinCapacity(
-        CAPACITY_CONFIG,
+        capacityConfig,
         polarityPlan.mainPolarities,
         assignment.slotMods,
         assignment.slotRanks,
@@ -246,13 +333,34 @@ function evaluateFixedBuild(
     const effects = assignment.slotMods.map((mod, index) => mod
         ? mod.effectsByRank[assignment.slotRanks[index] ?? mod.fusionLimit] ?? mod.effect
         : null);
+    const diagnosticOptions = DIAGNOSTIC_STATUS_TICK_INHERITANCE || DIAGNOSTIC_STATUS_PROC_TIME_INHERITANCE ||
+        DIAGNOSTIC_HARD_WINDOW_STOP
+        ? {
+            statusTicksInheritDirectDamagePerStatusBonus: DIAGNOSTIC_STATUS_TICK_INHERITANCE,
+            statusProcsInheritDirectDamagePerStatusBonusAtApplication: DIAGNOSTIC_STATUS_PROC_TIME_INHERITANCE,
+            includeStrictWindowBreakdown: DIAGNOSTIC_HARD_WINDOW_STOP,
+        }
+        : undefined;
     const evaluation = debugEvaluateFixedWindowDps(
         weapon,
         effects,
         TARGET_FACTION,
         TARGET,
         conditionalState,
+        undefined,
+        diagnosticOptions,
     );
+    const singleAttackEvaluation = DIAGNOSTIC_SINGLE_ATTACK
+        ? debugEvaluateFixedWindowDps(
+            weapon,
+            effects,
+            TARGET_FACTION,
+            TARGET,
+            conditionalState,
+            undefined,
+            { ...(diagnosticOptions ?? {}), includeStrictWindowBreakdown: true, attackCountLimit: 1 },
+        )
+        : null;
     const statPass = calculateBuild(weapon, effects, TARGET_FACTION, {
         conditionalState,
         targetStatusState: "initial",
@@ -266,6 +374,18 @@ function evaluateFixedBuild(
         timeToKillSeconds: evaluation.timeToKillSeconds,
         attacks: evaluation.encounter?.attacks ?? null,
         statusDamage: evaluation.encounter?.statusDamageByPool.health ?? 0,
+        directDamageByPool: evaluation.encounter?.directDamageByPool ?? null,
+        statusDamageByPool: evaluation.encounter?.statusDamageByPool ?? null,
+        strictWindowBreakdown: evaluation.strictWindowBreakdown ?? null,
+        ...(DIAGNOSTIC_SINGLE_ATTACK ? { singleAttack: singleAttackEvaluation?.encounter ? {
+            attacks: singleAttackEvaluation.encounter.attacks,
+            totalDamage: singleAttackEvaluation.encounter.totalDamage,
+            directDamageByPool: singleAttackEvaluation.encounter.directDamageByPool,
+            statusDamageByPool: singleAttackEvaluation.encounter.statusDamageByPool,
+            statusApplicationsByType: singleAttackEvaluation.encounter.statusApplicationsByType,
+            strictWindowBreakdown: singleAttackEvaluation.strictWindowBreakdown ?? null,
+            note: "Audit-only: one modeled attack at the normal first-attack time, with its complete scheduled damage tails; not an optimizer score.",
+        } : null } : {}),
     };
     return {
         mods: fixture.underframeMods.map(({ name, rank }) => `${name} R${rank}`),
@@ -282,6 +402,9 @@ function evaluateFixedBuild(
             directDamageByTypeBeforeDefense: statPass.damageBreakdownBeforePerStatus,
             averageDirectDamagePerAttack: statPass.averageShotDamage,
             averageDotDamagePerAttack: dotDamagePerAttack,
+            dotDamagePerAttackByType: statPass.dotDamagePerShotByType,
+            dotTickDamagePerProcByType: statPass.dotTickDamagePerProcByType,
+            procChanceByType: statPass.procChanceByType,
             averageProcsPerAttack: statPass.averageProcsPerShot,
             fireRate: statPass.fireRate,
             magazineSize: statPass.magazineSize,
@@ -291,7 +414,7 @@ function evaluateFixedBuild(
         tennoHubModeledCapacity: {
             legal,
             used: usedCapacity,
-            limit: 60,
+            limit: totalModCapacity(capacityConfig),
             formaCount,
         },
         score,
@@ -319,7 +442,8 @@ function runFixture(fixture: Fixture) {
         distanceMeters > (weapon.selectedAttackMaximumRangeMeters ?? 0);
     const compatibleMods = filterBuilderExpertVariants(getModsForWeapon(weapon));
     const fixedBuild = evaluateFixedBuild(weapon, fixture, compatibleMods, conditionalState);
-    const optimizerRuns = modelPredictsOutOfRangeMiss ? [] : Array.from({ length: RUNS }, () => {
+    const capacityConfig = getCapacityConfig(weapon);
+    const optimizerRuns = modelPredictsOutOfRangeMiss || SKIP_OPTIMIZER ? [] : Array.from({ length: RUNS }, () => {
         const startedAt = performance.now();
         const result = optimizeBuild(weapon, compatibleMods, "windowDps", weapon.baseSlotCount, {
             targetFaction: TARGET_FACTION,
@@ -329,7 +453,7 @@ function runFixture(fixture: Fixture) {
             allowCatalyst: true,
             allowForma: true,
             maxFormaCount: MAX_FORMA,
-            capacityConfig: CAPACITY_CONFIG,
+            capacityConfig,
             slotPolarities: weapon.polarities,
             defaultSlotPolarities: weapon.polarities,
             optimizeArcane: false,
@@ -350,7 +474,7 @@ function runFixture(fixture: Fixture) {
             capacity: {
                 legal,
                 used: usedCapacity,
-                limit: 60,
+                limit: totalModCapacity(capacityConfig),
                 formaCount,
             },
             score: {
@@ -372,6 +496,7 @@ function runFixture(fixture: Fixture) {
         weapon: getWeaponDisplayName(weapon),
         category: weapon.category,
         attack: attack.name,
+        captureContext: fixture.captureContext ?? null,
         distanceModel: {
             distanceMeters: distanceMeters ?? null,
             source: requestedDistanceMeters !== undefined
@@ -421,19 +546,45 @@ function runFixture(fixture: Fixture) {
 
 console.log(JSON.stringify({
     method: {
-        objective: `deterministic applied single-target damage divided by ${FIXED_WINDOW_DPS_SECONDS}s`,
-        scoringWindow: `[0, ${FIXED_WINDOW_DPS_SECONDS}s)`,
+        objective: `production optimizer score: deterministic single-target damage events resolved before ${FIXED_WINDOW_DPS_SECONDS}s, divided by ${FIXED_WINDOW_DPS_SECONDS}s`,
+        attackWindow: `[0, ${FIXED_WINDOW_DPS_SECONDS}s); status and attached-damage events at or after the cutoff are excluded`,
+        capturedBuildAudit: "The capturedUnderframeBuild score retains its full-tail audit result; strictWindowBreakdown reports the production optimizer's hard-window score when requested.",
         targetFaction: TARGET_FACTION,
-        target: TARGET,
+        target: { ...TARGET, statusImmuneTypes: requestedTargetImmuneStatusTypes },
+        diagnosticTargetStatusImmuneTypes: requestedTargetImmuneStatusTypes,
+        diagnosticTargetStatusImmunityScope: requestedTargetImmuneStatusTypes.length > 0
+            ? "Diagnostic target override only: listed status effects are suppressed for this comparison; any other damage from the same source remains modeled. This does not change production scoring."
+            : "No diagnostic status immunities; use the production target status rules.",
         conditionalState: {
             mode: CONDITIONAL_STATE.mode,
             externalStacks: CONDITIONAL_STATE.mode === "custom" ? CONDITIONAL_STATE.externalStacks ?? 0 : null,
+            externalStatusTypes: CONDITIONAL_STATE.externalStatusTypes ?? [],
         },
+        externalStatusSnapshotScope: externalStatusTypes.length > 0
+            ? "The listed external status types are assumed present throughout the scored encounter for status-count effects; the harness does not model their stack amounts, ages, expiration, or external damage history. This input affects the captured-list score and any optimizer run."
+            : "No external status types are seeded on the target.",
         distanceOverrideMeters: requestedDistanceMeters ?? null,
         distanceBehavior: "CLI --distance overrides a captured fixture distance and is applied to target-distance conditions and selected-attack falloff/range. A selected attack with a source-backed falloff or range limit cannot be scored without an explicit distance; an out-of-range hard miss is reported and its optimizer run is skipped.",
         constraints: "Eight normal slots, max-rank mods, Catalyst, up to three Forma, no Exilus or Arcanes.",
         modelBoundary: "All scored captured and optimized lists use Tenno-Hub's same deterministic finite encounter engine. It clips overkill and damage after the single target dies and does not reset the target. Event-triggered stack history and expiry are not simulated: Fully Stacked starts each trigger at its maximum, nonzero Custom starts at the entered maintained stack count for the entire score, and other states do not assume prior trigger stacks. It excludes neighboring targets and melee stance/combo history. The optimizer is skipped when an explicit distance exceeds a selected profile's source-backed hard-hit cap. This is not Underframe's seeded stochastic simulator or live-game validation.",
-        optimizerRunsPerFixture: RUNS,
+        optimizerRunsPerFixture: SKIP_OPTIMIZER ? 0 : RUNS,
+        skipOptimizerRequested: SKIP_OPTIMIZER,
+        diagnosticStatusTickInheritance: DIAGNOSTIC_STATUS_TICK_INHERITANCE,
+        diagnosticStatusTickInheritanceScope: DIAGNOSTIC_STATUS_TICK_INHERITANCE
+            ? "Diagnostic only: non-Blast status ticks inherit the active direct-per-status multiplier at tick time; the optimizer is not run with this alternate model."
+            : "Off; uses the production scoring path.",
+        diagnosticStatusProcTimeInheritance: DIAGNOSTIC_STATUS_PROC_TIME_INHERITANCE,
+        diagnosticStatusProcTimeInheritanceScope: DIAGNOSTIC_STATUS_PROC_TIME_INHERITANCE
+            ? "Diagnostic only: DoT applications snapshot the pre-attack direct-per-status multiplier; statuses applied by that attack do not boost those applications, and within-multishot status history is not resolved. The optimizer is not run with this alternate model."
+            : "Off; uses the production scoring path.",
+        diagnosticHardWindowStop: DIAGNOSTIC_HARD_WINDOW_STOP,
+        diagnosticHardWindowStopScope: DIAGNOSTIC_HARD_WINDOW_STOP
+            ? "Audit only: reruns the captured list and reports damage only through the five-second cutoff; the production optimizer now uses this hard window."
+            : "Off; use --diagnostic-hard-window-stop to report the production hard-window score beside the captured-list full-tail audit.",
+        diagnosticSingleAttack: DIAGNOSTIC_SINGLE_ATTACK,
+        diagnosticSingleAttackScope: DIAGNOSTIC_SINGLE_ATTACK
+            ? "Audit only: limits a duplicate scoring pass to one modeled attack, then reports direct/status pools through the full tail and strict five-second window. This does not change optimizer or production scoring."
+            : "Off; the captured-list score uses the normal repeated-attack window.",
         selectedFixtureFilter: requestedWeapon ?? null,
     },
     fixtures: fixturesToRun.map(runFixture),

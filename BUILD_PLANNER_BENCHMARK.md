@@ -1,3 +1,1688 @@
+## D14-OWNED-ONLY-POLARITY-SLOT-INVARIANCE-20261207 — Afentis slot-move regression
+
+Two supplied Afentis / Radial Attack Owned Only exports had identical mods, ranks, and polarity counts, but moved the same two Madurai and one Naramon polarities among unlocked slots. The optimizer reproduced a score change from **8,257.79** to **3,806.71**; with a reduced candidate pool it changed from **8,257.79** to **6,981.99**. That exposed physical slot ordering in the unlocked-slot candidate search.
+
+Unlocked-slot search now canonicalizes order-independent mod permutations and checks capacity against the available polarity multiset, so moving those polarities between unlocked slots cannot change the legal candidate set. Elemental mod ordering remains significant, and locked-slot search remains placement-aware. The `buildOptimizer.test.ts` regression covers both layouts and asserts the same selected build and score.
+
+The one-worker full suite passes **62/62 files and 1,138/1,138 tests** in **5,768.81s**. Test-only canonicalization reduced two expensive exact-oracle runtimes without dropping candidate sets, owned ranks, or elemental ordering. TypeScript, focused ESLint, `git diff --check`, and the 994-module production build pass. IAB's port-80 page reports build `2bf6faea` while the workspace HEAD is `0a3a56d4`; with a limited seven-mod Owned Only setup, that stale page changed from **14,086 Burst DPS** to **10,390** after the polarity move. The page's test inventory/build was reset. The current-source Vite server on port 81 timed out from IAB, so visual verification of the fixed bundle remains open. This fix addresses the supplied permutation regression; bounded-search audits do not establish global optimality or Underframe superiority.
+
+## D13-MAGNETIC-POOL-BREAK-HISTORY-20261207 — branch-coupled pool-break Electricity streams
+
+The encounter scorer now retains each active Magnetic-break Electricity stream on the bounded direct-hit pool histories that caused it. Prior scoring reduced break probability to a global event weight, then applied expected damage across unrelated pool states; a later Shield/Overguard break could also lose its separate start time. The corrected transition associates each break time with only branches that crossed that pool, permits separate stream times per source pool, and resolves Overguard-break pulses against the active pool in each matching history. The bounded pool-state contract remains 16 histories / 512 transitions per event; the distribution still collapses to conditional means when unsupported or over budget.
+
+Two synthetic exact-history oracles validate the transition. A Shield-break split receives the sourced ticks only on its breaking history. A second oracle preserves two distinct Shield-break cohorts at different times and Magnetic stack counts and matches **37.5** expected damage with **1.25** Electricity applications. The calculation remains bounded and does not make all proc stacks, ordinary status ticks, and target-death histories jointly stochastic.
+
+The event correlation changes actual optimizer choices. Kuva Ogris / Rocket Explosion on mixed Corpus pools selects Hammer Shot at **261,756.27** strict `[0,5s)` DPS and has no improving exact one-mod neighbor across **427** legal moves. Laetum on the same pool target has Expected TTK **4.1053s**, selects Jolt, and has no improving neighbor across **275** moves. The refreshed 12-profile seed `20261208` audits found zero improvements across **3,630** legal Expected TTK neighbors and **3,825** strict-window neighbors. Three fixed-window winners reached the 600,000 DPS cap, so this is bounded local stability, not a global optimum or quality guarantee.
+
+Current-source same-model saved-list replays on the Fully Stacked Corpus mixed-pool target score Lex Prime at **268,037.71** DPS for the saved list versus **931,315.16** for the Tenno-Hub candidate, and Cedo at **127,936.75** versus **452,427.47**. Both sides are legal within the shared three-Forma limit. These are same-model build-choice comparisons, not Underframe parity/superiority results; the latest candidate has not been replayed in Underframe. Previous native/local Lex rankings remain unresolved.
+
+Focused tests and aggregate validation must be rerun after this change. Current-source browser Worker latency and IAB/native replay remain open. Detailed weapon mechanics remain paused.
+
+Fixtures: `scripts/fixtures/tennohubExpectedTtkMagneticBreakBranchingMixedDefense20261207.json`, `scripts/fixtures/tennohubFixedWindowMagneticBreakBranchingMixedDefense20261207.json`, `scripts/fixtures/tennohubLexPrimeMagneticBreakBranchingLocalReplay20261207.json`, and `scripts/fixtures/tennohubCedoMagneticBreakBranchingLocalReplay20261207.json`.
+
+Reproduce the neighborhood audits and local replays with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkCorpus.ts --seed=20261208 --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkMagneticBreakBranchingMixedDefense20261207.json
+npx tsx scripts/auditFixedWindowDpsCorpus.ts --seed=20261208 --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --runs=1 --output=scripts/fixtures/tennohubFixedWindowMagneticBreakBranchingMixedDefense20261207.json
+npx tsx scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=fullyStacked
+npx tsx scripts/compareUnderframeFixedWindowDps.ts --weapon=Cedo --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=fullyStacked
+```
+
+The paired optimizer corrections are protected in `buildOptimizer.test.ts`; the event-history oracles are in `targetDamage.test.ts`.
+
+## D12-CURRENT-SOURCE-MIXED-DEFENSE-HOLDOUTS-20261206 — Expected TTK audit, saved-build replay, and final suite
+
+The final shared-math checkpoint completed a seeded Expected TTK neighborhood audit and a current-source local replay of a saved Underframe build. Weapon-specific mechanics remain paused.
+
+Seed `20261208` tested 12 fixed and seeded profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each profile used eight slots, Catalyst, MR30, up to three Forma, and no Exilus or Arcane optimization. Exact scoring found **zero improving legal one-mod neighbors across 3,630 moves**. Optimizer calls totaled **513,745ms**, with Soma Prime the maximum at **200,579ms**; corpus wall time was **752,816ms**. The profile results are bounded local-neighborhood evidence and do not prove global optimality.
+
+For a shared-model build-choice check, the saved 2026-12-03 Lex Prime Underframe Auto Build list was re-scored alongside a fresh current optimizer candidate on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Fully Stacked. Tenno-Hub scored the saved list at **265,399.68 strict-window DPS** and its current candidate at **761,293.06** (**+186.85%**). Both are legal within the same three-Forma cap (saved list 60/60; candidate 58/60). The Underframe saved-list native readout is **323,266 5-second Luck Averaged DPS**, while the new candidate has not been replayed natively. The local strict-window result and native Luck Averaged result use different evaluators, so this is not objective-matched Underframe superiority or parity evidence. Fixture: `scripts/fixtures/tennohubLexPrimeCurrentSourceUnderframeLocalReplay20261206.json`.
+
+A second saved-build replay used Cedo on the same Corpus mixed-pool setup. The captured list scores **127,936.75 strict-window DPS** locally; the current optimizer candidate scores **452,008.76** (**+253.31%**). Both are legal within the same three-Forma cap (saved list 60/60; candidate 57/60). This remains a shared-model build-choice result, not a native comparison or a claim that Underframe's evaluator would rank the candidate higher. Fixture: `scripts/fixtures/tennohubCedoCurrentSourceUnderframeLocalReplay20261206.json`.
+
+The final-source repository suite passes **62/62 files and 1,135/1,135 tests** in **7,019s** with `npx vitest run --configLoader runner --no-cache --reporter=dot --maxWorkers=2`. `npx tsc -b`, focused ESLint, `git diff --check`, and the production build pass. Rank-limited exact-oracle enumeration canonicalizes only order-independent, non-element mod permutations while keeping each candidate set, owned rank, and elemental ordering; this test-only change reduces duplicate permutations without changing optimizer behavior.
+
+Fixtures: `scripts/fixtures/tennohubExpectedTtkCurrentSourceMixedDefenseHoldout20261206.json`, `scripts/fixtures/tennohubLexPrimeCurrentSourceUnderframeLocalReplay20261206.json`, and `scripts/fixtures/tennohubCedoCurrentSourceUnderframeLocalReplay20261206.json`. The seeded audit can be reproduced with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkCorpus.ts --seed=20261208 --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkCurrentSourceMixedDefenseHoldout20261206.json
+```
+
+Status-proc count/tick history and target-death history remain mean-field rather than jointly branched with defense pools. The 16-state direct-pool bound can still collapse to a conditional mean. Current-source Underframe native replay and browser Worker latency remain open because IAB returned `browsers: []`; no other browser was used. The prior Lex native/local ranking reversal remains unresolved.
+
+## D11-SHARED-FIXED-WINDOW-BEAM-CLOSEOUT-20261206 — wider proxy beam and reachable exact refinement
+
+Two shared fixed-window search changes were validated. The fixed-window beam now uses width 512, 128 states per filled count, and 48 states per effect theme (up from 256 / 64 / 24). Separately, a pass-boundary condition could stop a search after its last proxy pass without advancing to the exact legal one-mod closeout. The loop now reaches up to four exact neighborhood passes and repeats after an improving move.
+
+The closeout defect was reproduced on Kuva Ogris / Rocket Explosion against Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor. The 512-state search before the closeout fix returned 239,857 DPS. The corrected search returns 266,381.767 DPS with a legal eight-mod build. An independent full-pool audit found no improving one-mod move across 434 legal neighbors; its best neighbor was 263,726.497 DPS. Regression: `fixed-window DPS objective > runs the exact fixed-window closeout after mixed-pool proxy convergence`.
+
+The same-seed 12-profile mixed-defense holdout compared the current 512-state search with the previous 256-state run:
+
+| Weapon | 256-state score | 512-state score | Change |
+| --- | ---: | ---: | ---: |
+| Braton Prime | 215,702.3 | 270,144.8 | +25.24% |
+| Cedo | 255,779.1 | 255,779.1 | 0.00% |
+| Laetum | 415,191.5 | 452,698.7 | +9.03% |
+| Soma Prime | 337,953.3 | 337,953.3 | 0.00% |
+| Broken War | 30,247.2 | 30,247.2 | 0.00% |
+| Kuva Nukor | 558,441.3 | 558,441.3 | 0.00% |
+| Nataruk | 301,379.0 | 301,379.0 | 0.00% |
+| Torid | 53,335.7 | 53,306.8 | −0.05% |
+| Acceltra Prime | 549,047.8 | 549,047.8 | 0.00% |
+| Mausolon (Archwing) | 600,000.0 | 600,000.0 | 0.00% |
+| Helstrum | 1,457.9 | 1,457.9 | 0.00% |
+| Arca Titron | 289,859.1 | 289,859.1 | 0.00% |
+
+The average per-profile change is +2.85%; mean local optimizer time is 1.32× the previous run. The exact one-mod audit found zero improvements in 3,679 legal neighbors. A same-seed pair sample found zero improvements across 3,072 legal 2-out/2-in builds from 5,846 examined raw proposals. Both are bounded local checks, not exhaustive optimality or Underframe superiority evidence. Timings are local Node, not browser Worker latency.
+
+Fixtures: `scripts/fixtures/tennohubFixedWindowPoolHistoriesMixedDefenseWideBeamCloseoutHoldout20261206.json` and `scripts/fixtures/tennohubFixedWindowPoolHistoriesMixedDefenseWideBeamCloseoutPairSample20261206.json`. The pair sample from before the closeout fix, `scripts/fixtures/tennohubFixedWindowPoolHistoriesMixedDefenseWideBeamPairSample20261206.json`, preserves the sampled Kuva Ogris miss for diagnosis.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/auditFixedWindowDpsCorpus.ts --seed=20261208 --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --runs=1 --output=scripts/fixtures/tennohubFixedWindowPoolHistoriesMixedDefenseWideBeamCloseoutHoldout20261206.json
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261209 --samples=256 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowPoolHistoriesMixedDefenseWideBeamCloseoutPairSample20261206.json
+```
+
+The fixed-window objective tests pass 33/33 in 471.27s; `npx tsc -b`, focused ESLint, `git diff --check`, and the 994-module production build pass. Full repository validation was still open at this checkpoint; the final-source suite subsequently passed 62/62 files and 1,135/1,135 tests. Current-source Underframe comparison and IAB visual review remain unavailable; IAB access returned `browsers: []`, and no other browser was used. Detailed weapon-specific mechanics remain paused.
+
+## D10-SHARED-BOUNDED-DIRECT-POOL-HISTORIES-20261206 — finite encounter pool-history correction
+
+The finite encounter scorer now carries supported discrete direct-hit critical/projectile outcomes across attack events, including the current Overguard, Shield, Health, and Shield Gate state. Multishot/crit convolution is cached per event. The bounded branch limits are 16 merged pool states, 512 state transitions per event, and 64 merged attack-damage outcomes. If a limit is exceeded or an attack distribution is unsupported, the scorer collapses the current pool distribution to a conditional mean before applying the fallback event. Status histories and their correlation with defense/kill branches remain mean-field.
+
+Exact synthetic checks in `src/domain/logic/__tests__/targetDamage.test.ts` cover two 100/300-damage hits against 500 Shields (375 expected Shield damage / 125 Shields remaining, versus 400 from the prior repeated mean-pool calculation), probability-weighted 500-Health TTK (1.9375s), and the existing Magnetic break event (975 expected Shield damage / 225 Shields remaining / 18 break-Electricity damage).
+
+Four 12-profile cross-class one-mod holdouts found no improving legal neighbor:
+
+| Objective | Target | Legal neighbors | Improvements | Local timing |
+| --- | --- | ---: | ---: | ---: |
+| Expected TTK | Grineer / 100k Health / 3,000 Armor / no pools | 3,710 | 0 | 284.7s optimizer total; 49.8s max profile |
+| Strict `[0,5s)` DPS | Grineer / 2M Health / 3,000 Armor / no pools | 3,914 | 0 | 159.5s end-to-end |
+| Expected TTK | Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor | 3,630 | 0 | 514.4s optimizer total; 200.9s max profile |
+| Strict `[0,5s)` DPS | Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor | 3,671 | 0 | 206.1s end-to-end |
+
+Each used seed `20261207` for Grineer and `20261208` for Corpus, Realistic state, eight main slots, Catalyst, MR30, at most three Forma, and no Arcane or Exilus optimization. These are bounded local-neighborhood audits, not global-optimality evidence or Underframe comparisons. Node timing does not predict browser Worker latency. The higher mixed-defense TTK cost is a performance concern for follow-up work.
+
+The matching Corpus mixed-defense two-mod samples used seed `20261209` and scored 256 legal 2-out/2-in replacements per profile. Expected TTK found **0 improvements across 3,072 legal samples** after examining 6,363 raw proposals; fixed-window scoring found **0 across 3,072** after 5,792 proposals. These are bounded random samples and do not establish pairwise or global optimality.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkPoolHistoriesHoldout20261207.json`
+- `scripts/fixtures/tennohubFixedWindowPoolHistoriesHoldout20261207.json`
+- `scripts/fixtures/tennohubExpectedTtkPoolHistoriesMixedDefenseHoldout20261208.json`
+- `scripts/fixtures/tennohubFixedWindowPoolHistoriesMixedDefenseHoldout20261208.json`
+- `scripts/fixtures/tennohubExpectedTtkPoolHistoriesMixedDefensePairSample20261209.json`
+- `scripts/fixtures/tennohubFixedWindowPoolHistoriesMixedDefensePairSample20261209.json`
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkCorpus.ts --seed=20261207 --faction=Grineer --state=realistic --health=100000 --shields=0 --overguard=0 --armor=3000 --output=scripts/fixtures/tennohubExpectedTtkPoolHistoriesHoldout20261207.json
+npx tsx scripts/auditFixedWindowDpsCorpus.ts --seed=20261207 --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --runs=1 --output=scripts/fixtures/tennohubFixedWindowPoolHistoriesHoldout20261207.json
+npx tsx scripts/auditExpectedTtkCorpus.ts --seed=20261208 --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkPoolHistoriesMixedDefenseHoldout20261208.json
+npx tsx scripts/auditFixedWindowDpsCorpus.ts --seed=20261208 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --runs=1 --output=scripts/fixtures/tennohubFixedWindowPoolHistoriesMixedDefenseHoldout20261208.json
+npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261209 --samples=256 --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkPoolHistoriesMixedDefensePairSample20261209.json
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261209 --samples=256 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowPoolHistoriesMixedDefensePairSample20261209.json
+```
+
+Current-source `targetDamage.test.ts` passes 122/122, `damageCalc.test.ts` passes 206/206, and the targeted Soma Prime mixed-defense optimizer regression passes 1/1. Test-project TypeScript, focused ESLint, `git diff --check`, and the 994-module production build pass. A broader combined Vitest command was stopped after 25 minutes without a final report; the full repository suite remains open. Existing Underframe replays predate this change; rerun them before making a current-source comparison claim. IAB access was unavailable in this chat, so no visual/current-source browser replay is claimed.
+
+## D9-SHARED-STACK-PRESENCE-EXPECTED-BONUS-20261206 — first-stack expectation correction
+
+The finite encounter scorer's status queue tracks both expected active stack count and the probability that any stack remains active. Viral, Magnetic, and Corrosive bonuses are affine for positive integer stack counts, but the first stack has a larger bonus than later stacks. Previously, applying that piecewise rule to the mean stack count overstated the expected first-stack contribution whenever some histories had no active stack. The scorer now computes the expected bonus from the tracked presence probability and expected count:
+
+`(firstStackBonus - additionalStackBonus) × P(any active) + additionalStackBonus × E[active stacks]`
+
+For two projectiles with 50% Viral chance each, the first attack leaves 0, 1, or 2 stacks with probabilities 0.25, 0.5, and 0.25. The next direct hit therefore has expected Viral multiplier **1.8125**. Two attacks dealing 200 damage each score **562.5**, versus **600** under the old expected-stack-only calculation. The existing 500-Health Viral encounter test now predicts four attacks / 3 seconds rather than three / 2 seconds.
+
+The focused regression and existing Viral TTK case pass; the complete `targetDamage.test.ts` file passes **120/120**. `npx tsc -b`, focused ESLint, and `git diff --check` pass. The full repository suite has not been rerun after this formula correction. The approach improves the marginal expected bonuses but does not preserve joint status, defense-pool, and target-death histories. No paired before/after build-choice or native Underframe impact has been measured.
+
+After the correction, seed `20261206` found no improving exact legal one-mod neighbor in either of two 12-profile audits:
+
+| Objective | Target and state | Legal one-mod neighbors | Improvements | Runtime |
+| --- | --- | ---: | ---: | ---: |
+| Expected TTK | Grineer / 100,000 Health / 3,000 Armor / Realistic / no Shields or Overguard | 3,678 | 0 | 261.8s summed optimizer time |
+| Strict `[0,5s)` DPS | Grineer / 2,000,000 Health / 3,000 Armor / Realistic / no Shields or Overguard | 3,859 | 0 | 149.0s end-to-end |
+
+Both used eight slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. They are bounded single-seed neighborhood checks, not exhaustive optimality results or Underframe comparisons. Local Node timing does not predict browser Worker latency. Fixtures: `scripts/fixtures/tennohubExpectedTtkProbabilityAwareStacksHoldout20261206.json` and `scripts/fixtures/tennohubFixedWindowProbabilityAwareStacksHoldout20261206.json`.
+
+## D8-LEX-REFRESHED-FIXED-WINDOW-NATIVE-HOLDOUT-20261203 — current winner readout
+
+The current four-Forma Lex Prime / Normal Attack fixed-window winner was replayed on the existing Underframe scratch against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor. Underframe's 5-second Luck Averaged DPS readout was used with Accurate Ammo and headshots off, full Galvanized Diffusion and Galvanized Shot stacks, and no external status or buffs.
+
+| List | Underframe 5s Luck Averaged DPS | Raw / DoT per shot | Forma and capacity |
+| --- | ---: | ---: | --- |
+| Saved Underframe Auto Build | 513,754 | 82,398 / 13,051 | 4 Forma; 4/60 remaining |
+| Refreshed Tenno-Hub fixed-window winner | 568,174 | 82,308 / 84,324 | 4 Forma; 2/60 remaining |
+
+The native readout favors the refreshed Tenno-Hub list by **10.6%** on this single setup. Its local deterministic strict `[0,5s)` score is **600,000 DPS** (3,000,000 damage; predicted kill at 4.5024s). The local audit evaluated 1,631 candidates and found no higher-scoring build among 363 exact legal one-mod neighbors. The build was Galvanized Diffusion R10 / Primed Convulsion R10 / Frostbite R3 / Scorch R3 / Pistol Elementalist R5 / Primed Expel Corpus R10 / Lethal Torrent R5 / Galvanized Shot R10.
+
+This comparison uses Underframe's same native scorer for both lists, but it does not make the local optimizer objective-identical: Tenno-Hub searched deterministic fixed-window DPS while Underframe returned a Luck Averaged readout. It is one build-choice holdout and does not establish broad superiority or live-game accuracy. The existing scratch's original Auto Build list, target, conditional values, and **513,754** readout were restored and verified after the candidate replay; no build was saved or exported. Fixture: `scripts/fixtures/underframeLexPrimeRefreshedWindowWinnerReplay20261203.json`. Visual testing used only the ChatGPT in-app browser.
+
+## D7-MIXED-DEFENSE-POST-RESERVE-HOLDOUT-20261203 — 12-profile one- and two-mod neighborhoods
+
+After the bounded discrete pool scorer and mixed-defense pair-candidate reserve were in place, the shared fixed-window optimizer was rerun on the 12-profile corpus against Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The setup used eight mod slots, a Catalyst, up to three Forma, no Arcane or Exilus optimization, and strict `[0,5s)` damage.
+
+- The exact one-mod audit found **0 improving neighbors across 3,914 legal additions, removals, and replacements**, after 10,225 optimizer candidates were evaluated.
+- Seed `20261235` sampled **256 legal two-out/two-in replacements per profile**, finding **0 improvements across 3,072 legal pairs** from 5,491 raw proposals.
+- The 12 profiles span a rifle, hybrid shotgun, Incarnon secondary, spooling rifle, melee, beam secondary, bow, Incarnon explosive, explosive primary, Archgun, companion weapon, and heavy melee. The newly corrected Laetum baseline is **300,402.087 DPS**; Kuva Nukor is **550,636.194 DPS**.
+- The exact one-mod corpus audit took **202.8s** end-to-end on this desktop run; the pair sample recorded **178.3s** summed optimizer time across twelve sequential calls. These are single-run Node figures, not browser Worker latency or controlled speed comparisons.
+
+Fixtures: `scripts/fixtures/tennohubFixedWindowStrictMixedDefenseFullPoolPostReserveSeed20261236.json` and `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSamplePostPoolReserveSeed20261235.json`. These results establish only local neighborhood stability for this objective and target stratum. They do not establish global optimality, native Underframe parity, live-game accuracy, or broad superiority.
+
+## D6-FULL-SUITE-RECONCILIATION-20261203 — corrected assertions pass
+
+The previous full repository run ended at **61/62 files and 1,124/1,131 tests**, with five optimizer expectations stale after the discrete pool update and two long optimizer tests exceeding their old timeouts. After re-scoring the Laetum, Kuva Nukor, Laetum TTK, Soma Prime TTK, and Tenet Envoy expectations, and raising the Laetum path, Soma TTK, and seeded joint oracle limits based on measured runtimes, the direct single-worker rerun passed **62/62 files and 1,131/1,131 tests** in **6,057.74s**.
+
+Command: `npx vitest run --pool=forks --maxWorkers=1 --no-file-parallelism`. The earlier run took **5,994.86s**, a **62.88s** difference; one pair of full-suite timings is not a controlled performance comparison. This suite completion validates the current source/test changes but does not establish optimizer quality, Underframe parity, or live-game accuracy.
+
+## D5-OUTCOME-CACHE-TRIAL-REJECTED-20261203 — no measurable latency gain
+
+A bounded 512-entry LRU was temporarily added around the repeated per-projectile damage-outcome convolution used by the shared discrete pool scorer. The seeded eight-mod / five-slot TTK and five-second-DPS oracle was run once against the same source with and without the cache. The no-cache test body took **492.05s**; the cache trial took **488.02s** (**0.82% lower**). Both runs passed the same oracle. With one run per variant and a difference this small, the result does not distinguish a real gain from timing noise, so the cache and its runtime state were removed.
+
+Command: `npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts --maxWorkers=1 -t "matches seeded eight-mod, five-slot max-rank Expected TTK and 5s DPS oracles across weapon classes"`. This is a desktop Node/Vitest test duration, not browser Worker latency. No production performance improvement is claimed.
+
+## D4-LEX-POST-DISCRETE-POOL-STRICT-WINDOW-REPLAY-20261203 — ranking gap narrowed, not resolved
+
+After the shared bounded discrete per-projectile pool update, the two captured Lex Prime lists were replayed from the current source with Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Fully Stacked, using the deterministic strict `[0,5s)` breakdown. The Underframe Auto Build produced **1,289,486.7 damage / 257,897.3 DPS**; the Tenno-Hub fixed-window candidate produced **2,252,396.7 damage / 450,479.3 DPS**. The candidate's local lead fell from the stale **131.9%** to **74.7%**. It did not kill the 3M-pool target within the window; the diagnostic's separate 600k full-tail rate is not the strict-window result.
+
+Underframe's previously captured five-second Luck Averaged readouts remain **516,728 DPS** for Auto Build and **439,334 DPS** for the candidate, so its candidate delta is **−15.0%**. The current local candidate is **2.5% above** its native readout, while the local Auto Build score is about **50.1% below** its native readout. The rank ordering still reverses; the remaining error is especially visible on the Auto Build list. Direct/status pool totals are preserved in `scripts/fixtures/underframeLexPrimeEqualBudgetTtkBuildChoiceReplay20261203.json` under `currentDiscretePoolScorerReplay`.
+
+The four-condition local/native replay shows the same asymmetry. The rows below compare current local strict `[0,5s)` DPS with saved Underframe five-second Luck Averaged DPS; each pair is Auto Build / candidate.
+
+| Corpus defense pools | Auto Build local / native | Candidate local / native |
+| --- | ---: | ---: |
+| None | 106,586 / 333,797 | 63,596 / 92,046 |
+| 500k Shields | 197,950 / 447,228 | 389,660 / 276,032 |
+| 500k Overguard | 197,950 / 448,512 | 389,660 / 300,130 |
+| 500k Shields + 500k Overguard | 257,897 / 513,754 | 450,479 / 436,805 |
+
+The mixed-pool candidate local score is **3.1% above** its saved native score, while Auto Build is **49.8% below**. No-pool local scores also trail native substantially, and the candidate locally leads only when pools are present while Underframe ranks Auto Build first in all four saved native conditions. The repeated pool sweep and the separate captured five-second readout have small native readout differences (516,728/439,334 vs. 513,754/436,805 for the mixed-pool condition), so preserve them as separate captures rather than combining them. This is a broad scorer discrepancy across the captured lists; it does not isolate a formula or show either simulator is correct.
+
+This was a damage-only replay of the captured mod lists, not an optimizer rerun, capacity audit, objective-matched evaluator, or live-game test. The diagnostic helper still caps slot assignment at three Forma, while both captured lists used four; all listed mods were applied to damage scoring, but the helper reported both lists capacity-illegal. The strict deterministic scorer and Underframe Luck Averaged simulator remain different evaluators. This result shows that the discrete pool correction removed much of the prior local overprediction for the candidate, but does not identify the remaining status timing, weighting, or pool-routing discrepancy. Do not claim native parity or superiority from this one profile.
+
+## D3-SHARED-DISCRETE-POOL-AND-TTK-EXACT-CLOSEOUT-20261203 — bounded pool outcomes and mixed-defense holdout
+
+The shared direct-hit path now preserves discrete per-projectile critical tiers, Vigilante upgrades, noncritical-hit damage procs, supported body/head/weakpoint outcomes, and bounded multishot outcomes while applying target-pool caps. For at most 12 expected projectiles and 4,096 outcome states, `calculateDirectDamageToInitialPools` returns expected capped pool damage and pool-break probability. Unsupported shapes use the previous mean-field path. Magnetic-break Electricity ticks use the incremental break probability in the reduced transition; encounter pool remainders and status stacks between later attacks are still means, so this is not a full stochastic encounter simulator.
+
+The synthetic two-hit oracle uses 1,200 starting Shields, 150 Magnetic damage per hit, a 50% chance at 5x critical damage on each hit, and one Magnetic stack applied by the first hit. Exact enumeration gives **975 expected direct Shield damage**, a **50%** chance that the second hit breaks Shields, **18 expected** break Electricity damage, and **225 expected Shields remaining**. The calculator's weighted critical-outcome mean also matches the prior `avgHitDamageMultiplier` result. This validates the bounded threshold calculation, not live-game behavior or the numeric Magnetic-break rule.
+
+The same update extends Expected TTK refinement with a full legal one-mod closeout for every TTK search. It runs up to eight passes and stops when no exact-scored one-mod addition, removal, or replacement improves the current list. A 12-profile seeded holdout (`20261204`) under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, eight slots, Catalyst, and three Forma found no improving move across **3,671 legal neighbors**. Eleven profiles retained their previous score. Acceltra Prime / Rocket Explosion moved from **6.284s to 5.337s** after exact closeout; the final build has no improving move among 400 legal neighbors. The holdout's complete per-profile details are in `scripts/fixtures/tennohubExpectedTtkDiscretePoolPostCloseoutHoldout20261204.json`; the earlier miss is retained separately in `scripts/fixtures/tennohubExpectedTtkDiscretePoolHoldout20261204.json`.
+
+The 12 optimizer calls totaled **489.6s** in one local Node run (40.8s mean, 175.5s maximum for Soma Prime), compared with 455.4s in the previous one-run corpus. This is not a controlled timing comparison; the Acceltra call measured 34.2s versus 24.7s previously. Do not use these numbers as browser Worker latency. The closeout improves one local neighborhood result but does not establish a global optimum, native Underframe parity, or superiority. In particular, the Lex five-second fixed-window native replay still ranks Underframe's list above the Tenno-Hub list across all four pool conditions, despite the opposite local ranking when defenses are present. This shared scoring gap remains open.
+
+The calculator/target suites pass **325/325**; the updated mixed-defense Expected TTK regression passes **1/1**; the seeded eight-profile exhaustive joint TTK/Arcane oracle passes **1/1**. `npx tsc -b`, focused ESLint, `npm run build` (**994 modules**), and `git diff --check` pass. The full repository suite has not been rerun since these changes; the previous 1,129/1,129 result predates them. Reproduction:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkCorpus.ts --seed=20261204 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkDiscretePoolPostCloseoutHoldout20261204.json
+```
+
+## D3-UNDERFRAME-LEX-PRIME-EQUAL-BUDGET-TTK-BUILD-CHOICE-20261203 — independent Auto Build and shared native TTK readout
+
+Underframe Default Auto Build was run from an empty grid on Lex Prime / Normal Attack against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor. It found 165 valid permutations and selected Primed Heated Charge R10 / Primed Target Cracker R10 / Primed Pistol Gambit R10 / Galvanized Diffusion R10 / Magnetic Might R3 / Galvanized Shot R10 / Anemic Agility R5 / Lethal Torrent R5. Auto Polarize made the list legal at four Forma with 4/60 capacity remaining. The selected list scored **6.01s average TTK / 502,893 DPS**, with 79,512 raw + 14,538 DoT per shot.
+
+Tenno-Hub's four-Forma Expected TTK candidate was replayed under the same Underframe target state and native 60-second Luck Averaged TTK readout. Its list was Lethal Torrent R5 / Frostbite R3 / Primed Convulsion R10 / Pistol Elementalist R5 / Anemic Agility R5 / Galvanized Diffusion R10 / Galvanized Shot R10 / Primed Expel Corpus R10. It scored **5.56s / 540,038 DPS**, with 54,797 raw + 48,157 DoT per shot. Both lists had the same four-Forma budget, full Galvanized stacks, Accurate Ammo off, no headshots, Arcane, external status, or external buff. On this single profile the Tenno-Hub-selected candidate is 0.45s (7.5%) faster by Underframe's native TTK readout.
+
+This is independent build-choice evidence, but the optimizers did not search the same objective: Underframe's visible Default Auto Build settings had no TTK objective selector, while Tenno-Hub explicitly optimized Expected TTK. This does not establish objective-matched superiority or general performance. The current replay also exposes a material model gap: Tenno-Hub predicts **3.153846s / 951,219.5 expected DPS** for the candidate, versus Underframe's native **5.56s / 540,038 DPS**. The local audit found no improving move across 323 legal one-mod neighbors, which does not resolve the formula calibration issue. Preserve this gap for shared scorer investigation rather than attributing it to weapon-specific mechanics.
+
+The exact builds, controls, local command, raw native outputs, and limitations are recorded in `scripts/fixtures/underframeLexPrimeEqualBudgetTtkBuildChoiceReplay20261203.json`. The scratch page was closed without saving or sharing; only the ChatGPT in-app browser was used. The one-worker repository suite in session `49953` has since completed with **62/62 files and 1,129/1,129 tests passing in 4,730.63s**. Cross-class native evidence, browser Worker latency, current-source rendered review, broad optimizer quality, and live-game accuracy remain open.
+
+### Five-second fixed-window ranking reversal
+
+On the same Lex Prime / Normal Attack / Corpus target (2M Health, 500k Shields, 500k Overguard, 300 Armor), four Forma, full Galvanized stacks, no Accurate Ammo, headshots, Arcanes, external status, or external buffs, Tenno-Hub's fixed-window optimizer selected Galvanized Diffusion R10 / Primed Convulsion R10 / Ice Storm R3 / Primed Expel Corpus R10 / Magnetic Might R3 / Lethal Torrent R5 / Galvanized Shot R10 / Pistol Elementalist R5. The production strict-window score is **600,000 deterministic DPS** over `[0,5s)` (3,000,000 damage; predicted TTK 4.802885s). An initial diagnostic accidentally compared the Auto Build list's full-tail rate to this strict-window result. Rerunning with `includeStrictWindowBreakdown` gives the exact Auto Build list **258,735.3 strict DPS** (1,293,676.46 damage within `[0,5s)`; the target survives), so the corrected local advantage is **131.9%**.
+
+Underframe's five-second Luck Averaged DPS readout ranks the same lists in the opposite direction: **516,728 DPS** for its Auto Build list and **439,334 DPS** for the Tenno-Hub candidate (**−15.0%**). A separate 60-second Luck Averaged TTK readout also favors Auto Build: **6.01s / 502,893 DPS** versus **6.41s / 471,092 DPS** for the candidate (candidate 6.7% slower). Underframe showed 82,007 raw + 14,000 DoT per Auto Build shot and 74,623 raw + 55,023 DoT per candidate shot. The scratch was then restored to the Expected TTK build and closed without saving or sharing. The local deterministic `[0,5s)` model and Underframe's Luck Averaged outputs differ in both ranking and score; this is a substantial shared scoring/search gap, not yet a localized formula defect. No claim is made about which evaluator matches live gameplay.
+
+The strict local scorer was also rerun on pool/no-pool ablations with the same two builds:
+
+| Corpus target pools | Auto Build strict DPS | Tenno-Hub candidate strict DPS | Candidate delta |
+| --- | ---: | ---: | ---: |
+| 0 Shields / 0 Overguard | 106,586.0 | 63,596.4 | −40.3% |
+| 500k Shields only | 197,819.9 | 392,107.7 | +98.2% |
+| 500k Overguard only | 197,819.9 | 392,107.7 | +98.2% |
+| 500k Shields + 500k Overguard | 258,735.3 | 600,000.0 | +131.9% |
+
+This shows the candidate loses the local no-pool control but wins locally when Shields or Overguard are present. Separately, the Expected TTK candidate's local trace attributed about 560k direct damage and 2.44M status damage; an Electricity-immune diagnostic changed its local Expected TTK from 3.153846s to 33.656249s. These are useful sensitivity leads, not proof of a Magnetic-break timing/routing defect or that Underframe omits the interaction. Keep shared formulas unchanged until independent, controlled evidence isolates a defect. Strict ablation values and provenance are preserved in `scripts/fixtures/underframeLexPrimeEqualBudgetTtkBuildChoiceReplay20261203.json`.
+
+#### Electricity-status immunity diagnostic
+
+The same four local strict-window scores were recalculated with `statusImmuneTypes=[electricity]`. This is a target sensitivity control: it suppresses Electricity status events while leaving direct damage types unchanged. The exact candidate has no separate direct Electricity damage row in its selected build; its generated Electricity applications appear when Magnetic breaks active defense pools.
+
+| Corpus target pools | Auto Build, normal | Auto Build, Electricity immune | Candidate, normal | Candidate, Electricity immune | Candidate delta with immunity |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 Shields / 0 Overguard | 106,586.0 | 106,586.0 | 63,596.4 | 63,596.4 | −40.3% |
+| 500k Shields only | 197,819.9 | 180,014.2 | 392,107.7 | 136,705.1 | −24.1% |
+| 500k Overguard only | 197,819.9 | 180,014.2 | 392,107.7 | 136,705.1 | −24.1% |
+| 500k Shields + 500k Overguard | 258,735.3 | 246,753.3 | 600,000.0 | 214,537.1 | −13.1% |
+
+The candidate's mixed-pool score falls 64.2% under the immunity control, while the Auto Build control falls 4.6%. The local ranking advantage disappears and reverses. This is strong evidence that most of the local gain comes from modeled Electricity status events around pool breaks. Official [Update 36 notes](https://www.warframe.com/en/patch-notes/psn/36-0-0) confirm a forced Electricity status damage event when Shields or Overguard break, scaling with Magnetic stacks. They do not specify its numeric fraction or tick timing, so this experiment cannot validate the current 3%-per-stack / six-second implementation or show whether Underframe's native result handles the event differently. It narrows the next verification work to the shared Magnetic-break Electricity event; no production formula change is justified yet.
+
+#### Native Underframe pool replay (2026-12-03)
+
+To check whether the local pool-dependent ranking also appeared in Underframe, both lists were scored with Underframe's same 5-second Luck Averaged DPS evaluator against Corpus / 2,000,000 Health / 300 Armor. The four target states used no pools, 500,000 Shields, 500,000 Overguard, or both 500,000 pools. Galvanized Diffusion was 4/4 and Galvanized Shot 3/3; Accurate Ammo, headshots, Arcanes, external statuses, and buffs were off. Both lists were compared under a four-Forma ceiling; Underframe Auto Build used four Forma, while Auto Polarize fit the candidate in three.
+
+| Target pools | Underframe Auto Build native DPS | Tenno-Hub candidate native DPS | Native candidate delta | Tenno-Hub local strict candidate delta |
+| --- | ---: | ---: | ---: | ---: |
+| 0 Shields / 0 Overguard | 333,797 | 92,046 | −72.42% | −40.3% |
+| 500k Shields only | 447,228 | 276,032 | −38.28% | +98.2% |
+| 500k Overguard only | 448,512 | 300,130 | −33.08% | +98.2% |
+| 500k Shields + 500k Overguard | 513,754 | 436,805 | −14.98% | +131.9% |
+
+Underframe favors its Auto Build list in all four conditions, while Tenno-Hub's strict scorer favors the candidate when defense pools are present. The native outputs therefore contradict the candidate's large local pool-dependent advantage. This narrows a shared scoring-model gap but does not show whether status event timing, target-pool routing, attack cadence, randomness, or another model difference is responsible, and it does not identify which evaluator matches live gameplay. No production math changed. Raw and DoT readouts are in `scripts/fixtures/underframeLexPrimeEqualBudgetTtkBuildChoiceReplay20261203.json`.
+
+The temporary page `Codex temporary Lex pool sensitivity 20261203` remains listed in Underframe Home with the Auto Build control loaded. The Delete confirmation said deletion could not be undone, so it was dismissed. No build was exported or shared; visual testing used only the ChatGPT in-app browser.
+
+#### Mean-field break-trigger hypothesis
+
+The generic encounter path in `src/domain/logic/targetDamage.ts` retains one expected pool remainder and expected status stacks between events. Direct attacks now distribute supported critical/projectile outcomes for per-event pool caps and break probability, then schedule Magnetic-break Electricity ticks by the newly estimated break probability. The remaining mean pool and status-stack summaries still discard correlations across attacks, so `E[breakAtTime × MagneticStacksAtBreak]` is only approximated in longer encounters. This remains a shared-math limitation.
+
+This is a plausible contributor to why Electricity immunity removes most of the local candidate's pool-dependent lift while Underframe's native readout ranks it below Auto Build. It does not explain the native gap: the comparison is one profile with different firing cadence and a native Luck Averaged evaluator. The bounded correction below is validated against a reduced encounter, not by native parity.
+
+#### Pre-correction reduced encounter — crit-threshold break bias
+
+`node --import tsx/esm scripts/diagnoseExpectedPoolBreakExpectation.ts` enumerates a synthetic two-attack case: 1,200 Shields, one projectile per attack, 50% critical chance, 5x critical damage, and 150 base Magnetic damage per hit. The first attack always applies one Magnetic stack after its hit; that stack doubles Shield damage on the second attack. The second hit breaks the pool only when it is critical, so the exact break probability is 50%. Each break deals 36 pool-based Electricity damage; the exact expected break damage is **18**.
+
+Before the correction, `simulateExpectedWeaponEncounter` averaged each hit before applying the pool threshold. It saw 450 Shield damage on the first hit and 900 on the second, treated the second hit as a certain break, and returned **36** Electricity damage. It also reported **1,200** direct Shield damage, compared with **975** from the four exact crit histories, because it capped expected damage rather than expected capped damage. This is retained as the historical baseline in `scripts/fixtures/expectedPoolBreakCritThresholdDiagnostic20261203.json`.
+
+#### Bounded discrete pool transition (local, 2026-12-03)
+
+`calculateDirectDamageToInitialPools` now forms discrete per-projectile critical-tier outcomes, including Vigilante tier upgrades, independent noncritical-hit procs, supported body/head hit-location cases, and integer/fractional multishot. It convolves outcomes for at most 12 expected projectiles and up to 4,096 distinct attack states when expected damage multiplier equals expected projectile count. It returns expected uncapped damage, expected damage after each target-pool cap, and the probability each active pool breaks. Larger or otherwise unsupported outcome shapes retain the mean-field fallback. The outcome generator's weighted mean is regression-tested against `avgHitDamageMultiplier`.
+
+The bounded transition matches the exact two-hit oracle: first-hit expected Shield damage **450**; second-hit expected capped damage **525**; total expected direct Shield damage **975**; second-hit break probability **0.5**; expected Magnetic-break Electricity damage **18**; and expected Shields remaining **225**. In the reduced full-encounter path, a probabilistic Shield-break Electricity tick is routed to Health in the break branch, rather than being applied to the unbroken expected Shield remainder. The exact branch enumeration and production reproduction are preserved in the script and fixture cited above.
+
+This is not a full stochastic encounter engine. Pool remainders and status queues are still summarized by means between hits, so multistep damage/status correlation, mixed pool-state routing beyond this bounded break event, target Shield Gate probabilities, and probabilistic attack-trigger histories are not fully retained. The Lex local/native ranking reversal remains open. Focused `targetDamage.test.ts` plus `damageCalc.test.ts` pass **325/325**. TypeScript, build, optimizer corpus/runtime checks, and full-suite validation remain pending for this change; do not infer optimizer competitiveness from the toy case.
+
+## D3-UNDERFRAME-LEX-PRIME-EXPECTED-TTK-REPLAY-20261203 — native scoring calibration
+
+The exact Lex Prime / Normal Attack winner from Tenno-Hub's Expected TTK optimizer was replayed in a temporary Underframe page. The target was Corpus with 2,000,000 Health, 500,000 Shields, 500,000 Overguard, and 300 Armor. The build used two Forma and these rank-specific mods:
+
+| Slot | Mod | Rank |
+| ---: | --- | ---: |
+| 1 | Lethal Torrent | 5 |
+| 2 | Ice Storm | 3 |
+| 3 | Pistol Pestilence | 3 |
+| 4 | Scorch | 3 |
+| 5 | Magnetic Might | 3 |
+| 6 | Galvanized Diffusion | 10 |
+| 7 | Galvanized Shot | 10 |
+| 8 | Pistol Elementalist | 5 |
+
+Both Galvanized sliders were full. Accurate Ammo, headshots, Arcanes, external statuses, and external buffs were off. Underframe's 60-second Luck Averaged run returned **508,139 DPS**, **5.96s average TTK**, and **106,376 raw + 41,352 DoT per shot**. The corresponding Tenno-Hub command was:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Lex Prime' --attack='Normal Attack' --faction=Corpus --state=fullyStacked --health=2000000 --shields=500000 --overguard=500000 --armor=300 --forma=2 --slots=8
+```
+
+Tenno-Hub returned **6.403846s expected TTK / 468,468.47 expected DPS** for the same list and found no improving exact legal one-mod move across 334 neighbors. Underframe's native result is 0.44s (6.9%) faster than the local prediction. The native and local numbers are not interchangeable; this is a one-list model calibration check, not an optimizer build-choice result. No Underframe TTK Auto Build run was recorded for this exact target, so this does not show that Tenno-Hub selects a better build than Underframe. It does not establish parity, broad superiority, or gameplay accuracy. The temporary page was not saved or shared, and only the ChatGPT in-app browser was used.
+
+The raw capture summary is stored in `scripts/fixtures/underframeLexPrimeExpectedTtkOptimizerReplay20261203.json`. The read-only Default Auto Build settings were also inspected in the same temporary page: they expose simulation duration, Luck Averaged, raw/status filters, and refinement options, but no TTK search-objective selector. No setting was changed. The older `underframeLexPrimeMixedDefenseAutoBuild20261203.json` capture uses 2,000,000,000 Health, not the 2,000,000 Health used here, so its Auto Build result is not a matched baseline. A fresh Auto Build attempt at 2M Health started from the TTK winner itself; after the progress indicator cleared, the visible mod list was unchanged and the 60s native readout repeated 5.96s / 508,139 DPS. Since the starting list was not independent, this is only a repeated same-list calibration readout and is not counted as evidence of Underframe's build selection. Next, initialize an independent build, run Auto Build, and compare its selected list with Tenno-Hub's TTK-selected list through the same native TTK readout; the two optimizers' selection objectives differ and must remain explicit.
+
+The one-worker repository suite is still running in session `49953` with no aggregate output yet. Cross-class native TTK comparisons, browser Worker latency, current-source rendered review, global optimizer quality, and live-game accuracy remain open.
+
+## D3-OPT-TTK-MULTI-SWAP-RESCUE-20261203 — four-mod basin escape and exact neighborhood closeout
+
+The corrected faction-pool scorer exposed a multi-mod local-search valley in a mixed-defense Corpus encounter. The prior optimizer selected Malignant Force R3 / Primed Cryo Rounds R10 / Magnetic Capacity R3 / Critical Delay R5 / Vital Sense R5 / Serration R10 / Galvanized Chamber R10 / Vile Acceleration R5, scoring **18.1743s** and having no improving exact one-mod move across 397 checked legal neighbors. An initial four-mod diagnostic scored 7.8047s but failed the 3-Forma capacity check, so it is excluded from legal-result evidence.
+
+The shared Expected TTK search now responds only after proxy-led one/two-mod refinement stalls on an encounter of at least five seconds with two or more non-empty target pools and at least four editable slots. It constructs a family-diverse incoming pool capped at eight candidates, proxy-ranks legal four-slot replacements, exact-scores up to 48 diverse proposals, and then exact-scans up to two complete legal one-mod neighborhoods. This adds no weapon-name condition. Candidate generation uses existing catalog families, slot capacity, ranks, Forma, order-sensitive element placement, and the finite encounter scorer.
+
+For Tenet Envoy / Rocket Explosion against Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the legal four-mod pass reached **7.1706s**. Its exact one-mod closeout then changed Rime Rounds to Stormbringer and returned **6.1706s / 486,178.2 expected DPS**, at two Forma. The independent full-pool audit checked 404 legal one-mod neighbors and found no improvement. The optimizer portion of that local Node run took **20.7s**; this is not browser Worker latency and has not been compared in a controlled before/after run. Exact build, score, configuration, and limitations are recorded in `scripts/fixtures/tennohubExpectedTtkTenetEnvoyMultiSwapRescue20261203.json`.
+
+The focused four-case Expected TTK regression batch passes **4/4** after the Laetum, Soma Prime, and Acceltra Prime tests were changed from obsolete exact-build/exact-score expectations to prior-result upper bounds. The Tenet regression retains its ≤6.8047s limit. Focused ESLint, test-project TypeScript, `npm run build` (994 modules), JSON fixture parsing, and `git diff --check` pass. The repository-wide suite has not been rerun since this search change; its previous run was 1,125/1,129 with these four failures before the fix.
+
+Seed `20261204` then selected one profile from each of 12 weapon strata under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, with eight slots and up to three Forma. All 12 optimized builds had no improving exact legal one-mod neighbor across **3,694** checked moves. Optimizer calls ranged from **15.6s to 36.1s**, averaging **23.8s** in local Node. This is bounded one-mod stability evidence; it does not check all coordinated replacements, establish global optimality, compare against native Underframe Expected TTK, or measure browser Worker latency. Full results and assumptions are in `scripts/fixtures/tennohubExpectedTtkMultiSwapRandomCorpus20261203.json`.
+
+This is one rescued profile plus a 12-profile holdout, not global optimality or native Underframe parity. Objective-matched Underframe TTK comparison, full-suite validation, and browser Worker latency remain open.
+
+## D3-OPT-LEX-PRIME-MIXED-DEFENSE-NATIVE-REPLAY-20261203 — same-candidate pool/no-pool check
+
+The Tenno-Hub full-pool Lex Prime / Normal Attack candidate was replayed in Underframe on a separate temporary scratch page. Shared conditions were Corpus, 2,000,000,000 Health, 300 Armor, five-second Luck Averaged DPS, Single Target, Accurate Ammo off, no headshots, no Arcanes, no external statuses, no external buffs, and Galvanized Diffusion 4/4 plus Galvanized Shot 3/3. The candidate used Frostbite R3 / Jolt R3 / Scorch R3 / Galvanized Diffusion R10 / Pistol Elementalist R5 / Galvanized Shot R10 / Primed Expel Corpus R10 / Pressurized Magazine R5. It used two Forma and was legal in both tools: Underframe showed 1/60 capacity remaining after Auto Polarize, while Tenno-Hub reported 59/60 used.
+
+| Corpus target pools | Underframe Auto Build | Tenno-Hub candidate | Candidate change |
+| --- | ---: | ---: | ---: |
+| 0 Shields / 0 Overguard | 203,553 | 118,230 | −41.92% |
+| 500k Shields only | 264,126 | 281,614 | +6.62% |
+| 500k Overguard only | 267,549 | 299,985 | +12.12% |
+| 500k Shields + 500k Overguard | 323,266 | 435,296 | +34.66% |
+
+The candidate improves all three pool-bearing targets but loses substantially on the no-pool control. This is a scenario tradeoff for one pistol profile, not general superiority. The native mixed-pool gain is +34.66%; Tenno-Hub's strict fixed-window model predicts +156.15% for these two lists (602,538.64 vs. 235,233.27 DPS), so the predicted gain is much too large relative to this native readout. For the captured Auto Build list, local strict-window scores are 115,517.68 / 170,982.74 / 170,982.74 / 235,233.27 across the same four conditions, also below the native outputs.
+
+Capacity needs separate care. The candidate is legal at two Forma in both tools. The captured Underframe Auto Build is legal at two Forma natively (0/60 remaining), but Tenno-Hub's placement audit reports 66/60 with two Forma and marks that list illegal. Its local score is recorded as a formula diagnostic, not as a fair capacity-constrained baseline comparison. The source fixtures preserve the exact builds and all raw/DoT readouts: scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json, scripts/fixtures/tennohubLexPrimeMixedDefenseAudit20261203.json, and scripts/fixtures/underframeLexPrimeTennoHubCandidateMixedDefense20261203.json.
+
+The scratch page was not saved or shared, and the original Baza and Acceltra pages were untouched. Only the ChatGPT in-app browser was used; Brave was not used. The comparison covers one build, one attack row, and one score objective. It does not establish global optimizer quality, model parity, live-game accuracy, or broad Underframe superiority.
+
+## D3-OPT-TTK-FACTION-POOL-SUITE-FAILURES-20261203 — current scorer rerun and search gap
+
+The one-worker repository test session 84862 terminated with **61/62 files passing and 1,125/1,129 tests passing** after 4,830.15 seconds. A focused rerun of the affected Expected TTK block reproduced the same four failures. Laetum now returns a 4.105263s legal build without Accelerated Isotope instead of the test's hard-coded 4.857143s expectation. Soma Prime scores 4.719111s rather than the old 4.999812s value. Acceltra Prime returns a legal 3.421053s build without Vital Sense instead of the old 4.3s fixture expectation. These three are stale build/value assertions because current results are faster.
+
+Tenet Envoy / Rocket Explosion remains an optimizer miss. Under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the current optimizer returns **18.174344s**. The exact seeded pair fixture records that build and found no improvements in 256 sampled legal two-mod replacements, which is bounded local evidence only. A previously legal Tenet Envoy build with High Voltage R3 / Stormbringer R5 / Hammer Shot R3 / Primed Bane Of Corpus R10 / Amalgam Serration R10 / Rifle Elementalist R5 / Galvanized Chamber R10 / Vile Acceleration R5 scores **7.804692s** under the current scorer. That comparison establishes a multi-mod search gap; it does not implicate the exact encounter formula. Search recovery must use shared effect/theme logic rather than a weapon-specific branch.
+
+The focused rerun of seven selected TTK tests had four failures and three passes in 153.78s. No post-diagnostic code fix has been validated yet. The three faster outcomes should receive assertions based on independently scored current results; the Tenet case must keep an optimizer-quality guard at or below the known legal 7.804692s result. Full suite, cross-class search quality after any fix, and native TTK parity remain open. Supporting fixtures: scripts/fixtures/tennohubExpectedTtkFactionVulnerabilityCorrectionPairSample20261264.json and scripts/fixtures/tennohubExpectedTtkTenetEnvoyMixedDefensePostFixAudit20261260.json.
+
+## D3-OPT-BAZA-CAPACITY-FIXTURE-RECONCILIATION-20261202 — separate build states
+
+The fixture named `tennohubBazaPrimeCurrentUnderframeAutoBuildCapacityCheck20261255.json` sources its baseline from the older `underframeBazaPrimeAccuracySerrationControl20261201.json`: Serration R10 / Vital Sense R5 / Primed Cryo Rounds R10 / Malignant Force R3 / Hellfire R5 / Critical Delay R5 / Split Chamber R5 / Vile Acceleration R5. Its reported 63/60 with two Forma therefore does not measure the current captured Underframe Auto Build. The actual Auto Build refresh fixture records the distinct Serration / Primed Cryo / Malignant Force / Thermite / Galvanized Chamber / Galvanized Aptitude / Vile Acceleration / Vital Sense list at 3/60 remaining after two Forma. A separate original-page recheck showed the Heavy Caliber / Primed Cryo / Malignant Force / Hellfire / Critical Delay / Split Chamber / Vile Acceleration / Vital Sense list at 0/60 after two Forma. The local optimizer baseline in the named capacity fixture is a fourth list variant (Thermite in place of Hellfire) at 60/60.
+
+These records do not establish a same-list capacity mismatch. Any follow-up must hold exact mods, ranks, slot polarities, catalyst, and Forma count constant; the older 63/60 figure must not be cited as current Auto Build capacity evidence. The full one-worker suite remains active on session `84862` and has no terminal aggregate as of this checkpoint.
+
+## D3-OPT-BAZA-ORIGINAL-SCRATCH-STATE-RECHECK-20261202 — readout freshness and tab isolation
+
+The original existing Underframe in-app-browser tab for `Codex-temp-Baza-Prime-equal-budget-check` was rebound and inspected read-only. It retained the recorded eight-mod Heavy Caliber list, Accurate Ammo off, 5-second Luck Averaged DPS **65,447**, and **2,214 raw + 82 DoT** per shot; capacity showed 0/60 with Forma Count 2. This matches the previous scratch-restoration capture. No build, target, or mod state was changed.
+
+A separately created in-app-browser tab to the same URL loaded an isolated client state with Accurate Ammo on and a reset calculator. Its Calculate DPS (**50,882**) and Luck Averaged DPS (**46,315**) are not measurements of the original saved page and are excluded. This resolves the apparent readout discrepancy as a tab/session-state mismatch for this check, not a newly established score change. The paired mixed-defense Baza results remain unchanged.
+
+## D3-OPT-IAB-CURRENT-SOURCE-PREVIEW-ACCESS-20261202 — local preview network check
+
+The current worktree's latest production build was served through Vite preview at `http://localhost:4173/Tenno-Hub/`; the server reported the local URL and bound network interfaces. The in-app browser first returned connection refused for loopback. After starting the preview in a tracked shell session, IAB navigation to loopback and the host interface `10.0.0.40` timed out. The preview session was stopped after the check. This is evidence of a browser-to-local-port access problem, not a rendered app failure or a successful current-source visual review. The port-80 route remains stale at build `2bf6faea`. Only the in-app browser was used. Current-source rendered verification remains open.
+
+## D3-OPT-BAZA-MIXED-DEFENSE-CROSS-CHECK-20261202 — rifle pool/no-pool replay
+
+The shared target-pool correction was cross-checked on Baza Prime Normal Attack using the same two fixed builds in Tenno-Hub and Underframe. The target was Corpus / 2,000,000,000 Health / 300 Armor, five seconds, no headshots, Arcanes, Accurate Ammo, external statuses, or buffs. The captured Underframe Auto Build differs from the Tenno-Hub two-Forma candidate only by Hellfire R5 versus Thermite Rounds R3. Both native lists fit at two Forma (1/60 and 4/60 capacity remaining).
+
+| Corpus target pools | Local Auto Build list | Local Tenno-Hub list | Local candidate delta | Underframe Auto Build | Underframe candidate | Underframe delta |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 Shields / 0 Overguard | 138,472.17 | 138,733.46 | +0.19% | 185,293 | 183,439 | −1.00% |
+| 50k Shields / 50k Overguard | 108,632.10 | 102,112.33 | −6.00% | 154,645 | 146,660 | −5.16% |
+
+For the mixed-pool target, both models rank the captured list higher, and their relative build deltas differ by 0.84 percentage points. For the no-pool control, the local model prefers the candidate by 0.19% while Underframe prefers its captured list by 1.00%. Underframe's raw / DoT per-shot readouts were 5,257 / 168 versus 4,993 / 153 on mixed pools and 6,310 / 190 versus 6,272 / 164 on the no-pool control.
+
+This is a fixed-build, single-profile comparison, not an optimizer run. Tenno-Hub's deterministic half-open [0,5s) scorer and Underframe's Luck Averaged DPS are different evaluators; the percentages compare each tool's relative list change, not absolute scores. One native reading per list was collected. The mixed-pool direction agreement is useful counterevidence to a blanket pool-routing failure, but it does not explain the opposite Acceltra mixed-pool direction or establish broad parity, global optimality, or live-game accuracy. Fixture and provenance: scripts/fixtures/tennohubBazaPrimeMixedDefenseCommonModelCheck20261202.json.
+
+## D3-OPT-FACTION-VULNERABILITY-DEFENSE-POOLS-20261202 — shared scoring correction and holdouts
+
+### Change and validation
+
+The [official Update 36 notes](https://www.warframe.com/patch-notes/psn/36-0-0) describe faction resistances/vulnerabilities as independent of the old health-type table and universally affecting the faction. The shared target scorer previously applied typed faction vulnerability modifiers to Health but treated direct typed damage to Shields and Overguard as neutral; typed status ticks had the same pool split. The implementation now applies the faction damage-type modifier to typed direct hits and typed status damage at all three active pools. Existing separate rules remain: True damage and Slash Bleed use their Cinematic/True path, Void retains its Overguard multiplier, Magnetic status separately increases Shield/Overguard damage, Viral status separately increases Health damage, and faction-specific damage bonuses remain their own multiplier.
+
+`targetDamage.test.ts` passes **118/118**, `damageCalc.test.ts` passes **205/205**, and the fixed-window objective block passes **32/32**. The production build passes with **994 modules**, test-project TypeScript, focused ESLint, and `git -c core.whitespace=cr-at-eol diff --check` all pass. A fresh full repository run is underway with one worker to avoid the contention that caused earlier timeout-only results; no aggregate result is available yet. The previous complete suite result (before this formula correction) was 62/62 files and 1,128/1,128 tests in 4,787.66s.
+
+### Search quality after correction
+
+The mixed-defense fixed-window sample used seed `20261263`, Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic state, and 12 fixed/seeded weapon profiles. It found **zero improving legal 2-mod replacements across 3,072 scored builds** (256 per profile; 5,576 raw proposals). The Expected TTK sample used seed `20261264`, the same Corpus mixed-defense pools with 2M Health, and the same 12 profiles; it found **zero improvements across 3,072 legal 2-mod replacements** (6,599 raw proposals). These are bounded samples around the optimizer's returned builds, not a global-optimum claim. Full reports: `scripts/fixtures/tennohubFixedWindowFactionVulnerabilityCorrectionPairSample20261263.json` and `scripts/fixtures/tennohubExpectedTtkFactionVulnerabilityCorrectionPairSample20261264.json`.
+
+### Acceltra paired diagnostic
+
+Re-scoring the captured Underframe High Voltage R3 list against the earlier one-slot Stormbringer R5 comparison list shows the shared model's pool sensitivity changed materially:
+
+| Local target pools | High Voltage R3 | Stormbringer R5 | Candidate change |
+| --- | ---: | ---: | ---: |
+| No Shields / Overguard | 61,550.95 | 66,327.90 | +7.76% |
+| 500k Shields only | 279,409.34 | 271,798.18 | −2.72% |
+| 500k Overguard only | 279,409.34 | 271,798.18 | −2.72% |
+| 500k Shields + 500k Overguard | 476,458.28 | 468,449.59 | −1.68% |
+
+The paired Underframe native mixed-pool replay remains 524,198 → 535,922 (+2.24%) for the Stormbringer list. The score direction now differs between the local mixed-pool model and the native evaluator, whereas the no-pool local/native control had broadly similar relative gains. This is evidence to investigate shared status and pool event math; it does not establish which result reflects live behavior. Diagnostic values and provenance are in `scripts/fixtures/tennohubAcceltraPrimeFactionVulnerabilityCorrection20261202.json`.
+
+The corrected full-pool three-Forma Tenno-Hub search now selects Stormbringer R5 / Serration R10 / Primed Cryo Rounds R10 / High Voltage R3 / Thermite Rounds R3 / Split Chamber R5 / Rifle Elementalist R5 / Primed Bane of Corpus R10 at **645,829.07 strict DPS**, 59/60 capacity, with 1,283 candidates. Underframe Auto Polarize required four Forma for that list, so it was not used for a native build-choice score. The candidate is capacity-incomparable and cannot support a native win claim. Local optimizer calls were 15.37–16.22s on three runs; browser Worker latency remains unmeasured.
+
+The duplicated Underframe page has since been restored to the captured eight-mod baseline, three Forma, no Shields/Overguard, Rocket Impact mode, and the 5% Vigilante Set buff. The original saved page remained untouched; no build was saved or shared.
+
+## D3-OPT-ACCELTRA-NATIVE-PAIRED-REPLAY-20261202 — candidate vs. captured Underframe build
+
+The current Acceltra Prime / Rocket Explosion candidate was replayed in Underframe on a duplicate of the existing scratch page. The paired setup was Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, Single Target, 0m explosion distance, five seconds, Accurate Ammo enabled, no headshots, no external statuses or buffs, and no selected Arcane. The equipped Vigilante Armaments R5 set bonus remained active. Both builds used three Forma and were legal.
+
+Underframe's captured Auto Build list (Vigilante Armaments R5 / Serration R10 / Primed Cryo Rounds R10 / High Voltage R3 / Point Strike R5 / Rifle Elementalist R5 / Primed Bane of Corpus R10 / Hammer Shot R3) scored **524,198 Luck Averaged DPS**, with 38,792 raw and 12,771 DoT per shot. The Tenno-Hub candidate replaces High Voltage R3 with Stormbringer R5; it scored **535,922 DPS**, with 40,596 raw and 12,121 DoT per shot. That is a **2.24% native advantage** for the candidate. Its score was stable across two readings; the captured list was recalculated as a same-page control. Underframe displayed 1/60 and 4/60 capacity remaining, respectively.
+
+The same builds differ by **9.85%** in Tenno-Hub's deterministic fixed-window scorer. The native replay supports the direction of this one build choice, while the size of the predicted gain remains model-dependent. This is one weapon/attack/objective and does not establish broad superiority, native parity, or live-game accuracy. An older captured Auto Build readout was 527,796 DPS; use the fresh same-page 524,198 control for this comparison. The source of that run-to-run difference is not isolated.
+
+The diagnostic split narrows the discrepancy without resolving it. Tenno-Hub's strict-window output attributes **+13.07%** of modeled status damage and **+0.92%** of modeled direct damage to the Stormbringer candidate, for a **+9.85%** total strict-window gain. Its full-tail audit reports **+13.08%**, a different time boundary from the optimizer objective. Underframe's native per-shot readout moves in a different mix: **+4.65% raw damage** and **−5.09% DoT damage**, for +2.24% Luck Averaged DPS. The mismatch points toward shared status and target-pool timing as a useful next diagnostic; it is a single weapon profile, so no shared formula change is justified from this alone. Diagnostic fixture: `scripts/fixtures/tennohubAcceltraPrimeModelGapBreakdown20261202.json`; current-candidate input fixture: `scripts/fixtures/underframeAcceltraPrimeTennoHubCandidatePairedReplay20261202.json`.
+
+The original saved Underframe comparison page was not changed. At the time of this replay, the duplicate scratch page `Codex temporary strict-window comparison (Copy)` was left on the candidate; during the subsequent formula-correction follow-up, it was restored to the captured baseline, three Forma, and zero Shields/Overguard. It was not shared and no build was saved. Fixture: `scripts/fixtures/underframeAcceltraPrimePairedOptimizerReplay20261202.json`.
+
+## D3-OPT-ACCELTRA-CORPUS-COMMON-MODEL-COMPARE-20261202 — current full-pool winner vs. captured Underframe build
+
+The fixed-window full-pool audit was replayed for Acceltra Prime / Rocket Explosion against Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic state. It used eight slots, Catalyst, up to three Forma, no Arcane or Exilus search, and Tenno-Hub's deterministic half-open `[0,5s)` objective.
+
+The current Tenno-Hub winner is Vigilante Armaments R5 / Serration R10 / Primed Cryo Rounds R10 / Stormbringer R5 / Rifle Elementalist R5 / Primed Bane of Corpus R10 / Point Strike R5 / Hammer Shot R3. It scores **514,875.94 DPS**, uses 60/60 capacity with three Forma, and was deterministically returned after 1,663 optimizer candidates in 14.60s local Node.
+
+The captured legal Underframe Default Auto Build uses the same list except High Voltage R3 replaces Stormbringer R5. In Tenno-Hub's same scorer it scores **468,714.77 DPS** and fits at 57/60 with three Forma. An exact one-mod scan scored 371 legal neighbors; its best move is High Voltage → Stormbringer, reaching the current optimizer's 514,875.94 score, a **9.85%** common-model improvement over the captured list. This is one profile and one objective; it is neither native Underframe validation nor a global-optimum result.
+
+A read-only IAB revisit of the saved Underframe comparison page found Rocket Impact selected, with Calculate DPS at 410,503 and TTK > 5s. That attack/evaluator is not comparable. A fresh matched Rocket Explosion / Luck Averaged native replay is now recorded in the paired section above: 535,922 for the current candidate and 524,198 for the captured Auto Build list. The older 527,796 Auto Build readout remains unexplained. The original saved comparison scratch page was not modified; replay used a duplicate.
+
+Fixture: `scripts/fixtures/tennohubAcceltraPrimeCurrentStrictCorpusOptimizerReplay20261202.json`.
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Corpus --state=realistic --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeAcceltraPrimeStrictAutoBuild20261201.json
+```
+
+## D3-OPT-TTK-FOUR-SWAP-AUDIT-HARNESS-20261203 — lazy legal k-subset sampling
+
+`scripts/auditExpectedTtkPairSample.ts` now accepts four-mod replacement samples in both corpus and single-profile modes. Incoming combinations are selected as uniform k-subsets with Floyd's algorithm instead of materializing every candidate combination; `C(n,k)` supplies the raw proposal-universe count. This preserves uniform sampling without replacement over raw outgoing/incoming tuples while bounding memory for the added four-mod mode.
+
+The dry-run `node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --dry-run --seed=20261261 --samples=256 --swap-size=4 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300` succeeds and enumerates 12 representative profiles with deterministic child seeds. The corrected single-profile command uses `--worker --weapon="Braton Prime" --attack="Normal Attack" --seed=20261261 --samples=1 --swap-size=4` plus the same target flags. It sampled one legal build after four raw proposals: the exact TTK baseline was **4.241402s**, and the candidate scored **71.345444s** with three Forma and legal capacity. The optimizer call took **26.42s** local Node. This smoke validates sampler execution and placement only; one candidate is not optimizer-quality evidence. The earlier corpus-mode mistake was interrupted at 2/12 with no saved output. The full repository suite then passed in session `35874` with 62/62 files and 1,128/1,128 tests in 4,787.66s. The 12-profile holdout completed in session `37742`; results and fixture are recorded below.
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261261 --samples=256 --swap-size=4 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkAccuracyFilteredMixedDefenseFourSwapSample20261261.json
+```
+
+The script is not imported by application or test sources.
+
+## D3-OPT-TTK-MIXED-DEFENSE-FOUR-SWAP-HOLDOUT-20261261 — randomized four-mod replacements
+
+Seed `20261261` sampled **256 legal four-mod replacements per profile** across 12 fixed and seeded weapon strata under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic state. Each profile used eight main slots, Catalyst, MR30, at most three Forma, maximum-rank incoming mods, and no Arcane or Exilus search. The sample returned **zero improvements across 3,072 exact-scored legal builds**. It examined **9,987 raw tuples** out of **399,794,360**, or **0.00250%** of the raw outgoing/incoming space. Sampling was uniform without replacement over raw tuples; incompatible and illegal proposals were rejected before scoring. All 12 optimizer baselines used at most three Forma, and every sampled build passed the slot, Forma, and capacity checks.
+
+| Profile | Baseline Expected TTK | Forma | Optimizer time (local Node) | Sampled improvements |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 4.241402s | 3 | 25.58s | 0 |
+| Cedo / Normal Attack | 10.827540s | 3 | 18.97s | 0 |
+| Laetum / Normal Attack | 4.857143s | 3 | 18.86s | 0 |
+| Soma Prime / Fully Spooled | 4.999812s | 3 | 32.21s | 0 |
+| Broken War / Normal Attack | 39.000000s | 3 | 14.85s | 0 |
+| Kuva Nukor / Normal Attack | 3.687500s | 1 | 21.13s | 0 |
+| Nataruk / Perfect Shot | 5.900000s | 2 | 18.10s | 0 |
+| Torid / Grenade Impact | 9.033333s | 3 | 28.28s | 0 |
+| Kuva Ogris / Rocket Explosion | 7.100000s | 1 | 17.11s | 0 |
+| Corvas Prime / Charged Shot | 5.312500s | 3 | 7.94s | 0 |
+| Verglas Prime / Normal Attack | 6.666667s | 3 | 17.84s | 0 |
+| Arca Titron / Heavy Slam Attack | 5.457026s | 3 | 11.30s | 0 |
+
+The 12 optimizer calls totaled **232.17s**, with **18.10s median**, **7.94s minimum**, and **32.21s maximum**. These are local Node timings, not browser Worker measurements. The post-change repository suite passes **62/62 files and 1,128/1,128 tests in 4,787.66s**.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261261 --samples=256 --swap-size=4 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkAccuracyFilteredMixedDefenseFourSwapSample20261261.json
+```
+
+This is a bounded local-search sample, not exhaustive four-mod neighborhood coverage, a global-optimality proof, or evidence that Tenno-Hub beats Underframe. Extend to an independent seed and target/state stratum; fair native comparisons and browser Worker latency remain open.
+
+The first seed `20261262` attempt used 2,000,000,000 Health. Its first three profiles produced null TTK for the best sampled builds, so it was stopped before completion; no fixture was written and those non-finite results are not counted as TTK quality evidence. The same seed completed at the finite high-armor scale under Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard / Realistic state, with 256 legal four-mod replacements per profile. It found **zero improvements across 3,072 legal builds**, examining 9,536 raw tuples from a 394,627,660-tuple universe (**0.002416%**). Every optimizer and sampled TTK was finite; sampled builds were legal and within three Forma. Baseline optimizer calls totaled **204.66s**, with **14.90s median**, **6.38s minimum**, and **27.92s maximum** in local Node (not browser Worker time). The saved fixture is `scripts/fixtures/tennohubExpectedTtkAccuracyFilteredGrineerHighArmorFourSwapSample20261262.json`. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261262 --samples=256 --swap-size=4 --state=realistic --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --output=scripts/fixtures/tennohubExpectedTtkAccuracyFilteredGrineerHighArmorFourSwapSample20261262.json
+```
+
+| Profile | Baseline Expected TTK | Forma | Optimizer time (local Node) | Sampled improvements |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 30.000000s | 3 | 19.36s | 0 |
+| Cedo / Normal Attack | 31.794480s | 3 | 23.15s | 0 |
+| Laetum / Normal Attack | 16.500000s | 3 | 14.90s | 0 |
+| Soma Prime / Fully Spooled | 26.800000s | 3 | 21.94s | 0 |
+| Broken War / Normal Attack | 47.000000s | 3 | 13.78s | 0 |
+| Kuva Nukor / Normal Attack | 15.000000s | 2 | 18.26s | 0 |
+| Nataruk / Perfect Shot | 7.490000s | 2 | 18.00s | 0 |
+| Torid / Grenade Impact | 26.000000s | 3 | 27.92s | 0 |
+| Tenet Envoy / Rocket Explosion | 22.070000s | 1 | 14.50s | 0 |
+| Corvas Prime / Charged Shot | 8.437500s | 2 | 6.38s | 0 |
+| Helstrum / Explosion | 269.696005s | 3 | 13.63s | 0 |
+| Arca Titron / Heavy Slam Attack | 11.000000s | 3 | 12.85s | 0 |
+
+Together, seeds `20261261` and `20261262` found zero improvements among **6,144 legal four-mod builds** across 12 weapon strata, one mixed-defense Corpus profile and one high-armor Grineer profile. The second high-armor target uses finite 2M Health; the discarded 2B-Health run is excluded. Both samples are bounded local-search evidence and do not prove global optimality or Underframe superiority.
+
+## D3-OPT-TTK-MIXED-DEFENSE-CHAINED-TRANSITIONS-20261202 — exact-neighbor recovery with bounded family reserves
+
+Seed `20261260` exposed a chained Expected TTK search miss under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight main slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. The initial optimizer returned **8.804692s**. An independent full-pool exact one-mod audit found a legal Primed Cryo Rounds R10 → Rime Rounds R3 move at **7.804692s**. The next best exact moves changed an elemental pairing and then replaced an elemental-status mod with a critical/status mod, reaching **6.804692s**. The proxy shortlist had stopped at the earlier build because those exact slot transitions ranked poorly.
+
+Expected TTK now permits up to **nine proxy-led improvement passes**. On Shield/Overguard target pools, if the main shortlist has no exact improvement, a bounded fallback exact-scores up to **12 distinct directed pure-element transitions** and up to **16 critical-to-elemental-status alternatives** (at most four per status-element transition). The family reservations run only after the primary shortlist stalls, avoiding a full one-mod scan on every optimizer pass. This is shared effect-family search logic with no weapon-name branch and no scorer formula change. The focused regression `keeps chained elemental and critical-status transitions in mixed-defense TTK` checks the final independently scored build.
+
+The Tenet Envoy / Rocket Explosion profile now selects High Voltage R3, Stormbringer R5, Hammer Shot R3, Primed Bane Of Corpus R10, Amalgam Serration R10, Rifle Elementalist R5, Galvanized Chamber R10, and Vile Acceleration R5. It scores **6.804692s** at two Forma. The independent exact one-mod neighborhood has **404 legal moves** and no improvement. The recorded optimizer call took **15.88s** in local Node.
+
+The cross-class seed `20261260` then audited the same 12 representative profiles used by the earlier mixed-defense corpus. It found **zero improvements across 3,644 exact legal one-mod moves**. Optimizer calls totaled **233.99s**, with **18.30s median**, **11.30s minimum**, and **32.23s maximum**. Nine profiles overlap the `20261259` pair-sample timing fixture; their average per-profile timing ratio is **1.00**. The timing comparison is uncontrolled, uses local Node, and is not a browser Worker benchmark. The corpus audit's separate total elapsed fields include the optimizer plus the exact neighbor scans; use `optimizerElapsedMs` for optimizer timing.
+
+Fixtures: `scripts/fixtures/tennohubExpectedTtkTenetEnvoyMixedDefenseDeferredTransitionsAudit20261260.json` and `scripts/fixtures/tennohubExpectedTtkAccuracyFilteredMixedDefenseDeferredTransitionTimingAudit20261260.json`. Reproduce the cross-class audit with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkCorpus.ts --seed=20261260 --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkAccuracyFilteredMixedDefenseDeferredTransitionTimingAudit20261260.json
+```
+
+The focused regression, 994-module production build, test-project TypeScript, focused ESLint, and CRLF-aware diff check pass. The most recent complete repository suite passes **62/62 files and 1,127/1,127 tests in 4,710.88s**, but predates this change. A fresh run of `npx vitest run --configLoader runner --no-cache --reporter=dot --maxWorkers=2 --maxConcurrency=1` is currently running and had not completed at this checkpoint. The 2026-12-02 IAB attempt confirmed port 80 still serves stale `2bf6faea`; the current-source Vite preview on port 5181 timed out in IAB and was stopped. The result is bounded local evidence, not a global-optimality proof or Underframe comparison. Capacity/Forma parity, objective-matched native comparisons, actual Worker latency, and current-source IAB review remain open.
+
+## D3-OPT-TTK-FACTION-BASE-TRANSITION-20261202 — shortlist miss and mixed-defense holdout
+
+An exact Soma Prime / Fully Spooled / Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic audit found a finite-encounter shortlist miss. Primed Bane Of Corpus was an eligible candidate, but the proxy-best replacement retained it over a tempo mod and omitted its stronger replacement of Serration: the prior optimizer returned **7.3331457s**, while the legal Primed Bane build independently scored **4.9998124s**. A diagnostic also found Vile Acceleration classified into the coarse base-damage family, which let a broad transition reservation spend its slot on the wrong outgoing mod.
+
+The shared Expected TTK refinement now reserves up to **two** exact proposals where an eligible faction-damage mod replaces an installed base-damage mod, before broad family and slot proposals. This is an effect-family transition rule with no weapon-name branch; it does not change the exact encounter score. The regression `preserves faction-damage to base-damage transitions for finite TTK` checks the legal candidate and its independently calculated 4.9998124s result. A fresh exact full-pool scan after the correction returned the same eight-mod optimizer build and found **no improving legal one-mod neighbor across 379 moves**. Reproduce that exact scan with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Soma Prime" --attack="Fully Spooled" --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+```
+
+The post-fix randomized holdout used seed `20261259` and sampled 256 exact legal two-mod replacements in each of 12 representative profiles: Braton Prime / Normal Attack, Cedo / Normal Attack, Laetum / Normal Attack, Soma Prime / Fully Spooled, Broken War / Normal Attack, Kuva Nukor / Normal Attack, Nataruk / Perfect Shot, Torid / Grenade Impact, Acceltra Prime / Rocket Explosion, Corvas Prime / Charged Shot, Helstrum / Explosion, and Gram Prime / Heavy Slam Attack. All used Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic state, eight slots, Catalyst, MR30, up to three Forma, max-rank incoming mods, and no Arcane or Exilus optimization.
+
+| Result | Value |
+| --- | ---: |
+| Sampled legal replacements | 3,072 (256/profile) |
+| Improving sampled builds | 0 |
+| Raw proposals examined | 6,452 of 572,152 possible tuples |
+| Capacity / Forma violations | 0 / 0 |
+| Optimizer Node time, total | 228.75s |
+| Per-profile optimizer Node time, median / min / max | 18.52s / 7.89s / 31.45s |
+| Soma optimizer TTK after correction | 4.9998124s |
+
+Reproduce the randomized sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261259 --samples=256 --swap-size=2 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkAccuracyFilteredMixedDefensePairSample20261259.json
+```
+
+Fixture: `scripts/fixtures/tennohubExpectedTtkAccuracyFilteredMixedDefensePairSample20261259.json`. The focused regression, 994-module production build, focused ESLint, and `git diff --check` pass. The post-correction repository suite passes **62/62 files and 1,127/1,127 tests in 4,710.88s** with:
+
+```powershell
+npx vitest run --configLoader runner --no-cache --reporter=dot --maxWorkers=2 --maxConcurrency=1
+```
+
+The holdout and exact neighborhood establish bounded local stability only; they do not prove global optimality or that Tenno-Hub beats Underframe. Native objective-matched comparisons, capacity/Forma reconciliation, browser Worker latency, and current-source IAB visual review remain open.
+
+## D3-OPT-WINDOW-ACCURACY-FILTERED-MIXED-DEFENSE-HOLDOUT-20261258 — post-filter pair sample
+
+Seed `20261258` selected 12 representative cross-class profiles: Braton Prime, Cedo, Laetum, Soma Prime, Broken War, Kuva Nukor, Nataruk, Torid, Tenet Envoy, Mausolon (Archwing), Helstrum, and Gram Prime. All used Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic state, eight main slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization.
+
+The current Accuracy-filtered candidate pool was sampled for 256 exact legal two-mod replacements per profile. It found **zero improvements across 3,072 scored builds** from 5,908 examined raw tuples. Every optimizer baseline and sampled placement was capacity-legal and within three Forma. Baseline optimizer calls totaled **169.7s** (13.69s median, 21.99s maximum) in local Node; these are not browser Worker timings.
+
+Fixture: `scripts/fixtures/tennohubFixedWindowAccuracyFilteredMixedDefensePairSample20261258.json`. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261258 --samples=256 --swap-size=2 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubFixedWindowAccuracyFilteredMixedDefensePairSample20261258.json
+```
+
+This is a fresh bounded local-search holdout after Accuracy-changing mods were excluded; it is not exhaustive two-mod search, a global-optimality result, or evidence that Tenno-Hub beats Underframe. The post-fix repository suite passes 62/62 files and 1,126/1,126 tests. Objective-matched native comparisons, the Baza capacity/forma discrepancy, browser Worker latency, and current-source IAB review remain open.
+
+## D3-OPT-WINDOW-MIXED-DEFENSE-PAIR-COVERAGE-20261202 — same-family pair refinement
+
+The full suite after the Accuracy-mod eligibility boundary initially completed in 4,647.96s with 1,124/1,126 tests passing. After the generic same-family pair reserve below, the rerun passes **62/62 files and 1,126/1,126 tests in 4,675.42s**. The two initial mixed-defense fixed-window assertions were investigated rather than dismissed:
+
+- **Verglas Prime:** its prior legal build still scores exactly **185,674.6761** under the current scorer. The exact pair proposal replacing Bane of Corpus + Split Chamber with Primed Bane of Corpus + Vigilante Armaments existed in the sorted legal proposal set, but the exact-score shortlist omitted it. The shared fixed-window refinement now reserves up to three proposals whose incoming and outgoing effect-family multisets match, using no weapon-specific branch. This recovered the verified score in the focused mixed-defense regression. The bound increases the pair shortlist by three evaluations.
+- **Braton Prime:** the old **182,996.5934** build uses Heavy Caliber. That mod is excluded from Auto Optimize while its Accuracy/spread trade-off is unmodeled, so that threshold is outside the current supported candidate set. The current eligible-pool optimizer returns **98,924.3977 DPS**, legal at 59/60 with three Forma. Seed `20261256` sampled 256 exact legal two-mod replacements (best sample 88,652.8614 DPS); seed `20261257` sampled 256 exact legal four-mod replacements (best sample 53,869.3689 DPS). Neither found an improvement. The Braton quality regression now compares against the best current-supported two-mod sample rather than the Heavy Caliber build.
+
+The two focused mixed-defense quality tests pass (2/2, 44.33s test time), and the full fixed-window objective block passes **32/32 in 292.16s**. The 994-module production build, test-project TypeScript, focused ESLint, and CRLF-aware diff check also pass. The post-change full repository suite passes **62/62 files and 1,126/1,126 tests in 4,675.42s**. These randomized samples are local search evidence only, not proof of global optimality. Reproduce the Braton samples with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --seed=20261256 --samples=256 --swap-size=2 --output=scripts/fixtures/tennohubFixedWindowAccuracyFilteredBratonPrimeMixedDefensePairSample20261256.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --seed=20261257 --samples=256 --swap-size=4 --output=scripts/fixtures/tennohubFixedWindowAccuracyFilteredBratonPrimeMixedDefenseFourSwapSample20261257.json
+```
+
+## D3-OPT-SHARED-ACCURACY-BOUNDARY-20261202 — accuracy-mod optimizer eligibility
+
+**Full-suite reconciliation (2026-12-02, pre-fix):** After applying the Accuracy-effect eligibility filter, the full repository suite completed in 4,647.96s with 62 test files, 1,124 passing tests, and two failures (1,126 total). Both failures are mixed-defense fixed-window optimizer quality assertions in `buildOptimizer.test.ts`. The follow-up section above records the generic Verglas shortlist fix, the eligible-only Braton samples, and focused passing regressions. Do not count the previous 1,124/1,124 pass or this pre-fix full-suite result as validation of the current source state.
+
+The shared scorer parsed and displayed `accuracyBonus`, but did not change hit probability. A catalog inventory found 699 weapon profiles, including 381 firearm profiles. All 381 firearm profiles and 400 profiles overall had at least one compatible mod with an Accuracy effect; the nine distinct Accuracy mods are Guided Ordnance, Heavy Caliber, Magnum Force, Narrow Barrel, Resolute Focus, Split Flights, Tainted Shell, Targeting Subsystem, and Vicious Spread. Only one catalog profile/attack row currently has a sourced pellet-spread cone. The [Wiki Accuracy page](https://wiki.warframe.com/w/Accuracy) calculates the old Arsenal rating from attack min/max spread and spread modifiers. [Update 35.5](https://www.warframe.com/de/patch-notes/switch/35-5-0) explains that the old numeric Arsenal value did not fully match observed precision and now shows qualitative Accuracy labels plus deviation values. The legacy raw Accuracy number alone is not enough to derive each attack's spread and target overlap.
+
+The shared score explanation now marks static and conditional Accuracy components unscored and Auto Optimize skips a mod with an Accuracy effect. Other separately modeled stats on a manually equipped mod remain included in its manual score, so its score may still omit an accuracy penalty or bonus. This is conservative optimizer eligibility handling; it does not implement or validate hit probability.
+
+The Baza Prime full-pool 3-Forma replay now selects the same eight mods as Underframe's previously captured fresh Auto Build (Serration R10, Vital Sense R5, Primed Cryo Rounds R10, Malignant Force R3, Hellfire R5, Critical Delay R5, Split Chamber R5, Vile Acceleration R5). Tenno-Hub scores that list at **48,559.8383 strict `[0,5s)` DPS**, 59/60 capacity and three Forma. The exact mod-list agreement corresponds to Underframe's prior **65,810 Luck Averaged DPS** readout, but native DPS was not recalculated after this code change. The two-Forma Tenno-Hub winner is unchanged (Thermite Rounds R3 instead of Hellfire R5), scoring **48,063.2183 strict DPS** at 60/60; the prior native replay scored it **63,427**, 3.62% below Underframe's two-Forma fresh Auto Build. Underframe's page reports the latter list at two Forma, while Tenno-Hub's capacity model requires three, so this still is not a confirmed equal-budget comparison.
+
+The first run of the nine-candidate five-slot exhaustive Burst oracle failed because its brute-force reference still considered Heavy Caliber while Auto Optimize filtered it. The oracle candidate set now applies the same scoreability rule; it passes, as does the exhaustive joint Expected TTK oracle. Four focused Accuracy/Owned Only tests pass, focused ESLint and `git diff --check` pass, and `npm run build` passes with 994 modules. The initial post-filter full suite exposed two fixed-window shortlist misses; the shared same-family reserve resolves the verified Verglas case and the full fixed-window block passes 32/32. The subsequent aggregate suite passes 62/62 files and 1,126/1,126 tests in 4,675.42s. Current-source visual review was attempted through IAB using a Vite server at port 5173, but `localhost`, `127.0.0.1`, and the server's `10.0.0.40` address all timed out; the server was stopped. Port 80 still serves a stale bundle. Fixture and commands: `scripts/fixtures/tennohubBazaPrimeAccuracyAwareOptimizerReplay20261202.json`.
+
+This one list agreement is not broad native optimizer parity or superiority. The remaining accuracy work is a sourced shared spread/hit model or improved source coverage, not per-weapon score branches. The general Forma-accounting discrepancy, objective-matched Underframe comparisons across weapon classes and both finite objectives, real browser Worker latency, and current-source in-app visual review remain open.
+
+## D3-OPT-NATIVE-BAZA-PRIME-CAPACITY-PARITY-20261202 — fresh Auto Build comparison
+
+The in-app browser replayed the current Tenno-Hub Baza Prime winner on the private Underframe scratch page and also ran a fresh Underframe Default Auto Build. Both used Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard / five seconds / zero Galvanized stacks / no headshots, Arcanes, Accurate Ammo, external statuses, or buffs.
+
+Underframe's fresh Auto Build selected Serration R10, Primed Cryo Rounds R10, Malignant Force R3, Hellfire R5, Critical Delay R5, Split Chamber R5, Vile Acceleration R5, and Vital Sense R5. Underframe displayed two Forma and 1/60 capacity remaining, with **65,810 Luck Averaged DPS** (2,228 raw + 81 DoT per shot). Tenno-Hub's winner differs by one mod: it uses Thermite Rounds R3 instead of Hellfire R5. Underframe accepted that candidate at two Forma with 4/60 remaining and recalculated it at **63,427 DPS** (2,144 raw + 81 DoT per shot). The fresh native Auto Build therefore leads this one candidate replay by **3.62%**.
+
+Tenno-Hub's own strict deterministic `[0,5s)` model scores its candidate at **48,063.2183 DPS**, legal at 60/60 with two Forma. The same model evaluates Underframe's fresh Auto Build list at **48,559.8383 DPS**, but finds no two-Forma placement legal: the minimum is 63/60 at two Forma and 59/60 at three. [Published Baza Prime data](https://wiki.warframe.com/w/Module:Weapons/data/primary) lists two built-in Madurai main-slot polarities and a separate Naramon Exilus polarity. The visible Underframe grid showed Madurai at main slots 1, 6, and 8, Vazarin at 2, and Naramon at 4, while its header reported two Forma. That visible assignment and Forma count still do not reconcile with the local capacity result. Do not use the nominally higher local score as an equal-budget optimizer miss until the polarity/capacity accounting is resolved. Do not alter general capacity rules from this single fixture.
+
+The underlying Underframe scratch was restored to its recorded Heavy Caliber R10 list, Auto Polarized back to 0/60 with two Forma, and recalculated at the previously recorded **65,447 DPS** (2,214 raw + 82 DoT). No build was saved. Auto Build settings were read only and left unchanged. The capture is in `scripts/fixtures/underframeBazaPrimeNativeBuildChoiceReplay20261202.json`; local score/capacity reports are in `scripts/fixtures/tennohubBazaPrimeTwoFormaOptimizerNeighborhood20261255.json` and `scripts/fixtures/tennohubBazaPrimeCurrentUnderframeAutoBuildCapacityCheck20261255.json`.
+
+This is one negative native build-choice result with unresolved capacity parity. Underframe's Luck Averaged simulator and Tenno-Hub's deterministic fixed-window model use different event/scoring assumptions, so the absolute scores are not a common-scoring A/B. It is not evidence of broad parity, superiority, live-game accuracy, or global optimality. Remaining comparison work needs legal, same-Forma builds across multiple weapon classes and both finite objectives; the current-source IAB review and browser Worker latency are also open. See the status checkpoint for the overall progress estimate.
+
+## D3-OPT-TTK-INFESTED-UNARMORED-HOLDOUT-20261254 — target-pool cross-check
+
+Seed `20261254` covered the same 12 representative fixed/seeded weapon profiles used by the adjacent cross-class audits. The target was Infested / 2,000,000 Health / no Shields, Overguard, or Armor / Realistic conditionals. Builds used eight main slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization.
+
+The exact one-mod audit found **zero improvements across 3,836 legal add/remove/replacement neighbors**. The Expected TTK corpus script emitted this report to stdout but does not support saving a JSON fixture. The pair sampler found **zero improvements across 3,072 exact legal two-mod replacements** (256/profile), drawing them from 6,377 proposals out of 607,684 raw tuples. The triple sampler found **zero improvements across 768 exact legal three-mod replacements** (64/profile), drawing them from 1,941 proposals out of 24,202,696 raw tuples. Every sampled placement was capacity-legal and within three Forma. Pair and triple optimizer builds and TTKs matched across all 12 profiles; their TTK baselines also match the one-mod corpus output.
+
+The one-mod audit took about **364.75s** summed across profiles, including neighbor scoring. Pair and triple baseline optimizer calls totaled **234.8s** and **233.1s**, with medians **17.43s** and **17.50s**, and maxima **35.55s** and **35.53s**, respectively. These are local Node timings, not browser Worker measurements.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkInfestedUnarmoredPairSample20261254.json`
+- `scripts/fixtures/tennohubExpectedTtkInfestedUnarmoredTripleSample20261254.json`
+
+Reproduce the one-mod audit with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkCorpus.ts --seed=20261254 --state=realistic --faction=Infested --health=2000000 --shields=0 --overguard=0 --armor=0
+```
+
+Reproduce the saved pair and triple samples with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261254 --samples=256 --swap-size=2 --state=realistic --faction=Infested --health=2000000 --shields=0 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubExpectedTtkInfestedUnarmoredPairSample20261254.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261254 --samples=64 --swap-size=3 --state=realistic --faction=Infested --health=2000000 --shields=0 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubExpectedTtkInfestedUnarmoredTripleSample20261254.json
+```
+
+This adds unarmored Infested coverage to the shared Expected TTK search audit. It is bounded randomized/local-neighborhood evidence, not exhaustive higher-order search, global optimality, live-game accuracy, native Underframe parity, or Underframe superiority. No production code changed; the latest post-search-patch full suite remains 62/62 files and 1,124/1,124 tests. Fair native Underframe comparisons, practical browser Worker latency, and current-source rendered IAB review remain open.
+
+## D3-OPT-INFESTED-FIXED-WINDOW-HIGH-HEALTH-HOLDOUT-20261253 — cross-class target-pool check
+
+Seed `20261253` selected the same 12 fixed/seeded profiles across all three audits: Braton Prime / Normal Attack, Cedo / Normal Attack, Laetum / Normal Attack, Soma Prime / Fully Spooled, Broken War / Normal Attack, Kuva Nukor / Normal Attack, Nataruk / Perfect Shot, Torid / Grenade Impact, Kuva Ogris / Rocket Explosion, Mausolon (Archwing) / Auto, Verglas Prime / Normal Attack, and Gram Prime / Heavy Slam Attack.
+
+The common target was Infested / 2,000,000,000 Health / no Shields, Overguard, or Armor / Realistic conditionals. Each build used eight main slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. The five-second objective fires attacks during `[0,5s)`, resolves supported status and attached damage before the endpoint, clips overkill, and divides applied damage by five seconds.
+
+The exact one-mod audit found **zero improvements across 3,840 legal add/remove/replacement neighbors**. Seed `20261253` also sampled 256 exact legal replacements in each of the same 12 profiles for two-mod and four-mod changes. Both found **zero improvements across 3,072 scored builds**. Pair sampling examined 5,995 proposals from 516,992 raw tuples (1.160%); four-mod sampling examined 8,309 from 325,487,190 tuples (0.002552%). The sparse four-mod coverage is a bounded probe, not an exhaustive neighborhood.
+
+All three audits reproduced the same optimizer build and score in each profile. Every optimizer baseline and accepted sample was capacity-legal and within three Forma. The one-mod audit took 162.8s summed across profiles, including exact neighbor scoring. Pair and four-mod optimizer calls totaled 136.7s and 136.9s, with medians of 10.83s and 10.92s and maxima of 15.72s and 15.75s. These are local Node timings, not browser Worker measurements.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubFixedWindowInfestedHighHealthHoldout20261253.json`
+- `scripts/fixtures/tennohubFixedWindowInfestedHighHealthPairSample20261253.json`
+- `scripts/fixtures/tennohubFixedWindowInfestedHighHealthFourSwapSample20261253.json`
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261253 --faction=Infested --health=2000000000 --shields=0 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubFixedWindowInfestedHighHealthHoldout20261253.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261253 --samples=256 --swap-size=2 --faction=Infested --state=realistic --health=2000000000 --shields=0 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubFixedWindowInfestedHighHealthPairSample20261253.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261253 --samples=256 --swap-size=4 --faction=Infested --state=realistic --health=2000000000 --shields=0 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubFixedWindowInfestedHighHealthFourSwapSample20261253.json
+```
+
+This adds unarmored Infested evidence to the shared five-second optimizer audit. It does not establish global optimality, live-game accuracy, native Underframe parity, or Underframe superiority. The current-source rendered IAB review remains open; the local Vite fallback and browser attach timed out on this turn.
+
+## D3-OPT-TTK-FULLY-STACKED-MIXED-DEFENSE-TRIPLE-SWAP-AUDIT-20261252 — higher-order search cross-check
+
+The seeded Expected TTK sampler now accepts `--swap-size=1|2|3`; its default remains two, preserving pair-audit behavior. Seed `20261252` sampled 256 exact legal three-out/three-in replacements in each of the same 12 representative weapon classes under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked. Builds used eight slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization.
+
+The sample found **zero improvements across 3,072 legal builds**. It examined **7,851 proposals** from **24,202,696 raw tuples** (0.0324%); all sampled builds were capacity-legal and within the Forma limit. This adds a higher-order search probe to the Fully Stacked Expected TTK pair sample. It does not exhaust three-mod replacements, establish global optimality, or show Underframe superiority.
+
+The twelve baseline optimizer calls totaled **178.2s**, with a **14.13s median** and **23.75s maximum** in this local Node audit. These are not browser Worker measurements.
+
+The generic sampler extension was validated with 16-sample Braton one-mod and 32-sample Braton triple-swap smokes, a full 12-profile holdout, test-project TypeScript, focused ESLint, and a replay of the prior Braton pair seed. The pair replay matched the recorded optimizer TTK, legal sample count, raw draws, best sampled TTK, and best sampled build exactly; no production scorer or optimizer code changed.
+
+Fixture: `scripts/fixtures/tennohubExpectedTtkFullyStackedMixedDefenseTripleSample20261252.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261252 --samples=256 --swap-size=3 --state=fullyStacked --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkFullyStackedMixedDefenseTripleSample20261252.json
+```
+
+The current-source IAB review remains open. Port 80 serves stale `version=2bf6faea`; Vite's current-source preview at port 81 timed out in IAB.
+
+## D3-OPT-TTK-FULLY-STACKED-MIXED-DEFENSE-PAIR-AUDIT-20261251 — conditional-state cross-check
+
+Seed `20261251` sampled 256 exact legal two-mod replacements per profile across 12 representative fixed/seeded weapon classes under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked. Each build used eight slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization.
+
+The sample found **zero improvements across 3,072 legal pairs**. It examined **6,146 proposals** from **604,128 raw tuples** (1.017%); all sampled builds were capacity-legal and within the Forma limit, and each optimizer baseline used at most three Forma. This adds Fully Stacked conditional-state evidence alongside the Realistic mixed-defense and high-armor Expected TTK pair samples. It does not prove global optimality, live-game accuracy, or Underframe superiority.
+
+The twelve baseline optimizer calls totaled **170.4s**, with a **14.03s median** and **23.33s maximum** in this local Node audit. Helstrum's 114s result is modeled Expected TTK, not optimizer runtime. These measurements do not estimate browser Worker latency.
+
+Fixture: `scripts/fixtures/tennohubExpectedTtkFullyStackedMixedDefensePairSample20261251.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261251 --samples=256 --state=fullyStacked --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkFullyStackedMixedDefensePairSample20261251.json
+```
+
+The post-patch full suite remains **62/62 files and 1,124/1,124 tests in 5,103.30s**. Broader objective-matched Underframe comparisons, practical browser Worker latency, and current-source rendered IAB review remain open.
+
+## D3-OPT-TTK-GRINEER-HIGH-ARMOR-PAIR-AUDIT-20261250 — target-pool cross-check
+
+Seed `20261250` sampled 256 exact legal two-mod replacements/profile across the 12 representative fixed/seeded weapon classes: **3,072 legal pairs** under Grineer / 2,000,000 Health / 3,000 Armor / zero Shields and Overguard / Realistic, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. It found **zero improvements**. Optimizer baselines and sampled best builds remained capacity/FORMA legal.
+
+The sampler examined 6,034 proposals from 607,684 raw tuples (0.993%) to accept the 3,072 legal builds. The baseline optimizer calls totaled **218.5s**, with **18.95s median** and **29.95s maximum** in this local Node audit. The Helstrum baseline's 269.70s value is its modeled Expected TTK, not optimizer runtime. These Node measurements do not estimate browser Worker latency.
+
+This is a second target-pool check for the shared Expected TTK pair search, complementing the mixed-defense seed `20261249`. It is bounded randomized evidence, not an exhaustive pair search, global-optimality proof, or Underframe-superiority result. Fixture: `scripts/fixtures/tennohubExpectedTtkGrineerHighArmorPairSample20261250.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261250 --samples=256 --state=realistic --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --output=scripts/fixtures/tennohubExpectedTtkGrineerHighArmorPairSample20261250.json
+```
+
+The post-patch full suite passes **62/62 files and 1,124/1,124 tests in 5,103.30s**. Broader objective-matched Underframe comparisons, practical browser Worker latency, and current-source rendered IAB review remain open.
+
+## D3-OPT-TTK-MIXED-DEFENSE-PAIR-AUDIT-20261249 — pair miss corrected
+
+The Expected TTK pair sampler accepts faction and Health / Shields / Overguard / Armor overrides, emits deterministic per-profile seeds, and saves its report as UTF-8 JSON with `--output`.
+
+The pre-fix seed `20261249` sampled 256 exact legal two-mod replacements per profile across 12 profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with eight slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. It found one improvement: Acceltra Prime / Rocket Explosion changed from 4.8s to 4.3s Expected TTK by replacing Primed Cryo Rounds + Malignant Force with Rime Rounds + Vital Sense. Its exact legal one-mod neighborhood had no improvement, identifying a bounded pair-shortlist gap.
+
+The shared TTK pair shortlist now reserves up to eight distinct critical-damage + elemental-status proposals that replace two installed elemental mods. The reserve is generic and effect-family based; it has no weapon-name branch and does not alter scoring. The targeted regression passes 1/1. A fresh full-catalog Acceltra audit selects the sampled pair, independently scores 4.3s, and finds no improving exact legal one-mod move across 403 neighbors. Its candidate optimizer run took 20.09s; this is one local measurement, not a browser Worker latency claim. Capture: `scripts/fixtures/tennohubExpectedTtkMixedDefenseAcceltraPostFix20261249.json`.
+
+The same-seed post-fix holdout found **zero improving samples across 3,072 exact legal two-mod replacements** (256 in each of the 12 profiles). Acceltra's optimized baseline is now the 4.3s build; no sampled legal pair improved it. The twelve baseline `optimizeBuild` calls totaled **265.6s**, with **21.2s median** and **34.7s maximum** in this local Node audit. This is not browser Worker latency. This is bounded local stability under one mixed-defense target/state, not global-optimality proof or evidence of Underframe superiority. Capture: `scripts/fixtures/tennohubExpectedTtkMixedDefensePairSamplePostFix20261249.json`.
+
+Reproduce the post-fix sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261249 --samples=256 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkMixedDefensePairSamplePostFix20261249.json
+```
+
+The previous clean aggregate suite was **62/62 files and 1,123/1,123 tests in 5,516.99s**. After this production optimizer patch and regression, a two-worker full-suite rerun passed **62/62 files and 1,124/1,124 tests in 5,103.30s**. Broader objective-matched Underframe comparisons, practical browser Worker latency, and current-source rendered IAB review remain open.
+
+## D3-OPT-TTK-MIXED-DEFENSE-FAMILY-RESERVES-20261247 — randomized holdout and shared correction
+
+### Isolated optimizer timeout triage — 2026-12-01
+
+The prior full-suite run had 11 failures after 61/62 files passed; the score mismatches have since been corrected as strict-window test-oracle errors, while the remaining reports involved slow optimizer tests. To separate real assertion failures from contention, the following current-source test groups were run independently and all passed: War/Exilus/Acceltra capacity and Arcane cases (3/3, 78.53s); joint mod/Arcane Expected TTK exhaustive oracles (2/2, 420.33s); five-mod/three-slot TTK (1/1, 89.64s); six-mod/three-slot TTK plus five-second DPS (1/1, 162.34s); five-mod/five-slot R1-owned TTK (1/1, 219.53s); and five-mod/five-slot R1–R2-owned TTK (1/1, 675.71s). These runs support contention as one possible cause but do not establish that a clean full suite will pass. In particular, the longest single oracle takes over eleven minutes. A clean repository suite with reduced worker contention remains required; no optimizer audit was run concurrently with these tests.
+
+The Expected TTK corpus harness now accepts `--faction`, `--state`, `--health`, `--shields`, `--overguard`, and `--armor`; those values are emitted in the corpus assumptions and passed to every exact full-pool profile audit. Existing defaults remain Grineer / 100,000 Health / zero Shields and Overguard / 3,000 Armor / Realistic.
+
+Seed `20261247` was run before the search correction on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with 12 representative profiles, eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus optimization. Five exact legal one-mod neighborhoods found improvements: Braton Prime 7.5052→5.3841s (Heavy Caliber R10→Galvanized Aptitude R10); Laetum 8.8500→6.0000s (Pistol Pestilence R3→Jolt R3); Kuva Nukor 3.9375→3.6875s (Primed Expel Corpus R10→Pistol Elementalist R5); Torid 9.6667→9.0333s (Heavy Caliber R10→Galvanized Aptitude R10); and Acceltra Prime 5.0000→4.8000s (Magnetic Capacity R3→Malignant Force R3). The other seven profiles had no improving neighbor. This is a new mixed-defense finite-TTK holdout, not evidence about native Underframe scores or live-game accuracy.
+
+The shared search now reserves a bounded set of elemental/status candidate families and incoming/outgoing family-pair transitions when Expected TTK targets include Shields or Overguard. Rank-aware predicates identify direct damage per active status and mods that combine elemental damage with fire/charge/attack speed only inside this mixed-defense TTK reserve. The targeted `elemental-tempo`→`base-damage` transition catches finite-encounter replacements whose tempo can improve kill timing even when the generic scaling proxy underranks them. These are effect-family rules with no weapon-name branch and no score-formula change. Fixed-window family signatures and candidate ordering are unchanged by this patch.
+
+The focused post-fix Braton audit selected Galvanized Aptitude R10 and Vile Acceleration R5, scoring **4.2414s Expected TTK** with three Forma. An exact legal one-mod neighborhood found no improvement across **228 moves**. The pre-fix optimizer build scored 7.5052s and missed the Galvanized Aptitude swap.
+
+The same-seed current-source corpus now completes with **zero improving legal one-mod neighbors across 3,740 exact moves** in all 12 profiles. Laetum demonstrates the second correction: its final list selects Accelerated Isotope R3 and scores **4.8571s**, with no improvement among 347 legal neighbors (the prior list scored 6.0000s and its best neighbor scored 5.2000s). The fixed- and seeded-class profiles all remain stable on exact rescoring. This is bounded one-mod local-search evidence under one mixed-defense target/state; it is not an exhaustive or global-optimality proof.
+
+The focused regression `reserves elemental-plus-tempo transitions for mixed-defense Expected TTK` passes 1/1. It checks build legality, three-Forma cap, Laetum's selected shared-family candidate, and independent exact rescore. Four fixed-window mismatch assertions from the full-suite output were traced to their oracle helper using full-tail damage while the optimizer's objective uses strict `[0,5s)` damage. The randomized six-mod/three-slot, eight-mod/five-slot, joint mod/Arcane, and one-Forma exact-oracle tests now use the independent strict-window breakdown and pass together (4/4 in 546.16s). No production fixed-window score formula changed.
+
+The full repository suite ended with 61/62 files and 1,111/1,122 tests passing; the remaining reported failures were long optimizer-test timeouts. That run overlapped long profile audits and started before the latest TTK change and oracle-test correction, so a clean full-suite run is still required. The focused current-source checks pass: mixed-defense TTK regression, four corrected exact oracles, test-project TypeScript, focused ESLint, `git diff --check`, fixture consistency, and `npm run build` (994 modules). The build retains the existing large-chunk warning.
+
+Reproduce the before/after audit and focused Braton detail with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkCorpus.ts --seed=20261247 --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+```
+
+Captures: pre-fix `scripts/fixtures/tennohubExpectedTtkCorpusMixedDefense20261247.json`; first-pass Braton detail `scripts/fixtures/tennohubExpectedTtkCorpusMixedDefenseBratonDetails20261247.json`; Braton post-fix detail `scripts/fixtures/tennohubExpectedTtkCorpusMixedDefenseBratonPostFix20261247.json`; Laetum post-fix detail `scripts/fixtures/tennohubExpectedTtkCorpusMixedDefenseLaetumPostFix20261247.json`; current-source 12-profile summary `scripts/fixtures/tennohubExpectedTtkCorpusMixedDefenseFinal20261247.json`; and the earlier first-correction corpus capture `scripts/fixtures/tennohubExpectedTtkCorpusMixedDefensePostFix20261247.json`.
+
+The full four-test corrected strict-window oracle batch passed before the final local-family narrowing. After that change, the mixed-defense Laetum regression and both joint Arcane/window oracle cases passed; the six-mod/three-slot and eight-mod/five-slot corrected cases were not rerun. Current test-project TypeScript, focused ESLint, diff checks, and production build pass. The full repository suite must be rerun after isolated timeout triage, with no concurrent optimizer corpus jobs. The localhost IAB still serves stale `version=2bf6faea`; current-source visual review remains pending.
+
+## D3-OPT-FULLY-STACKED-MIXED-DEFENSE-FOUR-SWAP-HOLDOUT-20261246 — conditional-state cross-check
+
+The fixed-window sampler used Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor in Fully Stacked state, with eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus search. Seed `20261246` sampled 256 exact legal four-out/four-in replacements for each of 12 representative profiles.
+
+The sample found **zero improvements across 3,072 legal builds**, drawn from **7,939 raw proposals**. The summed raw proposal universe was 304,886,750 tuples, so the sample examined **0.002604%**. The maximum baseline was **1,994,938.52 DPS**, far below the **400,200,000 DPS** five-second target-pool ceiling. This is a bounded randomized probe, not exhaustive search.
+
+This crosses Fully Stacked conditionals with the mixed Shield/Overguard pool; it does not isolate the effect of state from target defenses or establish a complete factorial result. Together with Realistic mixed-defense seed `20261245` and Fully Stacked shield-only seeds `20261243`/`20261244`, four runs found zero improvements in **9,984 exact legal four-mod samples** across two conditional states and three pool/state combinations. No production scoring/search code changed. Fixture assertions confirm the seed, sample shape, state, legal count, and zero improvements.
+
+Reproduction command:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261246 --samples=256 --swap-size=4 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictMixedDefenseFullyStackedFourSwap20261246.json
+```
+
+Capture: `scripts/fixtures/tennohubFixedWindowStrictMixedDefenseFullyStackedFourSwap20261246.json`. Full-suite triage, broader objective/target coverage, objective-matched Underframe comparisons, browser Worker latency, and current-source IAB review remain open.
+
+## D3-OPT-MIXED-DEFENSE-CORPUS-FOUR-SWAP-HOLDOUT-20261245 — cross-defense coordinated replacements
+
+The fixed-window sampler used Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor in Realistic state, with eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus search. Seed `20261245` sampled 256 exact legal four-out/four-in replacements for each of 12 representative profiles.
+
+The sample found **zero improvements across 3,072 legal builds**, drawn from **8,136 raw proposals**. The summed raw proposal universe was 310,637,740 tuples, so the sample examined **0.002619%**. The maximum baseline was **720,624.85 DPS**, far below the **400,200,000 DPS** five-second target-pool ceiling. This is a bounded randomized probe, not exhaustive four-mod search.
+
+Together with Fully Stacked Corpus shield-only seeds `20261243` and `20261244`, the current three four-mod runs found zero improving replacements across **6,912 legal samples** in two states and two pools. The state and pool combinations are not factorially exhaustive, the samples cover a very small fraction of raw tuple universes, and the result does not establish global optimality or Underframe superiority. No production scoring/search code changed. Fixture assertions confirm the seed, sample shape, state, legal count, and zero improvements.
+
+Reproduction command:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261245 --samples=256 --swap-size=4 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictMixedDefenseFourSwap20261245.json
+```
+
+Capture: `scripts/fixtures/tennohubFixedWindowStrictMixedDefenseFourSwap20261245.json`. Full-suite triage, wider objective/target coverage, native Underframe comparison, browser Worker latency, and current-source IAB review remain open.
+
+## D3-OPT-FULLY-STACKED-CORPUS-SHIELD-FOUR-SWAP-HOLDOUT-20261244 — independent 256-per-profile sample
+
+An independent seed used the same Fully Stacked Corpus / 2,000,000,000 Health / 500,000 Shields / zero Overguard / 300 Armor target pool, five-second window, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. Seed `20261244` sampled 256 exact legal four-out/four-in replacements for each of the same 12 representative profiles.
+
+The sample found **zero improvements across 3,072 legal builds**, drawn from **8,553 raw proposals**. The summed raw proposal universe was 304,886,750 tuples, so the sample examined **0.002805%**. The maximum baseline was **1,782,937.84 DPS**, far below the **400,100,000 DPS** five-second target-pool ceiling. This adds independent randomized depth but remains non-exhaustive.
+
+Together with seed `20261243` (64 legal four-mod samples/profile, 768 total, zero improvements), the two seeds cover different randomized strata selections and tuple samples, with the eight fixed profiles shared. This is evidence against common coordinated four-mod misses on this target pool only, not exhaustive or global quality evidence. No production scoring/search code changed. Fixture validation confirms 12 profiles, four-mod scope, Fully Stacked state, sample counts, and zero improvements.
+
+Reproduction command:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261244 --samples=256 --swap-size=4 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=0 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictCorpusShieldFullyStackedFourSwap20261244.json
+```
+
+Capture: `scripts/fixtures/tennohubFixedWindowStrictCorpusShieldFullyStackedFourSwap20261244.json`. Full-suite triage, broader objective/target coverage, objective-matched Underframe comparisons, browser Worker latency, and current-source IAB review remain open.
+
+## D3-OPT-FULLY-STACKED-CORPUS-SHIELD-FOUR-SWAP-HOLDOUT-20261243 — coordinated four-mod replacements
+
+The fixed-window sampler used Corpus / 2,000,000,000 Health / 500,000 Shields / zero Overguard / 300 Armor in Fully Stacked state, with eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus search. Seed `20261243` sampled 64 exact legal four-out/four-in replacements for each of 12 representative profiles.
+
+The sample found **zero improvements across 768 legal builds**, drawn from **2,108 raw proposals**. The summed raw proposal universe was 309,557,780 tuples, so the sample examined 0.000681%; it is a narrow coordinated-change probe, not exhaustive search. The maximum baseline was **1,975,568.08 DPS**, far below the **400,100,000 DPS** five-second target-pool ceiling, so target saturation did not hide improvements.
+
+The fixture asserts the seed, four-mod scope, 12 profiles, Fully Stacked parent/child state, legal sample count, zero improvements, and output parsing. No production score/search code changed. The full repository suite remains in progress without an aggregate result.
+
+Reproduction command:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261243 --samples=64 --swap-size=4 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=0 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictCorpusShieldFullyStackedFourSwap20261243.json
+```
+
+Capture: `scripts/fixtures/tennohubFixedWindowStrictCorpusShieldFullyStackedFourSwap20261243.json`. More independent target/state samples, larger coordinated samples, objective-matched Underframe comparisons, browser Worker latency, current-source IAB review, and full-suite triage remain open.
+
+## D3-OPT-UNDERFRAME-CEDO-CONSTRAINT-MISMATCH-20261201 — diagnostic only
+
+On Underframe's local-only Cedo scratch, the target was Corpus / 2,000,000,000 Health / 500,000 Shields / zero Overguard / 300 Armor, with a five-second Normal Attack, no headshots, external statuses, Exilus, or Arcanes, and fully stacked Galvanized Hell/Savvy sliders. Underframe Auto Build returned **318,122 Luck Averaged DPS** (28,455 raw + 43 DoT per shot), but the initial eight-mod list showed **0 Forma and -22/60 capacity**. Auto Polarize then set **3 Forma and 60/60 capacity**; a fresh Luck Averaged recalculation remained **318,122**. The resulting list is capacity-legal at the local three-Forma budget, though Underframe's default Auto Build configuration was not inspected.
+
+On the same target, Tenno-Hub's optimizer candidate returned **420,357.70 strict `[0,5s)` DPS** in Tenno-Hub's deterministic scorer. The captured Underframe list rescored at **103,267.58** in that same local scorer (zero modeled DoT, 40 attacks). Its +307.06% local-model delta over the captured list is not a native Underframe result and does not establish superiority. The candidate was not replayed natively: Underframe's picker did not return Motus Setup. The legal Underframe-list readout does not provide an equal-build-choice replay. No scoring or optimizer source changed.
+
+The temporary local-only Underframe scratch was restored to an empty Cedo build with its default target and feature toggles. Its named entry remains in the local build list because the site's delete prompt stated the action could not be undone; the prompt was canceled. It was not shared or exported.
+
+Do not reuse these readouts as a direct optimizer comparison. A valid next replay needs the exact Tenno-Hub list to be representable in Underframe, both lists legal under the same Forma/capacity budget, the same conditional state, and fresh native recalculation for each.
+
+## D3-OPT-FULLY-STACKED-CORPUS-SHIELD-PAIR-HOLDOUT-20261242 — new conditional state, uncapped target pool
+
+The fixed-window pair audit used Corpus / 2,000,000,000 Health / 500,000 Shields / zero Overguard / 300 Armor in Fully Stacked state, with eight slots, a Catalyst, up to three Forma, and Arcane/Exilus search disabled. Seed `20261242` sampled 512 legal two-mod replacements for each of 12 representative profiles.
+
+The sample found **zero improving swaps across 6,144 exact-scored legal builds**, drawn from **11,121 raw proposals**. The maximum optimizer baseline was **1,975,568.08 DPS**, well below the 400,100,000 DPS ceiling for the 2,000,500,000-point target pool divided by the five-second window; the fixed-window score was not saturated. This adds Fully Stacked conditional-state coverage to the existing Realistic-state target-pool audits, but it is not exhaustive, does not establish global optimality, and is not an Underframe comparison.
+
+The corpus output originally inherited `assumptions.state: "realistic"` from the default corpus even though the per-profile runs were Fully Stacked. The sampler now writes the selected conditional-state mode to that field, and the fixture metadata was corrected after verifying that every child result already recorded Fully Stacked. Focused ESLint, fixture assertions, and `git diff --check` pass; no production scoring or optimizer code changed.
+
+Reproduction command:
+
+```text
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261242 --samples=512 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=0 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictCorpusShieldFullyStackedPairSample20261242.json
+```
+
+Capture: `scripts/fixtures/tennohubFixedWindowStrictCorpusShieldFullyStackedPairSample20261242.json`. Underframe comparisons, browser Worker latency, current-source IAB review, full-suite validation, and broader search quality remain open.
+
+## D3-OPT-PURE-OVERGUARD-CRITICAL-STATUS-PAIR-RESERVE-20261233 — elemental variants were collapsed before exact scoring
+
+The fixed-window sample used Orokin / 2,000,000,000 Health / zero Shields / 1,000,000 Overguard / 3,000 Armor / Realistic state, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. Seed `20261233` sampled 512 legal two-mod replacements for each of 12 representative profiles (6,144 exact-scored swaps total).
+
+Before the newest correction, Verglas Prime had one sampled improvement: replacing Vigilante Armaments + Malignant Force with Critical Delay + Vital Sense increased strict `[0,5s)` DPS from **101,716.69 to 115,859.58 (+13.9%)**. The other 11 profiles had no improvement. The pair proposal existed, but the fixed-window shortlist omitted it because a higher-proxy critical pair with an elemental Heat alternative occupied the related family slots.
+
+On shield/Overguard targets, the shortlist now reserves up to one incoming two-critical pair replacing multishot plus an elemental-status mod for each primary elemental status family. The reserve is bounded by the four primary elemental status types and uses effect-family classification. It changes candidate coverage only; it adds no weapon-name rule and no damage formula.
+
+A regression that requires the optimizer to reach the sampled DPS and checks an independent strict-window rescore failed before the change and passes after (1/1 in 18.22s). The same seed was rerun and found zero improvements across **6,144 legal pairs** from **11,852 raw proposals**. Independent seed `20261234` also found zero improvements across **6,144 pairs** from **11,814 raw proposals**. The optimizer now scores Verglas at **124,121.59 DPS**, above the sampled 115,859.58. This closes the observed sampled miss across two seeds; it remains bounded evidence.
+
+Pre-fix capture: `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPairSampleCurrentSeed20261233.json`. Post-fix captures: `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPairSamplePostFixSeed20261233.json` and `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPairSamplePostFixSeed20261234.json`. The complete fixed-window optimizer block passes **32/32** in 336.82s; test-project TypeScript, focused ESLint, `git diff --check`, and the 994-module production build pass (with the existing large-chunk warning). IAB loaded the stale port-80 bundle (`2bf6faea`); the current-source preview on port 4173 timed out, so rendered verification of this source is incomplete. Broader Underframe comparisons, browser Worker latency, full-suite validation, and global quality remain open.
+
+## D3-OPT-MIXED-DEFENSE-CRIT-TEMPO-PAIR-RESERVE-20261231 — proxy-equivalent incoming pairs were omitted from exact refinement
+
+The fixed-window randomized audit used Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic state, eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus search. It covered 12 representative weapon/attack profiles and sampled exact legal replacements of two installed mods with two full-catalog mods.
+
+The prior search produced two improving samples in seed `20261231` (1,024 legal pairs/profile; 12,288 pairs from 22,535 raw tuples). Braton Prime improved from **94,072.87 to 182,996.59 strict `[0,5s)` DPS** (+94.5%) by replacing Stormbringer + Hammer Shot with High Voltage + Serration. Cedo improved from **221,329.73 to 228,824.70 DPS** (+3.39%) by replacing Accelerated Blast + Primed Cleanse Corpus with Amalgam Shotgun Barrage + Critical Deceleration. The Braton family transition was already covered by the prior reserve; the Cedo proposal existed in the generated pair set but the single reserve selected another proxy-equivalent incoming pair.
+
+The pair shortlist now preserves up to four distinct incoming pairs for critical/fire-rate candidates replacing faction-damage/fire-rate mods on shield/Overguard windows. It selects by effect families and distinct incoming signatures, not weapon names. The Cedo regression now reaches the sampled **228,824.70 DPS** build. No damage formula changed.
+
+The exact same seed and target were rerun after the change: zero improvements across **12,288 legal pairs** from **22,667 raw tuples**. Independent seed `20261232` sampled 512 legal pairs/profile and also found zero improvements across **6,144 pairs** from **11,249 raw tuples**. Together these are 18,432 sampled legal swaps over the same 12 profiles, not an exhaustive pair search or global-optimality result.
+
+The one-run optimizer median across the 12 profiles rose from **14,777.8ms to 15,645.1ms** and summed optimizer time from **175.2s to 197.4s** on seed `20261231`. This is an uncontrolled observation; added exact shortlist work and host variance are not separated.
+
+Captures:
+
+- Intermediate (before the final Cedo reserve): `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSamplePostFixSeed20261231.json`
+- Final same-seed holdout: `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSampleFinalSeed20261231.json`
+- Independent seed: `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSampleFinalSeed20261232.json`
+
+The focused Braton/Cedo regression passes 1/1 and independently rescores the returned builds. The complete fixed-window optimizer block passes **31/31** in 340.43s. Test-project TypeScript, focused ESLint, `git diff --check`, and the 994-module production build pass; the build has the existing large-chunk warning. Full-suite validation, pure-Overguard randomized checks, Underframe comparisons, browser Worker latency, current-source IAB review, and global quality remain open.
+
+## D3-OPT-STRICT-CORPUS-SHIELD-PAIR-FAMILY-CORRECTION-20261229 — independent sample found and closed a shared search miss
+
+The fixed-window pair audit used Corpus / 2,000,000,000 Health / 1,000,000 Shields / zero Overguard / 300 Armor / Realistic state, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. It covered 12 representative weapon/attack profiles and sampled 1,024 exact legal two-out/two-in replacements per profile from the full compatible mod pool.
+
+Before the correction, seed `20261229` found two improving legal swaps, both on Kuva Nukor. Its optimizer list scored **174,737.64 strict `[0,5s)` DPS**. Replacing Pistol Pestilence + Scorch with Pistol Elementalist + Primed Pistol Gambit scored **364,810.60 DPS** (**+108.78%**) under the same exact scorer. The sampled lists were legal with up to three Forma. This was a genuine shared-search miss; no damage formula changed.
+
+The fixed-window pair refinement now reserves one additional exact-score candidate for an incoming Status Damage + Critical Chance pair when it replaces two elemental mods on shield/Overguard profiles. The rule uses effect families, not a weapon-specific branch. After that pair is scored, exact local refinement finds a still stronger legal Kuva Nukor result: Pistol Elementalist + Jolt with the other selected mods, at **406,720.09 DPS** (**+132.76%** vs. the pre-fix optimizer). A mixed Corpus shield/Overguard Kuva Nukor regression also now returns **720,624.85 DPS**, up from its former 556,681.92 expectation (**+29.45%**); the regression independently rescores the returned build.
+
+The exact same seed, target, strata, and sample count were rerun after the correction. The post-fix audit found **zero improving swaps in 12,288 legal pairs** (22,868 raw proposals), including Kuva Nukor. An independent post-fix seed `20261230` on the same shield-only Corpus pool found zero improvements in another **12,288 legal pairs** (22,373 raw proposals). Across both post-fix seeds that is **24,576 exact-scored legal swaps** over the same 12 classes. This closes the observed sampled miss only; it is not an exhaustive pair search or a global-optimality claim, and mixed/Overguard post-fix holdouts remain open.
+
+Captures:
+
+- Pre-fix: `scripts/fixtures/tennohubFixedWindowStrictCorpusShieldPairSample20261229.json`
+- Post-fix: `scripts/fixtures/tennohubFixedWindowStrictCorpusShieldPairSamplePostFix20261229.json`
+- Independent post-fix seed: `scripts/fixtures/tennohubFixedWindowStrictCorpusShieldPairSample20261230.json`
+
+One-run median optimizer time across the 12 profiles increased from **14,332.8ms to 14,920.4ms** (+4.1%); summed time increased from **174.5s to 181.8s** (+4.2%). Treat these as noisy single-run observations, not a controlled latency benchmark.
+
+Validation: the complete fixed-window optimizer block passes **30/30** in 281.22s; test-project TypeScript, focused ESLint, and `npm run build` pass (994 modules transformed, with the existing Vite large-chunk warning). The full repository suite remains open.
+
+Reproduce the post-fix holdout with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261229 --samples=1024 --state=realistic --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictCorpusShieldPairSamplePostFix20261229.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261230 --samples=1024 --state=realistic --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictCorpusShieldPairSample20261230.json
+npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts -t "fixed-window DPS objective"
+npx tsc --noEmit -p tsconfig.test.json
+npx eslint src/domain/logic/buildOptimizerCore.ts src/domain/logic/__tests__/buildOptimizer.test.ts
+npm run build
+```
+
+## D3-OPT-UNDERFRAME-BAZA-HORIZON-SENSITIVITY-20261201 — controlled damage-mod swap across score horizons
+
+On the private Underframe Baza Prime / Normal Attack scratch used for the five-second Heavy Caliber/Serration comparison, only the simulation horizon and the selected damage mod were changed. The target remained Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard, with no Arcanes, headshots, Accurate Ammo, external statuses, or external buffs. Each read was recalculated after the mod or horizon change. The existing five-second baseline had five repeated reads per build with identical results.
+
+| Horizon | Heavy Caliber R10 | Serration R10 | Higher read |
+| --- | ---: | ---: | --- |
+| 5 s | 65,447 DPS; 2,214 raw + 82 DoT/shot | 65,810 DPS; 2,228 raw + 81 DoT/shot | Serration (+0.55%) |
+| 30 s | 103,681 DPS; 3,098 raw + 559 DoT/shot | 103,459 DPS; 3,099 raw + 550 DoT/shot | Heavy Caliber (+0.21%) |
+| 60 s | 120,716 DPS; 3,185 raw + 1,071 DoT/shot | 121,057 DPS; 3,188 raw + 1,081 DoT/shot | Serration (+0.28%) |
+| 120 s | 152,606 DPS; 3,234 raw + 2,149 DoT/shot | 152,192 DPS; 3,231 raw + 2,138 DoT/shot | Heavy Caliber (+0.27%) |
+
+All observed differences are below 0.56%, and the preferred mod changes with the horizon. The sharply increasing DoT per shot shows that the score is sensitive to the length of the native simulation; repeated identical reads at one horizon establish repeatability, not horizon-independent ranking or accuracy behavior. This probe does not identify Underframe's random-seed policy or isolate accuracy from status accumulation and other horizon effects. The Baza page was restored to its original Heavy Caliber R10 / five-second state and recalculated to 65,447 DPS. Its original two-Forma page state was preserved.
+
+The five-second and local strict-window results are recorded in `scripts/fixtures/underframeBazaPrimeAccuracyCandidate20261201.json` and `underframeBazaPrimeAccuracySerrationControl20261201.json`; the additional horizon reads are in `underframeBazaPrimeAccuracyHorizon20261201.json`. Tenno-Hub's fixed-window scorer still ties both captured Baza lists at 48,559.84 strict DPS. Do not add a shared accuracy correction based on this evidence. Next compare controlled distances/target sizes and status horizons, keeping detailed weapon mechanics paused.
+
+## D3-OPT-UNDERFRAME-BRATON-RECALCULATED-20261201 — fresh same-target native build-choice replay
+
+The fixed-window full-pool Braton Prime / Normal Attack optimizer was rerun on Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard / Realistic state, with eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. It evaluated 430 candidates in 12.689s and selected Malignant Force R3, Rime Rounds R3, Thermite Rounds R3, Heavy Caliber R10, Magnetic Capacity R3, Primed Bane of Grineer R10, Split Chamber R5, and Vile Acceleration R5. Its deterministic strict `[0,5s)` result is **30,707.94 DPS** from **153,539.70 damage** across **92 attacks**; the assignment uses three Forma at 60/60.
+
+On a private Underframe scratch page, the same target and five-second Normal Attack mode were used with headshots, Accurate Ammo, Arcanes, external statuses, and external buffs off. The candidate list was entered and its Luck Averaged result recalculated after Auto Build: **29,780 DPS**, with **1,247 raw + 377 DoT average damage per shot**. Underframe Default Auto Build then replaced Heavy Caliber R10 with Serration R10 while retaining the other seven mods. After clicking Luck Averaged again to avoid reading a stale result left by Auto Build, the list returned **30,025 DPS**, with **1,253 raw + 384 DoT per shot**. Five repeated Luck Averaged calculations for each list returned these same values.
+
+Both recorded lists score exactly **30,707.94 strict DPS** in Tenno-Hub's deterministic scorer; the local model finds them both legal under three Forma, with the candidate at 60/60 and Auto Build's list at 59/60. The native score is 0.82% lower for the candidate. The pair of lists differs only by Heavy Caliber versus Serration, which explains why the local model ties them but does not establish why Underframe's evaluator separates them. The repeat reads were stable in this capture, so ordinary click-to-click score variation is not evident. Underframe's Default Auto Build settings were not independently inspected, and its displayed capacity differs by one point; equal Forma count was visible but capacity semantics remain unreconciled. The two tools have different score models, so this is a narrow model-discrepancy diagnostic and one-profile build-choice result, not parity, general accuracy, or broad optimizer superiority. No production scoring formula was changed.
+
+The reproducible captures are `scripts/fixtures/underframeBratonOptimizerCandidate20261201.json` and `scripts/fixtures/underframeBratonOptimizerAutoBuild20261201.json`. Run their same-model replays with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBratonOptimizerCandidate20261201.json --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --skip-optimizer --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBratonOptimizerAutoBuild20261201.json --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --skip-optimizer --diagnostic-hard-window-stop
+```
+
+The same controlled swap was run on an existing private Baza Prime / Normal Attack scratch with Grineer / 2B Health / 3,000 Armor / no Shields or Overguard, five seconds, no Arcanes, headshots, Accurate Ammo, or external statuses. The Heavy Caliber R10 candidate scored **65,447 Luck Averaged DPS** (2,214 raw + 82 DoT/shot). Replacing only Heavy Caliber with Serration R10 returned **65,810 DPS** (2,228 raw + 81 DoT/shot); five recalculations of each build were stable. The Heavy Caliber candidate was restored to its original two-Forma scratch state. The direction matches Braton, with a smaller 0.55% native advantage for Serration. The Baza Serration control was then replayed through the same Tenno-Hub fixed-window harness: both lists score **48,559.84 strict DPS** from **242,799.19 damage** across **111 attacks**. The local model assigns both a legal three-Forma build (60/60 for Heavy Caliber, 59/60 for Serration), while Underframe showed two Forma for both. The earlier candidate fixture from another scratch has a different 4-Forma state and native readout; the new paired fixtures preserve this distinct controlled two-Forma capture.
+
+The source boundary is consistent with an accuracy hypothesis: accuracy effects are parsed and displayed, but the experimental pellet-hit estimator is disabled when an accuracy-changing effect is active; ordinary direct-hit events still assume attacks land. Heavy Caliber's accuracy penalty could therefore explain why Underframe favors Serration while Tenno-Hub's deterministic lists tie, but the native output alone does not prove the formula or show whether the penalty is active at the selected target range. Next, measure a shared accuracy/distance or target-size response before implementing a generic hit-probability model. Keep weapon-specific mechanics paused; do not add a Braton or Baza special case.
+
+## D3-OPT-STRICT-CORPUS-SHIELD-HOLDOUT-20261227 — exact one-mod and sampled-pair checks
+
+Two fresh fixed-window audits used Corpus / 2,000,000,000 Health / 1,000,000 Shields / zero Overguard / 300 Armor / Realistic state, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. Production scoring counts direct, status, and attached-damage events resolved in `[0,5s)`, clips overkill, and divides applied damage by five seconds.
+
+The exact one-mod holdout at seed `20261227` found no improving legal addition, removal, or replacement across **3,922 neighbors** in 12 profiles. The randomized pair sample at seed `20261228` found no improvement in **3,072 exact-scored legal two-mod swaps** from **5,644 raw proposals**, sampling 256 legal pairs per profile without replacement. Its four seeded strata selected Acceltra Prime, Corvas Prime, Verglas Prime, and Gram Prime; the holdout's four seeded strata selected Acceltra Prime, Corvas Prime, Helstrum, and Arca Titron. This sample is not an exhaustive pair search or proof of global optimality.
+
+Fixtures: `scripts/fixtures/tennohubFixedWindowStrictCorpusShieldHoldout20261227.json` and `scripts/fixtures/tennohubFixedWindowStrictCorpusShieldPairSample20261228.json`.
+
+Reproduction:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261227 --runs=1 --state=realistic --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictCorpusShieldHoldout20261227.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261228 --samples=256 --state=realistic --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictCorpusShieldPairSample20261228.json
+```
+
+These are bounded Tenno-Hub local-search results, not native Underframe parity or superiority. No scoring formula changed.
+
+## D3-OPT-NATARUK-NATIVE-NEAR-TIE-20261201 — matched list replay with unresolved state/capacity details
+
+A fresh Nataruk / Perfect Shot comparison used Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard, single target, five seconds, no headshots, and no external statuses or buffs. Underframe had Accurate Ammo disabled because it has no Nataruk reload data. The scratch build was private and was not shared.
+
+The current Tenno-Hub full-pool optimizer replay selected Heavy Caliber R10, Primed Bane of Grineer R10, Vital Sense R5, Split Chamber R5, Thermite Rounds R3, Hellfire R5, Point Strike R5, and Hammer Shot R3. It scored **97,782.7652 strict `[0,5s)` DPS** (488,913.8261 damage in the window), used 51/60 capacity in the returned three-Forma assignment, and evaluated 725 candidates in 11.679s. The exact Tenno-Hub fixed-list capacity audit can fit that list at 59/60 with one Forma.
+
+Underframe's Luck Averaged score for the entered Tenno-Hub list was **81,749 DPS** (41,907 raw + 94,795 DoT per shot). Underframe Default Auto Build chose the same seven other mods but Serration R10 in place of Heavy Caliber R10. After the Longbow Sharpshot conditional slider was set to 0/3, that list scored **81,676 DPS** (41,225 raw + 95,354 DoT per shot). Both lists receive the same **97,782.7652 strict DPS** from Tenno-Hub's deterministic scorer; the local fixed-list capacity audit reports 59/60 and 58/60 respectively, each at one Forma. Thus the native readouts are a **0.09% near tie** in favor of the Tenno-Hub list, and the local model treats the two damage mods as equivalent for this target. This is one profile and does not establish optimizer superiority or native score parity.
+
+Two limitations prevent treating the near tie as fully matched evidence. The candidate read was taken before Underframe Auto Build, when no Longbow Sharpshot slider was visible; Auto Build exposed that slider at 3/3, and it was reset to 0/3 for the recorded Auto Build read. The UI showed Arcanes enabled, so the exact Arcane selection/state before and after that transition is not fully reconciled. Also, Underframe displayed 0 Forma for each build after its polarization action, while the local exact capacity model requires one Forma for either list; the Auto Build configuration had no verified Forma/cost limit. Its transient `Best DPS: 341,990` result came before the conditional reset and is excluded from the comparison. Do not compare that number with the recorded zero-stack values.
+
+Captured fixtures:
+
+- `scripts/fixtures/underframeNatarukPerfectShotTennoHubCandidate20261201.json`
+- `scripts/fixtures/underframeNatarukPerfectShotAutoBuild20261201.json`
+
+Reproduction:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon=Nataruk --attack='Perfect Shot' --faction=Grineer --health=2000000000 --armor=3000 --shields=0 --overguard=0 --state=realistic --runs=1 --optimizer-only
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeNatarukPerfectShotTennoHubCandidate20261201.json --skip-optimizer --faction=Grineer --health=2000000000 --armor=3000 --shields=0 --overguard=0 --state=realistic --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeNatarukPerfectShotAutoBuild20261201.json --skip-optimizer --faction=Grineer --health=2000000000 --armor=3000 --shields=0 --overguard=0 --state=realistic --diagnostic-hard-window-stop
+```
+
+## D3-OPT-STRICT-MIXED-DEFENSE-PAIR-RESERVES-20261201 — final pair-search replay
+
+The first strict mixed-defense pair correction fixed two sampled local-search misses but displaced a previously found Helstrum / Overguard transition. Inspection showed that the exact pair shortlist needed explicit, bounded reserves for both the faction/critical/base-damage transition and the Magnetic/Heat transition; the Helstrum candidates were present in the pool but could be omitted by the exact-score shortlist. The shield/Overguard first-round cap is now derived from the resolved pool size. These changes are family-based and shared across weapons; they do not alter the damage formula.
+
+A fresh sample with seed `20261226` scored **1,024 legal two-mod swaps per profile** across 12 Corpus mixed-defense profiles (2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic; eight slots, Catalyst, up to three Forma; no Arcane or Exilus optimization). It exact-scored **12,288 legal swaps** from **21,890 raw proposals** and found **zero improvements** over the final optimizer builds. The pre-fix sample had two misses: Laetum rises from **298,872.42 to 337,343.79 strict-window DPS** (+12.87%), while Verglas Prime rises from **166,950.99 to 185,674.68** (+11.22%). Kuva Nukor's selected list order changed with the same score; the other nine profile scores stayed the same.
+
+The exact one-mod holdout was rerun at seed `20261215` on the same target. It found no improvement across **3,746 legal neighbors** in 12 profiles. Helstrum / Explosion was separately replayed against Orokin / 2B Health / 1M Overguard / 3,000 Armor. The full-pool optimizer returns a legal 59/60 three-Forma build with Magnetic Capacity and Wildfire at **1,424.05 strict DPS**; an exact scan of **317 one-mod neighbors** finds no improvement. This confirms that the new mixed-defense reserves preserve the earlier Overguard pair correction.
+
+The final-source check also repeated the Orokin / Overguard target where the original pair miss appeared. Seed `20261225` sampled **12,288 legal swaps** from **23,420 raw proposals** across 12 profiles and found zero improvements; the Helstrum baseline remained 1,424.05 DPS. Seed `20261223` found no improving exact one-mod neighbor across **3,773 moves**. These checks cover the mixed Corpus and Orokin/Overguard strata after the same final shortlist change; additional independent target pools and seeds remain necessary.
+
+Fixtures: `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSamplePreFixSeed20261226.json`, `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSampleFinalSeed20261226.json`, `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePoolFixFinalSeed20261215.json`, `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPairSampleFinalSeed20261225.json`, `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPoolFixFinalSeed20261223.json`, and `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPoolFix20261201.json`.
+
+The sample's median per-profile optimizer time rises from **12,010 ms** before the pair correction to **13,922 ms** after it; summed per-profile optimizer time rises from 152.6s to 171.5s. These are single-run local Node measurements with host timing noise, not controlled browser Worker latency claims. The fixed-window optimizer block passes **29/29** in 264.30s; six focused Expected TTK refinement regressions pass in 101.08s. Test-project TypeScript, focused ESLint, `git diff --check`, fixture JSON parsing, and `npm run build` (994 modules) pass. The full repository suite remains open after this search change. These bounded local neighborhoods do not prove global optimality, scorer accuracy, or Underframe superiority.
+
+Reproduction:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261226 --samples=1024 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSampleFinalSeed20261226.json
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261215 --runs=1 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictMixedDefensePoolFixFinalSeed20261215.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon=Helstrum --attack=Explosion --faction=Orokin --health=2000000000 --armor=3000 --shields=0 --overguard=1000000 --state=realistic --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261225 --samples=1024 --state=realistic --faction=Orokin --health=2000000000 --armor=3000 --shields=0 --overguard=1000000 --output=scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPairSampleFinalSeed20261225.json
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261223 --runs=1 --state=realistic --faction=Orokin --health=2000000000 --armor=3000 --shields=0 --overguard=1000000 --output=scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPoolFixFinalSeed20261223.json
+```
+
+## D3-OPT-STRICT-OROKIN-PAIR-POOL-CORRECTION-20261201 — randomized pair miss and cross-profile replay
+
+A 1,024-pair-per-profile audit sampled **12,288 exact legal two-out/two-in builds** from **23,321 raw proposals** across 12 weapon profiles against Orokin / 2,000,000,000 Health / 1,000,000 Overguard / 3,000 Armor / no Shields, Realistic state, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. Eleven profiles had no sampled improvement. Helstrum / Explosion had one: removing Hellfire and Primed Magazine Warp and adding Magnetic Capacity and Wildfire raised strict five-second DPS from **931.55** to **974.69** (+4.63%). The candidate was capacity legal at 57/60 with three Forma and independently matched the exact scorer.
+
+Inspection found a bounded-search coverage mismatch: the Overguard-target refinement pool reserved 15 candidates, while the round-robin first pass still stopped at the default 14. That left the last family outside the first pass, allowing the second-choice fill to consume the extra slot. The first pass now uses the resolved pool limit. This is a general candidate-pool consistency correction; no weapon-specific branch or scoring formula changed.
+
+After the correction, Helstrum / Explosion selects a legal 59/60 three-Forma build at **1,424.05 strict DPS**, a +52.9% change from the prior optimizer result. Its exact legal one-mod neighborhood has 317 alternatives and no improvement. The regression requires the returned build to include both Magnetic Capacity and Wildfire and independently rescores it.
+
+The original 12-profile Orokin / Overguard one-mod holdout was rerun. Eleven profiles retain identical builds, scores, and neighbor counts. Verglas Prime changes from **101,716.69** to **108,354.48 strict DPS** (+6.53%) with a different legal three-Forma build. Across all profiles, the new winners have no improving exact legal one-mod neighbor in **3,773** moves. The fresh holdout fixture is `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPoolFix20261201.json`; the original baseline is `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardHoldout20261223.json`.
+
+Reproduction:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261225 --samples=1024 --faction=Orokin --health=2000000000 --armor=3000 --shields=0 --overguard=1000000 --output=scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPairSample1024Seed20261225.json
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261223 --runs=1 --faction=Orokin --health=2000000000 --armor=3000 --shields=0 --overguard=1000000 --output=scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPoolFix20261201.json
+```
+
+The focused regression passed 1/1, and the fixed-window optimizer test block passed **28/28** in 221.67s. Test-project TypeScript, focused ESLint, `git diff --check`, fixture JSON parsing, and `npm run build` (994 modules) also pass. The full repository suite remains unrerun. This is bounded within-model search evidence: the pair sample is not exhaustive, one-mod stability does not prove global optimality, and neither result establishes native Underframe parity or superiority.
+
+## D3-OPT-STRICT-OROKIN-OVERGUARD-HOLDOUT-20261223 — fresh exact-neighbor and sampled-pair checks
+
+Two independent seeded audits extended fixed-window optimizer checks to Orokin / 2,000,000,000 Health / 3,000 Armor / 1,000,000 Overguard / zero Shields, Realistic state, eight mod slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. Production scoring counts events resolved during `[0,5s)`, clips overkill, and stops damage at the endpoint.
+
+The exact one-mod audit at seed `20261223` found no improving legal addition, removal, or replacement across **3,876** neighbors. Its seeded strata selected Kuva Ogris / Rocket Explosion, Mausolon (Archwing) / Auto at 250m, Verglas Prime / Normal Attack, and Arca Titron / Heavy Slam Attack. The independent pair sample at seed `20261224` selected Tenet Envoy, Mausolon (Archwing), Helstrum, and Gram Prime in its four randomized strata; it sampled **3,072** legal two-out/two-in replacements from **5,733** raw tuples and found no improvements. It sampled 256 legal pairs per profile without replacement, so it is not an exhaustive two-mod search.
+
+Fixtures: `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardHoldout20261223.json` and `scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPairSample20261224.json`. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261223 --runs=1 --faction=Orokin --health=2000000000 --armor=3000 --shields=0 --overguard=1000000 --output=scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardHoldout20261223.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261224 --samples=256 --faction=Orokin --health=2000000000 --armor=3000 --shields=0 --overguard=1000000 --output=scripts/fixtures/tennohubFixedWindowStrictOrokinOverguardPairSample20261224.json
+```
+
+Together with the Grineer and mixed-defense holdouts below, this broadens target-pool coverage while retaining the same limits: local-search stability is not global optimality, score accuracy, or native Underframe parity. No production scoring or optimizer formula changed.
+
+## D3-OPT-STRICT-RANDOM-GRINEER-HOLDOUT-20261221 — fresh exact-neighbor and sampled-pair checks
+
+Two independent seeded audits extended the fixed-window optimizer checks across 12 weapon categories on Grineer / 2,000,000,000 Health / 3,000 Armor / zero Shields or Overguard, Realistic state, eight mod slots, Catalyst, three-Forma maximum, and no Arcane or Exilus optimization. Production scoring counts events resolved during `[0,5s)`, clips overkill, and stops damage at the endpoint.
+
+The exact one-mod audit at seed `20261221` found no improving legal addition, removal, or replacement across **3,825** neighbors. Its seeded strata selected Acceltra Prime / Rocket Explosion, Mausolon (Archwing) / Auto at 250m, Verglas Prime / Normal Attack, and Gram Prime / Heavy Slam Attack. The separate pair sample at seed `20261222` selected Acceltra Prime, Mausolon (Archwing), Helstrum, and Arca Titron in its four randomized strata; it sampled **3,072** legal two-out/two-in replacements from **5,706** raw tuples and found no improvements. It sampled 256 legal pairs per profile without replacement; this is not an exhaustive two-mod search.
+
+Fixtures: `scripts/fixtures/tennohubFixedWindowStrictRandomHoldout20261221.json` and `scripts/fixtures/tennohubFixedWindowStrictRandomPairSample20261222.json`. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261221 --runs=1 --faction=Grineer --health=2000000000 --armor=3000 --shields=0 --overguard=0 --output=scripts/fixtures/tennohubFixedWindowStrictRandomHoldout20261221.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261222 --samples=256 --faction=Grineer --health=2000000000 --armor=3000 --shields=0 --overguard=0 --output=scripts/fixtures/tennohubFixedWindowStrictRandomPairSample20261222.json
+```
+
+These results extend within-model local-neighborhood evidence only. They do not prove global optimality, native score parity, or broad superiority over Underframe; accuracy/miss probability and other model-semantics gaps remain open. No production scoring or optimizer formula changed.
+
+## D3-OPT-SHARED-ACCURACY-MODEL-GAP — no universal accuracy scalar
+
+The Acceltra Prime native replay shows a build-choice gap: Underframe favors Serration over Heavy Caliber, while Tenno-Hub assigns the two lists the same strict score. Tenno-Hub catalogs a numeric weapon accuracy value and parses mod accuracy bonuses, but these do not affect shared hit scoring. One attack row has a manual experimental pellet-cone estimate; almost every other direct event is still scored as a landed hit.
+
+DE's [Update 35.5 weapon stat rework](https://www.warframe.com/pl/patch-notes/pc/35-5-0) says the previous numeric Accuracy display was not fully indicative of experienced precision and introduced the Arsenal's Deviation With Aim and Max Deviation stats. The source currently has one attack-specific cone input and a generic experimental estimator that requires a user-entered target radius and attack distance. It treats one pellet as centered and samples the rest uniformly over a solid angle, reports lower/nominal/upper hit estimates, and does not model time-varying spread, aim state, recoil, projectile lead, or target movement. Accuracy-affecting mods disable this estimate, and this row remains outside Auto Optimize. Melee and area attacks also do not share the same projectile-hit path.
+
+The current catalog still lacks broad per-attack spread and timing data, aim/hip-fire state, and target geometry for a shared hit-probability model; one experimental cone entry does not close that gap. The numeric catalog `accuracy` field cannot safely stand in for the modern deviation pair. Treating `accuracyBonus` as a damage multiplier or using one universal accuracy ratio would mix unlike weapon behaviors and could bias Auto Optimize. No shared scoring adjustment was made from the Acceltra comparison. A general model needs supported spread/firing inputs and explicit target geometry, followed by cross-class native validation before it affects optimization.
+
+## D3-OPT-BAZA-FRESH-NATIVE-REPLAY-20261201 — native readout with unresolved capacity conflict (local, 2026-12-01)
+
+A fresh Underframe Default Auto Build was compared with the Tenno-Hub-selected Baza Prime / Normal Attack list on a private scratch page. Both reads used Grineer / 2,000,000,000 Health / 3,000 Armor / zero Shields and Overguard / five seconds / zero Galvanized stacks / no headshots, Arcanes, Accurate Ammo, or external statuses. Underframe's baseline read was repeated at 39,138 Luck Averaged DPS (1,178 raw + 56 DoT per shot); the selected list read 65,447 (2,214 + 82) and also repeated at 65,447. Underframe reported both lists at two Forma after Reset Polarities + Auto Polarize. However, the local exact fixed-list capacity audit cannot reproduce the selected list at two Forma: the best assignment found uses 64/60 and is illegal. At three Forma, it fits at 60/60. A fresh two-Forma full-pool audit selected a different legal 59/60 list at 38,783.37 strict-window DPS. The repository's WFCD raw item data and weapon catalog both list two built-in Madurai main-slot polarities and a separate Naramon Exilus polarity. That supports the local input but does not explain Underframe's 0/60 / two-Forma display; the native capacity display/count and local model remain unreconciled, so this is not verified equal-spend evidence.
+
+The baseline list was Serration R10, Primed Cryo Rounds R10, Malignant Force R3, Thermite Rounds R3, Galvanized Chamber R10, Galvanized Aptitude R10, Vile Acceleration R5, and Vital Sense R5. The selected list was Heavy Caliber R10 / Vital Sense R5 / Primed Cryo Rounds R10 / Malignant Force R3 / Hellfire R5 / Critical Delay R5 / Split Chamber R5 / Vile Acceleration R5. The reported native score difference remains a reproducible fixed-list observation, but without verified capacity parity it cannot be attributed to better optimization at the same Forma spend.
+
+Replaying each fixed list through Tenno-Hub produces the same score direction: the strict production `[0,5s)` score is 48,559.84 DPS for the selected list and 28,014.84 for the fresh Auto Build list (+73.3%). Diagnostic full-tail scores are 51,019.94 and 29,279.64 DPS. Underframe's stochastic Luck Averaged event schedule is not reproduced, and Tenno-Hub's legality of the selected list at two Forma is not established. These local scores are a within-model fixed-list comparison only.
+
+This fresh run conflicts with a separate earlier Baza capture that recorded 64,409 DPS (1,944 raw + 88 DoT per shot) for a different Auto Build list containing Spectral Serration. Keep both captures separate; the cause of the baseline-list/readout difference is unresolved. The earlier candidate replay also showed four Forma versus three for its baseline.
+
+Fixtures: `scripts/fixtures/underframeBazaPrimeAutoBuildRefresh20261201.json` and `scripts/fixtures/underframeBazaPrimeTennoHubCandidateRefresh20261201.json`. Reproduction uses `node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=<fixture> --runs=1 --skip-optimizer --faction=Grineer --health=2000000000 --armor=3000 --shields=0 --overguard=0 --state=initial --diagnostic-hard-window-stop` for each fixture. No production scoring formula changed.
+
+## D3-OPT-STRICT-WINDOW-UNDERFRAME-REPLAY-20261201 — current winner and native Auto Build (local, 2026-12-01)
+
+The current strict-window Acceltra Prime / Rocket Explosion winner from seed `20261216` was entered into one temporary Underframe build page and compared with Underframe's built-in **Default** Auto Build on the same target: Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor, single target, five seconds, explosion distance 0m, Accurate Ammo on, no headshots, no external statuses or buffs, and Arcanes enabled with no Arcane selected. Both lists fit three Forma and are legal. Underframe's Default config was read-only with 28 CPU cores, sample multiplier 3, final refinement, Luck Averaged, and elemental candidates enabled.
+
+| List | One distinguishing mod | Tenno-Hub strict `[0,5s)` DPS | Underframe Luck Averaged DPS | Underframe raw + DoT per shot |
+| --- | --- | ---: | ---: | ---: |
+| Tenno-Hub strict winner | Heavy Caliber R10 | 468,714.77 | 316,249 (three identical reads) | 20,361 + 12,691 |
+| Underframe Default Auto Build | Serration R10 | 468,714.77 | 527,796 | 39,064 + 12,854 |
+
+The two lists are otherwise identical. Underframe's Auto Build list scores 66.9% above the Tenno-Hub candidate in Luck Averaged DPS. Tenno-Hub scores the Heavy Caliber → Serration replacement as a tie, so its exact one-mod polish has no local objective signal to prefer the native list. The comparison harness independently returns the candidate's strict score of 468,714.77 and the same score for the Serration list. The shared rules already disclose that recoil/accuracy changes and misses are not simulated. This result is consistent with an accuracy/miss contribution, but one profile does not isolate Underframe's exact cause or justify a cross-weapon formula change.
+
+An earlier saved Auto Build capture used a non-default configuration and was unpolarized at `-38/60`; its 3.56M readout is excluded as a legal baseline. A first attempt in this temporary page also used `Your Config`, which produced a different build and is excluded from this comparison. The current comparison uses the built-in Default config and a legal three-Forma list. The fixtures preserve both lists and readouts:
+
+- [`underframeAcceltraPrimeStrictCandidate20261201.json`](scripts/fixtures/underframeAcceltraPrimeStrictCandidate20261201.json)
+- [`underframeAcceltraPrimeStrictAutoBuild20261201.json`](scripts/fixtures/underframeAcceltraPrimeStrictAutoBuild20261201.json)
+
+Reproduce the common-model strict scores with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeAcceltraPrimeStrictCandidate20261201.json --skip-optimizer --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeAcceltraPrimeStrictAutoBuild20261201.json --skip-optimizer --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --diagnostic-hard-window-stop
+```
+
+This is one objective-aligned native build-choice replay, not broad Underframe superiority or model parity. The private temporary build was not shared; it remains in the local Underframe list pending approval to delete it.
+
+## D3-OPT-STRICT-WINDOW-GRINEER-HOLDOUT-20261219 — uncapped armor corpus and pair sample (local, 2026-12-01)
+
+The strict-window optimizer was tested on a different target regime: Grineer / 2B Health / no Shields or Overguard / 3,000 Armor / Realistic state, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. Seed `20261219` covered 12 profiles across rifle, hybrid shotgun, Incarnon secondary, spooling rifle, melee, beam secondary, bow, Incarnon explosive, explosive primary, Archgun, companion weapon, and heavy melee. No exact legal one-mod neighbor improved any baseline across **4,067 legal moves**.
+
+An independent pair sample at seed `20261220` scored **3,072 sampled legal two-mod swaps** (256 per profile) from 5,423 raw tuples, with no improvements. This is bounded within-model stability evidence; it does not establish global optimality, model accuracy, or Underframe parity.
+
+- [`tennohubFixedWindowStrictGrineerHighHealthHoldout20261219.json`](scripts/fixtures/tennohubFixedWindowStrictGrineerHighHealthHoldout20261219.json)
+- [`tennohubFixedWindowStrictGrineerHighHealthPairSample20261220.json`](scripts/fixtures/tennohubFixedWindowStrictGrineerHighHealthPairSample20261220.json)
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261219 --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --runs=1 --output=scripts/fixtures/tennohubFixedWindowStrictGrineerHighHealthHoldout20261219.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --samples=256 --seed=20261220 --state=realistic --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --output=scripts/fixtures/tennohubFixedWindowStrictGrineerHighHealthPairSample20261220.json
+```
+
+The separate Grineer / 100,000 Health control at seed `20261218` found no one-mod improvement across 4,089 neighbors, but **10 of 12 profiles reached the 20,000 DPS target-kill ceiling**. It is retained as a cap-sensitivity fixture, not counted as an uncapped optimizer-quality holdout: [`tennohubFixedWindowStrictGrineerHoldout20261218.json`](scripts/fixtures/tennohubFixedWindowStrictGrineerHoldout20261218.json).
+
+## D3-OPT-STRICT-WINDOW-EXACT-NEIGHBOR-20261216 — matched time horizon and local search (local, 2026-12-01)
+
+### Matched time-horizon check
+
+The production `windowDps` optimizer now counts damage events that resolve during the half-open `[0,5s)` interval, divides applied target-pool damage by five seconds, clips overkill, and stops at the endpoint. Status or attached-damage events at or after the endpoint are excluded. The diagnostic `debugEvaluateFixedWindowDps` still returns its historical full-tail score by default; callers can request `strictWindowBreakdown` to inspect the production horizon. The fixed-window comparison, one-mod, and pair-sample harnesses now compare strict scores.
+
+On one manually entered Acceltra Prime / Rocket Explosion candidate list, the target was Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor, single target, five seconds, Realistic state, no external statuses or buffs, and no headshots or Arcane. Tenno-Hub's previous full-tail score was 1,741,867.89 DPS (8,709,339.46 total damage); strict-window scoring was 42,789.43 DPS (213,947.15 damage), so about 97.5% of the local full-tail score landed after the five-second cutoff. Underframe displayed 43,626 Luck Averaged DPS and 36,755 Calculate DPS for that same list and target. The strict Tenno-Hub readout is 1.9% below Luck Averaged and 16.4% above Calculate. This supports a large time-horizon mismatch on this profile. It is one old optimizer list, not broad model parity; the current strict-window winner has not yet been replayed in Underframe.
+
+### Exact one-mod polish
+
+The proxy-led `windowDps` search can rank the incoming mod well but miss its best outgoing slot. After the proxy-led passes stall, the optimizer now exact-scores the entire legal one-mod proposal set (additions, replacements, removals), then repeats after an improving move for up to four extra passes. It exits early when a complete neighborhood has no improvement. This uses the existing strict encounter scorer and does not add weapon-specific rules.
+
+The initial seed `20261216` run exposed these missed legal moves; after the exact polish, all three final builds had no improving legal one-mod neighbor in the saved mixed-defense holdout:
+
+| Profile | Proxy-search build | Missed exact move | Final strict-window result |
+| --- | ---: | --- | ---: |
+| Kuva Nukor / Normal Attack | 532,404.42 DPS | Barrel Diffusion → Pistol Elementalist | 556,681.92 DPS |
+| Nataruk / Perfect Shot | 302,007.72 DPS | Stormbringer → High Voltage | 303,247.01 DPS |
+| Acceltra Prime / Rocket Explosion | 410,658.36 DPS | Thermite Rounds → High Voltage scored 440,944.17 DPS | 468,714.77 DPS after the full search completed |
+
+The Acceltra result includes further optimizer changes after that one exact move, so its 410,658→468,715 difference is not attributed to a single replacement. In the Kuva Nukor profile, one optimizer call grew from 11.60s before the exhaustive pass to 13.48s afterward (+16% on that one host/profile). This is not a browser Worker measurement.
+
+### Fresh mixed-defense local-search check
+
+The final strict-window optimizer was rerun with seed `20261216` on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic state, eight main slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. The corpus has eight fixed weapon-class anchors and four seeded class selections: Acceltra Prime / Rocket Explosion, Mausolon (Archwing) / Auto at 250m, Verglas Prime / Normal Attack, and Gram Prime / Heavy Slam Attack. The 12 builds had **no improving exact legal one-mod neighbor across 3,773 moves**. Per-profile optimizer times were 11.85–22.64s (15.48s average) on this host.
+
+A separate seed-matched sample of **3,072 legal two-mod swaps** (256 per profile) from 5,668 raw tuples found no improvement. The raw proposal sampler is bounded and does not enumerate the full pair space.
+
+- [`tennohubFixedWindowStrictMixedDefenseHoldout20261216.json`](scripts/fixtures/tennohubFixedWindowStrictMixedDefenseHoldout20261216.json)
+- [`tennohubFixedWindowStrictMixedDefensePairSample20261216.json`](scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSample20261216.json)
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261216 --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --runs=1 --output=scripts/fixtures/tennohubFixedWindowStrictMixedDefenseHoldout20261216.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --samples=256 --seed=20261216 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSample20261216.json
+```
+
+The focused fixed-window regression block passes 27/27 in 207.92s; focused ESLint passes; `npm run build` passes with 994 modules and the repository's large-chunk advisory; `git diff --check` passes. The full repository suite has not been rerun. These are local deterministic scores and local neighborhoods, not global-optimality, Underframe superiority, or live-game accuracy evidence. The Acceltra native replay is recorded above; replay remaining strict winners and test whether the accuracy/miss gap generalizes before changing shared scoring.
+
+## D3-OPT-WINDOWDPS-MIXEDDEFENSE-20261215 — prior full-tail one-mod and pair holdout (local, 2026-12-01)
+
+The fixed-window optimizer was re-audited with seed `20261215` on the mixed-defense Corpus target: 2B Health, 500k Shields, 500k Overguard, 300 Armor, Realistic state, eight normal slots, Catalyst, up to three Forma, and no Arcane or Exilus search. The corpus used eight fixed class controls and four randomized class selections: Acceltra Prime / Rocket Explosion, Mausolon (Archwing) / Auto at 250m, Verglas Prime / Normal Attack, and Gram Prime / Heavy Slam Attack.
+
+The 12 optimizer builds had **no improving exact legal one-mod neighbor across 3,920 moves**. A separate seeded pair sample scored **3,072 legal two-mod replacements** (256 per profile) from 5,528 raw proposals; none improved its baseline. Both commands completed successfully, and the JSON fixtures preserve every profile, score, neighbor, sample, and seed:
+
+- [`tennohubFixedWindowMixedDefenseHoldout20261215.json`](scripts/fixtures/tennohubFixedWindowMixedDefenseHoldout20261215.json)
+- [`tennohubFixedWindowMixedDefensePairSample20261215.json`](scripts/fixtures/tennohubFixedWindowMixedDefensePairSample20261215.json)
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261215 --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --samples=256 --seed=20261215 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300
+```
+
+This historical audit used the former full-tail production objective; its result fixture is superseded for the current strict-window objective. The pair sampler covers only a bounded fraction of the full space; these historical results do not establish global optimality, score accuracy, or native Underframe superiority.
+
+## D3-OPT-SHARED-ONE-EVENT-HISTORY-001 — first-hit versus repeated-hit status damage (local, 2026-12-01)
+
+The fixed-list comparison harness now accepts `--diagnostic-single-attack`. It runs a second, audit-only encounter with an attack-count limit of one, then reports applied direct damage, status applications, status damage through the complete modeled tail, and status damage stopped at the five-second boundary. The regular five-second score is computed separately and remains unchanged. This isolates first-event damage from repeated-hit history; it is not an Underframe scorer or an optimizer objective.
+
+| Profile and local target | Underframe displayed raw + DoT / shot | Local one-hit direct / status full tail / status by 5s | Local repeated-hit direct / status per attack, full tail | Local repeated-hit status per attack, strict 5s |
+| --- | ---: | ---: | ---: | ---: |
+| Lex Prime, Grineer, 2,700 Armor | 12,304 + 6,077 | 2,417 / 8,555 / 5,560 | 11,821 / 13,411 | 3,511 |
+| Lex Prime, Grineer, 0 Armor | 41,661 + 16,661 | 24,173 / 26,938 / 17,959 | 39,584 / 36,577 | 9,793 |
+| Braton Prime candidate, Grineer, 3,000 Armor | 6,126 + 3,480 | 118 / 470 / 319 | 6,126 / 892 | 417 |
+
+The first hit is not directly comparable to the captured Underframe readout: the local event starts with no target-status history, while the Lex native capture records Galvanized Shot 3/3 and the Braton capture records Galvanized Aptitude 2/2 and other active snapshots. Repeated attacks build the local target state during the window, which changes later direct hits and status damage. The Lex results also show strong time-boundary sensitivity: at 0 Armor, the one-hit status tail is 26,938, but only 17,959 lands by five seconds; repeated hits average 36,577 status damage per attack with full tails and 9,793 inside the strict window. The high-Armor pair behaves differently. This does not identify whether the remaining difference comes from status seed magnitude, status stacking, tick timing, or native simulation semantics.
+
+The harness also accepts `--external-statuses=<comma-separated types>` to test a maintained target-status-type snapshot. This input represents only persistent type presence for status-count effects: it does not model stack amount, age, expiration, or external damage history. On the same 2,700-Armor Lex row, seeding Impact/Puncture/Slash raises one-hit direct damage from 2,417 to 4,017 (+66.2%), leaves its full/strict status damage unchanged at 8,555/5,560, and raises repeated-window DPS from 55,510 to 60,628 (+9.2%). On Braton Prime, the same snapshot raises one-hit direct damage from 118 to 250 (+112%), but repeated-window DPS only rises 1.5% (105,273 to 106,873) because its own hit history quickly supplies status types. Baza's realistic-state control is unchanged by the snapshot. Underframe's captures do not record the target's exact pre-existing status types, so this is sensitivity evidence, not a matched native-state correction. It shows that target-status initialization can affect first-hit damage while leaving sustained-window impact much smaller; it does not support a universal adjustment.
+
+An unstacked Baza Prime control reinforces the event-history boundary: one hit applies 31.4 direct and 10.7 status damage locally; the repeated run averages 383.7 direct and 31.6 status damage per attack. The native fixture lists 1,944 raw and 88 DoT per shot, but its score and per-shot denominator do not validate this one-event model. The local normal score is 9,966.4 DPS versus native 64,409, so this pair remains a major model/input mismatch, not evidence for a status adjustment. Cedo remains a no-DoT control.
+
+The diagnostic was checked against the same Lex capture with diagnostics disabled. Normal score fields were identical: 55,510.049 DPS, 277,550.245 modeled damage, and 11 attacks; the duplicate diagnostic pass reported exactly one attack. The main implementation is unchanged. Both proc-time and tick-time inheritance alternatives remain audit-only because their strict-window cross-class holdout still misses Baza, Braton, and Cedo.
+
+Reproduce the event snapshots with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeNoViralControl20261128.json --skip-optimizer --faction=Grineer --health=2100000000 --shields=0 --overguard=0 --armor=2700 --state=fullyStacked --diagnostic-hard-window-stop --diagnostic-single-attack
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeNoViralNoArmorControl20261128.json --skip-optimizer --faction=Grineer --health=2100000000 --shields=0 --overguard=0 --armor=0 --state=fullyStacked --diagnostic-hard-window-stop --diagnostic-single-attack
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennohubBratonNoAimWindowWinner20261129.json --skip-optimizer --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=custom --stacks=5 --diagnostic-hard-window-stop --diagnostic-single-attack
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBazaPrimeAutoBuild20261201.json --skip-optimizer --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --diagnostic-hard-window-stop --diagnostic-single-attack
+```
+
+Repeat the Lex or Braton command with `--external-statuses=impact,puncture,slash` to reproduce the maintained type-presence sensitivity. Avoid treating this snapshot as an exact simulation of status stack or expiration history.
+
+Validation: `npx tsc --noEmit --project tsconfig.test.json`, focused ESLint on `buildOptimizerCore.ts` and the comparison script, `git diff --check`, and `npm run build` pass (994 modules). Vite emitted its large-chunk advisory. The full suite and optimizer search were not rerun because no scoring or optimizer behavior changed; no UI changed, so no visual review was needed.
+
+## D3-OPT-SHARED-INHERITANCE-WINDOW-HOLDOUT-001 — tick-time inheritance plus strict cutoff (local, 2026-12-01)
+
+Both audit-only status-inheritance hypotheses were combined with the strict `[0,5s)` cutoff and checked against the already captured native reads. Tick-time inheritance nearly matches the Lex Jolt armor pair, but both variants miss in the opposite directions on other weapon classes:
+
+| Profile | Underframe native DPS | Proc-time inheritance + strict 5s | Tick-time inheritance + strict 5s |
+| --- | ---: | ---: | ---: |
+| Lex Prime, 2,700 Armor | 40,303 | 38,312.5 (−4.94%) | 40,447.0 (+0.36%) |
+| Lex Prime, 0 Armor | 127,882 | 121,224.9 (−5.21%) | 127,213.1 (−0.52%) |
+| Braton Prime | 147,439 | 120,309.7 (−18.40%) | 122,879.7 (−16.66%) |
+| Baza Prime | 66,359 | 48,559.8 (−26.82%) | 48,559.8 (−26.82%) |
+| Cedo | 54,855 | 79,621.5 (+45.15%) | 79,646.3 (+45.19%) |
+
+The two Lex rows are a same-build armor ablation and the Baza row has no Galvanized direct-per-status bonus, so it is a useful unaffected control. Braton remains below Underframe, while Cedo remains far above it. The Lex fit does not generalize, and neither alternative improves the cross-profile build-score agreement consistently. This rejects a universal proc-time or tick-time inheritance correction for production or Auto Optimize. Preserve the current model; investigate status-seed magnitude and event chronology with matched states before proposing another shared formula.
+
+Reproduce the audit-only runs with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeNoViralControl20261128.json --skip-optimizer --faction=Grineer --health=2100000000 --shields=0 --overguard=0 --armor=2700 --state=fullyStacked --diagnostic-hard-window-stop --diagnostic-status-tick-inheritance
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeNoViralNoArmorControl20261128.json --skip-optimizer --faction=Grineer --health=2100000000 --shields=0 --overguard=0 --armor=0 --state=fullyStacked --diagnostic-hard-window-stop --diagnostic-status-tick-inheritance
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennohubBratonNoAimWindowWinner20261129.json --skip-optimizer --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=custom --stacks=5 --diagnostic-hard-window-stop --diagnostic-status-tick-inheritance
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBazaPrimeTennoHubCandidate20261201.json --skip-optimizer --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial --diagnostic-hard-window-stop --diagnostic-status-tick-inheritance
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennoHubCedoWindowWinnerReplay20261129.json --skip-optimizer --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=fullyStacked --diagnostic-hard-window-stop --diagnostic-status-tick-inheritance
+```
+
+Repeat the same five cases with `--diagnostic-status-proc-time-inheritance` in place of `--diagnostic-status-tick-inheritance` to reproduce the proc-time column.
+
+## D3-OPT-SHARED-ARMOR-SENSITIVITY-001 — matched Grineer armor ablation (local, 2026-12-01)
+
+The saved Lex Prime Jolt control and its no-armor variant use the same mod list, 2.1B Grineer Health, five-second objective, Accurate Ammo setting, Galvanized snapshots, and disabled headshots/Arcanes. Underframe changed only Armor from 2,700 to 0; the local replay held the same `fullyStacked` state and build while varying the same target field. Accurate Ammo is absent from Tenno-Hub, but it is constant within each tool's pair.
+
+| Model/component | 2,700 Armor | 0 Armor | Zero/high sensitivity |
+| --- | ---: | ---: | ---: |
+| Underframe raw / shot | 12,304 | 41,661 | 3.386× |
+| Tenno-Hub applied direct / attack | 11,820.8 | 39,584.5 | 3.349× |
+| Underframe DoT / shot | 6,077 | 16,661 | 2.742× |
+| Tenno-Hub status / attack, full tails | 13,411.1 | 36,577.0 | 2.727× |
+| Tenno-Hub status / attack, strict 5s | 3,511.4 | 9,792.6 | 2.789× |
+| Underframe Luck Averaged DPS | 40,303 | 127,882 | 3.173× |
+| Tenno-Hub full-tail DPS | 55,510.0 | 167,555.2 | 3.018× |
+| Tenno-Hub strict-window DPS | 33,730.8 | 108,629.6 | 3.220× |
+
+The direct and status components respond to Armor similarly in both tools: local direct sensitivity differs from Underframe raw sensitivity by about 1.1%; full-tail status sensitivity differs from Underframe DoT sensitivity by about 0.5%. The strict-window status sensitivity differs by about 1.7%. The whole-score sensitivities are farther apart because the tools assign different shares to direct and status damage: full-tail DPS sensitivity is 4.9% below Underframe's ratio, while strict-window sensitivity is 1.5% above it. This makes the shared armor response a weaker candidate for the remaining scale gap on this controlled pair; status magnitude and time scope remain the stronger open questions. The ratios are sensitivity evidence, not absolute score validation or a production formula change.
+
+Reproduce the local pair with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeNoViralControl20261128.json --skip-optimizer --faction=Grineer --health=2100000000 --shields=0 --overguard=0 --armor=2700 --state=fullyStacked --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeNoViralNoArmorControl20261128.json --skip-optimizer --faction=Grineer --health=2100000000 --shields=0 --overguard=0 --armor=0 --state=fullyStacked --diagnostic-hard-window-stop
+```
+
+## D3-OPT-SHARED-DIRECT-DOT-DECOMPOSITION-001 — cross-profile event damage split (local, 2026-12-01)
+
+The Baza Prime, Braton Prime, and Lex Prime native-candidate fixtures were evaluated with Tenno-Hub's current fixed-window model and its diagnostic strict cutoff. The rows use the fixture-specific target and conditional states; this is a cross-profile diagnostic, not one condition-matched cohort. Underframe's displayed raw/DoT values and Tenno-Hub's applied damage are not proven to share the same defense or time denominator.
+
+| Profile | Underframe displayed raw + DoT / shot | Tenno-Hub applied direct / attack | Tenno-Hub status / attack, full tails | Tenno-Hub status / attack, strict 5s |
+| --- | ---: | ---: | ---: | ---: |
+| Baza Prime | 2,245 + 83 | 2,117.6 | 180.6 | 69.8 |
+| Braton Prime | 6,126 + 3,480 | 6,126.3 | 891.9 | 416.9 |
+| Lex Prime | 33,126 + 28,344 | 33,333.9 | 38,000.2 | 9,967.2 |
+
+Local direct damage is near the Underframe raw readout for Braton and Lex, and within 6% on Baza, but the local/native status comparison changes direction: lower for Braton, higher for Baza and Lex with full tails. Lex's strict-window status falls well below its full-tail amount; Baza and Braton also lose post-window ticks. These differences do not isolate a single cause because trigger stacks, target pools, native accuracy settings, and time denominators vary. They do rule out treating one global multiplicative adjustment as a supported fix. The next useful work is a controlled shared event/proc-seed or target-pool comparison, using matched states and an independently verified event denominator.
+
+All three corrected fixed-list runs are capacity-legal at three Forma. The Lex capacity false negative was caused by calling `assignModsToSlots` without the configured Forma bound; the comparison harness now passes `MAX_FORMA`. Lex remains score-unmatched because Underframe had Accurate Ammo enabled and the local harness does not model that setting. No production scoring formula changed.
+
+Reproduce the local decompositions with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBazaPrimeTennoHubCandidate20261201.json --skip-optimizer --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennohubBratonNoAimWindowWinner20261129.json --skip-optimizer --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=custom --stacks=5 --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeTennoHubBuildNativeReplay20261129.json --skip-optimizer --faction=Grineer --health=2100000000 --shields=0 --overguard=0 --armor=2700 --state=fullyStacked --diagnostic-hard-window-stop
+```
+
+## D3-OPT-SHARED-CADENCE-LEX-CONTROL-001 — low-rate profile and window-boundary check (local, 2026-12-01)
+
+The existing Lex Prime Tenno-Hub candidate replay was rerun through the comparison harness with the strict five-second damage cutoff. Underframe's captured Luck Averaged score is 134,786 DPS with 33,126 raw + 28,344 DoT per shot. Dividing by the displayed 61,470 damage per shot gives 2.193 damage-equivalent shots/s. Tenno-Hub's local fixed-window replay fires 11 attacks in five seconds (2.2/s), with listed weapon stats of 2.08 fire rate, an 11-round magazine, and 2.35s reload. The cadence estimates differ by about 0.3%; this profile does not support a general reload-rate correction.
+
+For the same mod list and `fullyStacked` local state, Tenno-Hub reports 156,935.20 full-tail DPS (784,676.02 total) versus 95,262.61 DPS (476,313.04 total) with the strict cutoff. About 39.3% of the local full-tail damage resolves after the attack window. Underframe's 134,786 readout lies between those local scores. This makes time-horizon semantics a plausible contributor on this profile, while Baza's strict cutoff changes its local result by only 4.8% and the prior Braton candidate changes by about 2%. Horizon effects are profile-dependent; no global cutoff change follows.
+
+This replay has one material score-comparison limitation: Underframe's fixture had Accurate Ammo enabled, which the local comparison harness does not represent. The first local capacity check also incorrectly reported 63/60 because the harness assigned mod slots without passing its three-Forma limit to the placement optimizer. Passing `MAX_FORMA` through to `assignModsToSlots` produces a legal 60/60, three-Forma placement matching the earlier full-pool result. The corrected diagnostic leaves the scores and 11-attack schedule unchanged. Treat the quotient and boundary sensitivity as diagnostics; the Accurate Ammo mismatch still prevents a clean score-parity claim. No native replay was repeated, and no production scoring formula changed.
+
+Reproduce the local diagnostic with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeTennoHubBuildNativeReplay20261129.json --skip-optimizer --faction=Grineer --health=2100000000 --shields=0 --overguard=0 --armor=2700 --state=fullyStacked --diagnostic-hard-window-stop
+```
+
+## D3-OPT-SHARED-CADENCE-GAP-PROBE-001 — Baza finite-magazine cadence comparison (local, 2026-12-01)
+
+The Tenno-Hub-selected Baza Prime build was replayed in Underframe on Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard / five seconds, with zero Galvanized stacks, headshots, Arcanes, Accurate Ammo, and external statuses. Underframe's own Auto Build list scored 64,409 Luck Averaged DPS (1,944 raw + 88 DoT per shot); the Tenno-Hub candidate scored 66,359 (2,245 raw + 83 DoT per shot), a 3.03% same-evaluator build-choice edge for this one profile.
+
+Replaying both lists through Tenno-Hub's deterministic finite-window model predicts a much larger separation: the Underframe list scores 9,966.40 DPS and the Tenno-Hub candidate 51,019.94 DPS. The candidate's exact legal one-mod neighborhood has 313 moves and no improvement, but that local result does not validate the model or establish global optimality. This disagreement is a useful cross-model diagnostic, not a broad superiority claim.
+
+For the candidate list, the full-tail Tenno-Hub score resolves 255,099.69 total damage from 111 attacks fired in `[0,5s)`, or 22.2 local attacks/s and 2,298.20 applied damage per fired attack on average. The weapon profile reports 28.339 fire rate, a 60-round magazine, and a 1.1s reload. Underframe's displayed 66,359 DPS divided by its displayed 2,328 raw-plus-DoT damage per shot implies 28.505 damage-equivalent shots/s. This quotient is not a confirmed event count or proof that Underframe omits reloads; the two tools' per-shot and cadence denominators may differ. The local strict cutoff scores 48,559.84 DPS, only 4.8% below its full-tail result, so post-window tails alone do not explain the local/native gap on this candidate.
+
+An existing Braton Prime candidate replay provides a counter-check: Tenno-Hub fired 75 attacks in five seconds (15/s), while Underframe's 147,439 DPS divided by 6,126 raw + 3,480 DoT per shot implies 15.349 damage-equivalent shots/s, a 2.3% difference. That profile has a material per-shot DoT disagreement, so the quotient is again only a diagnostic. This cross-profile contrast weakens a universal "Underframe ignores reloads" explanation; no new Braton replay was run.
+
+The result supports testing whether finite magazine/reload cadence is a shared source of score-scale disagreement on other rapid-fire profiles. It does not support a production cadence change: this is one weapon, Tenno-Hub's local candidate has a different stat/profile context from the native evaluator, and the native simulator's private event schedule is unavailable. Continue with other already-captured weapon profiles and cadence controls before changing shared scoring. Do not repeat this Baza replay without a new hypothesis.
+
+Fixtures: `scripts/fixtures/underframeBazaPrimeAutoBuild20261201.json` and `scripts/fixtures/underframeBazaPrimeTennoHubCandidate20261201.json`. Reproduce the local captured-list scores with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBazaPrimeAutoBuild20261201.json --skip-optimizer --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBazaPrimeTennoHubCandidate20261201.json --skip-optimizer --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial --diagnostic-hard-window-stop
+```
+
+## D3-OPT-SHARED-DOT-PROC-TIME-SNAPSHOT-001 — application-time inheritance hypothesis (local, 2026-12-01)
+
+The Wiki's [Galvanized Aptitude](https://wiki.warframe.com/w/Galvanized_Aptitude) notes distinguish the direct hit that applies a status from later hits, and its [Damage over Time](https://wiki.warframe.com/w/Damage_over_Time) page says resulting damage effects inherit eligible bonuses when the initial hit was affected. The DoT page is marked incomplete and does not name Galvanized Aptitude. To isolate timing from the previously rejected tick-time variant, the comparison harness gained an opt-in `--diagnostic-status-proc-time-inheritance` branch. For each attack, it snapshots the pre-attack direct-per-status multiplier into that attack's DoT seeds; statuses created by that attack do not boost its applications. It does not resolve status ordering across multishot projectiles, so this is a bounded hypothesis probe, not a complete event model. It never changes production scoring or Auto Optimize.
+
+The matched Braton Prime replay used Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard, 75 attacks in the `[0,5s)` firing window, a three-Forma limit, custom five-stack conditionals, and no Arcane/headshot/Accurate Ammo assumptions. The same model was run on the Tenno-Hub no-aim winner and Underframe's captured Auto Build list:
+
+| Profile/list | Tenno-Hub baseline DPS | Proc-time snapshot DPS | Underframe native DPS |
+| --- | ---: | ---: | ---: |
+| Tenno-Hub no-aim winner | 105,273.1 | 154,088.0 | 147,439 |
+| Underframe Auto Build list | 79,819.3 | 92,577.0 | 112,085 |
+
+The baseline model's winner lift is 31.9%, close to Underframe's 31.5% native build-choice lift. The proc-time snapshot makes the modeled lift 66.4%, so it does not improve build-choice agreement. It leaves direct damage unchanged at 6,126.3 per attack for the candidate, matching Underframe's displayed 6,126 raw, but raises the model's full-tail status damage from 891.9 to 4,146.2 per fired attack versus Underframe's displayed 3,480 DoT. The alternate score is 4.5% above the candidate's native DPS but its relative build-choice gain is much too large; matching one absolute score does not validate the status formula. The captured-list snapshot similarly raises modeled status damage from 211.3 to 1,061.8 per fired attack against a native 723 DoT readout. Those per-attack values divide the local total damage from all modeled tails by 75 fired attacks; they are not Underframe's private event trace.
+
+This application-time branch behaves much like the earlier tick-time diagnostic on this rapid multishot profile, because later attacks establish a status state before many queued ticks resolve. Neither supports a production formula change. The correct inheritance of per-status direct-hit bonuses into proc seeds remains unresolved, as do intra-volley ordering, Underframe expectation/cadence semantics, and exact per-shot versus full-tail denominator alignment.
+
+The new target-damage regression distinguishes the models using two forced Slash applications: production scoring yields 120 status damage, attack-start snapshots yield 144, and the tick-time diagnostic retroactively yields 168. `targetDamage.test.ts` passes 117/117, test-project TypeScript, focused ESLint, `git diff --check`, and `npm run build` (994 modules) pass. The in-app preview of this current build timed out on both localhost loopback addresses, so there is no fresh visual QA claim. The full repository suite completed with 62/62 files and 1,113/1,113 passing; it started before this branch but included the added test, which was also rerun directly after the edit.
+
+Reproduce the baseline and alternative local results with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennohubBratonNoAimWindowWinner20261129.json --skip-optimizer --runs=1 --health=2000000 --armor=3000 --state=custom --stacks=5
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennohubBratonNoAimWindowWinner20261129.json --skip-optimizer --runs=1 --health=2000000 --armor=3000 --state=custom --stacks=5 --diagnostic-status-proc-time-inheritance
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json --skip-optimizer --runs=1 --health=2000000 --armor=3000 --state=custom --stacks=5
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json --skip-optimizer --runs=1 --health=2000000 --armor=3000 --state=custom --stacks=5 --diagnostic-status-proc-time-inheritance
+```
+
+## D3-OPT-UNDERFRAME-CEDO-FULLSTACK-REPLAY-001 — matched build-choice and score-scale check (local, 2026-11-29)
+
+The Cedo Normal Attack comparison used Grineer / 2,000,000 Health / 3,000 Armor / zero Shields and Overguard, eight mod slots, Catalyst, up to three Forma, and no Arcane or Exilus search. Tenno-Hub's `fullyStacked` full-pool winner is Frigid Blast R3, Repeater Clip R5, Toxic Barrage R3, Scattering Inferno R3, Galvanized Hell R10, Atomic Fallout R3, Amalgam Shotgun Barrage R5, and Galvanized Savvy R10. It scores 79,633.29 deterministic DPS over the half-open five-second firing window with full modeled damage tails. The optimizer evaluated 321 candidates; its exact legal one-mod audit scored 427 alternatives and found no improvement.
+
+The captured Underframe list—Primed Charged Shell R10, Toxic Barrage R3, Galvanized Hell R10, Primed Point Blank R10, Amalgam Shotgun Barrage R5, Accelerated Blast R3, Galvanized Savvy R10, and Frail Momentum R5—scores 28,344.80 in the same Tenno-Hub objective. The model therefore predicts an approximately 181% gain for its full-pool winner.
+
+The local fixture replay makes the source of this gap less likely to be cadence alone. The full-pool winner fires 56 attacks at 11.107/s from a 56-round magazine; the captured list fires 40 at 12.8305/s from a 40-round magazine. Both use a 2.2s reload. Before target-defense and finite-event resolution, the reported mean direct damage is 2,565.69 per attack for the winner and 7,305.08 for the captured list. After Tenno-Hub's target/status/event calculations, the five-second totals are 398,166.44 and 141,724.02 respectively, reversing that ordering; modeled status tails contribute only 350.18 total damage for the winner and zero for the captured list. Underframe's displayed mean damage is 4,908 raw + 6 DoT per winner shot and 4,096 raw + 0 DoT per captured-list shot. These displayed fields and expectation methods are not proven to share a denominator. The reversal is a strong clue to inspect shared target-type, armor/status, and event calculations, but it does not establish which simulator is correct.
+
+A local armor-zero ablation keeps the same Grineer health-type multipliers, build lists, and fully stacked state while removing armor from both fixtures. Tenno-Hub scores the winner at 349,512.90 DPS and the captured list at 140,342.37 DPS, still a 149% modeled lift; status tails contribute 1,269.43 and zero total damage. Removing armor narrows the predicted gap from 181% to 149%, but does not resolve the native +3.36% result. This does not isolate damage-type behavior from all other status-state effects, and there is no matching Underframe armor-zero replay. It is a sensitivity check, not a formula validation.
+
+The IAB replay scored both lists with Underframe's `Luck Averaged DPS` evaluator at the same visible target, Normal Attack, five-second setting, and full Galvanized stack sliders (Hell 4/4, Savvy 2/2). Headshots, Arcane, and Accurate Ammo were off. Underframe returned 53,070 DPS for the captured list and 54,855 DPS for the current Tenno-Hub winner, a 3.36% edge in this one build-choice comparison. The captured list showed 4,096 raw + 0 DoT per shot; the current winner showed 4,908 raw + 6 DoT. Setting both captured-list Galvanized sliders to zero reduced its score to 17,699; the original 4/4 and 2/2 values were restored. The candidate was capacity-legal after Underframe's Auto Polarize used one Forma. No build was saved, and both scratch pages were restored to their original mod/rank lists, target, stacks, and Forma state. The earlier 53,301 (+0.4%) readout was from an older Tenno-Hub mod list and does not describe the current winner.
+
+This is direct build-choice evidence under Underframe's own displayed evaluator, but it is one profile and a 3.36% edge. The large difference between Tenno-Hub's predicted 181% lift and the native 3.36% lift shows that score semantics or an unmodeled interaction materially changes the predicted gain. Tenno-Hub resolves attacks fired in `[0,5s)` with magazine/reload cadence and full modeled tails; Underframe's private Luck Averaged formula does not expose the same event trace. Magazine and cadence differences are hypotheses to investigate, not confirmed root causes. Do not interpret these results as parity or broad superiority.
+
+Reproduce Tenno-Hub's winner and common-model captured-list score with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Cedo" --attack="Normal Attack" --faction=Grineer --state=fullyStacked --health=2000000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Cedo" --attack="Normal Attack" --faction=Grineer --state=fullyStacked --health=2000000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeCedoFixedWindowCapture.json --optimizer-only
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennoHubCedoWindowWinnerReplay20261129.json --skip-optimizer --runs=1 --health=2000000 --armor=3000 --state=fullyStacked
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennoHubCedoWindowWinnerReplay20261129.json --skip-optimizer --runs=1 --health=2000000 --armor=0 --state=fullyStacked
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeCedoFixedWindowCapture.json --skip-optimizer --runs=1 --health=2000000 --armor=0 --state=fullyStacked
+```
+
+### Target-faction sensitivity replay
+
+The same captured list and Tenno-Hub-selected list were replayed with a 2,000,000,000-Health, zero-Armor target and only the faction changed. Underframe's full-stack sliders stayed at Galvanized Hell 4/4 and Galvanized Savvy 2/2; headshots, Arcane, Accurate Ammo, and the Cedo passive were off. Both tools used the Normal Attack and a five-second objective. Tenno-Hub's common-model scores used the deterministic `[0,5s)` attack window and resolved modeled status tails after the window. The displayed Underframe target and score were recalculated after each faction change.
+
+| Faction | Underframe captured | Underframe selected list | Underframe gain | Tenno-Hub captured | Tenno-Hub selected list | Tenno-Hub gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Grineer | 209,658 | 238,608 | +13.8% | 140,342.37 | 349,512.90 | +149.0% |
+| Corpus | 194,092 | 275,507 | +41.9% | 131,074.47 | 401,254.97 | +206.1% |
+| Infested | 160,025 | 256,596 | +60.3% | 108,566.74 | 380,361.70 | +250.3% |
+| Orokin | 195,480 | 302,415 | +54.7% | 131,074.47 | 431,976.83 | +229.6% |
+
+Underframe's selected-list per-shot readouts ranged from 21,351–27,068 raw plus 24–36 DoT, while the captured list ranged from 12,351–16,181 raw and no DoT. Tenno-Hub's selected list produced 1,269–1,904 total modeled status damage over the fixed window, compared with zero for the captured list. Both systems favor the same list across these four target types, but their estimated gains differ greatly. This is one profile tested against multiple factions, not an independent cross-weapon sample; the engines use different status and expectation semantics, so the comparison cannot identify which formula is correct. No scoring change follows from it.
+
+Both Underframe scratch pages were reloaded and restored to their original builds, targets, stack sliders, and Forma state. No build was saved. Exact native and common-model outputs are recorded in `scripts/fixtures/underframeCedoFactionSensitivity20261129.json`. Reproduce the local values by running the existing comparison harness once per faction against each fixture:
+
+```powershell
+foreach ($faction in @("Grineer", "Corpus", "Infested", "Orokin")) {
+  node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennoHubCedoWindowWinnerReplay20261129.json --skip-optimizer --runs=1 --health=2000000000 --armor=0 --state=fullyStacked --faction=$faction
+  node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeCedoFixedWindowCapture.json --skip-optimizer --runs=1 --health=2000000000 --armor=0 --state=fullyStacked --faction=$faction
+}
+```
+
+## D3-OPT-SHARED-DOT-INHERITANCE-DIAGNOSTIC-001 — active per-status tick multiplier hypothesis (local, 2026-11-29)
+
+The matched Braton replay showed that Underframe's native DoT readout responds strongly to Galvanized Aptitude's direct-per-status slider. To check whether that general multiplier could be applied to later status ticks, the comparison harness gained an opt-in diagnostic flag, `--diagnostic-status-tick-inheritance`. It multiplies each non-Blast status tick by the active direct-per-status multiplier at tick time. This is deliberately a broad hypothesis, not a verified game rule. It is disabled by default and is never passed to production Auto Optimize.
+
+| Profile/list | Standard Tenno-Hub DPS | Diagnostic DPS | Underframe native DPS |
+| --- | ---: | ---: | ---: |
+| Braton Prime, Tenno-Hub no-aim winner | 105,273.14 | 156,399.22 | 147,439 |
+| Braton Prime, Underframe Auto Build list | 79,819.34 | 93,618.13 | 112,085 |
+| Cedo, Tenno-Hub winner | 79,633.29 | 79,980.76 | 54,855 |
+| Cedo, captured Underframe list | 28,344.80 | 28,344.80 | 53,070 |
+
+The Braton diagnostic raises the modeled no-aim winner by 48.5% and the captured list by 17.3%, changing their modeled relative lift from 31.9% to 67.1%; Underframe's native relative lift is 31.5%. The diagnostic therefore worsens the build-choice comparison even though it moves the winner's absolute score closer to Underframe. Cedo changes by less than 0.5% on the winner and not at all on the captured list, which has no modeled DoT. These results reject a blanket tick-time inheritance multiplier as a production correction. They do not determine the correct proc formula, because the private Underframe event/stack timing is unavailable and the captures cover only two profiles.
+
+Both default-mode reruns reproduced the saved Tenno-Hub baseline scores. The diagnostic is useful for future controlled comparisons only; score formulas and optimizer behavior remain unchanged. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennohubBratonNoAimWindowWinner20261129.json --skip-optimizer --runs=1 --health=2000000 --armor=3000 --state=custom --stacks=5 --diagnostic-status-tick-inheritance
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json --skip-optimizer --runs=1 --health=2000000 --armor=3000 --state=custom --stacks=5 --diagnostic-status-tick-inheritance
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennoHubCedoWindowWinnerReplay20261129.json --skip-optimizer --runs=1 --health=2000000 --armor=3000 --state=fullyStacked --diagnostic-status-tick-inheritance
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeCedoFixedWindowCapture.json --skip-optimizer --runs=1 --health=2000000 --armor=3000 --state=fullyStacked --diagnostic-status-tick-inheritance
+```
+
+## D3-OPT-UNDERFRAME-CEDO-LUCK-AVERAGE-CADENCE-001 — simulation-horizon probe (in-app browser, local, 2026-11-30)
+
+The captured Cedo page showed Normal Attack stats of 12.82 fire rate, a 40-round magazine, and 2.20s reload. With its Galvanized sliders held at 4/4 and 2/2, Cedo passive off, and the target temporarily changed to 2B Health / zero Armor, the in-app browser's Luck Averaged readouts were:
+
+| Sim Time | Average damage per shot | Luck Averaged DPS | DPS / average damage per shot |
+| --- | ---: | ---: | ---: |
+| 5s | 16,181 raw + 0 DoT | 209,658 | 12.96 |
+| 10s | 17,606 raw + 0 DoT | 227,121 | 12.90 |
+
+Both ratios are near the listed 12.82 fire rate. A 5–10s finite magazine/reload event sequence would have a lower average rate than that while repeatedly spending 40 rounds and reloading for 2.20s. This therefore suggests Luck Averaged DPS multiplies a per-shot estimate by fire rate without finite-magazine timing, but the app exposes neither event count nor its scoring implementation, so this remains an inference. The per-shot estimate changed between horizon settings, showing that the result also has sample variation; one comparison does not establish its expected-value semantics.
+
+The page was restored to its original 5s / 100,000 Health / 3,000 Armor settings and recalculated to 2,893 raw + 0 DoT per shot, 38,091 DPS, and 2.74s TTK. Its mod list, target, conditional sliders, and Forma were not saved or otherwise changed. This is a single profile's objective-semantics probe, not native score parity. Tenno-Hub's fixed-window objective intentionally resolves attacks in `[0,5s)` with explicit magazine/reload events, so it should not be altered to match this private Luck Averaged score without further cross-profile evidence and a clear objective requirement.
+
+## D3-OPT-FULL-SUITE-ORACLE-RECONCILIATION-001 — finite-objective rank oracle correction (local, 2026-11-30)
+
+The repository-wide Vitest run completed in 6,984.36s with 61/62 files and 1,111/1,112 tests passing. Its sole failure was `matches exhaustive owned Volatile Variant ranks across randomized target snapshots` for Sporothrix / Corrupted / `windowDps`. That test used `debugScoreBuild(..., "windowDps")`, which evaluates the optimizer's proxy, to choose an expected winner, while Auto Optimize reports and compares the exact fixed-window encounter score.
+
+For the failing snapshot (8,359 Health / 8,025 Shields / 1,200 Armor / 2,525 Overguard), the proxy rated no mod at 611.0268 and Volatile Variant R2 at 621.4960. The exact window scorer instead rated no mod at 1,074.1845 and R2 at 1,065.8204, so the optimizer's empty result was correct. The test now uses `debugEvaluateFixedWindowDps` for the fixed-window case and ranks `debugScoreExpectedEncounter` results with `rankExpectedEncounter` for Expected TTK. No production scoring or search behavior changed.
+
+The focused randomized rank oracle passes (1/1); test-project TypeScript, focused ESLint, and `git diff --check` also pass. The full suite has not been rerun after correcting the oracle, so repository-wide green status is not yet verified.
+
+Reproduce with:
+
+```powershell
+npx vitest run --configLoader runner --no-cache src/domain/logic/__tests__/buildOptimizer.test.ts -t "matches exhaustive owned Volatile Variant ranks across randomized target snapshots" --reporter=verbose
+```
+
+## D3-OPT-EXPECTED-TTK-CORPUS-003 — seeded profile extension (local, 2026-11-29)
+
+Seed `20261130` selected Acceltra Prime / Rocket Explosion, Corvas Prime / Charged Shot, Verglas Prime / Normal Attack, and Gram Prime / Heavy Slam Attack from the explosive-primary, Archgun, companion-weapon, and heavy-melee strata. These four selected profiles were audited individually against Grineer / 100,000 Health / 3,000 Armor / no Shields or Overguard / realistic state, with eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. The existing eight fixed anchors were not rerun for this extension.
+
+| Weapon / attack | Expected TTK | Exact legal one-mod neighbors | Improving neighbor |
+| --- | ---: | ---: | --- |
+| Acceltra Prime / Rocket Explosion | 1.3158 s | 385 | None |
+| Corvas Prime / Charged Shot | 1.5625 s | 196 | None |
+| Verglas Prime / Normal Attack | 2.9825 s | 250 | None |
+| Gram Prime / Heavy Slam Attack | 1.2500 s | 293 | None |
+
+The four audits checked 1,124 exact legal add/remove/replace builds in total. None improved its optimizer result. No pair sample was collected for this extension; these are local-neighborhood checks, not global-optimality or Underframe-comparison evidence.
+
+Reproduce the seed selection and profile audits with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkCorpus.ts --seed=20261130 --dry-run
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Grineer --state=realistic --health=100000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Corvas Prime" --attack="Charged Shot" --faction=Grineer --state=realistic --health=100000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Verglas Prime" --attack="Normal Attack" --faction=Grineer --state=realistic --health=100000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Gram Prime" --attack="Heavy Slam Attack" --faction=Grineer --state=realistic --health=100000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+```
+
+## D3-OPT-WINDOW-DPS-CORPUS-002 — second seeded local-quality audit (local, 2026-11-29)
+
+The current shared `windowDps` optimizer was audited with seed `20261145`, using Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard / realistic state, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. The corpus keeps eight fixed anchors and draws one profile from each explosive-primary, Archgun, companion-weapon, and heavy-melee stratum. The new seeded draws were:
+
+| Weapon / attack | Optimizer DPS | Exact legal one-mod neighbors | Improving neighbor |
+| --- | ---: | ---: | --- |
+| Tenet Envoy / Rocket Explosion | 64,297.37 | 434 | None |
+| Corvas Prime / Charged Shot | 176,360.21 | 207 | None |
+| Verglas Prime / Normal Attack | 43,638.62 | 264 | None |
+| Arca Titron / Heavy Slam Attack | 151,583.70 | 379 | None |
+
+The eight fixed anchors also had no improving neighbor. Across all twelve profiles, the exact add/remove/replace sweep checked 3,992 legal one-mod builds. A follow-up seeded sample used the same profile draw and scored 256 legal max-rank two-out/two-in replacements per profile, for 3,072 exact-scored pairs; none improved the optimizer result. The sample's best proposals remained below their starting builds. This extends local-quality evidence to a second random draw; it is not a global-optimality proof and does not compare native Underframe scores.
+
+Reproduce the runs with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261145 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261145 --samples=256 --health=2000000 --shields=0 --overguard=0 --armor=3000 --faction=Grineer --state=realistic
+```
+
+## D3-OPT-WINDOW-DPS-CORPUS-003 — third seeded local-quality audit (local, 2026-11-30)
+
+The current shared `windowDps` optimizer was rerun with seed `20261146`, using the same Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard / realistic state, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. It retained the same eight fixed anchors and drew one profile from each explosive-primary, Archgun, companion-weapon, and heavy-melee stratum:
+
+| Weapon / attack | Optimizer DPS | Exact legal one-mod neighbors | Improving neighbor |
+| --- | ---: | ---: | --- |
+| Tenet Envoy / Rocket Explosion | 64,297.37 | 434 | None |
+| Mausolon (Archwing) / Auto | 281,063.78 | 147 | None |
+| Verglas Prime / Normal Attack | 43,638.62 | 264 | None |
+| Arca Titron / Heavy Slam Attack | 151,583.70 | 379 | None |
+
+The Mausolon Archwing Auto fixture uses 250m, within its listed 300m maximum. Together with the eight anchors, the 12-profile audit exactly scored 3,932 legal add/remove/replace builds; none improved its optimizer baseline. A follow-up sampled 256 legal two-out/two-in replacements for each of the same profiles: 3,072 exact-scored pairs from 5,758 raw proposals, with zero improvements. This is local-neighborhood evidence for one randomized draw; the pair sample is bounded and neither audit proves global optimality or native Underframe superiority.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261146 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261146 --samples=256 --health=2000000 --shields=0 --overguard=0 --armor=3000 --faction=Grineer --state=realistic
+```
+
+## D3-OPT-UNDERFRAME-BRATON-AUTOBUILD-READOUT-001 — native result lacked a visible build list (in-app browser, local, 2026-11-30)
+
+The saved `/Codex-Matched-Corpus-Braton-Prime` page was opened in the in-app browser. Its initial visible build contained Malignant Force R3, High Voltage R3, Rime Rounds R3, Galvanized Chamber R10, Vile Acceleration R5, Galvanized Aptitude R10, Vital Sense R5, and Primed Bane of Grineer R10. At the original Grineer / 100,000 Health / 3,000 Armor / five-second setup, with Accurate Ammo on and Galvanized Chamber / Aptitude at 5/5 and 2/2, a refreshed Luck Averaged read returned 3,237 raw + 92 DoT per shot, 62,279 DPS, and 1.62s TTK.
+
+For a diagnostic Auto Build attempt, Health was temporarily set to 2,000,000, Accurate Ammo was turned off, and the visible settings retained Grineer / 3,000 Armor / zero Shields and Overguard, five seconds, no headshots or Arcane, full Galvanized sliders, no external statuses/buffs, and a three-Forma cap. Auto Build settings showed 28 CPU cores, GPU off, sample multiplier 3, Luck Averaged on, final refinement with 200 samples, elemental candidates and Cost Control on. The UI displayed `Finished! Best DPS: 82,541`, but it did not apply or expose the winning mod list; the visible loadout remained the original list. The number is not a verified optimizer build-choice result and is excluded from comparisons.
+
+Reloading the original saved URL restored the initial mod list and Accurate Ammo state. No Share or Save action was used. This is an interface limitation observed in one attempt, not an Underframe scoring conclusion.
+
+## D3-OPT-EXPECTED-TTK-SEARCH-REFINEMENT-002 — tempo/status shortlist coverage (local, 2026-11-28)
+
+The shared Expected TTK search missed two complementary neighborhood types. First, the sustained proxy could place a direct-damage outgoing mod ahead of a status-duration slot even when an attack-tempo replacement improved the exact finite encounter. TTK refinement now reserves exact comparisons for each shortlisted `tempo-damage-tradeoff` candidate against available `status-duration` and `status-damage` outgoing families. Second, Braton Prime's Rime Rounds + Vile Acceleration pair was generated but removed by family-signature deduplication before exact scoring. TTK pair refinement now preserves one `elemental-status` + `tempo-damage-tradeoff` pair before the remaining family/theme shortlist is filled. Both changes use shared effect-family metadata and contain no weapon-name scoring branches.
+
+The retained Expected TTK beam is 512 / 128 / 48. A 256 / 64 / 24 trial was faster but missed the Blaze replacement and Mausolon Archwing Parallax Scope exact regressions. A 384 / 96 / 36 trial passed all seven focused regressions in 82.90s (the 512 run took 104.82s), but a repeated seed `20261128` cross-class neighborhood run scored Broken War at 9.00s instead of 8.8065s and Tenet Envoy at 3.00s instead of 2.8916s. No one-mod neighbor improved either 384 result, but the lower-quality baselines reject that beam setting. Its audit wall-clock median was about 17.58s versus 21.02s at 512, including optimizer and exact-neighborhood work; this is not a browser-latency measurement. The separately validated `windowDps` beam remains 256 / 64 / 24, with nine refinement passes; the TTK beam trial does not affect that path.
+
+The seven focused Expected TTK regressions pass together (7 passed, 269 skipped, 104.82s). This includes the Braton elemental/tempo pair at 1.496829s, the rank-limited Helstrum scenario at 58s, and Laetum at 1.8s. Braton's prior 2.119s expectation was replaced with a check that the current exact build improves that target, and Laetum's brittle requirement for Primed Target Cracker was removed because the same exact objective score does not depend on that single mod identity. Returned scores still match independent encounter scoring.
+
+The fresh seed `20261128` corpus (`npx tsx scripts/auditExpectedTtkCorpus.ts --seed=20261128`) then exactly scored every legal max-rank one-mod addition, removal, and replacement around the full-pool optimizer result. Fixtures use Grineer / 100,000 Health / 3,000 Armor / Realistic state, eight slots, Catalyst, MR30, and up to three Forma, with Arcane and Exilus search disabled. All 12 returned builds were capacity-valid and had no improving one-mod neighbor across 3,816 legal alternatives:
+
+| Weapon / attack | Legal neighbors | Expected TTK |
+| --- | ---: | ---: |
+| Braton Prime / Normal Attack | 228 | 2.0327 s |
+| Cedo / Normal Attack | 420 | 2.9840 s |
+| Laetum / Normal Attack | 276 | 1.8000 s |
+| Soma Prime / Fully Spooled | 420 | 1.7542 s |
+| Broken War / Normal Attack | 320 | 8.8065 s |
+| Kuva Nukor / Normal Attack | 359 | 1.5600 s |
+| Nataruk / Perfect Shot | 396 | 2.0000 s |
+| Torid / Grenade Impact | 238 | 4.7544 s |
+| Tenet Envoy / Rocket Explosion | 420 | 2.8916 s |
+| Corvas Prime / Charged Shot | 196 | 1.5625 s |
+| Verglas Prime / Normal Attack | 250 | 2.9825 s |
+| Gram Prime / Heavy Slam Attack | 293 | 1.2500 s |
+
+This is an exact one-mod local-neighborhood result for twelve modeled profiles; it does not test two-mod changes, unmodeled mechanics, or global optimality.
+
+A second seeded sample checked multi-mod quality: seeds `20261128` through `20261131` each sampled 256 distinct legal max-rank two-out/two-in replacements around the optimizer build for Braton Prime / Normal Attack, Cedo / Normal Attack, Broken War / Normal Attack, and Torid / Grenade Impact. All used the same Grineer / 100,000 Health / 3,000 Armor / Realistic / eight-slot / three-Forma assumptions. None of the 1,024 exact-scored legal samples improved TTK. The best sampled TTKs were slower than baseline: 2.3063s vs 2.0327s (Braton), 3.4003s vs 2.9840s (Cedo), 10.0000s vs 8.8065s (Broken War), and 5.8533s vs 4.7544s (Torid).
+
+The four Node subprocess optimizer calls took 22.35s, 16.56s, 13.20s, and 33.32s respectively. These are standalone Node measurements rather than browser Worker timings, but the duration is high enough to make TTK latency a current optimization target. No sampled neighborhood proves global optimality.
+
+### Captured Underframe Auto Build lists, rescored on one common model
+
+Three objective-matched scripts compared a captured Underframe Auto Build list with the current Tenno-Hub Expected TTK build. Both lists were scored by Tenno-Hub's finite Expected TTK evaluator against the same Grineer / 100,000 Health / 3,000 Armor / Realistic target, with eight max-rank slots, Catalyst, up to three Forma, no Arcane/Exilus optimization, and capacity-valid lists:
+
+| Weapon | Captured Underframe TTK | Tenno-Hub TTK | Lower TTK |
+| --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 2.198 s | 2.033 s | Tenno-Hub, 7.5% |
+| Cedo / Normal Attack | 5.318 s | 2.984 s | Tenno-Hub, 43.9% |
+| Broken War / Normal Attack | 13.000 s | 8.806 s | Tenno-Hub, 32.3% |
+
+These are build-list comparisons under one shared Tenno-Hub model, not proof that Underframe's internal Auto Build optimizes finite Expected TTK, not a comparison of native simulator scores, and not evidence of overall superiority. The Broken War score uses the generic Normal Attack row and does not reproduce the captured Underframe stance sequence or evolving combo.
+
+
+Test-project TypeScript, focused ESLint, CRLF-aware `git diff --check`, and the 994-module production build passed on the retained 512 source. Two full-repository Vitest attempts (serial, then four workers with dot reporting) were interrupted after long runtimes without an aggregate summary. The visible progress markers showed no failures, but the full suite remains inconclusive. No current-source rendered IAB review or release has occurred. The prior Lex comparison's 16.4% difference between Tenno-Hub's common score and Underframe's native readout remains an unresolved model-scale gap; it is not evidence that either optimizer is superior. The CPU profile points to `calculateBuild` and garbage-collection work; next work is a scorer-path optimization preserving the 512 search results, followed by broader objective-matched Underframe comparisons across weapon classes.
+
+## D3-OPT-WINDOW-STATUS-TAIL-REFINEMENT-001 — status-tail shortlist and local audit (2026-11-28)
+
+With `windowDps` firing attacks in `[0,5s)` and resolving their full modeled status / attached-damage tails, a Kuva Ogris full-pool run still missed a legal local improvement. The exact neighbor audit found Continuous Misery → Rifle Elementalist at 178,842 DPS versus the optimizer's 168,913 DPS. The candidate was generated, but the eight extra outgoing-slot family reservations had already been spent before that status-duration comparison was scored.
+
+The shared refinement now distinguishes `status-damage` and `status-duration` effects and prioritizes their comparison when selecting outgoing-slot alternatives for the tail-aware objective. It remains a generic mod-family search rule. Against the same realistic Grineer / 2,000,000 Health / 3,000 Armor profile, eight slots, Catalyst, three Forma, and no Arcane / Exilus optimization, the full-pool result is 213,872.76 DPS with Rifle Elementalist R5. It evaluated 341 encounter candidates; the exact legal one-mod neighborhood checked 450 builds and found no improvement. Its best neighbor ties by replacing Heavy Caliber R10 with Serration R10. The resulting score is 26.6% above the previous optimizer result for this modeled objective; this is a within-model optimizer correction, not an Underframe comparison.
+
+The updated optimizer was then audited across 15 weapon profiles. The 12-profile seed `20261144` corpus used one full-pool run per profile; three additional full-pool audits covered seeded Tenet Envoy, Corvas Prime, and Gram Prime picks from seeds `20261145` / `20261147`. All profiles use Grineer / 2,000,000 Health / 3,000 Armor, realistic state, eight slots, Catalyst, three Forma, and no Arcane / Exilus optimization. Mausolon Archwing Auto uses 250m. Each neighborhood scores max-rank legal single-mod additions, removals, and replacements under the configured Forma cap.
+
+| Weapon / attack | DPS | Candidates | Legal neighbors | Audit time |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 45,444.19 | 205 | 226 | 14.29s |
+| Cedo / Normal Attack | 29,817.55 | 373 | 367 | 13.16s |
+| Laetum / Normal Attack | 66,136.31 | 205 | 289 | 13.25s |
+| Soma Prime / Fully Spooled | 47,721.03 | 317 | 384 | 17.05s |
+| Broken War / Normal Attack | 15,049.96 | 205 | 356 | 12.41s |
+| Kuva Nukor / Normal Attack | 95,093.74 | 149 | 436 | 15.79s |
+| Nataruk / Perfect Shot | 238,017.26 | 261 | 403 | 13.55s |
+| Torid / Grenade Impact | 98,647.78 | 373 | 247 | 21.93s |
+| Kuva Ogris / Rocket Explosion | 213,872.76 | 341 | 450 | 16.71s |
+| Mausolon (Archwing) / Auto | 281,063.78 | 317 | 147 | 12.55s |
+| Verglas Prime / Normal Attack | 43,638.62 | 149 | 264 | 14.02s |
+| Arca Titron / Heavy Slam Attack | 151,583.70 | 261 | 379 | 11.68s |
+| Tenet Envoy / Rocket Explosion | 64,297.37 | 205 | 434 | 15.81s |
+| Corvas Prime / Charged Shot | 176,360.21 | 205 | 207 | 9.11s |
+| Gram Prime / Heavy Slam Attack | 45,687.01 | 205 | 368 | 13.16s |
+
+After rank-reallocation refinement was added, all optimizer builds and scores remained unchanged across the 15 profiles, and no exact legal one-mod neighbor improved any result; the audit covered 4,957 alternatives. The 12-profile seed `20261144` repeat averaged 14.70 seconds per full-pool optimization plus neighborhood audit, versus 14.80 seconds in the prior run. This is an uncontrolled single-run comparison and shows no obvious latency regression; the per-profile evaluator counts also remained unchanged. These tests establish sampled one-mod local stability only. They do not test multi-step capacity reallocations beyond the seeded small oracle, global optimality, broad target/faction variation, or Underframe parity.
+
+The seeded six-mod / R1-owned exact-winner oracle (seed `20261153`) then found a separate two-step capacity gap on Braton Prime / Normal Attack with five slots and no Forma. The enumerated winner scores 385.273 DPS with Wildfire R1, Critical Delay R0, Piercing Caliber R1, and Split Chamber R1; it leaves one slot empty. The initial optimizer instead fitted a weaker fifth mod and left Piercing Caliber at R0 (382.439 DPS, 0.74% lower). Neither deleting that fifth mod nor ranking up Piercing Caliber alone is legal/improving, so the earlier one-mod neighborhood audit could not reveal this combination.
+
+Finite Expected-TTK / fixed-window refinement now adds a bounded legal neighborhood for removing one installed mod while ranking up another retained mod, only after ordinary and two-mod replacement search stalls. The focused regression reaches the enumerated 385.273 DPS winner. The complete selected exact-winner batch passes after the change: six-mod R1-owned TTK / 5s DPS, eight-mod five-slot max-rank TTK and 5s DPS, six-mod four-slot max-rank 5s DPS, exhaustive three-slot joint mod+Arcane 5s DPS, and rank-limited joint mod+Arcane+one-Forma 5s DPS (5 passed, 263 skipped, 678.30s total). The seed `20261153` batch includes the full Braton Prime scenario set; this extends the earlier isolated Braton result. All 15 fixed-window objective tests and the 15-profile one-mod audits pass with the change. TypeScript plus the 994-module production build, focused ESLint, and `git diff --check` pass. Current-source rendered review remains pending: the in-app browser reached the stale localhost build `2bf6faea`, while the local Vite preview port was unreachable.
+
+Audit time includes full-pool optimization and exact one-mod neighbor scoring, so it is not optimizer-only latency.
+
+## D3-OPT-CROSS-PROFILE-CAPTURE-REPLAY-001 — full-tail shared-scorer comparisons (2026-11-28)
+
+Four saved Underframe build lists were rescored with the current full-tail five-second objective, then compared with Tenno-Hub's full-pool optimizer under the same Tenno-Hub damage model. The scores below are profile-local; the target stack state and Arcane search follow each saved capture and are not uniform across rows. A “saved-list” score means the captured mods evaluated in Tenno-Hub, not Underframe's native score. Only Braton Prime and Lex Prime have fresh native Underframe readouts in this set.
+
+| Weapon / profile | Saved-list score | Tenno-Hub optimizer | Best saved-list one-mod neighbor | Best optimizer one-mod neighbor | Native Underframe readout |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / fully stacked, Arcanes off | 156,935.2 DPS | 156,935.2 DPS; same eight mods | 149,818.6 DPS / 286 checked | 149,818.6 DPS / 286 checked | 134,786 DPS |
+| Cedo / realistic, Arcanes off | 13,071.2 DPS | 34,632.3 DPS | 22,111.3 DPS / 317 checked | 34,399.0 DPS / 367 checked | No native readout recorded |
+| Broken War / realistic, Arcanes off | 2,624.1 DPS | 15,092.7 DPS | 4,654.6 DPS / 287 checked | 14,795.6 DPS / 356 checked | No native readout recorded |
+| Braton Prime / fully stacked, joint Arcane search | 232,174.9 DPS | 343,176.7 DPS; Primary Overcharge R5 | Not run in this replay | Not run in this replay | 244,850 DPS |
+
+Three-run optimizer checks returned stable lists and scores for Lex, Cedo, and Broken War. Their optimizer-result neighborhood audits found no improving legal one-mod move; the respective best neighbors remain below the selected result. In Cedo, the saved list's best legal one-mod change is Galvanized Savvy → Primed Ammo Stock; in Broken War it is Berserker Fury → Organ Shatter. This distinguishes the full-pool result from a single-step local search around the captured list. Braton's comparison was an optimizer-only rerun (two identical optimizer results); its current optimizer neighborhood was not checked under joint Arcane search.
+
+For the two native readouts, the Tenno-Hub-scored saved list is 16.4% above the Lex native score and 5.2% below the Braton native score; Tenno-Hub's Braton optimizer is 40.2% above the Braton native readout. These are cross-engine observations, not score parity: Underframe's simulator is private, the Braton Arcane identity/rank is not exposed, and status timing / random sampling differ. The Cedo and Broken War ratios compare saved mod lists under Tenno-Hub alone; no native Auto Build readout is available for those two profiles. None of these rows proves general superiority, global optimality, or live-game accuracy.
+
+Reproduce the Lex, Cedo, and Broken War comparisons with `scripts/auditFixedWindowDpsFullPool.ts`, using their `underframe*FixedWindowCapture.json` baselines and the shared Grineer / 2,000,000 Health / 2,700 Armor / Realistic / eight-slot / three-Forma / no-Arcane settings. The Braton run uses `scripts/fixtures/underframeBratonAutoBuild20261128.json`, 2,100,000,000 Health, Fully Stacked, joint Arcane search, and 1,000 maximum Warframe Energy. Optimizer-result one-mod audit baselines are retained in `scripts/fixtures/tennoHubCedoAutoOptimize20261128.json` and `scripts/fixtures/tennoHubBrokenWarAutoOptimize20261128.json`.
+
+Reproduce the full 12-profile audit with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261144 --runs=1
+```
+
+The three extra profiles were audited with `scripts/auditFixedWindowDpsFullPool.ts` under the same target / optimizer assumptions. Underframe comparison and native simulator-scale accuracy remain separate open work; see the Lex sample below.
+
+## D3-OPT-UNDERFRAME-LUCK-TAIL-LEX-001 — full-tail five-second objective (2026-11-28)
+
+The shared `windowDps` calculation now counts attacks in the half-open `[0,5s)` firing interval, then resolves their modeled status and attached-damage tails before dividing total target-pool damage by five. Target pools still cap damage, overkill is excluded, and the encounter stops damaging a defeated target. This keeps attack cadence finite while letting every fired attack contribute its full modeled damage tail. Expected TTK and weapon-specific mechanics are unchanged.
+
+A fresh no-Arcane Lex Prime / Normal Attack Underframe Auto Build was captured in `scripts/fixtures/underframeLexPrimeAutoBuildNoArcane20261128.json` against Grineer / 2,100,000,000 Health / 2,700 Armor / no Shields or Overguard. Underframe displayed 134,786 Luck Averaged DPS and 33,126 raw + 28,344 DoT average damage per shot. At the catalog rate of 2.0833 attacks/s, `(33,126 + 28,344) × 11 / 5 = 135,234` DPS, about 0.3% above the native readout. This supports full per-attack DoT accounting for this sample; it does not prove the private simulator's exact implementation.
+
+Before full-tail scoring, Tenno-Hub's finite simulation applied 366,673 direct damage and 109,640 status damage from the 11 attacks inside `[0,5s)`, returning 95,262.6 DPS. Its static full-lifetime DoT estimate was 27,886.5 per attack, close to Underframe's 28,344 readout. The revised event replay preserves the direct bucket at 366,673 (within 1% of the native raw estimate) and resolves 418,002.7 status damage through the modeled tails, for 784,676 total damage / 156,935.2 Tenno-Hub DPS. The tail simulation dynamically evolves target status interactions; this explains why its status total exceeds the native per-shot readout and why the two displayed scores remain on different scales.
+
+With Arcanes disabled and the same eight slots / Catalyst / three-Forma limit, Tenno-Hub's full-pool optimizer selected the exact same eight mods and ranks as Underframe's captured no-Arcane Auto Build in all three runs. It evaluated 149 refinement candidates and took 9.815 / 9.437 / 10.287 seconds. An independent neighborhood pass checked 286 legal exact one-mod additions, removals, and replacements; none improved the optimizer/capture list. Its best neighbor replaced Scorch R3 with Frostbite R3 and scored 149,818.6 DPS. The local neighborhood supports this sampled build under the revised Tenno-Hub scorer; it does not establish global optimality.
+
+The native Underframe result is 134,786 DPS while Tenno-Hub reports 156,935.2 DPS for the same mod list. Do not treat this 16.4% model-scale difference as a parity or superiority claim. Viral vulnerability, status-tick timing, and Underframe's hidden simulator details remain unresolved; the native Auto Build list and target settings were visible, but its score internals were not. This sample establishes list convergence, not simulator parity or live-game accuracy.
+
+### No-Viral diagnostic control
+
+To isolate the repeated Lex status-tail difference, a duplicate of the scratch build replaced Pistol Pestilence R3 with Jolt R3. Both mods contribute +60% elemental damage and +60% Status Chance; Underframe continued to show 3,060 total listed damage and 75% Status Chance, while the combined element changed from Viral to Magnetic. At 2,700 armor, Underframe's five-second Luck Averaged readout was 40,303 DPS (12,304 Raw + 6,077 DoT per shot). Tenno-Hub's captured-list full-tail replay scored 55,510.1 DPS / 277,550.3 total damage from 11 attacks, split into 130,028.4 direct and 147,521.9 status damage. The same duplicate was then read at 0 armor: Underframe showed 127,882 DPS (41,661 Raw + 16,661 DoT per shot), while Tenno-Hub scored 167,555.2 DPS / 837,775.9 damage, split into 435,429.2 direct and 402,346.7 status damage. Tenno-Hub's static unmitigated DoT estimate is 16,838.1 per attack, within 1.1% of the no-armor native per-shot DoT; its dynamic replay resolves 36,577 status damage per fired attack. The gap therefore persists without Viral and without armor, localizing it to the per-shot readout versus dynamically stacked/refreshed full-tail scope rather than either factor alone. Official [Update 26 notes](https://www.warframe.com/uk/patch-notes/pc/26-0-0) state that subsequent Heat procs refresh duration and repeated procs increase tick damage. This supports the model at a high level but does not establish exact tick timing or prove either simulator correct. The capture fixtures are `scripts/fixtures/underframeLexPrimeNoViralControl20261128.json` and `scripts/fixtures/underframeLexPrimeNoViralNoArmorControl20261128.json`; both are diagnostic controls, not optimizer comparisons.
+
+Reproduce the three-run full-pool optimization and the exact captured-list neighborhood with:
+
+```powershell
+.\node_modules\.bin\tsx.cmd scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=2100000000 --armor=2700 --shields=0 --overguard=0 --state=fullyStacked --slots=8 --forma=3 --runs=3 --baseline-file=scripts/fixtures/underframeLexPrimeAutoBuildNoArcane20261128.json --optimizer-only
+.\node_modules\.bin\tsx.cmd scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=2100000000 --armor=2700 --shields=0 --overguard=0 --state=fullyStacked --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeAutoBuildNoArcane20261128.json
+```
+
+The previous `[0,5s)` applied-tick-only scores and beam-neighborhood results recorded later in this document are historical results for the earlier objective. Rerun them before using their scores, winner coverage, or beam-quality conclusions to tune the current model.
+
+## D3-OPT-UNDERFRAME-NATIVE-AUTOBUILD-001 — fresh Braton Auto Build sample (2026-11-28)
+
+A fresh isolated Braton Prime build was created in Underframe through the in-app browser. Auto Build used its default five-second luck-averaged objective, with Grineer / 2,100,000,000 Health / 2,700 Armor / no Shields or Overguard, Accurate Ammo enabled, headshots disabled, eight slots, Catalyst, and up to three Forma. The captured list was Primed Cryo Rounds R10, Malignant Force R3, Thermite Rounds R3, Spectral Serration R10, Galvanized Aptitude R10, Primed Bane of Grineer R10, and Vital Sense R5. Auto Polarize made the build legal at 2/60 capacity with three Forma. The UI showed Galvanized Aptitude at 2/2, Primary Overcharge at 350/350, and the Arcane slot enabled; it did not expose the selected Arcane name/rank in the captured panel. After Auto Build, the visible luck-averaged readout was 244,850 DPS, with 20,622 raw and 4,446 DoT average damage per shot. The private Underframe simulator prevents independent reproduction of this native score.
+
+The exact captured list was replayed in Tenno-Hub's deterministic `[0,5s)` scorer with the same target, Catalyst, eight slots, and three-Forma cap. A `realistic` state run scored 28,252.97 DPS; this did not match the visible active Galvanized Aptitude / Primary Overcharge snapshots. With the finite model's `fullyStacked` state, 1,000 maximum Warframe Energy, 100% current Energy, and the compatible Arcane search enabled, the captured list scored 215,402.27 DPS / 1,077,011.37 damage. Tenno-Hub's full-pool optimizer chose Primary Overcharge R5 for this capture and returned Malignant Force R3, Rime Rounds R3, Wildfire R3, Bladed Rounds R5, Primed Bane of Grineer R10, Spectral Serration R10, Galvanized Aptitude R10, and Spring-Loaded Chamber R5. That build is legal at 60/60 capacity with three Forma and scores 302,664.07 DPS / 1,513,320.33 damage in the same model. Two independent full-pool runs selected the identical mods and Arcane and returned the same score; they evaluated 403 refinement candidates and took 14.0612s and 13.2122s. The run scored 84 modeled Arcane ranks for the captured list and 403 optimizer candidates; the one-mod neighborhood audit was skipped.
+
+This is the first direct comparison against a fresh native Underframe Auto Build result. Tenno-Hub's same-model replay scores the captured list about 12.0% below Underframe's displayed native readout, while Tenno-Hub's optimizer score is about 23.6% above that readout. These cross-engine percentages are directional only: Tenno-Hub uses a deterministic mean-field encounter and an explicit fully-stacked snapshot, while Underframe uses a private seeded simulator and its own luck-averaged calculation. The selected Underframe Arcane name/rank and exact first-tick/status timing are not independently visible; Tenno-Hub's R5 Primary Overcharge is the best Arcane in its model, not a confirmed identification of Underframe's hidden selection. This one profile is not proof of native parity, live-game accuracy, global optimality, or broad superiority. The initial state-sensitive result demonstrates why identical active conditions must be matched before comparing search quality.
+
+After the shared full-tail 5s objective and bounded rank-reallocation refinement, the same capture was re-scored with the original target and fully-stacked / joint-Arcane assumptions. The captured seven-mod list, scored with Tenno-Hub's best compatible Arcane, returns 232,174.9 DPS; two full-pool runs select the same optimizer build and R5 Primary Overcharge at 343,176.7 DPS, taking 15.997s and 13.797s with 403 exact encounter candidates. The native Underframe readout is 244,850 DPS, so the common-model capture replay is 5.2% lower and the Tenno-Hub optimizer is 40.2% higher. These percentages still compare separate engines, and the Underframe Arcane identity/rank and private status-tick model remain unknown. The two full-tail results supersede the earlier 215,402 / 302,664 scores for the updated scoring code; the earlier experiment is retained above as historical evidence.
+
+The no-Arcane Lex Prime comparison was also repeated after rank reallocation with the captured target and fully-stacked state. All three full-pool runs return the same eight-mod list and 156,935.2 DPS in 9.586–10.229s, with 149 exact candidates; the 286-build legal one-mod neighborhood finds no improvement. Underframe's native readout remains 134,786 DPS, a 16.4% scale difference. The Tenno-Hub build list converges with the captured Auto Build, but the native score discrepancy remains unresolved. These measurements establish repeatability for two profiles, not broad Underframe parity or superiority.
+
+The captured fixture is `scripts/fixtures/underframeBratonAutoBuild20261128.json`. Reproduce the two-run common-model comparison with:
+
+```powershell
+.\node_modules\.bin\tsx.cmd scripts\auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2100000000 --armor=2700 --shields=0 --overguard=0 --state=fullyStacked --slots=8 --forma=3 --runs=2 --joint-arcane=true --warframe-armor=0 --warframe-max-energy=1000 --warframe-energy-percent=100 --baseline-file=scripts/fixtures/underframeBratonAutoBuild20261128.json --optimizer-only
+```
+
+The audit harness now permits a captured baseline alongside `--joint-arcane=true`, so the captured list and full-pool optimizer receive the same candidate Arcane ranks and energy assumptions. This is benchmark tooling only; no production damage or optimizer behavior changed. Continue with several independent weapon profiles and exact objective/conditional matching before drawing a general comparison.
+
+## D3-OPT-FINITE-OBJECTIVE-BEAM-ABLATION-192 — narrower-beam quality rejection (2026-11-28)
+
+Starting from the released 256 / 64 / 24 finite-objective beam, a 192 / 48 / 18 trial passed the seeded eight-mod, five-slot max-rank Expected-TTK and five-second DPS exact-winner oracle. The same deterministic fixed-window neighborhood audit used by the 256 baseline (seed `20261144`, 12 profiles) then found improving exact legal one-mod neighbors for Laetum / Normal Attack and Kuva Ogris / Rocket Explosion. The other ten profiles had no improving neighbor. The earlier 256 run found no improving neighbors in all 12 profiles, across 4,047 legal alternatives. This local-quality regression is enough to reject the narrower setting; no latency timing was collected for the failed trial. Source constants were restored to 256 / 64 / 24.
+
+The exact-winner oracle alone was insufficient: it covers a bounded sampled candidate pool, while the neighborhood audit exposed builds with a remaining legal improvement. The comparison supports retaining 256 for these fixtures but does not establish global optimality or Underframe parity. No production scoring change is retained.
+
+## D3-OPT-SHARED-PATH-PROFILING-001 — current-source profiles and cache trial (2026-11-28)
+
+Current-source CPU profiles for Braton Prime / Normal Attack and Cedo / Normal Attack under the fixed `[0,5s)` Grineer fixture each sampled `calculateBuild` at about 39% of total time; garbage collection accounted for about 17–18%. This points to a shared build-evaluation/allocation path rather than a weapon-specific bottleneck. A memoized partial-beam score keyed by the beam-state signature was trialed on Braton and removed: three pre-cache runs had a 10.4144s median, while three cached runs had a 10.6916s median (about 2.7% slower), with the same selected build and score. `node --prof` was too noisy on this Windows host to guide further tuning. No production optimization was retained.
+
 ## D3-OPT-FINITE-OBJECTIVE-BEAM-001 — cross-profile beam and neighborhood audit (2026-11-28)
 
 Expected TTK and fixed-window DPS now use a smaller general search beam than other goals: 256 total states, 64 per filled-slot count, and 24 per theme, compared with 512 / 128 / 48 elsewhere. The finite objectives have an exact encounter-refinement stage after the proxy beam, so the shortlist is tuned separately. Tennokai proxy search retains its own smaller limits. This change is shared across weapon profiles and does not add weapon-specific scoring rules.
@@ -4615,3 +6300,740 @@ The other failure was a 12-second timeout in the War / Scaling test that checks 
 The earlier full-suite run itself took 6,124.52 seconds and finished with 61/62 files and 1,097/1,099 tests passing. A post-fix full-suite pass remains open. Next validation should run the changed optimizer sections in bounded segments, then run the repository suite to completion and preserve its summary.
 
 PR [#464](https://github.com/Appl3Tree/Tenno-Hub/pull/464) squash-merged as `3186b9c10583a020c211c82612d81531e9621728`; Pages run [#543](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/46172459914) succeeded. This is a test-and-documentation release; the Pages build does not validate the Vitest suite.
+
+## D3-OPT-TAIL-STRATA-NEIGHBORHOODS-001 — target/faction cross-check (2026-11-28)
+
+To test whether full-tail search changes remain locally stable outside the Grineer / 3,000-Armor corpus, three optimizer outputs were replayed against their exact legal one-mod addition/removal/replacement neighborhoods. Each used the same five-second attack window, Realistic state, eight slots, Catalyst, three-Forma limit, and no Arcane or Exilus optimization. The target/faction profiles were deliberately varied:
+
+| Weapon / target profile | Optimizer score | Legal one-mod moves | Best neighbor | Improving move |
+| --- | ---: | ---: | --- | --- |
+| Braton Prime / Corpus; 1M Health, 1M Shields, 300 Armor | 118,449.8 DPS | 226 | Tie at 118,449.8 (Heavy Caliber → Serration) | No |
+| Lex Prime / Infested; 1.5M Health, 100K Overguard, 500 Armor | 160,182.0 DPS | 300 | 160,148.9 (Hornet Strike → Primed Slip Magazine) | No |
+| Broken War / Grineer; 2M Health, 10K Armor | 14,759.8 DPS | 356 | 14,467.9 (True Steel → Primed Fury) | No |
+
+The selected optimizer builds and scores match their independent rescoring. Exact optimized mod lists are in `scripts/fixtures/tennoHubBratonCorpusAutoOptimize20261128.json`, `tennoHubLexInfestedAutoOptimize20261128.json`, and `tennoHubBrokenWarHighArmorAutoOptimize20261128.json`. These are local-stability checks under Tenno-Hub's shared scorer, not comparisons with native Underframe output or proofs of global optimality.
+
+Seeded two-mod audits then sampled 256 legal replacements around each optimizer build, using raw pair-tuple samples from the full eligible catalog and exact scoring for accepted builds. All three reproduced the optimizer baseline exactly and found no improving sample:
+
+| Profile | Seed | Legal sampled pairs | Raw tuples examined | Improvements | Best sample |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Corpus | 20261181 | 256 | 675 | 0 | 103,961.4 DPS |
+| Lex Prime / Infested | 20261182 | 256 | 527 | 0 | 124,697.0 DPS |
+| Broken War / Grineer high armor | 20261183 | 256 | 412 | 0 | 10,206.3 DPS |
+
+Scoring took 673.2ms, 159.6ms, and 124.3ms respectively after candidate generation. These samples add evidence against common two-slot replacement misses on three changed target/faction profiles. They are not exhaustive over all legal pairs, do not include add/remove-plus-rank-up combinations, and do not prove global search quality.
+
+A second seeded two-mod sample used seed `20261184` across the full 12-profile weapon corpus under Grineer / 2,000,000 Health / 3,000 Armor / Realistic. It scored 256 exact legal two-out/two-in moves for each profile (3,072 total) with no improvement over the optimizer build. The fixture sample covers rifle, hybrid shotgun, Incarnon secondary, spooling rifle, melee, beam, bow, Incarnon explosive, explosive primary, Archgun, companion weapon, and heavy melee profiles. This adds broad within-model evidence for two-mod replacements, but samples only a small portion of the legal move space and excludes add/remove and rank/Forma reallocation combinations. Reproduce with:
+
+```powershell
+.\node_modules\.bin\tsx.cmd scripts\auditFixedWindowDpsPairSample.ts --seed=20261184 --samples=256 --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000
+```
+
+## D3-OPT-WINDOWDPS-PAIR-STATUS-TAIL-RESERVE-001 — Corpus search miss and bounded shortlist fix (2026-11-28)
+
+The next seeded Corpus sample (`20261185`) scored 256 legal two-out/two-in replacements per profile with 1,000,000 Health, 1,000,000 Shields, 300 Armor, and Realistic state. Kuva Nukor, Nataruk, and Mausolon Archwing Auto reached the 400,000-DPS five-second damage ceiling, so those capped results were not used to judge search quality. Follow-up samples raised Health to 2,000,000,000 and kept the other target values to preserve uncapped scoring. Mausolon Auto was evaluated at 250m.
+
+The first uncapped Kuva Nukor pass returned 427,140.4 DPS, while the seeded legal pair sample found a 1,177,057.0-DPS replacement (Pistol Pestilence + Frostbite out; Pistol Elementalist + Stunning Speed in). Both incoming candidates were present in the 14-candidate pair pool, but the pair's low sustained-proxy score prevented it from reaching exact full-tail scoring. The bounded pair pool now selects one top candidate per effect family before second choices. The existing 24 exact-score choices remain intact, with up to four additional status-damage/status-duration complements evaluated after them. A follow-up fixed-window regression caught and prevented a Kuva Ogris score regression caused by shrinking the existing pair-variant budget; the original 24 slots were restored before the complement allowance was added. A second exact neighborhood exposed a single-mod outgoing-slot miss on Kuva Nukor (Perpetual Agony for Jolt, 2,915,949.1 DPS); status-duration candidates now get priority when allocating their outgoing-slot alternatives. A matching audit on Mausolon Archwing Auto found that Charged Bullets for Hollowed Bullets improves the Corpus score by 1.05%; elemental candidates now get priority for critical-mod outgoing slots. These are shared family-coverage rules for the attack-window objective, not weapon-specific build rules.
+
+After the change, the optimizer returned legal builds and beat the sampled pair lower bound on all three uncapped profiles. A fresh 256-pair audit around each returned build found no improving sample:
+
+| Profile | Optimizer DPS | Candidates / time | Best sampled pair | Improvements |
+| --- | ---: | ---: | ---: | ---: |
+| Kuva Nukor / Normal Attack | 2,915,949.1 | 405 / 12.21s | 2,047,662.4 | 0 / 256 |
+| Nataruk / Perfect Shot | 606,585.2 | 349 / 10.73s | 525,180.2 | 0 / 256 |
+| Mausolon (Archwing) / Auto / 250m | 844,361.5 | 321 / 8.06s | 728,782.9 | 0 / 256 |
+
+All results use eight slots, a Catalyst, up to three Forma, no Arcane or Exilus search, and the same deterministic Tenno-Hub `windowDps` scorer. All optimizer builds passed capacity/legality checks; different audit scripts report different legal polarity placements for the same Kuva Nukor mod/rank list, so the displayed capacity total needs separate reconciliation. Exact single-mod neighborhoods found no improving move for Kuva Nukor (450 legal alternatives; best 2,910,494.7 DPS, Lethal Torrent → Barrel Diffusion), Nataruk (403 alternatives; best ties at 606,585.2), or Mausolon (147 alternatives; best 835,589.2, Charged Bullets → Hollowed Bullets). The fixed-window objective block passes 18/18 after the final elemental-for-critical slot-priority change (79.67s). These small pair samples do not establish a global optimum or Underframe superiority. They reveal a remaining latency concern: exact refinement took about 8–12 seconds on these three profiles.
+
+Representative reproduction commands:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Kuva Nukor" --attack="Normal Attack" --samples=256 --seed=20261185 --faction=Corpus --health=2000000000 --shields=1000000 --armor=300 --state=realistic
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon=Nataruk --attack="Perfect Shot" --samples=256 --seed=20261185 --faction=Corpus --health=2000000000 --shields=1000000 --armor=300 --state=realistic
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Mausolon (Archwing)" --attack=Auto --attack-distance=250 --samples=256 --seed=20261185 --faction=Corpus --health=2000000000 --shields=1000000 --armor=300 --state=realistic
+```
+
+### Seed 20261186 follow-up — shield-aware family reserves (2026-11-28)
+
+The initial 12-profile sample found two search misses: Braton Prime had a sampled pair at 99,900.4 versus the 99,822.6 optimizer build, and Acceltra Prime had a 797,829.6 pair versus 797,378.7. Acceltra's exact one-mod audit then found a larger legal move, Thermite Rounds replacing Point Strike, at 861,732.5 DPS. The fixed-window single-mod shortlist now reserves elemental-status candidates against a critical outgoing slot within its existing family-slot budget.
+
+The Braton pair trace showed that its 14-candidate pair pool contained the top faction-damage candidate but not the second proxy-ranked candidate, Primed Bane of Corpus. For profiles with an explicit nonzero Shield pool, the fixed-window search now keeps one additional faction candidate and spends one additional exact pair score on a second faction candidate + elemental-status candidate combination replacing a critical + elemental pair. The search remains bounded: the pool grows from 14 to 15 and the exact pair shortlist from 28 to 29; other objectives and no-Shield profiles keep the earlier budgets. The Ogris status-duration regression caught an overly broad first attempt, so the extension is restricted to shielded profiles.
+
+The corrected Braton build scores 122,520.1 DPS with a legal 60/60 capacity and three Forma. Its exact one-mod neighborhood found no improvement among 258 legal moves (best: 121,432.9 DPS, Heavy Caliber → Hellfire), and its fresh 256-pair sample for seed `2674696955` found none (best sampled: 89,679.9). Acceltra scores 861,732.5 DPS; its exact neighborhood found no improvement among 407 legal moves (best ties via Heavy Caliber → Serration). The corrected fixed-window regression block passes 20/20 in 98.25s.
+
+A fresh repeat of seed `20261186` sampled 256 legal pairs per profile across 12 weapon categories, for 3,072 exact-scored legal pairs from 5,620 raw tuples examined. It found **zero improving pairs**. This includes Braton and Acceltra under their corrected builds. Pair samples and one-mod neighborhoods establish only local/sample stability in Tenno-Hub's deterministic model. They do not show global optimality, live-game accuracy, native Underframe parity, or that Tenno-Hub beats Underframe; representative native score gaps and the Kuva Nukor audit-script capacity discrepancy remain open. The shielded Braton profile took about 11.5s for 407 optimizer candidate evaluations and the Acceltra profile about 10.7s for 322, so optimizer latency also remains a priority.
+
+### Seed 20261186 follow-up — cross-family replacements and one-pass local polish (2026-11-28)
+
+After the initial shield-aware reserves, a full exact one-mod audit found three additional local misses in the same 12-profile Corpus corpus: Cedo's best neighbor replaced Vigilante Armaments with Primed Ravage; Laetum's previous result missed a stronger status/elemental replacement; Verglas Prime's result missed Primed Bane of Corpus for a multishot slot. The shortlist now spends bounded family checks on multishot → critical, status → elemental-status, and the second faction-damage → multishot relationships when Shields are present. Refinement had also exhausted its fixed-window pass limit immediately after advancing Verglas to Primed Bane; its `windowDps` limit is now nine passes (up from seven). This extra iteration reaches the following legal fire-damage replacement. The other objective pass limits are unchanged.
+
+The refreshed exact audit uses Corpus / 2,000,000,000 Health / 1,000,000 Shields / 300 Armor / Realistic, eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus optimization. Every optimizer build was legal. No profile has an improving exact one-mod add, remove, or replacement:
+
+| Profile | Optimizer DPS | Legal exact one-mod moves | Best neighbor relation |
+| --- | ---: | ---: | --- |
+| Braton Prime / Normal Attack | 122,520.1 | 258 | 121,432.9, Heavy Caliber → Hellfire |
+| Cedo / Normal Attack | 234,967.8 | 372 | 232,559.9, Vigilante Armaments → Primed Ravage |
+| Laetum / Normal Attack | 536,712.1 | 309 | Tie, Perpetual Agony → Augur Seeker |
+| Soma Prime / Fully Spooled | 281,012.7 | 353 | No improvement |
+| Broken War / Normal Attack | 31,538.3 | 271 | No improvement |
+| Kuva Nukor / Normal Attack | 2,915,949.1 | 450 | No improvement |
+| Nataruk / Perfect Shot | 606,585.2 | 403 | No improvement |
+| Torid / Grenade Impact | 121,049.0 | 233 | No improvement |
+| Acceltra Prime / Rocket Explosion | 861,732.5 | 407 | Tie, Heavy Caliber → Serration |
+| Mausolon (Archwing) / Auto / 250m | 844,361.5 | 147 | 835,589.2, Charged Bullets → Hollowed Bullets |
+| Verglas Prime / Normal Attack | 115,999.2 | 280 | 111,865.0, Heavy Caliber → Split Chamber |
+| Arca Titron / Heavy Slam Attack | 542,432.4 | 380 | 512,971.8, Melee Elementalist → Galvanized Elementalist |
+
+The one-mod totals sum to 3,863 exact legal alternatives with no improving move. A new seed `20261186` two-out/two-in sample then scored 256 legal pairs per profile: **0 improvements among 3,072 exact-scored pairs**, from 5,628 raw tuples examined. This extends the earlier pair sample after the refined optimizer results; it is still a small fraction of the full legal pair space and excludes add/remove, rank reallocation, and Forma reallocation moves.
+
+Verglas Prime's optimizer result is 115,999.2 DPS, up from 110,542.7 at seven passes. That run evaluated 517 refinement candidates and took 9.69s; its independent exact audit checked 280 legal one-mod alternatives, with no improvement. The 23-test fixed-window objective block passes in 121.83s. `npm run build` transformed 994 modules; the app/test TypeScript checks, focused ESLint, and `git diff --check` pass. Full repository tests and current-source rendered IAB review remain open. The local host still serves a stale preview; no UI was changed by this checkpoint. These within-model audits are not global-optimum proofs, native Underframe parity, or evidence that Tenno-Hub beats Underframe.
+
+Reproduce the exact one-mod corpus and sampled pair checks with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261186 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261186 --samples=256 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300
+```
+
+The stored no-Arcane Underframe Auto Build for Lex Prime was replayed against the matched Grineer / 2,100,000,000 Health / 2,700 Armor target in Fully Stacked state, including the capture's Galvanized Diffusion 4/4 and Galvanized Shot 3/3 snapshot. Tenno-Hub's common scorer returned the same 156,935.2 DPS for the saved list and the optimizer's list; both lists contain the same eight mods, with no improving exact one-mod move among 286 legal alternatives. Underframe's native Luck Averaged readout remains 134,786 DPS, so the common score is 16.4% higher. The build-list match is useful optimizer evidence; the score gap is unresolved and does not establish which simulator is more accurate or that Tenno-Hub is superior.
+
+The seeded six-mod / three-slot exact oracle was rerun after changing only the fixed-window refinement pass limit. Across randomized Braton Prime, Lex Prime, Cedo, and Broken War profiles, the optimizer still matches the exhaustive legal winners for both Expected TTK and fixed five-second DPS (1 test passed in 134.22s). This validates bounded small-pool winners, not full-catalog global optimality.
+
+### Seed 20261184 follow-up — Grineer targets without Shields (2026-11-28)
+
+The nine-pass search also retains local stability on the earlier no-Shields stratum: Grineer / 2,000,000 Health / 3,000 Armor / Realistic, eight slots, a Catalyst, up to three Forma, with no Arcane or Exilus optimization. Across the 12 profiles selected by seed `20261184`, the optimizer had no improving exact one-mod move among **3,992 legal alternatives**. Profiles include the eight fixed categories plus Tenet Envoy, Corvas Prime, Verglas Prime, and Arca Titron.
+
+The refreshed exact pair sample scored 256 legal two-out/two-in replacements per profile and found **zero improvements among 3,072 legal samples**, after examining 5,707 raw tuples. This pairs with the shield-heavy Corpus sample above: across the two strata there are 7,855 exact one-mod alternatives and 6,144 sampled pairs without improvement, but the pair samples still cover only a small fraction of the legal space. Neither result proves global optimality or Underframe superiority. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261184 --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261184 --samples=256 --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000
+```
+
+## D3-OPT-UNDERFRAME-LEX-SECONDARY-READOUT-001 — second Lex list, same native score gap (2026-11-28)
+
+The existing Underframe page `Codex Shared Optimizer Comparison Secondary (scratch)` was read without changing its build. The visible list was Pistol Pestilence R3, Ice Storm R3, Primed Heated Charge R10, Galvanized Diffusion R10, Galvanized Shot R10, Primed Expel Grineer R10, Semi-Pistol Cannonade R5, and Frostbite R3. Auto Build provenance for this exact list was not verified. Underframe's Luck Averaged DPS readout showed 129,051 DPS, 38,459 raw and 20,396 DoT damage per shot, 5 seconds, Accurate Ammo on, headshots off, Arcanes off, Galvanized Diffusion 4/4, and Galvanized Shot 3/3. The target was Grineer / 2,100,000,000 Health / 2,700 Armor / no Shields or Overguard. The captured values are preserved in `scripts/fixtures/underframeLexPrimeScratchReadout20261128.json`.
+
+Tenno-Hub's current full-tail scorer evaluated that exact visible list at 149,818.6 DPS: 443,650 direct and 305,442 status damage. Relative to Underframe's display, its raw bucket is about 4.9% higher (`443,650 / 11` versus 38,459); its status bucket is about 36.1% higher (`305,442 / 11` versus 20,396). The total is 16.1% higher. Tenno-Hub's optimizer replaces Frostbite with Scorch R3 and scores 156,935.2 DPS; its best one-mod neighbor is the original list at 149,818.6, with no improving move among 286 legal alternatives. The native-vs-common-score gap repeats across this scratch list and the separate native Auto Build Lex list, while direct damage stays much closer than DoT. Do not tune the scorer to these opaque outputs without a source-backed discrepancy or independent fixture.
+
+The shared simulation applies Viral's health-damage vulnerability at each modeled DoT tick using the active expected Viral stack count. Digital Extremes' [Update 27.2.0 notes](https://www.warframe.com/uk/patch-notes/pc/27-2-0) confirm the +100% first stack and +25% subsequent Viral Health-damage increments up to +325%; they do not specify the seeded tick-level behavior needed to determine the native/common-model difference. The page's separate melee scratch profile was also inspected, but its ten-target AoE grid, 220 initial combo, and active conditionals were not aligned with the single-target profiles, so that readout is excluded from score comparisons.
+
+## D3-OPT-UNDERFRAME-GRAM-STANCE-BOUNDARY-001 — melee readout excluded from cross-tool ranking (2026-11-28)
+
+An existing Gram Prime melee scratch build was duplicated in Underframe before running a single-target Auto Build experiment; the original scratch was left untouched. The copy used Grineer / 2.1B Health / 2,700 Armor / no Shields or Overguard, a five-second Luck Averaged objective, 0 starting combo, three-Forma cap, sample-size multiplier 3, and final refinement 200. Auto Build's final refinement reported 385,183 DPS. The visible result used Rending Crane and the Lashing Tempest (Forward) stance combo, with the optimizer activating Galvanized Steel and Melee Exposure at 4/4. The subsequent native Luck Averaged result was 381,592 DPS (142,550 raw + 16,447 DoT per shot). After setting both conditional counters to 0/4, native output was 81,159 DPS (26,893 raw + 6,923 DoT per shot). Auto Polarize corrected the output's initial -1/60 capacity display to legal 3/60 with the same three Forma. The captured build and state are in `scripts/fixtures/underframeGramPrimeAutoBuild20261128.json`.
+
+Tenno-Hub's current `Gram Prime / Normal Attack` fixed-window scorer does not apply the Rending Crane / Lashing Tempest hit sequence. Under Grineer / 2.1B Health / 2,700 Armor / Realistic / eight slots / three Forma and no Arcane search, it scores the listed mod set at 6,271.6 DPS and its own optimizer selects a 29,162.4-DPS set. Those scores cannot be compared with Underframe's 81,159 zero-stack or 381,592 fully stacked result because the attack event sequences differ. The captured mod set also has a legal improving one-mod move in Tenno-Hub's model (11,220.8 DPS, Berserker Fury → Primed Pressure Point), which is not evidence against Underframe's build search: Tenno-Hub is optimizing a different modeled attack. Keep this profile as a documented comparison boundary, not a score-ratio datapoint. Reproduce the common-scorer check with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2100000000 --armor=2700 --shields=0 --overguard=0 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeGramPrimeAutoBuild20261128.json
+```
+
+## D3-OPT-TTK-CADENCE-PROXY-ITERATION-001 — one-update shortlist trial (2026-11-28)
+
+The Expected TTK shortlist's sustained proxy estimates on-kill Galvanized stack cadence. `scoreEffects()` previously fed the estimated kill rate through two bounded feedback updates for every objective. The TTK proxy now performs one update; exact finite-encounter candidate scoring/refinement is unchanged, and non-TTK objectives retain two updates. This is a shared search-cost adjustment with no weapon-name conditions.
+
+The seven focused Expected TTK regressions pass (7 passed, 269 skipped; 102.41s). The 512 / 128 / 48 beam retained all 12 prior cross-class scores exactly. Re-running the exact one-mod corpus found no improving legal neighbor across 3,816 alternatives. A fresh seeded two-mod sample across Braton Prime, Cedo, Broken War, and Torid found no improvement across 1,024 sampled legal pairs. These are useful stability checks for the changed proxy but cannot prove that every candidate omitted from the shortlist is harmless.
+
+The 12-profile exact-neighborhood audit's one-run median elapsed time was 19.33s versus 21.02s in the earlier two-update run (about 8% lower). In a four-profile two-mod sample, optimizer times were 21.34s, 15.00s, 13.29s, and 31.33s, compared with 22.35s, 16.56s, 13.20s, and 33.32s in the preceding sample; three of four were lower. Seeds and process conditions were not paired, so this is a modest signal only, not a controlled speed claim or browser Worker measurement. A single Braton CPU profile still points to repeated `calculateBuild()` cost (44.5% sampled CPU) and garbage collection (17.2%) as larger optimization opportunities.
+
+A same-machine A/B then ran `npx tsx scripts/benchmarkBuildOptimizer.ts --weapon="Braton Prime" --goal=timeToKill --runs=2 --realistic --no-arcane --no-exilus` and the equivalent Cedo command, first with one update and then with two. Both settings produced identical legal selected mod/rank lists and exact encounter scores on each case. Braton Prime returned 0.824085s Expected TTK in both settings; the two repeated case medians were 16.47s and 16.51s with one update versus 18.48s and 18.52s with two. Cedo Normal Attack returned 1.091693s in both settings at 15.49s versus 17.31s. Cedo Glaive Radial Attack, which does not use the direct-hit Galvanized per-status stack path, returned 4.631579s in both settings at 12.85s versus 12.76s. These two-run desktop Node measurements support retaining the one-update TTK proxy for the affected paths (about 10–11% faster here); the near-equal Glaive control suggests the difference is localized to the extra proxy evaluation. This is a small sample, not a browser Worker or mobile benchmark.
+
+After restoring the one-update TTK setting, the combined eight targeted search regressions pass (8 passed, 269 skipped, 146.60s total). The added cross-class guard independently rescores Nataruk Perfect Shot at 2.00s and Torid Grenade Impact at 4.7543859649s, catching the zero-update trial regressions. The selected build/score stability and local-neighborhood checks above remain the quality guard for this shortlist approximation.
+
+### Zero-update ablation — rejected on cross-class score regressions
+
+The Expected TTK proxy was then tested with no Galvanized cadence feedback after its zero-rate baseline. The seven-test search batch had six passes and one failure: Cedo's independently rescored legal build improved from the old pinned 2.983961s to 2.890712s, with Blaze still selected, so only the test's absolute historical value was stale. That Cedo build had no improving exact one-mod neighbor across 348 moves.
+
+However, the full seed `20261128` twelve-profile corpus found two cross-class regressions: Nataruk worsened from 2.00s to 2.35s and Torid worsened from 4.7544s to the 5.00s score cap. The other profiles were unchanged except Cedo's faster result. No profile had an improving exact one-mod neighbor across 3,747 legal moves, which demonstrates that local stability did not catch the reduced proxy's global shortlist loss. The no-update setting is rejected and the one-update source restored. Do not update the Cedo test fixture to bless the ablation.
+
+The one-update Braton CPU profile (`node --cpu-prof`, two filtered cases, one run each) sampled 24,857 CPU ticks over about 38.2s. `calculateBuild` accounted for 12,986 ticks (52.3%); garbage collection accounted for 4,873 (19.6%). This profile includes Node/tsx startup and is a desktop diagnosis rather than browser Worker timing. It confirms that further reductions should target shared build-stat calculation/allocation while retaining at least one cadence correction on TTK.
+
+`npm run build` passes (994 transformed modules, with the existing Vite large-chunk warning); `npx tsc --noEmit -p tsconfig.test.json`, focused ESLint over the changed source/test/harness files, and `git -c core.whitespace=cr-at-eol diff --check` pass. The full repository suite remains inconclusive after two interrupted attempts. There was no UI change, current-source rendered review, or release. Continue measured scorer-path profiling and expand objective-matched Underframe comparisons; native parity, global optimizer quality, full-suite validation, and live-game accuracy remain open.
+
+## D3-OPT-TTK-RELOAD-FIRE-RATE-STATUS-TAIL-SHORTLIST-001 — preserve finite-TTK reload-tempo swaps (2026-11-29)
+
+A fresh seed `20261129` repeated the 12-profile full-catalog Expected TTK neighborhood under Grineer / 100,000 Health / 3,000 Armor / Realistic state, eight slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. Eleven profiles had no improving legal one-mod neighbor. Helstrum / Explosion did: its 66s optimizer build could replace Continuous Misery R3 with Spring-Loaded Chamber R5 for 58s. The full-pool audit reported 284 legal moves and the better reload-fire-rate replacement had a lower sustained proxy score than several other replacement slots.
+
+The existing finite-TTK status-tail supplement reserved exact outgoing slots only for candidates in `tempo-damage-tradeoff`. Spring-Loaded Chamber is classified as `reload-fire-rate`, so its exact replacement of a `status-duration` mod could be crowded out despite a valid proxy proposal. The shared TTK reservation now covers explicit damage-for-tempo, reload-triggered fire rate, direct fire rate, melee attack speed, and weapon-tempo candidate families against status-duration and status-damage outgoing slots. The scoring model and exact encounter evaluator are unchanged, and the search rule has no weapon-specific condition.
+
+A new Helstrum regression failed on the old source because Spring-Loaded Chamber was absent and passed after the shortlist change. It checks capacity, Forma, independent encounter scoring, selected Spring-Loaded Chamber, and the 58s result. The combined nine-test focused TTK batch passes (9 passed, 269 skipped, 156.03s). The refreshed seed `20261129` corpus now finds no improving one-mod neighbor across **3,773 legal exact moves**. All 11 previously stable scores are unchanged; Helstrum is 58s and has no improving neighbor across 273 legal moves. A separate seeded Helstrum pair sample checked 256 legal two-out/two-in replacements from 52,948 raw tuples (566 inspected, 1.069% raw coverage): zero improved, and the best sampled TTK was 73s vs. the 58s baseline. A follow-up pair corpus then sampled 256 legal pairs for each of the same 12 profiles (3,072 legal samples total) and found zero improvements across all classes, including the corrected Helstrum build. Sampling is uniform within each fixture's legal pair space but remains a small fraction of the full combinatorial universe.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkCorpus.ts --seed=20261129
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon=Helstrum --attack=Explosion --faction=Grineer --state=realistic --health=100000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon=Helstrum --attack=Explosion --samples=256 --seed=20261129
+```
+
+`npm run build` passes (994 modules; existing large-chunk warning), as do test-project TypeScript, focused ESLint, and CRLF-aware diff check. A third four-worker full Vitest run was stopped after about five minutes with no visible failures but no aggregate summary; full-suite status remains inconclusive. This improves sampled local quality, not global optimality or native Underframe parity. Continue general optimizer math and broader objective-matched comparisons; per-weapon mechanic work remains paused.
+
+## D3-OPT-UNDERFRAME-STALE-READOUT-RECALC-001 — recalculate after target edits (2026-11-29)
+
+The in-app browser rechecked the existing Lex Prime secondary scratch page after setting the visible target to Grineer / 2.1B Health / 2,700 Armor / no Shields or Overguard. Before recalculation, Luck Averaged still showed 127,882 DPS, matching the saved zero-Armor control. Clicking the Luck Averaged objective recalculated the same visible build and target as 40,303 DPS, with 12,304 raw and 6,077 DoT average damage per shot; this matches the existing 2,700-Armor control. The page showed a five-second objective, Accurate Ammo on, headshots and Arcanes off, and Galvanized Diffusion / Galvanized Shot at 4/4 and 3/3. The refreshed observation is captured in `scripts/fixtures/underframeLexPrimeJoltScratchRecalculated20261129.json`.
+
+This is a readout-freshness diagnostic, not an Auto Build result: the visible Jolt list's optimizer provenance was not confirmed. It does not change Tenno-Hub scoring. For future comparisons, recalculate the selected native objective after changing target pools or conditionals, and keep native score comparisons separate from common-model rescoring until both simulator scopes are aligned.
+
+## D3-OPT-SHARED-SCORER-ALLOCATION-AND-QUALITY-CHECKPOINT-001 — local math and search evidence (2026-11-29)
+
+Per user direction, the active scope is general scoring and optimization math across weapons; detailed weapon-specific mechanics remain paused. `src/domain/logic/damageCalc.ts` was adjusted to avoid repeated primary-element order normalization for frozen inputs, keep the default order path allocation-free, accumulate element bonuses with an indexed loop, and scan numeric effect maxima without allocating mapped arrays. Mutable custom element-order arrays are deliberately not cached, with a regression proving a changed array is observed on the next calculation. Damage formulas and weapon-specific branches were not changed.
+
+After the final scorer edit, `damageCalc.test.ts` passes 204/204; `npx tsc --noEmit -p tsconfig.test.json`, focused ESLint, `npm run build` (994 transformed modules), and CRLF-aware `git diff --check` pass. The full repository Vitest suite remains inconclusive after earlier long runs ended without an aggregate summary.
+
+Fresh search-quality audits:
+
+| Objective | Corpus | Pair sample | Pair result |
+| --- | --- | --- | --- |
+| Expected TTK | 12 profiles, seed `20261129`; no improvement across 3,773 exact legal one-mod moves | 1,024 legal two-mod swaps each for Braton Prime, Cedo, Broken War, and Torid; seeds `20261130`–`20261133` | 0/4 profiles improved; raw tuple coverage 2.842–6.106% |
+| Fixed-window DPS | 12 profiles, seed `20261144`; no improving legal one-mod neighbor | 1,024 legal two-mod swaps each for Braton Prime, Cedo, Broken War, and Torid; seeds `20261187`–`20261190` | 0/4 profiles improved; raw tuple coverage 3.831–5.936% |
+
+The Expected TTK profiles use the established Grineer / 100,000 Health / 3,000 Armor / Realistic / eight-slot / Catalyst / up-to-three-Forma setup. The fixed-window profiles use Grineer / 2,000,000 Health / 3,000 Armor / Realistic with the same capacity assumptions. TTK baselines were 2.0327s (Braton), 2.9840s (Cedo), 8.8065s (Broken War), and 4.7544s (Torid). Fixed-window baselines were 45,444.2, 29,817.6, 15,050.0, and 98,647.8 DPS respectively. The one-mod checks are exhaustive only for that local move class; pair checks sample a small fraction of legal tuples. Neither establishes global optimality or comparative superiority.
+
+The shared scorer allocation experiment used Braton Prime / Normal Attack / Expected TTK, realistic state, eight slots, and three Forma, with Arcane/Exilus search off. Two baseline runs took 16.5398s and 16.5582s; two runs with the scorer changes took 16.5256s and 16.1883s. The exact legal build and 0.8240852654s encounter score were unchanged. The roughly 1% average timing difference is too small and noisy for a general speedup claim. A prior CPU profile put most sampled work in `calculateBuild` and garbage collection; Node optimizer calls still take about 10–40 seconds in representative runs, and browser Worker timing has not been measured.
+
+The in-app Underframe check on 2026-11-29 showed that a Lex Prime Luck Averaged readout remained stale after target edits until manually recalculated. Its refreshed 40,303 DPS value matched the 2,700-Armor control; the stale 127,882 value matched the zero-Armor control. This scratch-page observation is not an Auto Build result. Captured build lists previously rescored by Tenno-Hub show common-model differences only, not native optimizer parity. A fresh controlled comparison still needs to capture both optimizers under the same visible objective and conditionals, recalculate the Underframe result, and compare the resulting build lists under both native and shared scoring where possible.
+
+Reproduce the one-mod corpora with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkCorpus.ts --seed=20261129
+npx tsx scripts/auditFixedWindowDpsCorpus.ts --seed=20261144 --runs=1
+```
+
+Next work should preserve these exact-winner checks while profiling shared scorer/search latency, then extend objective-matched Underframe comparisons across weapon classes. Full-suite status, browser Worker latency, global optimality, native Underframe parity/superiority, and live-game accuracy remain open.
+
+## D3-OPT-LEX-UNDERFRAME-BUILD-CHOICE-REPLAY-001 — shared optimizer selected a prior Underframe winner (2026-11-29)
+
+Underframe's saved no-Arcane Lex Prime Auto Build capture from 2026-11-28 has a five-second Luck Averaged setup against Grineer / 2.1B Health / 2,700 Armor / no Shields or Overguard, Accurate Ammo on, headshots off, Galvanized Diffusion 4/4 and Galvanized Shot 3/3. Its eight mods are Galvanized Diffusion R10, Pistol Pestilence R3, Ice Storm R3, Primed Heated Charge R10, Scorch R3, Semi-Pistol Cannonade R5, Galvanized Shot R10, and Primed Expel Grineer R10. The captured native Luck Averaged result is 134,786 DPS (33,126 raw and 28,344 DoT average damage per shot).
+
+Tenno-Hub's full-pool `windowDps` optimizer independently selected that exact eight-mod list for the same weapon, target pools, max-stack Galvanized snapshots, eight slots, Catalyst, three-Forma limit, and no Arcanes/Exilus. It returned 156,935.2 deterministic five-second fixed-window DPS, with 153 refinement candidates. An exact one-mod audit checked 286 legal additions/removals/replacements and found no improvement; the best was replacing Scorch with Frostbite at 149,818.6 DPS. Reproduce with:
+
+```powershell
+npx tsx scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=2100000000 --armor=2700 --shields=0 --overguard=0 --state=fullyStacked --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeTennoHubBuildNativeReplay20261129.json
+```
+
+The Tenno-Hub winner was manually entered into the in-app Underframe scratch editor and recalculated under the same visible target and conditionals. Underframe returned the same 134,786 Luck Averaged DPS as the prior native capture; the scratch was then restored to its original Jolt/Frostbite list. No build save action was used. This validates a one-profile build-choice match: both optimizers previously chose the same list. The two native/common-model DPS values are not directly comparable because Underframe's Luck Averaged simulator is private and Tenno-Hub resolves modeled status tails after its `[0,5s)` firing window. This is not evidence that Tenno-Hub is better, broad optimizer parity, or live-game accuracy. See `scripts/fixtures/underframeLexPrimeAutoBuildNoArcane20261128.json` and `scripts/fixtures/underframeLexPrimeTennoHubBuildNativeReplay20261129.json`.
+
+## D3-OPT-EXHAUSTIVE-PAIR-NEIGHBORHOODS-LEX-CEDO-001 — exhaustive fixed-window two-slot replacements (2026-11-29)
+
+To test whether sampled pair neighborhoods were hiding a simple two-mod improvement, the fixed-window scorer exhausted every raw two-out/two-in replacement tuple for two existing full-pool results. Both use max-rank candidate mods, the saved full-pool baseline, no Arcane/Exilus search, and exact legality/scoring checks.
+
+| Weapon / profile | Raw tuples | Legal distinct builds scored | Baseline | Best pair result | Improvement |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Lex Prime / Normal Attack, Grineer, 2.1B Health, 2,700 Armor, fully stacked | 51,240 | 22,953 | 156,935.20 DPS | 134,373.94 DPS | None |
+| Cedo / Normal Attack, Grineer, 2M Health, 3,000 Armor, Realistic | 41,580 | 26,123 | 29,817.55 DPS / 149,087.76 damage | 29,226.14 DPS | None |
+
+The searches were exhaustive for this specific two-out/two-in move class around the saved baseline, not for all legal builds or multi-step paths. The first Cedo attempt used 100,000 Health and reached the finite-score cap (20,000 DPS / 100,000 total damage), so it could not distinguish build quality; it is excluded from the table and all quality claims. Reproduce the exhaustive searches with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=2100000000 --shields=0 --overguard=0 --armor=2700 --samples=100000 --seed=20261199 --state=fullyStacked --baseline-file=scripts/fixtures/underframeLexPrimeAutoBuildNoArcane20261128.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Cedo" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --samples=100000 --seed=20261202 --state=realistic
+```
+
+Together with the 12-profile one-mod audits and the 1,024-sample pair corpora per objective, this strengthens local-neighborhood evidence across multiple weapon classes. It still does not establish global optimality, native Underframe parity/superiority, or gameplay accuracy.
+
+## D3-OPT-CAPTURED-LIST-SCORE-REVISION-RECONCILIATION-001 — historical fixed-window rows (2026-11-29)
+
+The 2026-11-21 table in `D3-OPT-UNDERFRAME-CAPTURED` is a historical scorer/search snapshot. Its Lex Prime and Broken War captured-list numbers do not reproduce on the current source even with the same fixture, Grineer / 2,000,000 Health / 3,000 Armor / zero Shields and Overguard / Realistic state / Normal Attack / eight slots / Catalyst / three-Forma limit / no Arcane. This is explained by scorer revision: the current fixed-window objective stops launching attacks at the half-open `[0,5s)` boundary, resolves their modeled damage tails afterward, and divides the total by five seconds. The older table predates that post-window tail behavior. The optimizer has also received later bounded search refinements, so its current winner score is not expected to equal the historical optimizer score.
+
+| Weapon | Historical captured / optimized DPS (2026-11-21) | Current captured / optimized DPS | Current refinement candidates |
+| --- | ---: | ---: | ---: |
+| Cedo | 10,592.48 / 29,769.16 | 10,592.48 / 29,817.55 | 377 |
+| Lex Prime | 6,623.68 / 38,011.00 | 10,016.47 / 46,787.58 | 209 |
+| Broken War | 1,669.32 / 5,071.25 | 2,253.12 / 15,049.96 | 209 |
+
+The current `auditFixedWindowDpsFullPool.ts` and `compareUnderframeFixedWindowDps.ts` paths agree on the captured-list score for all three profiles. The Cedo captured score happens to remain unchanged; this does not imply identical objectives, and its optimizer score still changed with the search revision. Broken War is still modeled as its generic Normal Attack; this shared-profile replay does not add a stance sequence. These remain scores inside Tenno-Hub's own deterministic model. They are not native Underframe score comparisons or evidence of overall superiority.
+
+Reproduce the current audit rows with:
+
+```powershell
+npx tsx scripts/auditFixedWindowDpsFullPool.ts --weapon="Cedo" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --runs=1 --baseline-file=scripts/fixtures/underframeCedoFixedWindowCapture.json --optimizer-only
+npx tsx scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeFixedWindowCapture.json --optimizer-only
+npx tsx scripts/auditFixedWindowDpsFullPool.ts --weapon="Broken War" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --runs=1 --baseline-file=scripts/fixtures/underframeBrokenWarFixedWindowCapture.json --optimizer-only
+```
+
+## D3-OPT-CONTEXT-GATED-MAX-SCANS-001 — skip irrelevant rank-cap scans (2026-11-29)
+
+`calculateBuild` now scans selected mod effects for several maximum values only when the value can affect the active calculation. Flux Overdrive's oscillating cap is skipped when the saved snapshot is zero; Spontaneous Singularity maxima are read only on an attack row that uses that effect; Energy Channel maxima are read only for a single-hit direct Melee attack; and Avenging Truth's cap is read only for its supported Silva & Aegis Heavy Attack row. The maximum calculation itself still uses the same `max(0, values)` rule. This is shared calculation-path work; it does not add or change any weapon mechanic.
+
+The focused calculator and Flux Overdrive tests pass 209/209, test-project TypeScript and focused ESLint pass, and the 994-module production build passes. Lex Prime's full-pool fixed-window run retained the exact eight-mod list, 156,935.204244 DPS, 153 optimizer candidates, and 286 legal one-mod neighbors with no improvement. Two current runs took 7.626s and 6.948s. A Braton Prime Expected TTK full-pool audit retained the same 2.032744s score and found no improvement across 228 legal one-mod neighbors; the optimizer portion took 21.332s.
+
+The previous Lex measurement was collected on a different scorer/search revision, so these timings do not isolate the change. Treat them as current observations, not a measured speedup. The repeatable Braton allocation A/B remains too noisy to support a broad latency claim. Reproduce the latest fixed-window and TTK checks with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=2100000000 --armor=2700 --shields=0 --overguard=0 --state=fullyStacked --slots=8 --forma=3 --runs=2 --baseline-file=scripts/fixtures/underframeLexPrimeTennoHubBuildNativeReplay20261129.json
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3
+```
+
+## D3-OPT-UNDERFRAME-BRATON-STATE-ALIGNMENT-001 — fixed-window search vs. native replay (2026-11-29)
+
+A fresh no-Arcane Underframe Braton Prime / Normal Attack Auto Build was captured in the in-app browser against Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard. The objective was 5s Luck Averaged; headshots, Arcanes, and Accurate Ammo were off. Underframe used 28 CPU cores, sample multiplier 3, final refinement, elemental candidates, Cost Control, and a three-Forma maximum. Auto Build reported 113,089 DPS; recalculation of the resulting seven-mod list returned 112,085 DPS (5,389 raw and 723 DoT average damage per shot). The capture is `scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json`.
+
+Tenno-Hub's full-pool deterministic fixed-window optimizer was run over 62 eligible expert candidates, eight slots, a Catalyst, three Forma, and no Arcane/Exilus search. With `fullyStacked`, it scored the captured Underframe list at 79,819.344989 DPS and selected Malignant Force R3, Rime Rounds R3, Thermite Rounds R3, Wildfire R3, Spectral Serration R10, Galvanized Chamber R10, Primed Bane of Grineer R10, and Spring-Loaded Chamber R5 at 126,546.401913 DPS. The selected list fired 75 attacks in `[0,5s)`; its modeled damage tails resolved after the attack window. The full optimizer took 8.015s and evaluated 311 refinement candidates.
+
+The `fullyStacked` score is not condition-matched to the Underframe replay: the Tenno-Hub list includes Spectral Serration's `whileInvisible` +330% damage and Spring-Loaded Chamber's aiming/on-reload +75% fire-rate effect. Those states were not explicitly enabled in Underframe. To demonstrate state sensitivity, a separate Tenno-Hub `realistic` run chose Malignant Force R3, Rime Rounds R3, Thermite Rounds R3, Heavy Caliber R10, Primed Bane of Grineer R10, Split Chamber R5, Rifle Elementalist R5, and Continuous Misery R3 at 45,444.194310 DPS. This also does not match Underframe, whose visible Galvanized Chamber (5/5) and Galvanized Aptitude (2/2) stacks were active. These outputs show why `fullyStacked` and `realistic` cannot stand in for the specific mixed snapshot used by Underframe.
+
+The Tenno-Hub full-pool list was manually entered into the same Underframe scratch copy and recalculated. Underframe returned 104,729 Luck Averaged DPS with Accurate Ammo off and 104,571 with it on; Underframe's own Auto Build list remained at 112,085 when recalculated. The native score therefore ranks Underframe's own list higher in this replay. This does not establish a Tenno-Hub score defect by itself because the conditional snapshots differ and Underframe's Luck Averaged simulator is private; it does identify a native build-choice gap that needs a matched conditional-state experiment. No build was saved.
+
+Capacity also requires clarification. Tenno-Hub's slot assignment places Madurai polarities on Spectral Serration, Galvanized Chamber, and Primed Bane of Grineer and reports 60/60 capacity with three Forma. Underframe Auto Polarize reported four Forma for the exact same eight mods. No evidence yet shows whether Underframe's polarity assignment is greedy or whether a particular slot polarity is unavailable; manual slot-by-slot matching is required before calling this a capacity-calculation defect.
+
+Reproduce Tenno-Hub's fixed-window winner and common-score replay with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=3000 --shields=0 --overguard=0 --state=fullyStacked --slots=8 --forma=3 --runs=1 --optimizer-only --baseline-file=scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=3000 --shields=0 --overguard=0 --state=realistic --slots=8 --forma=3 --runs=1 --optimizer-only --baseline-file=scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json
+```
+
+This is one weapon profile and two non-equivalent conditional setups. It does not show native parity, overall superiority, or live-game accuracy. Next, build a general state-matching method for conditionals such as invisibility and aiming/reload effects, then expand objective-matched comparisons across classes. Per-weapon mechanic work remains paused.
+
+## D3-OPT-UNDERFRAME-BRATON-NO-AIM-REPLAY-CORRECTION-001 — corrected native comparison (2026-11-29)
+
+The preceding Braton section preserves the initial experiment, but its Tenno-Hub winner and 104,729 Underframe replay were not condition-matched. Underframe had Spring-Loaded Chamber's On Reload buff active; that rank-5 buff requires aiming and changes attack cadence. The 126,546.4 Tenno-Hub full-pool winner also included Spectral Serration's invisibility bonus. Those figures are retained as history and must not be used as evidence that one optimizer beat the other. The apparent four-Forma discrepancy was also stale slot/polarity state: the corrected replay is legal at three Forma in both applications.
+
+The corrected Tenno-Hub full-pool run excluded the general `whileInvisible` and `onReload` trigger families while keeping the other Fully Stacked snapshots. Its eight-mod winner is Malignant Force R3, Rime Rounds R3, Thermite Rounds R3, Bladed Rounds R5, Primed Bane of Grineer R10, Galvanized Chamber R10, Galvanized Aptitude R10, and Speed Trigger R5. It scores 105,273.139868 deterministic 5s DPS, uses 60/60 capacity with three Forma, and has no improving exact legal one-mod neighbor among 228 moves.
+
+That exact list was entered into the same Underframe scratch and recalculated against Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard. Arcanes, Accurate Ammo, and headshots were off; Galvanized Chamber was 5/5, Galvanized Aptitude 2/2, and Bladed Rounds was active. Underframe returned 147,439 Luck Averaged DPS with 6,126 raw and 3,480 DoT average damage per shot. Its own Auto Build list had previously returned 112,085 DPS under that target and shared snapshot setup. The Tenno-Hub list therefore scored about 31.5% above Underframe's own list in this one native replay. This is useful build-choice evidence for one profile; it does not establish general superiority or global optimality.
+
+With the same target and five maintained external stacks, Tenno-Hub's deterministic model scores Underframe's own captured Auto Build list at 79,819 DPS and its no-aim winner at 105,273 DPS, a 31.9% lift. Underframe's native model also ranks the no-aim list above its own Auto Build (147,439 vs. 112,085 DPS, a 31.5% lift). The two simulators agree on the build-choice direction for this one profile, even though they disagree on the absolute score. Reproduce the captured-list scores separately with `--skip-optimizer` and the corresponding fixture.
+
+The same-list score gap is now localized to DoT output. Tenno-Hub's 526,365.699 modeled damage over 75 attacks contains 66,891.637 status damage, leaving 6,126.321 direct damage per attack and 891.889 status damage per attack. Underframe reports 6,126 raw and 3,480 DoT per shot. A controlled in-app slider probe changed Galvanized Aptitude from 2/2 to 0/2 on that same build, leaving all other visible inputs fixed: Underframe moved from 147,439 DPS / 6,126 raw / 3,480 DoT per shot to 30,631 DPS / 1,251 raw / 745 DoT. The 2/2 state was restored; no build was saved. This is consistent with Underframe feeding its per-status direct-hit bonus into proc damage. Tenno-Hub's current scheduled-DoT path explicitly does not do that. This is an inference about Underframe's calculation, not a verified live-game rule.
+
+The official [Update 30.9 notes](https://www.warframe.com/en/patch-notes/switch/30-9-0) explain that Galvanized Aptitude's direct-hit damage excludes the AoE instance, but they do not explicitly say whether the direct-hit multiplier contributes to later status-proc damage. The same-list score gap is therefore not enough to change the shared formula. A general, controlled probe across direct- and status-heavy profiles must establish whether the current model or Underframe's inheritance behavior is better supported before changing the optimizer math.
+
+The capture is stored in `scripts/fixtures/tennohubBratonNoAimWindowWinner20261129.json`. Reproduce its Tenno-Hub captured-build score without running a new optimizer search with:
+
+```powershell
+npx tsx scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/tennohubBratonNoAimWindowWinner20261129.json --skip-optimizer --runs=1
+```
+
+The fixture-file defaults now infer Braton's 2M Health target and five maintained external stacks. The harness still reports Tenno-Hub's deterministic 5s score; it does not implement Underframe's private Luck Averaged simulation.
+
+## D3-OPT-FIXED-WINDOW-CORPUS-CORPUS-20261147 — shielded randomized quality extension (local, 2026-12-01)
+
+The fixed-window corpus was rerun with seed `20261147` against Corpus / 2,000,000,000 Health / 1,000,000 Shields / 300 Armor / no Overguard / Realistic state. It uses eight fixed controls and one seeded selection in each explosive-primary, Archgun, companion-weapon, and heavy-melee stratum. The four seeded profiles were:
+
+| Stratum | Weapon / attack | Optimizer DPS | Exact legal one-mod neighbors | Improving neighbors |
+| --- | --- | ---: | ---: | ---: |
+| Explosive primary | Tenet Envoy / Rocket Explosion | 323,682.08 | 385 | 0 |
+| Archgun | Mausolon (Archwing) / Auto, 250m | 844,361.49 | 147 | 0 |
+| Companion weapon | Verglas Prime / Normal Attack | 115,999.22 | 280 | 0 |
+| Heavy melee | Gram Prime / Heavy Slam Attack | 309,696.97 | 324 | 0 |
+
+Across all 12 profiles, the exact legal one-mod audits found no improvement among 3,785 additions, removals, and replacements. A follow-up sampled 256 legal two-out/two-in replacements per profile: **3,072 exact-scored legal pairs, zero improvements**. This is local stability and bounded pair-sample evidence inside Tenno-Hub's deterministic scorer. It does not establish global optimality, native Underframe parity, or that Tenno-Hub beats Underframe.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261147 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261147 --samples=256 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --state=realistic
+```
+
+The preceding full Vitest run (6,984.36s) completed with 1,111/1,112 tests passing; its only failure was the invalid proxy-versus-exact randomized oracle documented under `D3-OPT-FULL-SUITE-ORACLE-RECONCILIATION-001`. After correcting that test, the full rerun completed with 62/62 files and 1,113/1,113 tests passing in 6,917.66s. It started before the later diagnostic-only DoT timing regression was added; that test was run separately as part of `targetDamage.test.ts` (117/117), with current test-project TypeScript, focused ESLint, diff check, and production build all passing.
+
+## D3-OPT-EXPECTED-TTK-CORPUS-20261131 — fresh realistic-state search-quality seed (local, 2026-12-01)
+
+The exact Expected TTK corpus was rerun with seed `20261131` under Grineer / 100,000 Health / 3,000 Armor / no Shields or Overguard / Realistic state, eight slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Eight fixed controls were paired with one seeded selection in the explosive-primary, Archgun, companion-weapon, and heavy-melee strata:
+
+| Stratum | Weapon / attack | Expected TTK | Exact legal one-mod neighbors | Improving neighbors |
+| --- | --- | ---: | ---: | ---: |
+| Explosive primary | Acceltra Prime / Rocket Explosion | 1.315789s | 385 | 0 |
+| Archgun | Mausolon (Archwing) / Auto | 1.010931s | 175 | 0 |
+| Companion weapon | Verglas Prime / Normal Attack | 2.982456s | 250 | 0 |
+| Heavy melee | Gram Prime / Heavy Slam Attack | 1.250000s | 293 | 0 |
+
+Across all 12 profiles, there was no improving exact legal one-mod add, remove, or replacement among **3,760 moves**. A matched sample then scored 256 legal two-out/two-in replacements per profile: **3,072 exact-scored pairs and zero improvements**. The pair sampler examines about 1% of each raw proposal universe; legal samples are uniform, but the test remains bounded and excludes rank, Forma, and any multi-step history changes. These results are local stability inside Tenno-Hub's own exact finite-encounter scorer, not global-optimality or native Underframe evidence.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkCorpus.ts --seed=20261131
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261131 --samples=256
+```
+
+## D3-OPT-UNDERFRAME-BAZA-PRIME-REPLAY-001 — unequal-Forma native readout and cadence diagnostic (local, 2026-12-01)
+
+A new private Underframe build scratch was created and named `Codex Baza Prime Shared Optimizer comparison scratch`; it was not shared. The profile is a standard Baza Prime / Normal Attack, used to expand native build-choice evidence outside the previously captured Braton, Cedo, and Lex profiles. The visible target was Grineer / 2,000,000,000 Health / 3,000 Armor / zero Shields and Overguard. The five-second calculator had headshots, Arcanes, Accurate Ammo, and external statuses off. Both Galvanized sliders were set to zero before Auto Build and restored to zero before each recorded native readout. Auto Build settings showed 28 cores, sample multiplier 3, final refinement, Luck Averaged, elemental candidates, and a three-Forma maximum.
+
+Underframe returned this Auto Build list: Primed Cryo Rounds R10, Malignant Force R3, Thermite Rounds R3, Galvanized Chamber R10, Galvanized Aptitude R10, Vile Acceleration R5, Vital Sense R5, and Spectral Serration R10. Its Auto Build status displayed `Best DPS: 65,016` after the zero-stack search; the page then reset Galvanized sliders to their maximums, so the build was manually recalculated with both sliders restored to zero. Underframe returned **64,409 Luck Averaged DPS**, with **1,944 raw + 88 DoT average damage per shot**. Auto Polarize fit this list at 2/60 capacity with three Forma.
+
+Tenno-Hub's exact initial-state fixed-window optimizer selected Heavy Caliber R10, Vital Sense R5, Primed Cryo Rounds R10, Malignant Force R3, Hellfire R5, Critical Delay R5, Split Chamber R5, and Vile Acceleration R5. It scored **51,019.9385 DPS** (255,099.6926 damage in `[0,5s)`, with modeled tails resolved after the firing window) and returned a legal 60/60 build using three Forma. Its exact one-mod neighborhood found **no improvement across 313 legal moves**; Heavy Caliber → Serration tied the winner.
+
+The Tenno-Hub list was entered in the same Underframe scratch and recalculated under the same target and conditional state. Underframe returned **66,359 Luck Averaged DPS**, with **2,245 raw + 83 DoT average damage per shot**. This is +3.03% over recalculating Underframe's own Auto Build list, and +2.06% over its displayed 65,016 Auto Build result. However, Auto Polarize used **four Forma** for the Tenno-Hub list versus **three Forma** for the Auto Build list, so this is not an equal-budget optimizer comparison. The per-shot totals (2,328 vs. 2,032) are much closer than the per-second comparison. Tenno-Hub's corresponding applied damage is 2,298.20 per attack, but its explicit magazine/reload event scorer launches 111 attacks during the window (22.2 attacks/s). Underframe's 66,359 divided by its displayed 2,328 per-shot total implies about 28.5 attack-equivalents/s, close to the candidate's 28.33 nominal fire rate after Vile Acceleration and Critical Delay. This is consistent with the Cedo horizon probe: Underframe Luck Averaged may score per-shot output at nominal fire rate without finite-magazine reload downtime. It remains an inference from one profile, not proof of Underframe's private implementation or live-game event timing.
+
+Tenno-Hub's same initial-state scorer gave Underframe's Auto Build list 9,966.4027 DPS and found a one-mod replacement at 29,279.6385 by removing Spectral Serration for Heavy Caliber, across 354 legal moves. Do not treat this as a valid optimizer win: Spectral Serration's parsed damage requires `whileInvisible`, which is inactive in Tenno-Hub's initial state, while Underframe's internal treatment of that condition was not established in this replay. The large common-model build gap is therefore confounded by trigger-state semantics. Separately, Underframe Auto Polarize used four Forma for the Tenno-Hub list, despite Tenno-Hub's legal three-Forma assignment; capacity placement has not been reconciled. The native score comparison is independent of the unresolved Forma placement.
+
+This is one native replay with unequal Forma investment, not valid build-choice evidence, broad superiority, or live-game validation. It supports cadence diagnosis only; no production scoring formula changed. Fixture: `scripts/fixtures/underframeBazaPrimeAutoBuild20261201.json`.
+
+Reproduce the Tenno-Hub optimizer and exact one-mod audit, then replay the captured Underframe build in the same scorer:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Baza Prime" --attack="Normal Attack" --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial --slots=8 --forma=3 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Baza Prime" --attack="Normal Attack" --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeBazaPrimeAutoBuild20261201.json
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBazaPrimeAutoBuild20261201.json --skip-optimizer --state=initial --health=2000000000 --shields=0 --overguard=0 --armor=3000 --runs=1
+```
+
+## D3-OPT-UNDERFRAME-BAZA-SCRATCH-FRESHNESS-20261202 — stale native page readout
+
+A read-only revisit of the saved `Codex-temp-Baza-Prime-equal-budget-check` page showed **65,447 Luck Averaged DPS**, not the **65,810** recorded in the prior native replay. The displayed build was Heavy Caliber R10, Primed Cryo Rounds R10, Malignant Force R3, Hellfire R5, Critical Delay R5, Split Chamber R5, Vile Acceleration R5, and Vital Sense R5. Target controls showed Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard / no headshots; the page showed a 5-second simulation, no external statuses, and 30–60m distance. Its capacity read **0/60** while Forma Count was **2**, so this page state does not provide a fresh or capacity-matched replay. Only Build, Stats, and Conditionals tabs were viewed; the page was returned to Build without changing the mod list or saving. Recalculate the target and DPS and verify placement before using this scratch page in a future comparison.
+
+## D3-OPT-WINDOWDPS-SHIELDED-MAGNETIC-SHORTLIST-MISS-001 — fresh seeded Corpus miss (local, 2026-12-01)
+
+An independent fixed-window seed `20261201` used Corpus / 2,000,000,000 Health / 1,000,000 Shields / 300 Armor / Realistic state, eight slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. The 12-profile corpus selected Kuva Ogris / Rocket Explosion, Corvas Prime / Charged Shot, Verglas Prime / Normal Attack, and Arca Titron / Heavy Slam Attack for its four seeded strata. The exact one-mod audit found **one optimizer miss among 3,970 legal moves**: the other 11 profiles had no improving neighbor.
+
+For Kuva Ogris, Auto Optimize initially returned Hellfire R5, Thermite Rounds R3, Rifle Elementalist R5, Nightwatch Napalm R5, Primed Bane of Corpus R10, Semi-Rifle Cannonade R5, Split Chamber R5, and Continuous Misery R3. Its score was **534,132.77 DPS** after 210 optimizer candidates. The independent exact neighborhood's best move was Hellfire R5 → Magnetic Capacity R3 at **561,849.61 DPS**, a **5.19%** gain; the swap is legal within the three-Forma budget.
+
+The miss came from shortlist coverage: magnetic damage effects were classified only as generic elemental effects, so the shielded-target reservation could spend its bounded candidates on other element families. The shared optimizer now tags magnetic effects separately, reserves a magnetic candidate and a magnetic-for-elemental replacement when the target has Shields, and gives that family priority in the shielded pair pool. No weapon-name condition or damage formula was added. The new regression passes; the optimizer now returns a legal Magnetic Capacity build at **561,849.61 DPS** and has no improving exact one-mod neighbor across all **450 alternatives**.
+
+The full post-fix seed rerun retained the other 11 builds and found no improving one-mod move in any of the 12 profiles: **3,970 exact legal alternatives, zero improvements**. A separate sample scored **3,072 exact legal two-mod replacements** (256 per profile) from 5,490 examined raw proposals and found zero improvements. These results validate the Kuva Ogris neighborhood and this bounded cross-class sample; they do not prove global optimality or native Underframe superiority.
+
+Post-edit checks: the new regression passes 1/1; the fixed-window objective block passes 24/24; the cross-class Expected TTK cadence guard passes 1/1; focused ESLint, `npm run build`, the 12-profile exact neighborhood, and the 12-profile pair sample pass. The corrected repository suite passed 1,112/1,112 before this search edit and did not include the new regression. A post-edit full-suite run is still required. This audit is within Tenno-Hub's model, not native Underframe or live-game evidence.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261201 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Kuva Ogris" --attack="Rocket Explosion" --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261201 --samples=256 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --state=realistic
+```
+
+## D3-OPT-UNDERFRAME-KUVA-OGRIS-REPLAY-DIAGNOSTIC-001 — native score-scale and setup check (local, 2026-12-01)
+
+A private Underframe scratch was created for Kuva Ogris / Rocket Explosion with Corpus / 2,000,000,000 Health / 1,000,000 Shields / 300 Armor / five seconds. Headshots, Arcanes, Accurate Ammo, external statuses, and external buffs were off. No build was saved or shared.
+
+The post-fix Tenno-Hub list (Thermite Rounds R3, Magnetic Capacity R3, Rifle Elementalist R5, Nightwatch Napalm R5, Primed Bane of Corpus R10, Semi-Rifle Cannonade R5, Split Chamber R5, Continuous Misery R3) was entered manually. Underframe enforces a **25% minimum Kuva progenitor**; entering zero snaps to 25%. At that valid minimum, Underframe returned **127,516 Luck Averaged DPS**, with **54,870 raw + 25,093 DoT per shot**. Tenno-Hub's deterministic fixed-window model scores the same list at **561,849.61 DPS**, but this replay does not model the 25% progenitor and the cadence semantics differ. These values are not a matched optimizer comparison.
+
+Underframe Auto Build selected a different list: Rime Rounds R3, Malignant Force R3, Thermite Rounds R3, Spectral Serration R10, Vile Acceleration R5, Primed Bane of Corpus R10, Galvanized Chamber R10, and Vital Sense R2. Its initial Stats page showed **60% Magnetic progenitor** and **7,732,186 Luck Averaged DPS** (2,072,384 raw + 513,603 DoT per shot); exclude that initial readout because its progenitor and stack state were not matched. We reconstructed the same list, set progenitor to the 25% minimum, and set Galvanized Chamber to 0/5 with the recorded target and other conditionals aligned. Underframe then returned **2,903,485 Luck Averaged DPS** (725,570 raw + 245,484 DoT per shot). This is a corrected native readout for that list, not a Tenno-Hub comparison: the local replay does not encode Kuva progenitor, and native/local cadence semantics differ.
+
+Auto Polarize applied five Forma to Underframe's own Auto Build list. Because that list was cleared while the five Forma and polarity pattern were still present, the subsequent manually entered Tenno-Hub list did not receive a clean Forma-fit audit. The page was reset to zero Forma afterward; no candidate Forma-parity conclusion is available. Its present build remained the unsaved Tenno-Hub candidate. No production code changed. This diagnostic does not show Tenno-Hub superiority or native parity; align progenitor and scoring cadence before using this profile for a build-choice claim.
+
+## D3-OPT-WINDOWDPS-SHIELDED-CORPUS-SEED-20261202 — independent randomized local-search audit (local, 2026-12-01)
+
+Using the same Grineer-independent shield-heavy Corpus setup as the magnetic-shortlist investigation (2,000,000,000 Health / 1,000,000 Shields / 300 Armor / Realistic state / five-second window / eight slots / Catalyst / up to three Forma), a new `Mulberry32` seed selected four profiles from the explosive-primary, Archgun, companion-weapon, and heavy-melee strata: Tenet Envoy / Rocket Explosion, Mausolon (Archwing) / Auto at 250m, Verglas Prime / Normal Attack, and Arca Titron / Heavy Slam Attack. Across these four plus eight fixed controls, the optimizer returned legal builds and the exact one-mod audit found no improving neighbor across **3,841 legal additions, removals, and replacements**.
+
+The independent pair sample evaluated **3,072 exact legal two-mod replacements** (256 per profile) from **5,583 raw proposals**; none improved its optimizer baseline. This pair class does not include add/remove moves, rank reallocation, Forma reallocation, or exhaustive two-mod enumeration. These are model-local randomized neighborhood checks, not global-optimality, native Underframe, or gameplay evidence.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261202 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261202 --samples=256 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300
+```
+
+## D3-OPT-WINDOWDPS-SHIELDED-PAIR-SAMPLE-20261203 — deeper independent randomized pair sample (local, 2026-12-01)
+
+To increase sampled two-mod coverage without repeating seed `20261202`, a separate `Mulberry32` seed drew 1,024 legal replacements per fixture across the same 12-profile shield-heavy Corpus stratum. The seeded profiles were Kuva Ogris / Rocket Explosion, Mausolon (Archwing) / Auto at 250m, Verglas Prime / Normal Attack, and Gram Prime / Heavy Slam Attack. All 12 optimizer builds were legal under the eight-slot, Catalyst, three-Forma limit.
+
+The audit exact-scored **12,288 legal two-out/two-in replacements** from **22,589 raw proposals**; it found zero improvements. This covers a larger slice of the pair space than the earlier 256-per-profile sample, but remains sampled rather than exhaustive. It excludes add/remove moves, rank reallocation, Forma reallocation, and global optimality. It is local-model evidence, not native Underframe parity or gameplay validation.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261203 --samples=1024 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300
+```
+
+## D3-OPT-TTK-PAIR-SAMPLE-20261205 — deeper randomized Expected TTK pair sample (local, 2026-12-01)
+
+The Expected TTK corpus selected Acceltra Prime / Rocket Explosion, Corvas Prime / Charged Shot, Verglas Prime / Normal Attack, and Gram Prime / Heavy Slam Attack from the explosive-primary, Archgun, companion-weapon, and heavy-melee strata. Eight fixed controls were included. The target was Grineer / 100,000 Health / 3,000 Armor / no Shields or Overguard / Realistic state, with eight slots, Catalyst, up to three Forma, and no Exilus or Arcane search.
+
+The independent pair sampler exact-scored **6,144 legal two-mod replacements** (512 per profile) from **12,808 raw proposals** and found zero improvements. This is a larger sample than the earlier 256-per-profile Expected TTK sample, but it does not exhaust pair space or test add/remove, rank-reallocation, Forma-reallocation, or global-optimum moves. It remains model-local evidence.
+
+The newly seeded Archgun profile also received a full exact one-mod neighborhood audit: Corvas Prime / Charged Shot scored **1.5625s Expected TTK** and had no improving neighbor across **196 legal alternatives**. This is a model-local check of that profile, not a direct Underframe comparison.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261205 --samples=512
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Corvas Prime" --attack="Charged Shot" --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3
+```
+
+## D3-OPT-WINDOWDPS-SHIELDED-CORPUS-SEED-20261206 — independent randomized quality holdout (local, 2026-12-01)
+
+The 12-profile fixed-window corpus was rerun with a new `Mulberry32` seed under Corpus / 2,000,000,000 Health / 1,000,000 Shields / 300 Armor / realistic state / five seconds / eight slots / Catalyst / up to three Forma. The seeded strata selected Tenet Envoy / Rocket Explosion, Corvas Prime / Charged Shot, Helstrum / Explosion, and Gram Prime / Heavy Slam Attack. These choices overlap prior seeded audits; this is an independent selection seed, not a new weapon-class sample. All returned builds were capacity-legal. The exact one-mod audit found no improving addition, removal, or replacement across **3,864 legal neighbors**.
+
+A matched pair sample scored **3,072 exact legal two-out/two-in replacements** (256 per fixture) from **5,476 raw proposals** and found zero improvements. This does not cover exhaustive pair search, add/remove moves, rank or Forma reallocations, or global optimality. It is local Tenno-Hub model evidence, not an Underframe comparison or gameplay validation.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261206 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261206 --samples=256 --faction=Corpus --health=2000000000 --shields=1000000 --overguard=0 --armor=300
+```
+
+## D3-OPT-UNDERFRAME-KARAK-DIAGNOSTIC-20261201 — shared scorer and native optimizer probe (local, 2026-12-01)
+
+A private Underframe Karak / Normal Attack scratch used Grineer / 2,100,000,000 Health / 2,700 Armor / no Shields or Overguard, a five-second Luck Averaged objective, eight slots, and three Forma. Its first Auto Build selected Primed Cryo Rounds R10, Malignant Force R3, Thermite Rounds R3, Galvanized Chamber R10, Speed Trigger R5, Galvanized Aptitude R10, Primed Bane of Grineer R10, and Radiated Reload R3. After Auto Polarize, it was legal at 1/60 capacity with three Forma. The native readout was **133,715 Luck Averaged DPS** (10,464 raw + 716 DoT per shot), with Galvanized Chamber 5/5, Galvanized Aptitude 2/2, and a **Primary Overcharge slider at 350/350**.
+
+After the scratch was cleared, the same eight mod names/ranks were manually restored. With both Galvanized sliders still full and no Primary Overcharge control visible, Underframe returned **59,905 DPS** (4,703 raw + 306 DoT per shot). Tenno-Hub's deterministic fixed-window scorer evaluated that list at **60,318.89 DPS**, a 0.7% score difference. This is a one-list score-scale check only: Luck Averaged and Tenno-Hub's event-based `[0,5s)` objective are different models, and the original Primary Overcharge source was not captured before the scratch was cleared.
+
+The current Tenno-Hub full-pool optimizer, with `fullyStacked` state and the same visible target pools, selected Spectral Serration R10, Malignant Force R3, Rime Rounds R3, Hellfire R5, Spring-Loaded Chamber R5, Bladed Rounds R5, Galvanized Chamber R10, and Galvanized Aptitude R10. It scored **64,859.65 DPS** (324,298.27 damage in `[0,5s)`), legal at 58/60 capacity with three Forma, after 293 optimizer evaluations in 9.6 seconds. The captured Underframe list scored 60,318.89 in the same Tenno-Hub model. Its best one-mod neighbor scored **62,939.28 DPS** (Primed Bane of Grineer → Spectral Serration); **259 exact legal** one-mod neighbors were checked. This is bounded model-local evidence, not global optimality.
+
+In Underframe, the Tenno-Hub candidate scored **62,918 Luck Averaged DPS** (4,661 raw + 600 DoT per shot) when the Spring-Loaded Chamber and Bladed Rounds conditional toggles were both active, with the Galvanized sliders full and no Primary Overcharge control visible. The trigger histories were not established for the high-health target. A later Underframe Auto Build selected a different list; after its Primary Overcharge slider was manually set to zero, that list scored 23,922 DPS and omitted both conditional mods. These native observations do not share a verified condition state, so they do **not** establish a build-choice win over Underframe. No production scoring or optimizer change was made from this probe.
+
+The scratch was restored to the captured eight-mod list at 1/60 capacity, three Forma, with Galvanized Chamber 5/5 and Galvanized Aptitude 2/2. The original Primary Overcharge source could not be restored; no build was shared. Current-source rendered review remains open because the local port-80 page still serves stale `2bf6faea`.
+
+Reproduce the current Tenno-Hub fixed-window baseline and neighborhood with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon=Karak --attack="Normal Attack" --faction=Grineer --state=fullyStacked --health=2100000000 --shields=0 --overguard=0 --armor=2700 --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeKarakAutoBuild20261201.json
+```
+## D3-OPT-OVERGUARD-FIXED-WINDOW-HOLDOUT-20261201 — defense-pool shortlist correction
+
+Seed `20261207` exposed three fixed-window single-mod misses in an Orokin / 2,000,000,000 Health / 0 Shields / 1,000,000 Overguard / 3,000 Armor / Realistic-state holdout. With eight slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization, exact legal one-mod neighbors improved Laetum from 249,437.46 to 255,792.52 DPS by replacing Scorch R3 with Sure Shot; Soma Prime from 177,663.49 to 218,389.17 by using Primed Bane Of Orokin; and Kuva Ogris from 341,356.62 to 353,553.85 by replacing Hellfire R5 with Magnetic Capacity R3.
+
+The shared search had keyed its Magnetic/status/faction cross-family reservations to explicit Shields. The score model also applies Magnetic status damage amplification while Overguard remains, so those searches now use the resolved target's Shield **or** Overguard pool. The bounded five-second pass adds a separate exact neighborhood for up to four highest-rank faction-damage candidates against installed elemental slots. It runs after the main refinement and keeps a swap only when the complete exact score improves. This preserves existing family shortlist coverage and does not add a weapon-name rule.
+
+The 12-profile holdout now has no improving exact legal one-mod neighbor across 3,915 moves. The three corrected profiles have 298 / 329 / 450 legal neighbors respectively and no improvement after optimization. Three seeded pair samples checked 256 legal two-out/two-in replacements each (768 exact scores total), with no improvements:
+
+| Profile | Optimizer DPS | One-mod neighbors | Sampled pairs | Pair improvements |
+| --- | ---: | ---: | ---: | ---: |
+| Laetum / Normal Attack | 255,792.52 | 298 | 256 | 0 |
+| Soma Prime / Fully Spooled | 218,389.17 | 329 | 256 | 0 |
+| Kuva Ogris / Rocket Explosion | 353,553.85 | 450 | 256 | 0 |
+
+The holdout also covered Braton Prime, Cedo, Broken War, Kuva Nukor, Nataruk, Torid, Mausolon (Archwing) / Auto at 250m, Helstrum / Explosion, and Arca Titron / Heavy Slam Attack. Complete scores, seeded profile selection, and pair-sample details are saved in [`tennohubFixedWindowOverguardHoldout20261201.json`](scripts/fixtures/tennohubFixedWindowOverguardHoldout20261201.json).
+
+The fixed-window objective remains Tenno-Hub's deterministic model, not Underframe's seeded Luck Averaged simulator. These local neighborhoods and samples do not prove a global optimum, broad superiority, or live-game accuracy. The focused shield and Overguard optimizer regressions pass (2/2), focused ESLint passes, and `npm run build` passes with 994 modules. The full 1,113-test suite predates this small search correction and was not repeated because its prior run took about 115 minutes. The IAB rendered review is still unverified: a fresh port-5194 preview timed out at both `127.0.0.1` and `localhost`.
+
+Reproduce the exact one-mod corpus and sampled pair checks with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261207 --faction=Orokin --health=2000000000 --shields=0 --overguard=1000000 --armor=3000 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Laetum" --attack="Normal Attack" --samples=256 --seed=20261208 --state=realistic --faction=Orokin --health=2000000000 --shields=0 --overguard=1000000 --armor=3000
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Soma Prime" --attack="Fully Spooled" --samples=256 --seed=20261209 --state=realistic --faction=Orokin --health=2000000000 --shields=0 --overguard=1000000 --armor=3000
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Kuva Ogris" --attack="Rocket Explosion" --samples=256 --seed=20261210 --state=realistic --faction=Orokin --health=2000000000 --shields=0 --overguard=1000000 --armor=3000
+npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts -t "reserves Magnetic alternatives for shielded fixed-window targets|reserves Magnetic and status-family alternatives for Overguard fixed-window targets" --maxWorkers=1
+```
+
+## D3-OPT-MIXED-DEFENSE-SAME-FAMILY-20261201 — bounded same-family substitution reserve
+
+Seed `20261208` tested the shared fixed-window optimizer on Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, using eight slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. The initial optimizer missed one legal one-mod improvement on Kuva Nukor / Normal Attack: replacing Barrel Diffusion with Lethal Torrent raised its score from 2,191,184.35 to 2,363,549.57 DPS (+7.866%). The exact post-fix optimizer build reaches that bound, and its 450-move neighborhood has no improving one-mod neighbor.
+
+The shared finite-window search could already include Lethal Torrent as an incoming candidate, but its bounded outgoing-slot checks could spend the alternate-slot budget on other effect families. The fixed-window pass now reserves up to two additional exact same-family substitutions per refinement pass. It is a general family-based reserve and does not branch on a weapon name. The exact complete objective still decides whether a candidate replaces the current build. A regression protects the Kuva Nukor miss as evidence for the generic search behavior, not as a weapon-mechanics addition.
+
+After the correction, the same 12-profile corpus has no improving exact legal one-mod neighbor across 3,996 moves:
+
+| Profile | Optimizer DPS | One-mod neighbors | Improving neighbors |
+| --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 424,106.39 | 323 | 0 |
+| Cedo / Normal Attack | 339,449.12 | 307 | 0 |
+| Laetum / Normal Attack | 613,002.79 | 429 | 0 |
+| Soma Prime / Fully Spooled | 736,780.34 | 313 | 0 |
+| Broken War / Normal Attack | 43,146.13 | 271 | 0 |
+| Kuva Nukor / Normal Attack | 2,363,549.57 | 450 | 0 |
+| Nataruk / Perfect Shot | 572,544.88 | 403 | 0 |
+| Torid / Grenade Impact | 1,372,631.06 | 237 | 0 |
+| Acceltra Prime / Rocket Explosion | 1,741,867.89 | 441 | 0 |
+| Mausolon (Archwing) / Auto at 250m | 807,235.19 | 147 | 0 |
+| Helstrum / Explosion | 2,574.85 | 295 | 0 |
+| Arca Titron / Heavy Slam Attack | 513,594.09 | 380 | 0 |
+
+The corpus has eight fixed controls and four seeded selections (Acceltra Prime, Mausolon (Archwing), Helstrum, Arca Titron). Per-profile results and seeded selection are summarized in [`tennohubFixedWindowMixedDefenseHoldout20261201.json`](scripts/fixtures/tennohubFixedWindowMixedDefenseHoldout20261201.json). Three independent 256-pair samples then scored 768 exact legal two-mod builds across Braton Prime (seed `20261212`), Kuva Nukor (`20261213`), and Arca Titron (`20261214`); none improved the optimizer baseline. The best sampled scores were 98,593.61, 2,002,452.87, and 450,071.99 DPS respectively, versus baselines of 424,106.39, 2,363,549.57, and 513,594.09 DPS. These samples cover only 0.65%–1.30% of each raw pair universe and are not exhaustive.
+
+The search-neighborhood results are local-model evidence and do not establish global optimality. A separate in-app Underframe replay follows. The focused regression passes 1/1, focused ESLint and test-project TypeScript pass, `npm run build` passes with 994 modules, and CRLF-aware `git diff --check` passes. The full repository suite predates this change and remains unrerun because its previous run took about 115 minutes.
+
+### In-app Underframe same-list replay — 2026-12-01
+
+A private Underframe scratch used Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, five seconds, no headshots, Arcanes, Accurate Ammo, external statuses, or external buffs. The score comparison used Kuva Nukor / Normal Attack with a 25% Magnetic progenitor. Underframe Auto Build settings were 28 CPU cores, 5s, sample multiplier 3, final refinement on with 200 samples, Luck Averaged on, elemental candidates on, cost control on, and maximum Forma 3.
+
+Underframe's initial Auto Build search ran with a 60% Magnetic progenitor and selected Frostbite R3, Pistol Pestilence R3, Primed Heated Charge R10, Galvanized Shot R10, Galvanized Diffusion R10, Primed Expel Corpus R10, and Lethal Torrent R5, with slot 8 empty. After changing its progenitor to 25% and setting Galvanized Shot to 0/3 and Galvanized Diffusion to 0/4, that list returned **108,537 Luck Averaged DPS**. This is the normalized native score for the earlier Underframe-selected list; its optimizer was originally run at 60%.
+
+The Tenno-Hub candidate was entered at the same target and 25% Magnetic progenitor: Pistol Pestilence R3, Frostbite R3, Primed Convulsion R10, Hornet Strike R10, Pistol Elementalist R5, Magnetic Might R3, Primed Expel Corpus R10, and Lethal Torrent R5. Its native replay returned **405,596 Luck Averaged DPS** (10,782 raw + 14,338 DoT per shot) and **640,578 Calculate DPS** (12,144 raw + 27,530 DoT per shot; TTK `>5s`). The same candidate reached a three-Forma plan by assigning Naramon/Madurai/Madurai to slots 3/4/7; Underframe showed `7 / 72` capacity and 3 Forma, and the readouts were recalculated after this assignment. Against the earlier Underframe Auto Build list's normalized Luck Averaged readout, the candidate is +273.7% in this one profile and one evaluator. This is evidence that the candidate list is competitive under Underframe's own score, not proof of a general optimizer win: the earlier Auto Build search ran at a different progenitor value, and its build list had not been searched again at 25%.
+
+An additional Auto Build run began with the Tenno-Hub candidate already loaded. It moved the progenitor back to 60%, retained the same eight mod names and ranks, and produced **529,169 Luck Averaged DPS** at 60%; resetting to 25% returned **405,596** again. Because the run was seeded with this list, treat it as a retention/convergence check, not an independent blind comparison. The scratch remains clearly named and private; no build was shared or saved.
+
+The standalone Tenno-Hub full-pool audit scores this mod list at **2,363,549.57 DPS** and **11,817,747.84 damage** from 77 attacks in `[0,5s)`. That audit does not pass the editable 25% progenitor value, so it is not an input-matched score to Underframe. Its deterministic window objective also resolves modeled status and attached-damage tails after the attack window, while Underframe's 5s `Calculate DPS` and `Luck Averaged DPS` semantics are not proven to use the same tail horizon or cadence. The observed 3.69× difference between the Tenno-Hub audit and Underframe's 640,578 Calculate DPS is a diagnostic signal, not a model-accuracy result. The capacity labels also use different conventions (`63 / 80` in the Tenno-Hub audit versus `7 / 72` in Underframe); both report the list legal at three Forma, but this is not a capacity-calculation parity claim. No production scoring change follows from this single replay.
+
+Reproduce the holdout and focused regression with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261208 --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --runs=1
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Braton Prime" --attack="Normal Attack" --samples=256 --seed=20261212 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Kuva Nukor" --attack="Normal Attack" --samples=256 --seed=20261213 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Arca Titron" --attack="Heavy Slam Attack" --samples=256 --seed=20261214 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300
+npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts -t "checks same-family multishot substitutions for mixed Shield and Overguard windows" --maxWorkers=1
+```
+
+## D3-OPT-WINDOW-BOUNDARY-DIAGNOSTIC-20261201 — strict cutoff versus resolved tails
+
+The fixed-window objective currently stops new attacks at 5s and resolves their modeled status/attached-damage tails afterward. To isolate this boundary from the other score inputs, `debugEvaluateFixedWindowDps` now has an opt-in `includeStrictWindowBreakdown` diagnostic, exposed by `scripts/compareUnderframeFixedWindowDps.ts --diagnostic-hard-window-stop`. It reruns the exact same local build and event model with `stopAtSeconds=5`, so no direct hits or damage ticks at/after the cutoff are counted. The regular returned score is asserted unchanged. This flag does not affect optimization or production scoring.
+
+While running the diagnostic, the comparison harness's capacity report was found to hardcode weapon rank 30 and `canOverLevel=false`. That made Kuva Nukor appear illegal in the replay report even though its catalog entry allows overleveling. The harness now derives `weaponRank`, `canOverLevel`, and the reported total capacity from the selected weapon. The Kuva fixed list is legal at **77/80** under the helper's minimal **one-Forma** polarity assignment. Its full-tail and strict-window scores are unchanged. The earlier full-pool result's `63/80` reflects its separate three-Forma assignment; Underframe's `7/72` uses its own capacity display. These figures confirm legality under their respective tools, not capacity-model parity.
+
+The Kuva Nukor replay from the prior section is highly sensitive to that cutoff. On the same eight-mod list and Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor profile, Tenno-Hub's full-tail result is **2,363,549.57 DPS** from **11,817,747.84** damage. Strict five-second resolution is **556,681.92 DPS** from **2,783,409.61** damage; **76.4%** of the full-tail total is queued after the 5s cutoff. Underframe's recorded same-list readouts were **640,578 Calculate DPS** and **405,596 Luck Averaged DPS**. The strict Tenno-Hub result is closer to Calculate DPS, but still about 13.1% lower. Underframe used a 25% Magnetic progenitor, which the local standalone replay does not model, and the two tools' damage/proc/cadence rules are not matched. This is a timing diagnostic, not a model correction or validation claim.
+
+The independent Braton Prime cross-check gives a different result. With its recorded full Galvanized state approximated by Tenno-Hub's Custom 5 state, the local captured-list score is **79,819.34 DPS** with full modeled tails and **78,225.77 DPS** with strict five-second resolution, a **2.0%** change. Underframe's recorded Luck Averaged output is **112,085 DPS**. The cutoff explains little of that gap. Together, these two profiles show that tail horizon can dominate one profile while remaining minor on another; no single timing adjustment reconciles both.
+
+The same local-only boundary diagnostic was run on four existing captured lists with a shared Grineer / 2B Health / 3,000 Armor / no Shields or Overguard target and Initial conditional state. Braton is shown separately because its captured native readout requires Custom 5 Galvanized stacks; Kuva Nukor uses its mixed-defense Corpus target and is not a common-target row.
+
+| Captured profile | State | Full-tail DPS | Strict 5s DPS | Full-tail damage after cutoff |
+| --- | --- | ---: | ---: | ---: |
+| Cedo / Normal Attack | Initial | 10,592.48 | 10,592.48 | 0.0% |
+| Lex Prime / Normal Attack | Initial | 10,016.47 | 6,623.68 | 33.9% |
+| Broken War / Normal Attack | Initial | 2,253.12 | 1,669.32 | 25.9% |
+| Mausolon (Atmosphere) / Auto | Initial, 250m | 6,892.79 | 6,020.61 | 12.7% |
+| Braton Prime / Normal Attack | Custom 5 | 79,819.34 | 78,225.77 | 2.0% |
+| Kuva Nukor / Normal Attack | Initial, Corpus mixed defense | 2,363,549.57 | 556,681.92 | 76.4% |
+
+These are sensitivity measurements of Tenno-Hub's own scorer, not Underframe matches. They show that one global tail-horizon correction would strongly alter some builds and barely affect others. Preserve the existing full-tail production objective until another general hypothesis is supported across multiple profile classes.
+
+Reproduce the Kuva Nukor boundary replay with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeKuvaNukorWindowBoundary20261201.json --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=initial --skip-optimizer --diagnostic-hard-window-stop
+```
+
+Reproduce the Braton cross-check with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=custom --stacks=5 --skip-optimizer --diagnostic-hard-window-stop
+```
+
+Reproduce the common-target boundary sensitivity rows with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --weapon="Cedo" --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial --skip-optimizer --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --weapon="Lex Prime" --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial --skip-optimizer --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --weapon="Broken War" --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial --skip-optimizer --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeMausolonAutoBuild.json --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=initial --distance=250 --skip-optimizer --diagnostic-hard-window-stop
+```
+
+The focused regression `can compare strict-window damage with the unchanged full-tail score` passes. The run does not imply broader Underframe parity or superiority; it narrows the next shared-math investigation to cadence, proc-seed, and target-pool behavior in addition to tail timing.
+
+## D3-OPT-GRINEER-HIGH-ARMOR-HOLDOUT-20261235 — independent one-mod search audit (local, 2026-12-01)
+
+Seed `20261235` audited the shared fixed-window optimizer on Grineer / 2,000,000,000 Health / 3,000 Armor / zero Shields and Overguard / Realistic state. The 12-profile corpus covers rifle, hybrid shotgun, Incarnon secondary, spooling rifle, melee, beam secondary, bow, Incarnon explosive, explosive primary, Archgun at 250m, companion weapon, and heavy melee. It used eight slots, Catalyst, MR30, up to three Forma, with Arcane and Exilus optimization disabled.
+
+The exact one-mod audit checked **4,024 legal add/remove/replacement neighbors** across the 12 optimizer builds after **8,485 optimizer candidates**. It found zero improvements. Braton Prime / Normal Attack scored 30,707.94 strict-window DPS and Nataruk / Perfect Shot scored 97,782.77, matching their documented baselines; the other ten profile scores were also stable on an identical-seed rerun. These are bounded within-model neighborhood results, not global-optimality, live-game accuracy, or Underframe-superiority evidence. Optimizer time summed to 182.47s in the saved run and is not a browser Worker latency measurement.
+
+The JSON capture is `scripts/fixtures/tennohubFixedWindowStrictGrineerHighArmorHoldout20261235.json`. Reproduce it with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsCorpus.ts --seed=20261235 --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --runs=1 --output=scripts/fixtures/tennohubFixedWindowStrictGrineerHighArmorHoldout20261235.json
+```
+
+At the time of the one-mod note, a representative two-mod sample was the next extension; seeds `20261236` and `20261238` now cover two- and three-mod changes below. The larger remaining priorities are more independent target pools/seeds, matched Underframe comparisons, actual Worker latency, a current-source in-app visual review, and full-suite revalidation after search changes stabilize.
+
+## D3-OPT-GRINEER-HIGH-ARMOR-PAIR-SAMPLE-20261236 — independent two-mod holdout (local, 2026-12-01)
+
+The Grineer / 2B Health / 3,000 Armor / no Shields or Overguard / Realistic-state fixed-window corpus was sampled at seed `20261236`, with 256 legal exact-scored two-mod replacements per profile. The 12 profiles include rifle, hybrid shotgun, Incarnon secondary, spooling rifle, melee, beam secondary, bow, Incarnon explosive, explosive primary, Archgun, companion, and heavy melee attacks. The run examined **5,503 raw proposals**, accepted **3,072 legal pairs**, and found **zero sampled improvements** against each optimizer baseline. This sample complements the exact one-mod audit at seed `20261235`; it does not exhaust the 2-mod search space or prove global optimality, score accuracy, or Underframe superiority.
+
+The capture is `scripts/fixtures/tennohubFixedWindowStrictGrineerHighArmorPairSample20261236.json`. Reproduce it with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261236 --samples=256 --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --output=scripts/fixtures/tennohubFixedWindowStrictGrineerHighArmorPairSample20261236.json
+```
+
+This audit changes no production scoring or optimizer code. Remaining validation priorities are new target pools and seeds, matched Underframe comparisons, browser Worker latency, current-source in-app review, and a full repository suite after the shared-search changes settle.
+
+## D3-OPT-GRINEER-HIGH-ARMOR-TRIPLE-SWAP-SAMPLE-20261238 — randomized coordinated-move audit (local, 2026-12-01)
+
+The seeded fixed-window sampler now accepts `--swap-size=1|2|3|4`; its default remains two-mod replacement, preserving the established pair-sample output field. Incoming four-mod sets are drawn lazily instead of enumerating the full combinatorial space. The one-profile Braton triple smoke and a default two-mod compatibility smoke both pass. No production score or optimizer search changed.
+
+Seed `20261238` sampled **256 legal three-out/three-in replacements per profile** across the 12-profile Grineer / 2B Health / 3,000 Armor / zero Shields and Overguard / Realistic corpus (eight slots, Catalyst, up to three Forma, no Arcane or Exilus optimization). The sampler exact-scored **3,072 legal builds** from **6,531 raw proposals** and found **zero improvements** over the optimizer baseline. This inspected **0.0356%** of the 18,357,423 raw three-mod proposal tuples before legality filtering. The result gives bounded evidence against three-slot search misses; it does not exhaust the legal three-mod space or establish a global optimum.
+
+The capture is `scripts/fixtures/tennohubFixedWindowStrictGrineerHighArmorTripleSwapSample20261238.json`. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261238 --samples=256 --swap-size=3 --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --output=scripts/fixtures/tennohubFixedWindowStrictGrineerHighArmorTripleSwapSample20261238.json
+```
+
+The audit is local-model quality evidence only. More diverse target pools and higher-order joint searches, objective- and budget-matched Underframe comparisons, browser Worker latency, current-source in-app review, and post-change full-suite validation remain open.
+
+## D3-OPT-GRINEER-HIGH-ARMOR-FOUR-SWAP-SAMPLE-20261241 — randomized four-mod move audit (local, 2026-12-01)
+
+Seed `20261241` sampled 64 legal four-out/four-in replacements per profile across the same 12-profile Grineer / 2B Health / 3,000 Armor / zero Shields and Overguard / Realistic corpus. It exact-scored **768 legal builds** from **1,876 raw proposals** and found **zero improvements** over the optimizer baselines. The enumerated raw proposal space contained **304,886,750 tuples**, so the sample inspected **0.000615%** before validity filtering. This is only a shallow probe of four-mod coordinated moves; it does not establish four-mod local optimality or global optimality.
+
+The incoming four-mod combinations are sampled lazily, avoiding an in-memory list of millions of combinations. The capture is `scripts/fixtures/tennohubFixedWindowStrictGrineerHighArmorFourSwapSample20261241.json`. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261241 --samples=64 --swap-size=4 --faction=Grineer --health=2000000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --output=scripts/fixtures/tennohubFixedWindowStrictGrineerHighArmorFourSwapSample20261241.json
+```
+
+This local sample changes no scoring or optimizer implementation. It supports only the narrow claim that this seed found no improvement in 768 sampled four-mod replacements; the competitive Underframe comparison, target-pool breadth, browser Worker latency, current-source IAB review, and full-suite validation remain open.
+## D3-OPT-STRICT-MIXED-DEFENSE-MULTISHOT-ELEMENTAL-PAIR-RESERVE-20261245 — fixed-window regression recovery
+
+The strict fixed-window Corpus Kuva Nukor fixture `scripts/fixtures/tennohubFixedWindowStrictMixedDefenseFourSwap20261245.json` records a profile at 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic conditionals, with eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. Before this correction the optimizer returned **556,681.92 strict `[0,5s)` DPS**. An exact audit found no improving one-mod neighbor in 450 legal moves, while the fixture's coordinated four-mod transition exposed a search miss.
+
+Fixed-window pair refinement now keeps up to eight distinct multishot + elemental-status pair proposals when they replace two elemental mods on mixed Shield/Overguard profiles. This is a bounded, effect-family candidate reserve; it does not branch on weapon identity or alter scoring formulas. The corrected build scores **720,624.85 DPS** and independently rescores exactly. Its list is Jolt R3, Primed Convulsion R10, Barrel Diffusion R5, Hornet Strike R10, Lethal Torrent R5, Magnetic Might R3, Primed Expel Corpus R10, and Pistol Elementalist R5. It uses 67/80 capacity and three Forma. The exact legal one-mod neighborhood has **436 moves and zero improvements**; its best neighbor scores 718,971.80 DPS after swapping Barrel Diffusion for Amalgam Barrel Diffusion. This closes the observed transition miss only; it is not proof of global optimality.
+
+The one-run audit evaluated 968 candidates in 18,962ms, compared with 852 candidates in 16,232ms before the reserve. These are uncontrolled single-run observations; the larger shortlist adds work on this profile, and no latency improvement is claimed.
+
+Current-source checks: the fixed-window objective block passes **32/32 in 333.23s**; the mixed-defense TTK regression plus three joint mod/Arcane TTK oracles pass **4/4 in 569.39s**; the R1-owned five-mod/five-slot TTK oracle passes **1/1 in 222.25s**. Test-project TypeScript, focused ESLint, `git diff --check`, and the 994-module production build pass with the existing large-chunk warning. A two-worker full-suite attempt was interrupted without an aggregate result; a later isolated run found the now-corrected fixed-window regression and long joint-Arcane oracle timeouts. Clean full-suite validation remains open.
+
+## D3-OPT-TTK-MIXED-DEFENSE-FAMILY-RESERVES-20261247 — randomized holdout and shared correction
+## D3-OPT-OWNED-RANK-ORACLE-CONTENTION-20261202 — full-suite timeout triage
+
+The current-source repository run used `npx vitest run --configLoader runner --no-cache --reporter=dot --maxWorkers=2 --maxConcurrency=1`. It completed in **9,241.50s** with **61/62 files passing** and **1,121/1,123 tests passing**. Both failures were timeout-only in `src/domain/logic/__tests__/buildOptimizer.test.ts`: the five-mod/five-slot R1–R2-owned Expected TTK oracle hit 900s, and the mixed R1–R3-owned oracle hit 1,200s. No assertion failures were reported.
+
+Each case was rerun alone with `--maxWorkers=1 --maxConcurrency=1`: R1–R2 passed **1/1 in 683.77s**, and mixed R1–R3 passed **1/1 in 988.11s**. This strongly implicates contention from the full test run; it does not turn the aggregate run into a pass. Keep timeouts at their existing values and rerun the complete suite with one worker (or an equivalent low-contention setting) to establish aggregate status. The focused fixed-window/TKK regressions and application build were already passing before this suite run; no source change was made for this triage.
+
+A subsequent full-suite attempt with `--maxWorkers=1 --maxConcurrency=1` showed two failure markers but its attached session disappeared with `Unknown process id` before Vitest printed a report. This is an incomplete run; the markers cannot be assigned to tests. The earlier two-worker report remains the only aggregate with named failures.
+
+Reproduce the focused cases:
+
+```powershell
+npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts -t "matches seeded five-mod, five-slot R1-R2-owned Expected TTK oracles across weapon classes" --configLoader runner --no-cache --reporter=verbose --maxWorkers=1 --maxConcurrency=1
+npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts -t "matches seeded five-mod, five-slot mixed R1-R3-owned Expected TTK oracles across weapon classes" --configLoader runner --no-cache --reporter=verbose --maxWorkers=1 --maxConcurrency=1
+```
+
+## D3-OPT-STRICT-MIXED-DEFENSE-MULTISHOT-ELEMENTAL-PAIR-RESERVE-20261245 — fixed-window regression recovery
+## D3-OPT-WINDOW-MIXED-DEFENSE-PAIR-HOLDOUT-20261248 — fixed-window two-mod sample
+
+Seed `20261248` sampled 256 exact legal two-mod replacements for each of 12 representative weapon/attack profiles under Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The runs used eight main slots, a Catalyst, up to three Forma, and no Arcane or Exilus optimization. Each proposal removed two installed mods, added two distinct eligible full-catalog mods at maximum rank, reassigned slots, enforced the Forma/capacity limits, then exact-scored the legal build against the strict `[0,5s)` objective.
+
+The sample found **zero improvements across 3,072 legal pairs**, drawn from **5,796 raw proposals**. All 12 optimizer builds were capacity-legal; combined optimizer time was **197.09s**. The mixed-defense Kuva Nukor result remains **720,624.85 DPS**, matching the independent scorer. This is bounded randomized two-mod local-search evidence for one target/state and fixed-window objective; it does not prove global optimality, Underframe superiority, or live-game accuracy. No production scoring/search code changed during this audit.
+
+Reproduction command:
+
+```powershell
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261248 --samples=256 --swap-size=2 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSamplePostFix20261248.json
+```
+
+Full per-profile builds, scores, runtime, and sample details are in `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSamplePostFix20261248.json`.
+## D3-TEST-OWNED-RANK-ORACLE-PERMUTATION-REDUCTION-20261202 — exact rank-limited TTK oracles
+
+The five-slot owned-rank Expected TTK tests exhaustively considered every candidate subset, each owned rank from zero through its cap, and every mod ordering. The tests now canonicalize only permutations of order-independent mods, while preserving every mod set, rank assignment, and order of mods that can contribute elemental damage at any owned rank (including conditional elemental contributions). The existing capacity assignment still evaluates legal placement; the score-relevant elemental sequence remains exhaustive. This is a test-oracle runtime reduction only; production scoring and optimizer search are unchanged.
+
+All four affected tests pass on current source: cross-class R1–R2 in **22.1s**, Cedo/Broken War R1–R2 in **23.7s**, cross-class mixed R1–R3 in **192.5s**, and Cedo/Broken War mixed R1–R3 in **16.9s**. The two prior full-suite timeout cases had separately passed in **683.77s** and **988.11s** before this reduction. The new focused runs complete in **255.3s** combined test time; they confirm the exact winners still match the optimizer. Test-project TypeScript and `git diff --check` pass. A clean full repository suite is now running separately, with no concurrent optimizer audit.
+
+## D3-UNDERFRAME-ACCELTRA-POOL-STATUS-ABLATION-20261202 — shared target-pool event diagnostic
+
+This diagnostic follows the objective-matched Acceltra Prime / Rocket Explosion native replay above. The selected lists differ only at one slot: Underframe's captured list has High Voltage R3, while the Tenno-Hub candidate has Stormbringer R5. Both retain Vigilante Armaments R5 and its 5% set bonus. Conditions were Corpus / 2B Health / 300 Armor / 0m explosion distance / 5 seconds / Accurate Ammo / no headshots / no external statuses or buffs / no selected Arcane. The saved Underframe page was not edited; testing used its duplicate scratch page.
+
+With Shields and Overguard set to zero, the repeated native reads were **302,341 DPS** for High Voltage and **324,501 DPS** for Stormbringer (**+7.329%**). Raw average damage per shot rose from **29,299** to **31,639**, while DoT fell from **441** to **281**. Replaying the same two lists through Tenno-Hub's production strict `[0,5s)` scorer gave **61,550.95** and **66,327.90 DPS** (**+7.761%**). Local direct damage rose **9.181%** and local status damage fell **25.000%**. In this no-pool control, both evaluators favor the same build and predict a similar relative gain.
+
+The mixed-defense local replay originally gave a **9.848%** candidate gain. An opt-in diagnostic target-status-immunity override then produced:
+
+| Target pools / status rule | High Voltage R3 | Stormbringer R5 | Candidate gain |
+| --- | ---: | ---: | ---: |
+| 500k Shields + 500k Overguard / normal rules | 468,714.77 DPS | 514,875.94 DPS | +9.848% |
+| 500k Shields + 500k Overguard / Electricity statuses immune | 201,378.26 DPS | 201,461.28 DPS | +0.041% |
+| 500k Shields + 500k Overguard / Magnetic statuses immune | 59,843.39 DPS | 64,356.17 DPS | +7.541% |
+| No Shields or Overguard / normal rules | 61,550.95 DPS | 66,327.90 DPS | +7.761% |
+| No Shields or Overguard / Electricity statuses immune | 61,550.95 DPS | 66,327.90 DPS | +7.761% |
+
+This localizes most of the *mixed-pool score difference* to the modeled Electricity-status path that interacts with Magnetic status and Shield/Overguard transitions. It does not isolate a specific formula or timing error: Electricity immunity also suppresses ordinary Electricity status damage, while the native simulator does not expose an equivalent status-immunity control. The [Magnetic Damage Wiki](https://wiki.warframe.com/w/Damage/Magnetic_Damage) documents forced Electricity behavior when Shields or Overguard break; the event chronology, tick timing, and pool routing still need cross-tool evidence. No shared production formula or optimizer change is justified by one weapon profile.
+
+The comparison harness accepted `--immune-statuses=electricity` or `--immune-statuses=magnetic` for this read-only target override. It skipped optimization and reported the strict window. Results and full caveats are saved in `scripts/fixtures/tennohubAcceltraPrimePoolStatusAblation20261202.json`. Example reproduction for the native-like no-pool model scores:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeAcceltraPrimeStrictAutoBuild20261201.json --faction=Corpus --state=realistic --health=2000000000 --shields=0 --overguard=0 --armor=300 --distance=0 --skip-optimizer --diagnostic-hard-window-stop
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeAcceltraPrimeTennoHubCandidatePairedReplay20261202.json --faction=Corpus --state=realistic --health=2000000000 --shields=0 --overguard=0 --armor=300 --distance=0 --skip-optimizer --diagnostic-hard-window-stop
+```
+
+The follow-up single-pool native reads were:
+
+| Pools | Underframe High Voltage R3 | Underframe Stormbringer R5 | Native gain | Tenno-Hub High Voltage R3 | Tenno-Hub Stormbringer R5 | Local gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 500k Shields, no Overguard | 396,495 DPS (35,318 raw + 3,683 DoT/shot) | 407,208 DPS (36,760 raw + 3,296 DoT/shot) | +2.704% | 271,635.20 DPS | 299,622.04 DPS | +10.303% |
+| 500k Overguard, no Shields | 413,030 DPS (35,047 raw + 5,581 DoT/shot) | 421,027 DPS (36,462 raw + 4,953 DoT/shot) | +1.936% | 271,635.20 DPS | 299,622.04 DPS | +10.303% |
+
+The local scorer gives the same baseline/candidate outputs for these equal-sized Shield-only and Overguard-only targets, while Underframe reports distinct raw and DoT outputs. In the local immunity diagnostic, Electricity immunity reduces the candidate edge to **+0.530%** for either pool type; Magnetic immunity leaves **+7.541%** for either. The local diagnostic scores were identical between the two pool types. This confirms a cross-evaluator difference around shared pool/status behavior, but does not identify the exact mechanic: Electricity immunity also removes ordinary Electricity status damage, and the native evaluator offers no matching immunity control. Do not change production damage math from this one weapon profile.
+
+Reproduce a local Shield-only score with `--shields=500000 --overguard=0`, or Overguard-only with `--shields=0 --overguard=500000`, using either captured-list fixture above. Append `--immune-statuses=electricity` or `--immune-statuses=magnetic` to run the diagnostic ablation. Example Shield-only baseline:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeAcceltraPrimeStrictAutoBuild20261201.json --faction=Corpus --state=realistic --health=2000000000 --shields=500000 --overguard=0 --armor=300 --distance=0 --skip-optimizer --diagnostic-hard-window-stop
+```
+
+The duplicate scratch was reloaded to its saved High Voltage R3 build after the diagnostic; its calculator was reset, and no build was saved/shared. Current-source visual review and browser Worker latency remain open. This is one-profile diagnostic evidence, not broad Underframe superiority or proof of live-game behavior.

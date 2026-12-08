@@ -1,0 +1,47 @@
+{
+  "weaponName": "Braton Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Tenno-Hub full-pool fixed-window winner with whileInvisible and onReload conditional triggers excluded, preserving other Fully Stacked snapshots. Tenno-Hub score: 105273.139868 DPS at three Forma. Replayed in Underframe with the same Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard target, Arcane off, Accurate Ammo off, headshots off, Galvanized Chamber 5/5, Galvanized Aptitude 2/2, and Bladed Rounds active. Underframe Luck Averaged score: 147439 DPS (6126 raw + 3480 DoT average damage per shot); no build was saved.",
+  "underframeObservedCapacityAfterAutoPolarize": "Tenno-Hub slot assignment: 0/60; 3 Forma; Underframe replay: 0/60; 3 Forma",
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-11-29",
+    "objective": "5s Luck Averaged",
+    "dps": 147439,
+    "averageRawDamagePerShot": 6126,
+    "averageDotDamagePerShot": 3480,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "conditionals": {
+      "Galvanized Chamber": "5/5",
+      "Galvanized Aptitude": "2/2",
+      "Bladed Rounds": "active"
+    },
+    "galvanizedAptitudeZeroStackControl": {
+      "galvanizedAptitudeStacks": "0/2",
+      "dps": 30631,
+      "averageRawDamagePerShot": 1251,
+      "averageDotDamagePerShot": 745,
+      "otherInputsChanged": false,
+      "twoOfTwoSnapshotRestored": true,
+      "buildSaved": false
+    }
+  },
+  "underframeMods": [
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Rime Rounds", "rank": 3 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Bladed Rounds", "rank": 5 },
+    { "name": "Primed Bane of Grineer", "rank": 10 },
+    { "name": "Galvanized Chamber", "rank": 10 },
+    { "name": "Galvanized Aptitude", "rank": 10 },
+    { "name": "Speed Trigger", "rank": 5 }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "weaponName": "Acceltra Prime",
+  "attackName": "Rocket Explosion",
+  "captureContext": "Tenno-Hub seed 20261216 strict-window winner entered into the same Underframe in-app build page on 2026-12-01.",
+  "underframeObservedCapacityAfterAutoPolarize": "2/60; 3 Forma; legal",
+  "underframeMods": [
+    { "name": "Vigilante Armaments", "rank": 5 },
+    { "name": "Heavy Caliber", "rank": 10 },
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "High Voltage", "rank": 3 },
+    { "name": "Point Strike", "rank": 5 },
+    { "name": "Rifle Elementalist", "rank": 5 },
+    { "name": "Primed Bane of Corpus", "rank": 10 },
+    { "name": "Hammer Shot", "rank": 3 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Corpus",
+    "health": 2000000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "targetMode": "Single Target",
+    "distanceToExplosionTargetMeters": 0,
+    "simulationSeconds": 5,
+    "accurateAmmo": true,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcanesEnabled": true,
+    "selectedArcane": null,
+    "calculateDps": {
+      "dps": 323293,
+      "rawAverageDamagePerShot": 20054,
+      "dotAverageDamagePerShot": 13735,
+      "timeToKill": ">5s"
+    },
+    "luckAveraged": {
+      "repeatReads": [316249, 316249, 316249],
+      "dps": 316249,
+      "rawAverageDamagePerShot": 20361,
+      "dotAverageDamagePerShot": 12691,
+      "timeToKill": "?"
+    },
+    "notes": [
+      "Compared with the legal Default-config Underframe Auto Build list on the same target and page, the only mod difference is Serration R10 versus Heavy Caliber R10.",
+      "Tenno-Hub's strict-window score for this list is 468714.7663 DPS. Its best exact legal one-mod neighbor replaces Heavy Caliber with Serration at a tied local score.",
+      "Underframe scored the Serration list 66.9% higher than the Heavy Caliber list in Luck Averaged DPS. Accuracy and miss probability remain outside Tenno-Hub's shared finite-hit scoring model, so this one-profile signal does not justify a global formula change by itself.",
+      "The temporary Underframe build was not shared."
+    ]
+  }
+}

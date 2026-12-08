@@ -31,8 +31,13 @@ import {
 } from "../catalog/weaponRules";
 import { advanceDamageRampMultiplier, getInitialDamageRampMultiplier } from "./weaponDamageRamp";
 import { getAutoSpoolShotSequenceState } from "./weaponAutoSpool";
-import { avgHitDamageMultiplier } from "./damageCalc";
-import type { AttachedAttackTickProfile, DirectHitReloadSpeedRule, HitLocationDamageProfile } from "./damageCalc";
+import { avgHitDamageMultiplier, getHitDamageMultiplierOutcomes } from "./damageCalc";
+import type {
+    AttachedAttackTickProfile,
+    DirectHitReloadSpeedRule,
+    HitDamageMultiplierOutcome,
+    HitLocationDamageProfile,
+} from "./damageCalc";
 import type { TimedConditionalDamageStack } from "./damageCalc";
 import type { NonCriticalHitDamageProc } from "../catalog/modCatalog";
 import {
@@ -77,6 +82,8 @@ export interface DirectTargetDamageInput {
     damageRampMultiplier?: number;
     /** Expected per-hit multiplier after crit tiers and supported noncritical-hit procs. */
     expectedHitDamageMultiplier?: number;
+    /** Discrete per-projectile hit outcomes, used for bounded pool-threshold expectations. */
+    hitDamageMultiplierOutcomes?: readonly HitDamageMultiplierOutcome[] | null;
     /** Wiki-backed target hit-location profile and player's headshot-share assumption. */
     hitLocation?: HitLocationDamageProfile;
     /** Additional direct-damage fraction applied to one projectile per attack. */
@@ -90,6 +97,16 @@ export interface DirectTargetDamageInput {
     expectedProjectiles?: number;
     /** Expected direct-damage multiplier per attack; defaults to expectedProjectiles. */
     expectedDamageMultiplier?: number;
+    /** Internal request for per-outcome pool changes used by finite encounter state tracking. */
+    includePoolDamageOutcomes?: boolean;
+    /** Internal cached multishot/crit convolution shared across pool-state branches. */
+    precomputedAttackDamageMultiplierOutcomes?: readonly AttackDamageMultiplierOutcome[] | null;
+}
+
+export interface DirectPoolDamageOutcome {
+    probability: number;
+    damageByPool: Record<TargetDamagePool, number>;
+    uncappedDamageByPool: Record<TargetDamagePool, number>;
 }
 
 export interface DirectTargetDamageResult {
@@ -98,7 +115,86 @@ export interface DirectTargetDamageResult {
     damageByPool: Record<TargetDamagePool, number>;
     /** Damage before capping against the amount remaining in each active pool. */
     uncappedDamageByPool: Record<TargetDamagePool, number>;
+    /** Probability each currently active pool is depleted by this attack event. */
+    poolBreakProbability: Record<TargetDamagePool, number>;
+    /** Discrete per-attack pool changes, when requested and supported. */
+    poolDamageOutcomes?: DirectPoolDamageOutcome[];
     totalDamage: number;
+}
+
+interface AttackDamageMultiplierOutcome {
+    multiplier: number;
+    probability: number;
+}
+
+const MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES = 64;
+
+function mergeAttackDamageMultiplierOutcomes(
+    outcomes: readonly AttackDamageMultiplierOutcome[],
+    maxOutcomes = 4096,
+): AttackDamageMultiplierOutcome[] | null {
+    const merged = new Map<string, AttackDamageMultiplierOutcome>();
+    for (const outcome of outcomes) {
+        if (outcome.probability <= 0) continue;
+        const multiplier = Math.max(0, finiteNonNegative(outcome.multiplier));
+        const key = multiplier.toPrecision(11);
+        const current = merged.get(key);
+        if (current) current.probability += outcome.probability;
+        else merged.set(key, { multiplier, probability: outcome.probability });
+        if (merged.size > maxOutcomes) return null;
+    }
+    const result = [...merged.values()];
+    const totalProbability = result.reduce((sum, outcome) => sum + outcome.probability, 0);
+    return totalProbability > 0
+        ? result.map((outcome) => ({ ...outcome, probability: outcome.probability / totalProbability }))
+        : [{ multiplier: 0, probability: 1 }];
+}
+
+function getAttackDamageMultiplierOutcomes(
+    expectedProjectiles: number,
+    singleProjectileDamageBonus: number,
+    projectileOutcomes: readonly HitDamageMultiplierOutcome[],
+    maxOutcomes = 4096,
+): AttackDamageMultiplierOutcome[] | null {
+    const projectileCount = finiteNonNegative(expectedProjectiles);
+    if (projectileCount > 12 || projectileOutcomes.length === 0 || projectileOutcomes.length > 128) return null;
+    const singleProjectileScale = 1 + finiteNonNegative(singleProjectileDamageBonus);
+    const wholeProjectiles = Math.floor(projectileCount);
+    const fractionalProjectile = projectileCount - wholeProjectiles;
+    let outcomes: AttackDamageMultiplierOutcome[] = [{ multiplier: 0, probability: 1 }];
+
+    const addProjectile = (
+        current: readonly AttackDamageMultiplierOutcome[],
+        scale: number,
+    ): AttackDamageMultiplierOutcome[] | null => mergeAttackDamageMultiplierOutcomes(
+        current.flatMap((state) => projectileOutcomes.map((projectile) => ({
+            multiplier: state.multiplier + projectile.multiplier * scale,
+            probability: state.probability * projectile.probability,
+        }))),
+        maxOutcomes,
+    );
+
+    for (let index = 0; index < wholeProjectiles; index++) {
+        const next = addProjectile(outcomes, index === 0 ? singleProjectileScale : 1);
+        if (!next) return null;
+        outcomes = next;
+    }
+    if (fractionalProjectile <= 1e-12) return outcomes;
+
+    const projectileScale = wholeProjectiles === 0 ? singleProjectileScale : 1;
+    const withFractionalProjectile = addProjectile(outcomes, projectileScale);
+    if (!withFractionalProjectile) return null;
+    const fractionalOutcomes = mergeAttackDamageMultiplierOutcomes([
+        ...outcomes.map((outcome) => ({
+            multiplier: outcome.multiplier,
+            probability: outcome.probability * (1 - fractionalProjectile),
+        })),
+        ...withFractionalProjectile.map((outcome) => ({
+            multiplier: outcome.multiplier,
+            probability: outcome.probability * fractionalProjectile,
+        })),
+    ], maxOutcomes);
+    return fractionalOutcomes;
 }
 
 function armorFromRemainingBase(initialScaledArmor: number, remainingBaseArmor: number, armorLevelMultiplier: number): number {
@@ -136,6 +232,17 @@ export function calculateDirectDamageToInitialPools(
             )
             : 1
     ));
+    const hitDamageMultiplierOutcomes = input.hitDamageMultiplierOutcomes ?? (
+        input.critChance !== undefined && input.critMultiplier !== undefined
+            ? getHitDamageMultiplierOutcomes(
+                input.critChance,
+                input.critMultiplier,
+                input.nonCriticalHitDamageProcs,
+                input.hitLocation,
+                input.critTierEnhancementChance,
+            )
+            : null
+    );
     const damageRampMultiplier = finiteNonNegative(
         input.damageRampMultiplier ?? getInitialDamageRampMultiplier(input.damageRampRule),
     );
@@ -152,25 +259,26 @@ export function calculateDirectDamageToInitialPools(
     for (const type of DAMAGE_TYPES) {
         const baseDamage = finiteNonNegative(input.damageByType[type] ?? 0) * damageRampMultiplier;
         if (baseDamage <= 0) continue;
+        const factionTypeMultiplier = type === "true"
+            ? 1
+            : Math.max(0, 1 + factionDamageTypeModifier(input.faction, type));
 
         if (overguard > 0) {
             const overguardTypeMultiplier = type === "void" ? 1.5 : 1;
-            uncappedDamageByPool.overguard += baseDamage * overguardTypeMultiplier * magneticMultiplier * factionMultiplier;
+            uncappedDamageByPool.overguard += baseDamage * overguardTypeMultiplier * factionTypeMultiplier *
+                magneticMultiplier * factionMultiplier;
             continue;
         }
 
         const bypassesShields = type === "true" || (type === "toxin" && input.toxinBypassesShields !== false);
         if (shields > 0 && !bypassesShields) {
-            // Damage 3.0 faction type modifiers apply to Health. Shields remain
-            // neutral to those modifiers; Magnetic status is a separate multiplier.
-            uncappedDamageByPool.shields += baseDamage * magneticMultiplier * factionMultiplier;
+            // Current faction vulnerabilities are independent of defense pool.
+            // Magnetic status adds a separate Shield/Overguard multiplier.
+            uncappedDamageByPool.shields += baseDamage * factionTypeMultiplier * magneticMultiplier * factionMultiplier;
             continue;
         }
 
-        const typeMultiplier = type === "true"
-            ? 1
-            : Math.max(0, 1 + factionDamageTypeModifier(input.faction, type));
-        const healthDamageBeforeCrit = baseDamage * typeMultiplier * viralMultiplier;
+        const healthDamageBeforeCrit = baseDamage * factionTypeMultiplier * viralMultiplier;
         const healthDamageAfterArmor = type === "true"
             ? healthDamageBeforeCrit
             : armor > 0
@@ -179,21 +287,71 @@ export function calculateDirectDamageToInitialPools(
         uncappedDamageByPool.health += healthDamageAfterArmor * factionMultiplier;
     }
 
-    // Some source-verified mods add damage to one projectile rather than every
-    // multishot projectile. Keep that one-hit contribution separate from the
-    // ordinary attack multiplier, then apply the same crit/ramp/target rules.
-    const expectedScale = (
-        expectedDamageMultiplier + finiteNonNegative(input.singleProjectileDamageBonus ?? 0)
-    ) * hitDamageMultiplier;
-    for (const pool of TARGET_POOLS) {
-        uncappedDamageByPool[pool] *= expectedScale;
+    const damagePerProjectileByPool = { ...uncappedDamageByPool };
+    const singleProjectileDamageBonus = finiteNonNegative(input.singleProjectileDamageBonus ?? 0);
+    let maximumHitDamageMultiplier = 0;
+    if (hitDamageMultiplierOutcomes) {
+        for (const outcome of hitDamageMultiplierOutcomes) {
+            maximumHitDamageMultiplier = Math.max(
+                maximumHitDamageMultiplier,
+                finiteNonNegative(outcome.multiplier),
+            );
+        }
     }
-
-    const damageByPool = {
-        overguard: Math.min(overguard, uncappedDamageByPool.overguard),
-        shields: Math.min(shields, uncappedDamageByPool.shields),
-        health: Math.min(health, uncappedDamageByPool.health),
-    };
+    const maximumAttackMultiplier = hitDamageMultiplierOutcomes && projectileCount > 0
+        ? (Math.ceil(projectileCount) + singleProjectileDamageBonus) * maximumHitDamageMultiplier
+        : 0;
+    const anySupportedPoolCapCanTrigger = TARGET_POOLS.some((pool) => {
+        const remainingPool = pool === "overguard" ? overguard : pool === "shields" ? shields : health;
+        return remainingPool > 0 && damagePerProjectileByPool[pool] > 0 &&
+            remainingPool <= damagePerProjectileByPool[pool] * maximumAttackMultiplier + 1e-9;
+    });
+    const exactOutcomeSupported = hitDamageMultiplierOutcomes !== null &&
+        Math.abs(expectedDamageMultiplier - projectileCount) <= 1e-9 &&
+        !(projectileCount <= 0 && singleProjectileDamageBonus > 0);
+    const shouldEnumeratePoolOutcomes = input.includePoolDamageOutcomes === true;
+    const attackOutcomes = input.precomputedAttackDamageMultiplierOutcomes !== undefined
+        ? input.precomputedAttackDamageMultiplierOutcomes
+        : exactOutcomeSupported && (anySupportedPoolCapCanTrigger || shouldEnumeratePoolOutcomes)
+            ? getAttackDamageMultiplierOutcomes(
+                projectileCount,
+                singleProjectileDamageBonus,
+                hitDamageMultiplierOutcomes,
+                shouldEnumeratePoolOutcomes ? MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES : 4096,
+            )
+            : null;
+    const damageByPool = zeroPools();
+    const poolBreakProbability = zeroPools();
+    if (attackOutcomes) {
+        for (const pool of TARGET_POOLS) uncappedDamageByPool[pool] = 0;
+        for (const outcome of attackOutcomes) {
+            for (const pool of TARGET_POOLS) {
+                const rawDamage = damagePerProjectileByPool[pool] * outcome.multiplier;
+                uncappedDamageByPool[pool] += rawDamage * outcome.probability;
+                damageByPool[pool] += Math.min(
+                    pool === "overguard" ? overguard : pool === "shields" ? shields : health,
+                    rawDamage,
+                ) * outcome.probability;
+                const remainingPool = pool === "overguard" ? overguard : pool === "shields" ? shields : health;
+                if (remainingPool > 0 && rawDamage + 1e-9 >= remainingPool) {
+                    poolBreakProbability[pool] += outcome.probability;
+                }
+            }
+        }
+    } else {
+        // Some source-verified mods add damage to one projectile rather than every
+        // multishot projectile. Keep that one-hit contribution separate from the
+        // ordinary attack multiplier, then apply the same crit/ramp/target rules.
+        const expectedScale = (
+            expectedDamageMultiplier + finiteNonNegative(input.singleProjectileDamageBonus ?? 0)
+        ) * hitDamageMultiplier;
+        for (const pool of TARGET_POOLS) {
+            uncappedDamageByPool[pool] = damagePerProjectileByPool[pool] * expectedScale;
+            const remainingPool = pool === "overguard" ? overguard : pool === "shields" ? shields : health;
+            damageByPool[pool] = Math.min(remainingPool, uncappedDamageByPool[pool]);
+            poolBreakProbability[pool] = remainingPool > 0 && uncappedDamageByPool[pool] + 1e-9 >= remainingPool ? 1 : 0;
+        }
+    }
     const activePool: DirectTargetDamageResult["activePool"] = overguard > 0
         ? "overguard"
         : shields > 0 && uncappedDamageByPool.health > 0
@@ -201,11 +359,35 @@ export function calculateDirectDamageToInitialPools(
             : shields > 0
                 ? "shields"
                 : "health";
+    const poolDamageOutcomes = shouldEnumeratePoolOutcomes
+        ? attackOutcomes
+            ? attackOutcomes.map((outcome) => {
+                const raw = Object.fromEntries(TARGET_POOLS.map((pool) => [
+                    pool,
+                    damagePerProjectileByPool[pool] * outcome.multiplier,
+                ])) as Record<TargetDamagePool, number>;
+                return {
+                    probability: outcome.probability,
+                    damageByPool: Object.fromEntries(TARGET_POOLS.map((pool) => [
+                        pool,
+                        Math.min(pool === "overguard" ? overguard : pool === "shields" ? shields : health, raw[pool]),
+                    ])) as Record<TargetDamagePool, number>,
+                    uncappedDamageByPool: raw,
+                };
+            })
+            : [{
+                probability: 1,
+                damageByPool: { ...damageByPool },
+                uncappedDamageByPool: { ...uncappedDamageByPool },
+            }]
+        : undefined;
 
     return {
         activePool,
         damageByPool,
         uncappedDamageByPool,
+        poolBreakProbability,
+        ...(poolDamageOutcomes === undefined ? {} : { poolDamageOutcomes }),
         totalDamage: damageByPool.overguard + damageByPool.shields + damageByPool.health,
     };
 }
@@ -282,6 +464,10 @@ export interface DirectAttackSequenceResult {
 }
 
 export interface ExpectedWeaponEncounterInput extends DirectTargetDamageInput {
+    /** Experimental benchmark only: apply the active direct-per-status multiplier to status ticks. */
+    diagnosticStatusTicksInheritDirectDamagePerStatusBonus?: boolean;
+    /** Experimental benchmark only: snapshot the pre-attack direct-per-status multiplier into DoT applications. */
+    diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication?: boolean;
     /** Source-backed charge time before the first attack, assuming an uncharged start. */
     initialAttackDelaySeconds?: number;
     /** Effective time between repeated trigger pulls. */
@@ -395,6 +581,8 @@ export interface ExpectedWeaponEncounterInput extends DirectTargetDamageInput {
     timedConditionalDamageStacks?: readonly TimedConditionalDamageStack[];
     /** Hard stops keep malformed profiles from running unbounded simulations. */
     maxDurationSeconds?: number;
+    /** Half-open attack window. Attacks stop at this time; queued damage resolves through its normal expiry. */
+    attackWindowSeconds?: number;
     /** Stop before any event at or after this time; used for half-open fixed windows. */
     stopAtSeconds?: number;
     maxAttacks?: number;
@@ -404,6 +592,7 @@ export interface ExpectedWeaponEncounterResult {
     attacks: number;
     /** True when the target survived after a source-defined finite attack capacity was spent. */
     attackCountLimitReached: boolean;
+    /** Probability-weighted kill time when every retained target-state branch is defeated; null if any remains. */
     timeToKillSeconds: number | null;
     evaluatedDurationSeconds: number;
     directDamageByPool: Record<TargetDamagePool, number>;
@@ -415,6 +604,7 @@ export interface ExpectedWeaponEncounterResult {
     /** Aggregate Electricity/Gas tick damage delivered to configured nearby targets. */
     electricGasCollateralDamageByPool: Record<TargetDamagePool, number>;
     electricGasCollateralEnemyCount: number;
+    /** Expected remaining pool values across live and defeated target histories. */
     remainingPools: Record<TargetDamagePool, number>;
     /** Permanent base armor remaining after Shattering Impact, before temporary Heat/Corrosive strips. */
     remainingArmorAfterBaseStrip: number;
@@ -423,17 +613,37 @@ export interface ExpectedWeaponEncounterResult {
     damagePerSecond: number;
 }
 
+type MagneticBreakSourcePool = "overguard" | "shields";
+
 interface ScheduledStatusTick {
     time: number;
     sequence: number;
-    type: StatusDamageType | "coldFreezeEnd" | "nightwatchNapalm" | "attachedAttackDamage";
+    type: StatusDamageType | "coldFreezeEnd" | "nightwatchNapalm" | "attachedAttackDamage" | "magneticBreakElectricity";
     damage: number;
+    /** Pool that received a conditional Magnetic-break proc when the pool is mixed. */
+    forcedTargetPool?: TargetDamagePool;
+    /** Magnetic break ticks apply only to pool histories containing this break event. */
+    magneticBreakSourcePool?: MagneticBreakSourcePool;
+    magneticBreakEventId?: number;
+    magneticBreakSourceTime?: number;
+    magneticBreakLastTickTime?: number;
     /** Heat stacks share one refreshable tick stream; resolve its damage when the tick lands. */
     dynamicHeat?: boolean;
     /** Expected overlapping blaze count for this Nightwatch Napalm tick. */
     napalmProjectiles?: number;
     /** Profile for a delayed direct-damage tick attached to an earlier attack. */
     attachedAttackDamageProfile?: AttachedAttackTickProfile;
+}
+
+interface EncounterPoolState {
+    pools: Record<TargetDamagePool, number>;
+    /** Absolute probability mass; dead branches are removed from this list. */
+    probability: number;
+    enemyShieldGateUntil: number;
+    /** Start time of each active Magnetic break proc stream in this history. */
+    magneticBreakProcTimes: Record<MagneticBreakSourcePool, number | null>;
+    /** Unique event identity prevents same-time break events from sharing proc ticks. */
+    magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
 }
 
 interface HeatStatusApplicationOverride {
@@ -610,13 +820,16 @@ interface HeatDotState {
 }
 
 /**
- * Deterministic expected-value encounter estimate for repeated attacks and their
- * scheduled status ticks. It preserves event order and current pool depletion,
+ * Expected-value encounter estimate for repeated attacks and scheduled status
+ * ticks. Direct-hit critical/multishot pool outcomes remain branched across
+ * attacks until a bounded state/transition limit is reached, then collapse to
+ * conditional mean pools. It preserves event order and pool depletion,
  * and can accumulate expected Viral, Corrosive, Magnetic, Cold, Puncture, and
  * Tau stacks between attacks. Tau vulnerability boosts later ordinary rolls for
  * other status types, while forced applications stay independent. Fractional
- * expected stacks are a mean-field estimate, not random rolls. Heat armor strip
- * uses its documented ramp/decay timeline; same-source Heat DoT refresh/stacking
+ * expected stacks are a mean-field estimate, not random rolls; Viral, Magnetic,
+ * and Corrosive use tracked status-presence probability for their first-stack
+ * bonus. Heat armor strip uses its documented ramp/decay timeline; same-source Heat DoT refresh/stacking
  * is one shared tick stream. Simultaneous Electricity ticks share one pulse
  * while keeping their timers. Configured Electricity/Gas ticks deplete separate
  * same-profile pools, and Gas continues after the host dies; at Gas cap, old
@@ -626,7 +839,8 @@ interface HeatDotState {
  * source probabilities and does not simulate the external source's damage or
  * armor-strip history, or later independent sources. Neighbor status/position
  * histories, attenuation, and TTK distributions are also not simulated;
- * outer-ring Gas exposure is an area-uniform expectation.
+ * outer-ring Gas exposure is an area-uniform expectation. The full joint
+ * status/defense/kill history and TTK distribution are not preserved.
  * Enemy Shield Gates reduce direct
  * Health damage for a short window; scheduled status ticks remain ungated.
  */
@@ -681,6 +895,9 @@ export function simulateExpectedWeaponEncounter(
     const maxDurationSeconds = Number.isFinite(input.maxDurationSeconds)
         ? Math.max(0, input.maxDurationSeconds ?? 0)
         : 600;
+    const attackWindowSeconds = Number.isFinite(input.attackWindowSeconds)
+        ? Math.max(0, input.attackWindowSeconds ?? 0)
+        : null;
     const stopAtSeconds = Number.isFinite(input.stopAtSeconds)
         ? Math.min(maxDurationSeconds, Math.max(0, input.stopAtSeconds ?? 0))
         : null;
@@ -708,13 +925,441 @@ export function simulateExpectedWeaponEncounter(
     const heatDotState: { current: HeatDotState | null } = { current: null };
     const heatInheritanceState: { current: HeatInheritanceState | null } = { current: null };
     let coldFreezeUntil: number | null = null;
-    let enemyShieldGateUntil = Number.NEGATIVE_INFINITY;
     let nextTickSequence = 0;
     let attackIndex = 0;
     let attacks = 0;
     let now = 0;
     let killed = allPoolsEmpty(remainingPools);
     let primaryKilledAt = killed ? 0 : null;
+    let expectedKillTimeWeightedSum = 0;
+    let poolStateDistributionExact = true;
+    const maxEncounterPoolStates = 16;
+    const maxPoolTransitionsPerEvent = 512;
+    let nextMagneticBreakEventId = 1;
+    let encounterPoolStates: EncounterPoolState[] = killed
+        ? []
+        : [{
+            pools: { ...remainingPools },
+            probability: 1,
+            enemyShieldGateUntil: Number.NEGATIVE_INFINITY,
+            magneticBreakProcTimes: { overguard: null, shields: null },
+            magneticBreakProcEventIds: { overguard: null, shields: null },
+        }];
+    const aliveProbability = () => encounterPoolStates.reduce((sum, state) => sum + state.probability, 0);
+    const updateConditionalRemainingPools = () => {
+        const alive = aliveProbability();
+        for (const pool of TARGET_POOLS) {
+            remainingPools[pool] = alive > 0
+                ? encounterPoolStates.reduce((sum, state) => sum + state.probability * state.pools[pool], 0) / alive
+                : 0;
+        }
+    };
+    const encounterPoolStateKey = (state: EncounterPoolState): string => [
+        state.pools.overguard.toPrecision(11),
+        state.pools.shields.toPrecision(11),
+        state.pools.health.toPrecision(11),
+        Number.isFinite(state.enemyShieldGateUntil)
+            ? state.enemyShieldGateUntil.toPrecision(12)
+            : String(state.enemyShieldGateUntil),
+        state.magneticBreakProcTimes.overguard?.toPrecision(12) ?? "none",
+        state.magneticBreakProcTimes.shields?.toPrecision(12) ?? "none",
+        state.magneticBreakProcEventIds.overguard ?? "none",
+        state.magneticBreakProcEventIds.shields ?? "none",
+    ].join("|");
+    const mergeEncounterPoolStates = (states: EncounterPoolState[]): EncounterPoolState[] => {
+        const merged = new Map<string, EncounterPoolState>();
+        for (const state of states) {
+            if (state.probability <= 0 || allPoolsEmpty(state.pools)) continue;
+            const key = encounterPoolStateKey(state);
+            const existing = merged.get(key);
+            if (existing) existing.probability += state.probability;
+            else merged.set(key, { ...state, pools: { ...state.pools } });
+        }
+        return [...merged.values()];
+    };
+    const collapseEncounterPoolStates = () => {
+        const collapsed = new Map<string, {
+            probability: number;
+            pools: Record<TargetDamagePool, number>;
+            enemyShieldGateUntil: number;
+            magneticBreakProcTimes: Record<MagneticBreakSourcePool, number | null>;
+            magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
+        }>();
+        for (const state of encounterPoolStates) {
+            const key = [
+                Number.isFinite(state.enemyShieldGateUntil)
+                    ? state.enemyShieldGateUntil.toPrecision(12)
+                    : String(state.enemyShieldGateUntil),
+                state.magneticBreakProcTimes.overguard?.toPrecision(12) ?? "none",
+                state.magneticBreakProcTimes.shields?.toPrecision(12) ?? "none",
+                state.magneticBreakProcEventIds.overguard ?? "none",
+                state.magneticBreakProcEventIds.shields ?? "none",
+            ].join("|");
+            const group = collapsed.get(key) ?? {
+                probability: 0,
+                pools: zeroPools(),
+                enemyShieldGateUntil: state.enemyShieldGateUntil,
+                magneticBreakProcTimes: { ...state.magneticBreakProcTimes },
+                magneticBreakProcEventIds: { ...state.magneticBreakProcEventIds },
+            };
+            group.probability += state.probability;
+            for (const pool of TARGET_POOLS) group.pools[pool] += state.pools[pool] * state.probability;
+            collapsed.set(key, group);
+        }
+        encounterPoolStates = [...collapsed.values()].map((group) => ({
+            pools: Object.fromEntries(TARGET_POOLS.map((pool) => [
+                pool,
+                group.probability > 0 ? group.pools[pool] / group.probability : 0,
+            ])) as Record<TargetDamagePool, number>,
+            probability: group.probability,
+            enemyShieldGateUntil: group.enemyShieldGateUntil,
+            magneticBreakProcTimes: group.magneticBreakProcTimes,
+            magneticBreakProcEventIds: group.magneticBreakProcEventIds,
+        }));
+        poolStateDistributionExact = false;
+        updateConditionalRemainingPools();
+    };
+    const finishEncounterPoolTransition = () => {
+        encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);
+        if (encounterPoolStates.length > maxEncounterPoolStates) collapseEncounterPoolStates();
+        updateConditionalRemainingPools();
+        killed = encounterPoolStates.length === 0;
+        if (killed && primaryKilledAt === null) primaryKilledAt = expectedKillTimeWeightedSum;
+    };
+    const magneticBreakProcTimesAfterPoolTransition = (
+        state: EncounterPoolState,
+        nextPools: Record<TargetDamagePool, number>,
+        eventTime: number,
+        procActive: boolean,
+        eventId: number,
+    ): Pick<EncounterPoolState, "magneticBreakProcTimes" | "magneticBreakProcEventIds"> => {
+        const procTimes = { ...state.magneticBreakProcTimes };
+        const procEventIds = { ...state.magneticBreakProcEventIds };
+        if (!procActive) return { magneticBreakProcTimes: procTimes, magneticBreakProcEventIds: procEventIds };
+        for (const pool of ["overguard", "shields"] as const) {
+            if (
+                state.pools[pool] > 0 && nextPools[pool] <= Number.EPSILON && procEventIds[pool] === null
+            ) {
+                procTimes[pool] = eventTime;
+                procEventIds[pool] = eventId;
+            }
+        }
+        return { magneticBreakProcTimes: procTimes, magneticBreakProcEventIds: procEventIds };
+    };
+    const applyEncounterDirectAttack = (
+        directInput: DirectTargetDamageInput,
+        eventTime: number,
+        magneticBreakProcActive: boolean,
+        magneticBreakEventId: number,
+    ): DirectTargetDamageResult => {
+        const poolsBefore = { ...remainingPools };
+        const gatedDamageMultiplierFor = (state: EncounterPoolState) => {
+            const gateActive = eventTime < state.enemyShieldGateUntil - 1e-9;
+            const gateMode = input.enemyShieldGateHitMode ?? "body";
+            return !gateActive || gateMode === "weakspot"
+                ? 1
+                : gateMode === "blockedArea"
+                    ? 0
+                    : ENEMY_SHIELD_GATE_BODY_DAMAGE_MULTIPLIER;
+        };
+        const aggregate = {
+            damageByPool: zeroPools(),
+            uncappedDamageByPool: zeroPools(),
+            poolBreakProbability: zeroPools(),
+        };
+        let activePool: DirectTargetDamageResult["activePool"] = "health";
+        let transitionApplied = false;
+        const projectileCount = finiteNonNegative(directInput.expectedProjectiles ?? 1);
+        const expectedDamageMultiplier = finiteNonNegative(directInput.expectedDamageMultiplier ?? projectileCount);
+        const hitDamageMultiplierOutcomes = directInput.hitDamageMultiplierOutcomes ?? (
+            directInput.critChance !== undefined && directInput.critMultiplier !== undefined
+                ? getHitDamageMultiplierOutcomes(
+                    directInput.critChance,
+                    directInput.critMultiplier,
+                    directInput.nonCriticalHitDamageProcs,
+                    directInput.hitLocation,
+                    directInput.critTierEnhancementChance,
+                )
+                : [{
+                    multiplier: finiteNonNegative(directInput.expectedHitDamageMultiplier ?? 1),
+                    probability: 1,
+                }]
+        );
+        const exactOutcomeSupported = hitDamageMultiplierOutcomes !== null &&
+            Math.abs(expectedDamageMultiplier - projectileCount) <= 1e-9 &&
+            !(projectileCount <= 0 && finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 0);
+        const precomputedAttackDamageMultiplierOutcomes =
+            poolStateDistributionExact && encounterPoolStates.length > 0 && exactOutcomeSupported
+            ? getAttackDamageMultiplierOutcomes(
+                projectileCount,
+                finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0),
+                hitDamageMultiplierOutcomes,
+                MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES,
+            )
+            : null;
+
+        if (
+            poolStateDistributionExact &&
+            encounterPoolStates.length > 0 &&
+            precomputedAttackDamageMultiplierOutcomes
+        ) {
+            const stateEvaluations: Array<{
+                state: EncounterPoolState;
+                result: DirectTargetDamageResult;
+                outcomes: DirectPoolDamageOutcome[];
+            }> = [];
+            let transitionCount = 0;
+            for (const state of encounterPoolStates) {
+                const result = calculateDirectDamageToInitialPools({
+                    ...directInput,
+                    includePoolDamageOutcomes: true,
+                    precomputedAttackDamageMultiplierOutcomes,
+                    health: state.pools.health,
+                    shields: state.pools.shields,
+                    overguard: state.pools.overguard,
+                });
+                const outcomes = result.poolDamageOutcomes ?? [{
+                    probability: 1,
+                    damageByPool: result.damageByPool,
+                    uncappedDamageByPool: result.uncappedDamageByPool,
+                }];
+                transitionCount += outcomes.length;
+                if (transitionCount > maxPoolTransitionsPerEvent) break;
+                stateEvaluations.push({ state, result, outcomes });
+            }
+
+            if (transitionCount <= maxPoolTransitionsPerEvent) {
+                const nextStates: EncounterPoolState[] = [];
+                for (const { state, result, outcomes } of stateEvaluations) {
+                    activePool = result.activePool;
+                    for (const outcome of outcomes) {
+                        const probability = state.probability * outcome.probability;
+                        const gateMultiplier = gatedDamageMultiplierFor(state);
+                        const applied = {
+                            ...outcome.damageByPool,
+                            health: Math.min(
+                                state.pools.health,
+                                outcome.uncappedDamageByPool.health * gateMultiplier,
+                            ),
+                        };
+                        const nextPools = {
+                            overguard: Math.max(0, state.pools.overguard - applied.overguard),
+                            shields: Math.max(0, state.pools.shields - applied.shields),
+                            health: Math.max(0, state.pools.health - applied.health),
+                        };
+                        for (const pool of TARGET_POOLS) {
+                            aggregate.damageByPool[pool] += applied[pool] * probability;
+                            aggregate.uncappedDamageByPool[pool] +=
+                                outcome.uncappedDamageByPool[pool] * probability;
+                            if (state.pools[pool] > 0 && nextPools[pool] <= Number.EPSILON) {
+                                aggregate.poolBreakProbability[pool] += probability;
+                            }
+                        }
+                        const nextShieldGateUntil = state.pools.shields > 0 &&
+                            nextPools.shields <= Number.EPSILON
+                            ? eventTime + ENEMY_SHIELD_GATE_DURATION_SECONDS
+                            : state.enemyShieldGateUntil;
+                        if (allPoolsEmpty(nextPools)) {
+                            expectedKillTimeWeightedSum += probability * eventTime;
+                        } else {
+                            nextStates.push({
+                                pools: nextPools,
+                                probability,
+                                enemyShieldGateUntil: nextShieldGateUntil,
+                                ...magneticBreakProcTimesAfterPoolTransition(
+                                    state,
+                                    nextPools,
+                                    eventTime,
+                                    magneticBreakProcActive,
+                                    magneticBreakEventId,
+                                ),
+                            });
+                        }
+                    }
+                }
+                encounterPoolStates = nextStates;
+                finishEncounterPoolTransition();
+                transitionApplied = true;
+            } else {
+                collapseEncounterPoolStates();
+            }
+        } else if (poolStateDistributionExact && encounterPoolStates.length > 0) {
+            // Preserve the bounded-state contract: if this event's full damage
+            // distribution is unsupported, collapse before applying it instead
+            // of carrying a mean hit as though it were exact.
+            collapseEncounterPoolStates();
+        }
+
+        if (!transitionApplied && !poolStateDistributionExact && encounterPoolStates.length > 0) {
+            aggregate.damageByPool = zeroPools();
+            aggregate.uncappedDamageByPool = zeroPools();
+            aggregate.poolBreakProbability = zeroPools();
+            const nextStates: EncounterPoolState[] = [];
+            for (const state of encounterPoolStates) {
+                const result = calculateDirectDamageToInitialPools({
+                    ...directInput,
+                    health: state.pools.health,
+                    shields: state.pools.shields,
+                    overguard: state.pools.overguard,
+                });
+                activePool = result.activePool;
+                const gateMultiplier = gatedDamageMultiplierFor(state);
+                const applied = {
+                    ...result.damageByPool,
+                    health: Math.min(
+                        state.pools.health,
+                        result.uncappedDamageByPool.health * gateMultiplier,
+                    ),
+                };
+                const nextPools = {
+                    overguard: Math.max(0, state.pools.overguard - applied.overguard),
+                    shields: Math.max(0, state.pools.shields - applied.shields),
+                    health: Math.max(0, state.pools.health - applied.health),
+                };
+                for (const pool of TARGET_POOLS) {
+                    aggregate.damageByPool[pool] += applied[pool] * state.probability;
+                    aggregate.uncappedDamageByPool[pool] +=
+                        result.uncappedDamageByPool[pool] * state.probability;
+                    const gatedHealthBreak = pool === "health" && state.pools.health > 0 &&
+                        result.uncappedDamageByPool.health * gateMultiplier + 1e-9 >= state.pools.health
+                        ? state.probability
+                        : 0;
+                    aggregate.poolBreakProbability[pool] += pool === "health"
+                        ? gatedHealthBreak
+                        : result.poolBreakProbability[pool] * state.probability;
+                }
+                const nextShieldGateUntil = state.pools.shields > 0 && nextPools.shields <= Number.EPSILON
+                    ? eventTime + ENEMY_SHIELD_GATE_DURATION_SECONDS
+                    : state.enemyShieldGateUntil;
+                if (allPoolsEmpty(nextPools)) {
+                    expectedKillTimeWeightedSum += state.probability * eventTime;
+                } else {
+                    nextStates.push({
+                        pools: nextPools,
+                        probability: state.probability,
+                        enemyShieldGateUntil: nextShieldGateUntil,
+                        ...magneticBreakProcTimesAfterPoolTransition(
+                            state,
+                            nextPools,
+                            eventTime,
+                            magneticBreakProcActive,
+                            magneticBreakEventId,
+                        ),
+                    });
+                }
+            }
+            encounterPoolStates = nextStates;
+            finishEncounterPoolTransition();
+        }
+
+        // With no live branches the attack cannot damage the target.
+        if (encounterPoolStates.length === 0) {
+            killed = true;
+            if (primaryKilledAt === null) primaryKilledAt = expectedKillTimeWeightedSum;
+        }
+        const totalDamage = sumPools(aggregate.damageByPool);
+        return {
+            activePool: poolsBefore.overguard > 0
+                ? "overguard"
+                : poolsBefore.shields > 0 && aggregate.uncappedDamageByPool.health > 0
+                    ? "shields-and-health"
+                    : poolsBefore.shields > 0
+                        ? "shields"
+                        : activePool,
+            damageByPool: aggregate.damageByPool,
+            uncappedDamageByPool: aggregate.uncappedDamageByPool,
+            poolBreakProbability: aggregate.poolBreakProbability,
+            totalDamage,
+        };
+    };
+    const applyEncounterStatusTick = (
+        statusType: StatusDamageType,
+        damage: number,
+        statusModifiers: Partial<DirectTargetDamageInput>,
+        forcedTargetPool: TargetDamagePool | undefined,
+        eventTime: number,
+        magneticBreakEvent?: {
+            sourcePool: MagneticBreakSourcePool;
+            eventId: number;
+            sourceTime: number;
+            lastTickTime: number;
+        },
+        magneticBreakProcActive = false,
+        magneticBreakEventId = nextMagneticBreakEventId++,
+    ) => {
+        const dealt = zeroPools();
+        const poolBreakProbability = zeroPools();
+        const tickDamage = finiteNonNegative(damage);
+        const nextStates: EncounterPoolState[] = [];
+        for (const state of encounterPoolStates) {
+            if (magneticBreakEvent) {
+                if (state.magneticBreakProcEventIds[magneticBreakEvent.sourcePool] !== magneticBreakEvent.eventId) {
+                    nextStates.push({ ...state, pools: { ...state.pools } });
+                    continue;
+                }
+            }
+            const resolvedForcedTargetPool = magneticBreakEvent?.sourcePool === "shields"
+                ? "health"
+                : magneticBreakEvent?.sourcePool === "overguard"
+                    ? state.pools.shields > 0 ? "shields" : "health"
+                    : forcedTargetPool;
+            const targetPools = resolvedForcedTargetPool
+                ? {
+                    overguard: resolvedForcedTargetPool === "overguard" ? state.pools.overguard : 0,
+                    shields: resolvedForcedTargetPool === "shields" ? state.pools.shields : 0,
+                    health: resolvedForcedTargetPool === "health" ? state.pools.health : 0,
+                }
+                : state.pools;
+            const eventDamage = calculateStatusTickToTargetPools(
+                { ...input, ...statusModifiers },
+                targetPools,
+                statusType,
+                tickDamage,
+            );
+            const nextPools = {
+                overguard: Math.max(0, state.pools.overguard - eventDamage.overguard),
+                shields: Math.max(0, state.pools.shields - eventDamage.shields),
+                health: Math.max(0, state.pools.health - eventDamage.health),
+            };
+            for (const pool of TARGET_POOLS) {
+                dealt[pool] += eventDamage[pool] * state.probability;
+                if (state.pools[pool] > 0 && nextPools[pool] <= Number.EPSILON) {
+                    poolBreakProbability[pool] += state.probability;
+                }
+            }
+            const nextShieldGateUntil = state.pools.shields > 0 && nextPools.shields <= Number.EPSILON
+                ? eventTime + ENEMY_SHIELD_GATE_DURATION_SECONDS
+                : state.enemyShieldGateUntil;
+            const magneticBreakProcState = magneticBreakProcTimesAfterPoolTransition(
+                state,
+                nextPools,
+                eventTime,
+                magneticBreakProcActive,
+                magneticBreakEventId,
+            );
+            if (
+                magneticBreakEvent &&
+                eventTime >= magneticBreakEvent.lastTickTime - 1e-9 &&
+                magneticBreakProcState.magneticBreakProcEventIds[magneticBreakEvent.sourcePool] === magneticBreakEvent.eventId
+            ) {
+                magneticBreakProcState.magneticBreakProcEventIds[magneticBreakEvent.sourcePool] = null;
+                magneticBreakProcState.magneticBreakProcTimes[magneticBreakEvent.sourcePool] = null;
+            }
+            if (allPoolsEmpty(nextPools)) {
+                expectedKillTimeWeightedSum += state.probability * eventTime;
+            } else {
+                nextStates.push({
+                    pools: nextPools,
+                    probability: state.probability,
+                    enemyShieldGateUntil: nextShieldGateUntil,
+                    ...magneticBreakProcState,
+                });
+            }
+        }
+        encounterPoolStates = nextStates;
+        finishEncounterPoolTransition();
+        return { dealt, poolBreakProbability };
+    };
     const durationMultiplier = Math.max(0, finiteNonNegative(input.statusDurationMultiplier ?? 1));
     const targetStatusDamageVulnerabilityBonus = finiteNonNegative(input.targetStatusDamageVulnerabilityBonus ?? 0);
     let targetStatusDamageVulnerabilityActiveProbability = 0;
@@ -780,6 +1425,23 @@ export function simulateExpectedWeaponEncounter(
     };
 
     const stackCount = (type: StatusDamageType): number => statusStackQueues.get(type)?.totalStacks ?? 0;
+    const magneticBreakProcActiveAtEvent = (): boolean =>
+        stackCount("magnetic") > 0 && !statusImmuneTypes.has("electricity") && durationMultiplier > 0;
+    const expectedLinearStackBonus = (
+        type: StatusDamageType,
+        firstStackBonus: number,
+        additionalStackBonus: number,
+    ): number => {
+        const queue = statusStackQueues.get(type);
+        if (!queue || queue.totalStacks <= 0) return 0;
+        // These bonuses are affine for every positive integer stack count:
+        // first + (n - 1) * additional. Using the mean stack count alone
+        // incorrectly applies the first-stack bonus when some histories have
+        // no active stack. The queue also tracks P(any stack is active), which
+        // lets us compute the exact expected bonus for this piecewise rule.
+        return Math.max(0, firstStackBonus - additionalStackBonus) * expectedStatusPresence(queue) +
+            additionalStackBonus * queue.totalStacks;
+    };
     const expectedTauStackCount = (): number =>
         Math.min(10, stackCount("tau") + (externalStatusTypeSet.has("tau") ? 1 : 0));
     const ordinaryStatusChanceMultiplier = (): number =>
@@ -1085,6 +1747,7 @@ export function simulateExpectedWeaponEncounter(
         gasCloudGroup?: GasCloudTickGroup,
         heatStatusOverride?: HeatStatusApplicationOverride,
         statusInput: ExpectedWeaponEncounterInput = input,
+        directDamagePerStatusMultiplierAtApplication = 1,
     ) => {
         for (const [type, rawApplications] of Object.entries(applicationsByType) as Array<[StatusDamageType, number]>) {
             const applications = finiteNonNegative(rawApplications);
@@ -1344,8 +2007,12 @@ export function simulateExpectedWeaponEncounter(
                 );
                 const accumulatorTickDamage = ordinaryAccumulatorTickDamage * (1 - externalHeatInheritanceProbability) +
                     inheritedAccumulatorTickDamage * externalHeatInheritanceProbability;
+                const inheritedDirectDamageMultiplier = statusInput.diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication
+                    ? finiteNonNegative(directDamagePerStatusMultiplierAtApplication)
+                    : 1;
                 const adjustedSeedTickDamage = seedTickDamage *
-                    conditionOverloadDamageMultiplier * attackDamageRampMultiplier * statusDamageMultiplier;
+                    conditionOverloadDamageMultiplier * attackDamageRampMultiplier * statusDamageMultiplier *
+                    inheritedDirectDamageMultiplier;
                 const adjustedAccumulatorTickDamage = accumulatorTickDamage * statusDamageMultiplier;
                 if ((adjustedSeedTickDamage > 0 || adjustedAccumulatorTickDamage > 0) && tickCount > 0) {
                     const previousHeatDot = heatDotState.current;
@@ -1374,12 +2041,20 @@ export function simulateExpectedWeaponEncounter(
 
     const scheduleMagneticBreakProc = (
         time: number,
-        pool: "overguard" | "shields",
+        pool: MagneticBreakSourcePool,
         statusDamageMultiplier = activeStatusDamageMultiplier(),
+        breakProbability = 1,
+        eventId: number,
     ) => {
-        if (statusImmuneTypes.has("electricity") || durationMultiplier <= 0) return;
+        if (clampProbability(breakProbability) <= 0 || statusImmuneTypes.has("electricity") || durationMultiplier <= 0) return;
         const magneticStacks = stackCount("magnetic");
         if (magneticStacks <= 0) return;
+        const eventProbability = encounterPoolStates.reduce((sum, state) => {
+            return state.magneticBreakProcEventIds[pool] === eventId
+                ? sum + state.probability
+                : sum;
+        }, 0);
+        if (eventProbability <= 0) return;
         const poolMaximum = pool === "overguard" ? maximumOverguard : maximumShields;
         const sourceMultiplier = finiteNonNegative(input.magneticBreakElectricSourceMultiplier ?? 1);
         const totalDamage = poolMaximum * MAGNETIC_BREAK_ELECTRIC_DAMAGE_PER_STACK * magneticStacks *
@@ -1395,20 +2070,26 @@ export function simulateExpectedWeaponEncounter(
         for (let tickIndex = 0; tickIndex < tickCount; tickIndex++) {
             const tickTime = time + tickIndex;
             if (tickTime > maxDurationSeconds + 1e-9) break;
-            scheduleStatusTick(tickTime, "electricity", perTickDamage);
+            heapPush(ticks, {
+                time: tickTime,
+                sequence: nextTickSequence++,
+                type: "magneticBreakElectricity",
+                damage: perTickDamage,
+                magneticBreakSourcePool: pool,
+                magneticBreakEventId: eventId,
+                magneticBreakSourceTime: time,
+                magneticBreakLastTickTime: time + tickCount - 1,
+            });
         }
-        applyExpectedStatusApplications(time, { electricity: magneticStacks });
+        applyExpectedStatusApplications(time, { electricity: magneticStacks * eventProbability });
     };
 
     const currentStatusModifiers = (time: number, timedDamageBonus = 0) => {
-        const viralStacks = stackCount("viral");
-        const magneticStacks = stackCount("magnetic");
-        const corrosiveStacks = stackCount("corrosive");
         const coldStacks = stackCount("cold");
         const punctureStacks = stackCount("puncture");
-        const viralBonus = scaleStatusStacks(viralStacks, 1, 0.25, 3.25);
-        const magneticBonus = scaleStatusStacks(magneticStacks, 1, 0.25, 3.25);
-        const corrosiveStrip = scaleStatusStacks(corrosiveStacks, 0.26, 0.06, 0.8);
+        const viralBonus = expectedLinearStackBonus("viral", 1, 0.25);
+        const magneticBonus = expectedLinearStackBonus("magnetic", 1, 0.25);
+        const corrosiveStrip = expectedLinearStackBonus("corrosive", 0.26, 0.06);
         const coldCritBonus = coldStacks >= 10
             ? 1
             : scaleStatusStacks(Math.min(coldStacks, 9), 0.1, 0.05, 0.45);
@@ -1468,11 +2149,21 @@ export function simulateExpectedWeaponEncounter(
                 input.critTierEnhancementChance,
             )
             : finiteNonNegative(input.expectedHitDamageMultiplier ?? 1);
+        const hitDamageMultiplierOutcomes = input.critChance !== undefined && input.critMultiplier !== undefined
+            ? getHitDamageMultiplierOutcomes(
+                input.critChance + punctureCritBonus,
+                input.critMultiplier + coldCritBonus,
+                input.nonCriticalHitDamageProcs,
+                input.hitLocation,
+                input.critTierEnhancementChance,
+            )
+            : null;
         return {
             armor: armorAfterBaseStrip * (1 - corrosiveStrip) * (1 - heatArmorStrip),
             viralHealthDamageBonus: finiteNonNegative(input.viralHealthDamageBonus ?? 0) + viralBonus,
             magneticDefenseDamageBonus: finiteNonNegative(input.magneticDefenseDamageBonus ?? 0) + magneticBonus,
             expectedHitDamageMultiplier: hitDamageMultiplier,
+            hitDamageMultiplierOutcomes,
             conditionOverloadDamageMultiplier,
             directDamagePerStatusMultiplier,
             directDamageStatusTypeCount,
@@ -1528,6 +2219,7 @@ export function simulateExpectedWeaponEncounter(
         attackDamageRampMultiplier = 1,
         conditionOverloadDamageMultiplier = 1,
         statusDamageMultiplier = 1,
+        directDamagePerStatusMultiplierAtApplication = 1,
     ): GasCloudTickGroup | undefined => {
         let gasCloudGroup: GasCloudTickGroup | undefined;
         for (const [type, totalDamage] of Object.entries(input.dotDamagePerAttackByType ?? {}) as Array<[StatusDamageType, number]>) {
@@ -1543,15 +2235,21 @@ export function simulateExpectedWeaponEncounter(
             const applications = finiteNonNegative(applicationsByType[type] ?? 0);
             const seedPerApplication = input.dotSeedDamagePerApplicationByType?.[type];
             const accumulatorPerApplication = input.dotAccumulatorDamagePerApplicationByType?.[type];
+            const inheritedDirectDamageMultiplier = input.diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication
+                ? finiteNonNegative(directDamagePerStatusMultiplierAtApplication)
+                : 1;
             const dotDamage = seedPerApplication !== undefined
                 ? (
-                    finiteNonNegative(seedPerApplication) * conditionOverloadDamageMultiplier +
+                    finiteNonNegative(seedPerApplication) * conditionOverloadDamageMultiplier *
+                        inheritedDirectDamageMultiplier +
                     finiteNonNegative(accumulatorPerApplication ?? 0)
                 ) * applications * attackDamageRampMultiplier * statusDamageMultiplier
                 : perApplicationDamage !== undefined
                     ? finiteNonNegative(perApplicationDamage) * applications *
-                        conditionOverloadDamageMultiplier * attackDamageRampMultiplier * statusDamageMultiplier
-                    : finiteNonNegative(totalDamage) * conditionOverloadDamageMultiplier * attackDamageRampMultiplier * statusDamageMultiplier;
+                        conditionOverloadDamageMultiplier * inheritedDirectDamageMultiplier *
+                        attackDamageRampMultiplier * statusDamageMultiplier
+                    : finiteNonNegative(totalDamage) * conditionOverloadDamageMultiplier *
+                        inheritedDirectDamageMultiplier * attackDamageRampMultiplier * statusDamageMultiplier;
             if (dotDamage <= 0) continue;
             const rule = STATUS_EFFECT_RULES[type];
             const duration = rule.durationSeconds * durationMultiplier;
@@ -1648,9 +2346,13 @@ export function simulateExpectedWeaponEncounter(
 
     while ((!killed && attacks < maxSimulatedAttacks) || ticks.length > 0) {
         while (ticks[0] && cancelledTickSequences.delete(ticks[0].sequence)) heapPop(ticks);
-        const attackTime = !killed && attacks < maxSimulatedAttacks
+        const nextScheduledAttackTime = !killed && attacks < maxSimulatedAttacks
             ? nextAttackTime(attackIndex)
             : Number.POSITIVE_INFINITY;
+        const attackTime = attackWindowSeconds !== null &&
+            nextScheduledAttackTime >= attackWindowSeconds - 1e-9
+            ? Number.POSITIVE_INFINITY
+            : nextScheduledAttackTime;
         const nextTick = ticks[0];
         const nextTickTime = nextTick?.time ?? Number.POSITIVE_INFINITY;
         const nextEventTime = Math.min(attackTime, nextTickTime);
@@ -1814,7 +2516,9 @@ export function simulateExpectedWeaponEncounter(
                 ])) as Partial<Record<DamageType, number>>;
             }
             const poolsBeforeAttack = { ...remainingPools };
-            const result = calculateDirectDamageToInitialPools({
+            const targetWasKilledBeforeAttack = killed;
+            const magneticBreakEventId = nextMagneticBreakEventId++;
+            const result = applyEncounterDirectAttack({
                 ...attackInput,
                 ...statusModifiers,
                 damageByType,
@@ -1822,25 +2526,9 @@ export function simulateExpectedWeaponEncounter(
                 health: remainingPools.health,
                 shields: remainingPools.shields,
                 overguard: remainingPools.overguard,
-            });
-            const gateActive = attackTime < enemyShieldGateUntil - 1e-9;
-            const gateMode = input.enemyShieldGateHitMode ?? "body";
-            const gatedHealthDamageMultiplier = !gateActive || gateMode === "weakspot"
-                ? 1
-                : gateMode === "blockedArea"
-                    ? 0
-                    : ENEMY_SHIELD_GATE_BODY_DAMAGE_MULTIPLIER;
-            const appliedDirectDamage = {
-                ...result.damageByPool,
-                // Apply the gate before the target-health cap so a large hit
-                // against a nearly defeated target does not become fractional.
-                health: Math.min(
-                    remainingPools.health,
-                    result.uncappedDamageByPool.health * gatedHealthDamageMultiplier,
-                ),
-            };
+            }, attackTime, magneticBreakProcActiveAtEvent(), magneticBreakEventId);
+            const appliedDirectDamage = result.damageByPool;
             addPools(directDamageByPool, appliedDirectDamage);
-            subtractPools(remainingPools, appliedDirectDamage);
             if (
                 finiteNonNegative(input.shatteringImpactBaseArmorPerHit ?? 0) > 0 &&
                 finiteNonNegative(damageByType.impact ?? 0) > 0
@@ -1856,12 +2544,23 @@ export function simulateExpectedWeaponEncounter(
                     armorLevelMultiplier,
                 );
             }
-            if (poolsBeforeAttack.overguard > 0 && remainingPools.overguard <= Number.EPSILON) {
-                scheduleMagneticBreakProc(attackTime, "overguard", statusDamageMultiplierAtAttackStart);
+            if (poolsBeforeAttack.overguard > 0 && result.poolBreakProbability.overguard > 0) {
+                scheduleMagneticBreakProc(
+                    attackTime,
+                    "overguard",
+                    statusDamageMultiplierAtAttackStart,
+                    result.poolBreakProbability.overguard,
+                    magneticBreakEventId,
+                );
             }
-            if (poolsBeforeAttack.shields > 0 && remainingPools.shields <= Number.EPSILON) {
-                enemyShieldGateUntil = attackTime + ENEMY_SHIELD_GATE_DURATION_SECONDS;
-                scheduleMagneticBreakProc(attackTime, "shields", statusDamageMultiplierAtAttackStart);
+            if (poolsBeforeAttack.shields > 0 && result.poolBreakProbability.shields > 0) {
+                scheduleMagneticBreakProc(
+                    attackTime,
+                    "shields",
+                    statusDamageMultiplierAtAttackStart,
+                    result.poolBreakProbability.shields,
+                    magneticBreakEventId,
+                );
             }
             // The triggering Hate hit activates the permanent target debuff, but
             // its own status procs retain the multiplier that was active at hit start.
@@ -1876,6 +2575,7 @@ export function simulateExpectedWeaponEncounter(
                 attackDamageMultiplier * timedDamageBracketMultiplier,
                 conditionOverloadDamageMultiplier,
                 statusDamageMultiplierAtAttackStart,
+                directDamagePerStatusMultiplier,
             );
             applyExpectedStatusApplications(
                 attackTime,
@@ -1885,6 +2585,9 @@ export function simulateExpectedWeaponEncounter(
                 conditionOverloadDamageMultiplier,
                 statusDamageMultiplierAtAttackStart,
                 gasCloudGroup,
+                undefined,
+                input,
+                directDamagePerStatusMultiplier,
             );
             scheduleNightwatchNapalmTicks(attackTime, attackExpectedProjectiles);
             for (const runtime of timedDamageStacks) {
@@ -1896,8 +2599,8 @@ export function simulateExpectedWeaponEncounter(
                 activeUniqueStatusTypes.add(uniqueStatus);
             }
             killed = isEncounterTargetDefeated(initialHealth, remainingPools);
-            if (killed && primaryKilledAt === null) {
-                primaryKilledAt = now;
+            if (killed && !targetWasKilledBeforeAttack) {
+                if (primaryKilledAt === null) primaryKilledAt = now;
                 resolveBlastDeathRadial();
             }
         } else {
@@ -1924,8 +2627,10 @@ export function simulateExpectedWeaponEncounter(
                 const napalm = input.nightwatchNapalm;
                 const projectiles = finiteNonNegative(tick.napalmProjectiles ?? 0);
                 if (!napalm || projectiles <= 0) continue;
+                const targetWasKilledBeforeNapalmTick = killed;
                 const poolsBeforeNapalmTick = { ...remainingPools };
-                const directResult = calculateDirectDamageToInitialPools({
+                const magneticBreakEventId = nextMagneticBreakEventId++;
+                const directResult = applyEncounterDirectAttack({
                     ...input,
                     ...currentStatusModifiers(now),
                     damageByType: { heat: tick.damage },
@@ -1933,35 +2638,33 @@ export function simulateExpectedWeaponEncounter(
                     expectedProjectiles: projectiles,
                     expectedDamageMultiplier: projectiles,
                     expectedHitDamageMultiplier: 1,
+                    hitDamageMultiplierOutcomes: [{ multiplier: 1, probability: 1 }],
                     critChance: 0,
                     critMultiplier: 1,
                     nonCriticalHitDamageProcs: [],
                     health: remainingPools.health,
                     shields: remainingPools.shields,
                     overguard: remainingPools.overguard,
-                });
-                const gateActive = now < enemyShieldGateUntil - 1e-9;
-                const gateMode = input.enemyShieldGateHitMode ?? "body";
-                const gatedHealthDamageMultiplier = !gateActive || gateMode === "weakspot"
-                    ? 1
-                    : gateMode === "blockedArea"
-                        ? 0
-                        : ENEMY_SHIELD_GATE_BODY_DAMAGE_MULTIPLIER;
-                const appliedNapalmDamage = {
-                    ...directResult.damageByPool,
-                    health: Math.min(
-                        remainingPools.health,
-                        directResult.uncappedDamageByPool.health * gatedHealthDamageMultiplier,
-                    ),
-                };
+                }, now, magneticBreakProcActiveAtEvent(), magneticBreakEventId);
+                const appliedNapalmDamage = directResult.damageByPool;
                 addPools(directDamageByPool, appliedNapalmDamage);
-                subtractPools(remainingPools, appliedNapalmDamage);
-                if (poolsBeforeNapalmTick.overguard > 0 && remainingPools.overguard <= Number.EPSILON) {
-                    scheduleMagneticBreakProc(now, "overguard", statusDamageMultiplierAtTickStart);
+                if (poolsBeforeNapalmTick.overguard > 0 && directResult.poolBreakProbability.overguard > 0) {
+                    scheduleMagneticBreakProc(
+                        now,
+                        "overguard",
+                        statusDamageMultiplierAtTickStart,
+                        directResult.poolBreakProbability.overguard,
+                        magneticBreakEventId,
+                    );
                 }
-                if (poolsBeforeNapalmTick.shields > 0 && remainingPools.shields <= Number.EPSILON) {
-                    enemyShieldGateUntil = now + ENEMY_SHIELD_GATE_DURATION_SECONDS;
-                    scheduleMagneticBreakProc(now, "shields", statusDamageMultiplierAtTickStart);
+                if (poolsBeforeNapalmTick.shields > 0 && directResult.poolBreakProbability.shields > 0) {
+                    scheduleMagneticBreakProc(
+                        now,
+                        "shields",
+                        statusDamageMultiplierAtTickStart,
+                        directResult.poolBreakProbability.shields,
+                        magneticBreakEventId,
+                    );
                 }
 
                 const heatProcChance = clampProbability(napalm.heatProcChancePerTick);
@@ -1989,8 +2692,8 @@ export function simulateExpectedWeaponEncounter(
                     },
                 );
                 killed = isEncounterTargetDefeated(initialHealth, remainingPools);
-                if (killed && primaryKilledAt === null) {
-                    primaryKilledAt = now;
+                if (killed && !targetWasKilledBeforeNapalmTick) {
+                    if (primaryKilledAt === null) primaryKilledAt = now;
                     resolveBlastDeathRadial();
                 }
                 expireStatusStacks(now);
@@ -2012,12 +2715,22 @@ export function simulateExpectedWeaponEncounter(
                     type,
                     finiteNonNegative(profile.damageByType[type] ?? 0) * dynamicMultiplier,
                 ])) as Partial<Record<DamageType, number>>;
+                const targetWasKilledBeforeAttachedTick = killed;
                 const cloudInput: ExpectedWeaponEncounterInput = {
                     ...input,
                     damageByType: profile.damageByType,
                     rawDamageByType: profile.rawDamageByType,
                     baseDamageTotal: profile.baseDamageTotal,
                     expectedHitDamageMultiplier: profile.expectedHitDamageMultiplier,
+                    hitDamageMultiplierOutcomes: profile.critChance !== undefined && profile.critMultiplier !== undefined
+                        ? getHitDamageMultiplierOutcomes(
+                            profile.critChance,
+                            profile.critMultiplier,
+                            profile.nonCriticalHitDamageProcs,
+                            profile.hitLocation,
+                            profile.critTierEnhancementChance,
+                        )
+                        : null,
                     critChance: profile.critChance,
                     critMultiplier: profile.critMultiplier,
                     critTierEnhancementChance: profile.critTierEnhancementChance,
@@ -2050,7 +2763,8 @@ export function simulateExpectedWeaponEncounter(
                     autoSpoolShotSequenceRule: undefined,
                 };
                 const poolsBeforeCloudTick = { ...remainingPools };
-                const directResult = calculateDirectDamageToInitialPools({
+                const magneticBreakEventId = nextMagneticBreakEventId++;
+                const directResult = applyEncounterDirectAttack({
                     ...cloudInput,
                     ...statusModifiers,
                     damageByType,
@@ -2058,6 +2772,15 @@ export function simulateExpectedWeaponEncounter(
                     expectedProjectiles: profile.expectedProjectiles,
                     expectedDamageMultiplier: profile.expectedDamageMultiplier,
                     expectedHitDamageMultiplier: profile.expectedHitDamageMultiplier,
+                    hitDamageMultiplierOutcomes: profile.critChance !== undefined && profile.critMultiplier !== undefined
+                        ? getHitDamageMultiplierOutcomes(
+                            profile.critChance,
+                            profile.critMultiplier,
+                            profile.nonCriticalHitDamageProcs,
+                            profile.hitLocation,
+                            profile.critTierEnhancementChance,
+                        )
+                        : null,
                     critChance: profile.critChance,
                     critMultiplier: profile.critMultiplier,
                     critTierEnhancementChance: profile.critTierEnhancementChance,
@@ -2067,30 +2790,27 @@ export function simulateExpectedWeaponEncounter(
                     health: remainingPools.health,
                     shields: remainingPools.shields,
                     overguard: remainingPools.overguard,
-                });
-                const gateActive = now < enemyShieldGateUntil - 1e-9;
-                const gateMode = input.enemyShieldGateHitMode ?? "body";
-                const gatedHealthDamageMultiplier = !gateActive || gateMode === "weakspot"
-                    ? 1
-                    : gateMode === "blockedArea"
-                        ? 0
-                        : ENEMY_SHIELD_GATE_BODY_DAMAGE_MULTIPLIER;
-                const appliedCloudDamage = {
-                    ...directResult.damageByPool,
-                    health: Math.min(
-                        remainingPools.health,
-                        directResult.uncappedDamageByPool.health * gatedHealthDamageMultiplier,
-                    ),
-                };
+                }, now, magneticBreakProcActiveAtEvent(), magneticBreakEventId);
+                const appliedCloudDamage = directResult.damageByPool;
                 addPools(directDamageByPool, appliedCloudDamage);
-                subtractPools(remainingPools, appliedCloudDamage);
                 if (sumPools(appliedCloudDamage) > 0) activateTargetStatusDamageVulnerability();
-                if (poolsBeforeCloudTick.overguard > 0 && remainingPools.overguard <= Number.EPSILON) {
-                    scheduleMagneticBreakProc(now, "overguard", statusDamageMultiplierAtTickStart);
+                if (poolsBeforeCloudTick.overguard > 0 && directResult.poolBreakProbability.overguard > 0) {
+                    scheduleMagneticBreakProc(
+                        now,
+                        "overguard",
+                        statusDamageMultiplierAtTickStart,
+                        directResult.poolBreakProbability.overguard,
+                        magneticBreakEventId,
+                    );
                 }
-                if (poolsBeforeCloudTick.shields > 0 && remainingPools.shields <= Number.EPSILON) {
-                    enemyShieldGateUntil = now + ENEMY_SHIELD_GATE_DURATION_SECONDS;
-                    scheduleMagneticBreakProc(now, "shields", statusDamageMultiplierAtTickStart);
+                if (poolsBeforeCloudTick.shields > 0 && directResult.poolBreakProbability.shields > 0) {
+                    scheduleMagneticBreakProc(
+                        now,
+                        "shields",
+                        statusDamageMultiplierAtTickStart,
+                        directResult.poolBreakProbability.shields,
+                        magneticBreakEventId,
+                    );
                 }
                 const cloudStatusState = expectedStatusApplicationsForCurrentPools(
                     profile.expectedProjectiles,
@@ -2108,8 +2828,8 @@ export function simulateExpectedWeaponEncounter(
                     cloudInput,
                 );
                 killed = isEncounterTargetDefeated(initialHealth, remainingPools);
-                if (killed && primaryKilledAt === null) {
-                    primaryKilledAt = now;
+                if (killed && !targetWasKilledBeforeAttachedTick) {
+                    if (primaryKilledAt === null) primaryKilledAt = now;
                     resolveBlastDeathRadial();
                 }
                 expireStatusStacks(now);
@@ -2145,9 +2865,39 @@ export function simulateExpectedWeaponEncounter(
                 }
             }
             const poolsBeforeTick = { ...remainingPools };
-            const dealt = calculateStatusTickToTargetPools({ ...input, ...currentStatusModifiers(now) }, remainingPools, tick.type, tickDamage);
+            const tickStatusModifiers = currentStatusModifiers(now);
+            // This optional branch exists only to compare a shared DoT-inheritance
+            // hypothesis offline. The application scorer leaves it unset.
+            if (input.diagnosticStatusTicksInheritDirectDamagePerStatusBonus && tick.type !== "blast") {
+                tickDamage *= finiteNonNegative(tickStatusModifiers.directDamagePerStatusMultiplier ?? 1);
+            }
+            const statusTickType: StatusDamageType = tick.type === "magneticBreakElectricity"
+                ? "electricity"
+                : tick.type as StatusDamageType;
+            const targetWasKilledBeforeStatusTick = killed;
+            const statusBreakEventId = nextMagneticBreakEventId++;
+            const tickTransition = applyEncounterStatusTick(
+                statusTickType,
+                tickDamage,
+                tickStatusModifiers,
+                tick.forcedTargetPool,
+                now,
+                tick.magneticBreakSourcePool !== undefined &&
+                    tick.magneticBreakEventId !== undefined &&
+                    tick.magneticBreakSourceTime !== undefined &&
+                    tick.magneticBreakLastTickTime !== undefined
+                    ? {
+                        sourcePool: tick.magneticBreakSourcePool,
+                        eventId: tick.magneticBreakEventId,
+                        sourceTime: tick.magneticBreakSourceTime,
+                        lastTickTime: tick.magneticBreakLastTickTime,
+                    }
+                    : undefined,
+                magneticBreakProcActiveAtEvent(),
+                statusBreakEventId,
+            );
+            const dealt = tickTransition.dealt;
             addPools(statusDamageByPool, dealt);
-            subtractPools(remainingPools, dealt);
             if ((tick.type === "electricity" || tick.type === "gas") &&
                 (electricGasCollateralTargets.length > 0 || (tick.type === "gas" && gasOuterCollateralTargets.length > 0))) {
                 // These area effects damage nearby enemies without transferring
@@ -2162,7 +2912,7 @@ export function simulateExpectedWeaponEncounter(
                     const collateralDamage = calculateStatusTickToTargetPools(
                         collateralInput,
                         targetPools,
-                        tick.type,
+                        statusTickType,
                         tickDamage,
                     );
                     addPools(electricGasCollateralDamageByPool, collateralDamage);
@@ -2188,19 +2938,30 @@ export function simulateExpectedWeaponEncounter(
                     }
                 }
             }
-            if (poolsBeforeTick.overguard > 0 && remainingPools.overguard <= Number.EPSILON) {
-                scheduleMagneticBreakProc(now, "overguard", statusDamageMultiplierAtTickStart);
+            if (poolsBeforeTick.overguard > 0 && tickTransition.poolBreakProbability.overguard > 0) {
+                scheduleMagneticBreakProc(
+                    now,
+                    "overguard",
+                    statusDamageMultiplierAtTickStart,
+                    tickTransition.poolBreakProbability.overguard,
+                    statusBreakEventId,
+                );
             }
-            if (poolsBeforeTick.shields > 0 && remainingPools.shields <= Number.EPSILON) {
-                enemyShieldGateUntil = now + ENEMY_SHIELD_GATE_DURATION_SECONDS;
-                scheduleMagneticBreakProc(now, "shields", statusDamageMultiplierAtTickStart);
+            if (poolsBeforeTick.shields > 0 && tickTransition.poolBreakProbability.shields > 0) {
+                scheduleMagneticBreakProc(
+                    now,
+                    "shields",
+                    statusDamageMultiplierAtTickStart,
+                    tickTransition.poolBreakProbability.shields,
+                    statusBreakEventId,
+                );
             }
             // Existing status ticks were seeded when their procs were applied;
             // a triggering tick only changes damage for later procs.
             if (sumPools(dealt) > 0) activateTargetStatusDamageVulnerability();
             killed = isEncounterTargetDefeated(initialHealth, remainingPools);
-            if (killed && primaryKilledAt === null) {
-                primaryKilledAt = now;
+            if (killed && !targetWasKilledBeforeStatusTick) {
+                if (primaryKilledAt === null) primaryKilledAt = now;
                 resolveBlastDeathRadial();
             }
             // Status stacks remain active for a DoT tick that lands exactly at
@@ -2215,12 +2976,18 @@ export function simulateExpectedWeaponEncounter(
         Number.isFinite(input.attackCountLimit) &&
         attacks >= maxSimulatedAttacks &&
         attackCountLimit < maxAttacks;
-    const evaluatedDurationSeconds = stopAtSeconds !== null
-        ? stopAtSeconds
-        : primaryKilledAt ?? (attackCountLimitReached ? now : maxDurationSeconds);
+    const evaluatedDurationSeconds = attackWindowSeconds !== null
+        ? attackWindowSeconds
+        : stopAtSeconds !== null
+            ? stopAtSeconds
+            : primaryKilledAt ?? (attackCountLimitReached ? now : maxDurationSeconds);
     const rateDuration = evaluatedDurationSeconds > 0
         ? evaluatedDurationSeconds
         : attacks > 0 ? attackInterval : 0;
+    const expectedRemainingPools = Object.fromEntries(TARGET_POOLS.map((pool) => [
+        pool,
+        encounterPoolStates.reduce((sum, state) => sum + state.probability * state.pools[pool], 0),
+    ])) as Record<TargetDamagePool, number>;
     return {
         attacks,
         attackCountLimitReached,
@@ -2233,7 +3000,7 @@ export function simulateExpectedWeaponEncounter(
         blastCollateralEnemyCount,
         electricGasCollateralDamageByPool,
         electricGasCollateralEnemyCount,
-        remainingPools,
+        remainingPools: expectedRemainingPools,
         remainingArmorAfterBaseStrip: armorAfterBaseStrip,
         totalDamage,
         damagePerAttack: attacks > 0 ? totalDamage / attacks : 0,
@@ -2630,24 +3397,26 @@ export function calculateStatusTickToTargetPools(
     const dealt = zeroPools();
     if (damage <= 0) return dealt;
     const magneticMultiplier = Math.max(0, 1 + finiteSigned(input.magneticDefenseDamageBonus ?? 0));
+    // Slash Bleed uses Cinematic/True damage. Other typed status damage follows
+    // the target faction modifier regardless of which defense pool is active.
+    const isSlashBleed = type === "slash";
+    const typeMultiplier = isSlashBleed
+        ? 1
+        : Math.max(0, 1 + factionDamageTypeModifier(input.faction, type));
 
     if (pools.overguard > 0) {
-        dealt.overguard = Math.min(pools.overguard, damage * magneticMultiplier);
+        dealt.overguard = Math.min(pools.overguard, damage * typeMultiplier * magneticMultiplier);
         return dealt;
     }
 
     const toxinBypassesShields = type === "toxin" && input.toxinBypassesShields !== false;
     if (pools.shields > 0 && !toxinBypassesShields) {
-        dealt.shields = Math.min(pools.shields, damage * magneticMultiplier);
+        dealt.shields = Math.min(pools.shields, damage * typeMultiplier * magneticMultiplier);
         return dealt;
     }
 
-    // Slash status uses Cinematic damage: it bypasses Armor and has no faction
-    // damage-type modifier, while still hitting the target's active pool.
-    const isSlashBleed = type === "slash";
-    const typeMultiplier = isSlashBleed
-        ? 1
-        : Math.max(0, 1 + factionDamageTypeModifier(input.faction, type));
+    // Slash status uses Cinematic damage and bypasses Armor, while still hitting
+    // the target's active pool.
     const viralMultiplier = Math.max(0, 1 + finiteSigned(input.viralHealthDamageBonus ?? 0));
     const armorMultiplier = isSlashBleed ? 1 : enemyArmorDamageMultiplier(input.armor);
     const hasArmor = Number.isFinite(input.armor) && input.armor > 0 && !isSlashBleed;

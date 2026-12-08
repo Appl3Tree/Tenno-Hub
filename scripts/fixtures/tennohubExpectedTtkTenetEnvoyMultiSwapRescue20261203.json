@@ -1,0 +1,110 @@
+{
+  "profile": {
+    "weapon": "Tenet Envoy",
+    "attack": "Rocket Explosion",
+    "faction": "Corpus",
+    "target": {
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "formaLimit": 3,
+    "arcaneOptimization": false,
+    "exilusOptimization": false
+  },
+  "previousOptimizerResult": {
+    "build": [
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Primed Cryo Rounds", "rank": 10 },
+      { "name": "Magnetic Capacity", "rank": 3 },
+      { "name": "Critical Delay", "rank": 5 },
+      { "name": "Vital Sense", "rank": 5 },
+      { "name": "Serration", "rank": 10 },
+      { "name": "Galvanized Chamber", "rank": 10 },
+      { "name": "Vile Acceleration", "rank": 5 }
+    ],
+    "ttkSeconds": 18.17434443656981,
+    "damagePerSecond": 165067.852129153,
+    "formaUsed": 1,
+    "bestLegalOneModNeighbor": null,
+    "legalOneModNeighborsChecked": 397
+  },
+  "excludedDiagnostic": {
+    "reason": "Manual four-mod score probe was not legal under the 3-Forma capacity limit and is excluded from optimizer quality claims",
+    "build": [
+      { "name": "High Voltage", "rank": 3 },
+      { "name": "Primed Cryo Rounds", "rank": 10 },
+      { "name": "Hammer Shot", "rank": 3 },
+      { "name": "Primed Bane Of Corpus", "rank": 10 },
+      { "name": "Vital Sense", "rank": 5 },
+      { "name": "Rifle Elementalist", "rank": 5 },
+      { "name": "Galvanized Chamber", "rank": 10 },
+      { "name": "Vile Acceleration", "rank": 5 }
+    ],
+    "ttkSeconds": 7.804692454026633,
+    "formaUsed": 3,
+    "capacityLegal": false
+  },
+  "boundedFourModRescue": {
+    "candidatePoolLimit": 8,
+    "exactScoredProposalLimit": 48,
+    "trigger": "At least five-second Expected TTK, at least two non-empty target pools, four or more editable slots, and one/two-mod refinement stalls",
+    "intermediateBuild": [
+      { "name": "Rime Rounds", "rank": 3 },
+      { "name": "High Voltage", "rank": 3 },
+      { "name": "Vile Acceleration", "rank": 5 },
+      { "name": "Rifle Elementalist", "rank": 5 },
+      { "name": "Primed Bane Of Corpus", "rank": 10 },
+      { "name": "Hammer Shot", "rank": 3 },
+      { "name": "Serration", "rank": 10 },
+      { "name": "Galvanized Chamber", "rank": 10 }
+    ],
+    "intermediateTtkSeconds": 7.170577045022194,
+    "finalBuild": [
+      { "name": "Stormbringer", "rank": 5 },
+      { "name": "High Voltage", "rank": 3 },
+      { "name": "Vile Acceleration", "rank": 5 },
+      { "name": "Rifle Elementalist", "rank": 5 },
+      { "name": "Primed Bane Of Corpus", "rank": 10 },
+      { "name": "Hammer Shot", "rank": 3 },
+      { "name": "Serration", "rank": 10 },
+      { "name": "Galvanized Chamber", "rank": 10 }
+    ],
+    "finalTtkSeconds": 6.170577045022194,
+    "finalDamagePerSecond": 486178.1934025281,
+    "formaUsed": 2,
+    "optimizerElapsedMs": 20726.9
+  },
+  "exactFinalOneModAudit": {
+    "passes": 2,
+    "legalNeighborsChecked": 404,
+    "bestNeighborBuild": [
+      { "name": "Stormbringer", "rank": 5 },
+      { "name": "High Voltage", "rank": 3 },
+      { "name": "Vile Acceleration", "rank": 5 },
+      { "name": "Rifle Elementalist", "rank": 5 },
+      { "name": "Primed Bane Of Corpus", "rank": 10 },
+      { "name": "Hammer Shot", "rank": 3 },
+      { "name": "Serration", "rank": 10 },
+      { "name": "Galvanized Chamber", "rank": 10 }
+    ],
+    "bestNeighborTtkSeconds": 6.170577045022194,
+    "improvement": false
+  },
+  "validation": {
+    "focusedExpectedTtkRegressionsPassed": 4,
+    "focusedExpectedTtkRegressionsTotal": 4,
+    "tenetGuardSeconds": 6.804692454026633,
+    "productionBuildModules": 994,
+    "focusedEslintPassed": true
+  },
+  "limitations": [
+    "One weapon/attack/target profile; this does not establish global or cross-class optimizer quality.",
+    "The bounded search does not prove a global optimum or test every four-mod combination.",
+    "No objective-matched native Underframe TTK replay was performed for this profile.",
+    "The recorded optimizer latency is a local Node run, not browser Worker latency."
+  ]
+}

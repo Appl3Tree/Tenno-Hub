@@ -1,0 +1,34 @@
+{
+  "seed": 20261247,
+  "assumptions": {
+    "faction": "Corpus",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300,
+    "state": "realistic",
+    "mainSlots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "arcaneOptimization": false,
+    "exilusOptimization": false,
+    "scoring": "exact finite Expected TTK for every legal one-mod add/remove/replacement from Auto Optimize's baseline"
+  },
+  "profileCount": 12,
+  "exactLegalOneModNeighbors": 3740,
+  "improvingProfiles": 0,
+  "results": [
+    { "weapon": "Braton Prime", "attack": "Normal Attack", "selection": "fixed", "eligibleCandidates": 62, "legalNeighbors": 228, "optimizerTtkSeconds": 4.241402043731458, "optimizerDps": 707313.2820393253, "forma": 3, "improvement": false, "elapsedMs": 73663.9 },
+    { "weapon": "Cedo", "attack": "Normal Attack", "selection": "fixed", "eligibleCandidates": 63, "legalNeighbors": 293, "optimizerTtkSeconds": 10.827540015892836, "optimizerDps": 277071.24569353263, "forma": 3, "improvement": false, "elapsedMs": 55388.8 },
+    { "weapon": "Laetum", "attack": "Normal Attack", "selection": "fixed", "eligibleCandidates": 65, "legalNeighbors": 347, "optimizerTtkSeconds": 4.857142857142857, "optimizerDps": 617647.0588235295, "forma": 3, "improvement": false, "elapsedMs": 49873.1 },
+    { "weapon": "Soma Prime", "attack": "Fully Spooled", "selection": "fixed", "eligibleCandidates": 63, "legalNeighbors": 420, "optimizerTtkSeconds": 6.069987803733934, "optimizerDps": 494234.930448223, "forma": 2, "improvement": false, "elapsedMs": 288871.6 },
+    { "weapon": "Broken War", "attack": "Normal Attack", "selection": "fixed", "eligibleCandidates": 59, "legalNeighbors": 274, "optimizerTtkSeconds": 39, "optimizerDps": 76923.07692307691, "forma": 3, "improvement": false, "elapsedMs": 34326.8 },
+    { "weapon": "Kuva Nukor", "attack": "Normal Attack", "selection": "fixed", "eligibleCandidates": 65, "legalNeighbors": 429, "optimizerTtkSeconds": 3.6875, "optimizerDps": 813559.3220338982, "forma": 1, "improvement": false, "elapsedMs": 71329.1 },
+    { "weapon": "Nataruk", "attack": "Perfect Shot", "selection": "fixed", "eligibleCandidates": 60, "legalNeighbors": 403, "optimizerTtkSeconds": 6.7749999999999995, "optimizerDps": 442804.4280442804, "forma": 1, "improvement": false, "elapsedMs": 39775.1 },
+    { "weapon": "Torid", "attack": "Grenade Impact", "selection": "fixed", "eligibleCandidates": 63, "legalNeighbors": 323, "optimizerTtkSeconds": 9.033333333333333, "optimizerDps": 332103.3210332103, "forma": 3, "improvement": false, "elapsedMs": 68317.1 },
+    { "weapon": "Acceltra Prime", "attack": "Rocket Explosion", "selection": "seeded", "eligibleCandidates": 63, "legalNeighbors": 290, "optimizerTtkSeconds": 4.800000000000001, "optimizerDps": 624999.9999999995, "forma": 3, "improvement": false, "elapsedMs": 41285.7 },
+    { "weapon": "Corvas Prime", "attack": "Charged Shot", "selection": "seeded", "eligibleCandidates": 36, "legalNeighbors": 173, "optimizerTtkSeconds": 5.3125, "optimizerDps": 564705.8823529412, "forma": 3, "improvement": false, "elapsedMs": 18934.2 },
+    { "weapon": "Helstrum", "attack": "Explosion", "selection": "seeded", "eligibleCandidates": 62, "legalNeighbors": 273, "optimizerTtkSeconds": 206, "optimizerDps": 14563.106796116492, "forma": 3, "improvement": false, "elapsedMs": 33526.9 },
+    { "weapon": "Gram Prime", "attack": "Heavy Slam Attack", "selection": "seeded", "eligibleCandidates": 59, "legalNeighbors": 287, "optimizerTtkSeconds": 7.258064516129031, "optimizerDps": 413333.3333333334, "forma": 3, "improvement": false, "elapsedMs": 27949.1 }
+  ]
+}

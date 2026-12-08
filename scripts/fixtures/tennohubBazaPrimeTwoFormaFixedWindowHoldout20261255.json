@@ -1,0 +1,392 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Baza Prime",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Grineer",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "initial",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 2,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "scripts/fixtures/underframeBazaPrimeAutoBuildRefresh20261201.json",
+    "requestedMods": [
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      }
+    ],
+    "mods": [
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "vazarin",
+      "",
+      "",
+      "vazarin",
+      "",
+      ""
+    ],
+    "capacity": {
+      "used": 61,
+      "limit": 60,
+      "legal": false,
+      "formaCount": 2
+    },
+    "score": {
+      "damagePerSecond": 28014.836019165297,
+      "damageInWindow": 140074.18009582648,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 120,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 135319.99123843614
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 11078.20130935607
+        },
+        "statusApplicationsByType": {
+          "impact": 8.85073170731708,
+          "puncture": 5,
+          "slash": 5.162926829268284,
+          "heat": 14.01365853658534,
+          "viral": 10
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1999853601.8074746
+        },
+        "remainingArmorAfterBaseStrip": 3000,
+        "totalDamage": 146398.19254779222,
+        "damagePerAttack": 1219.9849378982685,
+        "damagePerSecond": 29279.638509558445
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 140074.18009582648,
+        "damagePerSecond": 28014.836019165297,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 135319.99123843614
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 4754.1888573903425
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 14124.5,
+        "score": {
+          "damagePerSecond": 48063.21828409495,
+          "damageInWindow": 240316.09142047475,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 660,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 660
+  },
+  "tennoHubOptimizerBaseline": {
+    "mods": [
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Critical Delay",
+        "rank": 5
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "vazarin",
+      "",
+      "",
+      "",
+      "madurai",
+      ""
+    ],
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 2
+    },
+    "score": {
+      "damagePerSecond": 48063.21828409495,
+      "damageInWindow": 240316.09142047475,
+      "timeToKillSeconds": null,
+      "candidatesEvaluated": 660,
+      "refined": true
+    },
+    "runs": [
+      14124.5
+    ]
+  },
+  "exactLegalOneModNeighbors": 178,
+  "exactScoresComputed": 178,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 45160.587457485075,
+    "damageInWindow": 225802.93728742536,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Galvanized Aptitude",
+      "incoming": "Critical Delay"
+    }
+  },
+  "improvesBaseline": true,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 45160.587457485075,
+      "damageInWindow": 225802.93728742536,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Critical Delay"
+      }
+    },
+    {
+      "damagePerSecond": 43623.27568407941,
+      "damageInWindow": 218116.37842039706,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Point Strike"
+      }
+    },
+    {
+      "damagePerSecond": 38269.723533545446,
+      "damageInWindow": 191348.61766772723,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Vigilante Armaments"
+      }
+    },
+    {
+      "damagePerSecond": 34688.019187945705,
+      "damageInWindow": 173440.09593972852,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Bane Of Grineer"
+      }
+    },
+    {
+      "damagePerSecond": 34607.76211638494,
+      "damageInWindow": 173038.8105819247,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Hammer Shot"
+      }
+    },
+    {
+      "damagePerSecond": 31574.148684883246,
+      "damageInWindow": 157870.74342441623,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Magnetic Capacity"
+      }
+    },
+    {
+      "damagePerSecond": 31538.692748162786,
+      "damageInWindow": 157693.46374081392,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Wildfire"
+      }
+    },
+    {
+      "damagePerSecond": 31043.220893441467,
+      "damageInWindow": 155216.10446720733,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Rime Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 30364.64855421229,
+      "damageInWindow": 151823.24277106146,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Piercing Hit"
+      }
+    },
+    {
+      "damagePerSecond": 29249.87156704987,
+      "damageInWindow": 146249.35783524936,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Radiated Reload"
+      }
+    }
+  ]
+}

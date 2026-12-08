@@ -1,0 +1,54 @@
+{
+  "weaponName": "Braton Prime",
+  "attackName": "Normal Attack",
+  "readoutOnly": true,
+  "captureContext": "Underframe Default Auto Build on the same private scratch page and target on 2026-12-01. The result was re-scored with a fresh Luck Averaged call after Auto Build, so it does not reuse the prior candidate's cached result.",
+  "underframeObservedCapacityAfterAutoPolarize": "1 / 60; Forma Count 3",
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "targetMode": "Single Target",
+    "firingMode": "Normal Attack",
+    "simulationSeconds": 5,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "luckAveraged": {
+      "dps": 30025,
+      "rawAverageDamagePerShot": 1253,
+      "dotAverageDamagePerShot": 384
+    },
+    "notes": [
+      "Underframe Default Auto Build replaced Heavy Caliber R10 with Serration R10; the other seven mods and ranks matched the Tenno-Hub list.",
+      "Luck Averaged was recalculated after Auto Build. Its Auto Build settings were not independently inspected in this replay.",
+      "The capacity display and Forma Count differ from the Tenno-Hub candidate by 1 displayed capacity point, while both report three Forma; built-in polarity and equal-spend legality are not reconciled.",
+      "This stochastic native score is not the same objective or event model as Tenno-Hub's deterministic strict five-second window.",
+      "The private scratch build was not shared."
+    ]
+  },
+  "tennoHubReplayedScore": {
+    "objective": "Deterministic strict [0,5s) fixed-window score under the same Grineer / 2B Health / 3,000 Armor target, Realistic state; no external statuses",
+    "damagePerSecond": 30707.940468114255,
+    "damageInWindow": 153539.70234057127,
+    "attacks": 92,
+    "capacity": { "legal": true, "used": 59, "limit": 60, "formaCount": 3 }
+  },
+  "underframeMods": [
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Rime Rounds", "rank": 3 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Serration", "rank": 10 },
+    { "name": "Magnetic Capacity", "rank": 3 },
+    { "name": "Primed Bane of Grineer", "rank": 10 },
+    { "name": "Split Chamber", "rank": 5 },
+    { "name": "Vile Acceleration", "rank": 5 }
+  ]
+}

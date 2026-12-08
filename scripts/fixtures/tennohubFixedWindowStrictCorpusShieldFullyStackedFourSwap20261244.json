@@ -1,0 +1,1662 @@
+{
+  "seed": 20261244,
+  "randomGenerator": "Mulberry32; fixture seeds are base seed plus Math.imul(index + 1, 0x9e3779b9), uint32",
+  "sampleMethod": "Sample raw outgoing-4-mod × incoming-full-catalog-4-mod tuples without replacement; reject unsupported, duplicate, or illegal builds, then exact-score accepted builds",
+  "swapSize": 4,
+  "samplesPerFixture": 256,
+  "assumptions": {
+    "seed": 20261244,
+    "randomGenerator": "Mulberry32; one uniform candidate selected per listed stratum, in listed order",
+    "faction": "Corpus",
+    "target": {
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 0,
+      "armor": 300
+    },
+    "state": "fullyStacked",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "mainSlots": 8,
+    "catalyst": true,
+    "masteryRank": 30,
+    "formaLimit": 3,
+    "exilusOptimization": false,
+    "arcaneOptimization": false,
+    "neighborAudit": "sample exact legal 4-out/4-in replacements without replacement from eligible raw tuples",
+    "optimizerRunsPerFixture": 1,
+    "distance": "Attack-specific falloff distance is set only for the Mausolon (Archwing) fixture (250m, within its Wiki-listed 300m maximum).",
+    "conditionalState": {
+      "mode": "fullyStacked",
+      "externalStacks": null
+    },
+    "moves": "replace exactly 4 installed mods with 4 distinct eligible full-catalog mods at maximum rank; reassign slots and allow up to three Forma",
+    "score": "fire attacks in [0,5s), count only direct, status, and attached-damage events resolved before 5s, clip overkill, and divide applied damage by five seconds"
+  },
+  "fixtureCount": 12,
+  "fixtures": [
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "Incarnon secondary",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "Incarnon explosive",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "explosive primary",
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "Archgun",
+      "weapon": "Mausolon (Archwing)",
+      "attack": "Auto",
+      "selection": "seeded",
+      "attackDistanceMeters": 250
+    },
+    {
+      "category": "companion weapon",
+      "weapon": "Verglas Prime",
+      "attack": "Normal Attack",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    }
+  ],
+  "targetProfile": {
+    "faction": "Corpus",
+    "health": 2000000000,
+    "shields": 500000,
+    "overguard": 0,
+    "armor": 300
+  },
+  "totalRawProposalsExamined": 8553,
+  "totalSampledLegalMoves": 3072,
+  "totalImprovementsFound": 0,
+  "results": [
+    {
+      "category": "rifle",
+      "selection": "fixed",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "swapSize": 4,
+      "selectionSeed": 2674697013,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 58,
+      "optimizerBuild": [
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 60,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 614109.2750273703,
+      "optimizerDamageInWindow": 3070546.3751368513,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Aptitude",
+            "rank": 10
+          },
+          {
+            "name": "Primed Bane Of Corpus",
+            "rank": 10
+          }
+        ],
+        "damagePerSecond": 614109.2750273703,
+        "damageInWindow": 3070546.3751368513,
+        "capacity": {
+          "used": 60,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 881,
+      "optimizerElapsedMs": 17213.6,
+      "rawProposalUniverse": 29698900,
+      "rawProposalsExamined": 1304,
+      "rawProposalCoveragePercent": 0.004,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 19.632,
+      "scoringElapsedMs": 1181.3,
+      "improvementsFound": 0,
+      "bestSampledDps": 173082.77246467082,
+      "bestSampledDamageInWindow": 865413.8623233541,
+      "bestSampledRemovedMods": [
+        "Rifle Elementalist",
+        "Vile Acceleration",
+        "Galvanized Chamber",
+        "Primed Bane Of Corpus"
+      ],
+      "bestSampledAddedMods": [
+        "Hammer Shot",
+        "Split Chamber",
+        "Spring-Loaded Chamber",
+        "Wildfire"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "hybrid shotgun",
+      "selection": "fixed",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "swapSize": 4,
+      "selectionSeed": 1034165486,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 55,
+      "optimizerBuild": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Motus Setup",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 57,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 420357.70270742837,
+      "optimizerDamageInWindow": 2101788.513537142,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Accelerated Blast",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Hell",
+            "rank": 10
+          },
+          {
+            "name": "Primed Chilling Grasp",
+            "rank": 10
+          },
+          {
+            "name": "Toxic Barrage",
+            "rank": 3
+          },
+          {
+            "name": "Primed Ravage",
+            "rank": 10
+          },
+          {
+            "name": "Magnetic Strafe",
+            "rank": 3
+          },
+          {
+            "name": "Motus Setup",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Savvy",
+            "rank": 10
+          }
+        ],
+        "damagePerSecond": 420357.70270742837,
+        "damageInWindow": 2101788.513537142,
+        "capacity": {
+          "used": 57,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 1211,
+      "optimizerElapsedMs": 14121.6,
+      "rawProposalUniverse": 23873850,
+      "rawProposalsExamined": 534,
+      "rawProposalCoveragePercent": 0.002,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 47.94,
+      "scoringElapsedMs": 656.2,
+      "improvementsFound": 0,
+      "bestSampledDps": 194505.64832236737,
+      "bestSampledDamageInWindow": 972528.2416118368,
+      "bestSampledRemovedMods": [
+        "Accelerated Blast",
+        "Toxic Barrage",
+        "Primed Ravage",
+        "Motus Setup"
+      ],
+      "bestSampledAddedMods": [
+        "Charged Shell",
+        "Hunter Munitions",
+        "Point Blank",
+        "Repeater Clip"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon secondary",
+      "selection": "fixed",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "swapSize": 4,
+      "selectionSeed": 3688601255,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 61,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 56,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 389950.9297000045,
+      "optimizerDamageInWindow": 1949754.6485000227,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Galvanized Diffusion",
+            "rank": 10
+          },
+          {
+            "name": "Frostbite",
+            "rank": 3
+          },
+          {
+            "name": "Pistol Pestilence",
+            "rank": 3
+          },
+          {
+            "name": "Primed Expel Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Pistol Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Lethal Torrent",
+            "rank": 5
+          },
+          {
+            "name": "Magnetic Might",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Shot",
+            "rank": 10
+          }
+        ],
+        "damagePerSecond": 389950.9297000045,
+        "damageInWindow": 1949754.6485000227,
+        "capacity": {
+          "used": 56,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 1569,
+      "optimizerElapsedMs": 12797.2,
+      "rawProposalUniverse": 36529850,
+      "rawProposalsExamined": 636,
+      "rawProposalCoveragePercent": 0.002,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 40.252,
+      "scoringElapsedMs": 389,
+      "improvementsFound": 0,
+      "bestSampledDps": 125361.14809957144,
+      "bestSampledDamageInWindow": 626805.7404978572,
+      "bestSampledRemovedMods": [
+        "Frostbite",
+        "Pistol Pestilence",
+        "Primed Expel Corpus",
+        "Pistol Elementalist"
+      ],
+      "bestSampledAddedMods": [
+        "Anemic Agility",
+        "Deep Freeze",
+        "Jolt",
+        "Semi-Pistol Cannonade"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "spooling rifle",
+      "selection": "fixed",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "swapSize": 4,
+      "selectionSeed": 2048069728,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "Bladed Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Hata-Satya",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 57,
+        "limit": 60,
+        "formaUsed": 2,
+        "legal": true
+      },
+      "optimizerDps": 754695.0432827071,
+      "optimizerDamageInWindow": 3773475.2164135356,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Bladed Rounds",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Aptitude",
+            "rank": 10
+          },
+          {
+            "name": "Hata-Satya",
+            "rank": 5
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          }
+        ],
+        "damagePerSecond": 754695.0432827071,
+        "damageInWindow": 3773475.2164135356,
+        "capacity": {
+          "used": 57,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 2
+        }
+      },
+      "optimizerCandidatesEvaluated": 772,
+      "optimizerElapsedMs": 15018.9,
+      "rawProposalUniverse": 31858820,
+      "rawProposalsExamined": 570,
+      "rawProposalCoveragePercent": 0.002,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 44.912,
+      "scoringElapsedMs": 1772,
+      "improvementsFound": 0,
+      "bestSampledDps": 293934.5344150412,
+      "bestSampledDamageInWindow": 1469672.672075206,
+      "bestSampledRemovedMods": [
+        "Bladed Rounds",
+        "Malignant Force",
+        "Vile Acceleration",
+        "Hata-Satya"
+      ],
+      "bestSampledAddedMods": [
+        "Infected Clip",
+        "Proton Jet",
+        "Spring-Loaded Chamber",
+        "Stormbringer"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "melee",
+      "selection": "fixed",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "swapSize": 4,
+      "selectionSeed": 407538201,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 53,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Proton Snap",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Berserker Fury",
+          "rank": 5
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 60,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 70705.69664556553,
+      "optimizerDamageInWindow": 353528.4832278277,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Galvanized Steel",
+            "rank": 10
+          },
+          {
+            "name": "Primed Pressure Point",
+            "rank": 10
+          },
+          {
+            "name": "Proton Snap",
+            "rank": 3
+          },
+          {
+            "name": "Volcanic Edge",
+            "rank": 3
+          },
+          {
+            "name": "Magnetic Rush",
+            "rank": 3
+          },
+          {
+            "name": "Primed Smite Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Condition Overload",
+            "rank": 5
+          },
+          {
+            "name": "Berserker Fury",
+            "rank": 5
+          }
+        ],
+        "damagePerSecond": 70705.69664556553,
+        "damageInWindow": 353528.4832278277,
+        "capacity": {
+          "used": 60,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 635,
+      "optimizerElapsedMs": 13357.8,
+      "rawProposalUniverse": 20497750,
+      "rawProposalsExamined": 544,
+      "rawProposalCoveragePercent": 0.003,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 47.059,
+      "scoringElapsedMs": 268.9,
+      "improvementsFound": 0,
+      "bestSampledDps": 24051.917878211138,
+      "bestSampledDamageInWindow": 120259.58939105569,
+      "bestSampledRemovedMods": [
+        "Primed Pressure Point",
+        "Proton Snap",
+        "Volcanic Edge",
+        "Magnetic Rush"
+      ],
+      "bestSampledAddedMods": [
+        "Galvanized Elementalist",
+        "Shattering Impact",
+        "Shocking Touch",
+        "Vicious Frost"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "beam secondary",
+      "selection": "fixed",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "swapSize": 4,
+      "selectionSeed": 3061973970,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 61,
+      "optimizerBuild": [
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 78,
+        "limit": 80,
+        "formaUsed": 1,
+        "legal": true
+      },
+      "optimizerDps": 1211178.9106559923,
+      "optimizerDamageInWindow": 6055894.553279961,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Pistol Pestilence",
+            "rank": 3
+          },
+          {
+            "name": "Frostbite",
+            "rank": 3
+          },
+          {
+            "name": "Primed Convulsion",
+            "rank": 10
+          },
+          {
+            "name": "Pistol Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Magnetic Might",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Diffusion",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Shot",
+            "rank": 10
+          },
+          {
+            "name": "Primed Expel Corpus",
+            "rank": 10
+          }
+        ],
+        "damagePerSecond": 1211178.9106559923,
+        "damageInWindow": 6055894.553279961,
+        "capacity": {
+          "used": 78,
+          "limit": 80,
+          "legal": true,
+          "formaUsed": 1
+        }
+      },
+      "optimizerCandidatesEvaluated": 768,
+      "optimizerElapsedMs": 12804.4,
+      "rawProposalUniverse": 36529850,
+      "rawProposalsExamined": 582,
+      "rawProposalCoveragePercent": 0.002,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 43.986,
+      "scoringElapsedMs": 652.4,
+      "improvementsFound": 0,
+      "bestSampledDps": 157479.850234359,
+      "bestSampledDamageInWindow": 787399.2511717951,
+      "bestSampledRemovedMods": [
+        "Pistol Pestilence",
+        "Frostbite",
+        "Primed Convulsion",
+        "Pistol Elementalist"
+      ],
+      "bestSampledAddedMods": [
+        "Jolt",
+        "Primed Pistol Gambit",
+        "Primed Target Cracker",
+        "Targeting Subsystem"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "bow",
+      "selection": "fixed",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "swapSize": 4,
+      "selectionSeed": 1421442443,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 101,
+      "eligibleFullPoolCandidates": 56,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Bladed Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Spectral Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Proton Jet",
+          "rank": 3
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 55,
+        "limit": 60,
+        "formaUsed": 2,
+        "legal": true
+      },
+      "optimizerDps": 1336322.4892047502,
+      "optimizerDamageInWindow": 6681612.446023751,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Bladed Rounds",
+            "rank": 5
+          },
+          {
+            "name": "Spectral Serration",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Aptitude",
+            "rank": 10
+          },
+          {
+            "name": "Proton Jet",
+            "rank": 3
+          }
+        ],
+        "damagePerSecond": 1336322.4892047502,
+        "damageInWindow": 6681612.446023751,
+        "capacity": {
+          "used": 55,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 2
+        }
+      },
+      "optimizerCandidatesEvaluated": 732,
+      "optimizerElapsedMs": 12644.6,
+      "rawProposalUniverse": 25710300,
+      "rawProposalsExamined": 621,
+      "rawProposalCoveragePercent": 0.002,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 41.224,
+      "scoringElapsedMs": 228.2,
+      "improvementsFound": 0,
+      "bestSampledDps": 373267.5609945136,
+      "bestSampledDamageInWindow": 1866337.804972568,
+      "bestSampledRemovedMods": [
+        "Bladed Rounds",
+        "Vital Sense",
+        "Galvanized Aptitude",
+        "Proton Jet"
+      ],
+      "bestSampledAddedMods": [
+        "Critical Delay",
+        "Heavy Caliber",
+        "Rifle Aptitude",
+        "Speed Trigger"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon explosive",
+      "selection": "fixed",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "swapSize": 4,
+      "selectionSeed": 4075878212,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Spectral Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Bane Of Corpus",
+          "rank": 5
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 58,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 112015.22792747218,
+      "optimizerDamageInWindow": 560076.1396373609,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Stormbringer",
+            "rank": 5
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Spring-Loaded Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Spectral Serration",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Bane Of Corpus",
+            "rank": 5
+          }
+        ],
+        "damagePerSecond": 112015.22792747218,
+        "damageInWindow": 560076.1396373609,
+        "capacity": {
+          "used": 58,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 771,
+      "optimizerElapsedMs": 18450.7,
+      "rawProposalUniverse": 15929410,
+      "rawProposalsExamined": 557,
+      "rawProposalCoveragePercent": 0.003,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 45.961,
+      "scoringElapsedMs": 608.3,
+      "improvementsFound": 0,
+      "bestSampledDps": 39624.25668905359,
+      "bestSampledDamageInWindow": 198121.28344526794,
+      "bestSampledRemovedMods": [
+        "Primed Cryo Rounds",
+        "Thermite Rounds",
+        "Spectral Serration",
+        "Bane Of Corpus"
+      ],
+      "bestSampledAddedMods": [
+        "Galvanized Aptitude",
+        "Hunter Munitions",
+        "Magnetic Capacity",
+        "Vigilante Armaments"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "explosive primary",
+      "selection": "seeded",
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "swapSize": 4,
+      "selectionSeed": 2435346685,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "Proton Jet",
+          "rank": 3
+        },
+        {
+          "name": "Spectral Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Bladed Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 60,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 964106.405916715,
+      "optimizerDamageInWindow": 4820532.029583575,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Proton Jet",
+            "rank": 3
+          },
+          {
+            "name": "Spectral Serration",
+            "rank": 10
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Bladed Rounds",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Primed Bane Of Corpus",
+            "rank": 10
+          }
+        ],
+        "damagePerSecond": 964106.405916715,
+        "damageInWindow": 4820532.029583575,
+        "capacity": {
+          "used": 60,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 638,
+      "optimizerElapsedMs": 13416.5,
+      "rawProposalUniverse": 31858820,
+      "rawProposalsExamined": 657,
+      "rawProposalCoveragePercent": 0.002,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 38.965,
+      "scoringElapsedMs": 796.5,
+      "improvementsFound": 0,
+      "bestSampledDps": 271959.89022647904,
+      "bestSampledDamageInWindow": 1359799.451132395,
+      "bestSampledRemovedMods": [
+        "Proton Jet",
+        "Primed Cryo Rounds",
+        "Malignant Force",
+        "Vital Sense"
+      ],
+      "bestSampledAddedMods": [
+        "Continuous Misery",
+        "Infected Clip",
+        "Rime Rounds",
+        "Vile Acceleration"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "Archgun",
+      "selection": "seeded",
+      "weapon": "Mausolon (Archwing)",
+      "attack": "Auto",
+      "swapSize": 4,
+      "selectionSeed": 794815158,
+      "targetDistanceMeters": 250,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 38,
+      "eligibleFullPoolCandidates": 31,
+      "optimizerBuild": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Hypothermic Shell",
+          "rank": 3
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Archgun Ace",
+          "rank": 5
+        },
+        {
+          "name": "Hollowed Bullets",
+          "rank": 3
+        },
+        {
+          "name": "Critical Focus",
+          "rank": 5
+        },
+        {
+          "name": "Magnetized Cycle",
+          "rank": 3
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 60,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 716951.4405037222,
+      "optimizerDamageInWindow": 3584757.2025186107,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Primed Deadly Efficiency",
+            "rank": 10
+          },
+          {
+            "name": "Hypothermic Shell",
+            "rank": 3
+          },
+          {
+            "name": "Primed Venomous Clip",
+            "rank": 10
+          },
+          {
+            "name": "Archgun Ace",
+            "rank": 5
+          },
+          {
+            "name": "Hollowed Bullets",
+            "rank": 3
+          },
+          {
+            "name": "Critical Focus",
+            "rank": 5
+          },
+          {
+            "name": "Magnetized Cycle",
+            "rank": 3
+          },
+          {
+            "name": "Primed Dual Rounds",
+            "rank": 10
+          }
+        ],
+        "damagePerSecond": 716951.4405037222,
+        "damageInWindow": 3584757.2025186107,
+        "capacity": {
+          "used": 60,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 592,
+      "optimizerElapsedMs": 15148.7,
+      "rawProposalUniverse": 2202550,
+      "rawProposalsExamined": 1088,
+      "rawProposalCoveragePercent": 0.049,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 23.529,
+      "scoringElapsedMs": 1041.1,
+      "improvementsFound": 0,
+      "bestSampledDps": 387832.0458355895,
+      "bestSampledDamageInWindow": 1939160.2291779476,
+      "bestSampledRemovedMods": [
+        "Primed Deadly Efficiency",
+        "Primed Venomous Clip",
+        "Archgun Ace",
+        "Hollowed Bullets"
+      ],
+      "bestSampledAddedMods": [
+        "Containment Breach",
+        "Deadly Efficiency",
+        "Rubedo-Lined Barrel",
+        "Venomous Clip"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "companion weapon",
+      "selection": "seeded",
+      "weapon": "Verglas Prime",
+      "attack": "Normal Attack",
+      "swapSize": 4,
+      "selectionSeed": 3449250927,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 58,
+      "optimizerBuild": [
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Bladed Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Spectral Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 60,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 562895.2090813026,
+      "optimizerDamageInWindow": 2814476.045406513,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Bladed Rounds",
+            "rank": 5
+          },
+          {
+            "name": "Primed Bane Of Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          },
+          {
+            "name": "Spectral Serration",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          }
+        ],
+        "damagePerSecond": 562895.2090813026,
+        "damageInWindow": 2814476.045406513,
+        "capacity": {
+          "used": 60,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 1352,
+      "optimizerElapsedMs": 14479.4,
+      "rawProposalUniverse": 29698900,
+      "rawProposalsExamined": 817,
+      "rawProposalCoveragePercent": 0.003,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 31.334,
+      "scoringElapsedMs": 721.4,
+      "improvementsFound": 0,
+      "bestSampledDps": 131705.88303500207,
+      "bestSampledDamageInWindow": 658529.4151750103,
+      "bestSampledRemovedMods": [
+        "Vile Acceleration",
+        "Malignant Force",
+        "Bladed Rounds",
+        "Primed Bane Of Corpus"
+      ],
+      "bestSampledAddedMods": [
+        "Critical Delay",
+        "Radiated Reload",
+        "Speed Trigger",
+        "Vigilante Armaments"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "heavy melee",
+      "selection": "seeded",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "swapSize": 4,
+      "selectionSeed": 1808719400,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "fullyStacked",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 53,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Proton Snap",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "North Wind",
+          "rank": 5
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Berserker Fury",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 60,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 1782937.8354102727,
+      "optimizerDamageInWindow": 8914689.177051364,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Galvanized Steel",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Reflex",
+            "rank": 10
+          },
+          {
+            "name": "Proton Snap",
+            "rank": 3
+          },
+          {
+            "name": "Primed Fever Strike",
+            "rank": 10
+          },
+          {
+            "name": "North Wind",
+            "rank": 5
+          },
+          {
+            "name": "Primed Pressure Point",
+            "rank": 10
+          },
+          {
+            "name": "Berserker Fury",
+            "rank": 5
+          },
+          {
+            "name": "Seismic Wave",
+            "rank": 3
+          }
+        ],
+        "damagePerSecond": 1782937.8354102727,
+        "damageInWindow": 8914689.177051364,
+        "capacity": {
+          "used": 60,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 467,
+      "optimizerElapsedMs": 10511.4,
+      "rawProposalUniverse": 20497750,
+      "rawProposalsExamined": 643,
+      "rawProposalCoveragePercent": 0.003,
+      "requestedSample": 256,
+      "sampledLegalMoves": 256,
+      "legalAcceptanceRatePercent": 39.813,
+      "scoringElapsedMs": 188.1,
+      "improvementsFound": 0,
+      "bestSampledDps": 674250.8696786969,
+      "bestSampledDamageInWindow": 3371254.3483934845,
+      "bestSampledRemovedMods": [
+        "Proton Snap",
+        "Primed Fever Strike",
+        "North Wind",
+        "Primed Pressure Point"
+      ],
+      "bestSampledAddedMods": [
+        "Gladiator Might",
+        "Killing Blow",
+        "Shocking Touch",
+        "Smite Corpus"
+      ],
+      "topImprovements": []
+    }
+  ]
+}

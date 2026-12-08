@@ -1,0 +1,89 @@
+{
+  "capturedAt": "2026-12-02",
+  "scope": "Shared accuracy-effect boundary and full-pool optimizer replay; no weapon-specific accuracy formula was added.",
+  "inventory": {
+    "weaponProfiles": 699,
+    "firearmProfiles": 381,
+    "profilesWithRawAccuracyValue": 396,
+    "profilesWithCompatibleAccuracyMods": 400,
+    "firearmProfilesWithCompatibleAccuracyMods": 381,
+    "distinctAccuracyChangingMods": [
+      "Guided Ordnance",
+      "Heavy Caliber",
+      "Magnum Force",
+      "Narrow Barrel",
+      "Resolute Focus",
+      "Split Flights",
+      "Tainted Shell",
+      "Targeting Subsystem",
+      "Vicious Spread"
+    ],
+    "profilesWithSourcedPelletSpreadCone": 1,
+    "sourcedPelletAttackRows": 1
+  },
+  "modelChange": {
+    "behavior": "Static or conditional Accuracy effects now display an unscored spread/hit-probability limitation. Auto Optimize skips a mod when the effect is present, because no shared attack-specific spread/target-overlap model is available.",
+    "wikiSource": "https://wiki.warframe.com/w/Accuracy",
+    "boundary": "Manually equipped accuracy-changing mods still have any separately modeled stats included in the manual score; their Accuracy contribution is not included. The optimizer exclusion prevents selecting the mod on that incomplete score."
+  },
+  "bazaPrime": {
+    "profile": "Baza Prime / Normal Attack / Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard / initial state / eight slots / no Arcanes",
+    "twoForma": {
+      "mods": [
+        { "name": "Serration", "rank": 10 },
+        { "name": "Vital Sense", "rank": 5 },
+        { "name": "Primed Cryo Rounds", "rank": 10 },
+        { "name": "Malignant Force", "rank": 3 },
+        { "name": "Thermite Rounds", "rank": 3 },
+        { "name": "Critical Delay", "rank": 5 },
+        { "name": "Split Chamber", "rank": 5 },
+        { "name": "Vile Acceleration", "rank": 5 }
+      ],
+      "formaCount": 2,
+      "capacityUsed": 60,
+      "capacityLimit": 60,
+      "strictFiveSecondWindowDps": 48063.21828409495,
+      "optimizerDurationMs": 12043.8,
+      "candidatesEvaluated": 630,
+      "comparedWithPriorTwoFormaResult": "unchanged"
+    },
+    "threeForma": {
+      "mods": [
+        { "name": "Vital Sense", "rank": 5 },
+        { "name": "Serration", "rank": 10 },
+        { "name": "Primed Cryo Rounds", "rank": 10 },
+        { "name": "Malignant Force", "rank": 3 },
+        { "name": "Hellfire", "rank": 5 },
+        { "name": "Critical Delay", "rank": 5 },
+        { "name": "Split Chamber", "rank": 5 },
+        { "name": "Vile Acceleration", "rank": 5 }
+      ],
+      "formaCount": 3,
+      "capacityUsed": 59,
+      "capacityLimit": 60,
+      "strictFiveSecondWindowDps": 48559.838315233486,
+      "optimizerDurationMs": 12663.2,
+      "candidatesEvaluated": 645,
+      "matchesPreviouslyCapturedUnderframeAutoBuildModList": true,
+      "previouslyCapturedNativeFiveSecondLuckAveragedDps": 65810,
+      "nativeReadoutSourceFixture": "scripts/fixtures/underframeBazaPrimeNativeBuildChoiceReplay20261202.json",
+      "nativeReadoutWasRepeatedAfterThisCodeChange": false
+    },
+    "remainingLimitations": [
+      "The two-Forma Tenno-Hub winner still differs from the fresh Underframe Auto Build by Hellfire R5 versus Thermite Rounds R3; the native replay scored the Auto Build at 65,810 and the two-Forma candidate at 63,427.",
+      "The exact Underframe versus Tenno-Hub Forma/capacity accounting remains unresolved; do not interpret the three-Forma list match as an equal-budget comparison.",
+      "Tenno-Hub's deterministic fixed-window score and Underframe's Luck Averaged DPS are different objectives and are not directly comparable.",
+      "The Accuracy contribution is not modeled for manual scores; no positive-accuracy hit bonus or negative-accuracy penalty is applied."
+    ]
+  },
+  "validation": {
+    "focusedAccuracyAndOwnedRankTests": "4 passed",
+    "exhaustiveExpectedTtkOracle": "passed",
+    "exhaustiveFiveSlotBurstOracle": "passed after filtering unmodeled-accuracy mods from its brute-force candidate set",
+    "fullSuiteAfterChange": "not run",
+    "productionBuildAfterChange": "passed; 994 modules",
+    "focusedEslintAfterChange": "passed for modEffectUtils.ts, damageCalc.test.ts, and buildOptimizer.test.ts",
+    "fixtureJsonAndGitDiffCheck": "passed",
+    "inAppBrowserVisualReviewAfterChange": "attempted on Vite 5173 via localhost, 127.0.0.1, and 10.0.0.40; all navigations timed out. The Vite process was stopped. Port 80 remains a stale bundle."
+  }
+}

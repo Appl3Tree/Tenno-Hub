@@ -195,9 +195,9 @@ export interface OptimizeResult {
     encounterRefined?: boolean;
     /** Number of local replacement candidates evaluated by the finite encounter. */
     encounterCandidatesEvaluated?: number;
-    /** Applied damage per second inside the fixed half-open 5-second window. */
+    /** Damage per second attributed to attacks fired in the fixed half-open 5-second window, including their resolved DoT tails. */
     windowDpsScore?: number;
-    /** Exact target-pool damage applied inside the fixed half-open 5-second window. */
+    /** Exact target-pool damage from attacks fired in the fixed half-open 5-second window, including their resolved DoT tails. */
     windowDpsDamage?: number;
 }
 
@@ -1706,9 +1706,11 @@ function scoreEffects(
     let expectedKillRatePerSecond = baseline.killCadenceScore / baseline.poolTotal;
     let evaluation = baseline;
     // A faster Galvanized-assisted kill can maintain stacks that the initial
-    // target alone could not. Refine the deterministic repeated-target cadence
-    // twice, with this fixed bound preserving optimizer search speed.
-    for (let iteration = 0; iteration < 2; iteration++) {
+    // target alone could not. The Expected TTK proxy uses one feedback update;
+    // its exact finite-encounter scorer remains separate from this shortlist.
+    // Other proxy objectives retain the existing two-update estimate.
+    const cadenceRefinementLimit = goal === "timeToKill" ? 1 : 2;
+    for (let iteration = 0; iteration < cadenceRefinementLimit; iteration++) {
         evaluation = scoreEffectsCore(
             weapon, effects, goal, targetFaction, arcaneEffect, targetProfileOverride,
             scoringConditionalState, meleeStanceCombo, expectedKillRatePerSecond,
@@ -1844,7 +1846,7 @@ export function debugEvaluateExpectedEncounter(
     };
 }
 
-/** Deterministic single-target damage rate in the fixed half-open 5s window. */
+/** Diagnostic full-tail rate for attacks fired in [0,5s); the windowDps optimizer uses a strict damage-time cutoff. */
 export function debugEvaluateFixedWindowDps(
     weapon: WeaponEntry,
     effects: (ModEffect | null)[],
@@ -1852,12 +1854,24 @@ export function debugEvaluateFixedWindowDps(
     targetProfileOverride?: TargetProfileOverride,
     conditionalState?: ConditionalState,
     arcaneEffect?: Partial<ModEffect> | null,
+    diagnostics?: {
+        statusTicksInheritDirectDamagePerStatusBonus?: boolean;
+        statusProcsInheritDirectDamagePerStatusBonusAtApplication?: boolean;
+        includeStrictWindowBreakdown?: boolean;
+        attackCountLimit?: number;
+    },
 ): {
     damagePerSecond: number;
     damageInWindow: number;
     windowSeconds: number;
     timeToKillSeconds: number | null;
     encounter: ExpectedWeaponEncounterResult | null;
+    strictWindowBreakdown?: {
+        damageInWindow: number;
+        damagePerSecond: number;
+        directDamageByPool: ExpectedWeaponEncounterResult["directDamageByPool"];
+        statusDamageByPool: ExpectedWeaponEncounterResult["statusDamageByPool"];
+    } | null;
 } {
     const encounterEffects = arcaneEffect
         ? [...effects, normalizeArcaneEffect(arcaneEffect)]
@@ -1869,13 +1883,35 @@ export function debugEvaluateFixedWindowDps(
         targetProfileOverride,
         conditionalState,
         FIXED_WINDOW_DPS_SECONDS,
+        diagnostics,
+        false,
     );
+    const strictWindowResult = diagnostics?.includeStrictWindowBreakdown === true
+        ? expectedEncounterScoreForEffects(
+            weapon,
+            encounterEffects,
+            targetFaction,
+            targetProfileOverride,
+            conditionalState,
+            FIXED_WINDOW_DPS_SECONDS,
+            diagnostics,
+            true,
+        )
+        : null;
     return {
         damagePerSecond: result.score,
         damageInWindow: result.encounter?.totalDamage ?? 0,
         windowSeconds: FIXED_WINDOW_DPS_SECONDS,
         timeToKillSeconds: result.timeToKillSeconds,
         encounter: result.encounter,
+        ...(diagnostics?.includeStrictWindowBreakdown === true ? {
+            strictWindowBreakdown: strictWindowResult?.encounter ? {
+                damageInWindow: strictWindowResult.encounter.totalDamage,
+                damagePerSecond: strictWindowResult.score,
+                directDamageByPool: strictWindowResult.encounter.directDamageByPool,
+                statusDamageByPool: strictWindowResult.encounter.statusDamageByPool,
+            } : null,
+        } : {}),
     };
 }
 
@@ -2725,11 +2761,12 @@ function getCapacityAwarePolarities(
 const BEAM_WIDTH = 512;
 const BEAM_WIDTH_PER_FILLED_COUNT = 128;
 const BEAM_WIDTH_PER_THEME = 48;
-// Expected TTK and fixed-window DPS use an exact encounter-refinement phase
-// after this proxy beam, so tune their shortlist breadth independently.
-const FINITE_ENCOUNTER_BEAM_WIDTH = 256;
-const FINITE_ENCOUNTER_BEAM_WIDTH_PER_FILLED_COUNT = 64;
-const FINITE_ENCOUNTER_BEAM_WIDTH_PER_THEME = 24;
+// Fixed-window DPS has a bounded exact refinement pass after this proxy beam.
+// Keep its lower beam separate from Expected TTK until both objectives pass the
+// full exact-winner and local-neighborhood checks at the same reduced breadth.
+const WINDOW_DPS_BEAM_WIDTH = 512;
+const WINDOW_DPS_BEAM_WIDTH_PER_FILLED_COUNT = 128;
+const WINDOW_DPS_BEAM_WIDTH_PER_THEME = 48;
 const EXPECTED_ENCOUNTER_SEED_LIMIT = 12;
 const COMBO_REFINE_SHORTLIST = 10;
 const COMBO_REFINE_MAX_SWAPS = 3;
@@ -2872,7 +2909,8 @@ function beamSearch(
         lockedSlots = [],
         lockedSlotRanks = [],
     } = opts;
-    const compactFormaSearch = allowForma && !lockedSlots.some(Boolean);
+    const compactSlotSearch = !lockedSlots.some(Boolean);
+    const compactFormaSearch = allowForma && compactSlotSearch;
     const compactCapacityCache = new Map<string, boolean>();
     const defaultPolarities = [...(opts.defaultSlotPolarities ?? opts.slotPolarities ?? [])];
     while (defaultPolarities.length < slotCount) defaultPolarities.push("");
@@ -2905,15 +2943,13 @@ function beamSearch(
     const scoreEffectsScratch: (ModEffect | null)[] = [];
     const beamWidth = useTennokaiSearchProxy
         ? 10
-        : isFiniteEncounterGoal(goal) ? FINITE_ENCOUNTER_BEAM_WIDTH : BEAM_WIDTH;
+        : goal === "windowDps" ? WINDOW_DPS_BEAM_WIDTH : BEAM_WIDTH;
     const beamWidthPerFilledCount = useTennokaiSearchProxy
         ? 6
-        : isFiniteEncounterGoal(goal)
-            ? FINITE_ENCOUNTER_BEAM_WIDTH_PER_FILLED_COUNT
-            : BEAM_WIDTH_PER_FILLED_COUNT;
+        : goal === "windowDps" ? WINDOW_DPS_BEAM_WIDTH_PER_FILLED_COUNT : BEAM_WIDTH_PER_FILLED_COUNT;
     const beamWidthPerTheme = useTennokaiSearchProxy
         ? 3
-        : isFiniteEncounterGoal(goal) ? FINITE_ENCOUNTER_BEAM_WIDTH_PER_THEME : BEAM_WIDTH_PER_THEME;
+        : goal === "windowDps" ? WINDOW_DPS_BEAM_WIDTH_PER_THEME : BEAM_WIDTH_PER_THEME;
     const stateHasTennokaiEnablement = (state: BeamState) => state.mods.some((mod, index) => {
         if (!mod) return false;
         const rank = state.ranks[index] ?? mod.fusionLimit;
@@ -2954,10 +2990,34 @@ function beamSearch(
         return false;
     };
 
-    // Capacity checking for compact Forma states reassigns non-element mods across
-    // physical slots while preserving the sequence of all element-bearing mods.
+    // Capacity checking for compact unlocked-slot states uses the same assignment
+    // rules as final placement while preserving elemental mod order.
     const nonFormaPolarities = [...(opts.slotPolarities ?? [])];
     while (nonFormaPolarities.length < slotCount) nonFormaPolarities.push("");
+
+    const fitsCompactedSet = (mods: (ModEntry | null)[], ranks: (number | undefined)[]): boolean => {
+        const signature = getBeamStateSignature(mods, ranks, true);
+        const cached = compactCapacityCache.get(signature);
+        if (cached !== undefined) return cached;
+
+        const selectedMods = mods.flatMap((mod) => mod ? [mod] : []);
+        const selectedRanks = mods.flatMap((mod, index) => mod ? [ranks[index] ?? mod.fusionLimit] : []);
+        let fits: boolean;
+        if (allowForma) {
+            fits = fitsReassignableCapacity(selectedMods, selectedRanks, slotCount, opts);
+        } else {
+            const assignment = assignModsToSlots(selectedMods, selectedRanks, nonFormaPolarities, slotCount, false);
+            fits = fitsCapacity(
+                assignment.slotMods,
+                assignment.slotRanks,
+                capacityConfig!,
+                assignment.resultPolarities,
+                extraCapacitySlots,
+            );
+        }
+        compactCapacityCache.set(signature, fits);
+        return fits;
+    };
 
     let beam: BeamState[] = [{
         mods:      [...Array(slotCount).fill(null)].map((_, i) => lockedSlots[i] ?? null),
@@ -2994,18 +3054,18 @@ function beamSearch(
                 continue;
             }
 
-            // Forma search reassigns selected mods to final physical slots later. Keep
-            // one compact ordering for each selected set and preserve only elemental
-            // ordering permutations, instead of scoring every non-element slot shuffle.
-            nextStates.push(compactFormaSearch ? { ...state, closed: true } : state);
+            // Unlocked slots are assigned after mod selection. Search one compact
+            // ordering for each selected set and preserve only elemental ordering,
+            // instead of scoring every physical shuffle of order-independent mods.
+            nextStates.push(compactSlotSearch ? { ...state, closed: true } : state);
 
-            if (compactFormaSearch && state.mods.slice(0, slotIdx).some((mod) => !mod)) continue;
+            if (compactSlotSearch && state.mods.slice(0, slotIdx).some((mod) => !mod)) continue;
 
             // The nearest preceding order-independent mod is shared by every candidate
             // considered for this state. Resolve it once instead of allocating and
             // scanning a reversed slice for each non-element candidate.
             let lastOrderIndependentName: string | undefined;
-            if (compactFormaSearch) {
+            if (compactSlotSearch) {
                 for (let index = slotIdx - 1; index >= 0; index--) {
                     const existing = state.mods[index];
                     if (!existing) continue;
@@ -3022,7 +3082,7 @@ function beamSearch(
                 if ((state.usedGroupMask & candidateGroupBit) !== 0n) continue;
 
                 const candidateEffect = mod.effectsByRank[rank] ?? mod.effect;
-                if (compactFormaSearch && !hasPrimaryElementContribution(candidateEffect)) {
+                if (compactSlotSearch && !hasPrimaryElementContribution(candidateEffect)) {
                     if (lastOrderIndependentName && lastOrderIndependentName.localeCompare(mod.uniqueName) > 0) continue;
                 }
 
@@ -3045,18 +3105,12 @@ function beamSearch(
                     }
                     let fits = allowForma
                         ? fitsWithForma(capacityUsed, formaSavings)
-                        : fitsCapacity(newMods, newRanks, capacityConfig, nonFormaPolarities, extraCapacitySlots);
+                        : compactSlotSearch
+                            ? fitsCompactedSet(newMods, newRanks)
+                            : fitsCapacity(newMods, newRanks, capacityConfig, nonFormaPolarities, extraCapacitySlots);
                     if (compactFormaSearch) {
                         if (!fits) {
-                            const signature = getBeamStateSignature(newMods, newRanks, true);
-                            let reassignedFits = compactCapacityCache.get(signature);
-                            if (reassignedFits === undefined) {
-                                const selectedMods = newMods.flatMap((selectedMod) => selectedMod ? [selectedMod] : []);
-                                const selectedRanks = newMods.flatMap((selectedMod, index) => selectedMod ? [newRanks[index] ?? selectedMod.fusionLimit] : []);
-                                reassignedFits = fitsReassignableCapacity(selectedMods, selectedRanks, slotCount, opts);
-                                compactCapacityCache.set(signature, reassignedFits);
-                            }
-                            fits ||= reassignedFits;
+                            fits ||= fitsCompactedSet(newMods, newRanks);
                         }
                     }
                     if (!fits) continue;
@@ -3077,7 +3131,7 @@ function beamSearch(
 
         const deduped = new Map<string, BeamState>();
         for (const candidate of nextStates) {
-            const signature = `${beamStateSignature(candidate, allowForma)};state:${candidate.closed ? "closed" : "open"}`;
+            const signature = `${beamStateSignature(candidate, compactSlotSearch)};state:${candidate.closed ? "closed" : "open"}`;
             if (deduped.has(signature)) continue;
             if (!Number.isFinite(candidate.score)) {
                 candidate.score = scoreSlots(
@@ -3380,19 +3434,72 @@ function fillEmptySlots(
 
 const ENCOUNTER_REFINE_CANDIDATE_LIMIT = 40;
 const WINDOW_DPS_EXTRA_CANDIDATE_LIMIT = 8;
+// Shield/Overguard Expected TTK profiles retain additional elemental and
+// status-effect proposals whose finite pool interactions can be understated by
+// the sustained-damage proxy.
+const ENCOUNTER_TTK_DEFENSE_EXTRA_CANDIDATE_LIMIT = 8;
+const ENCOUNTER_TTK_DEFENSE_TRANSITION_PROPOSAL_LIMIT = 12;
+const ENCOUNTER_TTK_PURE_ELEMENT_TRANSITION_LIMIT = 12;
+const ENCOUNTER_TTK_CRITICAL_STATUS_TRANSITION_LIMIT = 16;
+const ENCOUNTER_TTK_CRITICAL_STATUS_ALTERNATIVES_PER_TRANSITION = 4;
 const ENCOUNTER_REFINE_REMOVAL_LIMIT = 8;
 const ENCOUNTER_FAMILY_SLOT_EXTRA_LIMIT = 8;
+const ENCOUNTER_MAGNETIC_DEFENSE_FACTION_CANDIDATE_LIMIT = 4;
 const ENCOUNTER_REFINE_PROXY_SHORTLIST = 10;
+const ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST = 24;
 const ENCOUNTER_REFINE_ELEMENT_TRANSITION_LIMIT = 4;
 const ENCOUNTER_REFINE_ELEMENT_THEME_LIMIT = 4;
 const ENCOUNTER_SLOT_ALTERNATIVE_LIMIT = 8;
+const WINDOW_DPS_SAME_FAMILY_SLOT_ALTERNATIVE_LIMIT = 2;
 const ENCOUNTER_REFINE_PASSES = 6;
+// Expected TTK can need additional chained one-mod improvements after a
+// proxy-led seed converges; keep a bounded reserve of improvement passes.
+const ENCOUNTER_TTK_REFINE_PASSES = 9;
 // The Laetum fixed-window fixture reaches its best one-mod neighborhood on pass seven.
-const ENCOUNTER_WINDOW_DPS_REFINE_PASSES = 7;
+const ENCOUNTER_WINDOW_DPS_REFINE_PASSES = 9;
+// After proxy-led refinement, exact-scan the full legal one-mod neighborhood
+// until it stalls. The small cap bounds latency if successive swaps keep moving.
+const WINDOW_DPS_EXACT_NEIGHBOR_PASSES = 4;
+const ENCOUNTER_PAIR_ELEMENTAL_STATUS_TEMPO_RESERVE = 1;
+const ENCOUNTER_PAIR_TTK_ELEMENTAL_STATUS_CRITICAL_RESERVE = 8;
+const ENCOUNTER_TTK_FACTION_BASE_TRANSITION_RESERVE = 2;
+// Long mixed-pool TTK encounters can have valleys that require replacing four
+// mod families at once. Keep this rescue bounded to a small family-diverse pool.
+const ENCOUNTER_TTK_MULTI_SWAP_SIZE = 4;
+const ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT = 8;
+const ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT = 48;
+const ENCOUNTER_TTK_MULTI_SWAP_MIN_SECONDS = 5;
+// Close every Expected TTK build against its exact legal one-mod neighborhood.
+// Repeat after improvements so the final returned list is locally stable.
+const ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES = 8;
 const ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT = 14;
+// Window-DPS shield/Overguard searches keep the existing 15-family first pass,
+// preserve a complementary fire-rate/critical pair, then fill a bounded tail.
+const ENCOUNTER_WINDOW_DPS_PAIR_FIRST_ROUND_LIMIT = ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT + 5;
+const ENCOUNTER_WINDOW_DPS_PAIR_CANDIDATE_POOL_LIMIT = ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT + 6;
 const ENCOUNTER_PAIR_CANDIDATES_PER_FAMILY = 2;
-const ENCOUNTER_PAIR_INCOMING_VARIANT_GROUP_LIMIT = 12;
-const ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT = 24;
+const ENCOUNTER_PAIR_INCOMING_VARIANT_GROUP_LIMIT = 16;
+const ENCOUNTER_PAIR_STATUS_TAIL_RESERVE = 4;
+const WINDOW_DPS_SAME_FAMILY_PAIR_RESERVE = 3;
+const ENCOUNTER_PAIR_FACTION_CRITICAL_BASE_RESERVE = 1;
+const ENCOUNTER_PAIR_FACTION_ELEMENTAL_STATUS_RESERVE = 1;
+const ENCOUNTER_PAIR_MAGNETIC_HEAT_STATUS_RESERVE = 1;
+const ENCOUNTER_PAIR_STATUS_CRITICAL_ELEMENTAL_RESERVE = 1;
+const ENCOUNTER_PAIR_ELEMENTAL_STATUS_BASE_CRITICAL_RESERVE = 1;
+const ENCOUNTER_PAIR_CRITICAL_FIRE_RATE_FACTION_RESERVE = 4;
+const ENCOUNTER_PAIR_CRITICAL_MULTISHOT_ELEMENTAL_STATUS_RESERVE = 4;
+const ENCOUNTER_PAIR_MULTISHOT_ELEMENTAL_STATUS_RESERVE = 8;
+const ENCOUNTER_PAIR_BASE_REFINE_CANDIDATE_LIMIT = 33;
+const ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT = ENCOUNTER_PAIR_BASE_REFINE_CANDIDATE_LIMIT +
+    ENCOUNTER_PAIR_STATUS_TAIL_RESERVE + ENCOUNTER_PAIR_FACTION_CRITICAL_BASE_RESERVE;
+const ENCOUNTER_WINDOW_DPS_PAIR_REFINE_CANDIDATE_LIMIT = ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT +
+    ENCOUNTER_PAIR_FACTION_ELEMENTAL_STATUS_RESERVE + ENCOUNTER_PAIR_MAGNETIC_HEAT_STATUS_RESERVE +
+    ENCOUNTER_PAIR_STATUS_CRITICAL_ELEMENTAL_RESERVE +
+    ENCOUNTER_PAIR_ELEMENTAL_STATUS_BASE_CRITICAL_RESERVE +
+    ENCOUNTER_PAIR_CRITICAL_FIRE_RATE_FACTION_RESERVE +
+    ENCOUNTER_PAIR_CRITICAL_MULTISHOT_ELEMENTAL_STATUS_RESERVE +
+    ENCOUNTER_PAIR_MULTISHOT_ELEMENTAL_STATUS_RESERVE +
+    WINDOW_DPS_SAME_FAMILY_PAIR_RESERVE;
 const ARCANE_MOD_JOINT_REFINE_PASSES = 3;
 const ARCANE_MOD_JOINT_PROXY_SHORTLIST_LIMIT = 8;
 const ARCANE_MOD_JOINT_EXACT_SHORTLIST_LIMIT = 12;
@@ -3523,6 +3630,14 @@ function singleTargetProfileForFixedWindow(
     };
 }
 
+function hasMagneticDefensePool(
+    targetFaction: string,
+    targetProfileOverride: TargetProfileOverride | null | undefined,
+): boolean {
+    const target = getTargetProfileAssumptions(targetFaction, targetProfileOverride);
+    return target.shields > 0 || target.overguard > 0;
+}
+
 function expectedEncounterCandidateFamilies(candidate: Candidate): string[] {
     const effect = candidate.mod.effectsByRank[candidate.rank] ?? candidate.mod.effect;
     const effects: Array<Partial<ModEffect>> = [effect, ...(effect.conditionalEffects ?? []).map((entry) => entry.stats)];
@@ -3538,10 +3653,13 @@ function expectedEncounterCandidateFamilies(candidate: Candidate): string[] {
         conditional.trigger === "onReload" && Number(conditional.stats.fireRateBonus ?? 0) !== 0,
     );
     if (hasConditionalReloadFireRate) families.push("reload-fire-rate");
-    if (has(
+    const hasElementalDamage = has(
         "heatBonus", "coldBonus", "electricityBonus", "toxinBonus", "blastBonus", "gasBonus",
         "magneticBonus", "viralBonus", "corrosiveBonus", "radiationBonus", "voidBonus", "tauBonus",
-    )) families.push("elemental");
+    );
+    if (hasElementalDamage) {
+        families.push("elemental");
+    }
     const statusRelevant = has(
         "statusChanceBonus", "areaDamageStatusChanceBonus", "comboStatusChanceBonus", "finalStatusChanceBonus", "statusDamageBonus", "dreadfulKillshotDamageAndStatusPer75Health",
         "targetStatusDamageVulnerabilityBonus",
@@ -3549,6 +3667,12 @@ function expectedEncounterCandidateFamilies(candidate: Candidate): string[] {
         "directDamagePerStatusBonus", "conditionOverloadDamagePerStatusBonus",
         "impactStatusAppliesMagneticChance", "impactStatusAppliesSlashChance", "critAppliesSlashChance",
     );
+    if (has("statusDamageBonus")) families.push("status-damage");
+    if (has("statusDurationBonus")) families.push("status-duration");
+    if (has("magneticBonus")) {
+        families.push("elemental-magnetic");
+        if (statusRelevant) families.push("elemental-magnetic-status");
+    }
     const primaryElementKeys = [
         ["heat", "heatBonus"],
         ["cold", "coldBonus"],
@@ -3566,7 +3690,7 @@ function expectedEncounterCandidateFamilies(candidate: Candidate): string[] {
     if (has("critChanceBonus", "heavyAttackCritChanceBonus", "slideAttackCritChanceBonus", "finalCritChanceBonus", "critMultBonus", "strainInfectionCritDamagePerCyst", "criticalMutationCritChanceAndDamagePerKill", "necrophagicVigorCritChanceAndDamagePer20HealthDrained", "deadlyManeuversHeadshotCritChanceBonus", "finalCritMultiplierBonus", "weakPointCritChanceBonus", "weakPointDamageBonus")) {
         families.push("critical");
     }
-    if (has("fireRateBonus", "chargeRateBonus")) families.push("fire-rate");
+    if (has("fireRateBonus", "chargeRateBonus", "fireRateLocked")) families.push("fire-rate");
     if (has("attackSpeedBonus")) families.push("melee-attack-speed");
     if (has("damageBonus", "strainFeverDamagePerCyst", "sentientIncisionDamageBonus", "firstShotMagazineDamageBonus", "nonCriticalHitDamageProcs", "dreadfulKillshotDamageAndStatusPer75Health")) families.push("base-damage");
     if (has("factionDamageBonus")) families.push("faction-damage");
@@ -3585,6 +3709,35 @@ function expectedEncounterCandidateFamilies(candidate: Candidate): string[] {
     return families;
 }
 
+function hasExpectedEncounterCriticalDamage(candidate: Candidate): boolean {
+    const effect = candidate.mod.effectsByRank[candidate.rank] ?? candidate.mod.effect;
+    const effects: Array<Partial<ModEffect>> = [effect, ...(effect.conditionalEffects ?? []).map((entry) => entry.stats)];
+    return effects.some((entry) =>
+        Number(entry.critMultBonus ?? 0) > 0 || Number(entry.finalCritMultiplierBonus ?? 0) > 0,
+    );
+}
+
+function hasExpectedEncounterDirectDamagePerStatus(candidate: Candidate): boolean {
+    const effect = candidate.mod.effectsByRank[candidate.rank] ?? candidate.mod.effect;
+    const effects: Array<Partial<ModEffect>> = [effect, ...(effect.conditionalEffects ?? []).map((entry) => entry.stats)];
+    return effects.some((entry) =>
+        Number(entry.directDamagePerStatusBonus ?? 0) !== 0 ||
+        Number(entry.conditionOverloadDamagePerStatusBonus ?? 0) !== 0,
+    );
+}
+
+function hasExpectedEncounterElementalTempo(candidate: Candidate): boolean {
+    const effect = candidate.mod.effectsByRank[candidate.rank] ?? candidate.mod.effect;
+    const effects: Array<Partial<ModEffect>> = [effect, ...(effect.conditionalEffects ?? []).map((entry) => entry.stats)];
+    const elementalKeys: Array<keyof ModEffect> = [
+        "heatBonus", "coldBonus", "electricityBonus", "toxinBonus", "blastBonus", "gasBonus",
+        "magneticBonus", "viralBonus", "corrosiveBonus", "radiationBonus", "voidBonus", "tauBonus",
+    ];
+    const tempoKeys: Array<keyof ModEffect> = ["fireRateBonus", "chargeRateBonus", "attackSpeedBonus"];
+    return effects.some((entry) => elementalKeys.some((key) => Number(entry[key] ?? 0) !== 0)) &&
+        effects.some((entry) => tempoKeys.some((key) => Number(entry[key] ?? 0) > 0));
+}
+
 function expectedEncounterScoreForEffectsAtKillRate(
     weapon: WeaponEntry,
     effects: (ModEffect | null)[],
@@ -3593,6 +3746,10 @@ function expectedEncounterScoreForEffectsAtKillRate(
     conditionalState: ConditionalState | undefined,
     expectedKillRatePerSecond?: number,
     fixedWindowSeconds?: number,
+    diagnosticStatusTicksInheritDirectDamagePerStatusBonus = false,
+    diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication = false,
+    stopDamageAtFixedWindow = false,
+    attackCountLimit?: number,
 ): { score: number; timeToKillSeconds: number | null; encounter: ExpectedWeaponEncounterResult | null } {
     const target = getOptimizerScoringTargetContext(targetFaction, targetProfileOverride);
     if (target.poolTotal <= 0) return { score: 0, timeToKillSeconds: null, encounter: null };
@@ -3619,6 +3776,8 @@ function expectedEncounterScoreForEffectsAtKillRate(
     ) as Partial<Record<StatusDamageType, number>>;
 
     const encounter = simulateExpectedWeaponEncounter({
+        diagnosticStatusTicksInheritDirectDamagePerStatusBonus,
+        diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication,
         damageByType: stats.damageBreakdownBeforePerStatus,
         rawDamageByType: stats.rawDamageBreakdownBeforePerStatus,
         baseDamageTotal: stats.baseDamageTotal,
@@ -3647,7 +3806,9 @@ function expectedEncounterScoreForEffectsAtKillRate(
         initialAttackDelaySeconds: stats.initialAttackDelaySeconds,
         attackIntervalSeconds: 1 / Math.max(0.0001, stats.fireRate),
         ...(fixedWindowSeconds !== undefined ? {
-            maxDurationSeconds: fixedWindowSeconds,
+            attackWindowSeconds: fixedWindowSeconds,
+        } : {}),
+        ...(stopDamageAtFixedWindow && fixedWindowSeconds !== undefined ? {
             stopAtSeconds: fixedWindowSeconds,
         } : {}),
         autoSpoolCadenceRule: weapon.selectedAttackAutoSpoolCadence,
@@ -3655,9 +3816,9 @@ function expectedEncounterScoreForEffectsAtKillRate(
         shotsPerMagazine: stats.finiteShotsPerMag,
         attackCountLimit: !stats.ammoGateSatisfied
             ? 0
-            : weapon.selectedAttackIsIncarnon && weapon.selectedAttackIncarnonAmmoCapacity !== undefined
+            : attackCountLimit ?? (weapon.selectedAttackIsIncarnon && weapon.selectedAttackIncarnonAmmoCapacity !== undefined
                 ? stats.finiteShotsPerMag
-                : undefined,
+                : undefined),
         infiniteAmmoActive: stats.infiniteAmmoActive,
         firstShotMagazineDamageBonus: stats.firstShotMagazineDamageBonus,
         lastShotMagazineDamageBonus: stats.lastShotMagazineDamageBonus,
@@ -3773,6 +3934,12 @@ function expectedEncounterScoreForEffects(
     targetProfileOverride: TargetProfileOverride | undefined,
     conditionalState: ConditionalState | undefined,
     fixedWindowSeconds?: number,
+    diagnostics?: {
+        statusTicksInheritDirectDamagePerStatusBonus?: boolean;
+        statusProcsInheritDirectDamagePerStatusBonusAtApplication?: boolean;
+        attackCountLimit?: number;
+    },
+    stopDamageAtFixedWindow = fixedWindowSeconds !== undefined,
 ): { score: number; timeToKillSeconds: number | null; encounter: ExpectedWeaponEncounterResult | null } {
     if (fixedWindowSeconds !== undefined) {
         // This objective models one finite target. It does not assume a target
@@ -3785,6 +3952,10 @@ function expectedEncounterScoreForEffects(
             conditionalState,
             0,
             fixedWindowSeconds,
+            diagnostics?.statusTicksInheritDirectDamagePerStatusBonus === true,
+            diagnostics?.statusProcsInheritDirectDamagePerStatusBonusAtApplication === true,
+            stopDamageAtFixedWindow,
+            diagnostics?.attackCountLimit,
         );
     }
     const usesRealisticState = (conditionalState?.mode ?? DEFAULT_CONDITIONAL_STATE.mode) === "realistic";
@@ -4048,11 +4219,17 @@ function refineBuildByExpectedEncounter(
     }
 
     const refinePassLimit = goal === "windowDps"
-        ? ENCOUNTER_WINDOW_DPS_REFINE_PASSES
-        : ENCOUNTER_REFINE_PASSES;
+        ? ENCOUNTER_WINDOW_DPS_REFINE_PASSES + WINDOW_DPS_EXACT_NEIGHBOR_PASSES
+        : goal === "timeToKill" ? ENCOUNTER_TTK_REFINE_PASSES : ENCOUNTER_REFINE_PASSES;
+    let highOrderTtkSearchUsed = false;
     for (let pass = 0; pass < refinePassLimit; pass++) {
+        const hasMagneticDefenseTargetPool = hasMagneticDefensePool(targetFaction, opts.targetProfileOverride);
         const candidateLimit = ENCOUNTER_REFINE_CANDIDATE_LIMIT +
-            (goal === "windowDps" ? WINDOW_DPS_EXTRA_CANDIDATE_LIMIT : 0);
+            (goal === "windowDps"
+                ? WINDOW_DPS_EXTRA_CANDIDATE_LIMIT
+                : goal === "timeToKill" && hasMagneticDefenseTargetPool
+                    ? ENCOUNTER_TTK_DEFENSE_EXTRA_CANDIDATE_LIMIT
+                    : 0);
         type EncounterReplacementProposal = {
             slots: (ModEntry | null)[];
             ranks: number[];
@@ -4279,7 +4456,7 @@ function refineBuildByExpectedEncounter(
 
         const sortedProposals = [...proposals.values()]
             .sort((left, right) => right.proxyScore - left.proxyScore);
-        const shortlist = sortedProposals.slice(0, ENCOUNTER_REFINE_PROXY_SHORTLIST);
+        let shortlist = sortedProposals.slice(0, ENCOUNTER_REFINE_PROXY_SHORTLIST);
         const shortlistedSignatures = new Set(shortlist.map((proposal) => proposal.elementTheme));
         const shortlistedTransitions = new Set<string>();
         const shortlistedTransitionCandidates = new Set(shortlist.flatMap((proposal) => proposal.candidates.map((candidate) =>
@@ -4309,14 +4486,27 @@ function refineBuildByExpectedEncounter(
             // critical, melee attack speed, and status builds. Reserve these
             // second choices before broad family coverage can consume the bounded
             // shortlist; a Corpus heavy-slam case improved on both Fury and
-            // Elementalist substitutions. Pure heat mods have their own family
-            // reservation below, distinct from heat-plus-status candidates.
-            for (const family of ["multishot", "critical", "melee-attack-speed", "status"]) {
+            // Elementalist substitutions. Shield-heavy exact windows also benefit
+            // from checking more than one elemental-status candidate against a
+            // critical outgoing slot, so reserve a small second-choice sample in
+            // each combined element/status family before the generic shortlist fills.
+            const windowCandidateFamilies: Array<[string, number]> = [
+                ["multishot", 2], ["critical", 2], ["melee-attack-speed", 2], ["status", 2],
+                ["elemental-cold-status", 2], ["elemental-toxin-status", 2],
+                ["elemental-heat-status", 3], ["elemental-electricity-status", 2],
+            ];
+            if (hasMagneticDefensePool(targetFaction, opts.targetProfileOverride)) {
+                // Magnetic applications improve damage against Shields and
+                // Overguard. Reserve the family before generic elemental
+                // candidates can fill the bounded exact-scoring shortlist.
+                windowCandidateFamilies.unshift(["elemental-magnetic", 1]);
+            }
+            for (const [family, candidateLimitForFamily] of windowCandidateFamilies) {
                 const representedCandidates = new Set(shortlist.flatMap((proposal) => proposal.candidates)
                     .filter((candidate) => expectedEncounterCandidateFamilies(candidate).includes(family))
                     .map((candidate) => `${candidate.mod.uniqueName}@${candidate.rank}`));
                 for (const proposal of sortedProposals) {
-                    if (representedCandidates.size >= 2 || shortlist.length >= candidateLimit) break;
+                    if (representedCandidates.size >= candidateLimitForFamily || shortlist.length >= candidateLimit) break;
                     const candidate = proposal.candidates[0];
                     if (!candidate || !expectedEncounterCandidateFamilies(candidate).includes(family)) continue;
                     const candidateKey = `${candidate.mod.uniqueName}@${candidate.rank}`;
@@ -4327,15 +4517,115 @@ function refineBuildByExpectedEncounter(
                 }
             }
         }
+        const deferredTtkFamilyTransitions: EncounterReplacementProposal[] = [];
+        if (goal === "timeToKill" && hasMagneticDefenseTargetPool) {
+            // Corpus and Overguard holdouts expose exact TTK wins from elemental
+            // and status candidates that rank below the generic scaling proxy.
+            // Reserve one proposal per relevant incoming family before broad
+            // family coverage fills the bounded exact-scoring shortlist.
+            const defenseTtkCandidateFamilies = [
+                "direct-damage-per-status", "elemental-tempo", "status-damage", "elemental-toxin-status", "elemental-electricity-status",
+                "elemental-heat-status", "elemental-cold-status", "elemental-magnetic-status", "elemental",
+                "elemental-magnetic", "elemental-toxin",
+            ];
+            const candidateMatchesDefenseTtkFamily = (candidate: Candidate, family: string) =>
+                family === "elemental-tempo"
+                    ? hasExpectedEncounterElementalTempo(candidate)
+                    : family === "direct-damage-per-status"
+                    ? hasExpectedEncounterDirectDamagePerStatus(candidate)
+                    : expectedEncounterCandidateFamilies(candidate).includes(family);
+            for (const family of defenseTtkCandidateFamilies) {
+                if (shortlist.length >= candidateLimit) break;
+                const representedCandidates = new Set(shortlist.flatMap((proposal) => proposal.candidates)
+                    .filter((candidate) => candidateMatchesDefenseTtkFamily(candidate, family))
+                    .map((candidate) => `${candidate.mod.uniqueName}@${candidate.rank}`));
+                if (representedCandidates.size > 0) continue;
+                const proposal = sortedProposals.find((entry) => {
+                    const candidate = entry.candidates[0];
+                    return candidate && candidateMatchesDefenseTtkFamily(candidate, family);
+                });
+                if (!proposal) continue;
+                const candidate = proposal.candidates[0]!;
+                const candidateKey = `${candidate.mod.uniqueName}@${candidate.rank}`;
+                singleCandidateKeys.add(candidateKey);
+                shortlist.push(proposal);
+            }
+            // Incoming family alone is not enough: the outgoing slot changes
+            // which direct, faction, or elemental bonuses survive. Preserve a
+            // few family-pair transitions so proxy-equivalent candidates cannot
+            // crowd out the exact outgoing-slot combination.
+            const defenseTtkFamilyTransitions: Array<[string, string, number]> = [
+                // Status-bearing elemental upgrades can improve the finite tail
+                // when they replace the same element's pure-damage mod. The
+                // scaling proxy may prefer another outgoing slot, so retain one
+                // exact same-element transition for each primary element.
+                ["elemental-heat-status", "elemental-heat", 1],
+                ["elemental-cold-status", "elemental-cold", 1],
+                ["elemental-electricity-status", "elemental-electricity", 1],
+                ["elemental-toxin-status", "elemental-toxin", 1],
+                ["elemental-tempo", "base-damage", 1],
+                ["direct-damage-per-status", "base-damage", 2],
+                ["direct-damage-per-status", "elemental-magnetic", 1],
+                ["status-damage", "faction-damage", 1],
+                ["status-damage", "base-damage", 1],
+                ["elemental", "base-damage", 1],
+                ["elemental-electricity-status", "elemental-toxin-status", 1],
+                ["elemental-toxin-status", "elemental-magnetic", 1],
+                ["elemental-toxin-status", "elemental-magnetic-status", 1],
+            ];
+            let defenseTtkTransitionProposals = 0;
+            const defenseTtkTransitionSignatures = new Set<string>();
+            for (const [incomingFamily, outgoingFamily, familyLimit] of defenseTtkFamilyTransitions) {
+                let addedForFamilyPair = 0;
+                for (const proposal of sortedProposals) {
+                    if (shortlist.length >= candidateLimit || addedForFamilyPair >= familyLimit) break;
+                    const candidate = proposal.candidates[0];
+                    const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                    if (!candidate || !outgoing ||
+                        !candidateMatchesDefenseTtkFamily(candidate, incomingFamily) ||
+                        !expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank }).includes(outgoingFamily)) {
+                        continue;
+                    }
+                    const signature = `${candidate.mod.uniqueName}@${candidate.rank}|${proposal.replacedModUniqueName}`;
+                    if (defenseTtkTransitionSignatures.has(signature) || shortlist.includes(proposal)) continue;
+                    defenseTtkTransitionSignatures.add(signature);
+                    shortlist.push(proposal);
+                    singleCandidateKeys.add(`${candidate.mod.uniqueName}@${candidate.rank}`);
+                    addedForFamilyPair++;
+                    defenseTtkTransitionProposals++;
+                }
+                if (defenseTtkTransitionProposals >= ENCOUNTER_TTK_DEFENSE_TRANSITION_PROPOSAL_LIMIT) break;
+            }
+        }
+        if (goal === "timeToKill") {
+            // A matching faction-damage mod can amplify direct hits and the
+            // finite status tail together. Preserve its transition over an
+            // installed base-damage mod; the scaling proxy can underrank this
+            // exact outgoing-slot choice even when the candidate itself is kept.
+            let factionBaseTransitions = 0;
+            for (const proposal of sortedProposals) {
+                if (factionBaseTransitions >= ENCOUNTER_TTK_FACTION_BASE_TRANSITION_RESERVE ||
+                    shortlist.length >= candidateLimit) break;
+                const candidate = proposal.candidates[0];
+                const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                if (!candidate || !outgoing ||
+                    !expectedEncounterCandidateFamilies(candidate).includes("faction-damage") ||
+                    !expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank }).includes("base-damage") ||
+                    shortlist.includes(proposal)) continue;
+                shortlist.push(proposal);
+                factionBaseTransitions++;
+            }
+        }
         // Finite-encounter scoring is especially sensitive to elemental transitions;
         // reserve this family before proxy-adjacent base-damage/tempo alternatives
         // can consume the bounded single-replacement shortlist.
         const singleCandidateFamilies = [
             "tempo-damage-tradeoff", "elemental-cold-status", "elemental-toxin-status", "elemental-heat-status",
-            "elemental-electricity-status", "elemental-cold", "elemental-toxin",
+            "elemental-electricity-status", "elemental-magnetic-status", "elemental-magnetic",
+            "elemental-cold", "elemental-toxin",
             "elemental-heat", "elemental-heat-direct", "elemental-electricity", "elemental",
             "multishot", "faction-damage", "critical", "reload-fire-rate", "melee-attack-speed", "fire-rate",
-            "base-damage", "status", "weapon-tempo", "other",
+            "base-damage", "status-damage", "status-duration", "status", "weapon-tempo", "other",
         ];
         // Reserve one exact TTK evaluation for every distinct effect family
         // before spending the remaining shortlist on second choices from early
@@ -4369,9 +4659,10 @@ function refineBuildByExpectedEncounter(
             shortlistedCandidates.set(`${candidate.mod.uniqueName}@${candidate.rank}`, candidate);
         }
         const slotAlternativeFamilies = [
-            "tempo-damage-tradeoff", "critical", "reload-fire-rate", "melee-attack-speed", "base-damage",
+            "tempo-damage-tradeoff", "status-damage", "critical", "reload-fire-rate", "melee-attack-speed", "base-damage", "status-duration",
             "elemental-heat-status", "elemental-toxin-status", "elemental-cold-status", "elemental-electricity-status",
-            "elemental-heat", "elemental-toxin", "elemental-cold", "elemental-electricity", "elemental",
+            "elemental-heat", "elemental-toxin", "elemental-cold", "elemental-electricity",
+            "elemental-magnetic-status", "elemental-magnetic", "elemental",
             "fire-rate", "weapon-tempo", "multishot", "status", "faction-damage",
         ];
         const candidatesWithSlotAlternative = new Set<string>();
@@ -4425,6 +4716,36 @@ function refineBuildByExpectedEncounter(
                     slotAlternatives >= ENCOUNTER_SLOT_ALTERNATIVE_LIMIT) break;
             }
         }
+        if (goal === "windowDps") {
+            // A bounded proxy shortlist can include a strong candidate but spend
+            // its only alternate slot on another outgoing family. Preserve a
+            // couple of exact same-family substitutions (for example, one
+            // multishot mod replacing another) without consuming the broader
+            // cross-family slot budget.
+            let sameFamilyAlternatives = 0;
+            const representedSameFamilies = new Set<string>();
+            for (const proposal of sortedProposals) {
+                if (sameFamilyAlternatives >= WINDOW_DPS_SAME_FAMILY_SLOT_ALTERNATIVE_LIMIT) break;
+                const candidate = proposal.candidates[0];
+                const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                if (!candidate || !outgoing) continue;
+                const candidateKey = `${candidate.mod.uniqueName}@${candidate.rank}`;
+                if (!shortlistedCandidates.has(candidateKey)) continue;
+                const signature = `${candidateKey}|${proposal.replacedModUniqueName}`;
+                if (shortlistedReplacementSignatures.has(signature)) continue;
+                const outgoingFamilies = new Set(expectedEncounterCandidateFamilies({
+                    mod: outgoing.mod,
+                    rank: outgoing.rank,
+                }));
+                const sharedFamilies = expectedEncounterCandidateFamilies(candidate)
+                    .filter((family) => outgoingFamilies.has(family) && !representedSameFamilies.has(family));
+                if (!sharedFamilies.length) continue;
+                shortlistedReplacementSignatures.add(signature);
+                shortlist.push(proposal);
+                sharedFamilies.forEach((family) => representedSameFamilies.add(family));
+                sameFamilyAlternatives++;
+            }
+        }
         // Second choices from broad effect families use only the remaining budget
         // after slot-specific alternatives have been reserved.
         for (const family of singleCandidateFamilies) {
@@ -4465,9 +4786,193 @@ function refineBuildByExpectedEncounter(
                 candidatesReplacingSpecialDamageEffects.add(`${candidate.mod.uniqueName}@${candidate.rank}`);
             }
         }
+        const rankedFactionCandidateMoves = new Map<string, { candidate: Candidate; proxyScore: number }>();
+        for (const proposal of sortedProposals) {
+            const candidate = proposal.candidates[0];
+            if (!candidate || !expectedEncounterCandidateFamilies(candidate).includes("faction-damage")) continue;
+            const key = `${candidate.mod.uniqueName}@${candidate.rank}`;
+            const previous = rankedFactionCandidateMoves.get(key);
+            if (!previous || proposal.proxyScore > previous.proxyScore) {
+                rankedFactionCandidateMoves.set(key, { candidate, proxyScore: proposal.proxyScore });
+            }
+        }
+        const secondaryFactionCandidate = [...rankedFactionCandidateMoves.values()]
+            .sort((left, right) => right.proxyScore - left.proxyScore)[1]?.candidate;
+        if (goal === "windowDps") {
+            // Exact shield-heavy windows can favor elemental-status effects over
+            // a critical mod even when their sustained proxy ranks that swap low.
+            // Preserve one outgoing-critical slot option per primary element
+            // family from the existing bounded family-slot supplement.
+            for (const family of [
+                "elemental-cold-status", "elemental-toxin-status",
+                "elemental-heat-status", "elemental-electricity-status",
+            ]) {
+                if (familySlotExtras >= ENCOUNTER_FAMILY_SLOT_EXTRA_LIMIT) break;
+                const proposal = sortedProposals.find((entry) => {
+                    const candidate = entry.candidates[0];
+                    const outgoing = existing.find((equipped) => equipped.mod.uniqueName === entry.replacedModUniqueName);
+                    if (!candidate || !outgoing ||
+                        !expectedEncounterCandidateFamilies(candidate).includes(family) ||
+                        !expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank }).includes("critical")) {
+                        return false;
+                    }
+                    const signature = `${candidate.mod.uniqueName}@${candidate.rank}|${entry.replacedModUniqueName}`;
+                    return !shortlistedReplacementSignatures.has(signature);
+                });
+                if (!proposal) continue;
+                const candidate = proposal.candidates[0]!;
+                shortlistedReplacementSignatures.add(`${candidate.mod.uniqueName}@${candidate.rank}|${proposal.replacedModUniqueName}`);
+                shortlist.push(proposal);
+                familySlotExtras++;
+            }
+            if (hasMagneticDefensePool(targetFaction, opts.targetProfileOverride)) {
+                const preferredFactionCandidateKey = secondaryFactionCandidate
+                    ? `${secondaryFactionCandidate.mod.uniqueName}@${secondaryFactionCandidate.rank}`
+                    : null;
+                const magneticDefenseWindowSlotFamilies: Array<[string, (families: string[]) => boolean]> = [
+                    ["elemental-magnetic", (families) => families.includes("elemental")],
+                    ["multishot", (families) => families.includes("critical")],
+                    ["status", (families) => families.some((family) =>
+                        family.startsWith("elemental-") && family.endsWith("-status"),
+                    )],
+                    ["faction-damage", (families) => families.includes("multishot")],
+                ];
+                for (const [incomingFamily, outgoingFamilyMatches] of magneticDefenseWindowSlotFamilies) {
+                    if (familySlotExtras >= ENCOUNTER_FAMILY_SLOT_EXTRA_LIMIT) break;
+                    const proposal = sortedProposals.find((entry) => {
+                        const candidate = entry.candidates[0];
+                        const outgoing = existing.find((equipped) => equipped.mod.uniqueName === entry.replacedModUniqueName);
+                        const candidateKey = candidate ? `${candidate.mod.uniqueName}@${candidate.rank}` : "";
+                        const matchesIncomingFamily = incomingFamily === "faction-damage" && preferredFactionCandidateKey
+                            ? candidateKey === preferredFactionCandidateKey
+                            : !!candidate && expectedEncounterCandidateFamilies(candidate).includes(incomingFamily);
+                        if (!candidate || !outgoing ||
+                            !matchesIncomingFamily ||
+                            !outgoingFamilyMatches(expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank }))) {
+                            return false;
+                        }
+                        const signature = `${candidate.mod.uniqueName}@${candidate.rank}|${entry.replacedModUniqueName}`;
+                        return !shortlistedReplacementSignatures.has(signature);
+                    });
+                    if (!proposal) continue;
+                    const candidate = proposal.candidates[0]!;
+                    shortlistedReplacementSignatures.add(`${candidate.mod.uniqueName}@${candidate.rank}|${proposal.replacedModUniqueName}`);
+                    shortlist.push(proposal);
+                    familySlotExtras++;
+                }
+            }
+        }
+        if (goal === "timeToKill") {
+            // A tempo mod can improve finite TTK by replacing a status-tail slot
+            // even when the sustained proxy favors a direct-damage outgoing mod.
+            // Include reload-triggered fire rate, magazine/reload efficiency, and
+            // direct fire/attack speed alongside explicit damage-for-tempo mods.
+            // Keep exact status-tail comparisons for shortlisted tempo candidates
+            // before the remaining family-slot budget is spent.
+            const finiteTtkTempoFamilies = new Set([
+                "tempo-damage-tradeoff", "reload-fire-rate", "fire-rate",
+                "melee-attack-speed", "weapon-tempo",
+            ]);
+            const tempoCandidateMoves = [...shortlistedCandidates.entries()]
+                .filter(([, candidate]) => expectedEncounterCandidateFamilies(candidate)
+                    .some((family) => finiteTtkTempoFamilies.has(family)))
+                .map(([candidateKey, candidate]) => ({
+                    candidateKey,
+                    candidate,
+                    proxyScore: sortedProposals.find((proposal) => {
+                        const proposalCandidate = proposal.candidates[0];
+                        return proposalCandidate &&
+                            `${proposalCandidate.mod.uniqueName}@${proposalCandidate.rank}` === candidateKey;
+                    })?.proxyScore ?? Number.NEGATIVE_INFINITY,
+                }))
+                .sort((left, right) => right.proxyScore - left.proxyScore);
+            for (const { candidateKey } of tempoCandidateMoves) {
+                for (const outgoingFamily of ["status-duration", "status-damage"]) {
+                    if (familySlotExtras >= ENCOUNTER_FAMILY_SLOT_EXTRA_LIMIT) break;
+                    const proposal = sortedProposals.find((entry) => {
+                        const candidate = entry.candidates[0];
+                        const outgoing = existing.find((equipped) => equipped.mod.uniqueName === entry.replacedModUniqueName);
+                        if (!candidate || !outgoing ||
+                            `${candidate.mod.uniqueName}@${candidate.rank}` !== candidateKey ||
+                            shortlistedReplacementSignatures.has(`${candidateKey}|${entry.replacedModUniqueName}`)) return false;
+                        return expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank })
+                            .includes(outgoingFamily);
+                    });
+                    if (!proposal) continue;
+                    shortlistedReplacementSignatures.add(`${candidateKey}|${proposal.replacedModUniqueName}`);
+                    shortlist.push(proposal);
+                    familySlotExtras++;
+                }
+            }
+        }
+        // Full-tail window scoring makes status damage / duration swaps valuable
+        // even when their sustained-proxy score is modest. Prioritize those exact
+        // candidates so the bounded outgoing-slot family budget retains the move.
         const familySlotCandidateKeys = [...shortlistedCandidates.keys()].sort((left, right) => {
             const leftCandidate = shortlistedCandidates.get(left)!;
             const rightCandidate = shortlistedCandidates.get(right)!;
+            const hasWindowStatusTailSlot = (candidateKey: string, candidate: Candidate) =>
+                goal === "windowDps" &&
+                expectedEncounterCandidateFamilies(candidate).includes("status-damage") &&
+                sortedProposals.some((proposal) => {
+                    const proposalCandidate = proposal.candidates[0];
+                    if (!proposalCandidate || !proposal.replacedModUniqueName ||
+                        `${proposalCandidate.mod.uniqueName}@${proposalCandidate.rank}` !== candidateKey ||
+                        shortlistedReplacementSignatures.has(`${candidateKey}|${proposal.replacedModUniqueName}`)) return false;
+                    const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                    return !!outgoing && expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank })
+                        .includes("status-duration");
+                });
+            const leftWindowStatusTailSlot = hasWindowStatusTailSlot(left, leftCandidate);
+            const rightWindowStatusTailSlot = hasWindowStatusTailSlot(right, rightCandidate);
+            if (leftWindowStatusTailSlot !== rightWindowStatusTailSlot) {
+                return Number(rightWindowStatusTailSlot) - Number(leftWindowStatusTailSlot);
+            }
+            const leftWindowStatusDuration = goal === "windowDps" &&
+                expectedEncounterCandidateFamilies(leftCandidate).includes("status-duration");
+            const rightWindowStatusDuration = goal === "windowDps" &&
+                expectedEncounterCandidateFamilies(rightCandidate).includes("status-duration");
+            if (leftWindowStatusDuration !== rightWindowStatusDuration) {
+                return Number(rightWindowStatusDuration) - Number(leftWindowStatusDuration);
+            }
+            const hasWindowElementalCriticalSlot = (candidateKey: string, candidate: Candidate) =>
+                goal === "windowDps" &&
+                expectedEncounterCandidateFamilies(candidate).includes("elemental") &&
+                sortedProposals.some((proposal) => {
+                    const proposalCandidate = proposal.candidates[0];
+                    if (!proposalCandidate || !proposal.replacedModUniqueName ||
+                        `${proposalCandidate.mod.uniqueName}@${proposalCandidate.rank}` !== candidateKey ||
+                        shortlistedReplacementSignatures.has(`${candidateKey}|${proposal.replacedModUniqueName}`)) return false;
+                    const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                    return !!outgoing && expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank })
+                        .includes("critical");
+                });
+            const leftWindowElementalCriticalSlot = hasWindowElementalCriticalSlot(left, leftCandidate);
+            const rightWindowElementalCriticalSlot = hasWindowElementalCriticalSlot(right, rightCandidate);
+            if (leftWindowElementalCriticalSlot !== rightWindowElementalCriticalSlot) {
+                return Number(rightWindowElementalCriticalSlot) - Number(leftWindowElementalCriticalSlot);
+            }
+            const hasWindowWeaponTempoSlot = (candidateKey: string, candidate: Candidate) => {
+                if (goal !== "windowDps") return false;
+                const candidateFamilies = expectedEncounterCandidateFamilies(candidate);
+                if (!candidateFamilies.some((family) => [
+                    "elemental", "critical", "base-damage", "multishot", "status-damage", "faction-damage",
+                ].includes(family))) return false;
+                return sortedProposals.some((proposal) => {
+                    const proposalCandidate = proposal.candidates[0];
+                    if (!proposalCandidate || !proposal.replacedModUniqueName ||
+                        `${proposalCandidate.mod.uniqueName}@${proposalCandidate.rank}` !== candidateKey ||
+                        shortlistedReplacementSignatures.has(`${candidateKey}|${proposal.replacedModUniqueName}`)) return false;
+                    const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                    return !!outgoing && expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank })
+                        .includes("weapon-tempo");
+                });
+            };
+            const leftWindowWeaponTempoSlot = hasWindowWeaponTempoSlot(left, leftCandidate);
+            const rightWindowWeaponTempoSlot = hasWindowWeaponTempoSlot(right, rightCandidate);
+            if (leftWindowWeaponTempoSlot !== rightWindowWeaponTempoSlot) {
+                return Number(rightWindowWeaponTempoSlot) - Number(leftWindowWeaponTempoSlot);
+            }
             const leftSpecial = candidatesReplacingSpecialDamageEffects.has(left);
             const rightSpecial = candidatesReplacingSpecialDamageEffects.has(right);
             const leftPriority = Number(leftSpecial) * 2 + Number(leftSpecial &&
@@ -4477,6 +4982,8 @@ function refineBuildByExpectedEncounter(
             return rightPriority - leftPriority;
         });
         for (const candidateKey of familySlotCandidateKeys) {
+            const slotCandidate = shortlistedCandidates.get(candidateKey);
+            if (!slotCandidate) continue;
             const representedOutgoingFamilies = new Set<string>();
             for (const proposal of shortlist) {
                 const proposalCandidate = proposal.candidates[0];
@@ -4498,9 +5005,46 @@ function refineBuildByExpectedEncounter(
                 return outgoing && expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank })
                     .includes("weapon-specific-damage");
             });
+            const statusTailProposals = goal === "windowDps" &&
+                expectedEncounterCandidateFamilies(slotCandidate).includes("status-damage")
+                ? candidateProposals.filter((proposal) => {
+                    const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                    return outgoing && expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank })
+                        .includes("status-duration");
+                })
+                : [];
+            const windowTempoProposals = goal === "windowDps" &&
+                expectedEncounterCandidateFamilies(slotCandidate).some((family) => [
+                    "elemental", "critical", "base-damage", "multishot", "status-damage", "faction-damage",
+                ].includes(family))
+                ? candidateProposals.filter((proposal) => {
+                    const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                    return outgoing && expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank })
+                        .includes("weapon-tempo");
+                })
+                : [];
+            const elementalCriticalProposals = goal === "windowDps" &&
+                expectedEncounterCandidateFamilies(slotCandidate).includes("elemental")
+                ? candidateProposals.filter((proposal) => {
+                    const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                    return outgoing && expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank })
+                        .includes("critical");
+                })
+                : [];
             const prioritizedCandidateProposals = [
                 ...specialEffectProposals,
-                ...candidateProposals.filter((proposal) => !specialEffectProposals.includes(proposal)),
+                ...statusTailProposals.filter((proposal) => !specialEffectProposals.includes(proposal)),
+                ...elementalCriticalProposals.filter((proposal) =>
+                    !specialEffectProposals.includes(proposal) && !statusTailProposals.includes(proposal),
+                ),
+                ...windowTempoProposals.filter((proposal) =>
+                    !specialEffectProposals.includes(proposal) && !statusTailProposals.includes(proposal) &&
+                    !elementalCriticalProposals.includes(proposal),
+                ),
+                ...candidateProposals.filter((proposal) =>
+                    !specialEffectProposals.includes(proposal) && !statusTailProposals.includes(proposal) &&
+                    !elementalCriticalProposals.includes(proposal) && !windowTempoProposals.includes(proposal),
+                ),
             ];
             for (const proposal of prioritizedCandidateProposals) {
                 if (familySlotExtras >= ENCOUNTER_FAMILY_SLOT_EXTRA_LIMIT) break;
@@ -4534,6 +5078,54 @@ function refineBuildByExpectedEncounter(
             }
             removalProposalsAdded++;
         }
+        if (goal === "windowDps" && pass >= ENCOUNTER_WINDOW_DPS_REFINE_PASSES) {
+            // Proxy-led search is fast, but can rank the best outgoing slot too
+            // low for a strong incoming mod. Finish with exact legal one-mod
+            // neighborhoods; repeat after an improving move until the local
+            // neighborhood stalls or the explicit latency cap is reached.
+            shortlist = sortedProposals;
+        }
+        if (goal === "timeToKill" && hasMagneticDefenseTargetPool) {
+            // Mixed defenses can reward a different ordered pair of pure
+            // elements or a critical/status mod replacing an elemental-status
+            // mod. Keep the proxy-best legal proposal for each transition.
+            const pureElementFamilies = new Set([
+                "elemental-heat", "elemental-cold", "elemental-electricity", "elemental-toxin",
+            ]);
+            const addTransitionFamilyProposals = (
+                transitionFor: (incoming: string[], outgoing: string[]) => string | null,
+                proposalLimit: number,
+                alternativesPerTransition = 1,
+            ) => {
+                const transitionCounts = new Map<string, number>();
+                let added = 0;
+                for (const proposal of sortedProposals) {
+                    if (added >= proposalLimit) break;
+                    const candidate = proposal.candidates[0];
+                    const outgoing = existing.find((entry) => entry.mod.uniqueName === proposal.replacedModUniqueName);
+                    if (!candidate || !outgoing) continue;
+                    const incomingFamilies = expectedEncounterCandidateFamilies(candidate);
+                    const outgoingFamilies = expectedEncounterCandidateFamilies({ mod: outgoing.mod, rank: outgoing.rank });
+                    const transition = transitionFor(incomingFamilies, outgoingFamilies);
+                    if (!transition || (transitionCounts.get(transition) ?? 0) >= alternativesPerTransition) continue;
+                    transitionCounts.set(transition, (transitionCounts.get(transition) ?? 0) + 1);
+                    if (shortlist.includes(proposal) || deferredTtkFamilyTransitions.includes(proposal)) continue;
+                    deferredTtkFamilyTransitions.push(proposal);
+                    added++;
+                }
+            };
+            addTransitionFamilyProposals((incoming, outgoing) => {
+                const incomingElement = incoming.find((family) => pureElementFamilies.has(family));
+                const outgoingElement = outgoing.find((family) => pureElementFamilies.has(family));
+                return incomingElement && outgoingElement && incomingElement !== outgoingElement
+                    ? `${incomingElement}=>${outgoingElement}`
+                    : null;
+            }, ENCOUNTER_TTK_PURE_ELEMENT_TRANSITION_LIMIT);
+            addTransitionFamilyProposals((incoming, outgoing) => {
+                const statusElement = outgoing.find((family) => /^elemental-(?:heat|cold|electricity|toxin)-status$/.test(family));
+                return incoming.includes("critical") && statusElement ? `critical=>${statusElement}` : null;
+            }, ENCOUNTER_TTK_CRITICAL_STATUS_TRANSITION_LIMIT, ENCOUNTER_TTK_CRITICAL_STATUS_ALTERNATIVES_PER_TRANSITION);
+        }
         if (!shortlist.length) break;
         refreshJointArcaneProxies(shortlist, singleCandidateFamilies);
 
@@ -4565,6 +5157,17 @@ function refineBuildByExpectedEncounter(
                 bestProposalArcaneEffect = evaluation.arcaneEffect;
             }
         }
+        if (!bestProposal && deferredTtkFamilyTransitions.length) {
+            for (const proposal of deferredTtkFamilyTransitions) {
+                const evaluation = scoreProposal(proposal);
+                candidatesEvaluated++;
+                if (isFiniteObjectiveBetter(goal, evaluation.score, best)) {
+                    best = evaluation.score;
+                    bestProposal = proposal;
+                    bestProposalArcaneEffect = evaluation.arcaneEffect;
+                }
+            }
+        }
         // A useful TTK build can require a pair of mutually reinforcing swaps:
         // neither move may win alone, so search pairs after the single-mod
         // neighborhood stalls.
@@ -4587,39 +5190,160 @@ function refineBuildByExpectedEncounter(
                     candidateMoves.set(candidateKey, { candidate, proxyScore: proposal.proxyScore });
                 }
             }
+            // A candidate can be illegal as a one-mod replacement because its
+            // higher drain exceeds the Forma/capacity limit, yet become legal
+            // when the paired replacement removes another expensive mod. Keep
+            // such candidates eligible for the bounded pair pool by ranking a
+            // capacity-relaxed single-slot proxy; the actual pair placement
+            // below still enforces compatibility and exact capacity.
+            for (const candidate of candidates) {
+                const candidateKey = `${candidate.mod.uniqueName}@${candidate.rank}`;
+                if (candidateMoves.has(candidateKey) || existing.some((entry) =>
+                    entry.mod.uniqueName === candidate.mod.uniqueName && entry.rank === candidate.rank,
+                )) continue;
+                let bestProxyScore = Number.NEGATIVE_INFINITY;
+                for (const outgoing of existing) {
+                    if (lockedSlots[outgoing.index]) continue;
+                    const trialSlots = [...slots];
+                    const trialRanks = [...ranks];
+                    trialSlots[outgoing.index] = candidate.mod;
+                    trialRanks[outgoing.index] = candidate.rank;
+                    const selectedMods = trialSlots.filter((mod): mod is ModEntry => !!mod);
+                    const uniqueNames = selectedMods.map((mod) => mod.uniqueName);
+                    const incompatibilityGroups = selectedMods
+                        .map((mod) => mod.incompatibilityGroup)
+                        .filter(Boolean);
+                    if (new Set(uniqueNames).size !== uniqueNames.length ||
+                        new Set(incompatibilityGroups).size !== incompatibilityGroups.length) continue;
+                    bestProxyScore = Math.max(bestProxyScore, scoreSlots(
+                        weapon,
+                        trialSlots,
+                        trialRanks,
+                        goal === "timeToKill" ? "scaling" : goal,
+                        targetFaction,
+                        currentArcaneEffect,
+                        [...preEquippedEffects, ...extraEffects],
+                        opts.conditionalState,
+                        opts.targetProfileOverride,
+                        undefined,
+                        opts.meleeStanceCombo,
+                    ));
+                }
+                if (Number.isFinite(bestProxyScore)) {
+                    candidateMoves.set(candidateKey, { candidate, proxyScore: bestProxyScore });
+                }
+            }
             const rankedCandidateMoves = [...candidateMoves.values()]
                 .sort((left, right) => right.proxyScore - left.proxyScore);
             const pairCandidatePool: Candidate[] = [];
             const pairCandidateKeys = new Set<string>();
+            const hasMagneticDefenseTargetPool = hasMagneticDefensePool(targetFaction, opts.targetProfileOverride);
+            const preserveFactionElementalPair = goal === "windowDps" && hasMagneticDefenseTargetPool;
+            const pairCandidatePoolLimit = preserveFactionElementalPair
+                ? ENCOUNTER_WINDOW_DPS_PAIR_CANDIDATE_POOL_LIMIT
+                : ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT;
+            const pairRefineCandidateLimit = preserveFactionElementalPair
+                ? ENCOUNTER_WINDOW_DPS_PAIR_REFINE_CANDIDATE_LIMIT
+                : ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT;
             const addPairCandidate = (entry: { candidate: Candidate }) => {
                 const key = `${entry.candidate.mod.uniqueName}@${entry.candidate.rank}`;
-                if (pairCandidateKeys.has(key) || pairCandidatePool.length >= ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT) return;
+                if (pairCandidateKeys.has(key) || pairCandidatePool.length >= pairCandidatePoolLimit) return;
                 pairCandidateKeys.add(key);
                 pairCandidatePool.push(entry.candidate);
             };
             const familyOrder = [
-                "elemental-cold-status", "elemental-toxin-status", "elemental-heat-status",
-                "elemental-electricity-status", "elemental-cold", "elemental-toxin",
-                "elemental-heat", "elemental-electricity",
-                "elemental", "multishot", "critical", "reload-fire-rate", "fire-rate", "base-damage",
-                "faction-damage", "status", "weapon-tempo", "tempo-damage-tradeoff", "other",
+                ...(preserveFactionElementalPair ? ["elemental-magnetic"] : []),
+                "status-damage", "status-duration", "critical", "base-damage", "faction-damage",
+                "multishot", "reload-fire-rate", "fire-rate", "melee-attack-speed", "weapon-tempo",
+                "tempo-damage-tradeoff", "elemental-cold-status", "elemental-toxin-status",
+                "elemental-heat-status", "elemental-electricity-status", "elemental-cold", "elemental-toxin",
+                "elemental-heat", "elemental-electricity", "elemental", "status", "other",
             ];
-            for (const family of familyOrder) {
+            const addTopCandidatesForFamily = (family: string, limit: number) => {
                 let addedForFamily = 0;
                 for (const entry of rankedCandidateMoves) {
-                    if (addedForFamily >= ENCOUNTER_PAIR_CANDIDATES_PER_FAMILY) break;
+                    if (addedForFamily >= limit || pairCandidatePool.length >= pairCandidatePoolLimit) break;
                     if (!expectedEncounterCandidateFamilies(entry.candidate).includes(family)) continue;
                     const key = `${entry.candidate.mod.uniqueName}@${entry.candidate.rank}`;
                     if (pairCandidateKeys.has(key)) continue;
+                    const previousPoolLength = pairCandidatePool.length;
                     addPairCandidate(entry);
-                    if (pairCandidateKeys.has(key)) addedForFamily++;
+                    if (pairCandidatePool.length > previousPoolLength) addedForFamily++;
                 }
+            };
+            // A two-out/two-in improvement may need two different stat families.
+            // Taking two candidates from each early elemental family filled the
+            // small pool before status duration, status damage, and critical
+            // candidates could participate. Round-robin one per family first,
+            // then use remaining slots for second choices. The magnetic-defense
+            // window path reserves its last two slots after its full 15-family
+            // pass so a pair can also use two candidates from one family.
+            const firstRoundLimit = preserveFactionElementalPair
+                ? ENCOUNTER_WINDOW_DPS_PAIR_FIRST_ROUND_LIMIT
+                : pairCandidatePoolLimit;
+            for (const family of familyOrder) {
+                if (pairCandidatePool.length >= firstRoundLimit) break;
+                addTopCandidatesForFamily(family, 1);
+            }
+            if (preserveFactionElementalPair) {
+                // Reserve a second multishot candidate for pool-target pair
+                // swaps; the best proxy candidate can lose once paired with
+                // critical chance and a base-damage slot is removed.
+                addTopCandidatesForFamily("multishot", 1);
+                // Keep a candidate for any primary-element Status Chance
+                // family missing from the first pass. A bounded exact pair
+                // check can then combine it with multishot when two installed
+                // elemental mods underperform on a Shield/Overguard pool.
+                for (const family of [
+                    "elemental-heat-status", "elemental-cold-status",
+                    "elemental-electricity-status", "elemental-toxin-status",
+                ]) {
+                    if (pairCandidatePool.some((candidate) =>
+                        expectedEncounterCandidateFamilies(candidate).includes(family))) continue;
+                    addTopCandidatesForFamily(family, 1);
+                }
+                // Some complementary pairs use a candidate that combines
+                // critical chance and fire rate plus a separate fire-rate mod.
+                // Keep both candidates eligible even if the one-per-family
+                // first round filled before reaching their second choices.
+                const criticalFireRateCandidate = rankedCandidateMoves.find((entry) => {
+                    const families = expectedEncounterCandidateFamilies(entry.candidate);
+                    return families.includes("critical") && families.includes("fire-rate");
+                });
+                const separateFireRateCandidate = rankedCandidateMoves.find((entry) => {
+                    const families = expectedEncounterCandidateFamilies(entry.candidate);
+                    return families.includes("fire-rate") && !families.includes("critical");
+                });
+                if (criticalFireRateCandidate) addPairCandidate(criticalFireRateCandidate);
+                if (separateFireRateCandidate) addPairCandidate(separateFireRateCandidate);
+            }
+            const rankedSecondChoiceFamilies = familyOrder
+                .map((family, index) => {
+                    const nextCandidate = rankedCandidateMoves.find((entry) => {
+                        const key = `${entry.candidate.mod.uniqueName}@${entry.candidate.rank}`;
+                        return !pairCandidateKeys.has(key) &&
+                            expectedEncounterCandidateFamilies(entry.candidate).includes(family);
+                    });
+                    return { family, index, proxyScore: nextCandidate?.proxyScore ?? Number.NEGATIVE_INFINITY };
+                })
+                .sort((left, right) => right.proxyScore - left.proxyScore || left.index - right.index)
+                .map((entry) => entry.family);
+            const secondChoiceFamilyOrder = preserveFactionElementalPair
+                ? [
+                    "faction-damage",
+                    "base-damage",
+                    ...rankedSecondChoiceFamilies.filter((family) =>
+                        family !== "faction-damage" && family !== "base-damage",
+                    ),
+                ]
+                : rankedSecondChoiceFamilies;
+            for (const family of secondChoiceFamilyOrder) {
+                addTopCandidatesForFamily(family, Math.max(0, ENCOUNTER_PAIR_CANDIDATES_PER_FAMILY - 1));
             }
             for (const entry of rankedCandidateMoves) {
-                if (pairCandidatePool.length >= ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT) break;
+                if (pairCandidatePool.length >= pairCandidatePoolLimit) break;
                 addPairCandidate(entry);
             }
-
             if (pairCandidatePool.length >= 2) {
                 const mutableSlots = slots.flatMap((mod, index) => lockedSlots[index]
                     ? []
@@ -4632,10 +5356,6 @@ function refineBuildByExpectedEncounter(
                         for (let leftCandidate = 0; leftCandidate < pairCandidatePool.length; leftCandidate++) {
                             for (let rightCandidate = leftCandidate + 1; rightCandidate < pairCandidatePool.length; rightCandidate++) {
                                 const incoming = [pairCandidatePool[leftCandidate], pairCandidatePool[rightCandidate]];
-                                const incomingHasElements = incoming.some((candidate) =>
-                                    expectedEncounterCandidateFamilies(candidate).includes("elemental"),
-                                );
-                                if (allowForma && !incomingHasElements && (leftSlot !== 0 || rightSlot !== 1)) continue;
                                 const trialSlots = [...slots];
                                 const trialRanks = [...ranks];
                                 trialSlots[mutableSlots[leftSlot].index] = incoming[0].mod;
@@ -4750,7 +5470,7 @@ function refineBuildByExpectedEncounter(
                 // pairing misses coordinated element/tempo swaps around nonlinear
                 // status thresholds.
                 for (const group of [...proposalGroups.values()].slice(0, ENCOUNTER_PAIR_INCOMING_VARIANT_GROUP_LIMIT)) {
-                    if (pairShortlist.length >= ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT) break;
+                    if (pairShortlist.length >= ENCOUNTER_PAIR_BASE_REFINE_CANDIDATE_LIMIT) break;
                     const primary = group.find((proposal) => pairShortlist.includes(proposal)) ?? group[0];
                     if (!primary) continue;
                     if (!pairShortlist.includes(primary)) pairShortlist.push(primary);
@@ -4758,8 +5478,377 @@ function refineBuildByExpectedEncounter(
                     const alternative = group.find((proposal) => proposal.elementTheme !== primary.elementTheme) ??
                         group.find((proposal) => pairFamilySignature(proposal) !== primaryFamily);
                     if (alternative && !pairShortlist.includes(alternative) &&
-                        pairShortlist.length < ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT) {
+                        pairShortlist.length < ENCOUNTER_PAIR_BASE_REFINE_CANDIDATE_LIMIT) {
                         pairShortlist.push(alternative);
+                    }
+                }
+                if (goal === "timeToKill") {
+                    // Preserve a coordinated elemental-status plus fire-rate
+                    // tradeoff even when other incoming pairs have a stronger
+                    // sustained proxy. Its exact value can depend on the target's
+                    // status tail and per-shot damage after both outgoing slots are
+                    // chosen, so family diversity alone may collapse it into a
+                    // proxy-equivalent pair.
+                    const elementalStatusTempoPair = sortedPairProposals.find((proposal) => {
+                        const families = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                        const hasElementalStatus = families.some((candidateFamilies) => candidateFamilies.some((family) =>
+                            family.startsWith("elemental-") && family.endsWith("-status"),
+                        ));
+                        const hasTempoTradeoff = families.some((candidateFamilies) =>
+                            candidateFamilies.includes("tempo-damage-tradeoff"),
+                        );
+                        return hasElementalStatus && hasTempoTradeoff;
+                    });
+                    if (elementalStatusTempoPair && !pairShortlist.includes(elementalStatusTempoPair) &&
+                        pairShortlist.length < pairRefineCandidateLimit + ENCOUNTER_PAIR_ELEMENTAL_STATUS_TEMPO_RESERVE) {
+                        pairShortlist.push(elementalStatusTempoPair);
+                    }
+
+                    if (hasMagneticDefenseTargetPool) {
+                        // Mixed-defense TTK can reward a critical-damage upgrade
+                        // paired with a status-capable element while replacing
+                        // two installed elemental mods. Preserve a bounded set
+                        // of distinct outgoing element/status mixes because the
+                        // scaling proxy can underrank the exact finite result.
+                        const elementalStatusCriticalPairs = new Set<string>();
+                        let elementalStatusCriticalPairsAdded = 0;
+                        for (const proposal of sortedPairProposals) {
+                            const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                            if (!proposal.candidates.some(hasExpectedEncounterCriticalDamage)) continue;
+                            const incomingElementalStatusFamilies = incomingFamilies.flatMap((families) =>
+                                families.filter((family) => /^elemental-(?:heat|cold|electricity|toxin)-status$/.test(family)),
+                            );
+                            if (incomingElementalStatusFamilies.length === 0) continue;
+                            const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                            const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                                ? [expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })]
+                                : [],
+                            );
+                            const outgoingElementalCount = outgoingFamilies.filter((families) =>
+                                families.some((family) => family === "elemental" || family.startsWith("elemental-")),
+                            ).length;
+                            const outgoingElementalStatusFamilies = outgoingFamilies.flatMap((families) =>
+                                families.filter((family) => /^elemental-(?:heat|cold|electricity|toxin)-status$/.test(family)),
+                            );
+                            if (outgoingElementalCount < 2 || outgoingElementalStatusFamilies.length === 0) continue;
+                            const signature = [
+                                incomingPairSignature(proposal),
+                                [...incomingElementalStatusFamilies].sort().join("+"),
+                                [...outgoingElementalStatusFamilies].sort().join("+"),
+                                outgoingFamilies.flatMap((families) => families.filter((family) => family === "elemental" ||
+                                    /^elemental-(?:heat|cold|electricity|toxin)$/.test(family))).sort().join("+"),
+                            ].join("=>");
+                            if (elementalStatusCriticalPairs.has(signature) || pairShortlist.includes(proposal)) continue;
+                            elementalStatusCriticalPairs.add(signature);
+                            if (pairShortlist.length >= pairRefineCandidateLimit +
+                                ENCOUNTER_PAIR_ELEMENTAL_STATUS_TEMPO_RESERVE +
+                                ENCOUNTER_PAIR_TTK_ELEMENTAL_STATUS_CRITICAL_RESERVE) break;
+                            pairShortlist.push(proposal);
+                            elementalStatusCriticalPairsAdded++;
+                            if (elementalStatusCriticalPairsAdded >= ENCOUNTER_PAIR_TTK_ELEMENTAL_STATUS_CRITICAL_RESERVE) break;
+                        }
+                    }
+                }
+                if (goal === "windowDps") {
+                    // The sustained proxy undervalues status-damage plus
+                    // status-duration pairs relative to the strict damage window
+                    // objective. Reserve exact-score slots for those complementary
+                    // families before generic pair diversity fills the shortlist.
+                    const alreadyRepresentedPairs = new Set(pairShortlist.map(incomingPairSignature));
+                    let statusTailPairsAdded = 0;
+                    for (const proposal of sortedPairProposals) {
+                        if (statusTailPairsAdded >= ENCOUNTER_PAIR_STATUS_TAIL_RESERVE ||
+                            pairShortlist.length >= pairRefineCandidateLimit) break;
+                        const families = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                        if (!families.some((entry) => entry.includes("status-damage")) ||
+                            !families.some((entry) => entry.includes("status-duration"))) continue;
+                        const signature = incomingPairSignature(proposal);
+                        if (alreadyRepresentedPairs.has(signature)) continue;
+                        const primary = (proposalGroups.get(signature) ?? [proposal])[0];
+                        if (!primary || pairShortlist.includes(primary)) continue;
+                        pairShortlist.push(primary);
+                        alreadyRepresentedPairs.add(signature);
+                        statusTailPairsAdded++;
+                    }
+
+                    if (preserveFactionElementalPair) {
+                        // A strict window can reward status-damage and critical
+                        // chance together even when the sustained proxy prefers
+                        // keeping elemental slots. Reserve the interaction only
+                        // when the target has Shields or Overguard.
+                        const statusCriticalElementalPair = sortedPairProposals.find((proposal) => {
+                            const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                            if (!incomingFamilies.some((families) => families.includes("status-damage")) ||
+                                !incomingFamilies.some((families) => families.includes("critical"))) return false;
+                            const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                            const outgoingElementalCount = slots.filter((mod, index) => mod &&
+                                !retainedNames.has(mod.uniqueName) &&
+                                expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })
+                                    .includes("elemental"),
+                            ).length;
+                            return outgoingElementalCount >= 2;
+                        });
+                        if (statusCriticalElementalPair && !pairShortlist.includes(statusCriticalElementalPair) &&
+                            pairShortlist.length < pairRefineCandidateLimit) {
+                            pairShortlist.push(statusCriticalElementalPair);
+                        }
+
+                        // Elemental status chance plus base damage can beat an
+                        // elemental + critical pair when a shielded target pool
+                        // changes the value of those effects over the window.
+                        const elementalStatusBaseCriticalPair = sortedPairProposals.find((proposal) => {
+                            const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                            const hasElementalStatus = incomingFamilies.some((families) => families.some((family) =>
+                                family.startsWith("elemental-") && family.endsWith("-status"),
+                            ));
+                            if (!hasElementalStatus || !incomingFamilies.some((families) => families.includes("base-damage"))) {
+                                return false;
+                            }
+                            const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                            const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                                ? [expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })]
+                                : [],
+                            );
+                            const elementalOut = outgoingFamilies.findIndex((families) => families.includes("elemental"));
+                            return elementalOut >= 0 && outgoingFamilies.some((families, index) =>
+                                index !== elementalOut && families.includes("critical"),
+                            );
+                        });
+                        if (elementalStatusBaseCriticalPair && !pairShortlist.includes(elementalStatusBaseCriticalPair) &&
+                            pairShortlist.length < pairRefineCandidateLimit) {
+                            pairShortlist.push(elementalStatusBaseCriticalPair);
+                        }
+
+                        // Critical/fire-rate pairs can replace a faction bonus
+                        // plus an existing tempo mod under the strict window's
+                        // finite attack count. Preserve a small number of
+                        // distinct incoming pairs because proxy-equivalent
+                        // families can have different exact window scores.
+                        const criticalFireRateFactionPairs: EncounterReplacementProposal[] = [];
+                        const criticalFireRateIncomingPairs = new Set<string>();
+                        for (const proposal of sortedPairProposals) {
+                            const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                            if (!incomingFamilies.some((families) => families.includes("critical")) ||
+                                !incomingFamilies.some((families) => families.includes("fire-rate"))) continue;
+                            const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                            const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                                ? [expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })]
+                                : [],
+                            );
+                            if (!outgoingFamilies.some((families) => families.includes("faction-damage")) ||
+                                !outgoingFamilies.some((families) => families.includes("fire-rate"))) continue;
+                            const incomingSignature = incomingPairSignature(proposal);
+                            if (criticalFireRateIncomingPairs.has(incomingSignature)) continue;
+                            criticalFireRateIncomingPairs.add(incomingSignature);
+                            criticalFireRateFactionPairs.push(proposal);
+                            if (criticalFireRateFactionPairs.length >= ENCOUNTER_PAIR_CRITICAL_FIRE_RATE_FACTION_RESERVE) break;
+                        }
+                        for (const proposal of criticalFireRateFactionPairs) {
+                            if (pairShortlist.length >= pairRefineCandidateLimit) break;
+                            if (!pairShortlist.includes(proposal)) pairShortlist.push(proposal);
+                        }
+                    }
+
+                    // Faction and critical bonuses can combine into a strong
+                    // direct-damage pair while replacing an installed faction
+                    // mod and additive damage mod. Preserve one such family
+                    // transition for exact scoring even when the sustained
+                    // proxy ranks other incoming pairs first.
+                    const factionCriticalBasePair = sortedPairProposals.find((proposal) => {
+                        const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                        if (!incomingFamilies.some((families) => families.includes("faction-damage")) ||
+                            !incomingFamilies.some((families) => families.includes("critical"))) return false;
+                        const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                        const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                            ? expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })
+                            : [],
+                        );
+                        return outgoingFamilies.includes("faction-damage") && outgoingFamilies.includes("base-damage");
+                    });
+                    if (factionCriticalBasePair && !pairShortlist.includes(factionCriticalBasePair) &&
+                        pairShortlist.length < pairRefineCandidateLimit) {
+                        pairShortlist.push(factionCriticalBasePair);
+                    }
+
+                    if (preserveFactionElementalPair) {
+                        // Magnetic plus heat/status can beat proxy-leading pairs
+                        // against Shield or Overguard pools. Keep one exact
+                        // candidate for this elemental transition before the
+                        // faction/element-status reserve fills the final slot.
+                        const magneticHeatStatusPair = sortedPairProposals.find((proposal) => {
+                            const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                            return incomingFamilies.some((families) => families.includes("elemental-magnetic")) &&
+                                incomingFamilies.some((families) => families.some((family) =>
+                                    family === "elemental-heat" || family === "elemental-heat-status" || family === "elemental-heat-direct",
+                                ));
+                        });
+                        if (magneticHeatStatusPair && !pairShortlist.includes(magneticHeatStatusPair) &&
+                            pairShortlist.length < pairRefineCandidateLimit) {
+                            pairShortlist.push(magneticHeatStatusPair);
+                        }
+                    }
+
+                    // Shield-heavy exact windows can reward a faction + elemental
+                    // status pair while replacing both a critical and an element
+                    // mod. Keep one such cross-family slot combination beyond the
+                    // established base and status-tail pair budgets.
+                    if (preserveFactionElementalPair) {
+                        const secondaryFactionCandidate = rankedCandidateMoves
+                            .filter((entry) => expectedEncounterCandidateFamilies(entry.candidate).includes("faction-damage"))[1];
+                        const secondaryFactionCandidateKey = secondaryFactionCandidate
+                            ? `${secondaryFactionCandidate.candidate.mod.uniqueName}@${secondaryFactionCandidate.candidate.rank}`
+                            : null;
+                        const factionElementalStatusPair = sortedPairProposals.find((proposal) => {
+                            if (pairShortlist.includes(proposal)) return false;
+                            const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                            const includesSecondaryFaction = !!secondaryFactionCandidateKey && proposal.candidates.some((candidate) =>
+                                `${candidate.mod.uniqueName}@${candidate.rank}` === secondaryFactionCandidateKey,
+                            );
+                            if (!includesSecondaryFaction ||
+                                !incomingFamilies.some((families, index) =>
+                                    index !== proposal.candidates.findIndex((candidate) =>
+                                        `${candidate.mod.uniqueName}@${candidate.rank}` === secondaryFactionCandidateKey,
+                                    ) && families.some((family) => family.startsWith("elemental-") && family.endsWith("-status")),
+                                )) return false;
+                            const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                            const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                                ? expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })
+                                : [],
+                            );
+                            return outgoingFamilies.includes("critical") && outgoingFamilies.includes("elemental");
+                        });
+                        if (factionElementalStatusPair && pairShortlist.length < pairRefineCandidateLimit) {
+                            pairShortlist.push(factionElementalStatusPair);
+                        }
+
+                        // Critical upgrades can pair well against an installed
+                        // multishot mod and elemental status mod even when their
+                        // sustained proxy is weak. Preserve the best candidate
+                        // for each primary elemental status family so a proxy
+                        // winner for one element cannot crowd out the others.
+                        const criticalMultishotElementalStatusPairs = new Map<string, EncounterReplacementProposal>();
+                        for (const proposal of sortedPairProposals) {
+                            const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                            if (incomingFamilies.length !== 2 || !incomingFamilies.every((families) => families.includes("critical"))) {
+                                continue;
+                            }
+                            const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                            const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                                ? [expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })]
+                                : [],
+                            );
+                            const multishotIndex = outgoingFamilies.findIndex((families) => families.includes("multishot"));
+                            if (multishotIndex < 0) continue;
+                            for (let index = 0; index < outgoingFamilies.length; index++) {
+                                if (index === multishotIndex) continue;
+                                const statusFamily = outgoingFamilies[index].find((family) =>
+                                    family.startsWith("elemental-") && family.endsWith("-status"),
+                                );
+                                if (!statusFamily || criticalMultishotElementalStatusPairs.has(statusFamily)) continue;
+                                criticalMultishotElementalStatusPairs.set(statusFamily, proposal);
+                            }
+                            if (criticalMultishotElementalStatusPairs.size >= ENCOUNTER_PAIR_CRITICAL_MULTISHOT_ELEMENTAL_STATUS_RESERVE) {
+                                break;
+                            }
+                        }
+                        for (const proposal of criticalMultishotElementalStatusPairs.values()) {
+                            if (pairShortlist.length >= pairRefineCandidateLimit) break;
+                            if (!pairShortlist.includes(proposal)) pairShortlist.push(proposal);
+                        }
+
+                        if (preserveFactionElementalPair) {
+                            // On shielded pools, preserve the coordinated
+                            // elemental-status plus multishot transition when
+                            // it replaces two installed elemental mods. The
+                            // sustained proxy can underrank this pair even
+                            // though its exact finite-window score improves.
+                            const multishotElementalStatusPairs = new Map<string, EncounterReplacementProposal>();
+                            for (const proposal of sortedPairProposals) {
+                                const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                                if (incomingFamilies.length !== 2) continue;
+                                const multishotIndex = incomingFamilies.findIndex((families) => families.includes("multishot"));
+                                if (multishotIndex < 0) continue;
+                                const statusFamilies = incomingFamilies[1 - multishotIndex]?.filter((family) =>
+                                    family.startsWith("elemental-") && family.endsWith("-status"),
+                                ) ?? [];
+                                if (statusFamilies.length === 0) continue;
+                                const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                                const outgoingElementalFamilies = slots.flatMap((mod, index) => mod &&
+                                    !retainedNames.has(mod.uniqueName)
+                                    ? expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })
+                                        .filter((family) => /^elemental-(?:heat|cold|electricity|toxin|magnetic|viral|corrosive|radiation|blast|gas|void|tau)$/.test(family))
+                                    : [],
+                                ).sort();
+                                if (outgoingElementalFamilies.length < 2) continue;
+                                for (const statusFamily of statusFamilies) {
+                                    const key = [
+                                        proposal.candidates[multishotIndex]?.mod.uniqueName ?? "",
+                                        statusFamily,
+                                        outgoingElementalFamilies.join("+"),
+                                    ].join("|");
+                                    if (!multishotElementalStatusPairs.has(key)) {
+                                        multishotElementalStatusPairs.set(key, proposal);
+                                    }
+                                }
+                                if (multishotElementalStatusPairs.size >= ENCOUNTER_PAIR_MULTISHOT_ELEMENTAL_STATUS_RESERVE) {
+                                    break;
+                                }
+                            }
+                            for (const proposal of multishotElementalStatusPairs.values()) {
+                                if (pairShortlist.length >= pairRefineCandidateLimit) break;
+                                if (!pairShortlist.includes(proposal)) pairShortlist.push(proposal);
+                            }
+                        }
+                    }
+                }
+                if (goal === "windowDps") {
+                    // Proxy-equivalent mods can interact with slot capacity and
+                    // exact five-second event counts. Preserve a few legal pairs
+                    // whose incoming and outgoing effect-family multisets match;
+                    // broad cross-family reserves otherwise crowd out these
+                    // same-family substitutions before exact scoring.
+                    const representedSameFamilyPairs = new Set(pairShortlist.map(pairFamilySignature));
+                    let sameFamilyPairsAdded = 0;
+                    for (const proposal of sortedPairProposals) {
+                        if (sameFamilyPairsAdded >= WINDOW_DPS_SAME_FAMILY_PAIR_RESERVE ||
+                            pairShortlist.length >= pairRefineCandidateLimit) break;
+                        const incomingFamilies = proposal.candidates
+                            .map((candidate) => expectedEncounterCandidateFamilies(candidate).sort().join("+"))
+                            .sort();
+                        const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                        const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                            ? [expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit }).sort().join("+")]
+                            : [],
+                        ).sort();
+                        if (incomingFamilies.join("::") !== outgoingFamilies.join("::")) continue;
+                        const signature = pairFamilySignature(proposal);
+                        if (representedSameFamilyPairs.has(signature) || pairShortlist.includes(proposal)) continue;
+                        representedSameFamilyPairs.add(signature);
+                        pairShortlist.push(proposal);
+                        sameFamilyPairsAdded++;
+                    }
+
+                    if (preserveFactionElementalPair) {
+                        // On pool targets, preserving multishot while replacing
+                        // an additive-damage slot with a critical-chance slot
+                        // can improve the capped finite window even when the
+                        // sustained proxy prefers the installed base damage.
+                        const criticalMultishotBasePair = sortedPairProposals.find((proposal) => {
+                            const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                            if (!incomingFamilies.some((families) => families.includes("critical")) ||
+                                !incomingFamilies.some((families) => families.includes("multishot"))) return false;
+                            const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                            const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                                ? expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })
+                                : [],
+                            );
+                            return outgoingFamilies.includes("multishot") && outgoingFamilies.includes("base-damage");
+                        });
+                        if (criticalMultishotBasePair && !pairShortlist.includes(criticalMultishotBasePair) &&
+                            pairShortlist.length < pairRefineCandidateLimit) {
+                            pairShortlist.push(criticalMultishotBasePair);
+                        }
+
                     }
                 }
                 const pairThemes = new Set(pairShortlist.map((proposal) => proposal.elementTheme));
@@ -4769,22 +5858,22 @@ function refineBuildByExpectedEncounter(
                 // whole exact-score budget before a low-proxy tempo/element pair
                 // reaches finite-TTK scoring.
                 for (const proposal of sortedPairProposals) {
-                    if (pairShortlist.length >= ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT) break;
+                    if (pairShortlist.length >= pairRefineCandidateLimit) break;
                     const family = pairFamilySignature(proposal);
                     if (!family || pairFamilies.has(family)) continue;
                     pairFamilies.add(family);
                     pairShortlist.push(proposal);
                 }
                 for (const proposal of sortedPairProposals) {
-                    if (pairShortlist.length >= ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT) break;
+                    if (pairShortlist.length >= pairRefineCandidateLimit) break;
                     if (!proposal.elementTheme || pairThemes.has(proposal.elementTheme)) continue;
                     pairThemes.add(proposal.elementTheme);
                     pairShortlist.push(proposal);
                 }
-                if (pairShortlist.length < ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT) {
+                if (pairShortlist.length < pairRefineCandidateLimit) {
                     const included = new Set(pairShortlist);
                     for (const proposal of sortedPairProposals) {
-                        if (pairShortlist.length >= ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT) break;
+                        if (pairShortlist.length >= pairRefineCandidateLimit) break;
                         if (included.has(proposal)) continue;
                         included.add(proposal);
                         pairShortlist.push(proposal);
@@ -4802,13 +5891,528 @@ function refineBuildByExpectedEncounter(
                 }
             }
         }
-        if (!bestProposal) break;
+        if (!bestProposal && isFiniteEncounterGoal(goal)) {
+            // A full slot can be a poor use of capacity when the best finite
+            // build is one fewer mod at a higher rank. Removing the low-value
+            // slot and ranking up an installed mod is a joint move: neither
+            // half has to improve the score on its own, so single-mod
+            // refinement cannot discover it.
+            const rankReallocationProposals = new Map<string, EncounterReplacementProposal>();
+            const currentEntries = slots.flatMap((mod, index) => mod
+                ? [{ mod, rank: ranks[index] ?? mod.fusionLimit, index }]
+                : [],
+            );
+            const upgradesByMod = new Map<string, Candidate[]>();
+            for (const entry of currentEntries) {
+                for (const candidate of candidates) {
+                    if (candidate.mod.uniqueName !== entry.mod.uniqueName || candidate.rank <= entry.rank) continue;
+                    const upgrades = upgradesByMod.get(entry.mod.uniqueName) ?? [];
+                    upgrades.push(candidate);
+                    upgradesByMod.set(entry.mod.uniqueName, upgrades);
+                }
+            }
+
+            for (const outgoing of currentEntries) {
+                if (lockedSlots[outgoing.index]) continue;
+                for (const upgradeEntry of currentEntries) {
+                    if (upgradeEntry.index === outgoing.index || lockedSlots[upgradeEntry.index]) continue;
+                    const upgrades = upgradesByMod.get(upgradeEntry.mod.uniqueName) ?? [];
+                    for (const upgrade of upgrades) {
+                        const retainedEntries = currentEntries.filter((entry) => entry.index !== outgoing.index);
+                        const trialMods = retainedEntries.map((entry) => entry.mod);
+                        const trialRanks = retainedEntries.map((entry) =>
+                            entry.index === upgradeEntry.index ? upgrade.rank : entry.rank,
+                        );
+                        const assigned = assignModsToSlots(
+                            trialMods,
+                            trialRanks,
+                            assignmentPolarities,
+                            slots.length,
+                            allowForma,
+                            opts.maxFormaCount,
+                        );
+                        const trialPolarities = allowForma
+                            ? minimizePolaritiesByCapacity(
+                                defaultPolarities,
+                                assigned.slotMods,
+                                assigned.slotRanks,
+                                capacityConfig,
+                                capacitySlots,
+                                undefined,
+                                opts.maxFormaCount,
+                                opts.lockedSlotMask ?? [],
+                            ).mainPolarities
+                            : assigned.resultPolarities;
+                        if (capacityConfig && !fitsCapacity(
+                            assigned.slotMods,
+                            assigned.slotRanks,
+                            capacityConfig,
+                            trialPolarities,
+                            capacitySlots,
+                        )) continue;
+
+                        const signature = getBeamStateSignature(assigned.slotMods, assigned.slotRanks, true);
+                        if (rankReallocationProposals.has(signature)) continue;
+                        const proposalArcaneEffect = selectProposalArcaneEffect(assigned.slotMods, assigned.slotRanks);
+                        rankReallocationProposals.set(signature, {
+                            slots: assigned.slotMods,
+                            ranks: assigned.slotRanks,
+                            polarities: trialPolarities,
+                            arcaneEffect: proposalArcaneEffect,
+                            proxyScore: scoreSlots(
+                                weapon,
+                                assigned.slotMods,
+                                assigned.slotRanks,
+                                goal === "timeToKill" ? "scaling" : goal,
+                                targetFaction,
+                                proposalArcaneEffect,
+                                [...preEquippedEffects, ...extraEffects],
+                                opts.conditionalState,
+                                opts.targetProfileOverride,
+                                undefined,
+                                opts.meleeStanceCombo,
+                            ),
+                            elementTheme: expectedEncounterElementTheme(weapon, assigned.slotMods, assigned.slotRanks),
+                            elementTransition: "",
+                            replacedModUniqueName: outgoing.mod.uniqueName,
+                            candidates: [upgrade],
+                        });
+                    }
+                }
+            }
+
+            const rankedReallocations = [...rankReallocationProposals.values()]
+                .sort((left, right) => right.proxyScore - left.proxyScore)
+                .slice(0, ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST);
+            for (const proposal of rankedReallocations) {
+                const evaluation = scoreProposal(proposal);
+                candidatesEvaluated++;
+                if (isFiniteObjectiveBetter(goal, evaluation.score, best)) {
+                    best = evaluation.score;
+                    bestProposal = proposal;
+                    bestProposalArcaneEffect = evaluation.arcaneEffect;
+                }
+            }
+        }
+        if (!bestProposal && !highOrderTtkSearchUsed && goal === "timeToKill") {
+            const targetPools = getTargetProfileAssumptions(targetFaction, opts.targetProfileOverride);
+            const nonEmptyPoolCount = [targetPools.health, targetPools.shields, targetPools.overguard]
+                .filter((pool) => pool > 0).length;
+            const mutableSlotIndexes = slots.flatMap((mod, index) => mod && !lockedSlots[index] ? [index] : []);
+            if (
+                current.timeToKillSeconds !== null &&
+                current.timeToKillSeconds >= ENCOUNTER_TTK_MULTI_SWAP_MIN_SECONDS &&
+                nonEmptyPoolCount >= 2 &&
+                mutableSlotIndexes.length >= ENCOUNTER_TTK_MULTI_SWAP_SIZE
+            ) {
+                highOrderTtkSearchUsed = true;
+                // A one- or two-mod local optimum can still hide a strong finite
+                // encounter package. Use proxy-ranked candidates from the actual
+                // legal one-mod neighborhood, preserve useful incoming families,
+                // then exact-score a small four-slot neighborhood.
+                const candidateMoves = new Map<string, { candidate: Candidate; proxyScore: number }>();
+                for (const proposal of sortedProposals) {
+                    const candidate = proposal.candidates[0];
+                    if (!candidate || !proposal.replacedModUniqueName ||
+                        slots.some((mod) => mod?.uniqueName === candidate.mod.uniqueName)) continue;
+                    const previous = candidateMoves.get(candidate.mod.uniqueName);
+                    if (!previous || proposal.proxyScore > previous.proxyScore) {
+                        candidateMoves.set(candidate.mod.uniqueName, { candidate, proxyScore: proposal.proxyScore });
+                    }
+                }
+                const rankedCandidateMoves = [...candidateMoves.values()]
+                    .sort((left, right) => right.proxyScore - left.proxyScore);
+                const highOrderCandidates: Candidate[] = [];
+                const highOrderCandidateNames = new Set<string>();
+                const addHighOrderCandidate = (entry: { candidate: Candidate }) => {
+                    const name = entry.candidate.mod.uniqueName;
+                    if (highOrderCandidateNames.has(name) || highOrderCandidates.length >= ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT) return;
+                    highOrderCandidateNames.add(name);
+                    highOrderCandidates.push(entry.candidate);
+                };
+                // Keep the finite-search families that most often complement one
+                // another available together before filling by proxy rank.
+                const familyPriority = [
+                    "status-damage", "critical", "faction-damage",
+                    "elemental-electricity-status", "elemental-heat-status",
+                    "elemental-cold-status", "elemental-toxin-status",
+                    "base-damage", "multishot", "fire-rate", "weapon-tempo",
+                    "status", "elemental",
+                ];
+                for (const family of familyPriority) {
+                    const candidate = rankedCandidateMoves.find((entry) =>
+                        expectedEncounterCandidateFamilies(entry.candidate).includes(family) &&
+                        !highOrderCandidateNames.has(entry.candidate.mod.uniqueName),
+                    );
+                    if (candidate) addHighOrderCandidate(candidate);
+                }
+                for (const entry of rankedCandidateMoves) {
+                    if (highOrderCandidates.length >= ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT) break;
+                    addHighOrderCandidate(entry);
+                }
+
+                if (highOrderCandidates.length >= ENCOUNTER_TTK_MULTI_SWAP_SIZE) {
+                    const incomingCombos = chooseCandidateCombos(
+                        highOrderCandidates,
+                        ENCOUNTER_TTK_MULTI_SWAP_SIZE,
+                    );
+                    const outgoingCombos = chooseIndexCombos(
+                        mutableSlotIndexes.length,
+                        ENCOUNTER_TTK_MULTI_SWAP_SIZE,
+                    );
+                    const highOrderProposals = new Map<string, EncounterReplacementProposal>();
+                    for (const outgoingCombo of outgoingCombos) {
+                        const outgoingIndexes = outgoingCombo.map((index) => mutableSlotIndexes[index]);
+                        for (const incomingCombo of incomingCombos) {
+                            const elementPositions = incomingCombo.flatMap((candidate, index) =>
+                                hasPrimaryElementContribution(candidate.mod.effectsByRank[candidate.rank] ?? candidate.mod.effect)
+                                    ? [index]
+                                    : [],
+                            );
+                            const incomingOrders: Candidate[][] = [incomingCombo];
+                            if (elementPositions.length > 1) {
+                                const reversedElementOrder = [...incomingCombo];
+                                const reversedElements = elementPositions
+                                    .map((index) => incomingCombo[index])
+                                    .reverse();
+                                for (let index = 0; index < elementPositions.length; index++) {
+                                    reversedElementOrder[elementPositions[index]] = reversedElements[index];
+                                }
+                                incomingOrders.push(reversedElementOrder);
+                            }
+                            for (const orderedIncoming of incomingOrders) {
+                                const trialSlots = [...slots];
+                                const trialRanks = [...ranks];
+                                for (let index = 0; index < outgoingIndexes.length; index++) {
+                                    const slotIndex = outgoingIndexes[index];
+                                    trialSlots[slotIndex] = orderedIncoming[index].mod;
+                                    trialRanks[slotIndex] = orderedIncoming[index].rank;
+                                }
+                                const selectedMods = trialSlots.filter((mod): mod is ModEntry => !!mod);
+                                const uniqueNames = selectedMods.map((mod) => mod.uniqueName);
+                                const incompatibilityGroups = selectedMods
+                                    .map((mod) => mod.incompatibilityGroup)
+                                    .filter(Boolean);
+                                if (new Set(uniqueNames).size !== uniqueNames.length ||
+                                    new Set(incompatibilityGroups).size !== incompatibilityGroups.length) continue;
+
+                                const selectedRanks = trialSlots.flatMap((mod, index) => mod
+                                    ? [trialRanks[index] ?? mod.fusionLimit]
+                                    : [],
+                                );
+                                const assigned = assignModsToSlots(
+                                    selectedMods,
+                                    selectedRanks,
+                                    assignmentPolarities,
+                                    slots.length,
+                                    allowForma,
+                                    opts.maxFormaCount,
+                                );
+                                const trialPolarities = allowForma
+                                    ? minimizePolaritiesByCapacity(
+                                        defaultPolarities,
+                                        assigned.slotMods,
+                                        assigned.slotRanks,
+                                        capacityConfig,
+                                        capacitySlots,
+                                        undefined,
+                                        opts.maxFormaCount,
+                                        opts.lockedSlotMask ?? [],
+                                    ).mainPolarities
+                                    : assigned.resultPolarities;
+                                if (capacityConfig && !fitsCapacity(
+                                    assigned.slotMods,
+                                    assigned.slotRanks,
+                                    capacityConfig,
+                                    trialPolarities,
+                                    capacitySlots,
+                                )) continue;
+
+                                const signature = getBeamStateSignature(assigned.slotMods, assigned.slotRanks, true);
+                                if (highOrderProposals.has(signature)) continue;
+                                const incomingFamilies = orderedIncoming
+                                    .map((candidate) => expectedEncounterCandidateFamilies(candidate).sort().join("+"))
+                                    .sort();
+                                const proposal: EncounterReplacementProposal = {
+                                    slots: assigned.slotMods,
+                                    ranks: assigned.slotRanks,
+                                    polarities: trialPolarities,
+                                    arcaneEffect: currentArcaneEffect,
+                                    proxyScore: scoreSlots(
+                                        weapon,
+                                        assigned.slotMods,
+                                        assigned.slotRanks,
+                                        "scaling",
+                                        targetFaction,
+                                        currentArcaneEffect,
+                                        [...preEquippedEffects, ...extraEffects],
+                                        opts.conditionalState,
+                                        opts.targetProfileOverride,
+                                        undefined,
+                                        opts.meleeStanceCombo,
+                                    ),
+                                    elementTheme: expectedEncounterElementTheme(weapon, assigned.slotMods, assigned.slotRanks),
+                                    elementTransition: incomingFamilies.join("::"),
+                                    replacedModUniqueName: outgoingIndexes
+                                        .map((index) => slots[index]?.uniqueName ?? "")
+                                        .join("|"),
+                                    candidates: orderedIncoming,
+                                };
+                                highOrderProposals.set(signature, proposal);
+                            }
+                        }
+                    }
+
+                    const rankedHighOrderProposals = [...highOrderProposals.values()]
+                        .sort((left, right) => right.proxyScore - left.proxyScore);
+                    const highOrderShortlist: EncounterReplacementProposal[] = [];
+                    const includedHighOrderFamilies = new Set<string>();
+                    for (const proposal of rankedHighOrderProposals) {
+                        if (highOrderShortlist.length >= ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT) break;
+                        if (includedHighOrderFamilies.has(proposal.elementTransition)) continue;
+                        includedHighOrderFamilies.add(proposal.elementTransition);
+                        highOrderShortlist.push(proposal);
+                    }
+                    if (highOrderShortlist.length < ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT) {
+                        const included = new Set(highOrderShortlist);
+                        for (const proposal of rankedHighOrderProposals) {
+                            if (highOrderShortlist.length >= ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT) break;
+                            if (included.has(proposal)) continue;
+                            included.add(proposal);
+                            highOrderShortlist.push(proposal);
+                        }
+                    }
+                    refreshJointArcaneProxies(highOrderShortlist, familyPriority);
+                    for (const proposal of highOrderShortlist) {
+                        const evaluation = scoreProposal(proposal);
+                        candidatesEvaluated++;
+                        if (isFiniteObjectiveBetter(goal, evaluation.score, best)) {
+                            best = evaluation.score;
+                            bestProposal = proposal;
+                            bestProposalArcaneEffect = evaluation.arcaneEffect;
+                        }
+                    }
+                }
+            }
+        }
+        if (!bestProposal) {
+            if (goal === "windowDps" && pass < ENCOUNTER_WINDOW_DPS_REFINE_PASSES) {
+                // A proxy shortlist can stall before its reserved exact
+                // neighborhood passes. Jump straight to those passes instead
+                // of stopping with an unverified local neighborhood.
+                pass = ENCOUNTER_WINDOW_DPS_REFINE_PASSES - 1;
+                continue;
+            }
+            break;
+        }
         slots = [...bestProposal.slots];
         ranks = [...bestProposal.ranks];
         polarities = [...bestProposal.polarities];
         current = best;
         currentArcaneEffect = bestProposalArcaneEffect;
         refined = true;
+    }
+
+    if (goal === "windowDps" && hasMagneticDefensePool(targetFaction, opts.targetProfileOverride)) {
+        // Magnetic status can make an elemental slot less valuable against a
+        // Shield/Overguard pool, while faction damage boosts the resulting
+        // encounter output. Check this small cross-family neighborhood after
+        // the main bounded shortlist so it cannot displace its other families.
+        const factionCandidatesByMod = new Map<string, Candidate>();
+        for (const candidate of candidates) {
+            if (!expectedEncounterCandidateFamilies(candidate).includes("faction-damage")) continue;
+            const prior = factionCandidatesByMod.get(candidate.mod.uniqueName);
+            if (!prior || candidate.rank > prior.rank) factionCandidatesByMod.set(candidate.mod.uniqueName, candidate);
+        }
+        const factionCandidates = [...factionCandidatesByMod.values()]
+            .sort((left, right) => {
+                const leftEffect = left.mod.effectsByRank[left.rank] ?? left.mod.effect;
+                const rightEffect = right.mod.effectsByRank[right.rank] ?? right.mod.effect;
+                return Number(rightEffect.factionDamageBonus ?? 0) - Number(leftEffect.factionDamageBonus ?? 0) ||
+                    right.rank - left.rank || left.mod.uniqueName.localeCompare(right.mod.uniqueName);
+            })
+            .slice(0, ENCOUNTER_MAGNETIC_DEFENSE_FACTION_CANDIDATE_LIMIT);
+        const elementalSlots = slots.flatMap((mod, index) => mod && !lockedSlots[index] &&
+            expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit }).includes("elemental")
+            ? [{ index }]
+            : [],
+        );
+        let bestDefenseProposal: {
+            slots: (ModEntry | null)[];
+            ranks: number[];
+            polarities: string[];
+            score: { score: number; timeToKillSeconds: number | null };
+            arcaneEffect: Partial<ModEffect> | null;
+        } | null = null;
+        let bestDefenseScore = current;
+        for (const candidate of factionCandidates) {
+            for (const outgoing of elementalSlots) {
+                if (slots.some((mod, index) => index !== outgoing.index && mod &&
+                    (mod.uniqueName === candidate.mod.uniqueName ||
+                        (!!mod.incompatibilityGroup && mod.incompatibilityGroup === candidate.mod.incompatibilityGroup)))) {
+                    continue;
+                }
+                const trialSlots = [...slots];
+                const trialRanks = [...ranks];
+                trialSlots[outgoing.index] = candidate.mod;
+                trialRanks[outgoing.index] = candidate.rank;
+                const selectedMods = trialSlots.filter((mod): mod is ModEntry => !!mod);
+                const selectedRanks = trialSlots.flatMap((mod, index) => mod ? [trialRanks[index] ?? mod.fusionLimit] : []);
+                const assigned = assignModsToSlots(
+                    selectedMods,
+                    selectedRanks,
+                    assignmentPolarities,
+                    slots.length,
+                    allowForma,
+                    opts.maxFormaCount,
+                );
+                const trialPolarities = allowForma
+                    ? minimizePolaritiesByCapacity(
+                        defaultPolarities,
+                        assigned.slotMods,
+                        assigned.slotRanks,
+                        capacityConfig,
+                        capacitySlots,
+                        undefined,
+                        opts.maxFormaCount,
+                        opts.lockedSlotMask ?? [],
+                    ).mainPolarities
+                    : assigned.resultPolarities;
+                if (capacityConfig && !fitsCapacity(
+                    assigned.slotMods,
+                    assigned.slotRanks,
+                    capacityConfig,
+                    trialPolarities,
+                    capacitySlots,
+                )) continue;
+                const proposalArcaneEffect = selectProposalArcaneEffect(assigned.slotMods, assigned.slotRanks);
+                const evaluation = exactScore(assigned.slotMods, assigned.slotRanks, proposalArcaneEffect);
+                candidatesEvaluated++;
+                if (!isFiniteObjectiveBetter(goal, evaluation, bestDefenseScore)) continue;
+                bestDefenseScore = evaluation;
+                bestDefenseProposal = {
+                    slots: assigned.slotMods,
+                    ranks: assigned.slotRanks,
+                    polarities: trialPolarities,
+                    score: evaluation,
+                    arcaneEffect: proposalArcaneEffect,
+                };
+            }
+        }
+        if (bestDefenseProposal) {
+            slots = [...bestDefenseProposal.slots];
+            ranks = [...bestDefenseProposal.ranks];
+            polarities = [...bestDefenseProposal.polarities];
+            current = bestDefenseProposal.score;
+            currentArcaneEffect = bestDefenseProposal.arcaneEffect;
+            refined = true;
+        }
+    }
+
+    if (goal === "timeToKill") {
+        // Bounded proxy and high-order searches can miss a legal one-mod move.
+        // Close every Expected TTK search with an exact neighborhood scan so
+        // the returned build is at least locally stable under the finite scorer.
+        for (let pass = 0; pass < ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES; pass++) {
+            let bestScore = current;
+            let bestSlots = slots;
+            let bestRanks = ranks;
+            let bestPolarities = polarities;
+            const seen = new Set<string>([
+                getBeamStateSignature(
+                    slots.filter((mod): mod is ModEntry => !!mod),
+                    slots.flatMap((mod, index) => mod ? [ranks[index]] : []),
+                    true,
+                ),
+            ]);
+            const considerExactNeighbor = (trialMods: (ModEntry | null)[], trialRanks: number[]) => {
+                const selectedMods = trialMods.filter((mod): mod is ModEntry => !!mod);
+                const selectedRanks = trialMods.flatMap((mod, index) => mod
+                    ? [trialRanks[index] ?? mod.fusionLimit]
+                    : [],
+                );
+                const uniqueNames = selectedMods.map((mod) => mod.uniqueName);
+                const incompatibilityGroups = selectedMods.map((mod) => mod.incompatibilityGroup).filter(Boolean);
+                if (new Set(uniqueNames).size !== uniqueNames.length ||
+                    new Set(incompatibilityGroups).size !== incompatibilityGroups.length) return;
+
+                const assigned = assignModsToSlots(
+                    selectedMods,
+                    selectedRanks,
+                    assignmentPolarities,
+                    slots.length,
+                    allowForma,
+                    opts.maxFormaCount,
+                );
+                const trialPolarities = allowForma
+                    ? minimizePolaritiesByCapacity(
+                        defaultPolarities,
+                        assigned.slotMods,
+                        assigned.slotRanks,
+                        capacityConfig,
+                        capacitySlots,
+                        undefined,
+                        opts.maxFormaCount,
+                        opts.lockedSlotMask ?? [],
+                    ).mainPolarities
+                    : assigned.resultPolarities;
+                if (capacityConfig && !fitsCapacity(
+                    assigned.slotMods,
+                    assigned.slotRanks,
+                    capacityConfig,
+                    trialPolarities,
+                    capacitySlots,
+                )) return;
+
+                const signature = getBeamStateSignature(assigned.slotMods, assigned.slotRanks, true);
+                if (seen.has(signature)) return;
+                seen.add(signature);
+                const evaluation = exactScore(assigned.slotMods, assigned.slotRanks, currentArcaneEffect);
+                candidatesEvaluated++;
+                if (!isFiniteObjectiveBetter(goal, evaluation, bestScore)) return;
+                bestScore = evaluation;
+                bestSlots = assigned.slotMods;
+                bestRanks = assigned.slotRanks;
+                bestPolarities = trialPolarities;
+            };
+
+            for (let index = 0; index < slots.length; index++) {
+                if (lockedSlots[index] || !slots[index]) continue;
+                const removedRanks = [...ranks];
+                removedRanks[index] = 0;
+                considerExactNeighbor(
+                    slots.map((mod, slotIndex) => slotIndex === index ? null : mod),
+                    removedRanks,
+                );
+                for (const candidate of candidates) {
+                    const outgoing = slots[index]!;
+                    const outgoingRank = ranks[index] ?? outgoing.fusionLimit;
+                    if (candidate.mod.uniqueName === outgoing.uniqueName && candidate.rank === outgoingRank) continue;
+                    const trialMods = [...slots];
+                    const trialRanks = [...ranks];
+                    trialMods[index] = candidate.mod;
+                    trialRanks[index] = candidate.rank;
+                    considerExactNeighbor(trialMods, trialRanks);
+                }
+            }
+            for (let index = 0; index < slots.length; index++) {
+                if (lockedSlots[index] || slots[index]) continue;
+                for (const candidate of candidates) {
+                    const trialMods = [...slots];
+                    const trialRanks = [...ranks];
+                    trialMods[index] = candidate.mod;
+                    trialRanks[index] = candidate.rank;
+                    considerExactNeighbor(trialMods, trialRanks);
+                }
+            }
+
+            if (bestScore === current) break;
+            slots = [...bestSlots];
+            ranks = [...bestRanks];
+            polarities = [...bestPolarities];
+            current = bestScore;
+            refined = true;
+        }
     }
 
     return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
@@ -6047,7 +7651,7 @@ function goalLabel(goal: OptimizeGoal): string {
         case "burst": return "Burst DPS";
         case "scaling": return "Sustained DPS";
         case "timeToKill": return "Expected TTK";
-        case "windowDps": return "Fixed-window DPS (5s)";
+        case "windowDps": return "5s attack-window DPS";
         case "meleeDps": return "Wiki Stance DPS";
         case "tennokaiDps": return "Tennokai Cycle DPS";
         case "vileDischargeDps": return "Vile Discharge Cycle DPS";
@@ -6791,7 +8395,7 @@ export function explainBuild(
         ? `${groupScoreLabels.join(", ")} group score estimate${groupScoreLabels.length > 1 ? "s" : ""}`
         : goal === "timeToKill"
         ? "Screening proxy score"
-        : goal === "windowDps" ? "Exact 5-second damage rate"
+        : goal === "windowDps" ? "Exact 5s attack-window average"
         : goal === "meleeDps" ? "Raw stance DPS estimate"
         : goal === "tennokaiDps" ? "Four-cycle direct + Slash Bleed DPS estimate"
         : goal === "vileDischargeDps" ? "Four-cycle direct + DoT + Alt-Fire DPS estimate" : "Selected build score";
@@ -6801,7 +8405,7 @@ export function explainBuild(
             : ` Finite expected encounter TTK ${explanationOptions.objectiveEncounter.timeToKillSeconds.toFixed(2)}s at ${explanationOptions.objectiveEncounter.damagePerSecond.toFixed(1)} damage/s.`
         : "";
     const fixedWindowSummary = goal === "windowDps" && explanationOptions.fixedWindowObjective
-        ? ` Applied ${explanationOptions.fixedWindowObjective.damage.toFixed(1)} damage during [0, ${explanationOptions.fixedWindowObjective.windowSeconds.toFixed(1)}s), or ${explanationOptions.fixedWindowObjective.damagePerSecond.toFixed(1)} damage/s${explanationOptions.fixedWindowObjective.timeToKillSeconds === null ? " without defeating the target" : ` with a target defeat at ${explanationOptions.fixedWindowObjective.timeToKillSeconds.toFixed(2)}s`}. Overkill and events at the window endpoint are excluded. Reload, kill, and other event-triggered mod buffs start inactive; their trigger history is not simulated.`
+        ? ` Damage events occurring during the half-open [0, ${explanationOptions.fixedWindowObjective.windowSeconds.toFixed(1)}s) interval contribute ${explanationOptions.fixedWindowObjective.damage.toFixed(1)} total damage, averaging ${explanationOptions.fixedWindowObjective.damagePerSecond.toFixed(1)} damage/s over the fixed window${explanationOptions.fixedWindowObjective.timeToKillSeconds === null ? " without defeating the target" : ` with a target defeat at ${explanationOptions.fixedWindowObjective.timeToKillSeconds.toFixed(2)}s`}. Status and attached-damage events at or after the endpoint, overkill, and attacks at the endpoint are excluded. Reload, kill, and other event-triggered mod buffs start inactive; their trigger history is not simulated.`
         : "";
     const initialChargeSummary = (goal === "timeToKill" || goal === "windowDps") && selectedStats.initialAttackDelaySeconds > 0
         ? ` The finite sequence assumes this charged attack starts uncharged and includes ${selectedStats.initialAttackDelaySeconds.toFixed(2)}s before its first hit.`
@@ -6828,9 +8432,9 @@ export function explainBuild(
             : goal === "vileDischargeDps"
                 ? "The optimizer compares a four-cycle Embolist Normal Attack timeline with Vile Discharge required. Expected primary hits and timed DoT ticks fill the selected rank cap; each release applies a modded 10 Impact contact hit without crit, status, or Multishot, then a separate centered Toxin explosion. Configured same-profile targets in the 0–3m and 3–6m bands receive the explosion; their average falloff is area-uniform and linearly interpolated from full damage at center to 20% at 6m because the Wiki gives only an approximate edge value. Reloads, the 1/2.5s Alt-Fire action lock, target pool defenses, status immunity, and repeated identical targets are represented. The model assumes release at the cap; overkill uses a raw-pool cap before defenses, status rolls use deterministic expected counts, and attack/cycle timing is a discrete event estimate. Dynamic armor/status history is excluded. For pools over 24 candidates, a one-cycle score keeps up to 24 mod families and representative ranks, then the leading ten beam builds are rescored on four cycles before bounded local refinement. This bounded score is not finite TTK, five-second DPS, a random-proc sample, or proof of a global optimum."
             : goal === "timeToKill"
-            ? `Beam search and per-mod rows use a fast sustained-damage proxy; the finite-encounter pass first scores up to 12 effect-diverse legal beam finalists, then tests up to ${ENCOUNTER_REFINE_PASSES} passes of ${ENCOUNTER_REFINE_CANDIDATE_LIMIT} legal one-mod additions or replacements plus up to ${ENCOUNTER_REFINE_REMOVAL_LIMIT} legal single-mod removals. Each pass reserves ${ENCOUNTER_REFINE_PROXY_SHORTLIST} places for proxy leaders, then covers distinct element transitions, output families, and mod-effect families. When that shortlist stalls—or when an Arcane-dependent move improves the exact score—the optimizer screens legal two-mod replacements from a ${ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT}-mod family-diverse pool and finite-scores up to ${ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT} candidates. When Arcane optimization is enabled, every supplied candidate Arcane rank up to its owned-rank cap is exact-scored against the current mod list. For up to ${ARCANE_MOD_JOINT_PROXY_SHORTLIST_LIMIT} varied legal mod changes per pass, a fast Arcane estimate chooses a candidate effect and the complete finite-encounter score evaluates the combined move; small mod/Arcane pools are scored exactly. The Arcane is rechecked as the build changes, for up to ${ARCANE_MOD_JOINT_REFINE_PASSES} passes.${encounterSearchNote} A kill within 600 seconds outranks a capped encounter; shorter TTK wins between kills, and damage per second ranks builds when neither kills within the cap. Fractional status rolls remain mean-field estimates; this bounded search does not prove global optimality or random TTK.`
+            ? `Beam search and per-mod rows use a fast sustained-damage proxy; the finite-encounter pass first scores up to 12 effect-diverse legal beam finalists, then tests up to ${ENCOUNTER_TTK_REFINE_PASSES} passes of ${ENCOUNTER_REFINE_CANDIDATE_LIMIT} legal one-mod additions or replacements plus up to ${ENCOUNTER_REFINE_REMOVAL_LIMIT} legal single-mod removals. Each pass reserves ${ENCOUNTER_REFINE_PROXY_SHORTLIST} places for proxy leaders, then covers distinct element transitions, output families, and mod-effect families. When that shortlist stalls on a Shield/Overguard target, it first exact-scores up to ${ENCOUNTER_TTK_PURE_ELEMENT_TRANSITION_LIMIT} directed pure-element transitions and ${ENCOUNTER_TTK_CRITICAL_STATUS_TRANSITION_LIMIT} critical/status alternatives; after that—or when an Arcane-dependent move improves the exact score—the optimizer screens legal two-mod replacements from a ${ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT}-mod family-diverse pool and finite-scores up to ${ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT} candidates. If those moves stall, it exact-scores up to ${ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST} additional legal combinations that remove one mod and rank up another retained mod. Long mixed-pool encounters of at least ${ENCOUNTER_TTK_MULTI_SWAP_MIN_SECONDS}s that still stall receive one family-diverse four-mod replacement scan from up to ${ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT} candidates, with up to ${ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT} combinations checked by the finite scorer. Every Expected TTK search then closes with up to ${ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES} exact legal one-mod neighborhood passes, stopping when the neighborhood stalls. When Arcane optimization is enabled, every supplied candidate Arcane rank up to its owned-rank cap is exact-scored against the current mod list. For up to ${ARCANE_MOD_JOINT_PROXY_SHORTLIST_LIMIT} varied legal mod changes per pass, a fast Arcane estimate chooses a candidate effect and the complete finite-encounter score evaluates the combined move; small mod/Arcane pools are scored exactly. The Arcane is rechecked as the build changes, for up to ${ARCANE_MOD_JOINT_REFINE_PASSES} passes.${encounterSearchNote} A kill within 600 seconds outranks a capped encounter; shorter TTK wins between kills, and damage per second ranks builds when neither kills within the cap. Fractional status rolls remain mean-field estimates; this bounded search does not prove global optimality or random TTK.`
             : goal === "windowDps"
-                ? `The optimizer screens builds with a fast sustained-damage proxy, then exact-scores legal effect-diverse finalists and bounded one-/two-mod additions, replacements, and single-mod removals in a single-target, half-open ${FIXED_WINDOW_DPS_SECONDS}s simulation. It ranks applied damage divided by ${FIXED_WINDOW_DPS_SECONDS}s, clips damage to remaining target pools, counts attacks and DoT ticks with timestamps below ${FIXED_WINDOW_DPS_SECONDS}s, and stops damage after the target dies. Realistic on-kill stacks start at zero because this objective does not reset targets; configured non-kill conditionals remain in effect. Damage/status outcomes are deterministic mean-field estimates, not Underframe's seeded sample mean. This bounded search does not prove global optimality or simulator/gameplay parity.`
+                ? `The optimizer screens builds with a fast sustained-damage proxy, then exact-scores legal effect-diverse finalists and bounded one-/two-mod additions, replacements, and single-mod removals. Its final fixed-window passes exact-scan the full legal one-mod neighborhood and keep improving until it stalls or reaches the pass cap. If earlier moves stall, it also exact-scores up to ${ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST} additional legal combinations that remove one mod and rank up another retained mod. When the target has Shields or Overguard, it exact-checks up to ${ENCOUNTER_MAGNETIC_DEFENSE_FACTION_CANDIDATE_LIMIT} faction-damage candidates against installed elemental slots, keeping only exact-score improvements. Attacks fire in the half-open [0, ${FIXED_WINDOW_DPS_SECONDS}s) interval; direct, status, and attached-damage events count only when they occur before the endpoint. Later status/attached events, attacks at the endpoint, and overkill are excluded, and damage stops when the target dies. Realistic on-kill stacks start at zero because this objective does not reset targets; configured non-kill conditionals remain in effect. Damage/status outcomes are deterministic mean-field estimates, not Underframe's seeded sample mean. This bounded search does not prove global optimality or simulator/gameplay parity.`
             : `Each row re-scores the complete build with one mod removed. These effects overlap when mods interact; scores use the current optimizer model. When Arcane optimization is enabled, the optimizer checks a small, varied set of legal mod changes together with their Arcane effects, then rechecks the Arcane on the returned list. Small Arcane pools receive exact finite-encounter scoring. This bounded search and its leave-one-out rows do not prove a global optimum.`,
     };
 }

@@ -54,6 +54,55 @@ const DAMAGE_KEYS: DamageKey[] = [...DAMAGE_TYPES];
 // https://wiki.warframe.com/w/Damage
 const PRIMARY_ELEMENT_ORDER: readonly PrimaryDamageElement[] = ["heat", "cold", "electricity", "toxin"];
 const PRIMARY_ELEMENTS: DamageKey[] = [...PRIMARY_ELEMENT_ORDER];
+const NORMALIZED_PRIMARY_ELEMENT_ORDER_CACHE = new WeakMap<
+    readonly PrimaryDamageElement[],
+    readonly PrimaryDamageElement[]
+>();
+
+function getNormalizedPrimaryElementOrder(
+    preferredOrder: readonly PrimaryDamageElement[] | undefined,
+): readonly PrimaryDamageElement[] {
+    if (!preferredOrder?.length) return PRIMARY_ELEMENT_ORDER;
+    const cacheable = Object.isFrozen(preferredOrder);
+    const cached = cacheable ? NORMALIZED_PRIMARY_ELEMENT_ORDER_CACHE.get(preferredOrder) : undefined;
+    if (cached) return cached;
+
+    const seen = new Set<PrimaryDamageElement>();
+    const normalized: PrimaryDamageElement[] = [];
+    for (const type of preferredOrder) {
+        if (seen.has(type)) continue;
+        seen.add(type);
+        normalized.push(type);
+    }
+    for (const type of PRIMARY_ELEMENT_ORDER) {
+        if (seen.has(type)) continue;
+        seen.add(type);
+        normalized.push(type);
+    }
+
+    const result = Object.freeze(normalized);
+    if (cacheable) NORMALIZED_PRIMARY_ELEMENT_ORDER_CACHE.set(preferredOrder, result);
+    return result;
+}
+
+type MaximumEffectNumberKey =
+    | "fluxOverdriveMaxOscillatingStatusChanceBonus"
+    | "spontaneousSingularityDamageBonus"
+    | "spontaneousSingularityChance"
+    | "energyChannelBonusDamagePerEnergy"
+    | "energyChannelMaximumBonusDamage"
+    | "avengingTruthDamageAbsorptionFraction";
+
+function getMaximumEffectNumber(
+    effects: readonly (ModEffect | null)[],
+    key: MaximumEffectNumberKey,
+): number {
+    let maximum = 0;
+    for (const effect of effects) {
+        maximum = Math.max(maximum, effect?.[key] ?? 0);
+    }
+    return maximum;
+}
 
 const COMBINED_ELEMENTS: Record<string, DamageKey> = {
     "cold+electricity": "magnetic",
@@ -1031,6 +1080,206 @@ function emptyBreakdown(): Record<DamageKey, number> {
     };
 }
 
+export interface HitDamageMultiplierOutcome {
+    multiplier: number;
+    probability: number;
+}
+
+function normalizeHitDamageMultiplierOutcomes(
+    outcomes: readonly HitDamageMultiplierOutcome[],
+): HitDamageMultiplierOutcome[] {
+    const merged = new Map<string, HitDamageMultiplierOutcome>();
+    for (const outcome of outcomes) {
+        const multiplier = Math.max(0, Number.isFinite(outcome.multiplier) ? outcome.multiplier : 0);
+        const probability = Math.max(0, Number.isFinite(outcome.probability) ? outcome.probability : 0);
+        if (probability <= 0) continue;
+        const key = multiplier.toPrecision(12);
+        const existing = merged.get(key);
+        if (existing) existing.probability += probability;
+        else merged.set(key, { multiplier, probability });
+    }
+    const normalized = [...merged.values()];
+    const totalProbability = normalized.reduce((sum, outcome) => sum + outcome.probability, 0);
+    return totalProbability > 0
+        ? normalized.map((outcome) => ({ ...outcome, probability: outcome.probability / totalProbability }))
+        : [{ multiplier: 1, probability: 1 }];
+}
+
+function getCriticalTierOutcomes(critChance: number, enhancementChance: number): Array<{ tier: number; probability: number }> {
+    const chance = Math.max(0, Number.isFinite(critChance) ? critChance : 0);
+    const enhancement = Math.max(0, Math.min(1, Number.isFinite(enhancementChance) ? enhancementChance : 0));
+    const guaranteedTier = Math.floor(chance);
+    const fractionalTierChance = chance - guaranteedTier;
+    const baseTiers = fractionalTierChance > 0
+        ? [
+            { tier: guaranteedTier, probability: 1 - fractionalTierChance },
+            { tier: guaranteedTier + 1, probability: fractionalTierChance },
+        ]
+        : [{ tier: guaranteedTier, probability: 1 }];
+    const outcomes: Array<{ tier: number; probability: number }> = [];
+    for (const outcome of baseTiers) {
+        if (outcome.tier <= 0 || enhancement <= 0) {
+            outcomes.push(outcome);
+        } else {
+            outcomes.push(
+                { tier: outcome.tier, probability: outcome.probability * (1 - enhancement) },
+                { tier: outcome.tier + 1, probability: outcome.probability * enhancement },
+            );
+        }
+    }
+    return outcomes;
+}
+
+function getNonCriticalProcOutcomes(
+    procs: readonly NonCriticalHitDamageProc[],
+): HitDamageMultiplierOutcome[] {
+    if (procs.length > 6) {
+        const meanMultiplier = procs.reduce((multiplier, proc) => {
+            const chance = Math.max(0, Math.min(1, Number.isFinite(proc.chance) ? proc.chance : 0));
+            const bonus = Math.max(0, Number.isFinite(proc.damageBonus) ? proc.damageBonus : 0);
+            return multiplier * (1 + chance * bonus);
+        }, 1);
+        return [{ multiplier: meanMultiplier, probability: 1 }];
+    }
+    let outcomes: HitDamageMultiplierOutcome[] = [{ multiplier: 1, probability: 1 }];
+    for (const proc of procs) {
+        const chance = Math.max(0, Math.min(1, Number.isFinite(proc.chance) ? proc.chance : 0));
+        const bonus = Math.max(0, Number.isFinite(proc.damageBonus) ? proc.damageBonus : 0);
+        if (chance <= 0 || bonus <= 0) continue;
+        outcomes = outcomes.flatMap((outcome) => [
+            { multiplier: outcome.multiplier, probability: outcome.probability * (1 - chance) },
+            { multiplier: outcome.multiplier * (1 + bonus), probability: outcome.probability * chance },
+        ]);
+    }
+    return normalizeHitDamageMultiplierOutcomes(outcomes);
+}
+
+function getHitDamageOutcomesForCritChance(
+    critChance: number,
+    critMultiplier: number,
+    baseDamageMultiplier: number,
+    criticalDamageMultiplier: number,
+    nonCriticalProcOutcomes: readonly HitDamageMultiplierOutcome[],
+    critTierEnhancementChance: number,
+): HitDamageMultiplierOutcome[] {
+    const critOutcomes = getCriticalTierOutcomes(critChance, critTierEnhancementChance);
+    const outcomes: HitDamageMultiplierOutcome[] = [];
+    for (const crit of critOutcomes) {
+        if (crit.tier <= 0) {
+            for (const proc of nonCriticalProcOutcomes) {
+                outcomes.push({
+                    multiplier: baseDamageMultiplier * proc.multiplier,
+                    probability: crit.probability * proc.probability,
+                });
+            }
+        } else {
+            const critDamage = 1 + crit.tier * (criticalDamageMultiplier * Math.max(0, critMultiplier) - 1);
+            outcomes.push({
+                multiplier: baseDamageMultiplier * critDamage,
+                probability: crit.probability,
+            });
+        }
+    }
+    return outcomes;
+}
+
+/**
+ * Returns the discrete per-projectile hit multipliers whose weighted mean is
+ * `avgHitDamageMultiplier`. Keeping the outcomes lets target-pool threshold
+ * calculations average capped damage and break probability instead of
+ * comparing one expected hit with a pool boundary.
+ */
+export function getHitDamageMultiplierOutcomes(
+    critChance: number,
+    critMult: number,
+    nonCriticalHitDamageProcs: readonly NonCriticalHitDamageProc[] = [],
+    hitLocation?: HitLocationDamageProfile,
+    critTierEnhancementChance = 0,
+): HitDamageMultiplierOutcome[] {
+    const normalizedCritChance = Math.max(0, Number.isFinite(critChance) ? critChance : 0);
+    const normalizedEnhancementChance = Math.max(0, Math.min(1,
+        Number.isFinite(critTierEnhancementChance) ? critTierEnhancementChance : 0,
+    ));
+    const procOutcomes = getNonCriticalProcOutcomes(nonCriticalHitDamageProcs);
+    if (!hitLocation) {
+        return normalizeHitDamageMultiplierOutcomes(getHitDamageOutcomesForCritChance(
+            normalizedCritChance,
+            critMult,
+            1,
+            1,
+            procOutcomes,
+            normalizedEnhancementChance,
+        ));
+    }
+
+    const headshotRate = hitLocation.canHeadshot === false
+        ? 0
+        : Math.max(0, Math.min(1, Number.isFinite(hitLocation.headshotRate) ? hitLocation.headshotRate ?? 0 : 0));
+    const bodyshotDamageBonus = Number.isFinite(hitLocation.bodyshotDamageBonus)
+        ? hitLocation.bodyshotDamageBonus ?? 0
+        : 0;
+    const bodyshotMultiplier = Math.max(0, 1 + bodyshotDamageBonus);
+    const headshotMultiplierBonus = Number.isFinite(hitLocation.headshotMultiplierBonus)
+        ? hitLocation.headshotMultiplierBonus ?? 0
+        : 0;
+    const baseHeadshotMultiplier = Math.max(0,
+        Number.isFinite(hitLocation.headshotMultiplier) ? hitLocation.headshotMultiplier ?? 1 : 1,
+    );
+    const weakPointDamageBonus = hitLocation.headIsWeakPoint && Number.isFinite(hitLocation.weakPointDamageBonus)
+        ? hitLocation.weakPointDamageBonus ?? 0
+        : 0;
+    const weakPointCritChanceBonus = hitLocation.headIsWeakPoint && Number.isFinite(hitLocation.weakPointCritChanceBonus)
+        ? hitLocation.weakPointCritChanceBonus ?? 0
+        : 0;
+    const headshotMultiplier = Math.max(0, baseHeadshotMultiplier + 1.5 * weakPointDamageBonus) *
+        Math.max(0, 1 + headshotMultiplierBonus);
+    const criticalHeadshotMultiplier = Math.max(0,
+        Number.isFinite(hitLocation.criticalHeadshotMultiplier) ? hitLocation.criticalHeadshotMultiplier ?? 2 : 2,
+    );
+    const baseHeadshotCritChance = Math.max(0, normalizedCritChance + weakPointCritChanceBonus);
+    const activeCritChanceMultiplier = Math.max(0,
+        Number.isFinite(hitLocation.headshotCritChanceMultiplier) ? hitLocation.headshotCritChanceMultiplier ?? 1 : 1,
+    );
+    const activeShotShare = Math.max(0, Math.min(1,
+        Number.isFinite(hitLocation.headshotCritChanceMultiplierActiveShotShare)
+            ? hitLocation.headshotCritChanceMultiplierActiveShotShare ?? 1
+            : 1,
+    ));
+
+    const outcomes: HitDamageMultiplierOutcome[] = [];
+    for (const outcome of getHitDamageOutcomesForCritChance(
+        normalizedCritChance,
+        critMult,
+        bodyshotMultiplier,
+        1,
+        procOutcomes,
+        normalizedEnhancementChance,
+    )) {
+        outcomes.push({ ...outcome, probability: outcome.probability * (1 - headshotRate) });
+    }
+    const headshotVariants = [
+        { critChance: baseHeadshotCritChance, probability: 1 - activeShotShare },
+        { critChance: baseHeadshotCritChance * activeCritChanceMultiplier, probability: activeShotShare },
+    ];
+    for (const variant of headshotVariants) {
+        if (variant.probability <= 0 || headshotRate <= 0) continue;
+        for (const outcome of getHitDamageOutcomesForCritChance(
+            variant.critChance,
+            critMult,
+            headshotMultiplier,
+            criticalHeadshotMultiplier,
+            procOutcomes,
+            normalizedEnhancementChance,
+        )) {
+            outcomes.push({
+                ...outcome,
+                probability: outcome.probability * variant.probability * headshotRate,
+            });
+        }
+    }
+    return normalizeHitDamageMultiplierOutcomes(outcomes);
+}
+
 export function avgCritMultiplier(critChance: number, critMult: number): number {
     if (critChance <= 0) return 1;
     return 1 + critChance * (critMult - 1);
@@ -1725,10 +1974,9 @@ export function calculateBuild(
     const avengingTruthIncomingDamageBlocked = normalizeAvengingTruthIncomingDamageBlocked(
         conditionalState.avengingTruthIncomingDamageBlocked,
     );
-    const fluxOverdriveMaximumOscillatingStatusChanceBonus = Math.max(
-        0,
-        ...mods.map((effect) => effect?.fluxOverdriveMaxOscillatingStatusChanceBonus ?? 0),
-    );
+    const fluxOverdriveMaximumOscillatingStatusChanceBonus = fluxOverdriveOscillatingStatusChancePercent > 0
+        ? getMaximumEffectNumber(mods, "fluxOverdriveMaxOscillatingStatusChanceBonus")
+        : 0;
     const fluxOverdriveOscillatingStatusChanceBonus = Math.min(
         fluxOverdriveOscillatingStatusChancePercent / 100,
         fluxOverdriveMaximumOscillatingStatusChanceBonus,
@@ -2019,23 +2267,22 @@ export function calculateBuild(
         const coldBonus = e.coldBonus ?? 0;
         const electricityBonus = e.electricityBonus ?? 0;
         const toxinBonus = e.toxinBonus ?? 0;
-        const preferredElementOrder = [...new Set(e.primaryElementOrder ?? [])];
-        const elementTypes = [
-            ...preferredElementOrder,
-            ...PRIMARY_ELEMENT_ORDER.filter((type) => !preferredElementOrder.includes(type)),
-        ];
-        const elementBonuses: Record<PrimaryDamageElement, number> = {
-            heat: heatBonus,
-            cold: coldBonus,
-            electricity: electricityBonus,
-            toxin: toxinBonus,
-        };
-        elementTypes.forEach((type, elementIndex) => {
-            const value = elementBonuses[type];
+        const elementTypes = getNormalizedPrimaryElementOrder(e.primaryElementOrder);
+        for (let elementIndex = 0; elementIndex < elementTypes.length; elementIndex++) {
+            const type = elementTypes[elementIndex];
+            const value = type === "heat"
+                ? heatBonus
+                : type === "cold"
+                    ? coldBonus
+                    : type === "electricity"
+                        ? electricityBonus
+                        : type === "toxin"
+                            ? toxinBonus
+                            : 0;
             if (value > 0) {
                 orderedPrimaryElementBonuses.push({ type, value, order: elementOrder + elementIndex });
             }
-        });
+        }
 
         directBonusBreakdown.blast += e.blastBonus ?? 0;
         directBonusBreakdown.gas += e.gasBonus ?? 0;
@@ -2371,10 +2618,10 @@ export function calculateBuild(
     damageBonus += conditionalDamageBonus;
     const isSpontaneousSingularityImpact = weapon.selectedAttackUsesSpontaneousSingularityImpact === true;
     const spontaneousSingularityDamageBonus = isSpontaneousSingularityImpact
-        ? Math.max(0, ...mods.map((effect) => effect?.spontaneousSingularityDamageBonus ?? 0))
+        ? getMaximumEffectNumber(mods, "spontaneousSingularityDamageBonus")
         : 0;
     const spontaneousSingularityChance = isSpontaneousSingularityImpact && spontaneousSingularityDamageBonus > 0
-        ? Math.max(0, Math.min(1, Math.max(0, ...mods.map((effect) => effect?.spontaneousSingularityChance ?? 0))))
+        ? Math.max(0, Math.min(1, getMaximumEffectNumber(mods, "spontaneousSingularityChance")))
         : 0;
     const spontaneousSingularityExpectedExplosionShare = isSpontaneousSingularityImpact
         ? spontaneousSingularityDamageBonus > 0 ? 1 - spontaneousSingularityChance : 0
@@ -2637,34 +2884,22 @@ export function calculateBuild(
         conditionalState.attackFalloffDistanceMeters,
     );
     const moddedMultishot = pelletHitEstimate?.nominalExpectedHits ?? projectileCount;
-    const energyChannelBonusDamagePerEnergy = Math.max(
-        0,
-        ...mods.map((effect) => effect?.energyChannelBonusDamagePerEnergy ?? 0),
-    );
-    const energyChannelMaximumBonusDamage = Math.max(
-        0,
-        ...mods.map((effect) => effect?.energyChannelMaximumBonusDamage ?? 0),
-    );
     const energyChannelNextHitBonusDamage = weapon.category === "Melee" &&
         weapon.selectedAttackIsAreaDamage === false &&
         Math.abs(moddedMultishot - 1) < 1e-9
         ? calculateEnergyChannelNextHitBonusDamage(
-            energyChannelBonusDamagePerEnergy,
-            energyChannelMaximumBonusDamage,
+            getMaximumEffectNumber(mods, "energyChannelBonusDamagePerEnergy"),
+            getMaximumEffectNumber(mods, "energyChannelMaximumBonusDamage"),
             energyChannelEnergySpent,
         )
         : 0;
-    const avengingTruthDamageAbsorptionFraction = Math.max(
-        0,
-        ...mods.map((effect) => effect?.avengingTruthDamageAbsorptionFraction ?? 0),
-    );
     const avengingTruthStoredDamage = weapon.category === "Melee" &&
         (weapon.name === "Silva & Aegis" || weapon.name === "Silva & Aegis Prime") &&
         weapon.selectedAttackName === "Heavy Attack" &&
         weapon.selectedAttackIsAreaDamage === false &&
         Math.abs(moddedMultishot - 1) < 1e-9
         ? calculateAvengingTruthStoredDamage(
-            avengingTruthDamageAbsorptionFraction,
+            getMaximumEffectNumber(mods, "avengingTruthDamageAbsorptionFraction"),
             avengingTruthIncomingDamageBlocked,
         )
         : 0;

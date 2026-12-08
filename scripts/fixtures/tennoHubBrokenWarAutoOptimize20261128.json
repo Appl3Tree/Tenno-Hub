@@ -1,0 +1,38 @@
+{
+  "weaponName": "Broken War",
+  "attackName": "Normal Attack",
+  "mods": [
+    {
+      "name": "True Steel",
+      "rank": 5
+    },
+    {
+      "name": "Carnis Mandible",
+      "rank": 5
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Melee Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Lasting Sting",
+      "rank": 10
+    },
+    {
+      "name": "Melee Prowess",
+      "rank": 5
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    }
+  ]
+}

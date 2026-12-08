@@ -1,0 +1,53 @@
+{
+  "weaponName": "Acceltra Prime",
+  "attackName": "Rocket Explosion",
+  "captureContext": "Tenno-Hub seed 20261215 windowDps winner entered into Underframe in the in-app browser on 2026-12-01.",
+  "underframeObservedCapacityAfterAutoPolarize": "5/60; 3 Forma (Auto Polarize); candidate is legal within the three-Forma cap.",
+  "underframeMods": [
+    { "name": "Heavy Caliber", "rank": 10 },
+    { "name": "Primed Bane of Corpus", "rank": 10 },
+    { "name": "Rime Rounds", "rank": 3 },
+    { "name": "High Voltage", "rank": 3 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Continuous Misery", "rank": 3 },
+    { "name": "Rifle Elementalist", "rank": 5 },
+    { "name": "Hunter Track", "rank": 5 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Corpus",
+    "health": 2000000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "targetMode": "Single Target",
+    "distanceToExplosionTargetMeters": 0,
+    "simulationSeconds": 5,
+    "accurateAmmo": true,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcanesEnabled": true,
+    "selectedArcane": null,
+    "tennoHubOriginalCapacity": "57/60 with 2 Forma; optimizer reported legal",
+    "luckAveraged": {
+      "dps": 43626,
+      "rawAverageDamagePerShot": 3512,
+      "dotAverageDamagePerShot": 1048,
+      "timeToKill": "?"
+    },
+    "calculateDps": {
+      "dps": 36755,
+      "rawAverageDamagePerShot": 3123,
+      "dotAverageDamagePerShot": 719,
+      "timeToKill": ">5s"
+    },
+    "notes": [
+      "Scored after the capacity-matched Underframe Auto Build readout on the same scratch target, with no buffs or external statuses added.",
+      "Underframe's repeated stochastic Luck Averaged score and Calculate DPS are separate readouts; neither is assumed equivalent to Tenno-Hub's fixed-window score.",
+      "The temporary Underframe build was deleted after capture."
+    ]
+  }
+}

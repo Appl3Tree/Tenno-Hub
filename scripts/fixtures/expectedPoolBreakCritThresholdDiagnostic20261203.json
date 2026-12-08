@@ -1,0 +1,82 @@
+{
+  "diagnostic": "Exact enumeration of a two-hit Magnetic pool-break threshold",
+  "scenario": {
+    "attacks": 2,
+    "baseMagneticDamagePerHit": 150,
+    "criticalChance": 0.5,
+    "criticalMultiplier": 5,
+    "startingShields": 1200,
+    "maxShields": 1200,
+    "firstAttackMagneticProc": "guaranteed after the first hit",
+    "magneticShieldDamageMultiplierOnSecondAttack": 2,
+    "magneticBreakElectricDamagePerStack": 0.03,
+    "magneticBreakElectricDamageOnBreak": 36
+  },
+  "exactOutcomes": [
+    {
+      "firstHitCritical": false,
+      "secondHitCritical": false,
+      "probability": 0.25,
+      "directShieldDamage": 450,
+      "breakTriggered": false,
+      "magneticBreakElectricDamage": 0,
+      "remainingShields": 750
+    },
+    {
+      "firstHitCritical": false,
+      "secondHitCritical": true,
+      "probability": 0.25,
+      "directShieldDamage": 1200,
+      "breakTriggered": true,
+      "magneticBreakElectricDamage": 36,
+      "remainingShields": 0
+    },
+    {
+      "firstHitCritical": true,
+      "secondHitCritical": false,
+      "probability": 0.25,
+      "directShieldDamage": 1050,
+      "breakTriggered": false,
+      "magneticBreakElectricDamage": 0,
+      "remainingShields": 150
+    },
+    {
+      "firstHitCritical": true,
+      "secondHitCritical": true,
+      "probability": 0.25,
+      "directShieldDamage": 1200,
+      "breakTriggered": true,
+      "magneticBreakElectricDamage": 36,
+      "remainingShields": 0
+    }
+  ],
+  "exactExpectation": {
+    "breakProbability": 0.5,
+    "directShieldDamage": 975,
+    "magneticBreakElectricDamage": 18,
+    "remainingShields": 225
+  },
+  "preChangeMeanFieldResult": {
+    "directShieldDamage": 1200,
+    "magneticBreakElectricDamage": 36,
+    "magneticStatusApplications": 1,
+    "electricityStatusApplications": 1,
+    "remainingShields": 0
+  },
+  "boundedProductionResult": {
+    "directShieldDamage": 975,
+    "breakProbability": 0.5,
+    "magneticBreakElectricDamage": 18,
+    "remainingShields": 225,
+    "firstAttackPoolBreakProbability": 0,
+    "secondAttackExpectedCappedDamage": 525
+  },
+  "encounterSimulationResult": {
+    "directShieldDamage": 975,
+    "magneticBreakElectricDamage": 18,
+    "magneticStatusApplications": 2,
+    "electricityStatusApplications": 0.5,
+    "remainingShields": 225
+  },
+  "interpretation": "The old mean-field threshold produced 1,200 direct damage and a certain Magnetic break. The new bounded per-attack transition matches the exact four-branch enumeration for this crit-only pool case: 975 expected direct damage, a 50% break probability, and 18 expected Magnetic-break Electricity damage. The oracle fixes one Magnetic stack as active before the second hit; the encounter simulation also records its second post-hit Magnetic proc, which does not change the break amount. Correlation between status history and pool state across longer/full encounters remains approximate. This proves a nonlinear expectation mismatch in the synthetic scenario, not a specific live-game or Lex result."
+}

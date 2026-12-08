@@ -1,6 +1,35 @@
 {
   "weaponName": "Cedo",
   "attackName": "Normal Attack",
+  "captureContext": "Existing Underframe captured list, replayed and recalculated in the in-app browser on 2026-11-29 against Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard. Luck Averaged score: 53,070 DPS (4,096 raw + 0 DoT per shot); Galvanized Hell 4/4 and Galvanized Savvy 2/2; no headshots, Arcanes, or Accurate Ammo. No build was saved.",
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-11-29",
+    "objective": "5s Luck Averaged",
+    "dps": 53070,
+    "averageRawDamagePerShot": 4096,
+    "averageDotDamagePerShot": 0,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "conditionals": {
+      "Galvanized Hell": "4/4",
+      "Galvanized Savvy": "2/2"
+    },
+    "zeroStackControl": {
+      "galvanizedHellStacks": "0/4",
+      "galvanizedSavvyStacks": "0/2",
+      "dps": 17699,
+      "bothSlidersRestored": true,
+      "buildSaved": false
+    }
+  },
   "underframeMods": [
     { "name": "Primed Charged Shell", "rank": 10 },
     { "name": "Toxic Barrage", "rank": 3 },

@@ -270,6 +270,12 @@ export function getUnmodeledScoringEffectLines(
     ];
 
     for (const source of sources) {
+        const accuracyBonus = Number(source.stats.accuracyBonus ?? 0);
+        if (Number.isFinite(accuracyBonus) && Math.abs(accuracyBonus) > 1e-9) {
+            lines.push(
+                `${source.label}: Accuracy changes shot spread and can change projectile hit probability. The shared scorer has no sourced spread/target-overlap model for this attack, so the Accuracy component is not included in the damage score and Auto Optimize skips the whole mod to avoid ranking it without that trade-off. Wiki: https://wiki.warframe.com/w/Accuracy`,
+            );
+        }
         const statusSpreadChance = Number(source.stats.aoeElementalStatusSpreadChance ?? 0);
         const statusSpreadRadius = Number(source.stats.aoeElementalStatusSpreadRadius ?? 0);
         if (statusSpreadChance > 0 || statusSpreadRadius > 0) {

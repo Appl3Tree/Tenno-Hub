@@ -1,0 +1,38 @@
+{
+  "weaponName": "Cedo",
+  "attackName": "Normal Attack",
+  "captureContext": "Tenno-Hub full-pool fixed-window winner, Grineer 2M Health, fully stacked Galvanized effects, 2026-11-29",
+  "underframeObservedCapacityAfterAutoPolarize": "3/60 capacity; 1 Forma",
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-11-29",
+    "objective": "5s Luck Averaged",
+    "dps": 54855,
+    "averageRawDamagePerShot": 4908,
+    "averageDotDamagePerShot": 6,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "conditionals": {
+      "Galvanized Hell": "4/4",
+      "Galvanized Savvy": "2/2"
+    },
+    "buildSaved": false
+  },
+  "underframeMods": [
+    { "name": "Frigid Blast", "rank": 3 },
+    { "name": "Repeater Clip", "rank": 5 },
+    { "name": "Toxic Barrage", "rank": 3 },
+    { "name": "Scattering Inferno", "rank": 3 },
+    { "name": "Galvanized Hell", "rank": 10 },
+    { "name": "Atomic Fallout", "rank": 3 },
+    { "name": "Amalgam Shotgun Barrage", "rank": 5 },
+    { "name": "Galvanized Savvy", "rank": 10 }
+  ]
+}

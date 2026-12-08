@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { performance } from "node:perf_hooks";
+import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { getWeaponCatalog, getWeaponDisplayName } from "../src/domain/catalog/weaponCatalog";
 import { CANONICAL_FACTIONS } from "../src/domain/logic/buildOptimizerCore";
@@ -131,7 +132,7 @@ const assumptions = {
     faction: targetFaction,
     target,
     state: "realistic",
-    scoringWindow: "[0, 5s)",
+    attackWindow: "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
     mainSlots: 8,
     catalyst: true,
     masteryRank: 30,
@@ -221,5 +222,9 @@ if (process.argv.includes("--dry-run")) {
             `${result.damagePerSecond} DPS, ${result.exactLegalOneModNeighbors} legal neighbors, ` +
             `${result.improvement ? "improvement" : "no improvement"}`);
     }
-    console.log(JSON.stringify({ ...corpus, results }, null, 2));
+    const output = JSON.stringify({ ...corpus, results }, null, 2);
+    const outputPath = process.argv.find((argument) => argument.startsWith("--output="))
+        ?.slice("--output=".length);
+    if (outputPath) await writeFile(resolve(outputPath), `${output}\n`, "utf8");
+    console.log(output);
 }

@@ -1,0 +1,46 @@
+{
+  "weaponName": "Nataruk",
+  "attackName": "Perfect Shot",
+  "readoutOnly": true,
+  "captureContext": "Tenno-Hub strict-window winner entered into a private Underframe scratch build on 2026-12-01.",
+  "underframeObservedCapacityAfterAutoPolarize": "0 / 60; Forma Count 0 after Auto Polarize; built-in polarity and equal-spend legality not reconciled",
+  "underframeMods": [
+    { "name": "Heavy Caliber", "rank": 10 },
+    { "name": "Primed Bane of Grineer", "rank": 10 },
+    { "name": "Vital Sense", "rank": 5 },
+    { "name": "Split Chamber", "rank": 5 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Hellfire", "rank": 5 },
+    { "name": "Point Strike", "rank": 5 },
+    { "name": "Hammer Shot", "rank": 3 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "targetMode": "Single Target",
+    "firingMode": "Perfect Shot",
+    "simulationSeconds": 5,
+    "accurateAmmo": false,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcaneUi": "Arcanes enabled; no conditional slider was visible before Auto Build.",
+    "luckAveraged": {
+      "dps": 81749,
+      "rawAverageDamagePerShot": 41907,
+      "dotAverageDamagePerShot": 94795
+    },
+    "notes": [
+      "Read before Underframe Auto Build; no Longbow Sharpshot slider was visible at that time.",
+      "This native Luck Averaged result is not directly comparable to Tenno-Hub's deterministic strict [0,5s) result.",
+      "Underframe displayed Capacity 0 / 60 and Forma Count 0 after Auto Polarize; equal-spend legality was not reconciled.",
+      "The private scratch build was not shared."
+    ]
+  }
+}

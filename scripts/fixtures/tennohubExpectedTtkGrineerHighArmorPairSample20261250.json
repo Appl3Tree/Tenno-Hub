@@ -1,0 +1,1446 @@
+{
+  "seed": 20261250,
+  "randomGenerator": "Mulberry32; fixture seeds are base seed plus Math.imul(index + 1, 0x9e3779b9), uint32",
+  "sampleMethod": "Uniform sampling without replacement over outgoing-pair × incoming-full-catalog-pair tuples; incompatible or illegal tuples are rejected, yielding a uniform legal-pair sample",
+  "samplesPerFixture": 256,
+  "assumptions": {
+    "faction": "Grineer",
+    "target": {
+      "health": 2000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "realistic",
+    "mainSlots": 8,
+    "catalyst": true,
+    "masteryRank": 30,
+    "formaLimit": 3,
+    "incomingRanks": "maximum rank",
+    "arcaneOptimization": false,
+    "exilusOptimization": false,
+    "moves": "replace exactly two installed mods with two distinct eligible full-catalog mods; reassign slots and allow up to three Forma",
+    "score": "exact finite Expected TTK"
+  },
+  "fixtureCount": 12,
+  "fixtures": [
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "Incarnon secondary",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selection": "fixed"
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selection": "fixed"
+    },
+    {
+      "category": "Incarnon explosive",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selection": "fixed"
+    },
+    {
+      "category": "explosive primary",
+      "weapon": "Kuva Ogris",
+      "attack": "Rocket Explosion",
+      "selection": "seeded"
+    },
+    {
+      "category": "Archgun",
+      "weapon": "Corvas Prime",
+      "attack": "Charged Shot",
+      "selection": "seeded"
+    },
+    {
+      "category": "companion weapon",
+      "weapon": "Helstrum",
+      "attack": "Explosion",
+      "selection": "seeded"
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Arca Titron",
+      "attack": "Heavy Slam Attack",
+      "selection": "seeded"
+    }
+  ],
+  "results": [
+    {
+      "category": "rifle",
+      "selection": "fixed",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 2674697019,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 62,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 30,
+      "optimizerDps": 66666.66666666485,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 18959.9,
+      "rawProposalUniverse": 52948,
+      "rawProposalsExamined": 728,
+      "rawProposalCoveragePercent": 1.375,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 35.165,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 35,
+      "bestSampledDps": 57142.857142858025,
+      "bestSampledRemovedMods": [
+        "Heavy Caliber",
+        "Spring-Loaded Chamber"
+      ],
+      "bestSampledAddedMods": [
+        "Amalgam Serration",
+        "Magnetic Capacity"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Wildfire",
+            "rank": 3
+          },
+          {
+            "name": "Primed Bane Of Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Amalgam Serration",
+            "rank": 10
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "hybrid shotgun",
+      "selection": "fixed",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 1034165492,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 63,
+      "optimizerBuild": [
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Scattering Inferno",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Grineer",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 31.794479671764265,
+      "optimizerDps": 62904.00159547632,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 26032.8,
+      "rawProposalUniverse": 54684,
+      "rawProposalsExamined": 436,
+      "rawProposalCoveragePercent": 0.797,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 58.716,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 36,
+      "bestSampledDps": 55555.55555555554,
+      "bestSampledRemovedMods": [
+        "Shotgun Barrage",
+        "Primed Cleanse Grineer"
+      ],
+      "bestSampledAddedMods": [
+        "Magnetic Strafe",
+        "Vigilante Armaments"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Frail Momentum",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Hell",
+            "rank": 10
+          },
+          {
+            "name": "Primed Chilling Grasp",
+            "rank": 10
+          },
+          {
+            "name": "Toxic Barrage",
+            "rank": 3
+          },
+          {
+            "name": "Scattering Inferno",
+            "rank": 3
+          },
+          {
+            "name": "Primed Point Blank",
+            "rank": 10
+          },
+          {
+            "name": "Magnetic Strafe",
+            "rank": 3
+          },
+          {
+            "name": "Vigilante Armaments",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon secondary",
+      "selection": "fixed",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 3688601261,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 65,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 16.5,
+      "optimizerDps": 121212.12121212101,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 15873.9,
+      "rawProposalUniverse": 58240,
+      "rawProposalsExamined": 447,
+      "rawProposalCoveragePercent": 0.768,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 57.271,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 23,
+      "bestSampledDps": 86956.5217391301,
+      "bestSampledRemovedMods": [
+        "Galvanized Diffusion",
+        "Scorch"
+      ],
+      "bestSampledAddedMods": [
+        "Amalgam Barrel Diffusion",
+        "Carnis Stinger"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Expel Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Pistol Pestilence",
+            "rank": 3
+          },
+          {
+            "name": "Frostbite",
+            "rank": 3
+          },
+          {
+            "name": "Primed Heated Charge",
+            "rank": 10
+          },
+          {
+            "name": "Semi-Pistol Cannonade",
+            "rank": 5
+          },
+          {
+            "name": "Pistol Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Amalgam Barrel Diffusion",
+            "rank": 5
+          },
+          {
+            "name": "Carnis Stinger",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "spooling rifle",
+      "selection": "fixed",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 2048069734,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 63,
+      "optimizerBuild": [
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Hata-Satya",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 26.79928698752228,
+      "optimizerDps": 74628.85116798826,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 23179.8,
+      "rawProposalUniverse": 54684,
+      "rawProposalsExamined": 487,
+      "rawProposalCoveragePercent": 0.891,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 52.567,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 42.33226381461675,
+      "bestSampledDps": 47245.28810362121,
+      "bestSampledRemovedMods": [
+        "Heavy Caliber",
+        "Primed Bane Of Grineer"
+      ],
+      "bestSampledAddedMods": [
+        "Catalyzer Link",
+        "Serration"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Hellfire",
+            "rank": 5
+          },
+          {
+            "name": "Hata-Satya",
+            "rank": 5
+          },
+          {
+            "name": "Catalyzer Link",
+            "rank": 5
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "melee",
+      "selection": "fixed",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 407538207,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 47,
+      "optimizerDps": 42553.19148936177,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 13642.8,
+      "rawProposalUniverse": 47908,
+      "rawProposalsExamined": 480,
+      "rawProposalCoveragePercent": 1.002,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 53.333,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 59,
+      "bestSampledDps": 33898.30508474575,
+      "bestSampledRemovedMods": [
+        "Volcanic Edge",
+        "Galvanized Elementalist"
+      ],
+      "bestSampledAddedMods": [
+        "Galvanized Steel",
+        "Jugulus Barbs"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Smite Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Jugulus Barbs",
+            "rank": 5
+          },
+          {
+            "name": "Virulent Scourge",
+            "rank": 3
+          },
+          {
+            "name": "Vicious Frost",
+            "rank": 3
+          },
+          {
+            "name": "Molten Impact",
+            "rank": 5
+          },
+          {
+            "name": "Primed Fury",
+            "rank": 10
+          },
+          {
+            "name": "Condition Overload",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Steel",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "beam secondary",
+      "selection": "fixed",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 3061973976,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 65,
+      "optimizerBuild": [
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 15,
+      "optimizerDps": 133333.3333333337,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 20114,
+      "rawProposalUniverse": 58240,
+      "rawProposalsExamined": 361,
+      "rawProposalCoveragePercent": 0.62,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 70.914,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 20,
+      "bestSampledDps": 99999.99999999997,
+      "bestSampledRemovedMods": [
+        "Lethal Torrent",
+        "Primed Expel Grineer"
+      ],
+      "bestSampledAddedMods": [
+        "Expel Grineer",
+        "Primed Pistol Gambit"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Pistol Pestilence",
+            "rank": 3
+          },
+          {
+            "name": "Frostbite",
+            "rank": 3
+          },
+          {
+            "name": "Primed Heated Charge",
+            "rank": 10
+          },
+          {
+            "name": "Pistol Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Hornet Strike",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Diffusion",
+            "rank": 10
+          },
+          {
+            "name": "Expel Grineer",
+            "rank": 5
+          },
+          {
+            "name": "Primed Pistol Gambit",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "bow",
+      "selection": "fixed",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 1421442449,
+      "candidatePool": 101,
+      "eligibleFullPoolCandidates": 60,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 7.4941176470588236,
+      "optimizerDps": 266875.98116169544,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 18952.8,
+      "rawProposalUniverse": 49560,
+      "rawProposalsExamined": 406,
+      "rawProposalCoveragePercent": 0.819,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 63.054,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 9.725,
+      "bestSampledDps": 205655.52699228784,
+      "bestSampledRemovedMods": [
+        "Vital Sense",
+        "Vile Acceleration"
+      ],
+      "bestSampledAddedMods": [
+        "Hammer Shot",
+        "Heavy Caliber"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Heavy Caliber",
+            "rank": 10
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Critical Delay",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Aptitude",
+            "rank": 10
+          },
+          {
+            "name": "Hammer Shot",
+            "rank": 3
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon explosive",
+      "selection": "fixed",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 4075878218,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 63,
+      "optimizerBuild": [
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 26,
+      "optimizerDps": 76923.07692307691,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 29945.7,
+      "rawProposalUniverse": 54684,
+      "rawProposalsExamined": 754,
+      "rawProposalCoveragePercent": 1.379,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 33.952,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 28,
+      "bestSampledDps": 71428.57142857154,
+      "bestSampledRemovedMods": [
+        "Galvanized Chamber",
+        "Spring-Loaded Chamber"
+      ],
+      "bestSampledAddedMods": [
+        "Hellfire",
+        "Rifle Elementalist"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Wildfire",
+            "rank": 3
+          },
+          {
+            "name": "Hellfire",
+            "rank": 5
+          },
+          {
+            "name": "Primed Bane Of Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Heavy Caliber",
+            "rank": 10
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "explosive primary",
+      "selection": "seeded",
+      "weapon": "Kuva Ogris",
+      "attack": "Rocket Explosion",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 2435346691,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 65,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Rifle Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Nightwatch Napalm",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 13,
+      "optimizerDps": 153846.153846154,
+      "optimizerFormaUsed": 0,
+      "optimizerElapsedMs": 17317,
+      "rawProposalUniverse": 58240,
+      "rawProposalsExamined": 361,
+      "rawProposalCoveragePercent": 0.62,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 70.914,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 16,
+      "bestSampledDps": 124999.99999999997,
+      "bestSampledRemovedMods": [
+        "Thermite Rounds",
+        "Primed Bane Of Grineer"
+      ],
+      "bestSampledAddedMods": [
+        "Rifle Elementalist",
+        "Serration"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Wildfire",
+            "rank": 3
+          },
+          {
+            "name": "Semi-Rifle Cannonade",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Nightwatch Napalm",
+            "rank": 5
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "Archgun",
+      "selection": "seeded",
+      "weapon": "Corvas Prime",
+      "attack": "Charged Shot",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 794815164,
+      "candidatePool": 38,
+      "eligibleFullPoolCandidates": 36,
+      "optimizerBuild": [
+        {
+          "name": "Contamination Casing",
+          "rank": 3
+        },
+        {
+          "name": "Automatic Trigger",
+          "rank": 5
+        },
+        {
+          "name": "Parallax Scope",
+          "rank": 3
+        },
+        {
+          "name": "Hypothermic Shell",
+          "rank": 3
+        },
+        {
+          "name": "Primed Combustion Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Hollowed Bullets",
+          "rank": 3
+        }
+      ],
+      "optimizerTtkSeconds": 8.4375,
+      "optimizerDps": 237037.03703703705,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 6620.8,
+      "rawProposalUniverse": 17640,
+      "rawProposalsExamined": 495,
+      "rawProposalCoveragePercent": 2.806,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 51.717,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 10.3125,
+      "bestSampledDps": 193939.3939393939,
+      "bestSampledRemovedMods": [
+        "Parallax Scope",
+        "Hollowed Bullets"
+      ],
+      "bestSampledAddedMods": [
+        "Marked Target",
+        "Primed Rubedo-Lined Barrel"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Automatic Trigger",
+            "rank": 5
+          },
+          {
+            "name": "Primed Deadly Efficiency",
+            "rank": 10
+          },
+          {
+            "name": "Marked Target",
+            "rank": 5
+          },
+          {
+            "name": "Contamination Casing",
+            "rank": 3
+          },
+          {
+            "name": "Hypothermic Shell",
+            "rank": 3
+          },
+          {
+            "name": "Primed Combustion Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Primed Dual Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Primed Rubedo-Lined Barrel",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "companion weapon",
+      "selection": "seeded",
+      "weapon": "Helstrum",
+      "attack": "Explosion",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 3449250933,
+      "candidatePool": 103,
+      "eligibleFullPoolCandidates": 62,
+      "optimizerBuild": [
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        }
+      ],
+      "optimizerTtkSeconds": 269.69600504627215,
+      "optimizerDps": 7415.756861718657,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 14610.9,
+      "rawProposalUniverse": 52948,
+      "rawProposalsExamined": 608,
+      "rawProposalCoveragePercent": 1.148,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 42.105,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 319,
+      "bestSampledDps": 6269.592476489039,
+      "bestSampledRemovedMods": [
+        "Hellfire",
+        "Galvanized Chamber"
+      ],
+      "bestSampledAddedMods": [
+        "Primed Magazine Warp",
+        "Wildfire"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Bane Of Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Wildfire",
+            "rank": 3
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          },
+          {
+            "name": "Spring-Loaded Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Hammer Shot",
+            "rank": 3
+          },
+          {
+            "name": "Primed Magazine Warp",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "heavy melee",
+      "selection": "seeded",
+      "weapon": "Arca Titron",
+      "attack": "Heavy Slam Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal two-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "seed": 1808719406,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Voltaic Strike",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "optimizerTtkSeconds": 11,
+      "optimizerDps": 181818.18181818177,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 13253.5,
+      "rawProposalUniverse": 47908,
+      "rawProposalsExamined": 471,
+      "rawProposalCoveragePercent": 0.983,
+      "requestedSample": 256,
+      "sampledLegalPairs": 256,
+      "legalAcceptanceRatePercent": 54.352,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 17,
+      "bestSampledDps": 117647.05882352943,
+      "bestSampledRemovedMods": [
+        "Galvanized Steel",
+        "Galvanized Reflex"
+      ],
+      "bestSampledAddedMods": [
+        "Galvanized Elementalist",
+        "Healing Return"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Pressure Point",
+            "rank": 10
+          },
+          {
+            "name": "Primed Smite Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Vicious Frost",
+            "rank": 3
+          },
+          {
+            "name": "Voltaic Strike",
+            "rank": 3
+          },
+          {
+            "name": "Volcanic Edge",
+            "rank": 3
+          },
+          {
+            "name": "Seismic Wave",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Elementalist",
+            "rank": 10
+          },
+          {
+            "name": "Healing Return",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "weaponName": "Lex Prime",
+  "attackName": "Normal Attack",
+  "capturedAt": "2026-12-03",
+  "captureContext": "Exact Tenno-Hub Expected TTK winner replayed in a temporary Underframe page. No build was saved or shared; temporary tabs were closed after the readout.",
+  "target": {
+    "mode": "Single Target",
+    "faction": "Corpus",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "sharedSetup": {
+    "simulationSeconds": 60,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "conditionals": {
+      "Galvanized Diffusion": "4/4",
+      "Galvanized Shot": "3/3"
+    }
+  },
+  "candidateBuild": [
+    { "slot": 1, "name": "Lethal Torrent", "rank": 5 },
+    { "slot": 2, "name": "Ice Storm", "rank": 3 },
+    { "slot": 3, "name": "Pistol Pestilence", "rank": 3 },
+    { "slot": 4, "name": "Scorch", "rank": 3 },
+    { "slot": 5, "name": "Magnetic Might", "rank": 3 },
+    { "slot": 6, "name": "Galvanized Diffusion", "rank": 10 },
+    { "slot": 7, "name": "Galvanized Shot", "rank": 10 },
+    { "slot": 8, "name": "Pistol Elementalist", "rank": 5 }
+  ],
+  "legality": {
+    "formaCount": 2,
+    "underframeCapacityRemaining": "2/60"
+  },
+  "underframeNativeReadout": {
+    "evaluator": "60-second Luck Averaged DPS",
+    "damagePerSecond": 508139,
+    "averageTtkSeconds": 5.96,
+    "averageRawDamagePerShot": 106376,
+    "averageDotDamagePerShot": 41352
+  },
+  "tennoHubExpectedTtkAudit": {
+    "state": "fullyStacked",
+    "command": "node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Lex Prime' --attack='Normal Attack' --faction=Corpus --state=fullyStacked --health=2000000 --shields=500000 --overguard=500000 --armor=300 --forma=2 --slots=8",
+    "expectedTtkSeconds": 6.403846,
+    "expectedDps": 468468.47,
+    "legalOneModNeighbors": 334,
+    "improvingOneModNeighbors": 0
+  },
+  "limits": [
+    "This is a one-list scorer calibration check, not a build-choice comparison against Underframe Auto Build.",
+    "No objective-matched Underframe TTK optimizer run was recorded for this exact target.",
+    "Native and local TTK/DPS values come from different scoring implementations and are not interchangeable.",
+    "One weapon/attack/target profile does not establish broad model parity, optimizer superiority, or live-game accuracy."
+  ]
+}

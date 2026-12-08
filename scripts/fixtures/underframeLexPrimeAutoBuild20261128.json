@@ -1,0 +1,35 @@
+{
+  "weaponName": "Lex Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Fresh Underframe Auto Build run captured in the in-app browser on 2026-11-28. New isolated Secondary scratch build; Auto Build used its default five-second Luck Averaged objective against Grineer / 2,100,000,000 Health / 2,700 Armor / no Shields or Overguard, with headshots disabled and Accurate Ammo enabled. Auto Polarize after the search made the list legal at 1/60 capacity with two Forma. The seven-mod list is Pistol Pestilence R3, Ice Storm R3, Primed Heated Charge R10, Galvanized Diffusion R10, Galvanized Shot R10, Primed Expel Grineer R10, and Semi-Pistol Cannonade R5. The visible conditionals were Galvanized Diffusion 4/4, Galvanized Shot 3/3, and Secondary Outburst 12/12. The Secondary Arcane slot showed an icon but its name/rank was not independently exposed. The native Luck Averaged readout showed 439,047 DPS, 127,883 raw and 72,349 DoT average damage per shot. Underframe's private simulator prevents independent reproduction of the native score.",
+  "underframeMods": [
+    { "name": "Pistol Pestilence", "rank": 3 },
+    { "name": "Ice Storm", "rank": 3 },
+    { "name": "Primed Heated Charge", "rank": 10 },
+    { "name": "Galvanized Diffusion", "rank": 10 },
+    { "name": "Galvanized Shot", "rank": 10 },
+    { "name": "Primed Expel Grineer", "rank": 10 },
+    { "name": "Semi-Pistol Cannonade", "rank": 5 }
+  ],
+  "underframeNativeReadout": {
+    "averageDps": 439047,
+    "averageRawDamagePerShot": 127883,
+    "averageDotDamagePerShot": 72349,
+    "simulationSeconds": 5,
+    "accurateAmmo": true,
+    "headshots": false,
+    "target": {
+      "faction": "Grineer",
+      "health": 2100000000,
+      "armor": 2700,
+      "shields": 0,
+      "overguard": 0
+    },
+    "conditionals": {
+      "galvanizedDiffusion": "4/4",
+      "galvanizedShot": "3/3",
+      "secondaryOutburst": "12/12"
+    },
+    "secondaryArcaneIdentity": "not exposed by captured UI"
+  }
+}

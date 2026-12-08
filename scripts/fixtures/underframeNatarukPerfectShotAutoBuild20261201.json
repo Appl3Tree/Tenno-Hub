@@ -1,0 +1,55 @@
+{
+  "weaponName": "Nataruk",
+  "attackName": "Perfect Shot",
+  "readoutOnly": true,
+  "captureContext": "Underframe Default Auto Build on the same private scratch page and target on 2026-12-01.",
+  "underframeObservedCapacityAfterAutoPolarize": "1 / 60; Forma Count 0 after Auto Build; built-in polarity and equal-spend legality not reconciled",
+  "underframeMods": [
+    { "name": "Serration", "rank": 10 },
+    { "name": "Primed Bane of Grineer", "rank": 10 },
+    { "name": "Vital Sense", "rank": 5 },
+    { "name": "Split Chamber", "rank": 5 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Hellfire", "rank": 5 },
+    { "name": "Point Strike", "rank": 5 },
+    { "name": "Hammer Shot", "rank": 3 }
+  ],
+  "underframeAutoBuildDisposition": "Default config; settings read as 5s, sample multiplier 3, final refinement on, Luck Averaged on, elemental candidates on; no Forma/cost limit was verified.",
+  "underframeAutoBuildSliderState": {
+    "Longbow Sharpshot": 0
+  },
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "targetMode": "Single Target",
+    "firingMode": "Perfect Shot",
+    "simulationSeconds": 5,
+    "accurateAmmo": false,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcanesEnabled": true,
+    "conditionalAfterScore": {
+      "Longbow Sharpshot": "0/3"
+    },
+    "autoBuildReportedBestDpsWithDefaultState": 341990,
+    "luckAveragedAfterSettingLongbowSharpshotToZero": {
+      "dps": 81676,
+      "rawAverageDamagePerShot": 41225,
+      "dotAverageDamagePerShot": 95354
+    },
+    "notes": [
+      "Underframe Auto Build exposed Longbow Sharpshot at 3/3 after completion; it was set to 0/3 before the recorded 81,676 DPS readout.",
+      "The 341,990 Best DPS progress result was produced before resetting that slider and is not used for the zero-stack comparison.",
+      "Compared with the candidate read taken before Auto Build, the observed zero-stack Luck Averaged scores differ by +0.09% in favor of the candidate; arcane UI state and capacity reporting remain incompletely reconciled.",
+      "The two native results are one-profile build-choice evidence only; they do not establish broad Underframe superiority or model parity.",
+      "The private scratch build was not shared."
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "weaponName": "Acceltra Prime",
+  "attackName": "Rocket Explosion",
+  "captureContext": "Underframe Auto Build replayed in the in-app browser on 2026-12-01 with the 2026-12-15 Tenno-Hub mixed-defense holdout target.",
+  "underframeObservedCapacityAfterAutoPolarize": "Not polarized: 0 Forma, displayed -38/60 capacity after Auto Build.",
+  "underframeMods": [
+    { "name": "Infected Clip", "rank": 5 },
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Galvanized Chamber", "rank": 10 },
+    { "name": "Heavy Caliber", "rank": 10 },
+    { "name": "Vital Sense", "rank": 5 },
+    { "name": "Serration", "rank": 10 },
+    { "name": "Critical Delay", "rank": 5 },
+    { "name": "Vigilante Fervor", "rank": 5 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Corpus",
+    "health": 2000000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "targetMode": "Single Target",
+    "distanceMeters": 40,
+    "simulationSeconds": 5,
+    "accurateAmmo": true,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcanesEnabled": true,
+    "selectedArcane": null,
+    "autoBuild": {
+      "mods": 8,
+      "formaCount": 0,
+      "capacityDisplayed": "-38/60"
+    },
+    "luckAveraged": {
+      "dps": 3561473,
+      "rawAverageDamagePerShot": 292084,
+      "dotAverageDamagePerShot": 813,
+      "timeToKill": "?"
+    },
+    "calculateDps": {
+      "dps": 3496485,
+      "rawAverageDamagePerShot": 286691,
+      "dotAverageDamagePerShot": 862,
+      "timeToKill": ">5s"
+    },
+    "notes": [
+      "Luck Averaged and Calculate DPS are different Underframe evaluators; neither is assumed equivalent to Tenno-Hub's deterministic fixed-window objective.",
+      "No Auto Polarize or saved build was retained. The temporary Underframe scratch build was deleted after readout capture."
+    ]
+  }
+}

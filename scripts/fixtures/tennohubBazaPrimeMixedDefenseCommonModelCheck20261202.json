@@ -1,0 +1,120 @@
+{
+  "capturedAt": "2026-12-02",
+  "scope": "Shared target-pool scoring diagnostic on a second weapon profile; no weapon-specific mechanic or scoring rule was added.",
+  "weapon": {
+    "name": "Baza Prime",
+    "attack": "Normal Attack",
+    "category": "Primary"
+  },
+  "target": {
+    "faction": "Corpus",
+    "health": 2000000000,
+    "armor": 300,
+    "headshots": false,
+    "arcanes": false,
+    "accurateAmmo": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "state": "Initial",
+    "windowSeconds": 5
+  },
+  "builds": {
+    "underframeAutoBuild": {
+      "mods": [
+        { "name": "Serration", "rank": 10 },
+        { "name": "Primed Cryo Rounds", "rank": 10 },
+        { "name": "Malignant Force", "rank": 3 },
+        { "name": "Hellfire", "rank": 5 },
+        { "name": "Critical Delay", "rank": 5 },
+        { "name": "Split Chamber", "rank": 5 },
+        { "name": "Vile Acceleration", "rank": 5 },
+        { "name": "Vital Sense", "rank": 5 }
+      ],
+      "nativeCapacity": "1/60 remaining; 2 Forma"
+    },
+    "tennohubCandidate": {
+      "mods": [
+        { "name": "Serration", "rank": 10 },
+        { "name": "Vital Sense", "rank": 5 },
+        { "name": "Primed Cryo Rounds", "rank": 10 },
+        { "name": "Malignant Force", "rank": 3 },
+        { "name": "Thermite Rounds", "rank": 3 },
+        { "name": "Critical Delay", "rank": 5 },
+        { "name": "Split Chamber", "rank": 5 },
+        { "name": "Vile Acceleration", "rank": 5 }
+      ],
+      "nativeCapacity": "4/60 remaining; 2 Forma"
+    }
+  },
+  "comparisons": {
+    "noDefensePools": {
+      "pools": {
+        "shields": 0,
+        "overguard": 0
+      },
+      "tennoHubStrictWindowDps": {
+        "underframeAutoBuild": 138472.1702984834,
+        "tennohubCandidate": 138733.4596889211,
+        "candidateChangePercent": 0.1886945152
+      },
+      "underframeLuckAveragedDps": {
+        "underframeAutoBuild": 185293,
+        "tennohubCandidate": 183439,
+        "candidateChangePercent": -1.0005774638,
+        "readingsPerBuild": 1,
+        "damagePerShot": {
+          "underframeAutoBuild": { "raw": 6310, "dot": 190 },
+          "tennohubCandidate": { "raw": 6272, "dot": 164 }
+        }
+      },
+      "rankingAgreement": false
+    },
+    "mixedDefensePools": {
+      "pools": {
+        "shields": 50000,
+        "overguard": 50000
+      },
+      "tennoHubStrictWindowDps": {
+        "underframeAutoBuild": 108632.10451596751,
+        "tennohubCandidate": 102112.33429667275,
+        "candidateChangePercent": -6.0016974248,
+        "damageInWindow": {
+          "underframeAutoBuild": 543160.5225798376,
+          "tennohubCandidate": 510561.6714833637
+        }
+      },
+      "underframeLuckAveragedDps": {
+        "underframeAutoBuild": 154645,
+        "tennohubCandidate": 146660,
+        "candidateChangePercent": -5.1634388438,
+        "readingsPerBuild": 1,
+        "damagePerShot": {
+          "underframeAutoBuild": { "raw": 5257, "dot": 168 },
+          "tennohubCandidate": { "raw": 4993, "dot": 153 }
+        }
+      },
+      "rankingAgreement": true,
+      "candidateDeltaDifferencePercentagePoints": -0.838258581
+    }
+  },
+  "method": {
+    "localCommand": "npx tsx scripts/compareUnderframeFixedWindowDps.ts --fixture-file=<build> --faction=Corpus --health=2000000000 --armor=300 --shields=<0|50000> --overguard=<0|50000> --state=initial --skip-optimizer --diagnostic-hard-window-stop",
+    "localObjective": "Tenno-Hub deterministic half-open [0,5s) damage divided by 5s, using the current shared scorer. The optimizer was skipped; only the two fixed lists were scored.",
+    "nativeObjective": "Underframe 5-second Luck Averaged DPS. The same two lists were scored once per target configuration on its temporary Baza scratch page.",
+    "caveats": [
+      "The local strict fixed-window scorer and Underframe Luck Averaged scorer are different models; compare each build's relative change, not their absolute DPS.",
+      "This is one weapon profile and one paired build choice, not an optimizer search or a randomized multi-weapon validation.",
+      "The no-pool ranking differs slightly between the evaluators; the mixed-pool ranking agrees, while the predicted penalty differs by 0.84 percentage points.",
+      "One native readout per list was collected, so simulator repeatability was not measured.",
+      "This does not establish global optimality, broad superiority, or live-game accuracy."
+    ]
+  },
+  "scratchRestoration": {
+    "target": "Grineer / 2,000,000,000 Health / 3,000 Armor / zero Shields / zero Overguard",
+    "mods": "Original Heavy Caliber R10 list restored",
+    "capacity": "0/60; 2 Forma",
+    "recalculatedUnderframeLuckAveragedDps": 65447,
+    "temporaryPageBuildSaved": false,
+    "originalSavedPageTouched": false
+  }
+}

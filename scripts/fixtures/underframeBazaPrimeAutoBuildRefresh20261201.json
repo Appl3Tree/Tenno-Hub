@@ -1,0 +1,54 @@
+{
+  "weaponName": "Baza Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Fresh Underframe Default Auto Build replay on a private scratch page, captured 2026-12-01. Target was Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard, five seconds, zero Galvanized stacks, no headshots, Arcanes, Accurate Ammo, external statuses, or external buffs. This is a separate capture from underframeBazaPrimeAutoBuild20261201.json; the baseline list and readout differ and should not be merged.",
+  "underframeObservedCapacityAfterAutoPolarize": "3/60; 2 Forma",
+  "underframeAutoBuildSettings": {
+    "objective": "Luck Averaged",
+    "simulationSeconds": 5,
+    "maximumForma": 3,
+    "galvanizedStacksBeforeSearch": {
+      "Galvanized Chamber": "0/5",
+      "Galvanized Aptitude": "0/2"
+    }
+  },
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "objective": "5s Luck Averaged",
+    "dps": 39138,
+    "averageRawDamagePerShot": 1178,
+    "averageDotDamagePerShot": 56,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "externalStatuses": [],
+    "conditionals": {
+      "Galvanized Chamber": "0/5",
+      "Galvanized Aptitude": "0/2"
+    },
+    "repeatReadoutDps": 39138
+  },
+  "underframeMods": [
+    { "name": "Serration", "rank": 10 },
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Galvanized Chamber", "rank": 10 },
+    { "name": "Galvanized Aptitude", "rank": 10 },
+    { "name": "Vile Acceleration", "rank": 5 },
+    { "name": "Vital Sense", "rank": 5 }
+  ],
+  "buildShared": false,
+  "replayLimitations": [
+    "The Tenno-Hub-selected list used 3 Forma while this Underframe Auto Build list used 2; both are within the same maximum-3-Forma budget, but Forma spend is not matched.",
+    "The older saved Baza Auto Build capture recorded 64,409 DPS with a different mod list and 1,944 raw + 88 DoT per shot. The discrepancy is unresolved; preserve both runs as separate evidence.",
+    "This is one Underframe optimizer run and does not establish broad optimizer superiority, global optimality, or scorer parity."
+  ]
+}

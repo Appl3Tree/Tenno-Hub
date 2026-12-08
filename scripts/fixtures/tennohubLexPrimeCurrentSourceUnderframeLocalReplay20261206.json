@@ -1,0 +1,211 @@
+{
+  "method": {
+    "objective": "production optimizer score: deterministic single-target damage events resolved before 5s, divided by 5s",
+    "attackWindow": "[0, 5s); status and attached-damage events at or after the cutoff are excluded",
+    "capturedBuildAudit": "The capturedUnderframeBuild score retains its full-tail audit result; strictWindowBreakdown reports the production optimizer's hard-window score when requested.",
+    "targetFaction": "Corpus",
+    "target": {
+      "description": "Corpus custom target: 2,000,000,000 Health / 300 Armor",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300,
+      "toxinBypassesShields": true,
+      "statusImmuneTypes": []
+    },
+    "diagnosticTargetStatusImmuneTypes": [],
+    "diagnosticTargetStatusImmunityScope": "No diagnostic status immunities; use the production target status rules.",
+    "conditionalState": {
+      "mode": "fullyStacked",
+      "externalStacks": null,
+      "externalStatusTypes": []
+    },
+    "externalStatusSnapshotScope": "No external status types are seeded on the target.",
+    "distanceOverrideMeters": null,
+    "distanceBehavior": "CLI --distance overrides a captured fixture distance and is applied to target-distance conditions and selected-attack falloff/range. A selected attack with a source-backed falloff or range limit cannot be scored without an explicit distance; an out-of-range hard miss is reported and its optimizer run is skipped.",
+    "constraints": "Eight normal slots, max-rank mods, Catalyst, up to three Forma, no Exilus or Arcanes.",
+    "modelBoundary": "All scored captured and optimized lists use Tenno-Hub's same deterministic finite encounter engine. It clips overkill and damage after the single target dies and does not reset the target. Event-triggered stack history and expiry are not simulated: Fully Stacked starts each trigger at its maximum, nonzero Custom starts at the entered maintained stack count for the entire score, and other states do not assume prior trigger stacks. It excludes neighboring targets and melee stance/combo history. The optimizer is skipped when an explicit distance exceeds a selected profile's source-backed hard-hit cap. This is not Underframe's seeded stochastic simulator or live-game validation.",
+    "optimizerRunsPerFixture": 1,
+    "skipOptimizerRequested": false,
+    "diagnosticStatusTickInheritance": false,
+    "diagnosticStatusTickInheritanceScope": "Off; uses the production scoring path.",
+    "diagnosticStatusProcTimeInheritance": false,
+    "diagnosticStatusProcTimeInheritanceScope": "Off; uses the production scoring path.",
+    "diagnosticHardWindowStop": false,
+    "diagnosticHardWindowStopScope": "Off; use --diagnostic-hard-window-stop to report the production hard-window score beside the captured-list full-tail audit.",
+    "diagnosticSingleAttack": false,
+    "diagnosticSingleAttackScope": "Off; the captured-list score uses the normal repeated-attack window.",
+    "selectedFixtureFilter": null
+  },
+  "fixtures": [
+    {
+      "weapon": "Lex Prime",
+      "category": "Secondary",
+      "attack": "Normal Attack",
+      "captureContext": "Current-source shared local-scoring replay of the saved 2026-12-03 Underframe Auto Build list; optimizer rerun under the same target and state.",
+      "distanceModel": {
+        "distanceMeters": null,
+        "source": "not recorded",
+        "targetDistanceApplied": false,
+        "attackRangeDistanceApplied": false,
+        "falloffProfile": null,
+        "maximumRangeMeters": null,
+        "maximumRangeBehavior": null,
+        "maximumRangeSourceUrl": null,
+        "modelPredictsOutOfRangeMiss": false,
+        "optimizerDisposition": "No distance was recorded; this selected attack has no source-backed falloff or hit-range limit."
+      },
+      "underframeObservedCapacityAfterAutoPolarize": "0/60 remaining; 2 Forma",
+      "underframeAutoBuildSliderState": null,
+      "underframeAutoBuildDisposition": null,
+      "underframeNativeTargetPools": null,
+      "underframeNativeReadout": null,
+      "underframeNativeCombinedModeReadout": null,
+      "underframeNativeCombinedHighHealthReadout": null,
+      "underframeNativeCombinedUnarmoredHighHealthReadout": null,
+      "underframeDistanceModeTransitionAndScoreProbe": null,
+      "underframeObservedAutoStats": null,
+      "capturedUnderframeBuild": {
+        "mods": [
+          "Scorch R3",
+          "Primed Heated Charge R10",
+          "Semi-Pistol Cannonade R5",
+          "Galvanized Diffusion R10",
+          "Magnetic Might R3",
+          "Galvanized Shot R10",
+          "Primed Target Cracker R10",
+          "Creeping Bullseye R5"
+        ],
+        "unmitigatedStatPass": {
+          "baseDamageTotal": 180,
+          "totalDamageBonus": 3,
+          "factionDamageBonus": 0,
+          "damageWeightedMultishot": 3.3,
+          "directDamagePerStatusBonus": 1.2000000000000002,
+          "expectedHitDamageMultiplier": 4.000915974378586,
+          "critChance": 0.75,
+          "critMultiplier": 5.001221299171448,
+          "rawDamageByTypeBeforePerStatus": {
+            "impact": 72,
+            "puncture": 576,
+            "slash": 72,
+            "heat": 1620,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 432,
+            "viral": 0,
+            "corrosive": 0,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "directDamageByTypeBeforeDefense": {
+            "impact": 67.5,
+            "puncture": 585,
+            "slash": 67.5,
+            "heat": 1620,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 427.5,
+            "viral": 0,
+            "corrosive": 0,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "averageDirectDamagePerAttack": 36539.36536500603,
+          "averageDotDamagePerAttack": 32852.46704911395,
+          "dotDamagePerAttackByType": {
+            "slash": 292.2424397389482,
+            "heat": 32560.224609375
+          },
+          "dotTickDamagePerProcByType": {
+            "slash": 1008.2307739257812,
+            "heat": 4681.07177734375
+          },
+          "procChanceByType": {
+            "impact": 0.024390243902439025,
+            "puncture": 0.21138211382113822,
+            "slash": 0.024390243902439025,
+            "heat": 0.5853658536585366,
+            "magnetic": 0.15447154471544716
+          },
+          "averageProcsPerAttack": 1.9799999999999998,
+          "fireRate": 2.08,
+          "magazineSize": 8,
+          "reloadTimeSeconds": 2.3499999,
+          "note": "Weapon-stat arithmetic before target armor and finite-window hit simulation; not the applied-health score."
+        },
+        "tennoHubModeledCapacity": {
+          "legal": true,
+          "used": 60,
+          "limit": 60,
+          "formaCount": 3
+        },
+        "score": {
+          "damagePerSecond": 265399.6759266906,
+          "damageInWindow": 1326998.3796334527,
+          "windowSeconds": 5,
+          "timeToKillSeconds": null,
+          "attacks": 8,
+          "statusDamage": 236127.27529609363,
+          "directDamageByPool": {
+            "overguard": 472136.4098057982,
+            "shields": 417993.1380507324,
+            "health": 90871.10433735925
+          },
+          "statusDamageByPool": {
+            "overguard": 27863.59019420185,
+            "shields": 82006.86194926723,
+            "health": 236127.27529609363
+          },
+          "strictWindowBreakdown": null
+        }
+      },
+      "tennoHubWindowDps": {
+        "mods": [
+          "Galvanized Diffusion R10",
+          "Frostbite R3",
+          "Primed Convulsion R10",
+          "Jolt R3",
+          "Pistol Elementalist R5",
+          "Accelerated Isotope R3",
+          "Galvanized Shot R10",
+          "Primed Expel Corpus R10"
+        ],
+        "capacity": {
+          "legal": true,
+          "used": 58,
+          "limit": 60,
+          "formaCount": 3
+        },
+        "score": {
+          "damagePerSecond": 761293.0612141093,
+          "damageInWindow": 3806465.3060705466,
+          "windowSeconds": 5,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 1647,
+          "refined": true
+        },
+        "runs": 1,
+        "candidatesEvaluated": 1647,
+        "refined": true,
+        "durationMs": [
+          18167.3
+        ]
+      },
+      "repeatability": {
+        "identicalModLists": true,
+        "identicalScores": true
+      }
+    }
+  ]
+}
