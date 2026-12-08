@@ -1,0 +1,37 @@
+{
+  "weaponName": "Lex Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Recalculated the existing Underframe Secondary scratch copy in the in-app browser on 2026-11-29. The setup was a five-second Luck Averaged calculation with Accurate Ammo on, headshots off, and Arcanes off. Target Dummy showed Grineer / 2,100,000,000 Health / 2,700 Armor / no Shields or Overguard. Visible conditionals were Galvanized Diffusion 4/4 and Galvanized Shot 3/3. The stale pre-recalculation display was 127,882 DPS; after clicking Luck Averaged DPS with the displayed target inputs, the readout was 40,303 DPS, 12,304 raw and 6,077 DoT average damage per shot.",
+  "underframeObservedCapacityAfterAutoPolarize": "0/60; 3 Forma",
+  "underframeMods": [
+    { "name": "Jolt", "rank": 3 },
+    { "name": "Ice Storm", "rank": 3 },
+    { "name": "Primed Heated Charge", "rank": 10 },
+    { "name": "Galvanized Diffusion", "rank": 10 },
+    { "name": "Galvanized Shot", "rank": 10 },
+    { "name": "Primed Expel Grineer", "rank": 10 },
+    { "name": "Semi-Pistol Cannonade", "rank": 5 },
+    { "name": "Frostbite", "rank": 3 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2100000000,
+    "armor": 2700,
+    "shields": 0,
+    "overguard": 0
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-11-29",
+    "diagnostic": "The initial DPS result was stale relative to the displayed target armor. Recalculating the same mod list and five-second Luck Averaged objective produced the saved 40,303 DPS value.",
+    "conditionals": { "Galvanized Diffusion": "4/4", "Galvanized Shot": "3/3" },
+    "accurateAmmo": true,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "luckAveraged": {
+      "dps": 40303,
+      "rawAverageDamagePerShot": 12304,
+      "dotAverageDamagePerShot": 6077,
+      "targetArmor": 2700
+    }
+  }
+}

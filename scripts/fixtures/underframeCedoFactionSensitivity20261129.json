@@ -1,0 +1,102 @@
+{
+  "weaponName": "Cedo",
+  "attackName": "Normal Attack",
+  "capturedAt": "2026-11-29",
+  "target": {
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0
+  },
+  "objective": {
+    "underframe": "5s Luck Averaged DPS",
+    "tennoHub": "deterministic [0,5s) attack window with modeled tails resolved after the window"
+  },
+  "sharedConditions": {
+    "galvanizedHell": "4/4",
+    "galvanizedSavvy": "2/2",
+    "headshots": false,
+    "arcanes": false,
+    "accurateAmmo": false,
+    "cedoPassive": false,
+    "tennoHubState": "fullyStacked",
+    "winnerAutoPolarizeFormaCount": 1,
+    "buildSaved": false
+  },
+  "tennoHubWinnerMods": [
+    { "name": "Frigid Blast", "rank": 3 },
+    { "name": "Repeater Clip", "rank": 5 },
+    { "name": "Toxic Barrage", "rank": 3 },
+    { "name": "Scattering Inferno", "rank": 3 },
+    { "name": "Galvanized Hell", "rank": 10 },
+    { "name": "Atomic Fallout", "rank": 3 },
+    { "name": "Amalgam Shotgun Barrage", "rank": 5 },
+    { "name": "Galvanized Savvy", "rank": 10 }
+  ],
+  "underframeCapturedMods": [
+    { "name": "Primed Charged Shell", "rank": 10 },
+    { "name": "Toxic Barrage", "rank": 3 },
+    { "name": "Galvanized Hell", "rank": 10 },
+    { "name": "Primed Point Blank", "rank": 10 },
+    { "name": "Amalgam Shotgun Barrage", "rank": 5 },
+    { "name": "Accelerated Blast", "rank": 3 },
+    { "name": "Galvanized Savvy", "rank": 10 },
+    { "name": "Frail Momentum", "rank": 5 }
+  ],
+  "profiles": [
+    {
+      "faction": "Grineer",
+      "underframe": {
+        "captured": { "dps": 209658, "rawPerShot": 16181, "dotPerShot": 0 },
+        "tennoHubWinner": { "dps": 238608, "rawPerShot": 21351, "dotPerShot": 24 },
+        "winnerGainPercent": 13.8
+      },
+      "tennoHub": {
+        "captured": { "dps": 140342.3653523323, "attacks": 40, "statusDamage": 0 },
+        "winner": { "dps": 349512.89823213284, "attacks": 56, "statusDamage": 1269.4333515675398 },
+        "winnerGainPercent": 149.0
+      }
+    },
+    {
+      "faction": "Corpus",
+      "underframe": {
+        "captured": { "dps": 194092, "rawPerShot": 14980, "dotPerShot": 0 },
+        "tennoHubWinner": { "dps": 275507, "rawPerShot": 24656, "dotPerShot": 25 },
+        "winnerGainPercent": 41.9
+      },
+      "tennoHub": {
+        "captured": { "dps": 131074.46964196228, "attacks": 40, "statusDamage": 0 },
+        "winner": { "dps": 401254.97026575253, "attacks": 56, "statusDamage": 1269.4333515675398 },
+        "winnerGainPercent": 206.1
+      }
+    },
+    {
+      "faction": "Infested",
+      "underframe": {
+        "captured": { "dps": 160025, "rawPerShot": 12351, "dotPerShot": 0 },
+        "tennoHubWinner": { "dps": 256596, "rawPerShot": 22951, "dotPerShot": 36 },
+        "winnerGainPercent": 60.3
+      },
+      "tennoHub": {
+        "captured": { "dps": 108566.73713823242, "attacks": 40, "statusDamage": 0 },
+        "winner": { "dps": 380361.7008074076, "attacks": 56, "statusDamage": 1904.1500273513086 },
+        "winnerGainPercent": 250.3
+      }
+    },
+    {
+      "faction": "Orokin",
+      "underframe": {
+        "captured": { "dps": 195480, "rawPerShot": 15087, "dotPerShot": 0 },
+        "tennoHubWinner": { "dps": 302415, "rawPerShot": 27068, "dotPerShot": 24 },
+        "winnerGainPercent": 54.7
+      },
+      "tennoHub": {
+        "captured": { "dps": 131074.46964196228, "attacks": 40, "statusDamage": 0 },
+        "winner": { "dps": 431976.832757865, "attacks": 56, "statusDamage": 1269.4333515675398 },
+        "winnerGainPercent": 229.6
+      }
+    }
+  ],
+  "interpretation": "Both engines rank the Tenno-Hub-selected list above the captured Underframe list for all four target factions, but the estimated gain differs substantially. This is one weapon profile across four target types, not four independent weapon tests. The engines use different five-second/status expectation semantics, so the capture does not establish which scorer is correct or isolate a specific formula defect.",
+  "restoration": "Both Underframe pages were restored to their original mod/rank lists, targets, stack settings, and Forma counts after the replay. No build was saved."
+}

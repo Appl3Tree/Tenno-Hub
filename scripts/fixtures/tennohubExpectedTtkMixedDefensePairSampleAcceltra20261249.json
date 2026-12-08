@@ -1,0 +1,159 @@
+{
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal two-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 2435346690,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 63,
+  "optimizerBuild": [
+    {
+      "name": "Stormbringer",
+      "rank": 5
+    },
+    {
+      "name": "Heavy Caliber",
+      "rank": 10
+    },
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 4.800000000000001,
+  "optimizerDps": 624999.9999999995,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 18919.9,
+  "rawProposalUniverse": 54684,
+  "rawProposalsExamined": 535,
+  "rawProposalCoveragePercent": 0.978,
+  "requestedSample": 256,
+  "sampledLegalPairs": 256,
+  "legalAcceptanceRatePercent": 47.85,
+  "improvementsFound": 1,
+  "bestSampledTtkSeconds": 4.300000000000001,
+  "bestSampledDps": 697674.4186046512,
+  "bestSampledRemovedMods": [
+    "Primed Cryo Rounds",
+    "Malignant Force"
+  ],
+  "bestSampledAddedMods": [
+    "Rime Rounds",
+    "Vital Sense"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Stormbringer",
+        "rank": 5
+      },
+      {
+        "name": "Heavy Caliber",
+        "rank": 10
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": [
+    {
+      "removedMods": [
+        "Primed Cryo Rounds",
+        "Malignant Force"
+      ],
+      "addedMods": [
+        "Rime Rounds",
+        "Vital Sense"
+      ],
+      "ttkSeconds": 4.300000000000001,
+      "dps": 697674.4186046512,
+      "build": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        }
+      ],
+      "formaUsed": 3,
+      "capacityLegal": true
+    }
+  ]
+}

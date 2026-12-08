@@ -1,0 +1,307 @@
+{
+  "assumptions": {
+    "seed": 20261208,
+    "randomGenerator": "Mulberry32; one uniform candidate selected per listed stratum, in listed order",
+    "faction": "Corpus",
+    "target": {
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "attackWindow": "[0, 5s); modeled status and attached-damage tails resolve afterward",
+    "mainSlots": 8,
+    "catalyst": true,
+    "masteryRank": 30,
+    "formaLimit": 3,
+    "exilusOptimization": false,
+    "arcaneOptimization": false,
+    "neighborAudit": "exact legal one-mod add/remove/replacement from the optimizer baseline",
+    "optimizerRunsPerFixture": 1,
+    "distance": "Attack-specific falloff distance is set only for the Mausolon (Archwing) fixture (250m)."
+  },
+  "discoveredMiss": {
+    "weapon": "Kuva Nukor",
+    "attack": "Normal Attack",
+    "change": {
+      "kind": "replace",
+      "outgoing": "Barrel Diffusion",
+      "incoming": "Lethal Torrent"
+    },
+    "previousOptimizerDps": 2191184.3484,
+    "independentNeighborDps": 2363549.5675030756,
+    "improvementPercent": 7.866
+  },
+  "postCorrectionAudit": {
+    "profiles": 12,
+    "exactLegalOneModNeighbors": 3996,
+    "profilesWithImprovement": 0,
+    "seededSelections": [
+      "Acceltra Prime / Rocket Explosion",
+      "Mausolon (Archwing) / Auto",
+      "Helstrum / Explosion",
+      "Arca Titron / Heavy Slam Attack"
+    ],
+    "results": [
+      {
+        "category": "rifle",
+        "weapon": "Braton Prime",
+        "attack": "Normal Attack",
+        "selection": "fixed",
+        "damagePerSecond": 424106.3867236188,
+        "exactLegalOneModNeighbors": 323,
+        "improvement": false
+      },
+      {
+        "category": "hybrid shotgun",
+        "weapon": "Cedo",
+        "attack": "Normal Attack",
+        "selection": "fixed",
+        "damagePerSecond": 339449.12006009603,
+        "exactLegalOneModNeighbors": 307,
+        "improvement": false
+      },
+      {
+        "category": "Incarnon secondary",
+        "weapon": "Laetum",
+        "attack": "Normal Attack",
+        "selection": "fixed",
+        "damagePerSecond": 613002.7896012382,
+        "exactLegalOneModNeighbors": 429,
+        "improvement": false
+      },
+      {
+        "category": "spooling rifle",
+        "weapon": "Soma Prime",
+        "attack": "Fully Spooled",
+        "selection": "fixed",
+        "damagePerSecond": 736780.3408440528,
+        "exactLegalOneModNeighbors": 313,
+        "improvement": false
+      },
+      {
+        "category": "melee",
+        "weapon": "Broken War",
+        "attack": "Normal Attack",
+        "selection": "fixed",
+        "damagePerSecond": 43146.12589662698,
+        "exactLegalOneModNeighbors": 271,
+        "improvement": false
+      },
+      {
+        "category": "beam secondary",
+        "weapon": "Kuva Nukor",
+        "attack": "Normal Attack",
+        "selection": "fixed",
+        "damagePerSecond": 2363549.5675030756,
+        "exactLegalOneModNeighbors": 450,
+        "improvement": false
+      },
+      {
+        "category": "bow",
+        "weapon": "Nataruk",
+        "attack": "Perfect Shot",
+        "selection": "fixed",
+        "damagePerSecond": 572544.8809358156,
+        "exactLegalOneModNeighbors": 403,
+        "improvement": false
+      },
+      {
+        "category": "Incarnon explosive",
+        "weapon": "Torid",
+        "attack": "Grenade Impact",
+        "selection": "fixed",
+        "damagePerSecond": 1372631.0550991134,
+        "exactLegalOneModNeighbors": 237,
+        "improvement": false
+      },
+      {
+        "category": "explosive primary",
+        "weapon": "Acceltra Prime",
+        "attack": "Rocket Explosion",
+        "selection": "seeded",
+        "damagePerSecond": 1741867.8912218485,
+        "exactLegalOneModNeighbors": 441,
+        "improvement": false
+      },
+      {
+        "category": "Archgun",
+        "weapon": "Mausolon (Archwing)",
+        "attack": "Auto",
+        "selection": "seeded",
+        "attackDistanceMeters": 250,
+        "damagePerSecond": 807235.1948177423,
+        "exactLegalOneModNeighbors": 147,
+        "improvement": false
+      },
+      {
+        "category": "companion weapon",
+        "weapon": "Helstrum",
+        "attack": "Explosion",
+        "selection": "seeded",
+        "damagePerSecond": 2574.848265346996,
+        "exactLegalOneModNeighbors": 295,
+        "improvement": false
+      },
+      {
+        "category": "heavy melee",
+        "weapon": "Arca Titron",
+        "attack": "Heavy Slam Attack",
+        "selection": "seeded",
+        "damagePerSecond": 513594.08608146326,
+        "exactLegalOneModNeighbors": 380,
+        "improvement": false
+      }
+    ]
+  },
+  "pairSamples": {
+    "sampleMethod": "Sample raw outgoing-pair × incoming-full-catalog-pair tuples without replacement; reject unsupported, duplicate, or illegal builds, then exact-score accepted builds",
+    "samplesPerProfile": 256,
+    "totalSampledLegalPairs": 768,
+    "totalImprovementsFound": 0,
+    "results": [
+      {
+        "weapon": "Braton Prime",
+        "attack": "Normal Attack",
+        "seed": 20261212,
+        "rawProposalUniverse": 34713,
+        "rawProposalsExamined": 450,
+        "sampledLegalPairs": 256,
+        "baselineDps": 424106.3867236188,
+        "bestSampledDps": 98593.60998771759,
+        "improvementsFound": 0
+      },
+      {
+        "weapon": "Kuva Nukor",
+        "attack": "Normal Attack",
+        "seed": 20261213,
+        "rawProposalUniverse": 51240,
+        "rawProposalsExamined": 334,
+        "sampledLegalPairs": 256,
+        "baselineDps": 2363549.5675030756,
+        "bestSampledDps": 2002452.8730832343,
+        "improvementsFound": 0
+      },
+      {
+        "weapon": "Arca Titron",
+        "attack": "Heavy Slam Attack",
+        "seed": 20261214,
+        "rawProposalUniverse": 38584,
+        "rawProposalsExamined": 377,
+        "sampledLegalPairs": 256,
+        "baselineDps": 513594.08608146326,
+        "bestSampledDps": 450071.9920739308,
+        "improvementsFound": 0
+      }
+    ]
+  },
+  "underframeNativeReplay": {
+    "capturedAt": "2026-12-01",
+    "scratchTitle": "Codex Kuva Nukor mixed defense 20261201 scratch",
+    "target": {
+      "faction": "Corpus",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300,
+      "simulationSeconds": 5
+    },
+    "conditions": {
+      "progenitorElement": "Magnetic",
+      "progenitorBonusPct": 25,
+      "headshots": false,
+      "arcanesEnabled": false,
+      "accurateAmmo": false,
+      "externalStatuses": [],
+      "externalBuffs": []
+    },
+    "underframeAutoBuildSettings": {
+      "cpuCores": 28,
+      "simulationSeconds": 5,
+      "sampleMultiplier": 3,
+      "finalRefinement": true,
+      "refinementSamples": 200,
+      "luckAveraged": true,
+      "elementalCandidates": true,
+      "costControl": true,
+      "maximumForma": 3
+    },
+    "initialUnderframeAutoBuild": {
+      "progenitorBonusDuringSearchPct": 60,
+      "mods": [
+        { "name": "Frostbite", "rank": 3 },
+        { "name": "Pistol Pestilence", "rank": 3 },
+        { "name": "Primed Heated Charge", "rank": 10 },
+        { "name": "Galvanized Shot", "rank": 10 },
+        { "name": "Galvanized Diffusion", "rank": 10 },
+        { "name": "Primed Expel Corpus", "rank": 10 },
+        { "name": "Lethal Torrent", "rank": 5 }
+      ],
+      "normalizedReplay": {
+        "progenitorBonusPct": 25,
+        "galvanizedShotStacks": "0/3",
+        "galvanizedDiffusionStacks": "0/4",
+        "luckAveragedDps": 108537
+      }
+    },
+    "tennoHubCandidateReplay": {
+      "mods": [
+        { "name": "Pistol Pestilence", "rank": 3 },
+        { "name": "Frostbite", "rank": 3 },
+        { "name": "Primed Convulsion", "rank": 10 },
+        { "name": "Hornet Strike", "rank": 10 },
+        { "name": "Pistol Elementalist", "rank": 5 },
+        { "name": "Magnetic Might", "rank": 3 },
+        { "name": "Primed Expel Corpus", "rank": 10 },
+        { "name": "Lethal Torrent", "rank": 5 }
+      ],
+      "underframeFormaPlan": {
+        "formaCount": 3,
+        "capacityLabel": "7 / 72",
+        "slotPolarities": {
+          "3": "Naramon",
+          "4": "Madurai",
+          "7": "Madurai"
+        }
+      },
+      "underframeAt25PctProgenitor": {
+        "luckAveragedDps": 405596,
+        "luckAveragedRawDamagePerShot": 10782,
+        "luckAveragedDotDamagePerShot": 14338,
+        "calculateDps": 640578,
+        "calculateDpsTimeToKill": ">5s",
+        "calculateRawDamagePerShot": 12144,
+        "calculateDotDamagePerShot": 27530
+      },
+      "tennoHubFullPoolAudit": {
+        "progenitorBonusPctPassedToAudit": null,
+        "damagePerSecond": 2363549.5675030756,
+        "damageInWindow": 11817747.837515378,
+        "attacks": 77,
+        "window": "[0, 5s); modeled status and attached-damage tails resolve afterward",
+        "capacity": {
+          "used": 63,
+          "limit": 80,
+          "legal": true,
+          "formaCount": 3
+        }
+      }
+    },
+    "underframeRerunSeededFromCandidate": {
+      "progenitorAfterAutoBuildPct": 60,
+      "retainedSameModNamesAndRanks": true,
+      "luckAveragedDpsAt60Pct": 529169,
+      "replayAt25Pct": 405596,
+      "independentBlindSearch": false
+    },
+    "interpretation": "One-profile native competitiveness signal only: the Tenno-Hub candidate scored 273.7% higher than the earlier Underframe-selected list when both were replayed at 25% progenitor with zero Galvanized stacks. The later Auto Build started from the candidate and is a seeded retention check, not an independent blind search."
+  },
+  "limitations": [
+    "The optimizer scores a deterministic five-second fixed-window model.",
+    "The one-mod neighborhood is local evidence and does not establish global optimality.",
+    "The Tenno-Hub full-pool audit omits the editable 25% progenitor value used by Underframe; its score is not input matched.",
+    "Underframe Calculate DPS and Luck Averaged DPS are not proven to use the same attack cadence or post-window status-tail horizon as Tenno-Hub.",
+    "The native replay is one Kuva Nukor profile and does not establish broad optimizer superiority, score parity, or live-game accuracy."
+  ]
+}

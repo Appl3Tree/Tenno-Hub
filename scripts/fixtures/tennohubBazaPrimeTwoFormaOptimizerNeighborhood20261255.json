@@ -1,0 +1,298 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Baza Prime",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Grineer",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "initial",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 2,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Critical Delay",
+        "rank": 5
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "vazarin",
+      "",
+      "",
+      "",
+      "madurai",
+      ""
+    ],
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 2
+    },
+    "score": {
+      "damagePerSecond": 48063.21828409495,
+      "damageInWindow": 240316.09142047478,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 111,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 232712.70185497781
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 17844.65565963547
+        },
+        "statusApplicationsByType": {
+          "impact": 6.337287804878063,
+          "puncture": 5,
+          "slash": 3.6967512195121963,
+          "heat": 10.034039024390271,
+          "viral": 10
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1999749442.6425164
+        },
+        "remainingArmorAfterBaseStrip": 3000,
+        "totalDamage": 250557.35751461328,
+        "damagePerAttack": 2257.273491122642,
+        "damagePerSecond": 50111.47150292266
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 240316.09142047478,
+        "damagePerSecond": 48063.21828409495,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 232712.70185497781
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 7603.3895654969765
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 14073.9,
+        "score": {
+          "damagePerSecond": 48063.21828409495,
+          "damageInWindow": 240316.09142047475,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 660,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 660
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 268,
+  "exactScoresComputed": 268,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 46395.68467274685,
+    "damageInWindow": 231978.42336373424,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Critical Delay",
+      "incoming": "Point Strike"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 46395.68467274685,
+      "damageInWindow": 231978.42336373424,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Critical Delay",
+        "incoming": "Point Strike"
+      }
+    },
+    {
+      "damagePerSecond": 45160.587457485075,
+      "damageInWindow": 225802.93728742536,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Split Chamber",
+        "incoming": "Galvanized Chamber"
+      }
+    },
+    {
+      "damagePerSecond": 40926.89431146394,
+      "damageInWindow": 204634.4715573197,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vile Acceleration",
+        "incoming": "Speed Trigger"
+      }
+    },
+    {
+      "damagePerSecond": 40918.92339208909,
+      "damageInWindow": 204594.61696044545,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Split Chamber",
+        "incoming": "Vigilante Armaments"
+      }
+    },
+    {
+      "damagePerSecond": 40229.949965860695,
+      "damageInWindow": 201149.74982930347,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Cryo Rounds",
+        "incoming": "Cryo Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 40048.70626093958,
+      "damageInWindow": 200243.5313046979,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Critical Delay",
+        "incoming": "Vigilante Armaments"
+      }
+    },
+    {
+      "damagePerSecond": 38195.37118384958,
+      "damageInWindow": 190976.8559192479,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Cryo Rounds",
+        "incoming": "Rime Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 37085.78785138912,
+      "damageInWindow": 185428.9392569456,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vile Acceleration",
+        "incoming": "Vigilante Fervor"
+      }
+    },
+    {
+      "damagePerSecond": 36991.55166395666,
+      "damageInWindow": 184957.75831978332,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Critical Delay",
+        "incoming": "Bane Of Grineer"
+      }
+    },
+    {
+      "damagePerSecond": 36747.594503516375,
+      "damageInWindow": 183737.9725175819,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Critical Delay",
+        "incoming": "Hammer Shot"
+      }
+    }
+  ]
+}

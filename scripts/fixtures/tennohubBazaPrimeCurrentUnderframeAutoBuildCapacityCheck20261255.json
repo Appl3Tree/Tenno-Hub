@@ -1,0 +1,271 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "Skipped by --optimizer-only; this run measures optimizer search only.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Baza Prime",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Grineer",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "initial",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 2,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "scripts/fixtures/underframeBazaPrimeAccuracySerrationControl20261201.json",
+    "requestedMods": [
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Hellfire",
+        "rank": 5
+      },
+      {
+        "name": "Critical Delay",
+        "rank": 5
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "mods": [
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Hellfire",
+        "rank": 5
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Critical Delay",
+        "rank": 5
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "vazarin",
+      "",
+      "naramon",
+      "",
+      "",
+      ""
+    ],
+    "capacity": {
+      "used": 63,
+      "limit": 60,
+      "legal": false,
+      "formaCount": 2
+    },
+    "score": {
+      "damagePerSecond": 48559.838315233486,
+      "damageInWindow": 242799.19157616745,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 111,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 235051.36799738617
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 20048.324588547122
+        },
+        "statusApplicationsByType": {
+          "impact": 4.262400000000012,
+          "puncture": 4.617599999999993,
+          "slash": 2.4864000000000024,
+          "heat": 10.300800000000029,
+          "viral": 10
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1999744900.3074622
+        },
+        "remainingArmorAfterBaseStrip": 3000,
+        "totalDamage": 255099.69258593328,
+        "damagePerAttack": 2298.1954287021017,
+        "damagePerSecond": 51019.93851718666
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 242799.19157616745,
+        "damagePerSecond": 48559.838315233486,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 235051.36799738617
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 7747.8235787812655
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 14224.4,
+        "score": {
+          "damagePerSecond": 48063.21828409495,
+          "damageInWindow": 240316.09142047475,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 660,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 660
+  },
+  "tennoHubOptimizerBaseline": {
+    "mods": [
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Critical Delay",
+        "rank": 5
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "vazarin",
+      "",
+      "",
+      "",
+      "madurai",
+      ""
+    ],
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 2
+    },
+    "score": {
+      "damagePerSecond": 48063.21828409495,
+      "damageInWindow": 240316.09142047475,
+      "timeToKillSeconds": null,
+      "candidatesEvaluated": 660,
+      "refined": true
+    },
+    "runs": [
+      14224.4
+    ]
+  },
+  "exactLegalOneModNeighbors": 0,
+  "exactScoresComputed": 0,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": null,
+  "improvesBaseline": false,
+  "topExactNeighbors": []
+}

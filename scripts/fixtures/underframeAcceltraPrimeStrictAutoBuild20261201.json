@@ -1,0 +1,60 @@
+{
+  "weaponName": "Acceltra Prime",
+  "attackName": "Rocket Explosion",
+  "captureContext": "Underframe built-in Default Auto Build, replayed in the in-app browser on 2026-12-01 against the strict-window Corpus mixed-defense holdout target.",
+  "underframeObservedCapacityAfterAutoPolarize": "3/60; 3 Forma; legal",
+  "underframeMods": [
+    { "name": "Vigilante Armaments", "rank": 5 },
+    { "name": "Serration", "rank": 10 },
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "High Voltage", "rank": 3 },
+    { "name": "Point Strike", "rank": 5 },
+    { "name": "Rifle Elementalist", "rank": 5 },
+    { "name": "Primed Bane of Corpus", "rank": 10 },
+    { "name": "Hammer Shot", "rank": 3 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Corpus",
+    "health": 2000000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "targetMode": "Single Target",
+    "distanceToExplosionTargetMeters": 0,
+    "simulationSeconds": 5,
+    "accurateAmmo": true,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcanesEnabled": true,
+    "selectedArcane": null,
+    "autoBuildSettings": {
+      "config": "Default (read-only)",
+      "cpuCores": 28,
+      "sampleSizeMultiplier": 3,
+      "finalRefinement": true,
+      "luckAveraged": true,
+      "elementalCandidates": true
+    },
+    "autoBuild": {
+      "mods": 8,
+      "formaCount": 3,
+      "capacityDisplayed": "2/60",
+      "bestDps": 535962
+    },
+    "luckAveraged": {
+      "dps": 527796,
+      "rawAverageDamagePerShot": 39064,
+      "dotAverageDamagePerShot": 12854,
+      "timeToKill": "?"
+    },
+    "notes": [
+      "The first comparison used an unpolarized list with negative capacity and a non-default Auto Build configuration; it is excluded as an optimizer baseline.",
+      "The legal Default-config list was produced and scored in the same temporary build page as the Tenno-Hub candidate.",
+      "The temporary Underframe build was not shared."
+    ]
+  }
+}

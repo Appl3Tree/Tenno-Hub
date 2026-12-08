@@ -1,0 +1,47 @@
+{
+  "weaponName": "Lex Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "On 2026-11-29, Tenno-Hub's full-pool fixed-window optimizer returned this exact eight-mod list for Grineer / 2,100,000,000 Health / 2,700 Armor / no Shields or Overguard, with the maximum Galvanized Diffusion 4/4 and Galvanized Shot 3/3 snapshots, Accurate Ammo, no headshots, no Arcanes, and up to three Forma. The same list is present in the prior fresh Underframe Auto Build capture under the same visible objective and target. It was manually replayed in the in-app Underframe editor and Luck Averaged DPS was recalculated; no save action was used. The Underframe scratch page was restored to its original Jolt/Frostbite list afterward.",
+  "underframeObservedCapacityAfterAutoPolarize": "0/60; 3 Forma",
+  "underframeAutoBuildDisposition": "This is a manual replay of Tenno-Hub's optimizer-selected list in Underframe, not a new Underframe Auto Build run. The list matches the prior Underframe Auto Build capture from 2026-11-28.",
+  "underframeMods": [
+    { "name": "Galvanized Diffusion", "rank": 10 },
+    { "name": "Pistol Pestilence", "rank": 3 },
+    { "name": "Ice Storm", "rank": 3 },
+    { "name": "Primed Heated Charge", "rank": 10 },
+    { "name": "Scorch", "rank": 3 },
+    { "name": "Semi-Pistol Cannonade", "rank": 5 },
+    { "name": "Galvanized Shot", "rank": 10 },
+    { "name": "Primed Expel Grineer", "rank": 10 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2100000000,
+    "armor": 2700,
+    "shields": 0,
+    "overguard": 0
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-11-29",
+    "objective": "Luck Averaged DPS",
+    "conditionals": {
+      "Galvanized Diffusion": "4/4",
+      "Galvanized Shot": "3/3"
+    },
+    "accurateAmmo": true,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "averageDps": 134786,
+    "averageRawDamagePerShot": 33126,
+    "averageDotDamagePerShot": 28344
+  },
+  "tennoHubCommonModel": {
+    "objective": "Deterministic five-second fixed-window DPS with modeled status tails",
+    "state": "fullyStacked",
+    "damagePerSecond": 156935.2042441941,
+    "damageInWindow": 784676.0212209704,
+    "optimizerCandidatesEvaluated": 153,
+    "optimizerDurationMilliseconds": 7580.2,
+    "warning": "This score uses Tenno-Hub's deterministic scorer and is not directly comparable to Underframe's private Luck Averaged readout. The matching build choice agrees with the prior Underframe Auto Build capture for this single profile; it does not establish broader parity or superiority."
+  }
+}

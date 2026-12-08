@@ -1,0 +1,48 @@
+{
+  "weaponName": "Acceltra Prime",
+  "attackName": "Rocket Explosion",
+  "captureContext": "Diagnostic replay of the current Tenno-Hub candidate under the same target and conditionals as underframeAcceltraPrimePairedOptimizerReplay20261202.json.",
+  "distanceMeters": 0,
+  "distanceSource": "Underframe paired replay: explosion target at 0m",
+  "underframeObservedCapacityAfterAutoPolarize": "4/60 remaining; 3 Forma; legal",
+  "underframeMods": [
+    { "name": "Vigilante Armaments", "rank": 5 },
+    { "name": "Serration", "rank": 10 },
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Stormbringer", "rank": 5 },
+    { "name": "Point Strike", "rank": 5 },
+    { "name": "Rifle Elementalist", "rank": 5 },
+    { "name": "Primed Bane of Corpus", "rank": 10 },
+    { "name": "Hammer Shot", "rank": 3 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Corpus",
+    "health": 2000000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-02",
+    "targetMode": "Single Target",
+    "distanceToExplosionTargetMeters": 0,
+    "simulationSeconds": 5,
+    "accurateAmmo": true,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcanesEnabled": true,
+    "selectedArcane": null,
+    "luckAveraged": {
+      "dps": 535922,
+      "rawAverageDamagePerShot": 40596,
+      "dotAverageDamagePerShot": 12121,
+      "repeatReads": 2
+    }
+  },
+  "notes": [
+    "This is a scoring-reconciliation fixture, not a new native run.",
+    "Use the paired replay fixture for the captured Auto Build list and same-page control.",
+    "Tenno-Hub diagnostic reproduction: run compareUnderframeFixedWindowDps.ts with --skip-optimizer, --state=realistic, --diagnostic-hard-window-stop, and the target flags from the paired replay."
+  ]
+}

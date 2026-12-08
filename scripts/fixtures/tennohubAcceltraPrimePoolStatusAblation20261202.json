@@ -1,0 +1,161 @@
+{
+  "capturedAt": "2026-12-02",
+  "purpose": "Shared mixed-defense status and target-pool diagnostic for a paired fixed-window build comparison; no weapon-specific scoring change is implied.",
+  "sourceFixtures": [
+    "scripts/fixtures/underframeAcceltraPrimeStrictAutoBuild20261201.json",
+    "scripts/fixtures/underframeAcceltraPrimeTennoHubCandidatePairedReplay20261202.json",
+    "scripts/fixtures/tennohubAcceltraPrimeModelGapBreakdown20261202.json",
+    "scripts/fixtures/underframeAcceltraPrimePairedOptimizerReplay20261202.json"
+  ],
+  "profile": {
+    "weapon": "Acceltra Prime",
+    "attack": "Rocket Explosion",
+    "faction": "Corpus",
+    "health": 2000000000,
+    "armor": 300,
+    "distanceMeters": 0,
+    "conditionalState": "realistic",
+    "accurateAmmo": true,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcaneSelected": null,
+    "vigilanteSetBonus": "5% from Vigilante Armaments R5 on both builds"
+  },
+  "underframeNoDefensePools": {
+    "objective": "5-second Luck Averaged DPS",
+    "readCount": 2,
+    "baseline": {
+      "mods": [
+        "Vigilante Armaments R5",
+        "Serration R10",
+        "Primed Cryo Rounds R10",
+        "High Voltage R3",
+        "Point Strike R5",
+        "Rifle Elementalist R5",
+        "Primed Bane of Corpus R10",
+        "Hammer Shot R3"
+      ],
+      "shields": 0,
+      "overguard": 0,
+      "dps": 302341,
+      "rawAverageDamagePerShot": 29299,
+      "dotAverageDamagePerShot": 441
+    },
+    "candidate": {
+      "mods": [
+        "Vigilante Armaments R5",
+        "Serration R10",
+        "Primed Cryo Rounds R10",
+        "Stormbringer R5",
+        "Point Strike R5",
+        "Rifle Elementalist R5",
+        "Primed Bane of Corpus R10",
+        "Hammer Shot R3"
+      ],
+      "shields": 0,
+      "overguard": 0,
+      "dps": 324501,
+      "rawAverageDamagePerShot": 31639,
+      "dotAverageDamagePerShot": 281
+    },
+    "candidateDpsDeltaPercent": 7.329472
+  },
+  "tennoHubStrictWindowNoDefensePools": {
+    "method": "Production deterministic [0,5s) scorer via compareUnderframeFixedWindowDps.ts --skip-optimizer --diagnostic-hard-window-stop",
+    "baseline": {
+      "strictWindowDps": 61550.95372009723,
+      "strictWindowDamage": 307754.76860048616,
+      "attacks": 48,
+      "directDamageByPool": { "overguard": 0, "shields": 0, "health": 294967.3745379861 },
+      "statusDamageByPool": { "overguard": 0, "shields": 0, "health": 12787.394062500014 }
+    },
+    "candidate": {
+      "strictWindowDps": 66327.89900398058,
+      "strictWindowDamage": 331639.4950199029,
+      "attacks": 48,
+      "directDamageByPool": { "overguard": 0, "shields": 0, "health": 322048.9494730279 },
+      "statusDamageByPool": { "overguard": 0, "shields": 0, "health": 9590.545546875 }
+    },
+    "candidateDpsDeltaPercent": 7.760961,
+    "candidateDirectDamageDeltaPercent": 9.18121,
+    "candidateStatusDamageDeltaPercent": -25.0
+  },
+  "tennoHubMixedDefenseStatusImmunityAblation": {
+    "targetPools": { "health": 2000000000, "shields": 500000, "overguard": 500000, "armor": 300 },
+    "method": "Opt-in comparison-harness target statusImmuneTypes override; it suppresses the named status effect for this diagnostic only and does not change production scoring.",
+    "normalStatusRules": {
+      "baselineStrictWindowDps": 468714.766335452,
+      "candidateStrictWindowDps": 514875.9435577034,
+      "candidateDpsDeltaPercent": 9.848458
+    },
+    "electricityImmune": {
+      "baselineStrictWindowDps": 201378.25816609612,
+      "candidateStrictWindowDps": 201461.27773207938,
+      "candidateDpsDeltaPercent": 0.041226
+    },
+    "magneticImmune": {
+      "baselineStrictWindowDps": 59843.39282174471,
+      "candidateStrictWindowDps": 64356.1707419007,
+      "candidateDpsDeltaPercent": 7.540979
+    }
+  },
+  "underframeSingleDefensePoolCases": {
+    "objective": "5-second Luck Averaged DPS",
+    "shieldOnly": {
+      "shields": 500000,
+      "overguard": 0,
+      "baselineHighVoltageR3": {
+        "dps": 396495,
+        "rawAverageDamagePerShot": 35318,
+        "dotAverageDamagePerShot": 3683
+      },
+      "candidateStormbringerR5": {
+        "dps": 407208,
+        "rawAverageDamagePerShot": 36760,
+        "dotAverageDamagePerShot": 3296
+      },
+      "candidateDpsDeltaPercent": 2.704
+    },
+    "overguardOnly": {
+      "shields": 0,
+      "overguard": 500000,
+      "baselineHighVoltageR3": {
+        "dps": 413030,
+        "rawAverageDamagePerShot": 35047,
+        "dotAverageDamagePerShot": 5581
+      },
+      "candidateStormbringerR5": {
+        "dps": 421027,
+        "rawAverageDamagePerShot": 36462,
+        "dotAverageDamagePerShot": 4953
+      },
+      "candidateDpsDeltaPercent": 1.936
+    }
+  },
+  "tennoHubSingleDefensePoolStatusImmunityAblation": {
+    "method": "Production deterministic [0,5s) scorer with the comparison harness target statusImmuneTypes override; diagnostic-only.",
+    "shieldOnly": {
+      "targetPools": { "health": 2000000000, "shields": 500000, "overguard": 0, "armor": 300 },
+      "normalStatusRules": {
+        "baselineStrictWindowDps": 271635.1969,
+        "candidateStrictWindowDps": 299622.0398,
+        "candidateDpsDeltaPercent": 10.303
+      },
+      "electricityImmuneCandidateDpsDeltaPercent": 0.5295,
+      "magneticImmuneCandidateDpsDeltaPercent": 7.541
+    },
+    "overguardOnly": {
+      "targetPools": { "health": 2000000000, "shields": 0, "overguard": 500000, "armor": 300 },
+      "normalStatusRules": {
+        "baselineStrictWindowDps": 271635.1969,
+        "candidateStrictWindowDps": 299622.0398,
+        "candidateDpsDeltaPercent": 10.303
+      },
+      "electricityImmuneCandidateDpsDeltaPercent": 0.5295,
+      "magneticImmuneCandidateDpsDeltaPercent": 7.541
+    }
+  },
+  "interpretation": "With no Shield or Overguard pool, the local and native candidate advantages are close. In single-pool cases, local scoring returns identical Shield-only and Overguard-only outputs while Underframe reports distinct raw and DoT values and a much smaller candidate advantage. On the mixed-defense target, the local candidate advantage falls to 0.04% when Electricity statuses are suppressed and remains 7.54% when Magnetic statuses are suppressed; on either single-pool target it falls to 0.53% and 7.54%, respectively. This implicates the shared Electric-status path associated with Magnetic interactions, but does not prove the precise timing/formula cause; Electricity immunity also suppresses ordinary Electricity status damage. Do not change shared production math from this single profile.",
+  "scratchState": "The original saved Underframe page was untouched. The duplicate comparison page was reloaded after the diagnostic and now shows its saved High Voltage R3 baseline with zero Shields/Overguard and a reset calculator; no build was saved or shared."
+}

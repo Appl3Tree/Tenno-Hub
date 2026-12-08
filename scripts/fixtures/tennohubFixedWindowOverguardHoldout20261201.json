@@ -1,0 +1,88 @@
+{
+  "recordedAt": "2026-12-01",
+  "objective": "windowDps",
+  "model": "Tenno-Hub deterministic single-target damage from attacks fired during [0,5s), resolving modeled status and attached-damage tails after the firing window",
+  "selectionSeed": 20261207,
+  "assumptions": {
+    "faction": "Orokin",
+    "target": {
+      "health": 2000000000,
+      "shields": 0,
+      "overguard": 1000000,
+      "armor": 3000
+    },
+    "conditionalState": "realistic",
+    "mainSlots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "exilusOptimization": false,
+    "arcaneOptimization": false,
+    "optimizerRunsPerProfile": 1
+  },
+  "methodLimits": [
+    "Exact one-mod neighborhood enumerates legal additions, removals, and replacements from the full eligible catalog; no improving move is found for any listed optimizer baseline.",
+    "Pair results are seeded samples of legal two-out/two-in replacements, not exhaustive pair neighborhoods.",
+    "Scores are local-model outputs, not native Underframe comparisons, global-optimum proofs, or live-game validation."
+  ],
+  "profiles": [
+    { "weapon": "Braton Prime", "attack": "Normal Attack", "selection": "fixed", "damagePerSecond": 113982.97703043322, "legalOneModNeighbors": 229, "improvingNeighbor": false },
+    { "weapon": "Cedo", "attack": "Normal Attack", "selection": "fixed", "damagePerSecond": 203187.47743703032, "legalOneModNeighbors": 356, "improvingNeighbor": false },
+    { "weapon": "Laetum", "attack": "Normal Attack", "selection": "fixed", "damagePerSecond": 255792.51733022835, "legalOneModNeighbors": 298, "improvingNeighbor": false },
+    { "weapon": "Soma Prime", "attack": "Fully Spooled", "selection": "fixed", "damagePerSecond": 218389.16655326224, "legalOneModNeighbors": 329, "improvingNeighbor": false },
+    { "weapon": "Broken War", "attack": "Normal Attack", "selection": "fixed", "damagePerSecond": 38120.91721881678, "legalOneModNeighbors": 352, "improvingNeighbor": false },
+    { "weapon": "Kuva Nukor", "attack": "Normal Attack", "selection": "fixed", "damagePerSecond": 775482.1395884085, "legalOneModNeighbors": 443, "improvingNeighbor": false },
+    { "weapon": "Nataruk", "attack": "Perfect Shot", "selection": "fixed", "damagePerSecond": 381249.0687267172, "legalOneModNeighbors": 403, "improvingNeighbor": false },
+    { "weapon": "Torid", "attack": "Grenade Impact", "selection": "fixed", "damagePerSecond": 202547.3699399949, "legalOneModNeighbors": 234, "improvingNeighbor": false },
+    { "weapon": "Kuva Ogris", "attack": "Rocket Explosion", "selection": "seeded", "damagePerSecond": 353553.8465355711, "legalOneModNeighbors": 450, "improvingNeighbor": false },
+    { "weapon": "Mausolon (Archwing)", "attack": "Auto", "attackDistanceMeters": 250, "selection": "seeded", "damagePerSecond": 439468.1455887323, "legalOneModNeighbors": 147, "improvingNeighbor": false },
+    { "weapon": "Helstrum", "attack": "Explosion", "selection": "seeded", "damagePerSecond": 2574.848265346996, "legalOneModNeighbors": 295, "improvingNeighbor": false },
+    { "weapon": "Arca Titron", "attack": "Heavy Slam Attack", "selection": "seeded", "damagePerSecond": 331409.0745229778, "legalOneModNeighbors": 379, "improvingNeighbor": false }
+  ],
+  "aggregate": {
+    "profileCount": 12,
+    "legalOneModNeighbors": 3915,
+    "profilesWithImprovingNeighbors": 0
+  },
+  "sampledLegalTwoModReplacements": [
+    {
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "seed": 20261208,
+      "sampledPairs": 256,
+      "improvements": 0,
+      "optimizerDps": 255792.517330228,
+      "optimizerElapsedMs": 9992.3,
+      "bestSampledDps": 204029.167975335,
+      "bestSampledRemovedMods": ["Pistol Elementalist", "Perpetual Agony"],
+      "bestSampledAddedMods": ["Creeping Bullseye", "Jugulus Spines"]
+    },
+    {
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "seed": 20261209,
+      "sampledPairs": 256,
+      "improvements": 0,
+      "optimizerDps": 218389.166553262,
+      "optimizerElapsedMs": 12615.2,
+      "bestSampledDps": 152846.849243529,
+      "bestSampledRemovedMods": ["Hata-Satya", "Primed Bane Of Orokin"],
+      "bestSampledAddedMods": ["Hellfire", "Point Strike"]
+    },
+    {
+      "weapon": "Kuva Ogris",
+      "attack": "Rocket Explosion",
+      "seed": 20261210,
+      "sampledPairs": 256,
+      "improvements": 0,
+      "optimizerDps": 353553.846535571,
+      "optimizerElapsedMs": 11733.9,
+      "bestSampledDps": 278220.8900696,
+      "bestSampledRemovedMods": ["Magnetic Capacity", "Continuous Misery"],
+      "bestSampledAddedMods": ["Amalgam Serration", "Hammer Shot"]
+    }
+  ],
+  "aggregatePairSample": {
+    "legalPairs": 768,
+    "improvements": 0
+  }
+}

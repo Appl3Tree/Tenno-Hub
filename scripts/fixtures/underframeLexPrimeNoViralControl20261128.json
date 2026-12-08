@@ -1,0 +1,40 @@
+{
+  "weaponName": "Lex Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Read-only Luck Averaged diagnostic on a duplicate of the 2026-11-28 Lex Prime scratch build. Replaced only Pistol Pestilence R3 with Jolt R3 to remove Viral damage/status while keeping the same +60% elemental and +60% status-chance mod values. Underframe showed unchanged total listed weapon damage (3,060) and Status Chance (75%). Grineer / 2,100,000,000 Health / 2,700 Armor / no Shields or Overguard; five-second Luck Averaged; Accurate Ammo enabled; headshots disabled; Arcanes disabled; Galvanized Diffusion 4/4 and Galvanized Shot 3/3. This is a diagnostic control; the damage type changes from Viral to Magnetic, so its score is not directly comparable as a build-quality result.",
+  "underframeMods": [
+    { "name": "Jolt", "rank": 3 },
+    { "name": "Ice Storm", "rank": 3 },
+    { "name": "Primed Heated Charge", "rank": 10 },
+    { "name": "Galvanized Diffusion", "rank": 10 },
+    { "name": "Galvanized Shot", "rank": 10 },
+    { "name": "Primed Expel Grineer", "rank": 10 },
+    { "name": "Semi-Pistol Cannonade", "rank": 5 },
+    { "name": "Frostbite", "rank": 3 }
+  ],
+  "underframeNativeReadout": {
+    "averageDps": 40303,
+    "averageRawDamagePerShot": 12304,
+    "averageDotDamagePerShot": 6077,
+    "simulationSeconds": 5,
+    "accurateAmmo": true,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "target": {
+      "faction": "Grineer",
+      "health": 2100000000,
+      "armor": 2700,
+      "shields": 0,
+      "overguard": 0
+    },
+    "conditionals": {
+      "galvanizedDiffusion": "4/4",
+      "galvanizedShot": "3/3"
+    },
+    "listedWeaponStats": {
+      "damageTotal": 3060,
+      "statusChancePercent": 75,
+      "damageTypes": ["Magnetic", "Heat", "Impact", "Puncture", "Slash"]
+    }
+  }
+}

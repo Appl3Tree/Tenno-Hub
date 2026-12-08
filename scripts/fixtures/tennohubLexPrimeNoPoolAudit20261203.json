@@ -1,0 +1,270 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "Skipped by --optimizer-only; this run measures optimizer search only.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Lex Prime",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 300
+    },
+    "state": "fullyStacked",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 2,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 63,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json",
+    "requestedMods": [
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "naramon",
+      "",
+      "",
+      "",
+      "madurai",
+      ""
+    ],
+    "capacity": {
+      "used": 66,
+      "limit": 60,
+      "legal": false,
+      "formaCount": 2
+    },
+    "score": {
+      "damagePerSecond": 115517.67795522892,
+      "damageInWindow": 577588.3897761446,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 8,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 460736.4801380035
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 320517.9473086021
+        },
+        "statusApplicationsByType": {
+          "impact": 0.45692307692307693,
+          "puncture": 3.96,
+          "slash": 0.45692307692307693,
+          "heat": 10.966153846153844
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1999218745.5725534
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 781254.4274466056,
+        "damagePerAttack": 97656.8034308257,
+        "damagePerSecond": 156250.88548932114
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 577588.3897761446,
+        "damagePerSecond": 115517.67795522892,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 460736.4801380035
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 116851.90963814122
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 8378.5,
+        "score": {
+          "damagePerSecond": 263981.49922680296,
+          "damageInWindow": 1319907.4961340148,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 502,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 502
+  },
+  "tennoHubOptimizerBaseline": {
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Accelerated Isotope",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "",
+      "",
+      "",
+      "madurai",
+      "",
+      "vazarin"
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 2
+    },
+    "score": {
+      "damagePerSecond": 263981.49922680296,
+      "damageInWindow": 1319907.4961340148,
+      "timeToKillSeconds": null,
+      "candidatesEvaluated": 502,
+      "refined": true
+    },
+    "runs": [
+      8378.5
+    ]
+  },
+  "exactLegalOneModNeighbors": 0,
+  "exactScoresComputed": 0,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": null,
+  "improvesBaseline": false,
+  "topExactNeighbors": []
+}

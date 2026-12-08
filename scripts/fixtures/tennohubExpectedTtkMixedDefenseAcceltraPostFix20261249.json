@@ -1,0 +1,1392 @@
+{
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 63,
+  "optimizerBuild": [
+    {
+      "name": "Stormbringer",
+      "rank": 5
+    },
+    {
+      "name": "Heavy Caliber",
+      "rank": 10
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 4.300000000000001,
+    "damagePerSecond": 697674.4186046512
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 20086.6,
+  "exactLegalOneModNeighbors": 403,
+  "exactScoresComputed": 403,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Stormbringer",
+      "rank": 5
+    },
+    {
+      "name": "Heavy Caliber",
+      "rank": 10
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 4.300000000000001,
+    "damagePerSecond": 697674.4186046512
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.300000000000001,
+        "damagePerSecond": 697674.4186046512
+      },
+      "arcane": null,
+      "proxyScore": 51344.65458541256,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Serration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Amalgam Serration",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.4,
+        "damagePerSecond": 681818.1818181815
+      },
+      "arcane": null,
+      "proxyScore": 49407.25759474656,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Amalgam Serration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Cryo Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.4,
+        "damagePerSecond": 681818.1818181818
+      },
+      "arcane": null,
+      "proxyScore": 55612.47786840571,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Cryo Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.6,
+        "damagePerSecond": 652173.9130434782
+      },
+      "arcane": null,
+      "proxyScore": 48196.43654431922,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Serration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.631578947368421,
+        "damagePerSecond": 647727.272727273
+      },
+      "arcane": null,
+      "proxyScore": 60757.77474572735,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Vile Acceleration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Amalgam Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.7,
+        "damagePerSecond": 638297.8723404257
+      },
+      "arcane": null,
+      "proxyScore": 47075.67352470711,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Amalgam Serration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.7,
+        "damagePerSecond": 638297.8723404258
+      },
+      "arcane": null,
+      "proxyScore": 41184.412872739915,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Hammer Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.800000000000001,
+        "damagePerSecond": 624999.9999999995
+      },
+      "arcane": null,
+      "proxyScore": 47740.05552047813,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Point Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.800000000000001,
+        "damagePerSecond": 624999.9999999995
+      },
+      "arcane": null,
+      "proxyScore": 44717.595931000316,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Primed Cryo Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.875,
+        "damagePerSecond": 615384.6153846151
+      },
+      "arcane": null,
+      "proxyScore": 57771.05589696487,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Speed Trigger"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 23.1,
+        "damagePerSecond": 129870.12987012976
+      },
+      "arcane": null,
+      "proxyScore": 120097.95126505812,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Point Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 24.325,
+        "damagePerSecond": 123329.90750256935
+      },
+      "arcane": null,
+      "proxyScore": 117851.15344744096,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Critical Delay"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10,
+        "damagePerSecond": 300000.00000000035
+      },
+      "arcane": null,
+      "proxyScore": 99683.41195909689,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Point Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.35,
+        "damagePerSecond": 264317.18061673996
+      },
+      "arcane": null,
+      "proxyScore": 97818.41878690677,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Critical Delay"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Continuous Misery",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.5,
+        "damagePerSecond": 98360.6557377055
+      },
+      "arcane": null,
+      "proxyScore": 96299.93114861834,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Continuous Misery"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 27.9,
+        "damagePerSecond": 107526.88172042988
+      },
+      "arcane": null,
+      "proxyScore": 94951.43779294046,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hammer Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Hunter Track",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.6,
+        "damagePerSecond": 98039.21568627511
+      },
+      "arcane": null,
+      "proxyScore": 92724.80531153321,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hunter Track"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 29.231578947368423,
+        "damagePerSecond": 102628.73604609302
+      },
+      "arcane": null,
+      "proxyScore": 88595.27828523392,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Vile Acceleration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 29.975,
+        "damagePerSecond": 100083.40283569698
+      },
+      "arcane": null,
+      "proxyScore": 84240.51891906731,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Speed Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.504,
+        "damagePerSecond": 98347.75767112481
+      },
+      "arcane": null,
+      "proxyScore": 82942.33756657597,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.9,
+        "damagePerSecond": 379746.8354430375
+      },
+      "arcane": null,
+      "proxyScore": 82745.61887500918,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Magnetic Capacity"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.1,
+        "damagePerSecond": 588235.2941176468
+      },
+      "arcane": null,
+      "proxyScore": 82360.39763007493,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Point Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.3,
+        "damagePerSecond": 291262.13592233154
+      },
+      "arcane": null,
+      "proxyScore": 81545.52078582568,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Serration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Fervor",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 31.186206896551724,
+        "damagePerSecond": 96196.37328615366
+      },
+      "arcane": null,
+      "proxyScore": 81503.6699876629,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Vigilante Fervor"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.375,
+        "damagePerSecond": 470588.23529411765
+      },
+      "arcane": null,
+      "proxyScore": 80819.26808322954,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Critical Delay"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": [
+    {
+      "score": {
+        "ttkSeconds": 30.504,
+        "damagePerSecond": 98347.75767112481
+      },
+      "arcane": null,
+      "proxyScore": 82942.33756657597,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 11.968,
+        "damagePerSecond": 250668.4491978606
+      },
+      "arcane": null,
+      "proxyScore": 68843.19302470161,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 4.92,
+        "damagePerSecond": 609756.0975609755
+      },
+      "arcane": null,
+      "proxyScore": 56880.74852868972,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 5.92,
+        "damagePerSecond": 506756.7567567569
+      },
+      "arcane": null,
+      "proxyScore": 51585.09195149735,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 7.231999999999999,
+        "damagePerSecond": 414823.00884955784
+      },
+      "arcane": null,
+      "proxyScore": 44657.60140001755,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 5.496,
+        "damagePerSecond": 545851.5283842792
+      },
+      "arcane": null,
+      "proxyScore": 40690.20275424007,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 7.4239999999999995,
+        "damagePerSecond": 404094.8275862063
+      },
+      "arcane": null,
+      "proxyScore": 28944.503402340917,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 7.231999999999999,
+        "damagePerSecond": 414823.00884955755
+      },
+      "arcane": null,
+      "proxyScore": 26544.660102262176,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Spring-Loaded Chamber"
+      }
+    }
+  ]
+}

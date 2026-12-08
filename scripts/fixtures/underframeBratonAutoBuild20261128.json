@@ -1,0 +1,33 @@
+{
+  "weaponName": "Braton Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Fresh Underframe Auto Build run captured in the in-app browser on 2026-11-28. New isolated scratch build; 5s luck-averaged objective, Grineer / 2,100,000,000 Health / 2,700 Armor / no Shields or Overguard, headshots off, Accurate Ammo on. After Auto Build, Auto Polarize made the list legal at 2/60 capacity with three Forma. The Arcane slot was enabled; the UI showed Galvanized Aptitude 2/2 and Primary Overcharge 350/350, but did not expose the selected Arcane's name/rank in the captured panel. The native luck-averaged readout showed 244,850 DPS, with 20,622 raw and 4,446 DoT average damage per shot. Underframe's private simulator prevents independent reproduction of that readout.",
+  "underframeMods": [
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Spectral Serration", "rank": 10 },
+    { "name": "Galvanized Aptitude", "rank": 10 },
+    { "name": "Primed Bane of Grineer", "rank": 10 },
+    { "name": "Vital Sense", "rank": 5 }
+  ],
+  "underframeNativeReadout": {
+    "averageDps": 244850,
+    "averageRawDamagePerShot": 20622,
+    "averageDotDamagePerShot": 4446,
+    "simulationSeconds": 5,
+    "accurateAmmo": true,
+    "headshots": false,
+    "target": {
+      "faction": "Grineer",
+      "health": 2100000000,
+      "armor": 2700,
+      "shields": 0,
+      "overguard": 0
+    },
+    "conditionals": {
+      "galvanizedAptitude": "2/2",
+      "primaryOvercharge": "350/350"
+    }
+  }
+}

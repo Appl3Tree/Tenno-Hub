@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
     calculateDirectDamageToInitialPools,
+    calculateStatusTickToTargetPools,
     effectiveDamageProgressMultiplier,
     simulateDirectAttackSequence,
     simulateExpectedWeaponEncounter,
@@ -412,6 +413,42 @@ describe("target damage progress across defense pools", () => {
         expect(mixedStatuses.directDamageByPool.health).toBeCloseTo(500, 8);
     });
 
+    it("keeps proc-time DoT inheritance separate from the rejected tick-time diagnostic", () => {
+        const input = {
+            damageByType: { impact: 1 },
+            dotDamagePerAttackByType: { slash: 60 },
+            dotDamagePerApplicationByType: { slash: 60 },
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            directDamagePerStatusBonus: 0.4,
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 7,
+        } as const;
+
+        const production = simulateExpectedWeaponEncounter(input);
+        const procTimeSnapshot = simulateExpectedWeaponEncounter({
+            ...input,
+            diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication: true,
+        });
+        const tickTimeSnapshot = simulateExpectedWeaponEncounter({
+            ...input,
+            diagnosticStatusTicksInheritDirectDamagePerStatusBonus: true,
+        });
+
+        // The first proc is applied before Slash exists (60 damage). The second
+        // attack sees Slash and snapshots 1.4x (84 damage). Tick-time scaling
+        // incorrectly retroactively boosts both already-created proc streams.
+        expect(production.statusDamageByPool.health).toBeCloseTo(120, 8);
+        expect(procTimeSnapshot.statusDamageByPool.health).toBeCloseTo(144, 8);
+        expect(tickTimeSnapshot.statusDamageByPool.health).toBeCloseTo(168, 8);
+    });
+
     it("carries expected Tau vulnerability between sequential multishot instances", () => {
         const encounter = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
@@ -701,7 +738,7 @@ describe("target damage progress across defense pools", () => {
         expect(result.uncappedDamageByPool.health).toBeCloseTo(1_100, 8);
     });
 
-    it("uses expected noncritical damage procs in finite encounter scoring", () => {
+    it("preserves noncritical proc outcomes in finite encounter scoring", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
             health: 1_100,
@@ -716,8 +753,9 @@ describe("target damage progress across defense pools", () => {
             maxAttacks: 1,
         });
 
-        expect(result.timeToKillSeconds).toBe(0);
-        expect(result.directDamageByPool.health).toBeCloseTo(1_100, 8);
+        expect(result.timeToKillSeconds).toBeNull();
+        expect(result.directDamageByPool.health).toBeCloseTo(600, 8);
+        expect(result.remainingPools.health).toBeCloseTo(500, 8);
     });
 
     it("includes initial charge before the first event in both finite sequence paths", () => {
@@ -1002,8 +1040,9 @@ describe("single-attack damage against the target's current pools", () => {
         expect(sequence.attacksToKill).toBe(2);
         expect(sequence.timeToKillSeconds).toBeCloseTo(1, 10);
         expect(encounter.attacks).toBe(2);
-        expect(encounter.timeToKillSeconds).toBeCloseTo(1, 10);
-        expect(encounter.directDamageByPool.health).toBeCloseTo(1_500, 10);
+        expect(encounter.timeToKillSeconds).toBeNull();
+        expect(encounter.directDamageByPool.health).toBeCloseTo(1_275, 10);
+        expect(encounter.remainingPools.health).toBeCloseTo(225, 10);
     });
 
     it("routes ordinary damage to shields and Toxin/True to health while shields remain", () => {
@@ -1044,6 +1083,44 @@ describe("single-attack damage against the target's current pools", () => {
         expect(armored.damageByPool.health).toBeCloseTo(2.5, 12);
     });
 
+    it("applies current faction vulnerabilities to typed damage on every defense pool", () => {
+        const magneticToCorpusShields = calculateDirectDamageToInitialPools({
+            damageByType: { magnetic: 10 },
+            health: 100,
+            shields: 100,
+            overguard: 0,
+            armor: 0,
+            faction: "Corpus",
+        });
+        const magneticToCorpusOverguard = calculateDirectDamageToInitialPools({
+            damageByType: { magnetic: 10 },
+            health: 100,
+            shields: 0,
+            overguard: 100,
+            armor: 0,
+            faction: "Corpus",
+        });
+        const heatProcToInfestedShields = calculateStatusTickToTargetPools(
+            { faction: "Infested", armor: 0 },
+            { overguard: 0, shields: 100, health: 100 },
+            "heat",
+            10,
+        );
+        const heatProcToInfestedOverguard = calculateStatusTickToTargetPools(
+            { faction: "Infested", armor: 0 },
+            { overguard: 100, shields: 0, health: 100 },
+            "heat",
+            10,
+        );
+
+        // Update 36 made faction resistances/vulnerabilities independent of
+        // the old health-type table and says they universally affect that faction.
+        expect(magneticToCorpusShields.damageByPool.shields).toBe(15);
+        expect(magneticToCorpusOverguard.damageByPool.overguard).toBe(15);
+        expect(heatProcToInfestedShields.shields).toBe(15);
+        expect(heatProcToInfestedOverguard.overguard).toBe(15);
+    });
+
     it("keeps Toxin behind Overguard and applies Void's 50% Overguard vulnerability", () => {
         const result = calculateDirectDamageToInitialPools({
             damageByType: { impact: 10, toxin: 20, void: 10 },
@@ -1055,10 +1132,10 @@ describe("single-attack damage against the target's current pools", () => {
         });
 
         expect(result.activePool).toBe("overguard");
-        expect(result.damageByPool).toEqual({ overguard: 45, shields: 0, health: 0 });
+        expect(result.damageByPool).toEqual({ overguard: 50, shields: 0, health: 0 });
     });
 
-    it("amplifies Health separately from Shield/Overguard and clamps applied damage", () => {
+    it("applies typed faction vulnerabilities to Shields while keeping Health amplification separate", () => {
         const shielded = calculateDirectDamageToInitialPools({
             damageByType: { impact: 10, toxin: 10 },
             health: 5,
@@ -1072,9 +1149,9 @@ describe("single-attack damage against the target's current pools", () => {
             expectedProjectiles: 2,
         });
 
-        expect(shielded.uncappedDamageByPool).toEqual({ overguard: 0, shields: 80, health: 80 });
-        expect(shielded.damageByPool).toEqual({ overguard: 0, shields: 80, health: 5 });
-        expect(shielded.totalDamage).toBe(85);
+        expect(shielded.uncappedDamageByPool).toEqual({ overguard: 0, shields: 120, health: 80 });
+        expect(shielded.damageByPool).toEqual({ overguard: 0, shields: 100, health: 5 });
+        expect(shielded.totalDamage).toBe(105);
     });
 
     it("separates actual projectile count from unique extra-projectile damage", () => {
@@ -2186,9 +2263,33 @@ describe("finite expected-value weapon encounters", () => {
 
         expect(baseline.attacks).toBe(5);
         expect(baseline.timeToKillSeconds).toBe(4);
-        expect(viral.attacks).toBe(3);
-        expect(viral.timeToKillSeconds).toBe(2);
+        expect(viral.attacks).toBe(4);
+        expect(viral.timeToKillSeconds).toBe(3);
         expect(viral.directDamageByPool.health).toBe(500);
+    });
+
+    it("averages the first Viral stack bonus across active-stack probability", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: 1,
+        });
+
+        // Each of the first attack's two projectiles has a 50% Viral chance:
+        // P(0/1/2 stacks) = 0.25/0.5/0.25. The second attack's exact expected
+        // Viral multiplier is 1.8125, so 200 + 200 * 1.8125 = 562.5.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.health).toBeCloseTo(562.5, 8);
     });
 
     it("does not accumulate a status that the target is immune to", () => {
@@ -2826,6 +2927,126 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(3, 10);
         expect(result.statusApplicationsByType.magnetic).toBe(1);
         expect(result.statusApplicationsByType.electricity).toBe(1);
+    });
+
+    it("keeps Magnetic break procs attached to the hit-history branch that breaks Shields", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 1_000,
+            shields: 200,
+            overguard: 0,
+            maxShields: 200,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            statusProcWeightsByType: { magnetic: 1 },
+            statusRollsPerAttack: 1,
+        });
+
+        // Half the histories break Shields on the first hit, before Magnetic
+        // is applied. The remaining half break on hit two with Magnetic active.
+        // Only that latter branch receives the 3%-of-maximum-Shields proc.
+        expect(result.statusDamageByPool.health).toBeCloseTo(3, 10);
+        expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.5, 10);
+    });
+
+    it("keeps separate Magnetic break proc streams on histories that break Shields at different times", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 300 },
+            health: 100_000,
+            shields: 1_000,
+            overguard: 0,
+            maxShields: 1_000,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            attackIntervalSeconds: 1,
+            maxAttacks: 3,
+            statusProcWeightsByType: { magnetic: 1 },
+            statusRollsPerAttack: 1,
+        });
+
+        // The first hit can break Shields before Magnetic is active. Of the
+        // remaining histories, 75% break on hit two and 25% on hit three.
+        // Those proc streams have different start times and stack counts.
+        expect(result.statusDamageByPool.health).toBeCloseTo(37.5, 10);
+        expect(result.statusApplicationsByType.electricity).toBeCloseTo(1.25, 10);
+    });
+
+    it("averages critical pool caps and break probability across discrete hit histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { magnetic: 150 },
+            health: 1_000,
+            shields: 1_200,
+            overguard: 0,
+            maxShields: 1_200,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 5,
+            statusProcWeightsByType: { magnetic: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 10,
+        });
+
+        // The first hit leaves 750 average Shields. On the second hit the
+        // Magnetic multiplier creates 300-or-1,500 damage outcomes. The
+        // expected capped hit is 525 with a 50% pool-break probability.
+        expect(result.directDamageByPool.shields).toBeCloseTo(975, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(225, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(18, 10);
+        expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.5, 10);
+    });
+
+    it("retains critical-hit pool states between repeated attacks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 500,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 2,
+        });
+
+        // Two independent hits deal 100 or 300 damage to Shields. Across the
+        // four histories, total Shield damage is 200/400/400/500, averaging
+        // 375. Collapsing Shields to 300 after hit one incorrectly scores 400.
+        expect(result.directDamageByPool.shields).toBeCloseTo(375, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(125, 10);
+    });
+
+    it("returns probability-weighted kill time across all retained hit histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 500,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            attackIntervalSeconds: 1,
+            maxAttacks: 20,
+            maxDurationSeconds: 20,
+        });
+
+        // Across independent 100/300 damage hits, histories kill at 1/2/3/4s
+        // with probabilities 0.25/0.625/0.0625/0.0625.
+        expect(result.timeToKillSeconds).toBeCloseTo(1.9375, 10);
+        expect(result.attacks).toBe(5);
+        expect(result.directDamageByPool.health).toBeCloseTo(500, 10);
+        expect(result.remainingPools.health).toBe(0);
     });
 
     it("suppresses Magnetic's break proc when the target is Electricity-immune", () => {

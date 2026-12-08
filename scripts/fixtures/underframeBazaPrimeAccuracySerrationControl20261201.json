@@ -1,0 +1,46 @@
+{
+  "weaponName": "Baza Prime",
+  "attackName": "Normal Attack",
+  "readoutOnly": true,
+  "captureContext": "Controlled Serration R10 substitution on the same private Underframe Baza Prime page and unchanged target on 2026-12-01. Serration replaced only Heavy Caliber R10; the original candidate list was restored and recalculated afterward.",
+  "underframeObservedCapacityAfterAutoPolarize": "1 / 60; Forma Count 2",
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "objective": "5s Luck Averaged",
+    "dps": 65810,
+    "averageRawDamagePerShot": 2228,
+    "averageDotDamagePerShot": 81,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "conditionals": {},
+    "repeatReads": 5,
+    "repeatReadStability": "All five recalculations returned 65,810 with 2,228 raw + 81 DoT average damage per shot."
+  },
+  "tennoHubReplayedScore": {
+    "objective": "Deterministic strict [0,5s) fixed-window score under the same Grineer / 2B Health / 3,000 Armor target, Initial state; no external statuses",
+    "damagePerSecond": 48559.8383152335,
+    "damageInWindow": 242799.1915761675,
+    "attacks": 111,
+    "capacity": { "legal": true, "used": 59, "limit": 60, "formaCount": 3 }
+  },
+  "underframeMods": [
+    { "name": "Serration", "rank": 10 },
+    { "name": "Vital Sense", "rank": 5 },
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Hellfire", "rank": 5 },
+    { "name": "Critical Delay", "rank": 5 },
+    { "name": "Split Chamber", "rank": 5 },
+    { "name": "Vile Acceleration", "rank": 5 }
+  ]
+}

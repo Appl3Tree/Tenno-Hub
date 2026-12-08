@@ -1,0 +1,1623 @@
+{
+  "seed": 20261225,
+  "randomGenerator": "Mulberry32; fixture seeds are base seed plus Math.imul(index + 1, 0x9e3779b9), uint32",
+  "sampleMethod": "Sample raw outgoing-pair × incoming-full-catalog-pair tuples without replacement; reject unsupported, duplicate, or illegal builds, then exact-score accepted builds",
+  "samplesPerFixture": 1024,
+  "assumptions": {
+    "seed": 20261225,
+    "randomGenerator": "Mulberry32; one uniform candidate selected per listed stratum, in listed order",
+    "faction": "Orokin",
+    "target": {
+      "health": 2000000000,
+      "shields": 0,
+      "overguard": 1000000,
+      "armor": 3000
+    },
+    "state": "realistic",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "mainSlots": 8,
+    "catalyst": true,
+    "masteryRank": 30,
+    "formaLimit": 3,
+    "exilusOptimization": false,
+    "arcaneOptimization": false,
+    "neighborAudit": "sample exact legal two-out/two-in replacements without replacement from eligible raw tuples",
+    "optimizerRunsPerFixture": 1,
+    "distance": "Attack-specific falloff distance is set only for the Mausolon (Archwing) fixture (250m, within its Wiki-listed 300m maximum).",
+    "conditionalState": {
+      "mode": "realistic",
+      "externalStacks": null
+    },
+    "moves": "replace exactly two installed mods with two distinct eligible full-catalog mods at maximum rank; reassign slots and allow up to three Forma",
+    "score": "fire attacks in [0,5s), count only direct, status, and attached-damage events resolved before 5s, clip overkill, and divide applied damage by five seconds"
+  },
+  "fixtureCount": 12,
+  "fixtures": [
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "Incarnon secondary",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "Incarnon explosive",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selection": "fixed",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "explosive primary",
+      "weapon": "Tenet Envoy",
+      "attack": "Rocket Explosion",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "Archgun",
+      "weapon": "Mausolon (Archwing)",
+      "attack": "Auto",
+      "selection": "seeded",
+      "attackDistanceMeters": 250
+    },
+    {
+      "category": "companion weapon",
+      "weapon": "Helstrum",
+      "attack": "Explosion",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "selection": "seeded",
+      "attackDistanceMeters": null
+    }
+  ],
+  "targetProfile": {
+    "faction": "Orokin",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 1000000,
+    "armor": 3000
+  },
+  "totalRawProposalsExamined": 23321,
+  "totalSampledLegalPairs": 12288,
+  "totalImprovementsFound": 1,
+  "results": [
+    {
+      "category": "rifle",
+      "selection": "fixed",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selectionSeed": 2674696994,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 58,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Orokin",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 59,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 98924.39773703739,
+      "optimizerDamageInWindow": 494621.98868518695,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "High Voltage",
+            "rank": 3
+          },
+          {
+            "name": "Primed Bane Of Orokin",
+            "rank": 10
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          },
+          {
+            "name": "Split Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          }
+        ],
+        "damagePerSecond": 98924.39773703739,
+        "damageInWindow": 494621.98868518695,
+        "capacity": {
+          "used": 59,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 640,
+      "optimizerElapsedMs": 12688.5,
+      "rawProposalUniverse": 46284,
+      "rawProposalsExamined": 2650,
+      "rawProposalCoveragePercent": 5.726,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 38.642,
+      "scoringElapsedMs": 6292.9,
+      "improvementsFound": 0,
+      "bestSampledDps": 91977.56070160793,
+      "bestSampledDamageInWindow": 459887.8035080397,
+      "bestSampledRemovedMods": [
+        "Primed Bane Of Orokin",
+        "Serration"
+      ],
+      "bestSampledAddedMods": [
+        "Heavy Caliber",
+        "Vital Sense"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "hybrid shotgun",
+      "selection": "fixed",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selectionSeed": 1034165467,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 55,
+      "optimizerBuild": [
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Hell's Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Shell Shock",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Critical Deceleration",
+          "rank": 5
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 58,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 201994.26768093274,
+      "optimizerDamageInWindow": 1009971.3384046637,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Primed Point Blank",
+            "rank": 10
+          },
+          {
+            "name": "Hell's Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Primed Chilling Grasp",
+            "rank": 10
+          },
+          {
+            "name": "Shell Shock",
+            "rank": 3
+          },
+          {
+            "name": "Magnetic Strafe",
+            "rank": 3
+          },
+          {
+            "name": "Shotgun Barrage",
+            "rank": 5
+          },
+          {
+            "name": "Primed Ravage",
+            "rank": 10
+          },
+          {
+            "name": "Critical Deceleration",
+            "rank": 5
+          }
+        ],
+        "damagePerSecond": 201994.26768093274,
+        "damageInWindow": 1009971.3384046637,
+        "capacity": {
+          "used": 58,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 768,
+      "optimizerElapsedMs": 11013.3,
+      "rawProposalUniverse": 41580,
+      "rawProposalsExamined": 1675,
+      "rawProposalCoveragePercent": 4.028,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 61.134,
+      "scoringElapsedMs": 1491.5,
+      "improvementsFound": 0,
+      "bestSampledDps": 200285.63699871956,
+      "bestSampledDamageInWindow": 1001428.1849935978,
+      "bestSampledRemovedMods": [
+        "Shotgun Barrage",
+        "Critical Deceleration"
+      ],
+      "bestSampledAddedMods": [
+        "Accelerated Blast",
+        "Vigilante Armaments"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon secondary",
+      "selection": "fixed",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selectionSeed": 3688601236,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 61,
+      "optimizerBuild": [
+        {
+          "name": "Primed Expel Orokin",
+          "rank": 10
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 60,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 180015.43008139823,
+      "optimizerDamageInWindow": 900077.1504069911,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Primed Expel Orokin",
+            "rank": 10
+          },
+          {
+            "name": "Primed Heated Charge",
+            "rank": 10
+          },
+          {
+            "name": "Scorch",
+            "rank": 3
+          },
+          {
+            "name": "Creeping Bullseye",
+            "rank": 5
+          },
+          {
+            "name": "Semi-Pistol Cannonade",
+            "rank": 5
+          },
+          {
+            "name": "Barrel Diffusion",
+            "rank": 5
+          },
+          {
+            "name": "Magnetic Might",
+            "rank": 3
+          },
+          {
+            "name": "Primed Target Cracker",
+            "rank": 10
+          }
+        ],
+        "damagePerSecond": 180015.43008139823,
+        "damageInWindow": 900077.1504069911,
+        "capacity": {
+          "used": 60,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 695,
+      "optimizerElapsedMs": 12618.4,
+      "rawProposalUniverse": 51240,
+      "rawProposalsExamined": 2255,
+      "rawProposalCoveragePercent": 4.401,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 45.41,
+      "scoringElapsedMs": 1148.4,
+      "improvementsFound": 0,
+      "bestSampledDps": 136441.99640929507,
+      "bestSampledDamageInWindow": 682209.9820464753,
+      "bestSampledRemovedMods": [
+        "Scorch",
+        "Primed Target Cracker"
+      ],
+      "bestSampledAddedMods": [
+        "Sure Shot",
+        "Target Cracker"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "spooling rifle",
+      "selection": "fixed",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selectionSeed": 2048069709,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Hata-Satya",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 59,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 201736.5848393105,
+      "optimizerDamageInWindow": 1008682.9241965525,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Heavy Caliber",
+            "rank": 10
+          },
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "High Voltage",
+            "rank": 3
+          },
+          {
+            "name": "Hata-Satya",
+            "rank": 5
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          },
+          {
+            "name": "Split Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          }
+        ],
+        "damagePerSecond": 201736.5848393105,
+        "damageInWindow": 1008682.9241965525,
+        "capacity": {
+          "used": 59,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 1185,
+      "optimizerElapsedMs": 15580.1,
+      "rawProposalUniverse": 47908,
+      "rawProposalsExamined": 1793,
+      "rawProposalCoveragePercent": 3.743,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 57.111,
+      "scoringElapsedMs": 6848.6,
+      "improvementsFound": 0,
+      "bestSampledDps": 181493.70509316362,
+      "bestSampledDamageInWindow": 907468.5254658181,
+      "bestSampledRemovedMods": [
+        "High Voltage",
+        "Serration"
+      ],
+      "bestSampledAddedMods": [
+        "Hammer Shot",
+        "Stormbringer"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "melee",
+      "selection": "fixed",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selectionSeed": 407538182,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 53,
+      "optimizerBuild": [
+        {
+          "name": "True Steel",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Orokin",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 57,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 28761.24733444768,
+      "optimizerDamageInWindow": 143806.2366722384,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "True Steel",
+            "rank": 5
+          },
+          {
+            "name": "Primed Fever Strike",
+            "rank": 10
+          },
+          {
+            "name": "Virulent Scourge",
+            "rank": 3
+          },
+          {
+            "name": "Primed Pressure Point",
+            "rank": 10
+          },
+          {
+            "name": "Primed Smite Orokin",
+            "rank": 10
+          },
+          {
+            "name": "Primed Fury",
+            "rank": 10
+          },
+          {
+            "name": "Organ Shatter",
+            "rank": 5
+          },
+          {
+            "name": "Magnetic Rush",
+            "rank": 3
+          }
+        ],
+        "damagePerSecond": 28761.24733444768,
+        "damageInWindow": 143806.2366722384,
+        "capacity": {
+          "used": 57,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 817,
+      "optimizerElapsedMs": 10697.3,
+      "rawProposalUniverse": 38584,
+      "rawProposalsExamined": 1619,
+      "rawProposalCoveragePercent": 4.196,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 63.249,
+      "scoringElapsedMs": 1095,
+      "improvementsFound": 0,
+      "bestSampledDps": 25556.178985405735,
+      "bestSampledDamageInWindow": 127780.89492702867,
+      "bestSampledRemovedMods": [
+        "True Steel",
+        "Virulent Scourge"
+      ],
+      "bestSampledAddedMods": [
+        "Galvanized Steel",
+        "Melee Prowess"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "beam secondary",
+      "selection": "fixed",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selectionSeed": 3061973951,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 61,
+      "optimizerBuild": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Primed Expel Orokin",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Magnum Force",
+          "rank": 10
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 80,
+        "limit": 80,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 221450.0594812496,
+      "optimizerDamageInWindow": 1107250.297406248,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Primed Convulsion",
+            "rank": 10
+          },
+          {
+            "name": "Frostbite",
+            "rank": 3
+          },
+          {
+            "name": "Primed Heated Charge",
+            "rank": 10
+          },
+          {
+            "name": "Primed Expel Orokin",
+            "rank": 10
+          },
+          {
+            "name": "Lethal Torrent",
+            "rank": 5
+          },
+          {
+            "name": "Magnum Force",
+            "rank": 10
+          },
+          {
+            "name": "Hornet Strike",
+            "rank": 10
+          },
+          {
+            "name": "Barrel Diffusion",
+            "rank": 5
+          }
+        ],
+        "damagePerSecond": 221450.0594812496,
+        "damageInWindow": 1107250.297406248,
+        "capacity": {
+          "used": 80,
+          "limit": 80,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 771,
+      "optimizerElapsedMs": 14772.7,
+      "rawProposalUniverse": 51240,
+      "rawProposalsExamined": 1560,
+      "rawProposalCoveragePercent": 3.044,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 65.641,
+      "scoringElapsedMs": 2041.4,
+      "improvementsFound": 0,
+      "bestSampledDps": 169389.48309199314,
+      "bestSampledDamageInWindow": 846947.4154599657,
+      "bestSampledRemovedMods": [
+        "Primed Heated Charge",
+        "Magnum Force"
+      ],
+      "bestSampledAddedMods": [
+        "Primed Pistol Gambit",
+        "Primed Target Cracker"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "bow",
+      "selection": "fixed",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selectionSeed": 1421442424,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 101,
+      "eligibleFullPoolCandidates": 56,
+      "optimizerBuild": [
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Orokin",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 59,
+        "limit": 60,
+        "formaUsed": 1,
+        "legal": true
+      },
+      "optimizerDps": 241014.56917726985,
+      "optimizerDamageInWindow": 1205072.8458863492,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Heavy Caliber",
+            "rank": 10
+          },
+          {
+            "name": "Primed Bane Of Orokin",
+            "rank": 10
+          },
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Split Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Hellfire",
+            "rank": 5
+          },
+          {
+            "name": "Point Strike",
+            "rank": 5
+          },
+          {
+            "name": "Hammer Shot",
+            "rank": 3
+          }
+        ],
+        "damagePerSecond": 241014.56917726985,
+        "damageInWindow": 1205072.8458863492,
+        "capacity": {
+          "used": 59,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 1
+        }
+      },
+      "optimizerCandidatesEvaluated": 707,
+      "optimizerElapsedMs": 11445.2,
+      "rawProposalUniverse": 43120,
+      "rawProposalsExamined": 1555,
+      "rawProposalCoveragePercent": 3.606,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 65.852,
+      "scoringElapsedMs": 871.6,
+      "improvementsFound": 0,
+      "bestSampledDps": 224312.27408922435,
+      "bestSampledDamageInWindow": 1121561.3704461218,
+      "bestSampledRemovedMods": [
+        "Heavy Caliber",
+        "Point Strike"
+      ],
+      "bestSampledAddedMods": [
+        "Amalgam Serration",
+        "Critical Delay"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon explosive",
+      "selection": "fixed",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selectionSeed": 4075878193,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 60,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 38982.94962680787,
+      "optimizerDamageInWindow": 194914.74813403937,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "High Voltage",
+            "rank": 3
+          },
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          },
+          {
+            "name": "Heavy Caliber",
+            "rank": 10
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          },
+          {
+            "name": "Split Chamber",
+            "rank": 5
+          }
+        ],
+        "damagePerSecond": 38982.94962680787,
+        "damageInWindow": 194914.74813403937,
+        "capacity": {
+          "used": 60,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 755,
+      "optimizerElapsedMs": 19731.9,
+      "rawProposalUniverse": 47908,
+      "rawProposalsExamined": 2676,
+      "rawProposalCoveragePercent": 5.586,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 38.266,
+      "scoringElapsedMs": 2759.6,
+      "improvementsFound": 0,
+      "bestSampledDps": 36407.64258056247,
+      "bestSampledDamageInWindow": 182038.21290281235,
+      "bestSampledRemovedMods": [
+        "Malignant Force",
+        "Thermite Rounds"
+      ],
+      "bestSampledAddedMods": [
+        "Rifle Aptitude",
+        "Vigilante Armaments"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "explosive primary",
+      "selection": "seeded",
+      "weapon": "Tenet Envoy",
+      "attack": "Rocket Explosion",
+      "selectionSeed": 2435346666,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerBuild": [
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 79,
+        "limit": 80,
+        "formaUsed": 2,
+        "legal": true
+      },
+      "optimizerDps": 204024.62933982484,
+      "optimizerDamageInWindow": 1020123.1466991242,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "High Voltage",
+            "rank": 3
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Critical Delay",
+            "rank": 5
+          },
+          {
+            "name": "Heavy Caliber",
+            "rank": 10
+          },
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Split Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          }
+        ],
+        "damagePerSecond": 204024.62933982484,
+        "damageInWindow": 1020123.1466991242,
+        "capacity": {
+          "used": 79,
+          "limit": 80,
+          "legal": true,
+          "formaUsed": 2
+        }
+      },
+      "optimizerCandidatesEvaluated": 550,
+      "optimizerElapsedMs": 11825.3,
+      "rawProposalUniverse": 47908,
+      "rawProposalsExamined": 1551,
+      "rawProposalCoveragePercent": 3.237,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 66.022,
+      "scoringElapsedMs": 789.1,
+      "improvementsFound": 0,
+      "bestSampledDps": 202877.02387651615,
+      "bestSampledDamageInWindow": 1014385.1193825807,
+      "bestSampledRemovedMods": [
+        "Critical Delay",
+        "Serration"
+      ],
+      "bestSampledAddedMods": [
+        "Point Strike",
+        "Thermite Rounds"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "Archgun",
+      "selection": "seeded",
+      "weapon": "Mausolon (Archwing)",
+      "attack": "Auto",
+      "selectionSeed": 794815139,
+      "targetDistanceMeters": 250,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 38,
+      "eligibleFullPoolCandidates": 31,
+      "optimizerBuild": [
+        {
+          "name": "Primed Rubedo-Lined Barrel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Hypothermic Shell",
+          "rank": 3
+        },
+        {
+          "name": "Parallax Scope",
+          "rank": 3
+        },
+        {
+          "name": "Automatic Trigger",
+          "rank": 5
+        },
+        {
+          "name": "Magnetized Cycle",
+          "rank": 3
+        },
+        {
+          "name": "Hollowed Bullets",
+          "rank": 3
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 59,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 415829.9206525845,
+      "optimizerDamageInWindow": 2079149.6032629225,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Primed Rubedo-Lined Barrel",
+            "rank": 10
+          },
+          {
+            "name": "Primed Venomous Clip",
+            "rank": 10
+          },
+          {
+            "name": "Hypothermic Shell",
+            "rank": 3
+          },
+          {
+            "name": "Parallax Scope",
+            "rank": 3
+          },
+          {
+            "name": "Automatic Trigger",
+            "rank": 5
+          },
+          {
+            "name": "Magnetized Cycle",
+            "rank": 3
+          },
+          {
+            "name": "Hollowed Bullets",
+            "rank": 3
+          },
+          {
+            "name": "Primed Dual Rounds",
+            "rank": 10
+          }
+        ],
+        "damagePerSecond": 415829.9206525845,
+        "damageInWindow": 2079149.6032629225,
+        "capacity": {
+          "used": 59,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 387,
+      "optimizerElapsedMs": 11478.6,
+      "rawProposalUniverse": 13020,
+      "rawProposalsExamined": 2418,
+      "rawProposalCoveragePercent": 18.571,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 42.349,
+      "scoringElapsedMs": 4687.4,
+      "improvementsFound": 0,
+      "bestSampledDps": 385055.8399264754,
+      "bestSampledDamageInWindow": 1925279.1996323771,
+      "bestSampledRemovedMods": [
+        "Primed Venomous Clip",
+        "Hypothermic Shell"
+      ],
+      "bestSampledAddedMods": [
+        "Contamination Casing",
+        "Polar Magazine"
+      ],
+      "topImprovements": []
+    },
+    {
+      "category": "companion weapon",
+      "selection": "seeded",
+      "weapon": "Helstrum",
+      "attack": "Explosion",
+      "selectionSeed": 3449250908,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 103,
+      "eligibleFullPoolCandidates": 58,
+      "optimizerBuild": [
+        {
+          "name": "Primed Bane Of Orokin",
+          "rank": 10
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Magazine Warp",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Aptitude",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 57,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 931.5518923503448,
+      "optimizerDamageInWindow": 4657.759461751724,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "Primed Bane Of Orokin",
+            "rank": 10
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Hellfire",
+            "rank": 5
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          },
+          {
+            "name": "Primed Magazine Warp",
+            "rank": 10
+          },
+          {
+            "name": "Rifle Aptitude",
+            "rank": 3
+          },
+          {
+            "name": "Vigilante Armaments",
+            "rank": 5
+          }
+        ],
+        "damagePerSecond": 931.5518923503448,
+        "damageInWindow": 4657.759461751724,
+        "capacity": {
+          "used": 57,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 931,
+      "optimizerElapsedMs": 12235.7,
+      "rawProposalUniverse": 46284,
+      "rawProposalsExamined": 1887,
+      "rawProposalCoveragePercent": 4.077,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 54.266,
+      "scoringElapsedMs": 684.6,
+      "improvementsFound": 1,
+      "bestSampledDps": 974.694229855026,
+      "bestSampledDamageInWindow": 4873.47114927513,
+      "bestSampledRemovedMods": [
+        "Hellfire",
+        "Primed Magazine Warp"
+      ],
+      "bestSampledAddedMods": [
+        "Magnetic Capacity",
+        "Wildfire"
+      ],
+      "topImprovements": [
+        {
+          "removedMods": [
+            "Hellfire",
+            "Primed Magazine Warp"
+          ],
+          "addedMods": [
+            "Magnetic Capacity",
+            "Wildfire"
+          ],
+          "dps": 974.694229855026,
+          "damageInWindow": 4873.47114927513,
+          "formaUsed": 3
+        }
+      ]
+    },
+    {
+      "category": "heavy melee",
+      "selection": "seeded",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "selectionSeed": 1808719381,
+      "targetDistanceMeters": null,
+      "conditionalState": {
+        "mode": "realistic",
+        "externalStacks": null
+      },
+      "scoringWindowSeconds": 5,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 53,
+      "optimizerBuild": [
+        {
+          "name": "True Steel",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Orokin",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "optimizerCapacity": {
+        "used": 59,
+        "limit": 60,
+        "formaUsed": 3,
+        "legal": true
+      },
+      "optimizerDps": 209365.3676397225,
+      "optimizerDamageInWindow": 1046826.8381986126,
+      "comparisonBaseline": {
+        "source": "tennoHubOptimizer",
+        "mods": [
+          {
+            "name": "True Steel",
+            "rank": 5
+          },
+          {
+            "name": "Primed Fury",
+            "rank": 10
+          },
+          {
+            "name": "Primed Fever Strike",
+            "rank": 10
+          },
+          {
+            "name": "Virulent Scourge",
+            "rank": 3
+          },
+          {
+            "name": "Primed Pressure Point",
+            "rank": 10
+          },
+          {
+            "name": "Primed Smite Orokin",
+            "rank": 10
+          },
+          {
+            "name": "Organ Shatter",
+            "rank": 5
+          },
+          {
+            "name": "Seismic Wave",
+            "rank": 3
+          }
+        ],
+        "damagePerSecond": 209365.3676397225,
+        "damageInWindow": 1046826.8381986126,
+        "capacity": {
+          "used": 59,
+          "limit": 60,
+          "legal": true,
+          "formaUsed": 3
+        }
+      },
+      "optimizerCandidatesEvaluated": 676,
+      "optimizerElapsedMs": 10551.5,
+      "rawProposalUniverse": 38584,
+      "rawProposalsExamined": 1682,
+      "rawProposalCoveragePercent": 4.359,
+      "requestedSample": 1024,
+      "sampledLegalPairs": 1024,
+      "legalAcceptanceRatePercent": 60.88,
+      "scoringElapsedMs": 874.7,
+      "improvementsFound": 0,
+      "bestSampledDps": 207045.55704830165,
+      "bestSampledDamageInWindow": 1035227.7852415083,
+      "bestSampledRemovedMods": [
+        "Primed Fury",
+        "Virulent Scourge"
+      ],
+      "bestSampledAddedMods": [
+        "Fury",
+        "North Wind"
+      ],
+      "topImprovements": []
+    }
+  ]
+}

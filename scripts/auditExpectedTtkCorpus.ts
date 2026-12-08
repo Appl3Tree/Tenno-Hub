@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { performance } from "node:perf_hooks";
 import { resolve } from "node:path";
@@ -58,6 +59,12 @@ function option(name: string, fallback: string): string {
     return process.argv.find((argument) => argument.startsWith(prefix))?.slice(prefix.length) ?? fallback;
 }
 
+function numericOption(name: string, fallback: number): number {
+    const value = Number(option(name, String(fallback)));
+    if (!Number.isFinite(value) || value < 0) throw new Error(`--${name} must be a non-negative number`);
+    return value;
+}
+
 function mulberry32(seed: number): () => number {
     let state = seed >>> 0;
     return () => {
@@ -72,6 +79,17 @@ const seed = Number(option("seed", "20261117"));
 if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
     throw new Error("--seed must be an integer between 0 and 4294967295");
 }
+const faction = option("faction", "Grineer");
+const state = option("state", "realistic");
+if (!["initial", "fullyStacked", "realistic", "custom"].includes(state)) {
+    throw new Error("--state must be initial, fullyStacked, realistic, or custom");
+}
+const target = {
+    health: numericOption("health", 100000),
+    shields: numericOption("shields", 0),
+    overguard: numericOption("overguard", 0),
+    armor: numericOption("armor", 3000),
+};
 
 const random = mulberry32(seed);
 const seededCases: Fixture[] = SEEDED_STRATA.map(({ candidates }) => ({
@@ -94,9 +112,9 @@ for (const fixture of fixtures) {
 }
 
 const assumptions = {
-    faction: "Grineer",
-    target: { health: 100000, shields: 0, overguard: 0, armor: 3000 },
-    state: "realistic",
+    faction,
+    target,
+    state,
     mainSlots: 8,
     catalyst: true,
     masteryRank: 30,
@@ -124,12 +142,12 @@ if (process.argv.includes("--dry-run")) {
             "--import", "tsx/esm", auditScript,
             `--weapon=${fixture.weapon}`,
             `--attack=${fixture.attack}`,
-            "--faction=Grineer",
-            "--state=realistic",
-            "--health=100000",
-            "--shields=0",
-            "--overguard=0",
-            "--armor=3000",
+            `--faction=${faction}`,
+            `--state=${state}`,
+            `--health=${target.health}`,
+            `--shields=${target.shields}`,
+            `--overguard=${target.overguard}`,
+            `--armor=${target.armor}`,
             "--slots=8",
             "--forma=3",
         ], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
@@ -139,6 +157,7 @@ if (process.argv.includes("--dry-run")) {
         }
         const audit = JSON.parse(child.stdout) as {
             eligibleFullPoolCandidates: number;
+            optimizerElapsedMs: number;
             optimizerBuild: Array<{ name: string; rank: number }>;
             optimizer: { ttkSeconds: number | null; damagePerSecond: number };
             optimizerFormaUsed: number;
@@ -158,6 +177,7 @@ if (process.argv.includes("--dry-run")) {
             attack: fixture.attack,
             selection: fixture.selection,
             eligibleFullPoolCandidates: audit.eligibleFullPoolCandidates,
+            optimizerElapsedMs: audit.optimizerElapsedMs,
             exactLegalOneModNeighbors: audit.exactLegalOneModNeighbors,
             optimizerTtkSeconds: audit.optimizer.ttkSeconds,
             optimizerDamagePerSecond: audit.optimizer.damagePerSecond,
@@ -176,5 +196,8 @@ if (process.argv.includes("--dry-run")) {
             `${result.optimizerTtkSeconds}s -> ${result.bestNeighborTtkSeconds}s, ` +
             `${result.exactLegalOneModNeighbors} legal neighbors, ${result.improvement ? "improvement" : "no improvement"}`);
     }
-    console.log(JSON.stringify({ ...corpus, results }, null, 2));
+    const output = JSON.stringify({ ...corpus, results }, null, 2);
+    const outputPath = option("output", "").trim();
+    if (outputPath) writeFileSync(resolve(outputPath), `${output}\n`, "utf8");
+    console.log(output);
 }

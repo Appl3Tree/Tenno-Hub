@@ -1,0 +1,38 @@
+{
+  "weaponName": "Braton Prime",
+  "attackName": "Normal Attack",
+  "mods": [
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Heavy Caliber",
+      "rank": 10
+    },
+    {
+      "name": "Continuous Misery",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Split Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Speed Trigger",
+      "rank": 5
+    }
+  ]
+}

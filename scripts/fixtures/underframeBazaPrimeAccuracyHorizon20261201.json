@@ -1,0 +1,56 @@
+{
+  "weaponName": "Baza Prime",
+  "attackName": "Normal Attack",
+  "readoutOnly": true,
+  "captureContext": "Controlled Heavy Caliber R10 versus Serration R10 horizon probe on the private Underframe page Codex-temp-Baza-Prime-equal-budget-check on 2026-12-01. Only the selected mod and simulation horizon changed. The original Heavy Caliber / 5-second / two-Forma page state was restored and recalculated after the probe.",
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditions": {
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "externalStatuses": [],
+    "externalBuffs": []
+  },
+  "reads": [
+    {
+      "horizonSeconds": 5,
+      "heavyCaliber": { "dps": 65447, "averageRawDamagePerShot": 2214, "averageDotDamagePerShot": 82 },
+      "serration": { "dps": 65810, "averageRawDamagePerShot": 2228, "averageDotDamagePerShot": 81 },
+      "higherRead": "Serration",
+      "relativeDifferencePercent": 0.554
+    },
+    {
+      "horizonSeconds": 30,
+      "heavyCaliber": { "dps": 103681, "averageRawDamagePerShot": 3098, "averageDotDamagePerShot": 559 },
+      "serration": { "dps": 103459, "averageRawDamagePerShot": 3099, "averageDotDamagePerShot": 550 },
+      "higherRead": "Heavy Caliber",
+      "relativeDifferencePercent": 0.215
+    },
+    {
+      "horizonSeconds": 60,
+      "heavyCaliber": { "dps": 120716, "averageRawDamagePerShot": 3185, "averageDotDamagePerShot": 1071 },
+      "serration": { "dps": 121057, "averageRawDamagePerShot": 3188, "averageDotDamagePerShot": 1081 },
+      "higherRead": "Serration",
+      "relativeDifferencePercent": 0.282
+    },
+    {
+      "horizonSeconds": 120,
+      "heavyCaliber": { "dps": 152606, "averageRawDamagePerShot": 3234, "averageDotDamagePerShot": 2149 },
+      "serration": { "dps": 152192, "averageRawDamagePerShot": 3231, "averageDotDamagePerShot": 2138 },
+      "higherRead": "Heavy Caliber",
+      "relativeDifferencePercent": 0.272
+    }
+  ],
+  "notes": [
+    "Five repeated calculations per build were stable at the 5-second horizon.",
+    "Only one fresh calculation was recorded for each 30-, 60-, and 120-second condition.",
+    "The mod ranking changes with horizon and all differences are below 0.56%; this does not isolate accuracy or establish Underframe's random-seed policy.",
+    "The Baza page was restored to Heavy Caliber R10, five seconds, and its original two-Forma state; the recalculated read was 65,447 DPS."
+  ]
+}

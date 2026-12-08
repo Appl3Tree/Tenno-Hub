@@ -1,0 +1,40 @@
+{
+  "weaponName": "Kuva Nukor",
+  "attackName": "Normal Attack",
+  "captureContext": "Same-list audit of post-window status-tail contribution; target and condition inputs are supplied by CLI.",
+  "underframeObservedCapacityAfterAutoPolarize": "Three Forma; Underframe showed 7/72 capacity after polarity assignment.",
+  "underframeMods": [
+    { "name": "Pistol Pestilence", "rank": 3 },
+    { "name": "Frostbite", "rank": 3 },
+    { "name": "Primed Convulsion", "rank": 10 },
+    { "name": "Hornet Strike", "rank": 10 },
+    { "name": "Pistol Elementalist", "rank": 5 },
+    { "name": "Magnetic Might", "rank": 3 },
+    { "name": "Primed Expel Corpus", "rank": 10 },
+    { "name": "Lethal Torrent", "rank": 5 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Corpus",
+    "health": 2000000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300,
+    "magneticProgenitorPercent": 25
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "luckAveragedDps": 405596,
+    "luckAveragedRawDamagePerShot": 10782,
+    "luckAveragedDotDamagePerShot": 14338,
+    "calculateDps": 640578,
+    "calculateRawDamagePerShot": 12144,
+    "calculateDotDamagePerShot": 27530,
+    "ttk": ">5s",
+    "conditions": "25% Magnetic progenitor; no headshots, Arcanes, Accurate Ammo, external statuses, or external buffs."
+  },
+  "diagnosticLimitations": [
+    "The local catalog does not apply the captured 25% progenitor in this standalone replay.",
+    "This audit isolates Tenno-Hub's own five-second boundary behavior; it cannot establish Underframe's exact cutoff semantics.",
+    "The strict cutoff is diagnostic only and does not change production scoring or optimization."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "weaponName": "Lex Prime",
+  "attackName": "Normal Attack",
+  "capturedAt": "2026-12-03",
+  "captureContext": "Separate temporary Underframe scratch page; no build was saved or shared. Replayed the exact Tenno-Hub mixed-pool optimizer candidate after Auto Polarize, then recalculated all four pool settings in Underframe's 5-second Luck Averaged DPS evaluator. The original Baza and Acceltra scratch pages were untouched.",
+  "sharedSetup": {
+    "targetMode": "Single Target",
+    "faction": "Corpus",
+    "health": 2000000000,
+    "armor": 300,
+    "simulationSeconds": 5,
+    "accurateAmmo": false,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcanesEnabled": false,
+    "conditionals": {
+      "Galvanized Diffusion": "4/4",
+      "Galvanized Shot": "3/3"
+    }
+  },
+  "candidateBuild": [
+    { "slot": 1, "name": "Frostbite", "rank": 3 },
+    { "slot": 2, "name": "Jolt", "rank": 3 },
+    { "slot": 3, "name": "Scorch", "rank": 3 },
+    { "slot": 4, "name": "Galvanized Diffusion", "rank": 10 },
+    { "slot": 5, "name": "Pistol Elementalist", "rank": 5 },
+    { "slot": 6, "name": "Galvanized Shot", "rank": 10 },
+    { "slot": 7, "name": "Primed Expel Corpus", "rank": 10 },
+    { "slot": 8, "name": "Pressurized Magazine", "rank": 5 }
+  ],
+  "candidateLegality": {
+    "formaCount": 2,
+    "underframeCapacityRemaining": "1/60 after Auto Polarize",
+    "tennoHubCapacityUsed": "59/60"
+  },
+  "nativeReadouts": {
+    "noShieldsOrOverguard": {
+      "damagePerSecond": 118230,
+      "averageRawDamagePerShot": 22466,
+      "averageDotDamagePerShot": 7190
+    },
+    "shieldsOnly": {
+      "shields": 500000,
+      "overguard": 0,
+      "damagePerSecond": 281614,
+      "averageRawDamagePerShot": 44610,
+      "averageDotDamagePerShot": 26028
+    },
+    "overguardOnly": {
+      "shields": 0,
+      "overguard": 500000,
+      "damagePerSecond": 299985,
+      "averageRawDamagePerShot": 43134,
+      "averageDotDamagePerShot": 32112
+    },
+    "mixedPools": {
+      "shields": 500000,
+      "overguard": 500000,
+      "damagePerSecond": 435296,
+      "averageRawDamagePerShot": 58108,
+      "averageDotDamagePerShot": 51079
+    }
+  },
+  "comparison": {
+    "underframeAutoBuildFixture": "scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json",
+    "nativeAutoBuildDps": {
+      "noShieldsOrOverguard": 203553,
+      "shieldsOnly": 264126,
+      "overguardOnly": 267549,
+      "mixedPools": 323266
+    },
+    "candidateNativeDeltaPercent": {
+      "noShieldsOrOverguard": -41.916847,
+      "shieldsOnly": 6.621082,
+      "overguardOnly": 12.123387,
+      "mixedPools": 34.655671
+    }
+  },
+  "tennoHubLocalAudit": {
+    "optimizerCandidateDps": 602538.64,
+    "optimizerCandidateForma": 2,
+    "optimizerCandidateCapacityUsed": "59/60",
+    "capturedAutoBuildListScores": {
+      "noShieldsOrOverguard": 115517.68,
+      "shieldsOnly": 170982.74,
+      "overguardOnly": 170982.74,
+      "mixedPools": 235233.27
+    },
+    "capturedAutoBuildCapacityPlacement": "66/60 with two Forma; local legality false, unlike Underframe's legal 0/60 remaining display"
+  },
+  "interpretation": "The Tenno-Hub candidate is legal at two Forma in both tools and beats Underframe's captured Auto Build by 6.6% to 34.7% on the three pool-bearing targets, but trails by 41.9% with no pools. This is one Lex Prime profile and one objective, not broad superiority. The local mixed-pool model predicts a 156.1% gain over the captured list, versus 34.7% natively, so model parity remains poor. The captured Auto Build capacity discrepancy also remains unresolved.",
+  "provenance": {
+    "visualTool": "ChatGPT in-app browser only",
+    "scratchPage": "https://underframe.onrender.com/Codex-temporary-shared-math-Lex-Prime-mixed-defense-check",
+    "savedBuild": false,
+    "sharedBuild": false
+  }
+}

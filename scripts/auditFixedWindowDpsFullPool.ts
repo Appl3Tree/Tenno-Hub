@@ -97,9 +97,6 @@ if (capturedBaseline?.attackName && capturedBaseline.attackName.toLowerCase() !=
 }
 const jointArcane = option("joint-arcane", "false").toLowerCase() === "true";
 const optimizerOnly = process.argv.includes("--optimizer-only");
-if (jointArcane && capturedBaseline) {
-    throw new Error("--joint-arcane=true audits the optimizer baseline; omit --baseline-file");
-}
 const hasWarframeArmor = process.argv.some((argument) => argument.startsWith("--warframe-armor="));
 const warframeArmor = numericOption("warframe-armor", 0);
 const warframeMaxEnergy = numericOption("warframe-max-energy", 1_000);
@@ -116,7 +113,27 @@ const weapon = withSelectedAttack(catalogWeapon, attackIndex);
 const attack = weapon.attacks[attackIndex];
 if (!attack) throw new Error(`Selected attack missing: ${weaponName} / ${attackName}`);
 
-const candidatePool = filterBuilderExpertVariants(getModsForWeapon(weapon));
+const excludedConditionalTriggers = new Set(
+    option("exclude-conditional-triggers", "")
+        .split(",")
+        .map((trigger) => trigger.trim())
+        .filter(Boolean),
+);
+function excludeConditionalTriggers(effect: ModEffect): ModEffect {
+    const conditionalEffects = effect.conditionalEffects?.filter((conditional) =>
+        !excludedConditionalTriggers.has(conditional.trigger),
+    );
+    if (!effect.conditionalEffects || conditionalEffects?.length === effect.conditionalEffects.length) return effect;
+    return { ...effect, conditionalEffects };
+}
+const candidatePool = filterBuilderExpertVariants(getModsForWeapon(weapon)).map((mod) => {
+    if (excludedConditionalTriggers.size === 0) return mod;
+    return {
+        ...mod,
+        effect: excludeConditionalTriggers(mod.effect),
+        effectsByRank: mod.effectsByRank.map(excludeConditionalTriggers),
+    };
+});
 const arcaneCandidates = jointArcane ? getArcanesForWeapon(catalogWeapon) : [];
 if (jointArcane && arcaneCandidates.length === 0) {
     throw new Error(`No compatible Arcanes exist for ${getWeaponDisplayName(catalogWeapon)}`);
@@ -273,22 +290,33 @@ function scoreBuild(mods: (ModEntry | null)[], ranks: number[]): ArcaneScore {
     const effects = mods.map((mod, index) => mod
         ? mod.effectsByRank[ranks[index] ?? mod.fusionLimit] ?? mod.effect
         : null);
+    const evaluate = (arcaneEffect: Partial<ModEffect> | null) => {
+        const evaluation = debugEvaluateFixedWindowDps(
+            weapon,
+            effects,
+            targetFaction,
+            target,
+            conditionalState,
+            arcaneEffect,
+            { includeStrictWindowBreakdown: true },
+        );
+        const strictWindow = evaluation.strictWindowBreakdown;
+        if (!strictWindow) throw new Error("Strict fixed-window scorer did not return its requested breakdown");
+        return {
+            ...evaluation,
+            damagePerSecond: strictWindow.damagePerSecond,
+            damageInWindow: strictWindow.damageInWindow,
+        };
+    };
     let best: ArcaneScore = {
-        score: debugEvaluateFixedWindowDps(weapon, effects, targetFaction, target, conditionalState, null),
+        score: evaluate(null),
         arcane: null,
         rank: 0,
         effect: null,
     };
     if (jointArcane) exactArcaneScoreCount++;
     for (const option of arcaneRankOptions) {
-        const score = debugEvaluateFixedWindowDps(
-            weapon,
-            effects,
-            targetFaction,
-            target,
-            conditionalState,
-            option.effect,
-        );
+        const score = evaluate(option.effect);
         if (jointArcane) exactArcaneScoreCount++;
         if (score.damagePerSecond > best.score.damagePerSecond + 1e-8) {
             best = { score, arcane: option.arcane, rank: option.rank, effect: option.effect };
@@ -378,8 +406,8 @@ const improvement = !!bestNeighbor && bestNeighbor.damagePerSecond > baselineSco
 
 console.log(JSON.stringify({
     method: {
-        objective: `deterministic applied single-target damage divided by ${FIXED_WINDOW_DPS_SECONDS}s`,
-        scoringWindow: `[0, ${FIXED_WINDOW_DPS_SECONDS}s)`,
+        objective: `deterministic single-target damage events resolved during the half-open [0, ${FIXED_WINDOW_DPS_SECONDS}s) interval, divided by ${FIXED_WINDOW_DPS_SECONDS}s`,
+        attackWindow: `attacks fire during [0, ${FIXED_WINDOW_DPS_SECONDS}s); status and attached-damage events at or after the endpoint are excluded`,
         oneModNeighborhood: optimizerOnly
             ? "Skipped by --optimizer-only; this run measures optimizer search only."
             : "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
@@ -403,6 +431,7 @@ console.log(JSON.stringify({
         catalyst: true,
         formaLimit,
         jointArcane,
+        excludedConditionalTriggers: [...excludedConditionalTriggers],
         warframeArmor: jointArcane ? warframeArmor : undefined,
         warframeMaxEnergy: jointArcane ? warframeMaxEnergy : undefined,
         warframeEnergyPercent: jointArcane ? warframeEnergyPercent : undefined,
@@ -415,6 +444,7 @@ console.log(JSON.stringify({
         source: baselineFile ?? "tennoHubOptimizer",
         requestedMods: capturedBaselineRequests ?? null,
         mods: formatBuild(baselinePlacement.slotMods, baselinePlacement.slotRanks),
+        slotPolarities: baselinePlacement.resultPolarities,
         capacity: {
             used: baselineCapacityUsed,
             limit: capacityLimit,
@@ -432,6 +462,7 @@ console.log(JSON.stringify({
     },
     tennoHubOptimizerBaseline: capturedBaseline ? {
         mods: formatBuild(firstRun.result.slots, firstRun.result.slotRanks),
+        slotPolarities: firstRun.result.slotPolarities,
         capacity: firstRun.capacity,
         score: firstRun.score,
         runs: runs.map(({ durationMs }) => Number(durationMs.toFixed(1))),

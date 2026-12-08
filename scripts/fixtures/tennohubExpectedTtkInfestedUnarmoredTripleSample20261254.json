@@ -1,0 +1,1483 @@
+{
+  "seed": 20261254,
+  "randomGenerator": "Mulberry32; fixture seeds are base seed plus Math.imul(index + 1, 0x9e3779b9), uint32",
+  "sampleMethod": "Uniform sampling without replacement over outgoing-3-mod × incoming-full-catalog-3-mod tuples; incompatible or illegal tuples are rejected",
+  "swapSize": 3,
+  "samplesPerFixture": 64,
+  "assumptions": {
+    "faction": "Infested",
+    "target": {
+      "health": 2000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 0
+    },
+    "state": "realistic",
+    "mainSlots": 8,
+    "catalyst": true,
+    "masteryRank": 30,
+    "formaLimit": 3,
+    "incomingRanks": "maximum rank",
+    "arcaneOptimization": false,
+    "exilusOptimization": false,
+    "moves": "replace exactly 3 installed mods with 3 distinct eligible full-catalog mods; reassign slots and allow up to three Forma",
+    "score": "exact finite Expected TTK"
+  },
+  "fixtureCount": 12,
+  "fixtures": [
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "Incarnon secondary",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selection": "fixed"
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selection": "fixed"
+    },
+    {
+      "category": "Incarnon explosive",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selection": "fixed"
+    },
+    {
+      "category": "explosive primary",
+      "weapon": "Kuva Ogris",
+      "attack": "Rocket Explosion",
+      "selection": "seeded"
+    },
+    {
+      "category": "Archgun",
+      "weapon": "Mausolon (Archwing)",
+      "attack": "Auto",
+      "selection": "seeded"
+    },
+    {
+      "category": "companion weapon",
+      "weapon": "Verglas Prime",
+      "attack": "Normal Attack",
+      "selection": "seeded"
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "selection": "seeded"
+    }
+  ],
+  "results": [
+    {
+      "category": "rifle",
+      "selection": "fixed",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 2674697023,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 62,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 7.469128267702137,
+      "optimizerDps": 267768.8651630687,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 35534.5,
+      "rawProposalUniverse": 2117920,
+      "rawProposalsExamined": 279,
+      "rawProposalCoveragePercent": 0.013,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 22.939,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 12.55419064975684,
+      "bestSampledDps": 159309.35380837976,
+      "bestSampledRemovedMods": [
+        "Vile Acceleration",
+        "Radiated Reload",
+        "Galvanized Chamber"
+      ],
+      "bestSampledAddedMods": [
+        "Speed Trigger",
+        "Split Chamber",
+        "Spring-Loaded Chamber"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Hellfire",
+            "rank": 5
+          },
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Aptitude",
+            "rank": 10
+          },
+          {
+            "name": "Speed Trigger",
+            "rank": 5
+          },
+          {
+            "name": "Split Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Spring-Loaded Chamber",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "hybrid shotgun",
+      "selection": "fixed",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 1034165496,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 63,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Primed Cleanse Infested",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Scattering Inferno",
+          "rank": 3
+        },
+        {
+          "name": "Atomic Fallout",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 7.008382575237047,
+      "optimizerDps": 285372.54901960795,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 19715.9,
+      "rawProposalUniverse": 2223816,
+      "rawProposalsExamined": 128,
+      "rawProposalCoveragePercent": 0.006,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 50,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 14.97999175484403,
+      "bestSampledDps": 133511.42195076784,
+      "bestSampledRemovedMods": [
+        "Scattering Inferno",
+        "Atomic Fallout",
+        "Galvanized Savvy"
+      ],
+      "bestSampledAddedMods": [
+        "Ammo Stock",
+        "Primed Charged Shell",
+        "Ravage"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Cleanse Infested",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Hell",
+            "rank": 10
+          },
+          {
+            "name": "Primed Chilling Grasp",
+            "rank": 10
+          },
+          {
+            "name": "Toxic Barrage",
+            "rank": 3
+          },
+          {
+            "name": "Primed Charged Shell",
+            "rank": 10
+          },
+          {
+            "name": "Shotgun Barrage",
+            "rank": 5
+          },
+          {
+            "name": "Ammo Stock",
+            "rank": 5
+          },
+          {
+            "name": "Ravage",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon secondary",
+      "selection": "fixed",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 3688601265,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 65,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Primed Expel Infested",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 5.4,
+      "optimizerDps": 370370.3703703702,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 17099.1,
+      "rawProposalUniverse": 2446080,
+      "rawProposalsExamined": 194,
+      "rawProposalCoveragePercent": 0.008,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 32.99,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 16,
+      "bestSampledDps": 125000.0000000001,
+      "bestSampledRemovedMods": [
+        "Primed Expel Infested",
+        "Lethal Torrent",
+        "Galvanized Shot"
+      ],
+      "bestSampledAddedMods": [
+        "Hornet Strike",
+        "Pistol Gambit",
+        "Tainted Clip"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Galvanized Diffusion",
+            "rank": 10
+          },
+          {
+            "name": "Pistol Pestilence",
+            "rank": 3
+          },
+          {
+            "name": "Frostbite",
+            "rank": 3
+          },
+          {
+            "name": "Primed Heated Charge",
+            "rank": 10
+          },
+          {
+            "name": "Accelerated Isotope",
+            "rank": 3
+          },
+          {
+            "name": "Hornet Strike",
+            "rank": 10
+          },
+          {
+            "name": "Pistol Gambit",
+            "rank": 5
+          },
+          {
+            "name": "Tainted Clip",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "spooling rifle",
+      "selection": "fixed",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 2048069738,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 63,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Hata-Satya",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 4.034900084435688,
+      "optimizerDps": 495675.2232142852,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 24272.1,
+      "rawProposalUniverse": 2223816,
+      "rawProposalsExamined": 125,
+      "rawProposalCoveragePercent": 0.006,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 51.2,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 13.59611595834506,
+      "bestSampledDps": 147100.83424762555,
+      "bestSampledRemovedMods": [
+        "Vital Sense",
+        "Wildfire",
+        "Galvanized Aptitude"
+      ],
+      "bestSampledAddedMods": [
+        "Amalgam Serration",
+        "Hammer Shot",
+        "Sawtooth Clip"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Amalgam Serration",
+            "rank": 10
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Hata-Satya",
+            "rank": 5
+          },
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          },
+          {
+            "name": "Hammer Shot",
+            "rank": 3
+          },
+          {
+            "name": "Sawtooth Clip",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "melee",
+      "selection": "fixed",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 407538211,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 59,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Infested",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 21.93548387096774,
+      "optimizerDps": 91176.4705882353,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 15870.2,
+      "rawProposalUniverse": 1820504,
+      "rawProposalsExamined": 126,
+      "rawProposalCoveragePercent": 0.007,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 50.794,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 46,
+      "bestSampledDps": 43478.26086956544,
+      "bestSampledRemovedMods": [
+        "Volcanic Edge",
+        "Primed Smite Infested",
+        "Condition Overload"
+      ],
+      "bestSampledAddedMods": [
+        "Amalgam Organ Shatter",
+        "Jugulus Barbs",
+        "Spoiled Strike"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Galvanized Steel",
+            "rank": 10
+          },
+          {
+            "name": "Jugulus Barbs",
+            "rank": 5
+          },
+          {
+            "name": "Virulent Scourge",
+            "rank": 3
+          },
+          {
+            "name": "Vicious Frost",
+            "rank": 3
+          },
+          {
+            "name": "Molten Impact",
+            "rank": 5
+          },
+          {
+            "name": "Primed Fury",
+            "rank": 10
+          },
+          {
+            "name": "Amalgam Organ Shatter",
+            "rank": 5
+          },
+          {
+            "name": "Spoiled Strike",
+            "rank": 3
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "beam secondary",
+      "selection": "fixed",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 3061973980,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 65,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Infested",
+          "rank": 10
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 4.5625,
+      "optimizerDps": 438356.1643835619,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 19510.1,
+      "rawProposalUniverse": 2446080,
+      "rawProposalsExamined": 130,
+      "rawProposalCoveragePercent": 0.005,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 49.231,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 13,
+      "bestSampledDps": 153846.1538461539,
+      "bestSampledRemovedMods": [
+        "Primed Expel Infested",
+        "Galvanized Diffusion",
+        "Galvanized Shot"
+      ],
+      "bestSampledAddedMods": [
+        "Expel Infested",
+        "Maim",
+        "Primed Pistol Gambit"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Pistol Pestilence",
+            "rank": 3
+          },
+          {
+            "name": "Frostbite",
+            "rank": 3
+          },
+          {
+            "name": "Primed Heated Charge",
+            "rank": 10
+          },
+          {
+            "name": "Lethal Torrent",
+            "rank": 5
+          },
+          {
+            "name": "Hornet Strike",
+            "rank": 10
+          },
+          {
+            "name": "Expel Infested",
+            "rank": 5
+          },
+          {
+            "name": "Maim",
+            "rank": 5
+          },
+          {
+            "name": "Primed Pistol Gambit",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "bow",
+      "selection": "fixed",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 1421442453,
+      "candidatePool": 101,
+      "eligibleFullPoolCandidates": 60,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 3.2736842105263153,
+      "optimizerDps": 610932.4758842447,
+      "optimizerFormaUsed": 1,
+      "optimizerElapsedMs": 17909.7,
+      "rawProposalUniverse": 1916320,
+      "rawProposalsExamined": 114,
+      "rawProposalCoveragePercent": 0.006,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 56.14,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 5.199999999999999,
+      "bestSampledDps": 384615.3846153846,
+      "bestSampledRemovedMods": [
+        "Point Strike",
+        "Thermite Rounds",
+        "Vile Acceleration"
+      ],
+      "bestSampledAddedMods": [
+        "Catalyzer Link",
+        "Critical Delay",
+        "Vigilante Fervor"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Catalyzer Link",
+            "rank": 5
+          },
+          {
+            "name": "Vigilante Fervor",
+            "rank": 5
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Aptitude",
+            "rank": 10
+          },
+          {
+            "name": "Critical Delay",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon explosive",
+      "selection": "fixed",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 4075878222,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 63,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Infested",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 12,
+      "optimizerDps": 166666.66666666642,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 24516.6,
+      "rawProposalUniverse": 2223816,
+      "rawProposalsExamined": 241,
+      "rawProposalCoveragePercent": 0.011,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 26.556,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 17,
+      "bestSampledDps": 117647.05882352893,
+      "bestSampledRemovedMods": [
+        "Heavy Caliber",
+        "Primed Bane Of Infested",
+        "Spring-Loaded Chamber"
+      ],
+      "bestSampledAddedMods": [
+        "Amalgam Serration",
+        "Rupture",
+        "Speed Trigger"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Wildfire",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Amalgam Serration",
+            "rank": 10
+          },
+          {
+            "name": "Rupture",
+            "rank": 5
+          },
+          {
+            "name": "Speed Trigger",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "explosive primary",
+      "selection": "seeded",
+      "weapon": "Kuva Ogris",
+      "attack": "Rocket Explosion",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 2435346695,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 65,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Nightwatch Napalm",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Infested",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Rifle Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 6,
+      "optimizerDps": 333333.33333333326,
+      "optimizerFormaUsed": 0,
+      "optimizerElapsedMs": 16446.6,
+      "rawProposalUniverse": 2446080,
+      "rawProposalsExamined": 105,
+      "rawProposalCoveragePercent": 0.004,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 60.952,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 9.666666523809523,
+      "bestSampledDps": 206896.55478172246,
+      "bestSampledRemovedMods": [
+        "Malignant Force",
+        "Rime Rounds",
+        "Hellfire"
+      ],
+      "bestSampledAddedMods": [
+        "Radiated Reload",
+        "Vigilante Armaments",
+        "Wildfire"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Wildfire",
+            "rank": 3
+          },
+          {
+            "name": "Nightwatch Napalm",
+            "rank": 5
+          },
+          {
+            "name": "Primed Bane Of Infested",
+            "rank": 10
+          },
+          {
+            "name": "Semi-Rifle Cannonade",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Radiated Reload",
+            "rank": 3
+          },
+          {
+            "name": "Vigilante Armaments",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "Archgun",
+      "selection": "seeded",
+      "weapon": "Mausolon (Archwing)",
+      "attack": "Auto",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 794815168,
+      "candidatePool": 38,
+      "eligibleFullPoolCandidates": 36,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Automatic Trigger",
+          "rank": 5
+        },
+        {
+          "name": "Contamination Casing",
+          "rank": 3
+        },
+        {
+          "name": "Hypothermic Shell",
+          "rank": 3
+        },
+        {
+          "name": "Primed Combustion Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Hollowed Bullets",
+          "rank": 3
+        },
+        {
+          "name": "Parallax Scope",
+          "rank": 3
+        },
+        {
+          "name": "Primed Rubedo-Lined Barrel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 2.6260504201680672,
+      "optimizerDps": 761600.0000000002,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 14661.5,
+      "rawProposalUniverse": 399840,
+      "rawProposalsExamined": 202,
+      "rawProposalCoveragePercent": 0.051,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 31.683,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 3.8415366146458583,
+      "bestSampledDps": 520624.9999999998,
+      "bestSampledRemovedMods": [
+        "Automatic Trigger",
+        "Hollowed Bullets",
+        "Parallax Scope"
+      ],
+      "bestSampledAddedMods": [
+        "Containment Breach",
+        "Critical Focus",
+        "Magma Chamber"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Rubedo-Lined Barrel",
+            "rank": 10
+          },
+          {
+            "name": "Contamination Casing",
+            "rank": 3
+          },
+          {
+            "name": "Hypothermic Shell",
+            "rank": 3
+          },
+          {
+            "name": "Primed Combustion Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Magma Chamber",
+            "rank": 3
+          },
+          {
+            "name": "Primed Dual Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Containment Breach",
+            "rank": 3
+          },
+          {
+            "name": "Critical Focus",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "companion weapon",
+      "selection": "seeded",
+      "weapon": "Verglas Prime",
+      "attack": "Normal Attack",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 3449250937,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 62,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Heavy Caliber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Infested",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 8,
+      "optimizerDps": 249999.9999999997,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 15458.4,
+      "rawProposalUniverse": 2117920,
+      "rawProposalsExamined": 136,
+      "rawProposalCoveragePercent": 0.006,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 47.059,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 17.766666666666666,
+      "bestSampledDps": 112570.35647279608,
+      "bestSampledRemovedMods": [
+        "Vile Acceleration",
+        "Thermite Rounds",
+        "Primed Bane Of Infested"
+      ],
+      "bestSampledAddedMods": [
+        "Fanged Fusillade",
+        "Magnetic Capacity",
+        "Wildfire"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Fanged Fusillade",
+            "rank": 5
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Hellfire",
+            "rank": 5
+          },
+          {
+            "name": "Wildfire",
+            "rank": 3
+          },
+          {
+            "name": "Heavy Caliber",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "heavy melee",
+      "selection": "seeded",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "faction": "Infested",
+      "target": {
+        "description": "Seeded full-pool legal 3-mod replacement sample: Infested, 2000000 Health / 0 Shields / 0 Overguard / 0 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 0
+      },
+      "conditionalState": "realistic",
+      "seed": 1808719410,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 59,
+      "swapSize": 3,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Infested",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "optimizerTtkSeconds": 3.75,
+      "optimizerDps": 533333.3333333334,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 12056.5,
+      "rawProposalUniverse": 1820504,
+      "rawProposalsExamined": 161,
+      "rawProposalCoveragePercent": 0.009,
+      "requestedSample": 64,
+      "sampledLegalMoves": 64,
+      "legalAcceptanceRatePercent": 39.752,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 8,
+      "bestSampledDps": 250000,
+      "bestSampledRemovedMods": [
+        "Vicious Frost",
+        "Primed Pressure Point",
+        "Organ Shatter"
+      ],
+      "bestSampledAddedMods": [
+        "Galvanized Elementalist",
+        "Heavy Trauma",
+        "Pressure Point"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Galvanized Steel",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Reflex",
+            "rank": 10
+          },
+          {
+            "name": "Primed Fever Strike",
+            "rank": 10
+          },
+          {
+            "name": "Primed Smite Infested",
+            "rank": 10
+          },
+          {
+            "name": "Seismic Wave",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Elementalist",
+            "rank": 10
+          },
+          {
+            "name": "Heavy Trauma",
+            "rank": 5
+          },
+          {
+            "name": "Pressure Point",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    }
+  ]
+}

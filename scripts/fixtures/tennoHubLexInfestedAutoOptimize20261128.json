@@ -1,0 +1,38 @@
+{
+  "attackName": "Normal Attack",
+  "mods": [
+    {
+      "name": "Primed Expel Infested",
+      "rank": 10
+    },
+    {
+      "name": "Primed Heated Charge",
+      "rank": 10
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Barrel Diffusion",
+      "rank": 5
+    },
+    {
+      "name": "Hornet Strike",
+      "rank": 10
+    },
+    {
+      "name": "Augur Seeker",
+      "rank": 5
+    }
+  ],
+  "weaponName": "Lex Prime"
+}

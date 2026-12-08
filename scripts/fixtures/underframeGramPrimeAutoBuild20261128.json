@@ -1,0 +1,57 @@
+{
+  "weaponName": "Gram Prime",
+  "attackName": "Normal Attack",
+  "stance": "Rending Crane",
+  "stanceCombo": "Lashing Tempest (Forward)",
+  "underframeAutoBuildDisposition": "Auto Build run on a duplicate of the existing melee scratch. Single-target Grineer; five-second Luck Averaged objective; 0 starting combo. Auto Build's final refinement reported 385183 DPS with Galvanized Steel and Melee Exposure at 4/4. The native Luck Averaged result was 381592 DPS with both at 4/4, and 81159 DPS after both stack sliders were set to 0/4.",
+  "underframeAutoBuildSettings": {
+    "sampleSizeMultiplier": 3,
+    "finalRefinement": true,
+    "refinementSampleSize": 200,
+    "maximumForma": 3,
+    "luckAveraged": true
+  },
+  "underframeObservedCapacityAfterAutoPolarize": "3/60; 3 Forma",
+  "underframeMods": [
+    { "name": "Primed Fever Strike", "rank": 10 },
+    { "name": "Vicious Frost", "rank": 3 },
+    { "name": "Volcanic Edge", "rank": 3 },
+    { "name": "Condition Overload", "rank": 5 },
+    { "name": "Berserker Fury", "rank": 5 },
+    { "name": "Galvanized Steel", "rank": 10 },
+    { "name": "Primed Smite Grineer", "rank": 10 },
+    { "name": "Quickening", "rank": 3 }
+  ],
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2100000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 2700
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-11-28",
+    "objective": "Luck Averaged DPS",
+    "simulationSeconds": 5,
+    "averageDps": 381592,
+    "averageRawDamagePerShot": 142550,
+    "averageDotDamagePerShot": 16447,
+    "headshots": false,
+    "startingCombo": 0,
+    "conditionalStacks": {
+      "Galvanized Steel": "4/4",
+      "Melee Exposure": "4/4"
+    },
+    "arcanesEnabledForAutoBuild": true,
+    "autoBuildBestDps": 385183
+  },
+  "underframeNativeZeroStackReadout": {
+    "averageDps": 81159,
+    "averageRawDamagePerShot": 26893,
+    "averageDotDamagePerShot": 6923,
+    "conditionalStacks": {
+      "Galvanized Steel": "0/4",
+      "Melee Exposure": "0/4"
+    }
+  }
+}

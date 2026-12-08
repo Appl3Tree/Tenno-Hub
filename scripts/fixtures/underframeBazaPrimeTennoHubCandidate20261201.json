@@ -1,0 +1,43 @@
+{
+  "weaponName": "Baza Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Tenno-Hub-selected Baza Prime build reentered in Underframe on 2026-12-01. Target was Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard, five seconds, zero Galvanized stacks, no headshots, Arcanes, Accurate Ammo, or external statuses.",
+  "underframeObservedCapacityAfterAutoPolarize": "3/60; 4 Forma in Underframe",
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "objective": "5s Luck Averaged",
+    "dps": 66359,
+    "averageRawDamagePerShot": 2245,
+    "averageDotDamagePerShot": 83,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "externalStatuses": [],
+    "conditionals": {
+      "Galvanized Chamber": "0/5",
+      "Galvanized Aptitude": "0/2"
+    }
+  },
+  "underframeMods": [
+    { "name": "Heavy Caliber", "rank": 10 },
+    { "name": "Vital Sense", "rank": 5 },
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Hellfire", "rank": 5 },
+    { "name": "Critical Delay", "rank": 5 },
+    { "name": "Split Chamber", "rank": 5 },
+    { "name": "Vile Acceleration", "rank": 5 }
+  ],
+  "replayLimitations": [
+    "The Underframe 4-Forma polarity layout is not recreated by this local scorer; the local list is evaluated for score and independently checked for legal capacity.",
+    "The local fixed-window objective models magazine and reload events, while Underframe's private Luck Averaged event schedule is unknown.",
+    "The local replay does not include the Underframe-only score as an optimizer target."
+  ]
+}

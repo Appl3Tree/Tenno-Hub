@@ -1,0 +1,54 @@
+{
+  "weaponName": "Lex Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Fresh in-app browser check on 2026-11-29. The existing Lex Prime scratch copy was recalculated, Auto Build was run to completion, and Luck Averaged DPS was recalculated again afterward. Auto Build kept the same eight-mod list. Underframe used its five-second Luck Averaged objective with Accurate Ammo on, headshots off, Arcanes disabled, and a Grineer target with 2,100,000,000 Health, 2,700 Armor, no Shields, and no Overguard. Visible conditionals were Galvanized Diffusion 4/4 and Galvanized Shot 3/3. Auto Build settings showed sample multiplier 3, final refinement on, Luck Averaged on, refinement sample size 200, elemental candidates on, and max Forma 3. No build save action was used.",
+  "underframeObservedCapacityAfterAutoPolarize": "0/60; 3 Forma",
+  "underframeAutoBuildDisposition": "Auto Build completed after displaying its final-refinement step and retained the same eight mods present before the run. The subsequent native Luck Averaged calculation showed 40,303 DPS. This is a refreshed native output, but it uses Underframe's private simulator.",
+  "underframeMods": [
+    { "name": "Jolt", "rank": 3 },
+    { "name": "Ice Storm", "rank": 3 },
+    { "name": "Primed Heated Charge", "rank": 10 },
+    { "name": "Galvanized Diffusion", "rank": 10 },
+    { "name": "Galvanized Shot", "rank": 10 },
+    { "name": "Primed Expel Grineer", "rank": 10 },
+    { "name": "Semi-Pistol Cannonade", "rank": 5 },
+    { "name": "Frostbite", "rank": 3 }
+  ],
+  "underframeAutoBuildSliderState": {
+    "cpuCores": 28,
+    "simulationSeconds": 5,
+    "sampleSizeMultiplier": 3,
+    "finalRefinementPass": 1,
+    "luckAveraged": 1,
+    "refinementSampleSize": 200,
+    "elementalCandidates": 1,
+    "maxForma": 3
+  },
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2100000000,
+    "armor": 2700,
+    "shields": 0,
+    "overguard": 0
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-11-29",
+    "objective": "Luck Averaged DPS",
+    "conditionals": {
+      "Galvanized Diffusion": "4/4",
+      "Galvanized Shot": "3/3"
+    },
+    "accurateAmmo": true,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "averageDps": 40303,
+    "averageRawDamagePerShot": 12304,
+    "averageDotDamagePerShot": 6077
+  },
+  "tennoHubModelAssumptions": {
+    "objective": "Deterministic five-second fixed-window DPS with full modeled status tails",
+    "state": "fullyStacked",
+    "reason": "Matches the visible maximum Galvanized Diffusion 4/4 and Galvanized Shot 3/3 snapshots at the start of the captured run",
+    "warning": "Tenno-Hub's deterministic encounter scorer is not Underframe's private Luck Averaged simulator. The common-model replay compares build lists, not native DPS values."
+  }
+}

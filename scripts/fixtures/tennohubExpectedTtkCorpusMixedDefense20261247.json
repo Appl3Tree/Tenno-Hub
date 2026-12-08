@@ -1,0 +1,365 @@
+{
+  "seed": 20261247,
+  "randomGenerator": "Mulberry32; one uniform candidate selected per listed stratum, in listed order",
+  "assumptions": {
+    "faction": "Corpus",
+    "target": {
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "mainSlots": 8,
+    "catalyst": true,
+    "masteryRank": 30,
+    "formaLimit": 3,
+    "exilusOptimization": false,
+    "arcaneOptimization": false,
+    "scoring": "exact finite Expected TTK for every legal one-mod add/remove/replacement from Auto Optimize's baseline"
+  },
+  "fixtures": [
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "Incarnon secondary",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selection": "fixed"
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selection": "fixed"
+    },
+    {
+      "category": "Incarnon explosive",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selection": "fixed"
+    },
+    {
+      "category": "explosive primary",
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "selection": "seeded"
+    },
+    {
+      "category": "Archgun",
+      "weapon": "Corvas Prime",
+      "attack": "Charged Shot",
+      "selection": "seeded"
+    },
+    {
+      "category": "companion weapon",
+      "weapon": "Helstrum",
+      "attack": "Explosion",
+      "selection": "seeded"
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "selection": "seeded"
+    }
+  ],
+  "results": [
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "eligibleFullPoolCandidates": 62,
+      "exactLegalOneModNeighbors": 226,
+      "optimizerTtkSeconds": 7.505219206680584,
+      "optimizerDamagePerSecond": 399721.83588317124,
+      "optimizerFormaUsed": 3,
+      "bestNeighborTtkSeconds": 5.384133611691023,
+      "bestNeighborDamagePerSecond": 557192.71035285,
+      "bestNeighborFormaUsed": 3,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Galvanized Aptitude"
+      },
+      "removedMods": [
+        "Heavy Caliber R10"
+      ],
+      "addedMods": [
+        "Galvanized Aptitude R10"
+      ],
+      "improvement": true,
+      "elapsedMs": 35947.1
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "eligibleFullPoolCandidates": 63,
+      "exactLegalOneModNeighbors": 293,
+      "optimizerTtkSeconds": 10.827540015892836,
+      "optimizerDamagePerSecond": 277071.24569353263,
+      "optimizerFormaUsed": 3,
+      "bestNeighborTtkSeconds": 10.827540015892836,
+      "bestNeighborDamagePerSecond": 277071.24569353263,
+      "bestNeighborFormaUsed": 3,
+      "change": null,
+      "removedMods": [],
+      "addedMods": [],
+      "improvement": false,
+      "elapsedMs": 54625.6
+    },
+    {
+      "category": "Incarnon secondary",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "eligibleFullPoolCandidates": 65,
+      "exactLegalOneModNeighbors": 409,
+      "optimizerTtkSeconds": 8.850000000000001,
+      "optimizerDamagePerSecond": 338983.05084745784,
+      "optimizerFormaUsed": 3,
+      "bestNeighborTtkSeconds": 6,
+      "bestNeighborDamagePerSecond": 500000,
+      "bestNeighborFormaUsed": 3,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Jolt"
+      },
+      "removedMods": [
+        "Pistol Pestilence R3"
+      ],
+      "addedMods": [
+        "Jolt R3"
+      ],
+      "improvement": true,
+      "elapsedMs": 35549.5
+    },
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selection": "fixed",
+      "eligibleFullPoolCandidates": 63,
+      "exactLegalOneModNeighbors": 420,
+      "optimizerTtkSeconds": 6.069987803733934,
+      "optimizerDamagePerSecond": 494234.930448223,
+      "optimizerFormaUsed": 2,
+      "bestNeighborTtkSeconds": 6.069987803733934,
+      "bestNeighborDamagePerSecond": 494234.930448223,
+      "bestNeighborFormaUsed": 2,
+      "change": null,
+      "removedMods": [],
+      "addedMods": [],
+      "improvement": false,
+      "elapsedMs": 282922
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "eligibleFullPoolCandidates": 59,
+      "exactLegalOneModNeighbors": 274,
+      "optimizerTtkSeconds": 39,
+      "optimizerDamagePerSecond": 76923.07692307691,
+      "optimizerFormaUsed": 3,
+      "bestNeighborTtkSeconds": 39,
+      "bestNeighborDamagePerSecond": 76923.07692307691,
+      "bestNeighborFormaUsed": 3,
+      "change": null,
+      "removedMods": [],
+      "addedMods": [],
+      "improvement": false,
+      "elapsedMs": 34410.7
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selection": "fixed",
+      "eligibleFullPoolCandidates": 65,
+      "exactLegalOneModNeighbors": 422,
+      "optimizerTtkSeconds": 3.9375,
+      "optimizerDamagePerSecond": 761904.7619047622,
+      "optimizerFormaUsed": 1,
+      "bestNeighborTtkSeconds": 3.6875,
+      "bestNeighborDamagePerSecond": 813559.3220338982,
+      "bestNeighborFormaUsed": 3,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Pistol Elementalist"
+      },
+      "removedMods": [
+        "Primed Expel Corpus R10"
+      ],
+      "addedMods": [
+        "Pistol Elementalist R5"
+      ],
+      "improvement": true,
+      "elapsedMs": 74454.1
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selection": "fixed",
+      "eligibleFullPoolCandidates": 60,
+      "exactLegalOneModNeighbors": 403,
+      "optimizerTtkSeconds": 6.7749999999999995,
+      "optimizerDamagePerSecond": 442804.4280442804,
+      "optimizerFormaUsed": 1,
+      "bestNeighborTtkSeconds": 6.7749999999999995,
+      "bestNeighborDamagePerSecond": 442804.4280442804,
+      "bestNeighborFormaUsed": 1,
+      "change": null,
+      "removedMods": [],
+      "addedMods": [],
+      "improvement": false,
+      "elapsedMs": 39181.5
+    },
+    {
+      "category": "Incarnon explosive",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selection": "fixed",
+      "eligibleFullPoolCandidates": 63,
+      "exactLegalOneModNeighbors": 234,
+      "optimizerTtkSeconds": 9.666666666666666,
+      "optimizerDamagePerSecond": 310344.8275862069,
+      "optimizerFormaUsed": 3,
+      "bestNeighborTtkSeconds": 9.033333333333333,
+      "bestNeighborDamagePerSecond": 332103.3210332103,
+      "bestNeighborFormaUsed": 3,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Galvanized Aptitude"
+      },
+      "removedMods": [
+        "Heavy Caliber R10"
+      ],
+      "addedMods": [
+        "Galvanized Aptitude R10"
+      ],
+      "improvement": true,
+      "elapsedMs": 54531.5
+    },
+    {
+      "category": "explosive primary",
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "selection": "seeded",
+      "eligibleFullPoolCandidates": 63,
+      "exactLegalOneModNeighbors": 290,
+      "optimizerTtkSeconds": 5,
+      "optimizerDamagePerSecond": 599999.9999999998,
+      "optimizerFormaUsed": 3,
+      "bestNeighborTtkSeconds": 4.800000000000001,
+      "bestNeighborDamagePerSecond": 624999.9999999995,
+      "bestNeighborFormaUsed": 3,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Malignant Force"
+      },
+      "removedMods": [
+        "Magnetic Capacity R3"
+      ],
+      "addedMods": [
+        "Malignant Force R3"
+      ],
+      "improvement": true,
+      "elapsedMs": 37977.6
+    },
+    {
+      "category": "Archgun",
+      "weapon": "Corvas Prime",
+      "attack": "Charged Shot",
+      "selection": "seeded",
+      "eligibleFullPoolCandidates": 36,
+      "exactLegalOneModNeighbors": 173,
+      "optimizerTtkSeconds": 5.3125,
+      "optimizerDamagePerSecond": 564705.8823529412,
+      "optimizerFormaUsed": 3,
+      "bestNeighborTtkSeconds": 5.3125,
+      "bestNeighborDamagePerSecond": 564705.8823529412,
+      "bestNeighborFormaUsed": 3,
+      "change": null,
+      "removedMods": [],
+      "addedMods": [],
+      "improvement": false,
+      "elapsedMs": 18610.2
+    },
+    {
+      "category": "companion weapon",
+      "weapon": "Helstrum",
+      "attack": "Explosion",
+      "selection": "seeded",
+      "eligibleFullPoolCandidates": 62,
+      "exactLegalOneModNeighbors": 273,
+      "optimizerTtkSeconds": 206,
+      "optimizerDamagePerSecond": 14563.106796116492,
+      "optimizerFormaUsed": 3,
+      "bestNeighborTtkSeconds": 206,
+      "bestNeighborDamagePerSecond": 14563.106796116492,
+      "bestNeighborFormaUsed": 3,
+      "change": null,
+      "removedMods": [],
+      "addedMods": [],
+      "improvement": false,
+      "elapsedMs": 32645.1
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "selection": "seeded",
+      "eligibleFullPoolCandidates": 59,
+      "exactLegalOneModNeighbors": 287,
+      "optimizerTtkSeconds": 7.258064516129031,
+      "optimizerDamagePerSecond": 413333.3333333334,
+      "optimizerFormaUsed": 3,
+      "bestNeighborTtkSeconds": 7.258064516129031,
+      "bestNeighborDamagePerSecond": 413333.3333333334,
+      "bestNeighborFormaUsed": 3,
+      "change": null,
+      "removedMods": [],
+      "addedMods": [],
+      "improvement": false,
+      "elapsedMs": 28113.1
+    }
+  ]
+}

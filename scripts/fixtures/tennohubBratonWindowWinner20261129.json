@@ -1,0 +1,16 @@
+{
+  "weaponName": "Braton Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Tenno-Hub full-pool fixed-window winner under the fullyStacked snapshot with whileInvisible excluded. The in-app Underframe replay was recalculated with the aim-triggered Spring-Loaded Chamber buff both enabled and disabled; no build was saved.",
+  "underframeObservedCapacityAfterAutoPolarize": "Tenno-Hub assignment: 0/60; 3 Forma",
+  "underframeMods": [
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Rime Rounds", "rank": 3 },
+    { "name": "Wildfire", "rank": 3 },
+    { "name": "Spring-Loaded Chamber", "rank": 5 },
+    { "name": "Bladed Rounds", "rank": 5 },
+    { "name": "Primed Bane of Grineer", "rank": 10 },
+    { "name": "Galvanized Chamber", "rank": 10 },
+    { "name": "Galvanized Aptitude", "rank": 10 }
+  ]
+}

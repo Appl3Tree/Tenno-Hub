@@ -1,0 +1,204 @@
+{
+  "method": {
+    "objective": "production optimizer score: deterministic single-target damage events resolved before 5s, divided by 5s",
+    "attackWindow": "[0, 5s); status and attached-damage events at or after the cutoff are excluded",
+    "capturedBuildAudit": "The capturedUnderframeBuild score retains its full-tail audit result; strictWindowBreakdown reports the production optimizer's hard-window score when requested.",
+    "targetFaction": "Corpus",
+    "target": {
+      "description": "Corpus custom target: 2,000,000,000 Health / 300 Armor",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300,
+      "toxinBypassesShields": true,
+      "statusImmuneTypes": []
+    },
+    "diagnosticTargetStatusImmuneTypes": [],
+    "diagnosticTargetStatusImmunityScope": "No diagnostic status immunities; use the production target status rules.",
+    "conditionalState": {
+      "mode": "fullyStacked",
+      "externalStacks": null,
+      "externalStatusTypes": []
+    },
+    "externalStatusSnapshotScope": "No external status types are seeded on the target.",
+    "distanceOverrideMeters": null,
+    "distanceBehavior": "CLI --distance overrides a captured fixture distance and is applied to target-distance conditions and selected-attack falloff/range. A selected attack with a source-backed falloff or range limit cannot be scored without an explicit distance; an out-of-range hard miss is reported and its optimizer run is skipped.",
+    "constraints": "Eight normal slots, max-rank mods, Catalyst, up to three Forma, no Exilus or Arcanes.",
+    "modelBoundary": "All scored captured and optimized lists use Tenno-Hub's same deterministic finite encounter engine. It clips overkill and damage after the single target dies and does not reset the target. Event-triggered stack history and expiry are not simulated: Fully Stacked starts each trigger at its maximum, nonzero Custom starts at the entered maintained stack count for the entire score, and other states do not assume prior trigger stacks. It excludes neighboring targets and melee stance/combo history. The optimizer is skipped when an explicit distance exceeds a selected profile's source-backed hard-hit cap. This is not Underframe's seeded stochastic simulator or live-game validation.",
+    "optimizerRunsPerFixture": 3,
+    "skipOptimizerRequested": false,
+    "diagnosticStatusTickInheritance": false,
+    "diagnosticStatusTickInheritanceScope": "Off; uses the production scoring path.",
+    "diagnosticStatusProcTimeInheritance": false,
+    "diagnosticStatusProcTimeInheritanceScope": "Off; uses the production scoring path.",
+    "diagnosticHardWindowStop": false,
+    "diagnosticHardWindowStopScope": "Off; use --diagnostic-hard-window-stop to report the production hard-window score beside the captured-list full-tail audit.",
+    "diagnosticSingleAttack": false,
+    "diagnosticSingleAttackScope": "Off; the captured-list score uses the normal repeated-attack window.",
+    "selectedFixtureFilter": "cedo"
+  },
+  "fixtures": [
+    {
+      "weapon": "Cedo",
+      "category": "Primary",
+      "attack": "Normal Attack",
+      "captureContext": null,
+      "distanceModel": {
+        "distanceMeters": null,
+        "source": "not recorded",
+        "targetDistanceApplied": false,
+        "attackRangeDistanceApplied": false,
+        "falloffProfile": null,
+        "maximumRangeMeters": null,
+        "maximumRangeBehavior": null,
+        "maximumRangeSourceUrl": null,
+        "modelPredictsOutOfRangeMiss": false,
+        "optimizerDisposition": "No distance was recorded; this selected attack has no source-backed falloff or hit-range limit."
+      },
+      "underframeObservedCapacityAfterAutoPolarize": "0/60; 3 Forma",
+      "underframeAutoBuildSliderState": null,
+      "underframeAutoBuildDisposition": null,
+      "underframeNativeTargetPools": null,
+      "underframeNativeReadout": null,
+      "underframeNativeCombinedModeReadout": null,
+      "underframeNativeCombinedHighHealthReadout": null,
+      "underframeNativeCombinedUnarmoredHighHealthReadout": null,
+      "underframeDistanceModeTransitionAndScoreProbe": null,
+      "underframeObservedAutoStats": null,
+      "capturedUnderframeBuild": {
+        "mods": [
+          "Primed Charged Shell R10",
+          "Toxic Barrage R3",
+          "Galvanized Hell R10",
+          "Primed Point Blank R10",
+          "Amalgam Shotgun Barrage R5",
+          "Accelerated Blast R3",
+          "Galvanized Savvy R10",
+          "Frail Momentum R5"
+        ],
+        "unmitigatedStatPass": {
+          "baseDamageTotal": 30,
+          "totalDamageBonus": 1.5,
+          "factionDamageBonus": 0,
+          "damageWeightedMultishot": 19.799999999999997,
+          "directDamagePerStatusBonus": 0.8,
+          "expectedHitDamageMultiplier": 1.2798046588897705,
+          "critChance": 0.2,
+          "critMultiplier": 2.3990232944488525,
+          "rawDamageByTypeBeforePerStatus": {
+            "impact": 0,
+            "puncture": 120,
+            "slash": 0,
+            "heat": 0,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 0,
+            "viral": 0,
+            "corrosive": 168.75,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "directDamageByTypeBeforeDefense": {
+            "impact": 0,
+            "puncture": 119.53125,
+            "slash": 0,
+            "heat": 0,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 0,
+            "viral": 0,
+            "corrosive": 168.75,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "averageDirectDamagePerAttack": 7305.084999047218,
+          "averageDotDamagePerAttack": 0,
+          "dotDamagePerAttackByType": {},
+          "dotTickDamagePerProcByType": {},
+          "procChanceByType": {
+            "puncture": 0.4146341463414634,
+            "corrosive": 0.5853658536585366
+          },
+          "averageProcsPerAttack": 0.14255999999999996,
+          "fireRate": 12.8305,
+          "magazineSize": 40,
+          "reloadTimeSeconds": 2.2,
+          "note": "Weapon-stat arithmetic before target armor and finite-window hit simulation; not the applied-health score."
+        },
+        "tennoHubModeledCapacity": {
+          "legal": true,
+          "used": 60,
+          "limit": 60,
+          "formaCount": 3
+        },
+        "score": {
+          "damagePerSecond": 127936.75431278409,
+          "damageInWindow": 639683.7715639204,
+          "windowSeconds": 5,
+          "timeToKillSeconds": null,
+          "attacks": 40,
+          "statusDamage": 0,
+          "directDamageByPool": {
+            "overguard": 500000,
+            "shields": 139683.77156392043,
+            "health": 0
+          },
+          "statusDamageByPool": {
+            "overguard": 0,
+            "shields": 0,
+            "health": 0
+          },
+          "strictWindowBreakdown": null
+        }
+      },
+      "tennoHubWindowDps": {
+        "mods": [
+          "Primed Ravage R10",
+          "Galvanized Hell R10",
+          "Primed Chilling Grasp R10",
+          "Toxic Barrage R3",
+          "Accelerated Blast R3",
+          "Magnetic Strafe R3",
+          "Motus Setup R3",
+          "Galvanized Savvy R10"
+        ],
+        "capacity": {
+          "legal": true,
+          "used": 57,
+          "limit": 60,
+          "formaCount": 3
+        },
+        "score": {
+          "damagePerSecond": 452427.46565273777,
+          "damageInWindow": 2262137.328263689,
+          "windowSeconds": 5,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 977,
+          "refined": true
+        },
+        "runs": 3,
+        "candidatesEvaluated": 977,
+        "refined": true,
+        "durationMs": [
+          21272.8,
+          20671.1,
+          20414.5
+        ]
+      },
+      "repeatability": {
+        "identicalModLists": true,
+        "identicalScores": true
+      }
+    }
+  ]
+}

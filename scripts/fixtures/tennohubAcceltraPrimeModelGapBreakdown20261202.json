@@ -1,0 +1,119 @@
+{
+  "capturedAt": "2026-12-02",
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "sourceNativeFixture": "scripts/fixtures/underframeAcceltraPrimePairedOptimizerReplay20261202.json",
+  "method": "Tenno-Hub deterministic production stat pass; full-tail audit and half-open [0,5s) optimizer output; target distance set to the native 0m snapshot; not a native model",
+  "target": {
+    "shields": 500000,
+    "externalBuffs": [],
+    "accurateAmmo": true,
+    "faction": "Corpus",
+    "state": "realistic",
+    "overguard": 500000,
+    "selectedArcane": null,
+    "health": 2000000000,
+    "armor": 300,
+    "headshots": false,
+    "externalStatuses": [],
+    "distanceMeters": 0
+  },
+  "capturedAutoBuild": {
+    "model": {
+      "strictWindow": {
+        "damagePerSecond": 468714.766335452,
+        "damage": 2343573.83167726,
+        "directDamage": 621440.1374816599,
+        "statusDamage": 1722133.6941956,
+        "directDamageByPool": {
+          "overguard": 496240.79064622655,
+          "shields": 0,
+          "health": 125199.34683543336
+        },
+        "statusDamageByPool": {
+          "overguard": 3759.2093537733713,
+          "shields": 500000,
+          "health": 1218374.4848418266
+        }
+      },
+      "statPass": {
+        "averageDotDamagePerAttack": 236.0749673076923,
+        "averageDirectDamagePerAttack": 3208.052468770485,
+        "procChanceByType": {
+          "puncture": 0.25,
+          "slash": 0.05769230769230768,
+          "magnetic": 0.6923076923076923
+        },
+        "averageProcsPerAttack": 0.6912,
+        "dotTickDamagePerProcByType": {
+          "slash": 985.6510009765625
+        }
+      },
+      "attacks": 48,
+      "fullTail": {
+        "damagePerSecond": 763484.6054540111,
+        "damage": 3817423.0272700554
+      }
+    },
+    "native": {
+      "objective": "5s Luck Averaged DPS",
+      "damagePerSecond": 524198,
+      "averageRawDamagePerShot": 38792,
+      "averageDotDamagePerShot": 12771
+    }
+  },
+  "tennoHubCandidate": {
+    "model": {
+      "strictWindow": {
+        "damagePerSecond": 514875.9435577034,
+        "damage": 2574379.717788517,
+        "directDamage": 627132.4002653552,
+        "statusDamage": 1947247.3175231619,
+        "directDamageByPool": {
+          "overguard": 497409.2039687805,
+          "shields": 0,
+          "health": 129723.19629657472
+        },
+        "statusDamageByPool": {
+          "overguard": 2590.7960312194723,
+          "shields": 500000.00000000006,
+          "health": 1444656.5214919422
+        }
+      },
+      "statPass": {
+        "averageDotDamagePerAttack": 161.52497763157896,
+        "averageDirectDamagePerAttack": 3516.5190523061087,
+        "procChanceByType": {
+          "puncture": 0.22807017543859648,
+          "slash": 0.05263157894736842,
+          "magnetic": 0.7192982456140351
+        },
+        "averageProcsPerAttack": 0.5184000000000001,
+        "dotTickDamagePerProcByType": {
+          "slash": 985.6510009765625
+        }
+      },
+      "attacks": 48,
+      "fullTail": {
+        "damagePerSecond": 863349.1506184761,
+        "damage": 4316745.75309238
+      }
+    },
+    "native": {
+      "objective": "5s Luck Averaged DPS",
+      "damagePerSecond": 535922,
+      "averageRawDamagePerShot": 40596,
+      "averageDotDamagePerShot": 12121
+    }
+  },
+  "modelDeltas": {
+    "interpretation": "On this one profile the common scorer's strict-window advantage is carried mostly by the status-damage budget, while Underframe's per-shot DoT readout moves down. This identifies shared status/target-pool timing as a discrepancy to investigate; it is not enough to justify a generic formula change.",
+    "nativeDpsPercent": 2.236559,
+    "strictWindowDpsPercent": 9.848458,
+    "strictWindowDirectDamagePercent": 0.915979,
+    "fullTailDpsPercent": 13.080099,
+    "nativeRawPerShotPercent": 4.650443,
+    "nativeDotPerShotPercent": -5.089656,
+    "strictWindowStatusDamagePercent": 13.071786
+  }
+}

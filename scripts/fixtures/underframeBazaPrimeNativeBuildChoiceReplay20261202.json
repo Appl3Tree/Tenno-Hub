@@ -1,0 +1,88 @@
+{
+  "weaponName": "Baza Prime",
+  "attackName": "Normal Attack",
+  "capturedAt": "2026-12-02",
+  "captureContext": "Read-only native build-choice replay on the existing private Underframe Codex-temp Baza Prime scratch page. Target remained Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard; five seconds; zero Galvanized stacks, no headshots, Arcanes, Accurate Ammo, external statuses, or external buffs. The page was restored to its previously recorded Heavy Caliber list after replay; no build was saved.",
+  "underframeFreshAutoBuild": {
+    "mods": [
+      { "name": "Serration", "rank": 10 },
+      { "name": "Primed Cryo Rounds", "rank": 10 },
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Hellfire", "rank": 5 },
+      { "name": "Critical Delay", "rank": 5 },
+      { "name": "Split Chamber", "rank": 5 },
+      { "name": "Vile Acceleration", "rank": 5 },
+      { "name": "Vital Sense", "rank": 5 }
+    ],
+    "nativeCapacityDisplay": "1/60 remaining; Forma Count 2",
+    "visibleMainSlotPolarities": [
+      { "slot": 1, "polarity": "Madurai" },
+      { "slot": 2, "polarity": "Vazarin" },
+      { "slot": 3, "polarity": null },
+      { "slot": 4, "polarity": "Naramon" },
+      { "slot": 5, "polarity": null },
+      { "slot": 6, "polarity": "Madurai" },
+      { "slot": 7, "polarity": null },
+      { "slot": 8, "polarity": "Madurai" }
+    ],
+    "publishedNativePolarities": {
+      "mainSlots": ["Madurai", "Madurai"],
+      "exilus": "Naramon",
+      "sourceUrl": "https://wiki.warframe.com/w/Module:Weapons/data/primary"
+    },
+    "nativeReadout": {
+      "objective": "5s Luck Averaged DPS",
+      "damagePerSecond": 65810,
+      "averageRawDamagePerShot": 2228,
+      "averageDotDamagePerShot": 81
+    },
+    "captureNote": "The mod list and readout match the existing fresh Default Auto Build capture in underframeBazaPrimeAutoBuildRefresh20261201.json. Auto Build Settings were read only and left unchanged."
+  },
+  "tennoHubOptimizerCandidateNativeReplay": {
+    "mods": [
+      { "name": "Serration", "rank": 10 },
+      { "name": "Vital Sense", "rank": 5 },
+      { "name": "Primed Cryo Rounds", "rank": 10 },
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Thermite Rounds", "rank": 3 },
+      { "name": "Critical Delay", "rank": 5 },
+      { "name": "Split Chamber", "rank": 5 },
+      { "name": "Vile Acceleration", "rank": 5 }
+    ],
+    "nativeCapacityDisplay": "4/60 remaining; Forma Count 2",
+    "nativeReadout": {
+      "objective": "5s Luck Averaged DPS",
+      "damagePerSecond": 63427,
+      "averageRawDamagePerShot": 2144,
+      "averageDotDamagePerShot": 81
+    },
+    "tennoHubStrictWindowScore": {
+      "objective": "Deterministic [0,5s) fixed-window damage divided by 5s",
+      "damagePerSecond": 48063.21828409495,
+      "damageInWindow": 240316.09142047475,
+      "capacity": { "used": 60, "limit": 60, "formaCount": 2, "legal": true }
+    }
+  },
+  "localTennoHubScoreOfUnderframeAutoBuildList": {
+    "damagePerSecond": 48559.838315233486,
+    "capacity": { "used": 63, "limit": 60, "formaCount": 2, "legal": false },
+    "minimumLegalPlacementWithinLocalModel": { "used": 59, "limit": 60, "formaCount": 3, "legal": true },
+    "sourceFixture": "scripts/fixtures/tennohubBazaPrimeCurrentUnderframeAutoBuildCapacityCheck20261255.json"
+  },
+  "comparison": {
+    "nativeAutoBuildAdvantagePercentOverTennoHubCandidate": 3.624069902447954,
+    "sharedModDifference": "The lists differ only by Hellfire R5 in the fresh Underframe Auto Build versus Thermite Rounds R3 in the Tenno-Hub candidate.",
+    "interpretation": "One native build-choice comparison favors Underframe's fresh Auto Build by 3.62%. It is not a controlled equal-capacity comparison: both native lists display two Forma, while Tenno-Hub's local capacity calculation considers the Underframe Auto Build list illegal at two Forma. The candidate is legal in Tenno-Hub at 60/60 and displayed 4/60 remaining in Underframe. The capacity/polarity reconciliation and simulator-score differences remain unresolved; this is not broad optimizer superiority or parity evidence."
+  },
+  "scratchRestoration": {
+    "startingListRestored": true,
+    "nativeCapacityDisplay": "0/60; Forma Count 2",
+    "recalculatedReadout": {
+      "objective": "5s Luck Averaged DPS",
+      "damagePerSecond": 65447,
+      "averageRawDamagePerShot": 2214,
+      "averageDotDamagePerShot": 82
+    },
+    "buildSaved": false
+  }
+}

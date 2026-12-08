@@ -384,12 +384,12 @@ const GOAL_OPTIONS: { key: OptimizeGoal; label: string; desc: string }[] = [
     {
         key: "burst",
         label: "Burst DPS",
-        desc: "Ranks builds by immediate damage output for the selected attack and target assumptions.",
+        desc: "Useful for short attack windows and targets that may die before reloads or prolonged status pressure matter (often lower-durability enemies). Measures fresh-magazine output without reload downtime. This is a rule of thumb, not a level or armor cutoff; status damage is estimated rather than simulated as a timed opening sequence. For damage resolved in the first five seconds, use 5s Avg DPS.",
     },
     {
         key: "scaling",
         label: "Sustained DPS",
-        desc: "Ranks builds by damage across repeated attacks and reload cycles for the selected target assumptions.",
+        desc: "Useful for longer fights against durable targets that survive repeated attacks and reloads, giving damage ramps and DoT more time to contribute. Includes reload downtime and a steady-state status estimate, not a finite proc/tick timeline. This often helps status-heavy builds, but target defenses and attack cadence can change the winner; use Expected TTK for a specific target.",
     },
     {
         key: "timeToKill",
@@ -399,7 +399,7 @@ const GOAL_OPTIONS: { key: OptimizeGoal; label: string; desc: string }[] = [
     {
         key: "windowDps",
         label: "5s Avg DPS",
-        desc: "Ranks a single target by applied damage in the first five seconds divided by five. Overkill, damage after defeat, and events exactly at 5s are excluded; outcomes use deterministic mean-field estimates, not Underframe's seeded sample mean.",
+        desc: "Ranks a single target by damage events resolved during the first five seconds, divided by five. Status and attached-damage events at or after 5s are excluded, overkill is clipped, and results use deterministic mean-field estimates rather than Underframe's seeded sample mean.",
     },
     {
         key: "meleeDps",

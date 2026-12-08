@@ -1,0 +1,87 @@
+{
+  "weaponName": "Acceltra Prime",
+  "attackName": "Rocket Explosion",
+  "capturedAt": "2026-12-02",
+  "captureContext": "Paired native Underframe replay in a duplicate temporary scratch page. The original saved comparison page and its prior builds were left untouched. Candidate was stable across two Luck Averaged recalculations; the captured Auto Build list was recalculated as the same-page control.",
+  "sharedSetup": {
+    "targetMode": "Single Target",
+    "faction": "Corpus",
+    "health": 2000000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300,
+    "distanceToExplosionTargetMeters": 0,
+    "simulationSeconds": 5,
+    "accurateAmmo": true,
+    "headshots": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "arcanesEnabled": true,
+    "selectedArcane": null,
+    "builtInVigilanteSetBonus": "5% from the equipped Vigilante Armaments set mod"
+  },
+  "underframeCapturedAutoBuild": {
+    "mods": [
+      { "name": "Vigilante Armaments", "rank": 5 },
+      { "name": "Serration", "rank": 10 },
+      { "name": "Primed Cryo Rounds", "rank": 10 },
+      { "name": "High Voltage", "rank": 3 },
+      { "name": "Point Strike", "rank": 5 },
+      { "name": "Rifle Elementalist", "rank": 5 },
+      { "name": "Primed Bane of Corpus", "rank": 10 },
+      { "name": "Hammer Shot", "rank": 3 }
+    ],
+    "formaCount": 3,
+    "nativeCapacityDisplay": "1/60 remaining",
+    "nativeReadout": {
+      "objective": "5s Luck Averaged DPS",
+      "damagePerSecond": 524198,
+      "averageRawDamagePerShot": 38792,
+      "averageDotDamagePerShot": 12771
+    }
+  },
+  "tennoHubOptimizerCandidate": {
+    "mods": [
+      { "name": "Vigilante Armaments", "rank": 5 },
+      { "name": "Serration", "rank": 10 },
+      { "name": "Primed Cryo Rounds", "rank": 10 },
+      { "name": "Stormbringer", "rank": 5 },
+      { "name": "Point Strike", "rank": 5 },
+      { "name": "Rifle Elementalist", "rank": 5 },
+      { "name": "Primed Bane of Corpus", "rank": 10 },
+      { "name": "Hammer Shot", "rank": 3 }
+    ],
+    "formaCount": 3,
+    "nativeCapacityDisplay": "4/60 remaining",
+    "nativeReadout": {
+      "objective": "5s Luck Averaged DPS",
+      "damagePerSecond": 535922,
+      "averageRawDamagePerShot": 40596,
+      "averageDotDamagePerShot": 12121
+    },
+    "tennoHubStrictWindowScore": {
+      "objective": "Deterministic [0,5s) fixed-window damage divided by 5s",
+      "damagePerSecond": 514875.9435577034,
+      "sourceFixture": "scripts/fixtures/tennohubAcceltraPrimeCurrentStrictCorpusOptimizerReplay20261202.json"
+    }
+  },
+  "comparison": {
+    "nativeDpsDifference": 11724,
+    "nativeAdvantagePercentOverCapturedAutoBuild": 2.236559,
+    "sharedTennoHubModelAdvantagePercentOverCapturedAutoBuild": 9.85,
+    "interpretation": "One matched weapon/attack/objective replay favors the current Tenno-Hub candidate under Underframe's Luck Averaged evaluator by 2.24%. Both lists use three Forma and are capacity-legal; displayed remaining capacity is 1/60 for the captured list and 4/60 for the candidate. Tenno-Hub's own deterministic model estimates a larger 9.85% difference for the same lists, so the score magnitude remains model-dependent. This does not establish broad optimizer superiority, native simulator parity, or live-game accuracy."
+  },
+  "historicalReadoutDiscrepancy": {
+    "priorCapturedAutoBuildLuckAveragedDps": 527796,
+    "currentSamePageControlLuckAveragedDps": 524198,
+    "note": "Use the fresh same-page control for this paired comparison. The earlier readout differed; Underframe was recalculated after applying the candidate, but the source of the run-to-run difference is not isolated."
+  },
+  "scratchPage": {
+    "name": "Codex temporary strict-window comparison (Copy)",
+    "url": "https://underframe.onrender.com/Codex-temporary-strict-window-comparison-Copy",
+    "leftOnCandidate": true,
+    "shared": false,
+    "buildSaved": false,
+    "originalSavedComparisonPageModified": false
+  }
+}

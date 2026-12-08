@@ -1,0 +1,51 @@
+{
+  "weaponName": "Braton Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Fresh Underframe Auto Build captured in the in-app browser on 2026-11-29 from an isolated duplicate. Auto Build used the 5s Luck Averaged objective with its default 28-core, 3x sample, final refinement, elemental candidates, Cost Control, and 3 Forma settings. The Arcane slot, Accurate Ammo, and headshots were off. The saved target was Grineer with 2,000,000 Health, 3,000 Armor, no Shields, and no Overguard. Auto Build reported 113,089 Best DPS; after Auto Polarize the build showed 0/60 capacity and 3 Forma. A fresh Luck Averaged calculation then showed 112,085 DPS, 5,389 raw and 723 DoT average damage per shot, with Galvanized Chamber at 5/5 and Galvanized Aptitude at 2/2. The two DPS numbers are separate Underframe outputs and are not assumed identical.",
+  "underframeObservedCapacityAfterAutoPolarize": "0/60; 3 Forma",
+  "underframeAutoBuildSliderState": {
+    "cpuCores": 28,
+    "simulationSeconds": 5,
+    "sampleSizeMultiplier": 3,
+    "finalRefinement": 1,
+    "luckAveraged": 1,
+    "elementalCandidates": 1,
+    "costControl": 1,
+    "maximumForma": 3,
+    "arcaneEnabled": 0,
+    "accurateAmmo": 0,
+    "headshots": 0
+  },
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000,
+    "armor": 3000,
+    "shields": 0,
+    "overguard": 0
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-11-29",
+    "objective": "5s Luck Averaged",
+    "autoBuildReportedBestDps": 113089,
+    "recalculatedLuckAveragedDps": 112085,
+    "averageRawDamagePerShot": 5389,
+    "averageDotDamagePerShot": 723,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "conditionals": {
+      "Galvanized Chamber": "5/5",
+      "Galvanized Aptitude": "2/2"
+    },
+    "externalStatuses": []
+  },
+  "underframeMods": [
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Hellfire", "rank": 5 },
+    { "name": "Galvanized Aptitude", "rank": 10 },
+    { "name": "Galvanized Chamber", "rank": 10 },
+    { "name": "Vile Acceleration", "rank": 5 },
+    { "name": "Vital Sense", "rank": 5 }
+  ]
+}

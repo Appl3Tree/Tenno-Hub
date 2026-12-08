@@ -1,0 +1,59 @@
+{
+  "weaponName": "Baza Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Tenno-Hub-selected Baza Prime build replayed in Underframe on 2026-12-01 after a fresh Default Auto Build comparison. Target was Grineer / 2,000,000,000 Health / 3,000 Armor / no Shields or Overguard, five seconds, zero Galvanized stacks, no headshots, Arcanes, Accurate Ammo, external statuses, or external buffs.",
+  "underframeObservedCapacityAfterAutoPolarize": "0/60; 2 Forma after Reset Polarities + Auto Polarize",
+  "tennoHubLocalCapacityAudit": {
+    "twoFormaMaximum": {
+      "used": 64,
+      "limit": 60,
+      "legal": false,
+      "formaCount": 2
+    },
+    "minimumLegalPlacement": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "reconciliation": "Underframe reported two Forma, but the local exact rank-and-polarity capacity model requires three for this list. WFCD raw item data and the local catalog list two built-in Madurai main-slot polarities and a separate Naramon Exilus polarity; this supports the local base-polarity input but does not explain Underframe's capacity count/display. Do not treat this as verified equal-spend evidence."
+  },
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "objective": "5s Luck Averaged",
+    "dps": 65447,
+    "averageRawDamagePerShot": 2214,
+    "averageDotDamagePerShot": 82,
+    "repeatReadoutDps": 65447,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "externalStatuses": [],
+    "conditionals": {
+      "Galvanized Chamber": "0/5",
+      "Galvanized Aptitude": "0/2"
+    }
+  },
+  "underframeMods": [
+    { "name": "Heavy Caliber", "rank": 10 },
+    { "name": "Vital Sense", "rank": 5 },
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Hellfire", "rank": 5 },
+    { "name": "Critical Delay", "rank": 5 },
+    { "name": "Split Chamber", "rank": 5 },
+    { "name": "Vile Acceleration", "rank": 5 }
+  ],
+  "buildShared": false,
+  "replayLimitations": [
+    "Resetting the inherited polarity layout before Auto Polarize reduced Underframe's displayed count from 3 Forma to 2, matching its fresh Default Auto Build list. Tenno-Hub's local capacity audit still finds this list illegal at two Forma (64/60) and legal at three (60/60), so equal-spend legality remains unresolved.",
+    "This is one Underframe native score comparison. Underframe's event schedule is not reproduced by the local finite-window scorer, and this does not establish broad optimizer superiority or live-game accuracy."
+  ]
+}

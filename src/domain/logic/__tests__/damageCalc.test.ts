@@ -8,6 +8,7 @@ import { avgHitDamageMultiplier, calculateAvengingTruthStoredDamage, calculateBu
 import { STATUS_DAMAGE_TYPES, STATUS_EFFECT_RULES, gasCloudRadiusFromStacks } from "../damageRuleset";
 import { simulateExpectedWeaponEncounter } from "../targetDamage";
 import { calculateEnergyChannelNextHitBonusDamage, normalizeEnergyChannelEnergySpent } from "../damageCalc";
+import { getHitDamageMultiplierOutcomes } from "../damageCalc";
 
 function makeWeapon(damage: Partial<WeaponEntry["damage"]>): WeaponEntry {
     const damageByType = {
@@ -230,6 +231,30 @@ describe("EFV-5 Buckshot experimental pellet coverage estimate", () => {
         expect(stats.pelletHitEstimate?.pelletsFired).toBe(22);
         expect(stats.multishot).toBeCloseTo(moddedHits, 10);
         expect(stats.damageWeightedMultishot).toBeCloseTo(moddedHits + (moddedHits - baseHits) * 0.5, 10);
+    });
+});
+
+describe("shared accuracy-effect score boundary", () => {
+    const limitation = "Effect: Accuracy changes shot spread and can change projectile hit probability. The shared scorer has no sourced spread/target-overlap model for this attack, so the Accuracy component is not included in the damage score and Auto Optimize skips the whole mod to avoid ranking it without that trade-off. Wiki: https://wiki.warframe.com/w/Accuracy";
+
+    it("discloses static and conditional accuracy effects as unscored", () => {
+        expect(getUnmodeledScoringEffectLines({
+            ...emptyEffect(),
+            accuracyBonus: -0.55,
+        })).toEqual([limitation]);
+
+        expect(getUnmodeledScoringEffectLines({
+            ...emptyEffect(),
+            conditionalEffects: [{
+                trigger: "whileAiming",
+                durationSeconds: 1,
+                requiresAiming: true,
+                maxStacks: 1,
+                stats: { accuracyBonus: 0.2 },
+            }],
+        })).toEqual([limitation.replace("Effect:", "Conditional effect 1:")]);
+
+        expect(getUnmodeledScoringEffectLines(emptyEffect())).toEqual([]);
     });
 });
 
@@ -3755,12 +3780,13 @@ describe("damage calculation status eligibility", () => {
 
     it("preserves custom Riven element order when combining elements", () => {
         const weapon = makeWeapon({ impact: 100 });
+        const primaryElementOrder: NonNullable<ModEffect["primaryElementOrder"]> = ["toxin", "cold", "heat"];
         const effect: ModEffect = {
             ...emptyEffect(),
             heatBonus: 1,
             coldBonus: 1,
             toxinBonus: 1,
-            primaryElementOrder: ["toxin", "cold", "heat"],
+            primaryElementOrder,
         };
 
         const result = calculateBuild(weapon, [effect]).modded.damageBreakdown;
@@ -3769,6 +3795,12 @@ describe("damage calculation status eligibility", () => {
         expect(result.heat).toBeCloseTo(100, 12);
         expect(result.blast).toBe(0);
         expect(result.toxin).toBe(0);
+
+        primaryElementOrder.splice(0, primaryElementOrder.length, "heat", "cold", "toxin");
+        const updated = calculateBuild(weapon, [effect]).modded.damageBreakdown;
+        expect(updated.blast).toBeCloseTo(200, 12);
+        expect(updated.toxin).toBeCloseTo(100, 12);
+        expect(updated.viral).toBe(0);
     });
 
     it("anchors innate elemental damage to the first matching mod slot", () => {
@@ -3902,6 +3934,61 @@ describe("damage calculation status eligibility", () => {
         expect(result.radiation).toBeGreaterThan(0);
         expect(result.blast).toBe(0);
         expect(result.corrosive).toBe(0);
+    });
+
+    it("preserves the shared mean hit multiplier across discrete critical and hit-location outcomes", () => {
+        const cases = [
+            {
+                critChance: 0.12,
+                critMultiplier: 2.2,
+                procs: [{ chance: 0.35, damageBonus: 0.4 }, { chance: 0.2, damageBonus: 0.6 }],
+                hitLocation: undefined,
+                enhancement: 0,
+            },
+            {
+                critChance: 1.5,
+                critMultiplier: 2,
+                procs: [],
+                hitLocation: undefined,
+                enhancement: 0.3,
+            },
+            {
+                critChance: 0.5,
+                critMultiplier: 2,
+                procs: [],
+                hitLocation: {
+                    headshotRate: 0.65,
+                    headshotMultiplier: 3,
+                    criticalHeadshotMultiplier: 2,
+                    bodyshotDamageBonus: -0.2,
+                    headIsWeakPoint: true,
+                    weakPointDamageBonus: 0.1,
+                    weakPointCritChanceBonus: 0.15,
+                    headshotCritChanceMultiplier: 1.6,
+                    headshotCritChanceMultiplierActiveShotShare: 0.4,
+                },
+                enhancement: 0.2,
+            },
+        ] as const;
+
+        for (const scenario of cases) {
+            const outcomes = getHitDamageMultiplierOutcomes(
+                scenario.critChance,
+                scenario.critMultiplier,
+                scenario.procs,
+                scenario.hitLocation,
+                scenario.enhancement,
+            );
+            const weightedMean = outcomes.reduce((sum, outcome) => sum + outcome.multiplier * outcome.probability, 0);
+            expect(weightedMean).toBeCloseTo(avgHitDamageMultiplier(
+                scenario.critChance,
+                scenario.critMultiplier,
+                scenario.procs,
+                scenario.hitLocation,
+                scenario.enhancement,
+            ), 10);
+            expect(outcomes.reduce((sum, outcome) => sum + outcome.probability, 0)).toBeCloseTo(1, 12);
+        }
     });
 
     it("applies Wiki headshot, critical-headshot, bodyshot, and inherited DoT modifiers", () => {

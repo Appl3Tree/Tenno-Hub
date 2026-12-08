@@ -1,0 +1,323 @@
+{
+  "weaponName": "Lex Prime",
+  "attackName": "Normal Attack",
+  "capturedAt": "2026-12-03",
+  "captureContext": "Underframe Default Auto Build was run from an empty mod grid in a temporary page. Its selected build and the Tenno-Hub Expected TTK candidate were each replayed with the same Underframe 60-second Luck Averaged TTK readout. A later 5-second Luck Averaged comparison replayed the Underframe list and Tenno-Hub fixed-window candidate. A separate temporary page, Codex temporary Lex pool sensitivity 20261203, was used for the four-condition native target-pool sweep. That page remains listed in Underframe Home with the Auto Build control loaded because its Delete confirmation said the action could not be undone and was canceled. No build was exported or shared.",
+  "target": {
+    "mode": "Single Target",
+    "faction": "Corpus",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "sharedSetup": {
+    "nativeTtkSimulationSeconds": 60,
+    "underframeAutoBuildSettings": {
+      "simulationSeconds": 5,
+      "luckAveraged": true,
+      "finalRefinement": true,
+      "validPermutations": 165
+    },
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "externalStatuses": [],
+    "externalBuffs": [],
+    "conditionals": {
+      "Galvanized Diffusion": "4/4",
+      "Galvanized Shot": "3/3"
+    }
+  },
+  "underframeAutoBuild": {
+    "searchObjective": "Default Auto Build; no TTK objective selector was available",
+    "startingGrid": "empty",
+    "build": [
+      { "slot": 1, "name": "Primed Heated Charge", "rank": 10 },
+      { "slot": 2, "name": "Primed Target Cracker", "rank": 10 },
+      { "slot": 3, "name": "Primed Pistol Gambit", "rank": 10 },
+      { "slot": 4, "name": "Galvanized Diffusion", "rank": 10 },
+      { "slot": 5, "name": "Magnetic Might", "rank": 3 },
+      { "slot": 6, "name": "Galvanized Shot", "rank": 10 },
+      { "slot": 7, "name": "Anemic Agility", "rank": 5 },
+      { "slot": 8, "name": "Lethal Torrent", "rank": 5 }
+    ],
+    "legality": {
+      "formaCount": 4,
+      "underframeCapacityRemaining": "4/60"
+    },
+    "nativeReadout": {
+      "evaluator": "60-second Luck Averaged TTK",
+      "averageTtkSeconds": 6.01,
+      "damagePerSecond": 502893,
+      "averageRawDamagePerShot": 79512,
+      "averageDotDamagePerShot": 14538
+    }
+  },
+  "tennoHubExpectedTtkCandidate": {
+    "searchObjective": "Expected TTK",
+    "build": [
+      { "slot": 1, "name": "Lethal Torrent", "rank": 5 },
+      { "slot": 2, "name": "Frostbite", "rank": 3 },
+      { "slot": 3, "name": "Primed Convulsion", "rank": 10 },
+      { "slot": 4, "name": "Pistol Elementalist", "rank": 5 },
+      { "slot": 5, "name": "Anemic Agility", "rank": 5 },
+      { "slot": 6, "name": "Galvanized Diffusion", "rank": 10 },
+      { "slot": 7, "name": "Galvanized Shot", "rank": 10 },
+      { "slot": 8, "name": "Primed Expel Corpus", "rank": 10 }
+    ],
+    "legality": {
+      "formaLimit": 4,
+      "formaUsed": 4,
+      "capacity": "60/60"
+    },
+    "localAudit": {
+      "command": "node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Lex Prime' --attack='Normal Attack' --faction=Corpus --state=fullyStacked --health=2000000 --shields=500000 --overguard=500000 --armor=300 --forma=4 --slots=8",
+      "expectedTtkSeconds": 3.153846,
+      "expectedDps": 951219.5,
+      "legalOneModNeighbors": 323,
+      "improvingOneModNeighbors": 0,
+      "optimizerElapsedMilliseconds": 14310.8
+    },
+    "underframeNativeReadout": {
+      "evaluator": "60-second Luck Averaged TTK",
+      "averageTtkSeconds": 5.56,
+      "damagePerSecond": 540038,
+      "averageRawDamagePerShot": 54797,
+      "averageDotDamagePerShot": 48157
+    }
+  },
+  "tennoHubFixedWindowCandidate": {
+    "searchObjective": "Deterministic fixed-window DPS over [0,5s)",
+    "build": [
+      { "slot": 1, "name": "Galvanized Diffusion", "rank": 10 },
+      { "slot": 2, "name": "Primed Convulsion", "rank": 10 },
+      { "slot": 3, "name": "Ice Storm", "rank": 3 },
+      { "slot": 4, "name": "Primed Expel Corpus", "rank": 10 },
+      { "slot": 5, "name": "Magnetic Might", "rank": 3 },
+      { "slot": 6, "name": "Lethal Torrent", "rank": 5 },
+      { "slot": 7, "name": "Galvanized Shot", "rank": 10 },
+      { "slot": 8, "name": "Pistol Elementalist", "rank": 5 }
+    ],
+    "legality": {
+      "formaLimit": 4,
+      "formaUsed": 4,
+      "capacity": "59/60"
+    },
+    "localAudit": {
+      "command": "node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Lex Prime' --attack='Normal Attack' --faction=Corpus --state=fullyStacked --health=2000000 --shields=500000 --overguard=500000 --armor=300 --forma=4 --slots=8",
+      "windowSeconds": 5,
+      "windowConvention": "half-open [0,5s); status tails after 5s are excluded",
+      "damageInWindow": 3000000,
+      "dps": 600000,
+      "predictedTtkSeconds": 4.802885,
+      "optimizerCandidates": 1108,
+      "combatLogAttackCount": 12
+    },
+    "underframeNativeReadout": {
+      "evaluator": "5-second Luck Averaged DPS",
+      "damagePerSecond": 439334,
+      "averageRawDamagePerShot": 74623,
+      "averageDotDamagePerShot": 55023,
+      "ttk": "not reported by the 5-second readout"
+    },
+    "underframeNativeTtkReadout": {
+      "evaluator": "60-second Luck Averaged TTK",
+      "averageTtkSeconds": 6.41,
+      "damagePerSecond": 471092,
+      "averageRawDamagePerShot": 69161,
+      "averageDotDamagePerShot": 68113
+    }
+  },
+  "underframeAutoBuildFixedWindowControl": {
+    "localEvaluator": "Tenno-Hub production strict-window scorer, same [0,5s) target and full-stack setup; hard stop at 5s",
+    "damageInWindow": 1293676.4618,
+    "dps": 258735.2924,
+    "targetKilledWithinWindow": false
+  },
+  "fixedWindowComparison": {
+    "underframeNativeAutoBuildDps": 516728,
+    "underframeNativeTennoHubCandidateDps": 439334,
+    "underframeCandidateChangePercent": -14.98,
+    "tennoHubLocalAutoBuildDps": 258735.2924,
+    "tennoHubLocalCandidateDps": 600000,
+    "tennoHubLocalCandidateChangePercent": 131.9,
+    "interpretation": "Tenno-Hub's production strict-window scorer favors the candidate by 131.9%, while Underframe's five-second Luck Averaged readout favors its Auto Build by 15.0%. Underframe's 60-second TTK readout also favors the Auto Build (6.01s vs 6.41s). This is a shared scoring/search-model mismatch; it does not identify a formula defect or prove which evaluator matches live gameplay."
+  },
+  "localTargetPoolAblation": {
+    "method": "debugEvaluateFixedWindowDps with includeStrictWindowBreakdown=true; compare strict [0,5s) breakdowns, not full-tail diagnostic rates",
+    "targetBase": {
+      "faction": "Corpus",
+      "health": 2000000,
+      "armor": 300,
+      "fullStacks": true,
+      "otherConditionals": "off"
+    },
+    "rows": [
+      {
+        "pools": "0 Shields / 0 Overguard",
+        "underframeAutoBuildStrictDps": 106586.0212,
+        "tennoHubCandidateStrictDps": 63596.3905,
+        "candidateChangePercent": -40.33,
+        "candidateModeledTtkSeconds": null
+      },
+      {
+        "pools": "500k Shields / 0 Overguard",
+        "underframeAutoBuildStrictDps": 197819.9079,
+        "tennoHubCandidateStrictDps": 392107.7316,
+        "candidateChangePercent": 98.21,
+        "candidateModeledTtkSeconds": 6.802885
+      },
+      {
+        "pools": "0 Shields / 500k Overguard",
+        "underframeAutoBuildStrictDps": 197819.9079,
+        "tennoHubCandidateStrictDps": 392107.7316,
+        "candidateChangePercent": 98.21,
+        "candidateModeledTtkSeconds": 6.802885
+      },
+      {
+        "pools": "500k Shields / 500k Overguard",
+        "underframeAutoBuildStrictDps": 258735.2924,
+        "tennoHubCandidateStrictDps": 600000,
+        "candidateChangePercent": 131.9,
+        "candidateModeledTtkSeconds": 4.802885
+      }
+    ],
+    "interpretation": "The candidate loses on the no-pool control but leads locally when Shields or Overguard are present. This local sensitivity does not establish that Magnetic break events cause the native ranking gap."
+  },
+  "underframeNativeTargetPoolAblation": {
+    "evaluator": "Underframe 5-second Luck Averaged DPS",
+    "sharedSetup": {
+      "faction": "Corpus",
+      "health": 2000000,
+      "armor": 300,
+      "galvanizedDiffusion": "4/4",
+      "galvanizedShot": "3/3",
+      "accurateAmmo": false,
+      "headshots": false,
+      "arcanes": false,
+      "externalStatuses": [],
+      "externalBuffs": [],
+      "formaCeiling": 4,
+      "underframeAutoBuildFormaUsed": 4,
+      "tennoHubCandidateFormaUsed": 3
+    },
+    "rows": [
+      {
+        "pools": "0 Shields / 0 Overguard",
+        "underframeAutoBuild": { "dps": 333797, "averageRawDamagePerShot": 52374, "averageDotDamagePerShot": 9642 },
+        "tennoHubCandidate": { "dps": 92046, "averageRawDamagePerShot": 26961, "averageDotDamagePerShot": 201 },
+        "candidateChangePercent": -72.42
+      },
+      {
+        "pools": "500k Shields / 0 Overguard",
+        "underframeAutoBuild": { "dps": 447228, "averageRawDamagePerShot": 71639, "averageDotDamagePerShot": 11431 },
+        "tennoHubCandidate": { "dps": 276032, "averageRawDamagePerShot": 55697, "averageDotDamagePerShot": 25760 },
+        "candidateChangePercent": -38.28
+      },
+      {
+        "pools": "0 Shields / 500k Overguard",
+        "underframeAutoBuild": { "dps": 448512, "averageRawDamagePerShot": 71206, "averageDotDamagePerShot": 12093 },
+        "tennoHubCandidate": { "dps": 300130, "averageRawDamagePerShot": 55699, "averageDotDamagePerShot": 32869 },
+        "candidateChangePercent": -33.08
+      },
+      {
+        "pools": "500k Shields / 500k Overguard",
+        "underframeAutoBuild": { "dps": 513754, "averageRawDamagePerShot": 82398, "averageDotDamagePerShot": 13051 },
+        "tennoHubCandidate": { "dps": 436805, "averageRawDamagePerShot": 74994, "averageDotDamagePerShot": 53906 },
+        "candidateChangePercent": -14.98
+      }
+    ],
+    "interpretation": "Underframe ranks its Auto Build above the candidate in all four conditions, while Tenno-Hub's deterministic strict-window scorer gives the candidate a large advantage when pools are present. This is a shared scoring-model discrepancy; it does not isolate a formula defect or establish which evaluator matches live gameplay."
+  },
+  "currentDiscretePoolScorerReplay": {
+    "capturedAt": "2026-12-03",
+    "method": "Current-source compareUnderframeFixedWindowDps.ts replay with diagnostic hard-window breakdown and optimizer skipped; deterministic strict [0,5s) damage scoring.",
+    "target": { "faction": "Corpus", "health": 2000000, "shields": 500000, "overguard": 500000, "armor": 300 },
+    "conditionalState": "fullyStacked",
+    "nativeFiveSecondLuckAveragedDps": { "underframeAutoBuild": 516728, "tennoHubFixedWindowCandidate": 439334 },
+    "underframeAutoBuildLocalStrictWindow": {
+      "damageInWindow": 1289486.6944,
+      "damagePerSecond": 257897.3389,
+      "directDamageByPool": { "overguard": 490568.5513, "shields": 422875.1828, "health": 283729.3469 },
+      "statusDamageByPool": { "overguard": 9431.4487, "shields": 77124.8172, "health": 5757.3476 }
+    },
+    "tennoHubCandidateLocalStrictWindow": {
+      "damageInWindow": 2252396.6565,
+      "damagePerSecond": 450479.3313,
+      "directDamageByPool": { "overguard": 499811.2807, "shields": 6400.9146, "health": 174736.2695 },
+      "statusDamageByPool": { "overguard": 188.7193, "shields": 493599.0854, "health": 1077660.3870 }
+    },
+    "localCandidateDeltaPercent": 74.67,
+    "underframeCandidateDeltaPercent": -14.98,
+    "poolSensitivityRows": [
+      { "pools": "0 Shields / 0 Overguard", "underframeAutoBuildLocalStrictDps": 106586.0, "underframeAutoBuildNativeDps": 333797, "tennoHubCandidateLocalStrictDps": 63596.4, "tennoHubCandidateNativeDps": 92046 },
+      { "pools": "500k Shields / 0 Overguard", "underframeAutoBuildLocalStrictDps": 197950.4, "underframeAutoBuildNativeDps": 447228, "tennoHubCandidateLocalStrictDps": 389659.9, "tennoHubCandidateNativeDps": 276032 },
+      { "pools": "0 Shields / 500k Overguard", "underframeAutoBuildLocalStrictDps": 197950.4, "underframeAutoBuildNativeDps": 448512, "tennoHubCandidateLocalStrictDps": 389659.9, "tennoHubCandidateNativeDps": 300130 },
+      { "pools": "500k Shields / 500k Overguard", "underframeAutoBuildLocalStrictDps": 257897.3, "underframeAutoBuildNativeDps": 513754, "tennoHubCandidateLocalStrictDps": 450479.3, "tennoHubCandidateNativeDps": 436805 }
+    ],
+    "interpretation": "The bounded discrete pool update reduces the candidate's previous strict-window result from 600000 to 450479 DPS, narrowing but not removing the native/local ranking reversal. The 600000 full-tail rate is not a strict [0,5s) score. Local candidate score is about 2.5% above its native readout; local Auto Build score is about 50.1% below its native readout.",
+    "capacityCaveat": "Damage-only replay of all captured mods. The reused diagnostic slot helper is capped at three Forma and reported both captured four-Forma lists illegal; this is not a capacity audit."
+  },
+  "localElectricityImmunitySensitivity": {
+    "method": "Repeat the strict [0,5s) target-pool ablation with statusImmuneTypes=[electricity]; this suppresses Electricity status effects, not direct damage types.",
+    "rows": [
+      {
+        "pools": "0 Shields / 0 Overguard",
+        "underframeAutoBuildStrictDps": 106586.0212,
+        "underframeAutoBuildElectricityImmuneStrictDps": 106586.0212,
+        "tennoHubCandidateStrictDps": 63596.3905,
+        "tennoHubCandidateElectricityImmuneStrictDps": 63596.3905
+      },
+      {
+        "pools": "500k Shields / 0 Overguard",
+        "underframeAutoBuildStrictDps": 197819.9079,
+        "underframeAutoBuildElectricityImmuneStrictDps": 180014.2048,
+        "tennoHubCandidateStrictDps": 392107.7316,
+        "tennoHubCandidateElectricityImmuneStrictDps": 136705.0793
+      },
+      {
+        "pools": "0 Shields / 500k Overguard",
+        "underframeAutoBuildStrictDps": 197819.9079,
+        "underframeAutoBuildElectricityImmuneStrictDps": 180014.2048,
+        "tennoHubCandidateStrictDps": 392107.7316,
+        "tennoHubCandidateElectricityImmuneStrictDps": 136705.0793
+      },
+      {
+        "pools": "500k Shields / 500k Overguard",
+        "underframeAutoBuildStrictDps": 258735.2924,
+        "underframeAutoBuildElectricityImmuneStrictDps": 246753.2886,
+        "tennoHubCandidateStrictDps": 600000,
+        "tennoHubCandidateElectricityImmuneStrictDps": 214537.0646,
+        "candidateChangeAgainstAutoBuildWithImmunityPercent": -13.06
+      }
+    ],
+    "interpretation": "The current local scorer's candidate drops by 64.2% in the mixed-pool profile when Electricity statuses are suppressed; the Auto Build control drops by 4.6%. This localizes most of the local ranking advantage to Electricity status events around active defense pools, consistent with the forced proc documented in Update 36. It does not establish whether damage amount, timing, stacking, or pool routing matches the game or Underframe."
+  },
+  "statusPoolSensitivityDiagnostic": {
+    "candidate": "Tenno-Hub Expected TTK candidate, not the fixed-window candidate",
+    "diagnostic": "Replacing the mixed-pool Corpus target with an Electricity-immune target changed local Expected TTK from 3.153846s to 33.656249s (89,136.49 expected DPS; 92 attacks). This indicates strong sensitivity to Magnetic break events in the current scorer, but does not establish this as the cause of the five-second ranking reversal or show that Underframe omits the interaction.",
+    "mixedPoolTrace": {
+      "directDamage": 560000,
+      "statusDamage": 2440000
+    }
+  },
+  "comparison": {
+    "nativeTtkDifferenceSeconds": 0.45,
+    "nativeTtkImprovementPercentAgainstUnderframeAutoBuild": 7.5,
+    "selectionObjectivesMatched": false,
+    "notes": [
+      "Underframe searched with its Default Auto Build settings; Tenno-Hub selected for Expected TTK. Both lists were scored with the same Underframe native TTK readout, so this is a single-profile build-choice comparison across different search objectives.",
+      "Tenno-Hub's 3.153846s Expected TTK prediction differs materially from the same candidate's 5.56s Underframe native result. This is an unresolved scorer calibration gap.",
+      "The fixed-window candidate returned 6.41s / 471,092 DPS in Underframe's 60-second Luck Averaged TTK readout, versus 6.01s / 502,893 for Underframe Auto Build; the five-second and TTK native comparisons both favor Auto Build.",
+      "One Lex Prime target profile does not establish broad Underframe superiority, objective parity, global optimality, or live-game accuracy."
+    ]
+  },
+  "limits": [
+    "Underframe Auto Build's default objective is not TTK, and its visible settings did not expose a TTK optimizer selector.",
+    "The native readout uses Luck Averaging; Tenno-Hub's Expected TTK model is a different scoring implementation.",
+    "Underframe's five-second Luck Averaged DPS and 60-second Luck Averaged TTK are separate stochastic readouts; the four-pool local ablation is deterministic and uses Tenno-Hub's strict [0,5s) scorer.",
+    "The deterministic [0,5s) scorer and Underframe Luck Averaged DPS may differ in status timing and randomness, despite both using a five-second setting.",
+    "No user build was overwritten or exported. The temporary Codex page remains listed in Underframe Home with the Auto Build control loaded because its Delete confirmation said the action could not be undone and was dismissed. Visual testing used only the ChatGPT in-app browser."
+  ]
+}

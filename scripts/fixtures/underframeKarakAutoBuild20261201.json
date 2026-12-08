@@ -1,0 +1,113 @@
+{
+  "weaponName": "Karak",
+  "attackName": "Normal Attack",
+  "captureContext": "Underframe private scratch Codex Karak Shared Math Comparison; Auto Build followed by Auto Polarize. Target: Grineer, 2.1B Health, 2,700 Armor, no Shields or Overguard. Five-second Luck Averaged objective.",
+  "underframeObservedCapacityAfterAutoPolarize": "1/60; 3 Forma",
+  "underframeMods": [
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Galvanized Chamber", "rank": 10 },
+    { "name": "Speed Trigger", "rank": 5 },
+    { "name": "Galvanized Aptitude", "rank": 10 },
+    { "name": "Primed Bane of Grineer", "rank": 10 },
+    { "name": "Radiated Reload", "rank": 3 }
+  ],
+  "underframeAutoBuildSliderState": {
+    "Galvanized Chamber": 5,
+    "Galvanized Aptitude": 2,
+    "Primary Overcharge": 350
+  },
+  "underframeAutoBuildDisposition": "Auto Build used a five-second simulation, Luck Averaged enabled, final refinement enabled with 200 samples, sample-size multiplier 3, elemental candidates enabled, cost control enabled, and maximum three Forma. After Auto Polarize, the build was at 1/60 capacity with three Forma. The initial native readout was captured while the Primary Overcharge slider showed 350/350. A later attempt to zero that slider and rerun Auto Build did not recheck its post-run value, so it is not a valid zero control. After a later Unequip All and manual re-entry of the same eight mods, the Primary Overcharge control was absent and the native readout was 59,905 DPS; because the original Arcane/conditional source was not captured before reset, that readout is diagnostic only and does not establish a matched Primary Overcharge=0 replay.",
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2100000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 2700,
+    "headshots": false
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "firingMode": "Normal Attack",
+    "simulationTimeSeconds": 5,
+    "accurateAmmo": true,
+    "arcanesEnabled": true,
+    "conditionals": {
+      "Galvanized Chamber": "5/5",
+      "Galvanized Aptitude": "2/2",
+      "Primary Overcharge": "350/350"
+    },
+    "luckAveraged": {
+      "dps": 133715,
+      "rawAverageDamagePerShot": 10464,
+      "dotAverageDamagePerShot": 716,
+      "primaryOverchargeControl": "350/350"
+    }
+  },
+  "underframeDiagnosticReplayWithoutPrimaryOverchargeControl": {
+    "capturedAt": "2026-12-01",
+    "sameEightModNamesAndRanks": true,
+    "capacity": "1/60; 3 Forma",
+    "galvanizedConditionals": { "Galvanized Chamber": "5/5", "Galvanized Aptitude": "2/2" },
+    "primaryOverchargeControl": "not present after resetting the scratch",
+    "luckAveraged": {
+      "dps": 59905,
+      "rawAverageDamagePerShot": 4703,
+      "dotAverageDamagePerShot": 306
+    },
+    "limitation": "Not a controlled zero-Primary-Overcharge replay; any hidden Arcane or other conditional source was not captured before Unequip All."
+  },
+  "underframeTennoHubCandidateReplay": {
+    "capturedAt": "2026-12-01",
+    "mods": [
+      { "name": "Spectral Serration", "rank": 10 },
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Rime Rounds", "rank": 3 },
+      { "name": "Hellfire", "rank": 5 },
+      { "name": "Spring-Loaded Chamber", "rank": 5 },
+      { "name": "Bladed Rounds", "rank": 5 },
+      { "name": "Galvanized Chamber", "rank": 10 },
+      { "name": "Galvanized Aptitude", "rank": 10 }
+    ],
+    "capacity": "1/60; 3 Forma",
+    "conditionals": {
+      "Spring-Loaded Chamber": "active checkbox",
+      "Bladed Rounds": "active checkbox",
+      "Galvanized Chamber": "5/5",
+      "Galvanized Aptitude": "2/2",
+      "Primary Overcharge": "control absent"
+    },
+    "luckAveraged": {
+      "dps": 62918,
+      "rawAverageDamagePerShot": 4661,
+      "dotAverageDamagePerShot": 600
+    },
+    "limitation": "The active Spring-Loaded Chamber and Bladed Rounds trigger histories were not established for the high-health target, so this is a conditional diagnostic, not a matched build-choice claim."
+  },
+  "underframeAutoBuildReplayWithPrimaryOverchargeZero": {
+    "capturedAt": "2026-12-01",
+    "mods": [
+      { "name": "Spectral Serration", "rank": 10 },
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Rime Rounds", "rank": 3 },
+      { "name": "Hellfire", "rank": 5 },
+      { "name": "Aerial Ace", "rank": 5 },
+      { "name": "Aero Periphery", "rank": 3 },
+      { "name": "Galvanized Chamber", "rank": 10 },
+      { "name": "Galvanized Aptitude", "rank": 10 }
+    ],
+    "capacity": "2/60; 3 Forma",
+    "conditionals": {
+      "Galvanized Chamber": "5/5",
+      "Galvanized Aptitude": "2/2",
+      "Primary Overcharge": "0/350"
+    },
+    "luckAveraged": {
+      "dps": 23922,
+      "rawAverageDamagePerShot": 2764,
+      "dotAverageDamagePerShot": 570
+    },
+    "limitation": "Auto Build selected this list before the Primary Overcharge slider was manually set to zero and recalculated. This native Auto Build list and the manual candidate replay differ in mod trigger assumptions; the scores do not isolate optimizer quality."
+  }
+}

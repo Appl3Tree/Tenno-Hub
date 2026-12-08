@@ -1,0 +1,105 @@
+{
+  "weaponName": "Baza Prime",
+  "attackName": "Normal Attack",
+  "captureContext": "Private Underframe scratch build created on 2026-12-01. Auto Build was run against Grineer / 2,000,000,000 Health / 3,000 Armor / zero Shields and Overguard, five seconds, no headshots, Arcanes, or Accurate Ammo, and zero Galvanized stacks. The scratch was not shared.",
+  "underframeNativeTargetPools": {
+    "faction": "Grineer",
+    "health": 2000000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "underframeObservedCapacityAfterAutoPolarize": "2/60; 3 Forma",
+  "underframeAutoBuildSettings": {
+    "objective": "Luck Averaged",
+    "simulationSeconds": 5,
+    "sampleSizeMultiplier": 3,
+    "finalRefinement": true,
+    "elementalCandidates": true,
+    "maximumForma": 3,
+    "cpuCores": 28,
+    "galvanizedStacksBeforeSearch": {
+      "Galvanized Chamber": "0/5",
+      "Galvanized Aptitude": "0/2"
+    },
+    "displayedBestDps": 65016
+  },
+  "underframeNativeReadout": {
+    "capturedAt": "2026-12-01",
+    "objective": "5s Luck Averaged",
+    "dps": 64409,
+    "averageRawDamagePerShot": 1944,
+    "averageDotDamagePerShot": 88,
+    "accurateAmmo": false,
+    "headshots": false,
+    "arcanesEnabled": false,
+    "externalStatuses": [],
+    "conditionals": {
+      "Galvanized Chamber": "0/5",
+      "Galvanized Aptitude": "0/2"
+    },
+    "fullStackControl": {
+      "dps": 246302,
+      "averageRawDamagePerShot": 7417,
+      "averageDotDamagePerShot": 354,
+      "conditionals": {
+        "Galvanized Chamber": "5/5",
+        "Galvanized Aptitude": "2/2"
+      }
+    }
+  },
+  "underframeMods": [
+    { "name": "Primed Cryo Rounds", "rank": 10 },
+    { "name": "Malignant Force", "rank": 3 },
+    { "name": "Thermite Rounds", "rank": 3 },
+    { "name": "Galvanized Chamber", "rank": 10 },
+    { "name": "Galvanized Aptitude", "rank": 10 },
+    { "name": "Vile Acceleration", "rank": 5 },
+    { "name": "Vital Sense", "rank": 5 },
+    { "name": "Spectral Serration", "rank": 10 }
+  ],
+  "tennoHubModelReplay": {
+    "objective": "Initial-state deterministic single-target 5s window",
+    "underframeAutoBuildList": {
+      "damagePerSecond": 9966.402743286282,
+      "attacks": 120,
+      "legalOneModNeighbors": 354,
+      "bestOneModNeighbor": {
+        "damagePerSecond": 29279.638509558445,
+        "change": "Replace Spectral Serration with Heavy Caliber"
+      },
+      "improvesUnderframeList": true
+    },
+    "optimizerWinner": {
+      "damagePerSecond": 51019.93851718666,
+      "attacks": 111,
+      "damagePerAttack": 2298.1954287021017,
+      "legalOneModNeighbors": 313,
+      "improvingOneModNeighbors": 0,
+      "topOneModNeighbor": "Heavy Caliber to Serration ties the winner"
+    }
+  },
+  "tennoHubSelectedBuildReplay": {
+    "mods": [
+      { "name": "Heavy Caliber", "rank": 10 },
+      { "name": "Vital Sense", "rank": 5 },
+      { "name": "Primed Cryo Rounds", "rank": 10 },
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Hellfire", "rank": 5 },
+      { "name": "Critical Delay", "rank": 5 },
+      { "name": "Split Chamber", "rank": 5 },
+      { "name": "Vile Acceleration", "rank": 5 }
+    ],
+    "tennoHubObjective": "Initial-state deterministic single-target 5s window",
+    "tennoHubDamagePerSecond": 51019.93851718666,
+    "tennoHubFormaCount": 3,
+    "tennoHubCapacity": "60/60",
+    "underframeNativeReadout": {
+      "dps": 66359,
+      "averageRawDamagePerShot": 2245,
+      "averageDotDamagePerShot": 83,
+      "autoPolarizeCapacityAfterReplay": "3/60; 4 Forma"
+    }
+  },
+  "buildShared": false
+}
