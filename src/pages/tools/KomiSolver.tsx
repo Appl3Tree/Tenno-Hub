@@ -80,7 +80,11 @@ export default function KomiSolver() {
             ? winEstimate ? "Updating estimate…" : "Calculating estimate…"
             : visibleWinEstimate?.guaranteedWin
                 ? "Immediate capture wins"
-                : visibleWinEstimate ? `${visibleWinEstimate.samples} local rollouts` : "Estimate unavailable";
+                : visibleWinEstimate
+                    ? visibleWinEstimate.responsesChecked > 0
+                        ? `${visibleWinEstimate.winningResponses}/${visibleWinEstimate.responsesChecked} legal replies`
+                        : "No legal House replies"
+                    : "Estimate unavailable";
 
     useEffect(() => {
         if (!recommendation || position.toMove !== "you" || position.winner || isDrawn) return;
@@ -416,11 +420,11 @@ export default function KomiSolver() {
                                 </div>
                                 <details className="komi-estimate-details">
                                     <summary>How the estimate works</summary>
-                                    <p>Ordinary percentages are smoothed results from seeded continuations after the recommended move. You follows the recommended tactical line; the House uses {practiceMode ? `${difficulty} CPU` : "a balanced local policy"}. Only simulated wins count as wins; draws and unfinished games count as non-wins. Because Warframe’s hidden AI policy is unknown, these are model estimates, not guaranteed real-game odds. A 100% chance appears only when a move immediately reaches ten captures and ends the match.</p>
+                                    <p>After the recommended move, the solver enumerates every legal immediate House reply and weights each reply equally. It runs one seeded continuation from each reply; You follows the recommended line, and later House turns use {practiceMode ? `${difficulty} CPU` : "a balanced local policy"}. The percentage is winning continuations divided by legal replies checked, not a complete game-tree proof. A 100% chance appears only when a move immediately reaches ten captures and ends the match.</p>
                                 </details>
                             </>
                         )}
-                        <p className="komi-analysis-note">A 100% chance appears only when the recommended move immediately captures the tenth stone and ends the match. Other percentages are smoothed rollout estimates against an approximated House policy.</p>
+                        <p className="komi-analysis-note">Every legal immediate House reply after the recommended move is checked once and weighted equally. Later turns use the local continuation policy; 100% is reserved for an immediate capture win.</p>
                     </section>
 
                     <details className="komi-rules-card" open>

@@ -39,13 +39,13 @@ export interface KomiRecommendation {
 }
 
 export interface KomiWinEstimate {
+    /** Share of legal immediate House replies whose continuation ended in a You win. */
     winProbability: number;
-    samples: number;
+    winningResponses: number;
+    responsesChecked: number;
     /** True only when the recommended move immediately reaches the capture target. */
     guaranteedWin: boolean;
 }
-
-const DEFAULT_KOMI_WIN_SAMPLES = 48;
 
 export function otherKomiSide(side: KomiSide): KomiSide {
     return side === "you" ? "house" : "you";
@@ -332,16 +332,13 @@ function hashKomiEstimate(position: KomiPosition, firstMove: number, difficulty:
 }
 
 function simulateKomiContinuation(
-    position: KomiPosition,
-    firstMove: number,
+    startingPosition: KomiPosition,
     houseDifficulty: KomiDifficulty,
     random: () => number,
 ): KomiSide | "draw" {
-    const firstResult = playKomiMove(position, firstMove);
-    if (!firstResult.ok) return "draw";
-    let current = firstResult.position;
-    let turns = 1;
-    const turnLimit = position.size * position.size * 2;
+    let current = startingPosition;
+    let turns = 0;
+    const turnLimit = current.size * current.size * 2;
 
     while (!current.winner && turns < turnLimit) {
         const point = current.toMove === "you"
@@ -358,42 +355,46 @@ function simulateKomiContinuation(
 }
 
 /**
- * Estimates the chance that You wins after the recommended first move by simulating
- * continuations. The House policy is local and approximate, not Warframe's hidden AI.
+ * Estimates win coverage by enumerating every legal immediate House reply after
+ * the recommended move. Each reply is weighted equally and receives one seeded
+ * continuation; later House turns use the selected local policy.
  */
 export function estimateKomiWinChance(
     position: KomiPosition,
     firstMove: number,
     houseDifficulty: KomiDifficulty = "balanced",
-    requestedSamples = DEFAULT_KOMI_WIN_SAMPLES,
 ): KomiWinEstimate | null {
     if (position.toMove !== "you" || position.winner || !getKomiLegalMoves(position).includes(firstMove)) return null;
     const firstResult = playKomiMove(position, firstMove);
     if (!firstResult.ok) return null;
     if (firstResult.position.winner === "you") {
-        return { winProbability: 1, samples: 0, guaranteedWin: true };
+        return { winProbability: 1, winningResponses: 0, responsesChecked: 0, guaranteedWin: true };
     }
 
-    const samples = Math.max(24, Math.min(120, Math.floor(requestedSamples)));
+    const houseReplies = getKomiLegalMoves(firstResult.position);
+    if (houseReplies.length === 0) {
+        return { winProbability: 0, winningResponses: 0, responsesChecked: 0, guaranteedWin: false };
+    }
+
     const baseSeed = hashKomiEstimate(position, firstMove, houseDifficulty);
-    let wins = 0;
+    let winningResponses = 0;
 
-    for (let sample = 0; sample < samples; sample += 1) {
-        const outcome = simulateKomiContinuation(
-            position,
-            firstMove,
+    for (const houseReply of houseReplies) {
+        const houseResult = playKomiMove(firstResult.position, houseReply);
+        if (!houseResult.ok) continue;
+
+        const outcome = houseResult.position.winner ?? simulateKomiContinuation(
+            houseResult.position,
             houseDifficulty,
-            seededKomiRandom(baseSeed + Math.imul(sample + 1, 0x9e3779b1)),
+            seededKomiRandom(baseSeed + Math.imul(houseReply + 1, 0x9e3779b1)),
         );
-        if (outcome === "you") wins += 1;
+        if (outcome === "you") winningResponses += 1;
     }
 
-    // Jeffreys-style smoothing prevents a finite rollout sample from looking certain.
-    // Draws and unfinished rollouts are not wins. A 100% result is reserved for
-    // the exact immediate capture-target check above.
     return {
-        winProbability: (wins + 0.5) / (samples + 1),
-        samples,
+        winProbability: winningResponses / houseReplies.length,
+        winningResponses,
+        responsesChecked: houseReplies.length,
         guaranteedWin: false,
     };
 }
