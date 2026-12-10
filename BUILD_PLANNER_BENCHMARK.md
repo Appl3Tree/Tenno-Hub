@@ -1,3 +1,18 @@
+## D48-POST-D47-CROSS-CLASS-EXPECTED-TTK-REPLAY-20261210
+
+Re-ran `scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts` after the D47 seven-attack status-history change. The four captured Underframe lists, fresh optimizer candidates, and objective/target setup match the prior D46 replay.
+
+| Profile | Captured list TTK | Tenno-Hub candidate TTK | Reduction | Candidate mods unchanged | Capacity legal |
+| --- | ---: | ---: | ---: | --- | --- |
+| Lex Prime | 1.923 s | 1.803 s | 6.25% | Yes | Yes, 3 Forma |
+| Braton Prime | 43.000 s | 30.000 s | 30.23% | Yes | Yes, 3 Forma |
+| Gram Prime | 46.204 s | 27.000 s | 41.56% | Yes | Yes, 3 Forma |
+| Acceltra Prime | 6.100 s | 3.900 s | 36.07% | Yes | Yes, 2 Forma |
+
+All four baseline scores, candidate scores, and candidate mod lists match the pre-D47 fixture exactly. This is a current-source no-regression replay; it shows no optimizer choice change in these four profiles and does not demonstrate that the new status-history bound changes their results. It is a same-model comparison, not native Underframe parity, global optimality, or broad superiority evidence.
+
+Optimizer calls totaled **472.42s**, versus **412.60s** in the prior fixture (+14.5%). These are one-run local measurements without controlled conditions and do not establish a performance regression. Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261210.json`.
+
 ## D47-SEVEN-ATTACK-EXACT-STATUS-HISTORY-20261210
 
 The bounded exact status history now keeps 21 active DoT cohorts, enough for seven rapid attacks that can each branch into Slash, Toxin, or Electricity. The encounter-pool state ceiling is 4,096 to admit the 2,187 status histories; direct-hit pool transitions remain capped at 1,024 to constrain optimizer work. Larger or unsupported histories continue through the existing fallback. This does not make status, pool, and death history exact without bound.

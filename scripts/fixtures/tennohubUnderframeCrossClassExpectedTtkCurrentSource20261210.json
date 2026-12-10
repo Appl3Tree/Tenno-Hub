@@ -133,7 +133,7 @@
           },
           "candidatesEvaluated": 570,
           "refined": true,
-          "optimizerElapsedMs": 48264
+          "optimizerElapsedMs": 53204
         },
         "sameModelExpectedTtkReductionPercent": 6.250000000000015
       },
@@ -265,7 +265,7 @@
           },
           "candidatesEvaluated": 423,
           "refined": true,
-          "optimizerElapsedMs": 235865
+          "optimizerElapsedMs": 267504
         },
         "sameModelExpectedTtkReductionPercent": 30.232558139534788
       },
@@ -397,7 +397,7 @@
           },
           "candidatesEvaluated": 502,
           "refined": true,
-          "optimizerElapsedMs": 85141
+          "optimizerElapsedMs": 102231
         },
         "sameModelExpectedTtkReductionPercent": 41.563755392395926
       },
@@ -529,7 +529,7 @@
           },
           "candidatesEvaluated": 843,
           "refined": true,
-          "optimizerElapsedMs": 43326
+          "optimizerElapsedMs": 49482
         },
         "sameModelExpectedTtkReductionPercent": 36.065573770491824
       }

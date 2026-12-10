@@ -2,17 +2,26 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (seven-attack exact status boundary)
+## CURRENT CHECKPOINT — 2026-12-10 (post-D47 cross-class replay)
+
+- **Replay:** reran the four-profile current-source finite Expected TTK optimizer comparison after the seven-attack status-history change. All four captured Underframe scores, Tenno-Hub candidate scores, and candidate mod lists exactly match the pre-D47 fixture; all candidates remain legal within three Forma.
+- **Results:** Lex Prime **1.923 → 1.803s**; Braton Prime **43 → 30s**; Gram Prime **46.204 → 27s**; Acceltra Prime **6.1 → 3.9s**. This confirms no changed build choice in these four profiles; it does not establish native score parity or global optimizer quality.
+- **Runtime:** optimizer calls totaled **472.42s**, versus 412.60s in the prior fixture. This is a 14.5% single-run increase and is uncontrolled; no cause or performance regression is established.
+- **Local page:** restarted the port-80 Vite server after it was found stopped. The in-app browser loaded the Build Planner through `/@vite/client` with no console errors. No optimizer state was changed in the page.
+- **Still open:** direct multi-class exact status-history oracles, broader joint status/pool/death histories, native objective-matched Underframe comparisons, controlled browser Worker latency, and the full repository suite. Detailed weapon-specific mechanics remain paused.
+- Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261210.json`.
+
+## PRIOR CHECKPOINT — 2026-12-10 (seven-attack exact status boundary)
 
 - **Shared encounter math:** the bounded status history now has 21 active DoT cohorts, enough to preserve seven attacks with up to three mutually exclusive status types each. The pool-state ceiling is 4,096; direct-hit transitions remain capped at 1,024, and larger cases keep the existing fallback.
 - **Exact Health-cap oracle:** seven rapid attacks create 2,187 equally likely status histories. Against 100 Health, exact Health capping applies **198,886/2,187 status damage** and leaves **19,814/2,187 Health**; a mean-field collapse would instead leave 2 Health. The regression is `keeps twenty-one concurrent three-type DoT cohorts exact across seven attacks`.
 - **Optimizer check:** Braton Prime / Corpus mixed defenses / Realistic / Expected TTK scored **3.91177s**, with no improving move across **216 legal one-mod neighbors**. Optimizer time was **192.9s**, versus 187.1s in the prior single run; these local timings are uncontrolled. A separate strict `[0,5s)` audit found no improvement across **215 legal neighbors** (215,702.28 baseline DPS; best neighbor 200,772.69).
 - **Bound selection:** a diagnostic run raising direct-hit transitions to 4,096 increased the Braton optimizer time to **363.5s** and changed the score to 3.92287s. That wider transition bound was rejected; its trial fixture remains for comparison. The retained 1,024 direct-transition budget keeps the observed Braton result aligned with the previous bounded model while the status-only oracle exercises the seven-attack capacity.
 - **Validation:** `targetDamage.test.ts` and `damageCalc.test.ts` pass **355/355**; the six- and seven-attack oracle checks pass. `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
-- **Still open:** multi-class seven-attack audits, broader joint status/pool/death histories, native objective-matched Underframe comparison, controlled browser Worker latency, and the full repository suite. Existing cross-class neighborhood audits remain bounded evidence, not proof of global optimality or Underframe superiority. Detailed weapon-specific mechanics remain paused.
+- **Still open:** direct multi-class exact status-history oracles, broader joint status/pool/death histories, native objective-matched Underframe comparisons, controlled browser Worker latency, and the full repository suite. Existing cross-class neighborhood audits remain bounded evidence, not proof of global optimality or Underframe superiority. Detailed weapon-specific mechanics remain paused.
 - Fixtures: `scripts/fixtures/tennohubSevenAttackStatusHistoryBratonExpectedTtkAudit1024Transitions20261210.json`, `scripts/fixtures/tennohubSevenAttackStatusHistoryBratonFixedWindowAudit20261210.json`, and the rejected-cap comparison `scripts/fixtures/tennohubSevenAttackStatusHistoryBratonTtkAudit4096TransitionTrial20261210.json`.
 
-## CURRENT CHECKPOINT — 2026-12-10 (cross-class Underframe list rescore)
+## PRIOR CHECKPOINT — 2026-12-10 (cross-class Underframe list rescore)
 
 - **Comparison:** rescored four saved Underframe Auto Build lists and fresh Tenno-Hub Auto Optimize builds with the same current-source finite Expected TTK model, on each fixture's recorded target. Both lists fit within three Forma; Arcanes and Exilus were off.
 - **Same-model results:** Tenno-Hub's candidate scored **1.803 vs. 1.923s** for Lex Prime, **30 vs. 43s** for Braton Prime, **27 vs. 46.204s** for Gram Prime, and **3.9 vs. 6.1s** for Acceltra Prime (6.3%–41.6% lower TTK).
