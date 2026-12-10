@@ -321,7 +321,8 @@ function normalizeWorldStateLabel(label: string): string {
 }
 
 const OFFICIAL_WORLD_STATE_API = "https://api.warframe.com/cdn/worldState.php";
-const ALERT_SOURCE_STALE_AFTER_MS = 15 * 60 * 1000;
+const WORLD_STATE_MAX_AGE_MS = 15 * 60 * 1000;
+const WORLD_STATE_CLOCK_SKEW_MS = 60 * 1000;
 const OFFICIAL_ALERT_MAX_AGE_MS = 15 * 60 * 1000;
 const OFFICIAL_ALERT_CLOCK_SKEW_MS = 60 * 1000;
 
@@ -957,11 +958,10 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
     let succeeded = false;
     const promise = (async () => {
         try {
-            // Add cache-busting timestamp so the browser doesn't serve a stale
-            // HTTP-cached response when the user clicks Refresh.
-            const bust = force ? `&_=${Date.now()}` : "";
-            const res = await fetch(`${API}?language=en${bust}`, {
-                cache: force ? "no-store" : "default",
+            // World State changes frequently. Always bypass browser HTTP caches;
+            // the module cache above still coalesces readers and enforces its TTL.
+            const res = await fetch(`${API}?language=en&_=${now}`, {
+                cache: "no-store",
                 signal: controller.signal,
             });
             if (!res.ok) throw new Error(`World state API returned ${res.status}`);
@@ -969,18 +969,31 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
             if (!j || typeof j !== "object") throw new Error("World state API returned an invalid response");
             const fetchedAt = Date.now();
             const apiTimestamp = typeof j.timestamp === "string" && Number.isFinite(Date.parse(j.timestamp)) ? j.timestamp : "";
+            const apiTimestampMs = Date.parse(apiTimestamp);
+            if (!Number.isFinite(apiTimestampMs)) {
+                throw new Error("World state API returned a missing or invalid source timestamp; the response was ignored.");
+            }
+            const sourceAgeMs = fetchedAt - apiTimestampMs;
+            if (sourceAgeMs > WORLD_STATE_MAX_AGE_MS) {
+                throw new Error(`World state API snapshot is stale (${Math.floor(sourceAgeMs / 60_000)} minutes old); the response was ignored.`);
+            }
+            if (sourceAgeMs < -WORLD_STATE_CLOCK_SKEW_MS) {
+                throw new Error("World state API timestamp is too far in the future; the response was ignored.");
+            }
+            const cachedTimestampMs = Date.parse(_cache?.data.apiTimestamp ?? "");
+            if (Number.isFinite(cachedTimestampMs) && apiTimestampMs < cachedTimestampMs) {
+                throw new Error("World state API returned an older snapshot than the one already displayed; the response was ignored.");
+            }
             const defaultAlerts: WorldStateAlert[] = Array.isArray(j.alerts)
                 ? j.alerts.filter((alert: unknown) => !!alert && typeof alert === "object").map(normalizeWarframestatAlert)
                 : [];
             let alerts = defaultAlerts;
             let alertsApiTimestamp = apiTimestamp;
-            const apiTimestampMs = Date.parse(apiTimestamp);
             const hasMoonfleshEvent = Array.isArray(j.events) && j.events.some((event: any) =>
                 event?.tag === "RoadToTauEvent" || event?.regionDrops?.includes?.("Moonflesh"));
             const hasActiveMoonfleshAlert = defaultAlerts.some((alert) =>
                 alert.items.some((item) => item.includes("Moonflesh")) && activeInWindow(alert, fetchedAt));
-            const alertSourceIsStale = !Number.isFinite(apiTimestampMs) || fetchedAt - apiTimestampMs > ALERT_SOURCE_STALE_AFTER_MS;
-            if (alertSourceIsStale || (hasMoonfleshEvent && !hasActiveMoonfleshAlert)) {
+            if (hasMoonfleshEvent && !hasActiveMoonfleshAlert) {
                 const officialAlerts = await fetchFreshOfficialAlerts(defaultAlerts, controller.signal, fetchedAt);
                 if (officialAlerts) {
                     alerts = officialAlerts.alerts;

@@ -828,7 +828,6 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
     const setAccountId                 = useTrackerStore((s) => s.setAccountId);
     const setPlatform                  = useTrackerStore((s) => s.setPlatform);
     const importProfileViewingDataJson = useTrackerStore((s) => s.importProfileViewingDataJson);
-    const importProfileFromWarframeStatApi = useTrackerStore((s) => s.importProfileFromWarframeStatApi);
 
     const [open,         setOpen]         = useState(false);
     const [activeField,  setActiveField]  = useState<ActiveField>(null);
@@ -926,21 +925,20 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
     async function handleApiImport() {
         const id = String(accountId ?? "").trim();
         if (!id) { setProfileStatus("Set Account ID first."); return; }
+        if (!profileViewingDataUrl) { setProfileStatus("Profile API URL is unavailable for the selected platform."); return; }
         setApiImporting(true);
-        setProfileStatus("Fetching profile from warframestat.us…");
+        setProfileStatus("Fetching fresh profile data from the official Warframe API…");
         try {
-            const url = `https://api.warframestat.us/profile/${encodeURIComponent(id)}`;
-            const res = await fetch(url);
-            if (!res.ok) throw new Error(`API returned ${res.status} ${res.statusText}`);
-            const json = await res.json();
+            const { fetchOfficialProfileViewingData } = await import("../../lib/profileApi");
+            const profile = await fetchOfficialProfileViewingData(profileViewingDataUrl);
             setProfileStatus("");
             setPendingImport({
-                label: `API — warframestat.us (${id})`,
-                execute: () => handleImportResult(importProfileFromWarframeStatApi(json)),
+                label: `Official ${platformLabel(platform)} profile — ${profile.displayName} (MR ${profile.masteryRank})`,
+                execute: () => handleImportResult(importProfileViewingDataJson(profile.raw)),
             });
         } catch (e: unknown) {
             const message = e instanceof Error ? e.message : String(e);
-            setProfileStatus(`API import failed: ${message}. Try Paste JSON or Import File instead.`);
+            setProfileStatus(`Official profile fetch failed: ${message}. Try opening the profile data page and pasting its JSON.`);
         } finally {
             setApiImporting(false);
         }
@@ -1144,9 +1142,9 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                                 className="rounded-lg bg-blue-700 px-3 py-1.5 text-xs text-white font-semibold hover:bg-blue-600 disabled:opacity-50 transition-colors"
                                 onClick={handleApiImport}
                                 disabled={!String(accountId ?? "").trim() || apiImporting}
-                                title={!String(accountId ?? "").trim() ? "Set Account ID first" : "Fetch and import profile automatically from warframestat.us"}
+                                title={!String(accountId ?? "").trim() ? "Set Account ID first" : "Fetch fresh profile data from the official Warframe API"}
                             >
-                                {apiImporting ? "Importing…" : "Import via API"}
+                                {apiImporting ? "Fetching…" : "Import via API"}
                             </button>
 
                             <button
@@ -1301,7 +1299,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                                     <span className="text-slate-300 font-medium">1. </span>
                                     Enter your Account ID above, then click{" "}
                                     <span className="text-blue-300 font-medium">Import via API</span>
-                                    {" "}— your progression will be fetched automatically from warframestat.us.
+                                    {" "}— Tenno Hub fetches the selected platform's official profile data directly, bypassing browser caches.
                                 </div>
                                 <div>
                                     <span className="text-slate-300 font-medium">Finding your Account ID: </span>

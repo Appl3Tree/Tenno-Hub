@@ -171,6 +171,13 @@ function clampInt(n: unknown, fallback: number): number {
     return Math.max(0, Math.floor(v));
 }
 
+function parseNullableRank(value: unknown): number | null {
+    if (typeof value !== "number" && typeof value !== "string") return null;
+    if (typeof value === "string" && value.trim() === "") return null;
+    const numeric = typeof value === "number" ? value : Number(value);
+    return Number.isFinite(numeric) && numeric >= 0 ? Math.floor(numeric) : null;
+}
+
 function clampIntSigned(n: unknown, fallback: number, min: number, max: number): number {
     const v = typeof n === "number" ? n : Number(n);
     if (!Number.isFinite(v)) return fallback;
@@ -717,7 +724,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
             .replace(/[^\p{L}\p{N}\p{M}\p{P}\p{S}\p{Zs}]/gu, "")
             .trim()
         : "";
-    const masteryRank = Number.isFinite(Number(playerLevelRaw)) ? clampInt(playerLevelRaw, 0) : null;
+    const masteryRank = parseNullableRank(playerLevelRaw);
 
     const clan = {
         name: typeof root?.GuildName === "string" ? root.GuildName : undefined,
@@ -1051,9 +1058,7 @@ export function parseWarframeStatApiProfile(json: any): ProfileImportResult {
         .replace(/[^\p{L}\p{N}\p{M}\p{P}\p{S}\p{Zs}]/gu, "")
         .trim();
 
-    const masteryRank = Number.isFinite(Number(json.masteryRank))
-        ? clampInt(json.masteryRank, 0)
-        : null;
+    const masteryRank = parseNullableRank(json.masteryRank);
 
     // ── Clan ────────────────────────────────────────────────────────────────
     const clan: ProfileImportResult["clan"] = {};
