@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (full legal one-mod neighbor audits)
+## PRIOR CHECKPOINT — 2026-12-10 (full legal one-mod neighbor audits)
 
 - **Optimizer audit:** full legal one-mod add/remove/replacement scans under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic found **0 improving moves across 1,162 Expected TTK neighbors** and **0 across 1,204 strict `[0,5s)` DPS neighbors** in Braton Prime, Cedo, Laetum, and Kuva Nukor. Every returned baseline is capacity-legal; all eight scores reproduce the D34 seeded audit. This proves local one-mod stability for these profiles only, not global optimality or Underframe superiority.
 - **Runtime:** the eight full-pool audit runs totaled **381.64s** in one local Node run (TTK optimizer or fixed-window run timings); these measurements are not controlled comparisons or browser Worker latency. Kuva Nukor's strict-window score reaches the 600,000 DPS cap implied by the three 500k target pools.
@@ -10,7 +10,16 @@ Last updated: 2026-12-10
 - **Still open:** multi-mod/global search evidence, broader status/pool/death correlation, objective-matched native Underframe comparisons, and controlled Worker latency. Detailed weapon-specific mechanics remain paused.
 - Full results and eight exact-neighbor fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D35.
 
-## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (three simultaneous DoT types)
+## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (overlapping three-type DoT histories)
+
+- **Shared encounter math:** the bounded exact status history now supports up to six active DoT cohorts, enough for two overlapping attacks that each branch among Slash, Toxin, and Electricity. The 16-state / 512-transition limits and four-proc-per-type cap remain; histories that exceed the bounds use the existing expected-value fallback.
+- **Two-attack health-cap oracle:** two attacks at t=0 and t=2 independently select one of those three types against 10 Health. At t=3, exact capping across the nine ordered histories yields **76/9 status damage** and **14/9 Health remaining**; the former three-slot fallback returned 8 damage and 2 Health remaining.
+- **Cross-class exact-neighbor audits:** under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, full legal one-mod add/remove/replacement scans found **0 improving moves across 1,162 Expected TTK neighbors** and **0 across 1,204 strict `[0,5s)` DPS neighbors** in Braton Prime, Cedo, Laetum, and Kuva Nukor. All eight scores reproduce D35 within numerical precision. This is four-profile local-neighborhood evidence, not global optimality or Underframe superiority.
+- **Validation:** `targetDamage.test.ts` **143/143**, `npm run build` (TypeScript and **999 modules**), focused ESLint, and `git diff --check` pass. The full repository suite was not rerun.
+- **Still open:** longer overlapping status histories, joint status/pool/kill histories beyond the bounded branching limits, objective-matched native Underframe comparisons, and controlled browser Worker latency. Detailed weapon-specific mechanics remain paused.
+- Full results and eight exact-neighbor fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D36.
+
+## PRIOR CHECKPOINT — 2026-12-10 (three simultaneous DoT types)
 
 - **Shared encounter math:** the bounded exact status history now tracks up to three simultaneous periodic DoT types. Each type retains its own three-bit count and damage seed; the existing 16-state / 512-transition caps and four-proc-per-type bound remain, with unsupported cases using the existing expected-value fallback. No weapon-specific behavior was added.
 - **Exact pool/death oracle:** two projectiles each select Slash, Toxin, or Electricity with equal probability against 6 Health. Their six unordered count vectors retain exact 1/9 or 2/9 probabilities. Electricity ticks at t=0 and t=1, alongside the first Slash/Toxin ticks at t=1. Exact capped status damage is **46/9 (5.1111)** with **8/9 (0.8889) Health remaining**. The prior two-type fallback scored 5.3333 damage and 0.6667 remaining.

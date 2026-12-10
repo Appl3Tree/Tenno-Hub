@@ -1081,7 +1081,8 @@ export function simulateExpectedWeaponEncounter(
     let poolStateDistributionExact = true;
     const maxEncounterPoolStates = 16;
     const maxPoolTransitionsPerEvent = 512;
-    const maxTrackedDotStatusCohorts = 3;
+    const maxTrackedDotStatusTypesPerEvent = 3;
+    const maxTrackedDotStatusCohorts = 6;
     const baselineDotDamageMultiplierByType: Partial<Record<StatusDamageType, number>> = {};
     const baselineHitDamageOutcomes = input.hitDamageMultiplierOutcomes ?? (
         input.critChance !== undefined && input.critMultiplier !== undefined
@@ -1282,14 +1283,14 @@ export function simulateExpectedWeaponEncounter(
             ...(withExtraProjectileDistribution ? [withExtraProjectileDistribution] : []),
             ...(projectileDistribution ? [projectileDistribution] : []),
         ];
-        // Keep at most three active status-count slots attached to the bounded
-        // pool histories. Completed events release their slot after the final
-        // tick. Each slot uses three bits for zero to four same-type procs. A
-        // vector outcome preserves mutually exclusive status types from the
-        // same weighted roll.
+        // Keep at most two full three-type attacks' active status-count slots
+        // attached to bounded pool histories. Completed events release their
+        // slots after the final tick. Each slot uses three bits for zero to
+        // four same-type procs. A vector outcome preserves mutually exclusive
+        // status types from the same weighted roll.
         if (
             uniqueTypes.length === 0 ||
-            uniqueTypes.length > maxTrackedDotStatusCohorts ||
+            uniqueTypes.length > maxTrackedDotStatusTypesPerEvent ||
             activeDotStatusSlots.size + uniqueTypes.length > maxTrackedDotStatusCohorts ||
             allDistributions.some((distribution) => distribution.totalProbability <= 0) ||
             !poolStateDistributionExact ||
@@ -2188,7 +2189,7 @@ export function simulateExpectedWeaponEncounter(
                     magneticEligibilityIsStable &&
                     poolStateDistributionExact &&
                     activeDotTypes.length > 0 &&
-                    activeDotTypes.length <= maxTrackedDotStatusCohorts &&
+                    activeDotTypes.length <= maxTrackedDotStatusTypesPerEvent &&
                     activeDotTypes.every((type) =>
                         type !== "heat" &&
                         type !== "gas" &&
@@ -3373,7 +3374,7 @@ export function simulateExpectedWeaponEncounter(
                     !hasExpectedDotCritHistoryOverride &&
                     magneticDotCritHistoryIsStable &&
                     poolStateDistributionExact &&
-                    dotCritTrackableTypes.length <= maxTrackedDotStatusCohorts
+                    dotCritTrackableTypes.length <= maxTrackedDotStatusTypesPerEvent
                 )
             );
             const result = applyEncounterDirectAttack({

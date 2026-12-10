@@ -1,3 +1,41 @@
+## D36-OVERLAPPING-THREE-TYPE-DOT-HISTORIES-20261210
+
+The bounded exact periodic-status history now has six active cohort slots, enough to retain the three mutually exclusive DoT types from each of two overlapping attacks. The maximum remains three status types per attack, four same-type procs per cohort, 16 encounter states, and 512 transitions per event. Unsupported histories and expansions beyond those bounds retain the existing expected-value fallback. This changes shared encounter math only.
+
+### Exact two-attack health-cap oracle
+
+Two attacks at t=0 and t=2 each make one equally weighted status roll among Slash, Toxin, and Electricity. Per-proc total damage is 24 Slash, 12 Toxin, and 6 Electricity over the sourced six-tick duration; against Health 10, the first attack has dealt 12 / 6 / 4 damage by t=3, while the second has dealt 4 / 2 / 2. Enumerating the nine equally likely ordered type pairs and capping each history at 10 gives **76/9 (8.444444) expected status damage** and **14/9 (1.555556) Health remaining**. The prior three-slot implementation returned **8 damage** and **2 Health remaining** because the second attack could not preserve its joint three-type outcome. The regression is `keeps overlapping three-type DoT cohorts exact across two attacks` in `targetDamage.test.ts`.
+
+### Full legal one-mod neighborhoods
+
+All eight full-pool add/remove/replacement scans use Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic state; eight slots, Catalyst, up to three Forma, and maximum-rank eligible mods. Every baseline and scored neighbor is capacity-legal.
+
+| Objective | Profile | Optimizer score | Legal neighbors | Improving neighbors |
+| --- | --- | ---: | ---: | ---: |
+| Expected TTK | Braton Prime / Normal Attack | 3.9118s | 216 | 0 |
+| Expected TTK | Cedo / Normal Attack | 10.4870s | 270 | 0 |
+| Expected TTK | Laetum / Normal Attack | 4.0000s | 271 | 0 |
+| Expected TTK | Kuva Nukor / Normal Attack | 3.5625s | 405 | 0 |
+| Strict `[0,5s)` DPS | Braton Prime / Normal Attack | 215,702.28 | 215 | 0 |
+| Strict `[0,5s)` DPS | Cedo / Normal Attack | 248,932.33 | 284 | 0 |
+| Strict `[0,5s)` DPS | Laetum / Normal Attack | 501,796.92 | 293 | 0 |
+| Strict `[0,5s)` DPS | Kuva Nukor / Normal Attack | 600,000.00 | 412 | 0 |
+
+The complete legal one-mod neighborhood has **zero improvements across 2,366 scored builds**: 1,162 Expected TTK and 1,204 strict-window. All eight optimizer scores reproduce D35 within numerical precision; Kuva Nukor reaches the 600,000 DPS ceiling implied by the target's total pools. These results show local stability for these four profiles and objectives, not global optimality, Underframe superiority, native parity, or live-game accuracy.
+
+`targetDamage.test.ts` passes **143/143**; `npm run build` passes TypeScript and transforms **999 modules**; focused ESLint and `git diff --check` pass. The full repository suite was not rerun. The fixed-window audit used one optimizer run per profile; runtime is not a controlled before/after or browser Worker comparison.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubOverlappingDotBratonCorpusTtk20261291.json`
+- `scripts/fixtures/tennohubOverlappingDotCedoCorpusTtk20261292.json`
+- `scripts/fixtures/tennohubOverlappingDotLaetumCorpusTtk20261293.json`
+- `scripts/fixtures/tennohubOverlappingDotKuvaNukorCorpusTtk20261294.json`
+- `scripts/fixtures/tennohubOverlappingDotBratonCorpusWindow20261295.json`
+- `scripts/fixtures/tennohubOverlappingDotCedoCorpusWindow20261296.json`
+- `scripts/fixtures/tennohubOverlappingDotLaetumCorpusWindow20261297.json`
+- `scripts/fixtures/tennohubOverlappingDotKuvaNukorCorpusWindow20261298.json`
+
 ## D35-FULL-LEGAL-ONE-MOD-NEIGHBOR-AUDITS-20261210
 
 Full-pool exact one-mod add/remove/replacement scans were run against the D34 optimizer baselines: Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic; eight slots, Catalyst, up to three Forma, and maximum-rank eligible mods. All baselines and scored neighbors are capacity-legal.

@@ -1,0 +1,296 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Kuva Nukor",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Hornet Strike",
+        "rank": 10
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      }
+    ],
+    "slotPolarities": [
+      "",
+      "naramon",
+      "",
+      "",
+      "madurai",
+      "",
+      "",
+      "madurai"
+    ],
+    "capacity": {
+      "used": 70,
+      "limit": 80,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 599999.9999999997,
+      "damageInWindow": 2999999.999999998,
+      "windowSeconds": 5,
+      "timeToKillSeconds": 4.812499999999998,
+      "encounter": {
+        "attacks": 77,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": 4.812499999999998,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 240247.8593894887,
+          "shields": 0,
+          "health": 34785.48767036471
+        },
+        "statusDamageByPool": {
+          "overguard": 259752.1406105112,
+          "shields": 499999.99999999977,
+          "health": 1965214.5123296338
+        },
+        "statusApplicationsByType": {
+          "electricity": 124.5188742964351,
+          "radiation": 46.45283302063798,
+          "magnetic": 10
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 2999999.999999998,
+        "damagePerAttack": 38961.03896103894,
+        "damagePerSecond": 599999.9999999997
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 2999999.999999998,
+        "damagePerSecond": 599999.9999999997,
+        "directDamageByPool": {
+          "overguard": 240247.8593894887,
+          "shields": 0,
+          "health": 34785.48767036471
+        },
+        "statusDamageByPool": {
+          "overguard": 259752.1406105112,
+          "shields": 499999.99999999977,
+          "health": 1965214.5123296338
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 26400.3,
+        "score": {
+          "damagePerSecond": 599999.9999999997,
+          "damageInWindow": 2999999.999999998,
+          "timeToKillSeconds": 4.812499999999998,
+          "candidatesEvaluated": 897,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 897
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 412,
+  "exactScoresComputed": 412,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 599999.9999999998,
+    "damageInWindow": 2999999.9999999986,
+    "timeToKillSeconds": 4.839999999999998,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Jolt",
+      "incoming": "Anemic Agility"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 599999.9999999998,
+      "damageInWindow": 2999999.9999999986,
+      "timeToKillSeconds": 4.839999999999998,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Anemic Agility"
+      }
+    },
+    {
+      "damagePerSecond": 599999.9999999998,
+      "damageInWindow": 2999999.999999999,
+      "timeToKillSeconds": 4.896551724137929,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Gunslinger"
+      }
+    },
+    {
+      "damagePerSecond": 599999.9999999998,
+      "damageInWindow": 2999999.999999999,
+      "timeToKillSeconds": 4.687499999999999,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Diffusion",
+        "incoming": "Barrel Diffusion"
+      }
+    },
+    {
+      "damagePerSecond": 599999.9999999997,
+      "damageInWindow": 2999999.999999998,
+      "timeToKillSeconds": 4.937499999999999,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Primed Pistol Gambit"
+      }
+    },
+    {
+      "damagePerSecond": 599999.9999999997,
+      "damageInWindow": 2999999.999999998,
+      "timeToKillSeconds": 4.812499999999998,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Diffusion",
+        "incoming": "Amalgam Barrel Diffusion"
+      }
+    },
+    {
+      "damagePerSecond": 515755.4331783584,
+      "damageInWindow": 2578777.165891792,
+      "timeToKillSeconds": 5.1875,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Diffusion",
+        "incoming": "Primed Pistol Gambit"
+      }
+    },
+    {
+      "damagePerSecond": 513433.15100838395,
+      "damageInWindow": 2567165.7550419196,
+      "timeToKillSeconds": 5.249999999999999,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Diffusion",
+        "incoming": "Sure Shot"
+      }
+    },
+    {
+      "damagePerSecond": 513433.15100838395,
+      "damageInWindow": 2567165.7550419196,
+      "timeToKillSeconds": 5.249999999999999,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Diffusion",
+        "incoming": "Sure Shot"
+      }
+    },
+    {
+      "damagePerSecond": 512669.94040261675,
+      "damageInWindow": 2563349.7020130837,
+      "timeToKillSeconds": 5.1976744186046515,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Lethal Torrent",
+        "incoming": "Gunslinger"
+      }
+    },
+    {
+      "damagePerSecond": 512377.4993038117,
+      "damageInWindow": 2561887.4965190585,
+      "timeToKillSeconds": 5.052631578947369,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Lethal Torrent",
+        "incoming": "Anemic Agility"
+      }
+    }
+  ]
+}
