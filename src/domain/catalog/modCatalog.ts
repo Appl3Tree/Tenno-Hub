@@ -553,6 +553,76 @@ export interface ModEntry {
     isBuiltIn?: boolean;
 }
 
+interface Update45LinearModStat {
+    label: string;
+    maxPercent: number;
+}
+
+interface Update45ModRankProfile {
+    stats: Update45LinearModStat[];
+    notes?: string[];
+}
+
+// WFCD's current All.json still carries the pre-Update 45 IPS ranks. Keep
+// these official PC Update 45 max-rank values keyed by existing canonical
+// item paths until that upstream snapshot catches up. Intermediate ranks are
+// interpolated linearly across the catalog fusion limit. The four Puncture-cap
+// effects are shown as source text but remain outside damage scoring.
+// https://www.warframe.com/en/patch-notes/pc/45-0-0
+const UPDATE_45_MOD_RANK_PROFILES: Record<string, Update45ModRankProfile> = {
+    "/Lotus/Upgrades/Mods/Rifle/WeaponImpactDamageMod": { stats: [{ label: "Impact", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Rifle/WeaponEventRifleImpactDamageMod": { stats: [{ label: "Impact", maxPercent: 180 }, { label: "Damage", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Shotgun/WeaponImpactDamageMod": { stats: [{ label: "Impact", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Shotgun/WeaponEventShotgunImpactDamageMod": { stats: [{ label: "Impact", maxPercent: 180 }, { label: "Damage", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Pistol/WeaponImpactDamageMod": { stats: [{ label: "Impact", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Pistol/WeaponEventPistolImpactDamageMod": { stats: [{ label: "Impact", maxPercent: 180 }, { label: "Damage", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Sets/Femur/FemurSpittleMod": { stats: [{ label: "Impact", maxPercent: 120 }, { label: "Status Chance", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Melee/WeaponImpactDamageMod": { stats: [{ label: "Impact", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Melee/Expert/WeaponImpactDamageModExpert": { stats: [{ label: "Impact", maxPercent: 275 }] },
+    "/Lotus/Upgrades/Mods/Melee/WeaponEventMeleeImpactDamageMod": { stats: [{ label: "Impact", maxPercent: 180 }, { label: "Melee Damage", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Sets/Femur/FemurThoraxMod": { stats: [{ label: "Impact", maxPercent: 120 }, { label: "Status Chance", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingDualStatImpactStatusMod": { stats: [{ label: "Impact", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingDualStatImpactStatusMeleeMod": { stats: [{ label: "Impact", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Rifle/WeaponArmorPiercingDamageMod": { stats: [{ label: "Puncture", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Rifle/WeaponEventPunctureDamageMod": {
+        stats: [{ label: "Impact", maxPercent: 180 }],
+        notes: ["Increase max stacks of Puncture Status by +1"],
+    },
+    "/Lotus/Upgrades/Mods/Shotgun/WeaponArmorPiercingDamageMod": { stats: [{ label: "Puncture", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Shotgun/WeaponEventPunctureDamageMod": {
+        stats: [{ label: "Impact", maxPercent: 180 }],
+        notes: ["Increase max stacks of Puncture Status by +1"],
+    },
+    "/Lotus/Upgrades/Mods/Shotgun/DualStat/AcceleratedBlastMod": { stats: [{ label: "Puncture", maxPercent: 90 }, { label: "Fire Rate", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Pistol/WeaponArmorPiercingDamageMod": { stats: [{ label: "Puncture", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Pistol/WeaponEventPunctureDamageMod": {
+        stats: [{ label: "Impact", maxPercent: 180 }],
+        notes: ["Increase max stacks of Puncture Status by +1"],
+    },
+    "/Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeSpinesMod": { stats: [{ label: "Puncture", maxPercent: 120 }, { label: "Status Chance", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Melee/WeaponArmorPiercingDamageMod": { stats: [{ label: "Puncture", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Melee/WeaponEventPunctureDamageMod": {
+        stats: [{ label: "Impact", maxPercent: 180 }],
+        notes: ["Increase max stacks of Puncture Status by +1"],
+    },
+    "/Lotus/Upgrades/Mods/Sets/Boneblade/BonebladeBarbsMod": { stats: [{ label: "Puncture", maxPercent: 120 }, { label: "Status Chance", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Melee/DualStat/RendingStrikeMod": { stats: [{ label: "Slash", maxPercent: 90 }, { label: "Puncture", maxPercent: 110 }] },
+    "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingDualStatPunctureStatusMod": { stats: [{ label: "Puncture", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingDualStatPunctureStatusMeleeMod": { stats: [{ label: "Puncture", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Rifle/WeaponSlashDamageMod": { stats: [{ label: "Slash", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Rifle/WeaponEventSlashDamageMod": { stats: [{ label: "Slash", maxPercent: 180 }, { label: "Status Duration", maxPercent: 45 }] },
+    "/Lotus/Upgrades/Mods/Shotgun/WeaponSlashDamageMod": { stats: [{ label: "Slash", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Shotgun/WeaponEventSlashDamageMod": { stats: [{ label: "Slash", maxPercent: 180 }, { label: "Status Duration", maxPercent: 45 }] },
+    "/Lotus/Upgrades/Mods/Pistol/WeaponSlashDamageMod": { stats: [{ label: "Slash", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Pistol/WeaponEventSlashDamageMod": { stats: [{ label: "Slash", maxPercent: 180 }, { label: "Status Duration", maxPercent: 45 }] },
+    "/Lotus/Upgrades/Mods/Sets/Ashen/AshenStingerMod": { stats: [{ label: "Slash", maxPercent: 120 }, { label: "Status Chance", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Melee/WeaponSlashDamageMod": { stats: [{ label: "Slash", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Sets/Ashen/AshenMandibleMod": { stats: [{ label: "Slash", maxPercent: 120 }, { label: "Status Chance", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Sets/Amar/AmarMeleeMod": { stats: [{ label: "Melee Damage", maxPercent: 90 }, { label: "Slash", maxPercent: 60 }] },
+    "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingDualStatSlashStatusMod": { stats: [{ label: "Slash", maxPercent: 150 }] },
+    "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingDualStatSlashStatusMeleeMod": { stats: [{ label: "Slash", maxPercent: 150 }] },
+};
+
 // ---- Stat string parser ----
 
 function stripColorTags(s: string): string {
@@ -1621,8 +1691,21 @@ function buildCaches(): ModCaches {
     function parseEntry(item: Record<string, unknown>, bucket: string, rawCompat: string): ModEntry | null {
         const path = String(item.uniqueName ?? "");
         if (isHiddenModPath(path)) return null;
-        const levelStats = item.levelStats as Array<{ stats: string[] }> | undefined;
+        const sourceLevelStats = item.levelStats as Array<{ stats: string[] }> | undefined;
         const fl = Number(item.fusionLimit ?? 0);
+        const update45Profile = UPDATE_45_MOD_RANK_PROFILES[path];
+        const levelStats = update45Profile && sourceLevelStats?.length
+            ? Array.from({ length: Math.max(1, fl + 1) }, (_, rank) => ({
+                stats: [
+                    ...update45Profile.stats.map(({ label, maxPercent }) => {
+                        const value = maxPercent * rank / Math.max(1, fl);
+                        const formattedValue = Number.isInteger(value) ? String(value) : value.toFixed(1);
+                        return "+" + formattedValue + "% " + label;
+                    }),
+                    ...(update45Profile.notes ?? []),
+                ],
+            }))
+            : sourceLevelStats;
         const rawBaseDrain = Number(item.baseDrain ?? 2);
         const drain = rawBaseDrain + fl;
         const locksFireRate = /fire rate cannot be modified/i.test(String(item.description ?? ""));

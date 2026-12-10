@@ -54143,7 +54143,7 @@
         "shot_type": "Projectile"
       },
       {
-        "name": "Concentrated Arrow Uncharged Headshot Explosion",
+        "name": "Concentrated Arrow Charged Headshot Explosion",
         "damage": {
           "blast": 500
         },
@@ -54290,7 +54290,7 @@
         "shot_type": "Projectile"
       },
       {
-        "name": "Concentrated Arrow Uncharged Headshot Explosion",
+        "name": "Concentrated Arrow Charged Headshot Explosion",
         "damage": {
           "blast": 500
         },
@@ -76188,7 +76188,7 @@
     "imageName": "RelicAxiA.png",
     "tradable": true,
     "description": "An artifact containing Orokin secrets. It can only be opened through the power of the Void.",
-    "vaulted": true,
+    "vaulted": false,
     "drops": [
       {
         "location": "Void/Mithra (Interception), Rotation C",
@@ -76668,7 +76668,7 @@
     "imageName": "RelicAxiB.png",
     "tradable": true,
     "description": "An artifact containing Orokin secrets. It can only be opened through the power of the Void.",
-    "vaulted": true,
+    "vaulted": false,
     "drops": [
       {
         "location": "Void/Mithra (Interception), Rotation C",
@@ -77148,7 +77148,7 @@
     "imageName": "RelicAxiD.png",
     "tradable": true,
     "description": "An artifact containing Orokin secrets. It can only be opened through the power of the Void.",
-    "vaulted": true,
+    "vaulted": false,
     "drops": [
       {
         "location": "Void/Mithra (Interception), Rotation C",
@@ -77628,7 +77628,7 @@
     "imageName": "RelicAxiC.png",
     "tradable": true,
     "description": "An artifact containing Orokin secrets. It can only be opened through the power of the Void.",
-    "vaulted": true,
+    "vaulted": false,
     "drops": [
       {
         "location": "Void/Mithra (Interception), Rotation C",
@@ -300802,6 +300802,7 @@
     "releaseDate": "2018-12-18",
     "tradable": false,
     "description": "Baruuk channels the desert wind to turn his fists and feet into an exalted weapon.",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/DesertWind.png?78581",
     "wikiaUrl": "https://wiki.warframe.com/w/Desert_Wind",
     "masteryReq": 0,
     "polarities": [
@@ -300904,6 +300905,7 @@
     "releaseDate": "2022-12-14",
     "tradable": false,
     "description": "Baruuk Prime channels the Desert Wind to turn his fists and feet into an exalted prime weapon.",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/DesertWind.png?78581",
     "wikiaUrl": "https://wiki.warframe.com/w/Desert_Wind_Prime",
     "masteryReq": 0,
     "vaulted": false,
@@ -507753,7 +507755,7 @@
     "tradable": true,
     "transmutable": false,
     "polarity": "zenurik",
-    "wikiaThumbnail": "https://wiki.warframe.com/images/HystericalAssaultMod.png?c65b8",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/HystericalAssaultMod.png?99b48",
     "wikiaUrl": "https://wiki.warframe.com/w/Hysterical_Assault",
     "levelStats": [
       {
@@ -655690,7 +655692,7 @@
     "name": "Melee Fortification",
     "category": "Arcanes",
     "type": "Melee Arcane",
-    "rarity": "Common",
+    "rarity": "Uncommon",
     "imageName": "ArcaneProjectionDA.png",
     "introduced": {
       "name": "Update 35.0",
@@ -658647,7 +658649,7 @@
     "name": "Melee Retaliation",
     "category": "Arcanes",
     "type": "Melee Arcane",
-    "rarity": "Common",
+    "rarity": "Uncommon",
     "imageName": "ArcaneProjectionCX.png",
     "introduced": {
       "name": "Update 35.0",
@@ -1053982,7 +1053984,7 @@
     "tradable": true,
     "transmutable": false,
     "polarity": "zenurik",
-    "wikiaThumbnail": "https://wiki.warframe.com/images/SwingLineMod.png?7591c",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/SwingLineMod.png?6a655",
     "wikiaUrl": "https://wiki.warframe.com/w/Swing_Line",
     "levelStats": [
       {
@@ -1091287,7 +1091289,12 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#The_Haunted",
+    "tags": [
+      "Baro Ki'Teer",
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleCaliban",

@@ -216670,7 +216670,10 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Baro Ki'Teer",
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,

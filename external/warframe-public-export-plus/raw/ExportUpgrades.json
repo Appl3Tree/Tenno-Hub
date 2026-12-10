@@ -6191,7 +6191,8 @@
             "GRNBOW",
             "POWER_WEAPON",
             "INFBOW",
-            "OMICRUS"
+            "OMICRUS",
+            "DUELISTBOW"
         ],
         "type": "PRIMARY",
         "tradable": true,
@@ -6277,7 +6278,6 @@
         "compat": "/Lotus/Weapons/Tenno/Rifle/LotusRifle",
         "compatName": "Rifle",
         "type": "PRIMARY",
-        "isFrivolous": true,
         "tradable": true,
         "introducedAt": 1744902261
     },
@@ -18182,6 +18182,20 @@
         "tradable": true,
         "introducedAt": 1711551694
     },
+    "/Lotus/Powersuits/Oraxia/BroodAugmentCard": {
+        "name": "/Lotus/Language/Suits/OraxiaBroodAbilityAugment1Name",
+        "icon": "/Lotus/Interface/Cards/Images/AbilityAugments/OraxiaBroodAugment.png",
+        "polarity": "AP_POWER",
+        "rarity": "RARE",
+        "codexSecret": false,
+        "baseDrain": 6,
+        "fusionLimit": 3,
+        "compat": "/Lotus/Powersuits/Oraxia/OraxiaBaseSuit",
+        "compatName": "Oraxia",
+        "type": "WARFRAME",
+        "subtype": "/Lotus/Powersuits/Oraxia/OraxiaBaseSuit",
+        "tradable": true
+    },
     "/Lotus/Powersuits/Odalisk/OdaliskDispensaryAugmentCard": {
         "name": "/Lotus/Language/Suits/OdaliskDispensaryAbilityAugment1Name",
         "icon": "/Lotus/Interface/Cards/Images/AbilityAugments/ProteaDispensaryAugmentCard.png",
@@ -19340,6 +19354,21 @@
         "tradable": true,
         "introducedAt": 1418335466
     },
+    "/Lotus/Powersuits/Frost/IceShieldAugmentTwoCard": {
+        "name": "/Lotus/Language/Suits/SnowGlobeAbilityAugment2Name",
+        "icon": "/Lotus/Interface/Cards/Images/AbilityAugments/FrostIceShieldAugmentTwoCard.png",
+        "polarity": "AP_POWER",
+        "rarity": "RARE",
+        "codexSecret": false,
+        "baseDrain": 6,
+        "fusionLimit": 3,
+        "isUtility": true,
+        "compat": "/Lotus/Powersuits/Frost/FrostBaseSuit",
+        "compatName": "Frost",
+        "type": "WARFRAME",
+        "subtype": "/Lotus/Powersuits/Frost/FrostBaseSuit",
+        "tradable": true
+    },
     "/Lotus/Powersuits/Frost/IceShieldAugmentCard": {
         "name": "/Lotus/Language/Suits/SnowGlobeAbilityAugment1Name",
         "icon": "/Lotus/Interface/Cards/Images/AbilityAugments/FrostSnowglobeAugment.png",
@@ -19717,6 +19746,21 @@
         "tradable": true,
         "introducedAt": 1727881546
     },
+    "/Lotus/Powersuits/Devourer/DevourerPassiveAugmentCard": {
+        "name": "/Lotus/Language/Suits/GrendelPassiveAbilityAugmentName",
+        "icon": "/Lotus/Interface/Cards/Images/AbilityAugments/GrendelPassiveAugment.png",
+        "polarity": "AP_POWER",
+        "rarity": "RARE",
+        "codexSecret": false,
+        "baseDrain": 6,
+        "fusionLimit": 3,
+        "compat": "/Lotus/Powersuits/Devourer/DevourerBaseSuit",
+        "compatName": "Grendel",
+        "type": "WARFRAME",
+        "subtype": "/Lotus/Powersuits/Devourer/DevourerBaseSuit",
+        "tradable": true,
+        "introducedAt": 1790175780
+    },
     "/Lotus/Powersuits/Devourer/DevourerDevourAugmentCard": {
         "name": "/Lotus/Language/Suits/GrendelDevour2AbilityAugment1Name",
         "icon": "/Lotus/Interface/Cards/Images/AbilityAugments/GrendelDevourAugment.png",
@@ -19762,6 +19806,21 @@
         "subtype": "/Lotus/Powersuits/Devourer/DevourerBaseSuit",
         "tradable": true,
         "introducedAt": 1586973707
+    },
+    "/Lotus/Powersuits/DemonFrame/DemonFrameFireBallAugmentCard": {
+        "name": "/Lotus/Language/Suits/DemonFrameFireBallAbilityAugment1Name",
+        "icon": "/Lotus/Interface/Cards/Images/AbilityAugments/UrielFireballAugmentCard.png",
+        "polarity": "AP_POWER",
+        "rarity": "RARE",
+        "codexSecret": false,
+        "baseDrain": 6,
+        "fusionLimit": 3,
+        "compat": "/Lotus/Powersuits/DemonFrame/DemonFrameBaseSuit",
+        "compatName": "Uriel",
+        "type": "WARFRAME",
+        "subtype": "/Lotus/Powersuits/DemonFrame/DemonFrameBaseSuit",
+        "tradable": true,
+        "introducedAt": 1790175780
     },
     "/Lotus/Powersuits/Dagath/DagathApparitionAugmentCard": {
         "name": "/Lotus/Language/Suits/DagathApparitionAbilityAugment1Name",
@@ -20183,7 +20242,7 @@
         "type": "WARFRAME",
         "subtype": "/Lotus/Powersuits/Banshee/BansheeBaseSuit",
         "tradable": true,
-        "introducedAt": 1432760901
+        "introducedAt": 1790175780
     },
     "/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard": {
         "name": "/Lotus/Language/Suits/SoundquakeAbilityAugment1Name",
@@ -20362,22 +20421,6 @@
         "subtype": "/Lotus/Powersuits/Alchemist/AlchemistBaseSuit",
         "tradable": true,
         "introducedAt": 1711551694
-    },
-    "/Lotus/Powersuits/Banshee/SonarPvPAugmentCard": {
-        "name": "/Lotus/Language/Suits/SonarAbilityAugment1PvPName",
-        "icon": "/Lotus/Interface/Cards/Images/PvP/Augments/SonarAugment.png",
-        "polarity": "AP_POWER",
-        "rarity": "RARE",
-        "codexSecret": false,
-        "baseDrain": 6,
-        "fusionLimit": 3,
-        "compat": "/Lotus/Powersuits/Banshee/BansheeBaseSuit",
-        "excludeFromCodex": true,
-        "compatName": "Banshee",
-        "type": "WARFRAME",
-        "subtype": "/Lotus/Powersuits/Banshee/BansheeBaseSuit",
-        "isFrivolous": true,
-        "tradable": true
     },
     "/Lotus/Upgrades/EmpoweredHeavyMelee/TennokaiBaseMod": {
         "name": "/Lotus/Language/Mods/TennokaiBaseModName",
@@ -21779,6 +21822,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunctureSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -21798,6 +21842,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0111,
@@ -21811,6 +21856,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0089,
@@ -21824,6 +21870,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ElectricitySuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0133,
@@ -21837,6 +21884,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0133,
@@ -21850,6 +21898,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireRateSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.00667,
@@ -21863,6 +21912,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FrostSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0133,
@@ -21876,6 +21926,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ImpactSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -21895,6 +21946,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProcTimeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01111,
@@ -21908,6 +21960,7 @@
                 "suffixTag": "/Lotus/Language/Omega/SlashSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -21927,6 +21980,7 @@
                 "suffixTag": "/Lotus/Language/Omega/StatusChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0067,
@@ -21940,6 +21994,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ToxinSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0133,
@@ -21953,6 +22008,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MaxAmmoSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0111,
@@ -21966,6 +22022,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ClipSizeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0067,
@@ -21979,6 +22036,7 @@
                 "suffixTag": "/Lotus/Language/Omega/DamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0111,
@@ -21992,6 +22050,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MultishotSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0067,
@@ -22005,6 +22064,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunchThroughSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.03,
@@ -22018,6 +22078,7 @@
                 "suffixTag": "/Lotus/Language/Omega/RecoilSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": -0.01,
@@ -22031,6 +22092,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ReloadSpeedSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0111,
@@ -22044,6 +22106,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CorpusDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -22057,10 +22120,25 @@
                 "suffixTag": "/Lotus/Language/Omega/GrineerDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
                         "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageGrineerDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageInfested",
+                "prefixTag": "/Lotus/Language/Omega/InfestedDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/InfestedDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": false,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageInfestedDesc"
                     }
                 ]
             },
@@ -22070,12 +22148,277 @@
                 "suffixTag": "/Lotus/Language/Omega/ZoomSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.006666,
                         "locTag": "/Lotus/Language/Upgrades/WeaponZoomModDesc"
                     }
                 ]
+            },
+            {
+                "tag": "WeaponWeakpointDamage",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.025,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponWeakpointCriticalChance",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointCriticalPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointCriticalSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0275,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointCriticalChance"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponAmmoEfficiency",
+                "prefixTag": "/Lotus/Language/Omega/AmmoEfficiencyPrefix",
+                "suffixTag": "/Lotus/Language/Omega/AmmoEfficiencySuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": -0.005,
+                        "locTag": "/Lotus/Language/Upgrades/RadiationAmmoEfficiencyPistolModDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponStatusDamage",
+                "prefixTag": "/Lotus/Language/Omega/StatusDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/StatusDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponStatusDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponGasDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/GasPrefix",
+                "suffixTag": "/Lotus/Language/Omega/GasSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponGasDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponCorrosiveDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/CorrosivePrefix",
+                "suffixTag": "/Lotus/Language/Omega/CorrosiveSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponCorrosiveDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponViralDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/ViralPrefix",
+                "suffixTag": "/Lotus/Language/Omega/ViralSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponViralDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponRadiationDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/RadiationPrefix",
+                "suffixTag": "/Lotus/Language/Omega/RadiationSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponRadiationDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponBlastDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/BlastPrefix",
+                "suffixTag": "/Lotus/Language/Omega/BlastSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponExplosionDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagneticDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MagneticPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MagneticSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponMagneticDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageOrokin",
+                "prefixTag": "/Lotus/Language/Omega/OrokinDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/OrokinDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageCorruptedDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageTechrot",
+                "prefixTag": "/Lotus/Language/Omega/TechrotDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/TechrotDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageTechrotDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageScaldra",
+                "prefixTag": "/Lotus/Language/Omega/ScaldraDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/ScaldraDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageScaldraDesc"
+                    }
+                ]
+            }
+        ],
+        "mergeOptions": [
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponClipMaxMod",
+                "secondaryIngredient": "WeaponReloadSpeedMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponRecoilReductionMod",
+                "secondaryIngredient": "WeaponAmmoMaxMod"
+            },
+            {
+                "resultTag": "WeaponStatusDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponStunChanceMod"
+            },
+            {
+                "resultTag": "WeaponGasDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFireDamageMod"
+            },
+            {
+                "resultTag": "WeaponCorrosiveDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponViralDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponRadiationDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponBlastDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponMagneticDamageMod",
+                "primaryIngredient": "WeaponElectricityDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponFactionDamageOrokin",
+                "primaryIngredient": "WeaponFactionDamageGrineer",
+                "secondaryIngredient": "WeaponFactionDamageCorpus"
+            },
+            {
+                "resultTag": "WeaponFactionDamageTechrot",
+                "primaryIngredient": "WeaponFactionDamageCorpus",
+                "secondaryIngredient": "WeaponFactionDamageInfested"
+            },
+            {
+                "resultTag": "WeaponFactionDamageScaldra",
+                "primaryIngredient": "WeaponFactionDamageInfested",
+                "secondaryIngredient": "WeaponFactionDamageGrineer"
             }
         ],
         "availableChallenges": [
@@ -22212,6 +22555,7 @@
                 "suffixTag": "/Lotus/Language/Omega/DamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0183,
@@ -22225,6 +22569,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunctureSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -22244,6 +22589,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ImpactSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -22263,6 +22609,7 @@
                 "suffixTag": "/Lotus/Language/Omega/SlashSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -22282,6 +22629,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.02,
@@ -22298,6 +22646,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -22311,6 +22660,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ElectricitySuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -22324,6 +22674,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -22337,6 +22688,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FrostSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -22350,6 +22702,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ToxinSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -22363,6 +22716,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProcTimeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01111,
@@ -22376,6 +22730,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CorpusDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -22389,6 +22744,7 @@
                 "suffixTag": "/Lotus/Language/Omega/GrineerDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -22402,6 +22758,7 @@
                 "suffixTag": "/Lotus/Language/Omega/InfestedDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -22415,6 +22772,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireRateSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0061,
@@ -22428,6 +22786,7 @@
                 "suffixTag": "/Lotus/Language/Omega/StatusChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -22441,6 +22800,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ComboDurationSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -22460,6 +22820,7 @@
                 "suffixTag": "/Lotus/Language/Omega/SlideCritChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -22482,6 +22843,7 @@
                 "suffixTag": "/Lotus/Language/Omega/AttackRangeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.02158,
@@ -22495,6 +22857,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MeleeFinisherDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -22514,6 +22877,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MeleeComboHeavyEfficiencySuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -22533,6 +22897,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MeleeComboInitialBonusSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -22549,6 +22914,7 @@
                 "suffixTag": "",
                 "canBeBuff": false,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "curseRestrictions": [
                     "NotSentinel"
                 ],
@@ -22566,12 +22932,281 @@
                 "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.00653,
                         "locTag": "/Lotus/Language/Upgrades/MeleeComboGainExtraChance"
                     }
                 ]
+            },
+            {
+                "tag": "WeaponMeleeHeavyAttackDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MeleeComboGainBonusPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0133,
+                        "locTag": "/Lotus/Language/Upgrades/MeleeDamageBuffOnHeavyDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMeleeHeavyAttackChargeMod",
+                "prefixTag": "/Lotus/Language/Omega/MeleeComboGainBonusPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0133,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponHeavyChargeSpeed"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMeleeParryAngleMod",
+                "prefixTag": "/Lotus/Language/Omega/MeleeComboGainBonusPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.009,
+                        "locTag": "/Lotus/Language/Upgrades/ParryAngleNoPercentModDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMeleeSlamDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MeleeComboGainBonusPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0133,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponMeleeSlamDmgBonusModDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponGasDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/GasPrefix",
+                "suffixTag": "/Lotus/Language/Omega/GasSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponGasDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponCorrosiveDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/CorrosivePrefix",
+                "suffixTag": "/Lotus/Language/Omega/CorrosiveSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponCorrosiveDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponViralDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/ViralPrefix",
+                "suffixTag": "/Lotus/Language/Omega/ViralSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponViralDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponRadiationDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/RadiationPrefix",
+                "suffixTag": "/Lotus/Language/Omega/RadiationSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponRadiationDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponBlastDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/BlastPrefix",
+                "suffixTag": "/Lotus/Language/Omega/BlastSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponExplosionDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagneticDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MagneticPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MagneticSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponMagneticDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageOrokin",
+                "prefixTag": "/Lotus/Language/Omega/OrokinDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/OrokinDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageCorruptedDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageTechrot",
+                "prefixTag": "/Lotus/Language/Omega/TechrotDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/TechrotDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageTechrotDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageScaldra",
+                "prefixTag": "/Lotus/Language/Omega/ScaldraDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/ScaldraDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageScaldraDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponStatusDamage",
+                "prefixTag": "/Lotus/Language/Omega/StatusDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/StatusDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponStatusDamage"
+                    }
+                ]
+            }
+        ],
+        "mergeOptions": [
+            {
+                "resultTag": "WeaponStatusDamage",
+                "primaryIngredient": "WeaponMeleeDamageMod",
+                "secondaryIngredient": "WeaponStunChanceMod"
+            },
+            {
+                "resultTag": "WeaponGasDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFireDamageMod"
+            },
+            {
+                "resultTag": "WeaponCorrosiveDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponViralDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponRadiationDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponBlastDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponMagneticDamageMod",
+                "primaryIngredient": "WeaponElectricityDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponFactionDamageOrokin",
+                "primaryIngredient": "WeaponMeleeFactionDamageGrineer",
+                "secondaryIngredient": "WeaponMeleeFactionDamageCorpus"
+            },
+            {
+                "resultTag": "WeaponFactionDamageTechrot",
+                "primaryIngredient": "WeaponMeleeFactionDamageCorpus",
+                "secondaryIngredient": "WeaponMeleeFactionDamageInfested"
+            },
+            {
+                "resultTag": "WeaponFactionDamageScaldra",
+                "primaryIngredient": "WeaponMeleeFactionDamageInfested",
+                "secondaryIngredient": "WeaponMeleeFactionDamageGrineer"
+            },
+            {
+                "resultTag": "WeaponMeleeHeavyAttackDamageMod",
+                "primaryIngredient": "WeaponMeleeComboEfficiencyMod",
+                "secondaryIngredient": "WeaponMeleeComboBonusOnHitMod"
+            },
+            {
+                "resultTag": "WeaponMeleeHeavyAttackChargeMod",
+                "primaryIngredient": "WeaponMeleeComboEfficiencyMod",
+                "secondaryIngredient": "ComboDurationMod"
+            },
+            {
+                "resultTag": "WeaponMeleeParryAngleMod",
+                "primaryIngredient": "WeaponFireRateMod",
+                "secondaryIngredient": "WeaponMeleeRangeIncMod"
+            },
+            {
+                "resultTag": "WeaponMeleeSlamDamageMod",
+                "primaryIngredient": "WeaponMeleeDamageMod",
+                "secondaryIngredient": "WeaponFireRateMod"
             }
         ],
         "availableChallenges": [
@@ -23875,6 +24510,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunctureSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -23894,6 +24530,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.016666,
@@ -23907,6 +24544,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -23920,6 +24558,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ElectricitySuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -23933,6 +24572,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -23946,6 +24586,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireRateSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0083,
@@ -23959,6 +24600,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FrostSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -23972,6 +24614,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ImpactSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -23991,6 +24634,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProcTimeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01111,
@@ -24004,6 +24648,7 @@
                 "suffixTag": "/Lotus/Language/Omega/SlashSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -24023,6 +24668,7 @@
                 "suffixTag": "/Lotus/Language/Omega/StatusChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -24036,6 +24682,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ToxinSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -24049,6 +24696,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MaxAmmoSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -24062,6 +24710,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ClipSizeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005555,
@@ -24075,6 +24724,7 @@
                 "suffixTag": "/Lotus/Language/Omega/DamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0244,
@@ -24088,6 +24738,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MultishotSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0133,
@@ -24101,6 +24752,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProjectileSpeedSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -24114,6 +24766,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunchThroughSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.03,
@@ -24127,6 +24780,7 @@
                 "suffixTag": "/Lotus/Language/Omega/RecoilSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": -0.01,
@@ -24140,6 +24794,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ReloadSpeedSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005555,
@@ -24153,6 +24808,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CorpusDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -24166,6 +24822,7 @@
                 "suffixTag": "/Lotus/Language/Omega/GrineerDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -24179,6 +24836,7 @@
                 "suffixTag": "/Lotus/Language/Omega/InfestedDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -24192,12 +24850,301 @@
                 "suffixTag": "/Lotus/Language/Omega/ZoomSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0089,
                         "locTag": "/Lotus/Language/Upgrades/WeaponZoomModDesc"
                     }
                 ]
+            },
+            {
+                "tag": "WeaponWeakpointDamage",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.025,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponWeakpointCriticalChance",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointCriticalPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointCriticalSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0275,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointCriticalChance"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponAmmoEfficiency",
+                "prefixTag": "/Lotus/Language/Omega/AmmoEfficiencyPrefix",
+                "suffixTag": "/Lotus/Language/Omega/AmmoEfficiencySuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": -0.005,
+                        "locTag": "/Lotus/Language/Upgrades/RadiationAmmoEfficiencyPistolModDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagazineReloadHolstered",
+                "prefixTag": "/Lotus/Language/Omega/AmmoEfficiencyPrefix",
+                "suffixTag": "/Lotus/Language/Omega/AmmoEfficiencySuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponHolsteredAutoReloadRate"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponStatusDamage",
+                "prefixTag": "/Lotus/Language/Omega/StatusDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/StatusDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponStatusDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponGasDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/GasPrefix",
+                "suffixTag": "/Lotus/Language/Omega/GasSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponGasDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponCorrosiveDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/CorrosivePrefix",
+                "suffixTag": "/Lotus/Language/Omega/CorrosiveSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponCorrosiveDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponViralDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/ViralPrefix",
+                "suffixTag": "/Lotus/Language/Omega/ViralSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponViralDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponRadiationDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/RadiationPrefix",
+                "suffixTag": "/Lotus/Language/Omega/RadiationSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponRadiationDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponBlastDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/BlastPrefix",
+                "suffixTag": "/Lotus/Language/Omega/BlastSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponExplosionDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagneticDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MagneticPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MagneticSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponMagneticDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageOrokin",
+                "prefixTag": "/Lotus/Language/Omega/OrokinDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/OrokinDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageCorruptedDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageTechrot",
+                "prefixTag": "/Lotus/Language/Omega/TechrotDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/TechrotDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageTechrotDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageScaldra",
+                "prefixTag": "/Lotus/Language/Omega/ScaldraDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/ScaldraDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageScaldraDesc"
+                    }
+                ]
+            }
+        ],
+        "mergeOptions": [
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponClipMaxMod",
+                "secondaryIngredient": "WeaponReloadSpeedMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponRecoilReductionMod",
+                "secondaryIngredient": "WeaponAmmoMaxMod"
+            },
+            {
+                "resultTag": "WeaponMagazineReloadHolstered",
+                "primaryIngredient": "WeaponAmmoMaxMod",
+                "secondaryIngredient": "WeaponReloadSpeedMod"
+            },
+            {
+                "resultTag": "WeaponMagazineReloadHolstered",
+                "primaryIngredient": "WeaponAmmoMaxMod",
+                "secondaryIngredient": "WeaponClipMaxMod"
+            },
+            {
+                "resultTag": "WeaponStatusDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponStunChanceMod"
+            },
+            {
+                "resultTag": "WeaponGasDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFireDamageMod"
+            },
+            {
+                "resultTag": "WeaponCorrosiveDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponViralDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponRadiationDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponBlastDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponMagneticDamageMod",
+                "primaryIngredient": "WeaponElectricityDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponFactionDamageOrokin",
+                "primaryIngredient": "WeaponFactionDamageGrineer",
+                "secondaryIngredient": "WeaponFactionDamageCorpus"
+            },
+            {
+                "resultTag": "WeaponFactionDamageTechrot",
+                "primaryIngredient": "WeaponFactionDamageCorpus",
+                "secondaryIngredient": "WeaponFactionDamageInfested"
+            },
+            {
+                "resultTag": "WeaponFactionDamageScaldra",
+                "primaryIngredient": "WeaponFactionDamageInfested",
+                "secondaryIngredient": "WeaponFactionDamageGrineer"
             }
         ],
         "availableChallenges": [
@@ -25496,6 +26443,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunctureSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -25515,6 +26463,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.016666,
@@ -25528,6 +26477,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -25541,6 +26491,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ElectricitySuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -25554,6 +26505,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -25567,6 +26519,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireRateSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0083,
@@ -25580,6 +26533,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FrostSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -25593,6 +26547,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ImpactSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -25612,6 +26567,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProcTimeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01111,
@@ -25625,6 +26581,7 @@
                 "suffixTag": "/Lotus/Language/Omega/SlashSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -25644,6 +26601,7 @@
                 "suffixTag": "/Lotus/Language/Omega/StatusChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -25657,6 +26615,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ToxinSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -25670,6 +26629,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MaxAmmoSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel",
                     "NotGrimoire"
@@ -25691,6 +26651,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ClipSizeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotGrimoire"
                 ],
@@ -25710,6 +26671,7 @@
                 "suffixTag": "/Lotus/Language/Omega/DamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0244,
@@ -25723,6 +26685,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MultishotSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0133,
@@ -25736,6 +26699,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProjectileSpeedSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -25749,6 +26713,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunchThroughSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.03,
@@ -25762,6 +26727,7 @@
                 "suffixTag": "/Lotus/Language/Omega/RecoilSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -25781,6 +26747,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ReloadSpeedSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotGrimoire"
                 ],
@@ -25800,6 +26767,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CorpusDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -25813,6 +26781,7 @@
                 "suffixTag": "/Lotus/Language/Omega/GrineerDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -25826,6 +26795,7 @@
                 "suffixTag": "/Lotus/Language/Omega/InfestedDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -25839,6 +26809,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ZoomSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel",
                     "NotGrimoire"
@@ -25853,6 +26824,294 @@
                         "locTag": "/Lotus/Language/Upgrades/WeaponZoomModDesc"
                     }
                 ]
+            },
+            {
+                "tag": "WeaponWeakpointDamage",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.025,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponWeakpointCriticalChance",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointCriticalPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointCriticalSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0275,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointCriticalChance"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponAmmoEfficiency",
+                "prefixTag": "/Lotus/Language/Omega/AmmoEfficiencyPrefix",
+                "suffixTag": "/Lotus/Language/Omega/AmmoEfficiencySuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": -0.005,
+                        "locTag": "/Lotus/Language/Upgrades/RadiationAmmoEfficiencyPistolModDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagazineReloadHolstered",
+                "prefixTag": "/Lotus/Language/Omega/AmmoEfficiencyPrefix",
+                "suffixTag": "/Lotus/Language/Omega/AmmoEfficiencySuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponHolsteredAutoReloadRate"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponStatusDamage",
+                "prefixTag": "/Lotus/Language/Omega/StatusDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/StatusDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponStatusDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponGasDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/GasPrefix",
+                "suffixTag": "/Lotus/Language/Omega/GasSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponGasDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponCorrosiveDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/CorrosivePrefix",
+                "suffixTag": "/Lotus/Language/Omega/CorrosiveSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponCorrosiveDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponViralDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/ViralPrefix",
+                "suffixTag": "/Lotus/Language/Omega/ViralSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponViralDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponRadiationDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/RadiationPrefix",
+                "suffixTag": "/Lotus/Language/Omega/RadiationSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponRadiationDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponBlastDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/BlastPrefix",
+                "suffixTag": "/Lotus/Language/Omega/BlastSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponExplosionDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagneticDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MagneticPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MagneticSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponMagneticDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageOrokin",
+                "prefixTag": "/Lotus/Language/Omega/OrokinDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/OrokinDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageCorruptedDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageTechrot",
+                "prefixTag": "/Lotus/Language/Omega/TechrotDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/TechrotDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageTechrotDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageScaldra",
+                "prefixTag": "/Lotus/Language/Omega/ScaldraDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/ScaldraDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageScaldraDesc"
+                    }
+                ]
+            }
+        ],
+        "mergeOptions": [
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponClipMaxMod",
+                "secondaryIngredient": "WeaponReloadSpeedMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponRecoilReductionMod",
+                "secondaryIngredient": "WeaponAmmoMaxMod"
+            },
+            {
+                "resultTag": "WeaponMagazineReloadHolstered",
+                "primaryIngredient": "WeaponAmmoMaxMod",
+                "secondaryIngredient": "WeaponReloadSpeedMod"
+            },
+            {
+                "resultTag": "WeaponMagazineReloadHolstered",
+                "primaryIngredient": "WeaponAmmoMaxMod",
+                "secondaryIngredient": "WeaponClipMaxMod"
+            },
+            {
+                "resultTag": "WeaponStatusDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponStunChanceMod"
+            },
+            {
+                "resultTag": "WeaponGasDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFireDamageMod"
+            },
+            {
+                "resultTag": "WeaponCorrosiveDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponViralDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponRadiationDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponBlastDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponMagneticDamageMod",
+                "primaryIngredient": "WeaponElectricityDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponFactionDamageOrokin",
+                "primaryIngredient": "WeaponFactionDamageGrineer",
+                "secondaryIngredient": "WeaponFactionDamageCorpus"
+            },
+            {
+                "resultTag": "WeaponFactionDamageTechrot",
+                "primaryIngredient": "WeaponFactionDamageCorpus",
+                "secondaryIngredient": "WeaponFactionDamageInfested"
+            },
+            {
+                "resultTag": "WeaponFactionDamageScaldra",
+                "primaryIngredient": "WeaponFactionDamageInfested",
+                "secondaryIngredient": "WeaponFactionDamageGrineer"
             }
         ],
         "availableChallenges": [
@@ -27190,6 +28449,7 @@
             "/Lotus/Weapons/Tenno/Pistols/AllNew1hSG/AllNew1hSG",
             "/Lotus/Weapons/Tenno/Pistols/AutomaticHandCrossbow/AutoCrossBow",
             "/Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol",
+            "/Lotus/Weapons/Tenno/Pistols/DuelistPistols/DuelistPistols",
             "/Lotus/Weapons/Tenno/Pistols/HarlequinGun/HarlequinPistols",
             "/Lotus/Weapons/Tenno/Pistols/Magnum/Magnum",
             "/Lotus/Weapons/Tenno/Pistols/QuillDartgun/QuillDartGunWeapon",
@@ -27238,6 +28498,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunctureSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -27257,6 +28518,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.016666,
@@ -27270,6 +28532,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.013333,
@@ -27283,6 +28546,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ElectricitySuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -27296,6 +28560,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -27309,6 +28574,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireRateSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.00667,
@@ -27325,6 +28591,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FrostSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -27338,6 +28605,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ImpactSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -27357,6 +28625,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProcTimeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01111,
@@ -27370,6 +28639,7 @@
                 "suffixTag": "/Lotus/Language/Omega/SlashSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -27389,6 +28659,7 @@
                 "suffixTag": "/Lotus/Language/Omega/StatusChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -27402,6 +28673,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ToxinSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -27415,6 +28687,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MaxAmmoSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -27434,6 +28707,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ClipSizeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005555,
@@ -27447,6 +28721,7 @@
                 "suffixTag": "/Lotus/Language/Omega/DamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.018333,
@@ -27460,6 +28735,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MultishotSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -27473,6 +28749,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProjectileSpeedSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -27486,6 +28763,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunchThroughSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.03,
@@ -27499,6 +28777,7 @@
                 "suffixTag": "/Lotus/Language/Omega/RecoilSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -27518,6 +28797,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ReloadSpeedSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005555,
@@ -27531,6 +28811,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CorpusDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -27544,6 +28825,7 @@
                 "suffixTag": "/Lotus/Language/Omega/GrineerDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -27557,6 +28839,7 @@
                 "suffixTag": "/Lotus/Language/Omega/InfestedDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -27570,6 +28853,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ZoomSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -27582,6 +28866,294 @@
                         "locTag": "/Lotus/Language/Upgrades/WeaponZoomModDesc"
                     }
                 ]
+            },
+            {
+                "tag": "WeaponWeakpointDamage",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.025,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponWeakpointCriticalChance",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointCriticalPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointCriticalSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0275,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointCriticalChance"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponAmmoEfficiency",
+                "prefixTag": "/Lotus/Language/Omega/AmmoEfficiencyPrefix",
+                "suffixTag": "/Lotus/Language/Omega/AmmoEfficiencySuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": -0.005,
+                        "locTag": "/Lotus/Language/Upgrades/RadiationAmmoEfficiencyPistolModDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagazineReloadHolstered",
+                "prefixTag": "/Lotus/Language/Omega/AmmoEfficiencyPrefix",
+                "suffixTag": "/Lotus/Language/Omega/AmmoEfficiencySuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponHolsteredAutoReloadRate"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponStatusDamage",
+                "prefixTag": "/Lotus/Language/Omega/StatusDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/StatusDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponStatusDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponGasDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/GasPrefix",
+                "suffixTag": "/Lotus/Language/Omega/GasSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponGasDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponCorrosiveDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/CorrosivePrefix",
+                "suffixTag": "/Lotus/Language/Omega/CorrosiveSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponCorrosiveDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponViralDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/ViralPrefix",
+                "suffixTag": "/Lotus/Language/Omega/ViralSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponViralDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponRadiationDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/RadiationPrefix",
+                "suffixTag": "/Lotus/Language/Omega/RadiationSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponRadiationDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponBlastDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/BlastPrefix",
+                "suffixTag": "/Lotus/Language/Omega/BlastSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponExplosionDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagneticDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MagneticPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MagneticSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponMagneticDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageOrokin",
+                "prefixTag": "/Lotus/Language/Omega/OrokinDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/OrokinDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageCorruptedDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageTechrot",
+                "prefixTag": "/Lotus/Language/Omega/TechrotDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/TechrotDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageTechrotDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageScaldra",
+                "prefixTag": "/Lotus/Language/Omega/ScaldraDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/ScaldraDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageScaldraDesc"
+                    }
+                ]
+            }
+        ],
+        "mergeOptions": [
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponClipMaxMod",
+                "secondaryIngredient": "WeaponReloadSpeedMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponRecoilReductionMod",
+                "secondaryIngredient": "WeaponAmmoMaxMod"
+            },
+            {
+                "resultTag": "WeaponMagazineReloadHolstered",
+                "primaryIngredient": "WeaponAmmoMaxMod",
+                "secondaryIngredient": "WeaponReloadSpeedMod"
+            },
+            {
+                "resultTag": "WeaponMagazineReloadHolstered",
+                "primaryIngredient": "WeaponAmmoMaxMod",
+                "secondaryIngredient": "WeaponClipMaxMod"
+            },
+            {
+                "resultTag": "WeaponStatusDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponStunChanceMod"
+            },
+            {
+                "resultTag": "WeaponGasDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFireDamageMod"
+            },
+            {
+                "resultTag": "WeaponCorrosiveDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponViralDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponRadiationDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponBlastDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponMagneticDamageMod",
+                "primaryIngredient": "WeaponElectricityDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponFactionDamageOrokin",
+                "primaryIngredient": "WeaponFactionDamageGrineer",
+                "secondaryIngredient": "WeaponFactionDamageCorpus"
+            },
+            {
+                "resultTag": "WeaponFactionDamageTechrot",
+                "primaryIngredient": "WeaponFactionDamageCorpus",
+                "secondaryIngredient": "WeaponFactionDamageInfested"
+            },
+            {
+                "resultTag": "WeaponFactionDamageScaldra",
+                "primaryIngredient": "WeaponFactionDamageInfested",
+                "secondaryIngredient": "WeaponFactionDamageGrineer"
             }
         ],
         "availableChallenges": [
@@ -28908,6 +30480,7 @@
             "/Lotus/Weapons/Tenno/Bows/AntlerBow/AntlerBow",
             "/Lotus/Weapons/Tenno/Bows/AsymetricalBow/AsymetricalBow",
             "/Lotus/Weapons/Tenno/Bows/DaxDuviriAsymetricalBow/DaxDuviriAsymmetricalLongBowPlayerWeapon",
+            "/Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow",
             "/Lotus/Weapons/Tenno/Bows/Omicrus/OmicrusPlayerWep",
             "/Lotus/Weapons/Tenno/Bows/PrimeDerelictCernos/DerelictCernos",
             "/Lotus/Weapons/Tenno/Bows/TnChoirBow/TnChoirBow",
@@ -28978,6 +30551,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunctureSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -28997,6 +30571,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -29010,6 +30585,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -29023,6 +30599,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ElectricitySuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -29036,6 +30613,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -29049,6 +30627,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireRateSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -29065,6 +30644,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FrostSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -29078,6 +30658,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ImpactSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -29097,6 +30678,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProcTimeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01111,
@@ -29110,6 +30692,7 @@
                 "suffixTag": "/Lotus/Language/Omega/SlashSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -29129,6 +30712,7 @@
                 "suffixTag": "/Lotus/Language/Omega/StatusChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -29142,6 +30726,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ToxinSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -29155,6 +30740,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MaxAmmoSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -29174,6 +30760,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ClipSizeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005555,
@@ -29187,6 +30774,7 @@
                 "suffixTag": "/Lotus/Language/Omega/DamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0183,
@@ -29200,6 +30788,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MultishotSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0133,
@@ -29213,6 +30802,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProjectileSpeedSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -29226,6 +30816,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunchThroughSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.03,
@@ -29239,6 +30830,7 @@
                 "suffixTag": "/Lotus/Language/Omega/RecoilSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -29258,6 +30850,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ReloadSpeedSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005555,
@@ -29271,6 +30864,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CorpusDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -29284,6 +30878,7 @@
                 "suffixTag": "/Lotus/Language/Omega/GrineerDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -29297,12 +30892,321 @@
                 "suffixTag": "/Lotus/Language/Omega/InfestedDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
                         "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageInfestedDesc"
                     }
                 ]
+            },
+            {
+                "tag": "WeaponWeakpointDamage",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.025,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponWeakpointCriticalChance",
+                "prefixTag": "/Lotus/Language/Omega/WeakpointCriticalPrefix",
+                "suffixTag": "/Lotus/Language/Omega/WeakpointCriticalSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0275,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponWeakpointCriticalChance"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponAmmoEfficiency",
+                "prefixTag": "/Lotus/Language/Omega/AmmoEfficiencyPrefix",
+                "suffixTag": "/Lotus/Language/Omega/AmmoEfficiencySuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": -0.005,
+                        "locTag": "/Lotus/Language/Upgrades/RadiationAmmoEfficiencyPistolModDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagazineReloadHolstered",
+                "prefixTag": "/Lotus/Language/Omega/AmmoEfficiencyPrefix",
+                "suffixTag": "/Lotus/Language/Omega/AmmoEfficiencySuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponHolsteredAutoReloadRate"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponStatusDamage",
+                "prefixTag": "/Lotus/Language/Omega/StatusDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/StatusDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponStatusDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponGasDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/GasPrefix",
+                "suffixTag": "/Lotus/Language/Omega/GasSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponGasDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponCorrosiveDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/CorrosivePrefix",
+                "suffixTag": "/Lotus/Language/Omega/CorrosiveSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponCorrosiveDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponViralDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/ViralPrefix",
+                "suffixTag": "/Lotus/Language/Omega/ViralSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponViralDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponRadiationDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/RadiationPrefix",
+                "suffixTag": "/Lotus/Language/Omega/RadiationSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponRadiationDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponBlastDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/BlastPrefix",
+                "suffixTag": "/Lotus/Language/Omega/BlastSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponExplosionDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagneticDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MagneticPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MagneticSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponMagneticDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageOrokin",
+                "prefixTag": "/Lotus/Language/Omega/OrokinDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/OrokinDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageCorruptedDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageTechrot",
+                "prefixTag": "/Lotus/Language/Omega/TechrotDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/TechrotDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageTechrotDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageScaldra",
+                "prefixTag": "/Lotus/Language/Omega/ScaldraDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/ScaldraDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageScaldraDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponZoomFovMod",
+                "prefixTag": "/Lotus/Language/Omega/ZoomPrefix",
+                "suffixTag": "/Lotus/Language/Omega/ZoomSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": false,
+                "buffRestrictions": [
+                    "NotSentinel"
+                ],
+                "curseRestrictions": [
+                    "NotSentinel"
+                ],
+                "upgradeValues": [
+                    {
+                        "value": 0.004666,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponZoomModDesc"
+                    }
+                ]
+            }
+        ],
+        "mergeOptions": [
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponZoomFovMod"
+            },
+            {
+                "resultTag": "WeaponWeakpointCriticalChance",
+                "primaryIngredient": "WeaponCritChanceMod",
+                "secondaryIngredient": "WeaponFireIterationsMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponClipMaxMod",
+                "secondaryIngredient": "WeaponReloadSpeedMod"
+            },
+            {
+                "resultTag": "WeaponAmmoEfficiency",
+                "primaryIngredient": "WeaponRecoilReductionMod",
+                "secondaryIngredient": "WeaponAmmoMaxMod"
+            },
+            {
+                "resultTag": "WeaponMagazineReloadHolstered",
+                "primaryIngredient": "WeaponAmmoMaxMod",
+                "secondaryIngredient": "WeaponReloadSpeedMod"
+            },
+            {
+                "resultTag": "WeaponMagazineReloadHolstered",
+                "primaryIngredient": "WeaponAmmoMaxMod",
+                "secondaryIngredient": "WeaponClipMaxMod"
+            },
+            {
+                "resultTag": "WeaponStatusDamage",
+                "primaryIngredient": "WeaponDamageAmountMod",
+                "secondaryIngredient": "WeaponStunChanceMod"
+            },
+            {
+                "resultTag": "WeaponGasDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFireDamageMod"
+            },
+            {
+                "resultTag": "WeaponCorrosiveDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponViralDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponRadiationDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponBlastDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponMagneticDamageMod",
+                "primaryIngredient": "WeaponElectricityDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponFactionDamageOrokin",
+                "primaryIngredient": "WeaponFactionDamageGrineer",
+                "secondaryIngredient": "WeaponFactionDamageCorpus"
+            },
+            {
+                "resultTag": "WeaponFactionDamageTechrot",
+                "primaryIngredient": "WeaponFactionDamageCorpus",
+                "secondaryIngredient": "WeaponFactionDamageInfested"
+            },
+            {
+                "resultTag": "WeaponFactionDamageScaldra",
+                "primaryIngredient": "WeaponFactionDamageInfested",
+                "secondaryIngredient": "WeaponFactionDamageGrineer"
             }
         ],
         "availableChallenges": [
@@ -30580,6 +32484,7 @@
                 "suffixTag": "/Lotus/Language/Omega/DamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0183,
@@ -30593,6 +32498,7 @@
                 "suffixTag": "/Lotus/Language/Omega/PunctureSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -30615,6 +32521,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ImpactSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -30637,6 +32544,7 @@
                 "suffixTag": "/Lotus/Language/Omega/SlashSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "DamageTypes"
                 ],
@@ -30659,6 +32567,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.02,
@@ -30675,6 +32584,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CritDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -30688,6 +32598,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ElectricitySuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -30701,6 +32612,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -30714,6 +32626,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FrostSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -30727,6 +32640,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ToxinSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -30740,6 +32654,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ProcTimeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01111,
@@ -30753,6 +32668,7 @@
                 "suffixTag": "/Lotus/Language/Omega/CorpusDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -30766,6 +32682,7 @@
                 "suffixTag": "/Lotus/Language/Omega/GrineerDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -30779,6 +32696,7 @@
                 "suffixTag": "/Lotus/Language/Omega/InfestedDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.005,
@@ -30792,6 +32710,7 @@
                 "suffixTag": "/Lotus/Language/Omega/FireRateSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.0061,
@@ -30805,6 +32724,7 @@
                 "suffixTag": "/Lotus/Language/Omega/StatusChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.01,
@@ -30818,6 +32738,7 @@
                 "suffixTag": "/Lotus/Language/Omega/ComboDurationSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -30837,6 +32758,7 @@
                 "suffixTag": "/Lotus/Language/Omega/SlideCritChanceSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -30859,6 +32781,7 @@
                 "suffixTag": "/Lotus/Language/Omega/AttackRangeSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.02158,
@@ -30872,6 +32795,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MeleeFinisherDamageSuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -30891,6 +32815,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MeleeComboHeavyEfficiencySuffix",
                 "canBeBuff": true,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -30910,6 +32835,7 @@
                 "suffixTag": "/Lotus/Language/Omega/MeleeComboInitialBonusSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "buffRestrictions": [
                     "NotSentinel"
                 ],
@@ -30926,6 +32852,7 @@
                 "suffixTag": "",
                 "canBeBuff": false,
                 "canBeCurse": true,
+                "isAdvancedTrait": false,
                 "curseRestrictions": [
                     "NotSentinel"
                 ],
@@ -30943,12 +32870,281 @@
                 "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
                 "canBeBuff": true,
                 "canBeCurse": false,
+                "isAdvancedTrait": false,
                 "upgradeValues": [
                     {
                         "value": 0.00653,
                         "locTag": "/Lotus/Language/Upgrades/MeleeComboGainExtraChance"
                     }
                 ]
+            },
+            {
+                "tag": "WeaponMeleeHeavyAttackDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MeleeComboGainBonusPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0133,
+                        "locTag": "/Lotus/Language/Upgrades/MeleeDamageBuffOnHeavyDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMeleeHeavyAttackChargeMod",
+                "prefixTag": "/Lotus/Language/Omega/MeleeComboGainBonusPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0133,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponHeavyChargeSpeed"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMeleeParryAngleMod",
+                "prefixTag": "/Lotus/Language/Omega/MeleeComboGainBonusPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.009,
+                        "locTag": "/Lotus/Language/Upgrades/ParryAngleNoPercentModDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMeleeSlamDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MeleeComboGainBonusPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MeleeComboGainBonusSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.0133,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponMeleeSlamDmgBonusModDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponGasDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/GasPrefix",
+                "suffixTag": "/Lotus/Language/Omega/GasSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponGasDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponCorrosiveDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/CorrosivePrefix",
+                "suffixTag": "/Lotus/Language/Omega/CorrosiveSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponCorrosiveDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponViralDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/ViralPrefix",
+                "suffixTag": "/Lotus/Language/Omega/ViralSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponViralDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponRadiationDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/RadiationPrefix",
+                "suffixTag": "/Lotus/Language/Omega/RadiationSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponRadiationDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponBlastDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/BlastPrefix",
+                "suffixTag": "/Lotus/Language/Omega/BlastSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponExplosionDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponMagneticDamageMod",
+                "prefixTag": "/Lotus/Language/Omega/MagneticPrefix",
+                "suffixTag": "/Lotus/Language/Omega/MagneticSuffix",
+                "canBeBuff": true,
+                "canBeCurse": false,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponMagneticDamage"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageOrokin",
+                "prefixTag": "/Lotus/Language/Omega/OrokinDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/OrokinDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageCorruptedDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageTechrot",
+                "prefixTag": "/Lotus/Language/Omega/TechrotDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/TechrotDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageTechrotDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponFactionDamageScaldra",
+                "prefixTag": "/Lotus/Language/Omega/ScaldraDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/ScaldraDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.005,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponFactionDamageScaldraDesc"
+                    }
+                ]
+            },
+            {
+                "tag": "WeaponStatusDamage",
+                "prefixTag": "/Lotus/Language/Omega/StatusDamagePrefix",
+                "suffixTag": "/Lotus/Language/Omega/StatusDamageSuffix",
+                "canBeBuff": true,
+                "canBeCurse": true,
+                "isAdvancedTrait": true,
+                "upgradeValues": [
+                    {
+                        "value": 0.01,
+                        "locTag": "/Lotus/Language/Upgrades/WeaponStatusDamage"
+                    }
+                ]
+            }
+        ],
+        "mergeOptions": [
+            {
+                "resultTag": "WeaponStatusDamage",
+                "primaryIngredient": "WeaponMeleeDamageMod",
+                "secondaryIngredient": "WeaponStunChanceMod"
+            },
+            {
+                "resultTag": "WeaponGasDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFireDamageMod"
+            },
+            {
+                "resultTag": "WeaponCorrosiveDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponViralDamageMod",
+                "primaryIngredient": "WeaponToxinDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponRadiationDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponElectricityDamageMod"
+            },
+            {
+                "resultTag": "WeaponBlastDamageMod",
+                "primaryIngredient": "WeaponFireDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponMagneticDamageMod",
+                "primaryIngredient": "WeaponElectricityDamageMod",
+                "secondaryIngredient": "WeaponFreezeDamageMod"
+            },
+            {
+                "resultTag": "WeaponFactionDamageOrokin",
+                "primaryIngredient": "WeaponMeleeFactionDamageGrineer",
+                "secondaryIngredient": "WeaponMeleeFactionDamageCorpus"
+            },
+            {
+                "resultTag": "WeaponFactionDamageTechrot",
+                "primaryIngredient": "WeaponMeleeFactionDamageCorpus",
+                "secondaryIngredient": "WeaponMeleeFactionDamageInfested"
+            },
+            {
+                "resultTag": "WeaponFactionDamageScaldra",
+                "primaryIngredient": "WeaponMeleeFactionDamageInfested",
+                "secondaryIngredient": "WeaponMeleeFactionDamageGrineer"
+            },
+            {
+                "resultTag": "WeaponMeleeHeavyAttackDamageMod",
+                "primaryIngredient": "WeaponMeleeComboEfficiencyMod",
+                "secondaryIngredient": "WeaponMeleeComboBonusOnHitMod"
+            },
+            {
+                "resultTag": "WeaponMeleeHeavyAttackChargeMod",
+                "primaryIngredient": "WeaponMeleeComboEfficiencyMod",
+                "secondaryIngredient": "ComboDurationMod"
+            },
+            {
+                "resultTag": "WeaponMeleeParryAngleMod",
+                "primaryIngredient": "WeaponFireRateMod",
+                "secondaryIngredient": "WeaponMeleeRangeIncMod"
+            },
+            {
+                "resultTag": "WeaponMeleeSlamDamageMod",
+                "primaryIngredient": "WeaponMeleeDamageMod",
+                "secondaryIngredient": "WeaponFireRateMod"
             }
         ],
         "availableChallenges": [
@@ -34026,8 +36222,7 @@
         "compatName": "WARFRAME",
         "type": "WARFRAME",
         "isFrivolous": true,
-        "tradable": false,
-        "introducedAt": 9999999999
+        "tradable": false
     },
     "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarAbilityRangeModExpert": {
         "name": "/Lotus/Language/Items/WarframeModAbilityRange",

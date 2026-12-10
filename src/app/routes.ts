@@ -1,7 +1,7 @@
 // ===== FILE: src/app/routes.ts =====
 import type { PageKey } from "../domain/models/userState";
 
-export type WorkModeKey = "command" | "progression" | "collection" | "planning" | "system";
+export type WorkModeKey = "command" | "progression" | "collection" | "planning" | "mini_games" | "system";
 
 export type NavRoute = {
     key: PageKey;
@@ -30,6 +30,8 @@ export const NAV_ROUTES: NavRoute[] = [
     { key: "requirements", label: "Farming", desc: "Targeted vs Overlap across goals + syndicates.", mode: "planning" },
     { key: "relic_planner", label: "Relic Planner", shortLabel: "Relics", desc: "Find which relics contain your target items and plan fissure runs.", mode: "planning" },
     { key: "build_planner", label: "Build Planner", shortLabel: "Builds", desc: "Build and optimize weapon loadouts using the damage model.", mode: "planning" },
+    { key: "portau_solver", label: "Portau Solver", shortLabel: "Portau", desc: "Compare visible hands and score likely Portau moves.", mode: "mini_games" },
+    { key: "komi_solver", label: "Komi Solver", shortLabel: "Komi", desc: "Track captures, follow the Duviri corner trap, and practice Komi.", mode: "mini_games" },
 
     { key: "imports", label: "Import / Export", shortLabel: "Import", desc: "Progress Pack tools.", mode: "system" },
     { key: "settings", label: "Settings", desc: "App preferences.", mode: "system" },
@@ -65,6 +67,11 @@ export const WORK_MODE_META: Record<WorkModeKey, { label: string; shortLabel: st
         shortLabel: "Farm",
         desc: "Find farming routes, plan relic runs, and build loadouts.",
     },
+    mini_games: {
+        label: "Mini Games",
+        shortLabel: "Games",
+        desc: "Practice and solve Warframe’s in-game mini games.",
+    },
     system: {
         label: "App & Data",
         shortLabel: "App",
@@ -72,13 +79,14 @@ export const WORK_MODE_META: Record<WorkModeKey, { label: string; shortLabel: st
     },
 };
 
-export const WORK_MODE_ORDER: WorkModeKey[] = ["command", "progression", "collection", "planning", "system"];
+export const WORK_MODE_ORDER: WorkModeKey[] = ["command", "progression", "collection", "planning", "mini_games", "system"];
 
 const WORK_MODE_DEFAULT_ROUTES: Record<WorkModeKey, PageKey> = {
     command: "dashboard",
     progression: "goals",
     collection: "inventory",
     planning: "requirements",
+    mini_games: "portau_solver",
     system: "settings",
 };
 

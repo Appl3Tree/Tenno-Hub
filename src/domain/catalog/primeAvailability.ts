@@ -44,6 +44,32 @@ for (const [path, item] of Object.entries(ALL_RAW as Record<string, AllEntry>)) 
     if (item.name) _nameToPath.set(item.name, path);
 }
 
+// Prime relic rewards name individual blueprints and parts (for example,
+// "Mag Prime Chassis Blueprint"), while the compact catalog stores those
+// components beneath their parent Prime item's path. Resolve those reward
+// aliases to the real parent path so current relic rotations affect the set.
+const _primeRootAliases = [..._allByPath.entries()]
+    .filter(([path, item]) => _isPrimeByPath.get(path) && item.name?.endsWith(" Prime"))
+    .map(([path, item]) => ({ path, name: item.name! }))
+    .sort((a, b) => b.name.length - a.name.length);
+
+function resolveRelicRewardPath(itemName: string): string | undefined {
+    const exactPath = _nameToPath.get(itemName);
+    if (exactPath) return exactPath;
+
+    const parent = _primeRootAliases.find(({ name }) => itemName.startsWith(name + " "));
+    return parent?.path;
+}
+
+// Update 45 moved these sets to the Prime Vault. Their old relic records may
+// remain in the catalog, so active mission rows must not make them available.
+// A currently offered Varzia relic or direct Varzia item still takes priority.
+const _update45VaultedPrimePaths = new Set([
+    "/Lotus/Powersuits/Alchemist/LavosPrime",
+    "/Lotus/Weapons/Tenno/LongGuns/PrimeCedo/PrimeCedoWeapon",
+    "/Lotus/Weapons/Tenno/Melee/Axe/PrimeZoren/PrimeZorenAxeWeapon",
+]);
+
 // Build _sourcesByPath from external relics drop data
 const _sourcesByPath = new Map<string, SourceEntry[]>();
 interface RelicReward { itemName?: string; chance?: number; }
@@ -56,7 +82,7 @@ for (const relic of RELICS_RAW as RelicEntry[]) {
     for (const reward of rewards ?? []) {
         const itemName = reward.itemName;
         if (!itemName) continue;
-        const path = _nameToPath.get(itemName);
+        const path = resolveRelicRewardPath(itemName);
         if (!path) continue;
         const pairKey = `${path}|${sourceLabel}`;
         if (_seenRelicItemPairs.has(pairKey)) continue;
@@ -159,6 +185,11 @@ function resolvePathStatus(
     }
 
     const directStatus = getDirectSourceStatus(path, primeResurgenceRelicKeys);
+    if (_update45VaultedPrimePaths.has(path)) {
+        const status: PrimeAvailabilityStatus = directStatus === "prime_resurgence" ? "prime_resurgence" : "vaulted";
+        memo.set(path, status);
+        return status;
+    }
     if (directStatus === "available" || directStatus === "prime_resurgence") {
         memo.set(path, directStatus);
         return directStatus;

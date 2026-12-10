@@ -26,6 +26,8 @@ export type PageKey =
     | "challenges"
     | "intrinsics"
     | "build_planner"
+    | "portau_solver"
+    | "komi_solver"
     | "relic_planner"
     | "relics";
 

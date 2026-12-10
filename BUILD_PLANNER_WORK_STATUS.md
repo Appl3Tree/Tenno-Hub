@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-10
 
+## Update 45: Tau data refresh (2026-12-09)
+
+- Refreshed the WFCD item feed (`eb46cc5bf4f368ce06b4cc2c3a9e77032deb5d7d`), WFCD drop-data feed (`2b4ea47762be36453bcdd12b5228e06fc3da8b3b`), and Public Export Plus feed (`930e171eb426373c2accff86f0ec2579c38d2a19`). Regenerated the item catalog and acquisition/search indexes; the official-derived drop snapshot now contains Tau Fornax/Perita rewards and the 22 Prime Legends relics. The updater reported and retained 13 `NaN` drop chances and one relic row without `relicName`; the generator omits that malformed relic from the lean relic index.
+- Fixed Prime availability resolution so relic component rewards such as `Mag Prime Chassis Blueprint` resolve to the existing `Mag Prime` item path. Added the three Update 45 vault moves (Lavos Prime, Cedo Prime, Dual Zoren Prime), while retaining Varzia's live Prime Resurgence priority.
+- Added official PC Update 45 max-rank overrides for 40 existing Impact, Puncture, and Slash mods, because the refreshed WFCD `All.json` still reports their pre-update values. Intermediate rank values are linearly interpolated; Puncture-cap text is displayed but left unscored. The official note says Piercing Caliber's Marrow-stack increase is future work.
+- New Tau/Prime item and mod rows remain pending canonical identities. Current WFCD feeds do not yet include Update 45's Brysko, Vondar, Rain & Shine, Dabormu, Kullervo Prime/Rauta Prime/Vitrica Prime, new resources/Arcanes, or 33 new mods; DE's live Public Export index was stale and its `origin` endpoint returned HTTP 503 during this pass. Follow the existing no-synthetic-identity rule: wait for canonical IDs, then map the already-refreshed drop rewards and vendors to those records. Sources: [Update 45: Tau](https://www.warframe.com/en/patch-notes/pc/45-0-0) and the [official PC drop tables](https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html).
+- The new Bind/Marrow/Rend status behaviors, Tau missions/vendor catalog rows, and the official x1.5 IPS Riven change are follow-up work. The Riven builder stores imported/manual stat values, so any migration must distinguish pre-update saved values from current AlecaFrame imports to avoid multiplying already-updated rolls twice.
+- No test suite, build, or browser checks were run in this pass.
+
 ## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (single-projectile DoT critical histories)
 
 - **Shared score correction:** supported one-projectile direct hits now carry their own conditional critical seed into the bounded status/tick/pool history. This prevents critical and noncritical hits from sharing one mean DoT seed before finite target health is capped. Multishot, collapsed-state, and other unsupported shapes continue to use expected values; the implementation adds no weapon-specific rule.

@@ -26,6 +26,8 @@ const Challenges = lazy(() => import("../pages/Challenges"));
 const Intrinsics = lazy(() => import("../pages/Intrinsics"));
 const RelicPlanner = lazy(() => import("../pages/Relics"));
 const BuildPlanner = lazy(() => import("../pages/BuildPlanner"));
+const PortauSolver = lazy(() => import("../pages/tools/PortauSolver"));
+const KomiSolver = lazy(() => import("../pages/tools/KomiSolver"));
 
 const PAGE_COMPONENTS: Record<PageKey, React.ComponentType> = {
     dashboard: Dashboard,
@@ -46,6 +48,8 @@ const PAGE_COMPONENTS: Record<PageKey, React.ComponentType> = {
     challenges: Challenges,
     intrinsics: Intrinsics,
     build_planner: BuildPlanner,
+    portau_solver: PortauSolver,
+    komi_solver: KomiSolver,
     relic_planner: RelicPlanner,
     relics: RelicPlanner,
 };
