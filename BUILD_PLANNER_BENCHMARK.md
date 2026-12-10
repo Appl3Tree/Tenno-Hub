@@ -1,3 +1,26 @@
+## D39-CROSS-CLASS-STRICT-WINDOW-PAIR-SAMPLE-20261210
+
+Seed `20261320` sampled 256 legal two-mod replacements around each Auto Optimize build across 12 cross-class profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each build used eight slots, a Catalyst, MR30, up to three Forma, maximum-rank incoming mods, and no Arcane or Exilus optimization. All baselines and sampled builds were capacity-legal.
+
+| Profile | Auto Optimize strict `[0,5s)` DPS | Best sampled pair DPS | Raw proposals examined | Improving pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 215,702.28 | 139,157.76 | 653 | 0 |
+| Cedo / Normal Attack | 248,932.33 | 224,244.93 | 448 | 0 |
+| Laetum / Normal Attack | 501,796.92 | 340,962.36 | 491 | 0 |
+| Soma Prime / Fully Spooled | 354,201.42 | 269,328.38 | 467 | 0 |
+| Broken War / Normal Attack | 30,247.15 | 23,982.55 | 394 | 0 |
+| Kuva Nukor / Normal Attack | 600,000.00 | 445,676.62 | 356 | 0 |
+| Nataruk / Perfect Shot | 299,256.26 | 242,349.86 | 417 | 0 |
+| Torid / Grenade Impact | 53,306.85 | 44,588.74 | 695 | 0 |
+| Tenet Envoy / Rocket Explosion | 350,495.08 | 234,630.60 | 405 | 0 |
+| Corvas Prime / Charged Shot | 442,386.96 | 335,810.60 | 468 | 0 |
+| Verglas Prime / Normal Attack | 277,695.45 | 263,590.91 | 518 | 0 |
+| Arca Titron / Heavy Slam Attack | 283,190.21 | 248,745.12 | 413 | 0 |
+
+The sample found **zero improvements across 3,072 legal pairs** from 5,725 raw proposals. These are bounded local-search results for one target setup, not exhaustive pair search, global optimality, objective-matched Underframe evidence, or browser Worker latency. The recorded optimizer and pair-scoring runs totaled **364.06s** in one local Node run; this is not a controlled timing comparison.
+
+Fixture: `scripts/fixtures/tennohubCrossClassCorpusWindowPairSample20261320.json`.
+
 ## D38-FOUR-ATTACK-THREE-TYPE-DOT-HISTORIES-20261210
 
 The bounded exact periodic-status history now keeps twelve active cohort slots and up to 128 encounter pool states, enough to retain four overlapping attacks when each attack can produce one mutually exclusive Slash, Toxin, or Electricity proc. The existing limits remain three status types per event, four same-type procs per cohort, and 512 transitions per event. Histories or expansions beyond these bounds still use the existing expected-value fallback. This changes shared encounter math only.

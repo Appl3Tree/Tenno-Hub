@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (four overlapping attacks with three DoT types)
+## CURRENT CHECKPOINT — 2026-12-10 (cross-class strict-window pair sample)
+
+- **Optimizer quality audit:** seed `20261320` sampled 256 exact legal two-mod replacements for each of 12 weapon profiles under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The strict `[0,5s)` objective found **0 improving pairs across 3,072 legal builds**, after 5,725 raw proposals. Every optimizer baseline and sampled build was capacity-legal.
+- **Scope:** profiles cover rifles, hybrid shotguns, Incarnon weapons, spooling rifles, melee, beam secondaries, bows, explosives, Archguns, companion weapons, and heavy melee. Samples are bounded local evidence for this one target setup, not exhaustive pair search or global-optimality evidence.
+- **Runtime:** recorded optimizer and pair-scoring calls totaled **364.06s** in local Node; this is not browser Worker latency or a controlled timing comparison.
+- **Still open:** the matching Expected TTK pair sample is running; objective-matched native Underframe comparisons, controlled browser Worker latency, and broader search remain open. Detailed weapon-specific mechanics remain paused.
+- Full results and the fixture are in `BUILD_PLANNER_BENCHMARK.md` section D39.
+
+## PRIOR CHECKPOINT — 2026-12-10 (four overlapping attacks with three DoT types)
 
 - **Shared encounter math:** bounded exact histories now retain twelve active DoT cohorts across up to 128 encounter pool states, covering four overlapping attacks that can each branch among three mutually exclusive DoT types. Per-event types remain capped at three, same-type procs at four per cohort, and transitions at 512 per event; unsupported or over-bound cases retain the expected-value fallback. No weapon-specific behavior was added.
 - **Exact four-attack Health-cap oracle:** four attacks at t=0, 1, 2, and 3 choose Slash, Toxin, or Electricity equally against 16 Health. Exact capping over 81 histories gives **1124/81 status damage** and **172/81 Health remaining**; the previous 32-state / nine-cohort bound returned **13.703704 damage**.
