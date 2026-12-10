@@ -69,16 +69,15 @@ export default function KomiSolver() {
     });
     const isCurrentWinEstimate = winEstimate !== null && winEstimatePositionKey === currentWinEstimateKey;
     const winEstimateIsUpdating = position.toMove === "you" && !!recommendation && !isCurrentWinEstimate;
-    const visibleWinEstimate = winEstimate && !(winEstimate.guaranteedWin && !isCurrentWinEstimate)
-        ? winEstimate
-        : null;
+    const winEstimateIsPending = !isCurrentWinEstimate && !position.winner && !isDrawn && !currentSideBlocked;
+    const visibleWinEstimate = isCurrentWinEstimate ? winEstimate : null;
     const winEstimateLabel = visibleWinEstimate?.guaranteedWin
         ? "GUARANTEED WIN"
-        : visibleWinEstimate && !isCurrentWinEstimate ? "LAST ESTIMATE" : "EST. WIN CHANCE";
+        : winEstimateIsPending ? "WIN CHANCE" : "EST. WIN CHANCE";
     const winEstimateCaption = position.toMove === "house"
-        ? practiceMode ? "House turn" : "Awaiting House move"
+        ? practiceMode ? "House is moving" : "Awaiting House move"
         : winEstimateIsUpdating
-            ? visibleWinEstimate ? "Updating · previous estimate" : "Calculating estimate…"
+            ? winEstimate ? "Updating estimate…" : "Calculating estimate…"
             : visibleWinEstimate?.guaranteedWin
                 ? "Immediate capture wins"
                 : visibleWinEstimate ? `${visibleWinEstimate.samples} local rollouts` : "Estimate unavailable";
@@ -394,22 +393,18 @@ export default function KomiSolver() {
                         {!position.winner && !isDrawn && !currentSideBlocked && (
                             <>
                                 <div
-                                    className={`komi-win-chance-row${winEstimateIsUpdating ? " is-updating" : !isCurrentWinEstimate && visibleWinEstimate ? " is-stale" : ""}`}
+                                    className={`komi-win-chance-row${winEstimateIsPending ? " is-updating" : ""}`}
                                     role="img"
                                     aria-live="polite"
-                                    aria-label={winEstimateIsUpdating
-                                        ? visibleWinEstimate
-                                            ? `Updating. Previous estimated chance: ${Math.min(99, Math.round(visibleWinEstimate.winProbability * 100))} percent`
-                                            : "Calculating your estimated win chance"
-                                        : position.toMove === "house"
-                                            ? visibleWinEstimate
-                                                ? `Last estimate: ${Math.min(99, Math.round(visibleWinEstimate.winProbability * 100))} percent. Waiting for the House move.`
-                                                : "Waiting for a player win estimate"
-                                            : visibleWinEstimate?.guaranteedWin
-                                                ? "Guaranteed win: this move immediately reaches ten captures"
-                                                : visibleWinEstimate
-                                                    ? `Estimated chance of You winning: ${Math.min(99, Math.round(visibleWinEstimate.winProbability * 100))} percent`
-                                                    : "Estimate unavailable"}
+                                    aria-label={winEstimateIsPending
+                                        ? position.toMove === "house"
+                                            ? "Win estimate pending until the House move is recorded"
+                                            : "Calculating the win estimate for this position"
+                                        : visibleWinEstimate?.guaranteedWin
+                                            ? "Guaranteed win: this move immediately reaches ten captures"
+                                            : visibleWinEstimate
+                                                ? `Estimated chance of You winning: ${Math.min(99, Math.round(visibleWinEstimate.winProbability * 100))} percent`
+                                                : "Estimate unavailable"}
                                 >
                                     <div className="komi-win-chance">
                                         <strong>{visibleWinEstimate
