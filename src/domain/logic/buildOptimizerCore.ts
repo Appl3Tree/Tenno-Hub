@@ -3466,9 +3466,11 @@ const ENCOUNTER_TTK_FACTION_BASE_TRANSITION_RESERVE = 2;
 // Long mixed-pool TTK encounters can have valleys that require replacing four
 // mod families at once. Keep this rescue bounded to a small family-diverse pool.
 const ENCOUNTER_TTK_MULTI_SWAP_SIZE = 4;
-const ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT = 8;
+const ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT = 9;
 const ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT = 48;
 const ENCOUNTER_TTK_MULTI_SWAP_MIN_SECONDS = 5;
+const ENCOUNTER_TTK_MULTI_SWAP_STATUS_DURATION_ELEMENT_RESERVE_LIMIT = 24;
+const ENCOUNTER_TTK_MULTI_SWAP_STATUS_DURATION_ELEMENT_TAIL_RESERVE_LIMIT = 36;
 // Close every Expected TTK build against its exact legal one-mod neighborhood.
 // Repeat after improvements so the final returned list is locally stable.
 const ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES = 8;
@@ -6033,9 +6035,11 @@ function refineBuildByExpectedEncounter(
                 // Keep the finite-search families that most often complement one
                 // another available together before filling by proxy rank.
                 const familyPriority = [
-                    "status-damage", "critical", "faction-damage",
+                    "status-duration", "status-damage", "critical", "faction-damage",
                     "elemental-electricity-status", "elemental-heat-status",
                     "elemental-cold-status", "elemental-toxin-status",
+                    "elemental-electricity", "elemental-heat",
+                    "elemental-cold", "elemental-toxin",
                     "base-damage", "multishot", "fire-rate", "weapon-tempo",
                     "status", "elemental",
                 ];
@@ -6070,7 +6074,33 @@ function refineBuildByExpectedEncounter(
                                     : [],
                             );
                             const incomingOrders: Candidate[][] = [incomingCombo];
-                            if (elementPositions.length > 1) {
+                            const incomingFamilies = incomingCombo.map(expectedEncounterCandidateFamilies);
+                            const packageElements = new Set(incomingFamilies.flatMap((families) => families.flatMap((family) => {
+                                const match = /^elemental-(heat|cold|electricity|toxin)(?:-status)?$/.exec(family);
+                                return match ? [match[1]] : [];
+                            })));
+                            const hasStatusDuration = incomingFamilies.some((families) => families.includes("status-duration"));
+                            if (hasStatusDuration && packageElements.size >= 3 && elementPositions.length > 2) {
+                                const permutations: Candidate[][] = [];
+                                const permute = (remaining: Candidate[], ordered: Candidate[]) => {
+                                    if (remaining.length === 0) {
+                                        const order = [...incomingCombo];
+                                        for (let index = 0; index < elementPositions.length; index++) {
+                                            order[elementPositions[index]] = ordered[index];
+                                        }
+                                        permutations.push(order);
+                                        return;
+                                    }
+                                    for (let index = 0; index < remaining.length; index++) {
+                                        permute(
+                                            [...remaining.slice(0, index), ...remaining.slice(index + 1)],
+                                            [...ordered, remaining[index]],
+                                        );
+                                    }
+                                };
+                                permute(elementPositions.map((index) => incomingCombo[index]), []);
+                                incomingOrders.splice(0, incomingOrders.length, ...permutations);
+                            } else if (elementPositions.length > 1) {
                                 const reversedElementOrder = [...incomingCombo];
                                 const reversedElements = elementPositions
                                     .map((index) => incomingCombo[index])
@@ -6167,6 +6197,65 @@ function refineBuildByExpectedEncounter(
                         .sort((left, right) => right.proxyScore - left.proxyScore);
                     const highOrderShortlist: EncounterReplacementProposal[] = [];
                     const includedHighOrderFamilies = new Set<string>();
+                    // Duration can amplify several independent DoT families at
+                    // once, but its sustained proxy often ranks below direct
+                    // damage candidates. Reserve exact slots for distinct
+                    // duration + three-primary-element family combinations.
+                    const statusDurationElementPackages = new Map<string, EncounterReplacementProposal>();
+                    const statusDurationElementTailPackages = new Map<string, EncounterReplacementProposal>();
+                    for (const proposal of rankedHighOrderProposals) {
+                        const families = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                        const hasStatusDuration = families.some((entry) => entry.includes("status-duration"));
+                        const primaryElements = new Set(families.flatMap((entry) => entry.flatMap((family) => {
+                            const match = /^elemental-(heat|cold|electricity|toxin)(?:-status)?$/.exec(family);
+                            return match ? [match[1]] : [];
+                        })));
+                        const elementOrder = proposal.slots.flatMap((mod, index) => {
+                            if (!mod) return [];
+                            const orderedFamilies = expectedEncounterCandidateFamilies({
+                                mod,
+                                rank: proposal.ranks[index] ?? mod.fusionLimit,
+                            }).filter((family) => /^elemental-(heat|cold|electricity|toxin)(?:-status)?$/.test(family));
+                            return orderedFamilies.length ? [orderedFamilies.sort().join("+")] : [];
+                        });
+                        const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                        const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                            ? expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })
+                            : [],
+                        ).sort();
+                        const incomingSignature = proposal.candidates
+                            .map((candidate) => `${candidate.mod.uniqueName}@${candidate.rank}`)
+                            .sort()
+                            .join("|");
+                        const packageSignature = `${proposal.elementTransition}::${incomingSignature}::${elementOrder.join(">")}::${outgoingFamilies.join("+")}`;
+                        if (hasStatusDuration && primaryElements.size >= 3 &&
+                            !statusDurationElementPackages.has(packageSignature)) {
+                            statusDurationElementPackages.set(packageSignature, proposal);
+                        }
+                        const outgoingPrimaryElementCount = slots.reduce((count, mod, index) => {
+                            if (!mod || retainedNames.has(mod.uniqueName)) return count;
+                            const rank = ranks[index] ?? mod.fusionLimit;
+                            return count + Number(hasPrimaryElementContribution(mod.effectsByRank[rank] ?? mod.effect));
+                        }, 0);
+                        const hasOutgoingStatusSynergy = outgoingFamilies.some((family) =>
+                            family === "status" || family === "status-damage" || family === "base-damage",
+                        );
+                        if (hasStatusDuration && primaryElements.size >= 3 && outgoingPrimaryElementCount >= 2 &&
+                            hasOutgoingStatusSynergy && !statusDurationElementTailPackages.has(packageSignature)) {
+                            statusDurationElementTailPackages.set(packageSignature, proposal);
+                        }
+                    }
+                    for (const proposal of statusDurationElementTailPackages.values()) {
+                        if (highOrderShortlist.length >= ENCOUNTER_TTK_MULTI_SWAP_STATUS_DURATION_ELEMENT_TAIL_RESERVE_LIMIT) break;
+                        highOrderShortlist.push(proposal);
+                        includedHighOrderFamilies.add(proposal.elementTransition);
+                    }
+                    for (const proposal of statusDurationElementPackages.values()) {
+                        if (highOrderShortlist.length >= ENCOUNTER_TTK_MULTI_SWAP_STATUS_DURATION_ELEMENT_RESERVE_LIMIT) break;
+                        if (highOrderShortlist.includes(proposal)) continue;
+                        highOrderShortlist.push(proposal);
+                        includedHighOrderFamilies.add(proposal.elementTransition);
+                    }
                     for (const proposal of rankedHighOrderProposals) {
                         if (highOrderShortlist.length >= ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT) break;
                         if (includedHighOrderFamilies.has(proposal.elementTransition)) continue;

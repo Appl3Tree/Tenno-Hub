@@ -1,0 +1,1560 @@
+{
+  "seed": 20261218,
+  "randomGenerator": "Mulberry32; fixture seeds are base seed plus Math.imul(index + 1, 0x9e3779b9), uint32",
+  "sampleMethod": "Uniform sampling without replacement over outgoing-4-mod × incoming-eligible-pool-4-mod tuples; incompatible or illegal tuples are rejected",
+  "swapSize": 4,
+  "samplesPerFixture": 32,
+  "assumptions": {
+    "faction": "Corpus",
+    "target": {
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "mainSlots": 8,
+    "catalyst": true,
+    "masteryRank": 30,
+    "formaLimit": 3,
+    "incomingRanks": "maximum rank",
+    "arcaneOptimization": false,
+    "exilusOptimization": false,
+    "moves": "replace exactly 4 installed mods with 4 distinct eligible full-catalog mods; reassign slots and allow up to three Forma",
+    "score": "exact finite Expected TTK"
+  },
+  "fixtureCount": 12,
+  "fixtures": [
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "Incarnon secondary",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "selection": "fixed"
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "selection": "fixed"
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "selection": "fixed"
+    },
+    {
+      "category": "Incarnon explosive",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "selection": "fixed"
+    },
+    {
+      "category": "explosive primary",
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "selection": "seeded"
+    },
+    {
+      "category": "Archgun",
+      "weapon": "Mausolon (Archwing)",
+      "attack": "Auto",
+      "selection": "seeded"
+    },
+    {
+      "category": "companion weapon",
+      "weapon": "Verglas Prime",
+      "attack": "Normal Attack",
+      "selection": "seeded"
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Arca Titron",
+      "attack": "Heavy Slam Attack",
+      "selection": "seeded"
+    }
+  ],
+  "results": [
+    {
+      "category": "rifle",
+      "selection": "fixed",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 2674696987,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 59,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 3.911767937589276,
+      "optimizerDps": 766916.6596443933,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 82988,
+      "rawProposalUniverse": 31858820,
+      "rawProposalsExamined": 214,
+      "rawProposalCoveragePercent": 0.001,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 14.953,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 30.423792288822415,
+      "bestSampledDps": 98607.03660871989,
+      "bestSampledRemovedMods": [
+        "Malignant Force",
+        "Rime Rounds",
+        "Galvanized Aptitude",
+        "Primed Bane Of Corpus"
+      ],
+      "bestSampledAddedMods": [
+        "Bane Of Corpus",
+        "Continuous Misery",
+        "Spring-Loaded Chamber",
+        "Tainted Mag"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Bane Of Corpus",
+            "rank": 5
+          },
+          {
+            "name": "Continuous Misery",
+            "rank": 3
+          },
+          {
+            "name": "Spring-Loaded Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Tainted Mag",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "hybrid shotgun",
+      "selection": "fixed",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 1034165460,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 59,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 10.486979225791803,
+      "optimizerDps": 286069.03240751766,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 42360.5,
+      "rawProposalUniverse": 31858820,
+      "rawProposalsExamined": 85,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 37.647,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 34.006342944715634,
+      "bestSampledDps": 88218.8362587862,
+      "bestSampledRemovedMods": [
+        "Primed Chilling Grasp",
+        "Toxic Barrage",
+        "Primed Ravage",
+        "Galvanized Savvy"
+      ],
+      "bestSampledAddedMods": [
+        "Incendiary Coat",
+        "Primed Point Blank",
+        "Shrapnel Shot",
+        "Tactical Pump"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Blunderbuss",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Hell",
+            "rank": 10
+          },
+          {
+            "name": "Incendiary Coat",
+            "rank": 5
+          },
+          {
+            "name": "Magnetic Strafe",
+            "rank": 3
+          },
+          {
+            "name": "Shotgun Barrage",
+            "rank": 5
+          },
+          {
+            "name": "Primed Point Blank",
+            "rank": 10
+          },
+          {
+            "name": "Shrapnel Shot",
+            "rank": 5
+          },
+          {
+            "name": "Tactical Pump",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon secondary",
+      "selection": "fixed",
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 3688601229,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 62,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 4.000000000000001,
+      "optimizerDps": 749999.9999999999,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 76537.2,
+      "rawProposalUniverse": 39049150,
+      "rawProposalsExamined": 116,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 27.586,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 22.01315789473684,
+      "bestSampledDps": 136282.12791392696,
+      "bestSampledRemovedMods": [
+        "Primed Expel Corpus",
+        "Scorch",
+        "Galvanized Shot",
+        "Galvanized Diffusion"
+      ],
+      "bestSampledAddedMods": [
+        "Amalgam Barrel Diffusion",
+        "Carnis Stinger",
+        "Jolt",
+        "Jugulus Spines"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Amalgam Barrel Diffusion",
+            "rank": 5
+          },
+          {
+            "name": "Frostbite",
+            "rank": 3
+          },
+          {
+            "name": "Primed Convulsion",
+            "rank": 10
+          },
+          {
+            "name": "Jolt",
+            "rank": 3
+          },
+          {
+            "name": "Anemic Agility",
+            "rank": 5
+          },
+          {
+            "name": "Pistol Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Carnis Stinger",
+            "rank": 5
+          },
+          {
+            "name": "Jugulus Spines",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "spooling rifle",
+      "selection": "fixed",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 2048069702,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 60,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Hata-Satya",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 5.964724645839199,
+      "optimizerDps": 502956.99770360655,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 479669,
+      "rawProposalUniverse": 34134450,
+      "rawProposalsExamined": 69,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 46.377,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 86.8033683692913,
+      "bestSampledDps": 34560.8708090366,
+      "bestSampledRemovedMods": [
+        "Vital Sense",
+        "Galvanized Chamber",
+        "Hata-Satya",
+        "Vile Acceleration"
+      ],
+      "bestSampledAddedMods": [
+        "Fanged Fusillade",
+        "Primed Bane Of Corpus",
+        "Primed Magazine Warp",
+        "Vigilante Fervor"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Bane Of Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Vigilante Fervor",
+            "rank": 5
+          },
+          {
+            "name": "Primed Cryo Rounds",
+            "rank": 10
+          },
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Aptitude",
+            "rank": 10
+          },
+          {
+            "name": "Fanged Fusillade",
+            "rank": 5
+          },
+          {
+            "name": "Primed Magazine Warp",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "melee",
+      "selection": "fixed",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 407538175,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 58,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 39,
+      "optimizerDps": 76923.0769230769,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 23159.4,
+      "rawProposalUniverse": 29698900,
+      "rawProposalsExamined": 86,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 37.209,
+      "improvementsFound": 1,
+      "bestSampledTtkSeconds": 28,
+      "bestSampledDps": 107142.85714285738,
+      "bestSampledRemovedMods": [
+        "Molten Impact",
+        "Volcanic Edge",
+        "Condition Overload",
+        "Melee Prowess"
+      ],
+      "bestSampledAddedMods": [
+        "Lasting Sting",
+        "Shocking Touch",
+        "Vicious Frost",
+        "Virulent Scourge"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Galvanized Steel",
+            "rank": 10
+          },
+          {
+            "name": "Shocking Touch",
+            "rank": 5
+          },
+          {
+            "name": "Vicious Frost",
+            "rank": 3
+          },
+          {
+            "name": "Virulent Scourge",
+            "rank": 3
+          },
+          {
+            "name": "Primed Pressure Point",
+            "rank": 10
+          },
+          {
+            "name": "Primed Smite Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Elementalist",
+            "rank": 10
+          },
+          {
+            "name": "Lasting Sting",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": [
+        {
+          "removedMods": [
+            "Molten Impact",
+            "Volcanic Edge",
+            "Condition Overload",
+            "Melee Prowess"
+          ],
+          "addedMods": [
+            "Lasting Sting",
+            "Shocking Touch",
+            "Vicious Frost",
+            "Virulent Scourge"
+          ],
+          "ttkSeconds": 28,
+          "dps": 107142.85714285738,
+          "build": [
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            },
+            {
+              "name": "Shocking Touch",
+              "rank": 5
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Primed Pressure Point",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Elementalist",
+              "rank": 10
+            },
+            {
+              "name": "Lasting Sting",
+              "rank": 10
+            }
+          ],
+          "formaUsed": 3,
+          "capacityLegal": true
+        }
+      ]
+    },
+    {
+      "category": "beam secondary",
+      "selection": "fixed",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 3061973944,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 62,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 3.5624999999999996,
+      "optimizerDps": 842105.2631578951,
+      "optimizerFormaUsed": 1,
+      "optimizerElapsedMs": 66624.5,
+      "rawProposalUniverse": 39049150,
+      "rawProposalsExamined": 66,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 48.485,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 27.062499999999996,
+      "bestSampledDps": 110854.5034642028,
+      "bestSampledRemovedMods": [
+        "Pistol Pestilence",
+        "Frostbite",
+        "Galvanized Shot",
+        "Pistol Elementalist"
+      ],
+      "bestSampledAddedMods": [
+        "Hemorrhage",
+        "Maim",
+        "Primed Expel Corpus",
+        "Slip Magazine"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Convulsion",
+            "rank": 10
+          },
+          {
+            "name": "Magnetic Might",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Diffusion",
+            "rank": 10
+          },
+          {
+            "name": "Lethal Torrent",
+            "rank": 5
+          },
+          {
+            "name": "Hemorrhage",
+            "rank": 5
+          },
+          {
+            "name": "Maim",
+            "rank": 5
+          },
+          {
+            "name": "Primed Expel Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Slip Magazine",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "bow",
+      "selection": "fixed",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 1421442417,
+      "candidatePool": 101,
+      "eligibleFullPoolCandidates": 58,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Amalgam Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 6.125673425935613,
+      "optimizerDps": 489742.0726508597,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 28731.6,
+      "rawProposalUniverse": 29698900,
+      "rawProposalsExamined": 83,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 38.554,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 27.7,
+      "bestSampledDps": 108303.24909747303,
+      "bestSampledRemovedMods": [
+        "Malignant Force",
+        "Point Strike",
+        "Primed Cryo Rounds",
+        "Magnetic Capacity"
+      ],
+      "bestSampledAddedMods": [
+        "Argon Scope",
+        "Internal Bleeding",
+        "Sawtooth Clip",
+        "Thermite Rounds"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Amalgam Serration",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Aptitude",
+            "rank": 10
+          },
+          {
+            "name": "Argon Scope",
+            "rank": 5
+          },
+          {
+            "name": "Internal Bleeding",
+            "rank": 5
+          },
+          {
+            "name": "Sawtooth Clip",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "Incarnon explosive",
+      "selection": "fixed",
+      "weapon": "Torid",
+      "attack": "Grenade Impact",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 4075878186,
+      "candidatePool": 104,
+      "eligibleFullPoolCandidates": 60,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 9.000000000000004,
+      "optimizerDps": 333333.3333333333,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 53868.3,
+      "rawProposalUniverse": 34134450,
+      "rawProposalsExamined": 130,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 24.615,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 38.72905198776757,
+      "bestSampledDps": 77461.22990429871,
+      "bestSampledRemovedMods": [
+        "Malignant Force",
+        "Thermite Rounds",
+        "Galvanized Aptitude",
+        "Galvanized Chamber"
+      ],
+      "bestSampledAddedMods": [
+        "Continuous Misery",
+        "Critical Delay",
+        "Firestorm",
+        "Spring-Loaded Chamber"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          },
+          {
+            "name": "Primed Bane Of Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Continuous Misery",
+            "rank": 3
+          },
+          {
+            "name": "Critical Delay",
+            "rank": 5
+          },
+          {
+            "name": "Firestorm",
+            "rank": 3
+          },
+          {
+            "name": "Spring-Loaded Chamber",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "explosive primary",
+      "selection": "seeded",
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 2435346659,
+      "candidatePool": 106,
+      "eligibleFullPoolCandidates": 60,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 3.900000000000002,
+      "optimizerDps": 769230.769230769,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 28113.8,
+      "rawProposalUniverse": 34134450,
+      "rawProposalsExamined": 92,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 34.783,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 28.000000000000007,
+      "bestSampledDps": 107142.85714285684,
+      "bestSampledRemovedMods": [
+        "High Voltage",
+        "Vital Sense",
+        "Primed Bane Of Corpus",
+        "Rifle Elementalist"
+      ],
+      "bestSampledAddedMods": [
+        "Bane Of Corpus",
+        "Hellfire",
+        "Internal Bleeding",
+        "Thermite Rounds"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Stormbringer",
+            "rank": 5
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          },
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Hellfire",
+            "rank": 5
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Bane Of Corpus",
+            "rank": 5
+          },
+          {
+            "name": "Internal Bleeding",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "Archgun",
+      "selection": "seeded",
+      "weapon": "Mausolon (Archwing)",
+      "attack": "Auto",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 794815132,
+      "candidatePool": 38,
+      "eligibleFullPoolCandidates": 35,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Hypothermic Shell",
+          "rank": 3
+        },
+        {
+          "name": "Contamination Casing",
+          "rank": 3
+        },
+        {
+          "name": "Primed Rubedo-Lined Barrel",
+          "rank": 10
+        },
+        {
+          "name": "Automatic Trigger",
+          "rank": 5
+        },
+        {
+          "name": "Magnetized Cycle",
+          "rank": 3
+        },
+        {
+          "name": "Hollowed Bullets",
+          "rank": 3
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 4.359638592279015,
+      "optimizerDps": 688130.4347826088,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 21050.5,
+      "rawProposalUniverse": 3665200,
+      "rawProposalsExamined": 191,
+      "rawProposalCoveragePercent": 0.005,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 16.754,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 9.41915227629513,
+      "bestSampledDps": 318500.0000000001,
+      "bestSampledRemovedMods": [
+        "Primed Deadly Efficiency",
+        "Automatic Trigger",
+        "Hollowed Bullets",
+        "Primed Dual Rounds"
+      ],
+      "bestSampledAddedMods": [
+        "Charged Bullets",
+        "Critical Focus",
+        "Modified Munitions",
+        "Venomous Clip"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Rubedo-Lined Barrel",
+            "rank": 10
+          },
+          {
+            "name": "Hypothermic Shell",
+            "rank": 3
+          },
+          {
+            "name": "Contamination Casing",
+            "rank": 3
+          },
+          {
+            "name": "Charged Bullets",
+            "rank": 3
+          },
+          {
+            "name": "Venomous Clip",
+            "rank": 5
+          },
+          {
+            "name": "Magnetized Cycle",
+            "rank": 3
+          },
+          {
+            "name": "Critical Focus",
+            "rank": 5
+          },
+          {
+            "name": "Modified Munitions",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "companion weapon",
+      "selection": "seeded",
+      "weapon": "Verglas Prime",
+      "attack": "Normal Attack",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 3449250901,
+      "candidatePool": 107,
+      "eligibleFullPoolCandidates": 59,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Infected Clip",
+          "rank": 5
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 6.416666666666669,
+      "optimizerDps": 467532.4675324676,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 56976.2,
+      "rawProposalUniverse": 31858820,
+      "rawProposalsExamined": 92,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 34.783,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 17.682456140350887,
+      "bestSampledDps": 169659.68846115688,
+      "bestSampledRemovedMods": [
+        "Infected Clip",
+        "Rime Rounds",
+        "Magnetic Capacity",
+        "Galvanized Aptitude"
+      ],
+      "bestSampledAddedMods": [
+        "Bladed Rounds",
+        "Cryo Rounds",
+        "Sawtooth Clip",
+        "Vile Acceleration"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Sawtooth Clip",
+            "rank": 5
+          },
+          {
+            "name": "High Voltage",
+            "rank": 3
+          },
+          {
+            "name": "Cryo Rounds",
+            "rank": 5
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Primed Bane Of Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Bladed Rounds",
+            "rank": 5
+          },
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    },
+    {
+      "category": "heavy melee",
+      "selection": "seeded",
+      "weapon": "Arca Titron",
+      "attack": "Heavy Slam Attack",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "conditionalState": "realistic",
+      "seed": 1808719374,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 58,
+      "swapSize": 4,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Shocking Touch",
+          "rank": 5
+        },
+        {
+          "name": "Voltaic Strike",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "optimizerTtkSeconds": 5.917764679969669,
+      "optimizerDps": 506948.1742243553,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 14003.6,
+      "rawProposalUniverse": 29698900,
+      "rawProposalsExamined": 89,
+      "rawProposalCoveragePercent": 0,
+      "requestedSample": 32,
+      "sampledLegalMoves": 32,
+      "legalAcceptanceRatePercent": 35.955,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 18.38029029488459,
+      "bestSampledDps": 163218.31439381174,
+      "bestSampledRemovedMods": [
+        "Galvanized Steel",
+        "Shocking Touch",
+        "Galvanized Reflex",
+        "Primed Pressure Point"
+      ],
+      "bestSampledAddedMods": [
+        "Focus Energy",
+        "Organ Shatter",
+        "Pressure Point",
+        "Weeping Wounds"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Smite Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Elementalist",
+            "rank": 10
+          },
+          {
+            "name": "Voltaic Strike",
+            "rank": 3
+          },
+          {
+            "name": "Focus Energy",
+            "rank": 3
+          },
+          {
+            "name": "Seismic Wave",
+            "rank": 3
+          },
+          {
+            "name": "Organ Shatter",
+            "rank": 5
+          },
+          {
+            "name": "Pressure Point",
+            "rank": 5
+          },
+          {
+            "name": "Weeping Wounds",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "topImprovements": []
+    }
+  ]
+}

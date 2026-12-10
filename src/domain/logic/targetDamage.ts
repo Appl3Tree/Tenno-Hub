@@ -971,7 +971,9 @@ interface HeatDotState {
  * expected stacks are a mean-field estimate, not random rolls; Viral, Magnetic,
  * and Corrosive use tracked status-presence probability for their first-stack
  * bonus. Heat armor strip uses its documented ramp/decay timeline; same-source Heat DoT refresh/stacking
- * is one shared tick stream. Simultaneous Electricity ticks share one pulse
+ * is one shared tick stream. Up to two active per-event DoT proc-count cohorts
+ * remain exact; their packed history slots are reused after the final tick.
+ * Simultaneous Electricity ticks share one pulse
  * while keeping their timers. Configured Electricity/Gas ticks deplete separate
  * same-profile pools, and Gas continues after the host dies; at Gas cap, old
  * stack tick events are reduced with oldest-stack replacement. A configured
@@ -1101,7 +1103,7 @@ export function simulateExpectedWeaponEncounter(
     }
     let nextMagneticBreakEventId = 1;
     let nextDotStatusEventId = 1;
-    let trackedDotStatusCohorts = 0;
+    const activeDotStatusSlots = new Set<number>();
     let encounterPoolStates: EncounterPoolState[] = killed
         ? []
         : [{
@@ -1278,13 +1280,14 @@ export function simulateExpectedWeaponEncounter(
             ...(withExtraProjectileDistribution ? [withExtraProjectileDistribution] : []),
             ...(projectileDistribution ? [projectileDistribution] : []),
         ];
-        // Keep at most two status-count slots attached to the bounded pool
-        // histories. A vector outcome preserves mutually exclusive status types
-        // from the same weighted roll; each slot encodes zero, one, or two procs.
+        // Keep at most two active status-count slots attached to the bounded
+        // pool histories. Completed events release their slot after the final
+        // tick. A vector outcome preserves mutually exclusive status types from
+        // the same weighted roll; each slot encodes zero, one, or two procs.
         if (
             uniqueTypes.length === 0 ||
             uniqueTypes.length > maxTrackedDotStatusCohorts ||
-            trackedDotStatusCohorts + uniqueTypes.length > maxTrackedDotStatusCohorts ||
+            activeDotStatusSlots.size + uniqueTypes.length > maxTrackedDotStatusCohorts ||
             allDistributions.some((distribution) => distribution.totalProbability <= 0) ||
             !poolStateDistributionExact ||
             allDistributions.some((distribution) => distribution.outcomes.some((outcome) =>
@@ -1305,8 +1308,12 @@ export function simulateExpectedWeaponEncounter(
             return undefined;
         }
 
+        const availableSlots = Array.from(
+            { length: maxTrackedDotStatusCohorts },
+            (_, index) => index,
+        ).filter((index) => !activeDotStatusSlots.has(index)).slice(0, uniqueTypes.length);
         const slotsByType = Object.fromEntries(uniqueTypes.map((type, index) => {
-            const shift = (trackedDotStatusCohorts + index) * 2;
+            const shift = availableSlots[index]! * 2;
             return [type, { mask: 0b11 << shift, shift }];
         })) as Partial<Record<StatusDamageType, StatusProcCountSlot>>;
         const nextStates: EncounterPoolState[] = [];
@@ -1368,21 +1375,20 @@ export function simulateExpectedWeaponEncounter(
             encounterPoolStates = nextStates;
             finishEncounterPoolTransition();
         }
-        trackedDotStatusCohorts += uniqueTypes.length;
+        for (const slot of availableSlots) activeDotStatusSlots.add(slot);
         return slotsByType;
     };
     const branchDotStatusCounts = (
         type: StatusDamageType,
         outcomes: readonly StatusProcCountOutcome[],
-    ): number => {
-        const slotsByType = branchDotStatusCountVector(
+    ): StatusProcCountSlot | undefined => {
+        return branchDotStatusCountVector(
             outcomes.map((outcome) => ({
                 counts: { [type]: outcome.count },
                 probability: outcome.probability,
             })),
             [type],
-        );
-        return slotsByType?.[type]?.mask ?? 0;
+        )?.[type];
     };
     const magneticBreakProcTimesAfterPoolTransition = (
         state: EncounterPoolState,
@@ -1810,6 +1816,11 @@ export function simulateExpectedWeaponEncounter(
                     pendingDotDamageMultipliersByType: state.pendingDotDamageMultipliersByType,
                     ...magneticBreakProcState,
                 });
+            }
+        }
+        for (const contribution of statusDamageContributions ?? []) {
+            if (contribution.branchTracked && contribution.expiresAfterTick) {
+                activeDotStatusSlots.delete(contribution.statusCountShift / 2);
             }
         }
         encounterPoolStates = nextStates;
@@ -2870,6 +2881,7 @@ export function simulateExpectedWeaponEncounter(
             ) return false;
             const rule = STATUS_EFFECT_RULES[type];
             return rule.firstTickSeconds !== null &&
+                attackTime + rule.firstTickSeconds <= maxDurationSeconds + 1e-9 &&
                 countStatusDamageTicks(type, rule.durationSeconds * durationMultiplier) > 0 &&
                 finiteNonNegative(input.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
                 finiteNonNegative(applicationsByType[type] ?? 0) > 0;
@@ -2985,12 +2997,11 @@ export function simulateExpectedWeaponEncounter(
                         { count: 1, probability: presenceProbability },
                     ]
                     : undefined;
-            const statusCountMask = jointStatusCountSlot?.mask ?? (
-                branchDistribution ? branchDotStatusCounts(type, branchDistribution) : 0
-            );
-            const statusCountShift = jointStatusCountSlot?.shift ?? (
-                statusCountMask === 0 ? 0 : (trackedDotStatusCohorts - 1) * 2
-            );
+            const fallbackStatusCountSlot = jointStatusCountSlot === undefined && branchDistribution
+                ? branchDotStatusCounts(type, branchDistribution)
+                : undefined;
+            const statusCountMask = jointStatusCountSlot?.mask ?? fallbackStatusCountSlot?.mask ?? 0;
+            const statusCountShift = jointStatusCountSlot?.shift ?? fallbackStatusCountSlot?.shift ?? 0;
             const branchTracked = statusCountMask !== 0;
             const damagePerStatusProc = canTrackExactProcCount && applications > 0
                 ? damagePerScheduledTick / applications

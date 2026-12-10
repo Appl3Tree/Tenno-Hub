@@ -297,6 +297,34 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("reuses DoT history slots after an event's final tick", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 16,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            statusProcWeightsByType: { slash: 1 },
+            statusRollsPerAttack: 0.75,
+            dotDamagePerAttackByType: { slash: 7.5 },
+            dotDamagePerApplicationByType: { slash: 10 },
+            statusDurationMultiplier: 1 / 6,
+            attackIntervalSeconds: 2,
+            maxAttacks: 3,
+            maxDurationSeconds: 5,
+        });
+
+        // One Slash tick lands per attack at t=1, 3, and 5 seconds. Each
+        // attack independently applies a 10-damage proc with 75% probability.
+        // Exact histories leave 1.09375 expected Health; averaging the third
+        // event to 7.5 damage before the 6-Health cap overstates its damage.
+        expect(result.attacks).toBe(3);
+        expect(result.statusDamageByPool.health).toBeCloseTo(14.90625, 8);
+        expect(result.remainingPools.health).toBeCloseTo(1.09375, 8);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("uses the Wiki Auto-Spool rate ramp for finite target timing", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },
@@ -1836,7 +1864,7 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
-    it("uses expected ticks after the bounded two-cohort history budget", () => {
+    it("reuses the bounded history slots for nonoverlapping DoT cohorts", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},
             health: 100,
@@ -1852,13 +1880,12 @@ describe("finite expected-value weapon encounters", () => {
             dotDamagePerApplicationByType: { slash: 60 },
         });
 
-        // The first two cohorts are tracked exactly; the next three use
-        // expected ticks. Their damage is capped by the remaining target pools.
+        // The six Slash ticks finish before the next attack, so each event's
+        // history slot can be reused. With N~Binomial(5, .5), the target takes
+        // min(60*N, 100) total damage: 90.625 expected, with 9.375 remaining.
         expect(result.attacks).toBe(5);
-        expect(result.statusDamageByPool.health).toBeCloseTo(97.5, 12);
-        // Remaining pools are probability-weighted across live and dead
-        // histories, so only the 25% no-proc branch retains 10 Health.
-        expect(result.remainingPools.health).toBeCloseTo(2.5, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(90.625, 12);
+        expect(result.remainingPools.health).toBeCloseTo(9.375, 12);
         expect(result.timeToKillSeconds).toBeNull();
     });
 

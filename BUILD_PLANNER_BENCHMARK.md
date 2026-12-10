@@ -1,3 +1,36 @@
+## D31-SHARED-DOT-HISTORY-SLOT-REUSE-AND-MULTI-ELEMENT-TTK-20261210
+
+The bounded Expected TTK scorer now reuses status-count history slots after a periodic DoT cohort completes its final tick. At most two cohorts remain active concurrently. This lets later nonoverlapping status applications retain exact count branches rather than switching to the mean-field path solely because earlier cohorts have already expired. A DoT event whose first tick falls outside the scoring horizon is not assigned a slot.
+
+Exact synthetic oracles cover slot reuse across three independent Slash applications and five sequential nonoverlapping Slash cohorts. The results are **14.90625 status damage / 1.09375 Health remaining after three attacks** and **90.625 damage / 9.375 Health remaining** for the five-cohort case. `targetDamage.test.ts` passes **139/139**.
+
+The same-seed Expected TTK sample from the slot-reuse source found one legal four-mod improvement in Broken War: the existing optimizer scored 39s, while Lasting Sting R10 + Shocking Touch R5 + Vicious Frost R3 + Virulent Scourge R3 scored 28s. Investigation found that the bounded four-mod candidate pool lacked some pure-element alternatives and its exact shortlist collapsed different elemental orders and outgoing effect-family combinations. The family-generic search now preserves those alternatives, expands element orders for status-duration packages with at least three distinct primary elements, and reserves exact-score slots for packages that replace multiple installed primary-element mods plus status synergy. The current Broken War optimizer finds a legal Lasting Sting package at **23.6667s**; the exact regression independently scores its returned slots at the same TTK.
+
+Post-change seed `20261218` sampled 32 legal four-mod replacements in each of 12 mixed-defense Corpus profiles (2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, up to three Forma). It found **zero improving samples across 384 legal builds**, after 1,305 raw proposals. The corresponding pre-change TTK sample found one improvement across 384 builds after 1,313 proposals. The separate fixed-window sample found zero improvements across 384 legal builds after 1,125 proposals.
+
+| Audit | Sampled improvements | Legal builds | Raw proposals examined | Optimizer time |
+| --- | ---: | ---: | ---: | ---: |
+| Expected TTK, before shortlist correction | 1 | 384 | 1,313 | 974.08s total; 81.17s mean; 479.67s max/profile |
+| Expected TTK, after shortlist correction | 0 | 384 | 1,305 | 1,062.39s total; 88.53s mean; 512.85s max/profile |
+| Strict `[0,5s)` DPS, slot-reuse source | 0 | 384 | 1,125 | 276.76s total; 23.06s mean; 31.61s max/profile |
+
+These are sparse same-model audits, not global-optimality, native-parity, or Underframe-superiority evidence. The pre/post timings are one-run local Node measurements; the updated Expected TTK search took about 9% longer in this sample and needs a controlled Worker-latency study before drawing performance conclusions.
+
+Validation passes: the focused Broken War TTK regression; `targetDamage.test.ts` **139/139**; `npx tsc -b --pretty false`; focused ESLint; CRLF-aware `git diff --check`; and production build (**999 modules**). The full repository suite was not rerun for this scoped change.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkReusableDotHistoryFourSwapSample20261218.json` (pre-correction miss)
+- `scripts/fixtures/tennohubExpectedTtkReusableDotHistoryPostShortlistFourSwapSample20261218.json` (post-correction)
+- `scripts/fixtures/tennohubFixedWindowReusableDotHistoryFourSwapSample20261218.json`
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261218 --samples=32 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkReusableDotHistoryPostShortlistFourSwapSample20261218.json
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261218 --samples=32 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowReusableDotHistoryFourSwapSample20261218.json
+```
+
 ## D29-BROWSER-OPTIMIZER-LATENCY-MIXED-CORPUS-20261210
 
 A local in-app-browser timing sample measured the Braton Prime Normal Attack / Expected TTK optimizer on the same mixed-defense Corpus profile used by the recent cross-class audits: Realistic ramp-up, 2,000,000 Health, 500,000 Shields, 500,000 Overguard, and 300 Armor. Weapon Rank and Mastery Rank were 30; Catalyst was allowed; Forma search was enabled up to three; Exilus and Arcane search were off; Owned Only was off. The two mixed-profile runs started from the prior optimizer-generated build, not an empty configuration.

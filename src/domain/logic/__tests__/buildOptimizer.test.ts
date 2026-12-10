@@ -6889,6 +6889,50 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds).toBeLessThanOrEqual(5.336842105263158);
     });
 
+    it("retains a long-duration multi-element DoT package in mixed-defense Expected TTK", { timeout: 120000 }, () => {
+        const weapon = getWeaponCatalog().find((entry) => entry.name === "Broken War");
+        expect(weapon).toBeTruthy();
+        const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Normal Attack");
+        expect(attackIndex).toBeGreaterThanOrEqual(0);
+        const attack = weapon!.attacks[attackIndex]!;
+        const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
+        const conditionalState = { mode: "realistic" as const };
+        const result = optimizeBuild(weapon!, filterBuilderExpertVariants(getModsForWeapon(weapon!)), "timeToKill", 8, {
+            targetFaction: "Corpus",
+            targetProfileOverride: target,
+            conditionalState,
+            capacityConfig: {
+                weaponRank: 30,
+                hasCatalyst: true,
+                masteryRank: 30,
+                canOverLevel: weapon!.canOverLevel,
+            },
+            slotPolarities: weapon!.polarities,
+            defaultSlotPolarities: weapon!.polarities,
+            allowForma: true,
+            maxFormaCount: 3,
+            optimizeArcane: false,
+            optimizeExilus: false,
+            buildForAttack: attack,
+        });
+        const effects = result.slots.map((mod, index) => mod
+            ? mod.effectsByRank[result.slotRanks[index] ?? mod.fusionLimit] ?? mod.effect
+            : null);
+        const independentlyScored = debugScoreExpectedEncounter(
+            withSelectedAttack(weapon!, attackIndex),
+            effects,
+            "Corpus",
+            target,
+            conditionalState,
+        );
+
+        expect(result.capacityValid).toBe(true);
+        expect(countPolarityChanges(weapon!.polarities, result.slotPolarities)).toBeLessThanOrEqual(3);
+        expect(result.mods.some((mod) => mod.name === "Lasting Sting")).toBe(true);
+        expect(result.encounterTimeToKillSeconds).toBe(independentlyScored.timeToKillSeconds);
+        expect(independentlyScored.timeToKillSeconds).toBeLessThanOrEqual(28);
+    });
+
     it("retains reload-triggered fire-rate replacements for finite TTK status-tail comparisons", { timeout: 120000 }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Helstrum");
         expect(weapon).toBeTruthy();
