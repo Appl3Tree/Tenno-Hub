@@ -1,3 +1,37 @@
+## D33-EXACT-FOUR-PROC-JOINT-DOT-HISTORIES-20261210
+
+Each bounded DoT count slot now stores zero through four same-type procs using three bits. The scorer still tracks at most two active DoT types, 16 encounter states, and 512 transitions per event. A positive-probability count above four or a distribution exceeding the existing bounds uses the existing expected-value fallback. This extends shared encounter math across weapon classes without adding weapon-specific rules.
+
+The synthetic oracle has four projectiles, each with one Slash-or-Toxin status roll at 50/50, against 12 Health. First ticks deal 4 damage per Slash and 2 per Toxin proc. Histories with at least two Slash procs kill (11/16); the exact result is **11.25 expected status damage** and **0.75 expected Health remaining**. The previous three-proc cap fell back to mean counts, applying 12 damage and incorrectly leaving no surviving Health histories. `targetDamage.test.ts` passes **141/141**.
+
+Cross-class mixed-defense holdout: Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic; eight slots, Catalyst, up to three Forma, maximum-rank eligible mods. Each profile sampled eight legal one-mod replacements per objective. Results below match the three-proc checkpoint within numerical precision.
+
+| Objective | Profile | Optimizer score | Optimizer time | Sampled improvements |
+| --- | --- | ---: | ---: | ---: |
+| Expected TTK | Braton Prime / Normal Attack | 3.9118s | 84.14s | 0 / 8 |
+| Expected TTK | Cedo / Normal Attack | 10.4870s | 49.94s | 0 / 8 |
+| Expected TTK | Kuva Nukor / Normal Attack | 3.5625s | 67.50s | 0 / 8 |
+| Expected TTK | Laetum / Normal Attack | 4.0000s | 80.35s | 0 / 8 |
+| Strict `[0,5s)` DPS | Braton Prime / Normal Attack | 215,702.28 | 26.62s | 0 / 8 |
+| Strict `[0,5s)` DPS | Cedo / Normal Attack | 248,932.33 | 20.32s | 0 / 8 |
+| Strict `[0,5s)` DPS | Kuva Nukor / Normal Attack | 600,000.00 | 26.84s | 0 / 8 |
+| Strict `[0,5s)` DPS | Laetum / Normal Attack | 501,796.92 | 21.12s | 0 / 8 |
+
+All **64 sampled legal builds** matched or trailed their optimizer baseline. The Kuva Nukor reaches the 600,000 DPS cap implied by the 3,000,000 total target pools. Optimizer time totaled **376.82s** in this one local run; these sparse same-model checks and local Node timings do not establish global optimality, Underframe superiority, native parity, or browser Worker latency.
+
+Validation passes: the exact four-projectile Slash/Toxin oracle and `targetDamage.test.ts` **141/141**; `npx tsc -b --pretty false`; focused ESLint; `git diff --check`; and production build (**999 modules**). The full repository suite was not rerun.
+
+Fixtures (four Expected TTK and four strict-window samples):
+
+- `scripts/fixtures/tennohubFourProcDotHistoryBratonCorpusTtk20261241.json`
+- `scripts/fixtures/tennohubFourProcDotHistoryCedoCorpusTtk20261242.json`
+- `scripts/fixtures/tennohubFourProcDotHistoryLaetumCorpusTtk20261243.json`
+- `scripts/fixtures/tennohubFourProcDotHistoryKuvaNukorCorpusTtk20261244.json`
+- `scripts/fixtures/tennohubFourProcDotHistoryBratonCorpusWindow20261251.json`
+- `scripts/fixtures/tennohubFourProcDotHistoryCedoCorpusWindow20261252.json`
+- `scripts/fixtures/tennohubFourProcDotHistoryLaetumCorpusWindow20261253.json`
+- `scripts/fixtures/tennohubFourProcDotHistoryKuvaNukorCorpusWindow20261254.json`
+
 ## D32-EXACT-THREE-PROC-JOINT-DOT-HISTORIES-20261210
 
 The finite Expected TTK scorer now retains exact count states from zero through three for each of up to two active DoT types. Each status slot already uses two bits, so count three fits without widening the stored mask. The shared cap remains 16 encounter states / 512 transitions per event; joint distributions exceeding those limits or more than three procs for one type continue through the existing expected-value fallback. This is general encounter math and adds no weapon-specific rules.

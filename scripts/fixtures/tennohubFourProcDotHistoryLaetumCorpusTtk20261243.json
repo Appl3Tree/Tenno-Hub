@@ -1,0 +1,109 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 1-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261243,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 1,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 4.000000000000001,
+  "optimizerDps": 749999.9999999999,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 80351.7,
+  "rawProposalUniverse": 496,
+  "rawProposalsExamined": 10,
+  "rawProposalCoveragePercent": 2.016,
+  "requestedSample": 8,
+  "sampledLegalMoves": 8,
+  "legalAcceptanceRatePercent": 80,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 5.6000000000000005,
+  "bestSampledDps": 535714.2857142858,
+  "bestSampledRemovedMods": [
+    "Anemic Agility"
+  ],
+  "bestSampledAddedMods": [
+    "Stunning Speed"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Stunning Speed",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-10
 
+## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (four-proc joint DoT histories)
+
+- **Shared encounter math:** each of the two bounded active DoT history slots now stores zero through four same-type procs using a three-bit count. The 16-state / 512-transition caps and exact two-type coupling remain unchanged; counts or distributions outside those bounds keep the existing fallback. No weapon-specific behavior was added.
+- **Exact pool/death oracle:** four projectiles choose Slash or Toxin equally. Against 12 Health, first ticks produce **11.25 expected status damage**, **0.75 expected Health remaining**, and **11/16 (68.75%)** killed histories. The prior three-count fallback returned 12 damage and zero remaining Health, erasing the surviving histories.
+- **Cross-class optimizer audits:** under mixed Corpus defenses (2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic), Braton Prime, Cedo, Laetum, and Kuva Nukor each had eight sampled legal one-mod replacements for Expected TTK and strict `[0,5s)` DPS. **0 / 32** samples improved either objective; all optimizer scores match the prior checkpoint within numerical precision and every sampled build was legal. This is sparse same-model evidence, not global optimality or Underframe superiority.
+- **Runtime:** eight optimizer runs totaled **376.82s**, with a maximum of **84.14s** for Braton Prime Expected TTK. These are one-run local measurements; browser Worker latency remains open.
+- **Validation:** `targetDamage.test.ts` **141/141**; TypeScript; focused ESLint; diff check; production build (**999 modules**). The full repository suite was not rerun. Details and eight fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D33.
+- **Still open:** exact histories beyond four same-type procs and two concurrent DoT types, broader status/pool/death correlation, objective-matched native Underframe comparisons, and controlled Worker latency. Detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (three-proc joint DoT histories)
 
 - **Shared encounter math:** the bounded exact DoT history now represents zero through three same-type procs per attack in each of two active status slots. The 16-state and 512-transition bounds remain; larger counts or distributions still use the existing fallback. No weapon-specific behavior was added.

@@ -143,7 +143,9 @@ interface AttackDamageMultiplierOutcome {
 }
 
 const MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES = 64;
-const MAX_EXACT_DOT_PROCS_PER_TYPE = 3;
+const DOT_STATUS_COUNT_BITS = 3;
+const DOT_STATUS_COUNT_MASK = (1 << DOT_STATUS_COUNT_BITS) - 1;
+const MAX_EXACT_DOT_PROCS_PER_TYPE = 4;
 
 const projectileDotSeedRowKey = (row: Partial<Record<StatusDamageType, number>>) => Object.entries(row)
     .sort(([left], [right]) => left.localeCompare(right))
@@ -774,7 +776,7 @@ interface EncounterPoolState {
     magneticBreakProcTimes: Record<MagneticBreakSourcePool, number | null>;
     /** Unique event identity prevents same-time break events from sharing proc ticks. */
     magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
-    /** Packed two-bit status-proc count for each tracked periodic status cohort. */
+    /** Packed three-bit status-proc count for each tracked periodic status cohort. */
     activeDotStatusMask: number;
     /** Per-proc seed multiplier for the two bounded DoT cohorts, after its hit. */
     activeDotStatusDamageMultipliers: [number, number];
@@ -1283,7 +1285,7 @@ export function simulateExpectedWeaponEncounter(
         ];
         // Keep at most two active status-count slots attached to the bounded
         // pool histories. Completed events release their slot after the final
-        // tick. Each slot uses two bits for zero to three same-type procs. A
+        // tick. Each slot uses three bits for zero to four same-type procs. A
         // vector outcome preserves mutually exclusive status types from the
         // same weighted roll.
         if (
@@ -1315,8 +1317,8 @@ export function simulateExpectedWeaponEncounter(
             (_, index) => index,
         ).filter((index) => !activeDotStatusSlots.has(index)).slice(0, uniqueTypes.length);
         const slotsByType = Object.fromEntries(uniqueTypes.map((type, index) => {
-            const shift = availableSlots[index]! * 2;
-            return [type, { mask: 0b11 << shift, shift }];
+            const shift = availableSlots[index]! * DOT_STATUS_COUNT_BITS;
+            return [type, { mask: DOT_STATUS_COUNT_MASK << shift, shift }];
         })) as Partial<Record<StatusDamageType, StatusProcCountSlot>>;
         const nextStates: EncounterPoolState[] = [];
         for (const state of encounterPoolStates) {
@@ -1337,7 +1339,7 @@ export function simulateExpectedWeaponEncounter(
                     const slot = slotsByType[type]!;
                     activeDotStatusMask = (activeDotStatusMask & ~slot.mask) |
                         ((outcome.counts[type] ?? 0) << slot.shift);
-                    const slotIndex = slot.shift / 2;
+                    const slotIndex = slot.shift / DOT_STATUS_COUNT_BITS;
                     const pendingMultiplier = pendingDotDamageMultipliersByType[type];
                     if (slotIndex < activeDotStatusDamageMultipliers.length && pendingMultiplier !== undefined) {
                         activeDotStatusDamageMultipliers[slotIndex] = finiteNonNegative(pendingMultiplier);
@@ -1750,7 +1752,7 @@ export function simulateExpectedWeaponEncounter(
                         if (!contribution.branchTracked) return sum + contribution.expectedDamage;
                         const statusCount = (state.activeDotStatusMask & contribution.statusCountMask) >>>
                             contribution.statusCountShift;
-                        const statusCountSlotIndex = contribution.statusCountShift / 2;
+                        const statusCountSlotIndex = contribution.statusCountShift / DOT_STATUS_COUNT_BITS;
                         const dotDamageMultiplier = finiteNonNegative(
                             state.activeDotStatusDamageMultipliers[statusCountSlotIndex] ?? 1,
                         );
@@ -1803,7 +1805,7 @@ export function simulateExpectedWeaponEncounter(
                 for (const contribution of statusDamageContributions ?? []) {
                     if (contribution.branchTracked && contribution.expiresAfterTick) {
                         activeDotStatusMask &= ~contribution.statusCountMask;
-                        const slotIndex = contribution.statusCountShift / 2;
+                        const slotIndex = contribution.statusCountShift / DOT_STATUS_COUNT_BITS;
                         if (slotIndex < activeDotStatusDamageMultipliers.length) {
                             activeDotStatusDamageMultipliers[slotIndex] = 1;
                         }
@@ -1822,7 +1824,7 @@ export function simulateExpectedWeaponEncounter(
         }
         for (const contribution of statusDamageContributions ?? []) {
             if (contribution.branchTracked && contribution.expiresAfterTick) {
-                activeDotStatusSlots.delete(contribution.statusCountShift / 2);
+                activeDotStatusSlots.delete(contribution.statusCountShift / DOT_STATUS_COUNT_BITS);
             }
         }
         encounterPoolStates = nextStates;
