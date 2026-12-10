@@ -41,6 +41,8 @@ export interface KomiRecommendation {
 export interface KomiWinEstimate {
     winProbability: number;
     samples: number;
+    /** True only when the recommended move immediately reaches the capture target. */
+    guaranteedWin: boolean;
 }
 
 const DEFAULT_KOMI_WIN_SAMPLES = 48;
@@ -366,10 +368,15 @@ export function estimateKomiWinChance(
     requestedSamples = DEFAULT_KOMI_WIN_SAMPLES,
 ): KomiWinEstimate | null {
     if (position.toMove !== "you" || position.winner || !getKomiLegalMoves(position).includes(firstMove)) return null;
+    const firstResult = playKomiMove(position, firstMove);
+    if (!firstResult.ok) return null;
+    if (firstResult.position.winner === "you") {
+        return { winProbability: 1, samples: 0, guaranteedWin: true };
+    }
+
     const samples = Math.max(24, Math.min(120, Math.floor(requestedSamples)));
     const baseSeed = hashKomiEstimate(position, firstMove, houseDifficulty);
     let wins = 0;
-    let draws = 0;
 
     for (let sample = 0; sample < samples; sample += 1) {
         const outcome = simulateKomiContinuation(
@@ -379,8 +386,14 @@ export function estimateKomiWinChance(
             seededKomiRandom(baseSeed + Math.imul(sample + 1, 0x9e3779b1)),
         );
         if (outcome === "you") wins += 1;
-        else if (outcome === "draw") draws += 1;
     }
 
-    return { winProbability: (wins + draws * 0.5) / samples, samples };
+    // Jeffreys-style smoothing prevents a finite rollout sample from looking certain.
+    // Draws and unfinished rollouts are not wins. A 100% result is reserved for
+    // the exact immediate capture-target check above.
+    return {
+        winProbability: (wins + 0.5) / (samples + 1),
+        samples,
+        guaranteedWin: false,
+    };
 }
