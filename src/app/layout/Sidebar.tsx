@@ -137,6 +137,14 @@ const PAGE_ICONS: Record<string, React.ReactNode> = {
             <path d="M5 20h14M8 17l-3 3 3 3M16 17l3 3-3 3" />
         </svg>
     ),
+    komi_solver: (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+            <circle cx="9" cy="9" r="1.5" fill="currentColor" />
+            <circle cx="15" cy="15" r="1.5" fill="currentColor" />
+        </svg>
+    ),
     world_state: (
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />

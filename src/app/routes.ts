@@ -31,6 +31,7 @@ export const NAV_ROUTES: NavRoute[] = [
     { key: "relic_planner", label: "Relic Planner", shortLabel: "Relics", desc: "Find which relics contain your target items and plan fissure runs.", mode: "planning" },
     { key: "build_planner", label: "Build Planner", shortLabel: "Builds", desc: "Build and optimize weapon loadouts using the damage model.", mode: "planning" },
     { key: "portau_solver", label: "Portau Solver", shortLabel: "Portau", desc: "Compare visible hands and score likely Portau moves.", mode: "mini_games" },
+    { key: "komi_solver", label: "Komi Solver", shortLabel: "Komi", desc: "Track captures, follow the Duviri corner trap, and practice Komi.", mode: "mini_games" },
 
     { key: "imports", label: "Import / Export", shortLabel: "Import", desc: "Progress Pack tools.", mode: "system" },
     { key: "settings", label: "Settings", desc: "App preferences.", mode: "system" },
