@@ -167,10 +167,6 @@
     "displayName": "[HC] Nira Survival",
     "edges": []
   },
-  "items:/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyBase": {
-    "displayName": "[HC] TAU PREQUEL",
-    "edges": []
-  },
   "items:/Lotus/Types/Keys/1999Missions/VaniaExterminateAllVoltEximusBaseKey": {
     "displayName": "[HC] VaniaExterminateAllVoltEximusBaseKey",
     "edges": []
@@ -1361,6 +1357,10 @@
     "displayName": "Aksondol Barrel",
     "edges": []
   },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsBarrelBlueprint": {
+    "displayName": "Aksondol Barrel Blueprint",
+    "edges": []
+  },
   "items:/Lotus/Types/Recipes/Weapons/DuelistPistolsBlueprint": {
     "displayName": "Aksondol Blueprint",
     "edges": [
@@ -1382,8 +1382,16 @@
     "displayName": "Aksondol Link",
     "edges": []
   },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsLinkBlueprint": {
+    "displayName": "Aksondol Link Blueprint",
+    "edges": []
+  },
   "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsReceiver": {
     "displayName": "Aksondol Receiver",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsReceiverBlueprint": {
+    "displayName": "Aksondol Receiver Blueprint",
     "edges": []
   },
   "items:/Lotus/Weapons/Tenno/Pistols/TennoUzi/TennoUzi": {
@@ -4923,6 +4931,14 @@
     "displayName": "Board Hek's Galleon",
     "edges": []
   },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairSShort": {
+    "displayName": "Bob Short",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairS": {
+    "displayName": "Bob Tendrils",
+    "edges": []
+  },
   "items:/Lotus/Types/Restoratives/Conservation/SnowArmadilloLureGearItem": {
     "displayName": "Bolarola Echo-Lure",
     "edges": []
@@ -5262,6 +5278,18 @@
         "count": 75
       }
     ]
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairTBraid": {
+    "displayName": "Braid Forelocks",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairUThreeBraid": {
+    "displayName": "Braid Kaithetail",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairUTwoBraid": {
+    "displayName": "Braid Undercut",
+    "edges": []
   },
   "items:/Lotus/Weapons/Grineer/Pistols/GrineerHandShotgun/GrineerHandCannon": {
     "displayName": "Brakk",
@@ -5624,6 +5652,18 @@
   },
   "items:/Lotus/Types/Challenges/Seasons/Daily/SeasonDailyBuildersTouch": {
     "displayName": "Builder's Touch",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairXFuzzyBall": {
+    "displayName": "Bun High Curl",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairWFuzzyBall": {
+    "displayName": "Bun Low Curl",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairTBun": {
+    "displayName": "Bun Tendrils",
     "edges": []
   },
   "items:/Lotus/Upgrades/Stickers/DropHealingBurgerChanceSticker": {
@@ -7741,6 +7781,18 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/Scanner": {
     "displayName": "Codex Scanner",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairRBunBraid": {
+    "displayName": "Coiffed Braids",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairRBun": {
+    "displayName": "Coiffed Bun",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairRPonytail": {
+    "displayName": "Coiffed Kaithetail",
     "edges": []
   },
   "items:/Lotus/Types/Challenges/Seasons/WeeklyHard/SeasonWeeklyHardKillEnemiesSteelPath": {
@@ -9887,7 +9939,7 @@
     "edges": []
   },
   "items:/Lotus/Types/Keys/InfestedAladVQuest/MissionThree": {
-    "displayName": "Destroy Alad V’s laboratory ship",
+    "displayName": "Destroy Alad V's laboratory ship",
     "edges": []
   },
   "items:/Lotus/Types/Friendly/Pets/CreaturePets/CreaturePetParts/Deimos/InfestedCritterAntigenB": {
@@ -12607,6 +12659,10 @@
   },
   "items:/Lotus/Types/Items/MiscItems/PhotoboothTileSyndicatePerrin": {
     "displayName": "Ergo's Boardroom Scene",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/ErisMortem/ErisMortemMissionKey": {
+    "displayName": "Eris Dermacrust",
     "edges": []
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/ErisNavigationFeatureItem": {
@@ -19189,6 +19245,18 @@
       }
     ]
   },
+  "items:/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetAPowerSuit": {
+    "displayName": "Hound",
+    "edges": []
+  },
+  "items:/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetBPowerSuit": {
+    "displayName": "Hound",
+    "edges": []
+  },
+  "items:/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetCPowerSuit": {
+    "displayName": "Hound",
+    "edges": []
+  },
   "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadABlueprint": {
     "displayName": "Hound Blueprint",
     "edges": []
@@ -24392,7 +24460,7 @@
     ]
   },
   "items:/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser": {
-    "displayName": "Legendarymodfuser",
+    "displayName": "Legendary Core",
     "edges": []
   },
   "items:/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MeleeMoaPetEngine": {
@@ -26447,6 +26515,10 @@
         "count": 6
       }
     ]
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairSLong": {
+    "displayName": "Midlength Sidepart",
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeapon": {
     "displayName": "Milati",
@@ -29376,16 +29448,32 @@
     "displayName": "Nunchasa Grip",
     "edges": []
   },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowGripBlueprint": {
+    "displayName": "Nunchasa Grip Blueprint",
+    "edges": []
+  },
   "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowLowerLimb": {
     "displayName": "Nunchasa Lower Limb",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowLowerLimbBlueprint": {
+    "displayName": "Nunchasa Lower Limb Blueprint",
     "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowString": {
     "displayName": "Nunchasa String",
     "edges": []
   },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowStringBlueprint": {
+    "displayName": "Nunchasa String Blueprint",
+    "edges": []
+  },
   "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowUpperLimb": {
     "displayName": "Nunchasa Upper Limb",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowUpperLimbBlueprint": {
+    "displayName": "Nunchasa Upper Limb Blueprint",
     "edges": []
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryUpgradeFeatureItem": {
@@ -33139,6 +33227,10 @@
   },
   "items:/Lotus/Types/Keys/TacAlertKeyProjectMutalistMedium": {
     "displayName": "ProjectMutalistMedium",
+    "edges": []
+  },
+  "items:/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyBase": {
+    "displayName": "PROLOGUE TO TAU",
     "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/Beacon": {
@@ -41548,6 +41640,10 @@
     "displayName": "The Final Test",
     "edges": []
   },
+  "items:/Lotus/Types/Keys/TauPrologue/TauPrologueAStage1Lua": {
+    "displayName": "The First Dream",
+    "edges": []
+  },
   "items:/Lotus/Types/Keys/IndexQuest/IndexDefenseQuestKey": {
     "displayName": "The Glast Gambit",
     "edges": []
@@ -42004,6 +42100,26 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/ScrapRailjackItem": {
     "displayName": "Ticor Plate",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairXDreadTail": {
+    "displayName": "Tied Back Full Kaithetail",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairXDreadShortTail": {
+    "displayName": "Tied Back High Kaithetail",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairWDreadTail": {
+    "displayName": "Tied Back Long Kaithetail",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairWDreadShortTail": {
+    "displayName": "Tied Back Short Kaithetail",
+    "edges": []
+  },
+  "items:/Lotus/Upgrades/Skins/Operator/Hair/HairTPonytail": {
+    "displayName": "Tied Back Tendrils",
     "edges": []
   },
   "items:/Lotus/Weapons/Tenno/LongGuns/DoubleBarrelShotgun/TennoDoubleBarrelShotgun": {
@@ -43837,6 +43953,10 @@
   },
   "items:/Lotus/Types/Game/KubrowPet/DistillPrintRecipe": {
     "displayName": "Untranslated recipe: Distill Print Recipe",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/AbilityOverrides/DuelistThrustBlueprint": {
+    "displayName": "Untranslated recipe: Duelist Thrust Blueprint",
     "edges": []
   },
   "items:/Lotus/Types/Recipes/AbilityOverrides/EmberFireBlastBlueprint": {

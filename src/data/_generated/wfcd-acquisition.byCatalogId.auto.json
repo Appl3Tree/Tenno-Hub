@@ -3608,308 +3608,417 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/MiningLaser": {
     "sources": [
+      "data:drop:0c817aa47e",
       "data:drop:b091a173ce"
     ]
   },
   "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/OstronRankOne": {
     "sources": [
+      "data:drop:1c1c945ad7",
       "data:drop:26a73d1330"
     ]
   },
   "items:/Lotus/Types/Restoratives/Consumable/MiningLaserB": {
     "sources": [
+      "data:drop:15c0957242",
       "data:drop:95ac9ef711"
     ]
   },
   "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/OstronRankTwo": {
     "sources": [
+      "data:drop:15c0957242",
       "data:drop:95ac9ef711"
     ]
   },
   "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/OstronRankThree": {
     "sources": [
+      "data:drop:9a7ec5f3c6",
       "data:drop:f1f1b4aa1e"
     ]
   },
   "items:/Lotus/Types/Restoratives/Consumable/MiningLaserC": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropCetusJug": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/Props/LisetPropGrnGrokdrul": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropCetusVegBasketA": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropCetusVegBasketB": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropCetusVegBasketC": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropCetusPigmentBasketSmall": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/ResourceDecoItemIradite": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/Props/LisetPropIradite": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/Plants/LisetPropNistlebrush": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/OstronRankFour": {
     "sources": [
-      "data:drop:9326064aff"
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/MiscItems/PhotoboothTileEidolonLandscape": {
     "sources": [
-      "data:drop:3c2abbbc39"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9"
     ]
   },
   "items:/Lotus/Types/Items/MiscItems/PhotoboothTileCetusTown": {
     "sources": [
-      "data:drop:3c2abbbc39"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9",
+      "data:drop:7d28fef6dc",
+      "data:drop:c7abd8dad3"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropCetusPigmentBasketLarge": {
     "sources": [
-      "data:drop:3c2abbbc39"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropCetusStallSignA": {
     "sources": [
-      "data:drop:3c2abbbc39"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropCetusStallSignB": {
     "sources": [
-      "data:drop:3c2abbbc39"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropCetusStallSignC": {
     "sources": [
-      "data:drop:3c2abbbc39"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9"
     ]
   },
   "items:/Lotus/Types/Items/ShipDecos/LisetPropFishingBoot": {
     "sources": [
-      "data:drop:3c2abbbc39"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9"
     ]
   },
   "items:/Lotus/Types/StoreItems/AvatarImages/Conservation/AvatarImageEidolonGem": {
     "sources": [
-      "data:drop:3c2abbbc39"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9"
     ]
   },
   "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/OstronRankFive": {
     "sources": [
-      "data:drop:3c2abbbc39"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9"
     ]
   },
   "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpear": {
     "sources": [
-      "data:drop:2ca1081345"
+      "data:drop:0c817aa47e",
+      "data:drop:2ca1081345",
+      "data:drop:b091a173ce"
     ]
   },
   "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearB": {
     "sources": [
-      "data:drop:2ca1081345"
+      "data:drop:0c817aa47e",
+      "data:drop:2ca1081345",
+      "data:drop:b091a173ce"
     ]
   },
   "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearC": {
     "sources": [
-      "data:drop:2ca1081345"
+      "data:drop:0c817aa47e",
+      "data:drop:2ca1081345",
+      "data:drop:b091a173ce"
     ]
   },
   "items:/Lotus/Types/Game/FishBait/GenericFishBait": {
     "sources": [
-      "data:drop:2ca1081345"
+      "data:drop:0c817aa47e",
+      "data:drop:2ca1081345",
+      "data:drop:b091a173ce"
     ]
   },
   "items:/Lotus/Types/Restoratives/Consumable/FishingBoosts/AnglerVision": {
     "sources": [
-      "data:drop:2ca1081345"
+      "data:drop:0c817aa47e",
+      "data:drop:2ca1081345",
+      "data:drop:b091a173ce"
     ]
   },
   "items:/Lotus/Types/Game/FishBait/BothUncommonFishBaitItem": {
     "sources": [
+      "data:drop:1c1c945ad7",
+      "data:drop:26a73d1330",
       "data:drop:fb53d0ee37"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishATrophyBlueprint": {
     "sources": [
+      "data:drop:1c1c945ad7",
+      "data:drop:26a73d1330",
       "data:drop:fb53d0ee37"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishBTrophyBlueprint": {
     "sources": [
+      "data:drop:1c1c945ad7",
+      "data:drop:26a73d1330",
       "data:drop:fb53d0ee37"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishCTrophyBlueprint": {
     "sources": [
+      "data:drop:1c1c945ad7",
+      "data:drop:26a73d1330",
       "data:drop:fb53d0ee37"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishATrophyBlueprint": {
     "sources": [
+      "data:drop:1c1c945ad7",
+      "data:drop:26a73d1330",
       "data:drop:fb53d0ee37"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishBTrophyBlueprint": {
     "sources": [
+      "data:drop:1c1c945ad7",
+      "data:drop:26a73d1330",
       "data:drop:fb53d0ee37"
     ]
   },
   "items:/Lotus/Types/Game/FishBait/BothRareFishBaitAItem": {
     "sources": [
-      "data:drop:905ea38191"
+      "data:drop:15c0957242",
+      "data:drop:905ea38191",
+      "data:drop:95ac9ef711"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishATrophyBlueprint": {
     "sources": [
-      "data:drop:905ea38191"
+      "data:drop:15c0957242",
+      "data:drop:905ea38191",
+      "data:drop:95ac9ef711"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishBTrophyBlueprint": {
     "sources": [
-      "data:drop:905ea38191"
+      "data:drop:15c0957242",
+      "data:drop:905ea38191",
+      "data:drop:95ac9ef711"
     ]
   },
   "items:/Lotus/Types/Game/FishBait/NightRareFishBaitAItem": {
     "sources": [
-      "data:drop:a392f55806"
+      "data:drop:9a7ec5f3c6",
+      "data:drop:a392f55806",
+      "data:drop:f1f1b4aa1e"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishATrophyBlueprint": {
     "sources": [
-      "data:drop:a392f55806"
+      "data:drop:9a7ec5f3c6",
+      "data:drop:a392f55806",
+      "data:drop:f1f1b4aa1e"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishBTrophyBlueprint": {
     "sources": [
-      "data:drop:a392f55806"
+      "data:drop:9a7ec5f3c6",
+      "data:drop:a392f55806",
+      "data:drop:f1f1b4aa1e"
     ]
   },
   "items:/Lotus/Types/Restoratives/Consumable/FishingBoosts/SoftTouch": {
     "sources": [
-      "data:drop:a392f55806"
+      "data:drop:9a7ec5f3c6",
+      "data:drop:a392f55806",
+      "data:drop:f1f1b4aa1e"
     ]
   },
   "items:/Lotus/Types/Game/FishBait/NightRareFishBaitBItem": {
     "sources": [
-      "data:drop:8d0fd40bb7"
+      "data:drop:8d0fd40bb7",
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareFishATrophyBlueprint": {
     "sources": [
-      "data:drop:8d0fd40bb7"
+      "data:drop:8d0fd40bb7",
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishATrophyBlueprint": {
     "sources": [
-      "data:drop:8d0fd40bb7"
+      "data:drop:8d0fd40bb7",
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishBTrophyBlueprint": {
     "sources": [
-      "data:drop:8d0fd40bb7"
+      "data:drop:8d0fd40bb7",
+      "data:drop:9326064aff",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareBootTrophyBlueprint": {
     "sources": [
       "data:drop:8d0fd40bb7",
-      "data:drop:a1c123092a"
+      "data:drop:9326064aff",
+      "data:drop:a1c123092a",
+      "data:drop:c961ed8b8f"
     ]
   },
   "items:/Lotus/Types/Game/FishBait/NightLegendaryFishBaitItem": {
     "sources": [
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9",
       "data:drop:c7abd8dad3"
     ]
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightLegendaryFishATrophyBlueprint": {
     "sources": [
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9",
       "data:drop:c7abd8dad3"
     ]
   },
   "items:/Lotus/Types/StoreItems/AvatarImages/Conservation/AvatarImageEidolonFish": {
     "sources": [
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9",
       "data:drop:c7abd8dad3"
     ]
   },
   "items:/Lotus/Types/Restoratives/Conservation/ForestRodentLureGearItem": {
     "sources": [
-      "data:drop:0ea48f8d99"
+      "data:drop:0c817aa47e",
+      "data:drop:0ea48f8d99",
+      "data:drop:2ca1081345",
+      "data:drop:b091a173ce"
     ]
   },
   "items:/Lotus/Types/Restoratives/Conservation/RarityBoosts/KuakaRarityBoost": {
     "sources": [
-      "data:drop:0ea48f8d99"
+      "data:drop:0c817aa47e",
+      "data:drop:0ea48f8d99",
+      "data:drop:2ca1081345",
+      "data:drop:b091a173ce"
     ]
   },
   "items:/Lotus/Types/Restoratives/Conservation/BirdOfPreyLureGearItem": {
     "sources": [
-      "data:drop:d5cda257fc"
+      "data:drop:1c1c945ad7",
+      "data:drop:26a73d1330",
+      "data:drop:d5cda257fc",
+      "data:drop:fb53d0ee37"
     ]
   },
   "items:/Lotus/Types/Restoratives/Conservation/RarityBoosts/CondrocRarityBoost": {
     "sources": [
-      "data:drop:d5cda257fc"
+      "data:drop:1c1c945ad7",
+      "data:drop:26a73d1330",
+      "data:drop:d5cda257fc",
+      "data:drop:fb53d0ee37"
     ]
   },
   "items:/Lotus/Types/Restoratives/Conservation/OstronSeaBirdLureGearItem": {
     "sources": [
+      "data:drop:15c0957242",
+      "data:drop:905ea38191",
+      "data:drop:95ac9ef711",
       "data:drop:d02efcd53e"
     ]
   },
   "items:/Lotus/Types/Restoratives/Conservation/RarityBoosts/MergooRarityBoost": {
     "sources": [
+      "data:drop:15c0957242",
+      "data:drop:905ea38191",
+      "data:drop:95ac9ef711",
       "data:drop:d02efcd53e"
     ]
   },
   "items:/Lotus/Types/Restoratives/Conservation/VampireKavatLureGearItem": {
     "sources": [
-      "data:drop:69e7a79241"
+      "data:drop:69e7a79241",
+      "data:drop:9a7ec5f3c6",
+      "data:drop:a392f55806",
+      "data:drop:f1f1b4aa1e"
     ]
   },
   "items:/Lotus/Types/Restoratives/Conservation/RarityBoosts/VampireKavatRarityBoost": {
     "sources": [
-      "data:drop:69e7a79241"
+      "data:drop:69e7a79241",
+      "data:drop:9a7ec5f3c6",
+      "data:drop:a392f55806",
+      "data:drop:f1f1b4aa1e"
     ]
   },
   "items:/Lotus/Types/Restoratives/CatbrowVampireDisinfect": {
     "sources": [
-      "data:drop:69e7a79241"
+      "data:drop:69e7a79241",
+      "data:drop:9a7ec5f3c6",
+      "data:drop:a392f55806",
+      "data:drop:f1f1b4aa1e"
     ]
   },
   "items:/Lotus/Types/StoreItems/AvatarImages/Conservation/AvatarImageEidolonCritter": {
     "sources": [
-      "data:drop:7d28fef6dc"
+      "data:drop:3c2abbbc39",
+      "data:drop:67e6132eb9",
+      "data:drop:7d28fef6dc",
+      "data:drop:c7abd8dad3"
     ]
   },
   "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartABlueprint": {
@@ -4985,6 +5094,56 @@
     ]
   },
   "items:/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAJetBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNArmsBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNBodyBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNHeadBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNHipBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNLegsBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOArmsBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOBodyBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOHeadBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOHipBlueprint": {
+    "sources": [
+      "data:drop:85b98e2362"
+    ]
+  },
+  "items:/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOLegsBlueprint": {
     "sources": [
       "data:drop:85b98e2362"
     ]

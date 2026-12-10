@@ -4211,20 +4211,16 @@
     "name": "Axi C12 Radiant"
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeCSilver": {
-    "name": "Axi C13 Exceptional",
-    "vaulted": true
+    "name": "Axi C13 Exceptional"
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeCGold": {
-    "name": "Axi C13 Flawless",
-    "vaulted": true
+    "name": "Axi C13 Flawless"
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeCBronze": {
-    "name": "Axi C13 Intact",
-    "vaulted": true
+    "name": "Axi C13 Intact"
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeCPlatinum": {
-    "name": "Axi C13 Radiant",
-    "vaulted": true
+    "name": "Axi C13 Radiant"
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionUSilver": {
     "name": "Axi C2 Exceptional",

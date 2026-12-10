@@ -6,6 +6,16 @@
       "Syndicate Vendor: Entrati (Entrati (Otak), Neutral)"
     ]
   },
+  "advanced nosam cutterold man suumbaat": {
+    "itemName": "Advanced Nosam Cutter(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
   "aerial bond companion": {
     "itemName": "Aerial Bond (companion)",
     "count": 1,
@@ -37,9 +47,20 @@
   },
   "auroxium alloy x20 blueprint": {
     "itemName": "Auroxium Alloy x20 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)"
+    ]
+  },
+  "auroxium alloy x20 blueprintold man suumbaat": {
+    "itemName": "Auroxium Alloy x20 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
     ]
   },
   "avenging truth silva aegis": {
@@ -56,6 +77,16 @@
       "Syndicate Vendor: Solaris United (Solaris United (Smokefinger), Neutral)"
     ]
   },
+  "balla blueprinthok": {
+    "itemName": "Balla Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
   "bhisajbalparis prime": {
     "itemName": "Bhisaj-Bal(Paris Prime)",
     "count": 1,
@@ -68,6 +99,46 @@
     "count": 1,
     "examples": [
       "Syndicate Vendor: Arbiters of Hexis (Arbiters of Hexis, Crusader)"
+    ]
+  },
+  "blue cetus signold man suumbaat": {
+    "itemName": "Blue Cetus Sign(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "blue spicesold man suumbaat": {
+    "itemName": "Blue Spices(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "boot trophy blueprinthailuk": {
+    "itemName": "Boot Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
+  "bountiful fruit basketold man suumbaat": {
+    "itemName": "Bountiful Fruit Basket(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
     ]
   },
   "bright purity skana": {
@@ -84,11 +155,51 @@
       "Syndicate Vendor: Entrati (Entrati (Otak), Associate)"
     ]
   },
+  "charc eel trophy blueprinthailuk": {
+    "itemName": "Charc Eel Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
+    ]
+  },
+  "common condroc glyphteasonai": {
+    "itemName": "Common Condroc Glyph(Teasonai)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
   "conclave loadout slot": {
     "itemName": "Conclave Loadout Slot",
     "count": 1,
     "examples": [
       "Syndicate Vendor: Conclave (Conclave, Typhoon)"
+    ]
+  },
+  "condroc echolureteasonai": {
+    "itemName": "Condroc Echo-Lure(Teasonai)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
+    ]
+  },
+  "condroc pheromone ootateasonai": {
+    "itemName": "Condroc Pheromone Oota(Teasonai)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
     ]
   },
   "contagious bond companion": {
@@ -108,16 +219,70 @@
   },
   "coprite alloy x20 blueprint": {
     "itemName": "Coprite Alloy x20 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)"
+    ]
+  },
+  "coprite alloy x20 blueprintold man suumbaat": {
+    "itemName": "Coprite Alloy x20 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
     ]
   },
   "covert bond companion": {
     "itemName": "Covert Bond (Companion)",
-    "count": 1,
+    "count": 4,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
       "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
+  "cracked jugold man suumbaat": {
+    "itemName": "Cracked Jug(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
+  "cuthol baithailuk": {
+    "itemName": "Cuthol Bait(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
+  "cuthol trophy blueprinthailuk": {
+    "itemName": "Cuthol Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
+  "cyath blueprinthok": {
+    "itemName": "Cyath Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
   "damage decoy loki": {
@@ -149,6 +314,16 @@
       "Syndicate Vendor: New Loka (New Loka, Flawless)"
     ]
   },
+  "dehtat blueprinthok": {
+    "itemName": "Dehtat Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
   "devolved namalon x20 blueprint": {
     "itemName": "Devolved Namalon X20 Blueprint",
     "count": 1,
@@ -178,6 +353,16 @@
       "Syndicate Vendor: Cephalon Suda (Cephalon Suda, Genius)"
     ]
   },
+  "dokrahm blueprinthok": {
+    "itemName": "Dokrahm Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
   "duplex bond companion": {
     "itemName": "Duplex Bond (Companion)",
     "count": 1,
@@ -190,6 +375,66 @@
     "count": 1,
     "examples": [
       "Syndicate Vendor: Operational Supply (Operational Supply, Collaborator)"
+    ]
+  },
+  "ekwana ii jai blueprinthok": {
+    "itemName": "Ekwana II Jai Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
+  "ekwana ii ruhang blueprinthok": {
+    "itemName": "Ekwana II Ruhang Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
+  "ekwana jai blueprinthok": {
+    "itemName": "Ekwana Jai Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
+  "ekwana jai ii blueprinthok": {
+    "itemName": "Ekwana Jai II Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
+  "ekwana ruhang blueprinthok": {
+    "itemName": "Ekwana Ruhang Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
+  "ekwana ruhang ii blueprinthok": {
+    "itemName": "Ekwana Ruhang II Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
     ]
   },
   "enraged valkyr": {
@@ -244,9 +489,20 @@
   },
   "esher devar x10 blueprint": {
     "itemName": "Esher Devar x10 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)"
+    ]
+  },
+  "esher devar x10 blueprintold man suumbaat": {
+    "itemName": "Esher Devar x10 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
     ]
   },
   "exceptional sentient core conversion": {
@@ -254,6 +510,66 @@
     "count": 1,
     "examples": [
       "Syndicate Vendor: The Quills (The Quills, Neutral)"
+    ]
+  },
+  "exodia bravehok": {
+    "itemName": "Exodia Brave(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "exodia forcehok": {
+    "itemName": "Exodia Force(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "exodia hunthok": {
+    "itemName": "Exodia Hunt(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "exodia mighthok": {
+    "itemName": "Exodia Might(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "exodia triumphhok": {
+    "itemName": "Exodia Triumph(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "exodia valorhok": {
+    "itemName": "Exodia Valor(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
     ]
   },
   "faceted tiametrite x10 blueprint": {
@@ -265,9 +581,40 @@
   },
   "fersteel alloy x20 blueprint": {
     "itemName": "Fersteel Alloy x20 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)"
+    ]
+  },
+  "fersteel alloy x20 blueprintold man suumbaat": {
+    "itemName": "Fersteel Alloy x20 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
+  "fishing bootold man suumbaat": {
+    "itemName": "Fishing Boot(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "focused nosam cutterold man suumbaat": {
+    "itemName": "Focused Nosam Cutter(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
     ]
   },
   "fosfor blau x20 blueprint": {
@@ -291,6 +638,26 @@
       "Syndicate Vendor: Arbiters of Hexis (Arbiters of Hexis, Crusader)"
     ]
   },
+  "glappid baithailuk": {
+    "itemName": "Glappid Bait(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "glappid trophy blueprinthailuk": {
+    "itemName": "Glappid Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
   "gleaming blight dark dagger": {
     "itemName": "Gleaming Blight (Dark Dagger)",
     "count": 1,
@@ -310,6 +677,36 @@
     "count": 1,
     "examples": [
       "Syndicate Vendor: Solaris United (Solaris United (Smokefinger), Outworlder)"
+    ]
+  },
+  "goopolla glyphhailuk": {
+    "itemName": "Goopolla Glyph(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "goopolla trophy blueprinthailuk": {
+    "itemName": "Goopolla Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
+    ]
+  },
+  "green cetus signold man suumbaat": {
+    "itemName": "Green Cetus Sign(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
     ]
   },
   "guardian armor chroma": {
@@ -336,9 +733,20 @@
   },
   "heart nyth x3 blueprint": {
     "itemName": "Heart Nyth x3 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)"
+    ]
+  },
+  "heart nyth x3 blueprintold man suumbaat": {
+    "itemName": "Heart Nyth x3 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
     ]
   },
   "hespazym alloy x20 blueprint": {
@@ -376,12 +784,52 @@
       "Syndicate Vendor: The Quills (The Quills, Architect)"
     ]
   },
+  "iradite nuggetold man suumbaat": {
+    "itemName": "Iradite Nugget(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
   "ironclad flight titania": {
     "itemName": "Ironclad Flight (Titania)",
     "count": 2,
     "examples": [
       "Syndicate Vendor: Red Veil (Red Veil, Exalted)",
       "Syndicate Vendor: New Loka (New Loka, Flawless)"
+    ]
+  },
+  "jai blueprinthok": {
+    "itemName": "Jai Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "jai ii blueprinthok": {
+    "itemName": "Jai II Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
+    ]
+  },
+  "jayap blueprinthok": {
+    "itemName": "Jayap Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
   "justice blades dual cleavers": {
@@ -391,6 +839,16 @@
       "Syndicate Vendor: Steel Meridian (Steel Meridian, Protector)"
     ]
   },
+  "karkina trophy blueprinthailuk": {
+    "itemName": "Karkina Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
   "keratinos blade blueprint": {
     "itemName": "Keratinos Blade Blueprint",
     "count": 1,
@@ -398,39 +856,94 @@
       "Syndicate Vendor: Entrati (Entrati (Father), Neutral)"
     ]
   },
-  "kubrodon ventikid apparel blueprint": {
-    "itemName": "Kubrodon Ventikid Apparel Blueprint",
-    "count": 1,
+  "khutkhut trophy blueprinthailuk": {
+    "itemName": "Khut-Khut Trophy Blueprint(Hai-Luk)",
+    "count": 4,
     "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
     ]
   },
-  "kubrodon ventikid cuirass blueprint": {
-    "itemName": "Kubrodon Ventikid Cuirass Blueprint",
-    "count": 1,
+  "korb blueprinthok": {
+    "itemName": "Korb Blueprint(Hok)",
+    "count": 4,
     "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
-  "kubrodon ventikid greaves blueprint": {
-    "itemName": "Kubrodon Ventikid Greaves Blueprint",
-    "count": 1,
+  "kronsh blueprinthok": {
+    "itemName": "Kronsh Blueprint(Hok)",
+    "count": 4,
     "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
-  "kubrodon ventikid mask blueprint": {
-    "itemName": "Kubrodon Ventikid Mask Blueprint",
-    "count": 1,
+  "kroostra blueprinthok": {
+    "itemName": "Kroostra Blueprint(Hok)",
+    "count": 4,
     "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
-  "kubrodon ventikid pauldrons blueprint": {
-    "itemName": "Kubrodon Ventikid Pauldrons Blueprint",
-    "count": 1,
+  "kuaka echolureteasonai": {
+    "itemName": "Kuaka Echo-Lure(Teasonai)",
+    "count": 4,
     "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "kuaka pheromone ootateasonai": {
+    "itemName": "Kuaka Pheromone Oota(Teasonai)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "kwath blueprinthok": {
+    "itemName": "Kwath Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "laka blueprinthok": {
+    "itemName": "Laka Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "lanzo fishing spearhailuk": {
+    "itemName": "Lanzo Fishing Spear(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
   "lasting purity vulkar": {
@@ -462,10 +975,23 @@
       "Syndicate Vendor: New Loka (New Loka, Flawless)"
     ]
   },
+  "luminous dyehailuk": {
+    "itemName": "Luminous Dye(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
   "manifold bond robotic": {
     "itemName": "Manifold Bond (Robotic)",
-    "count": 1,
+    "count": 4,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
       "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
     ]
   },
@@ -478,9 +1004,20 @@
   },
   "marquise veridos x10 blueprint": {
     "itemName": "Marquise Veridos x10 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)"
+    ]
+  },
+  "marquise veridos x10 blueprintold man suumbaat": {
+    "itemName": "Marquise Veridos x10 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
     ]
   },
   "martyr symbiosis vulpaphyla": {
@@ -490,11 +1027,61 @@
       "Syndicate Vendor: Entrati (Entrati (Son), Friend)"
     ]
   },
+  "mawfish trophy blueprinthailuk": {
+    "itemName": "Mawfish Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
+    ]
+  },
+  "mergoo echolureteasonai": {
+    "itemName": "Mergoo Echo-Lure(Teasonai)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
+  "mergoo pheromone ootateasonai": {
+    "itemName": "Mergoo Pheromone Oota(Teasonai)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
   "meridian armor set": {
     "itemName": "Meridian Armor Set",
     "count": 1,
     "examples": [
       "Syndicate Vendor: Steel Meridian (Steel Meridian, General)"
+    ]
+  },
+  "mewan blueprinthok": {
+    "itemName": "Mewan Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "modest fruit basketold man suumbaat": {
+    "itemName": "Modest Fruit Basket(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
     ]
   },
   "momentous bond companion": {
@@ -504,6 +1091,16 @@
       "Syndicate Vendor: Solaris United (Solaris United (The Business), Doer)"
     ]
   },
+  "mortus lungfish trophy blueprinthailuk": {
+    "itemName": "Mortus Lungfish Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
   "mote amp blueprint": {
     "itemName": "Mote Amp Blueprint",
     "count": 1,
@@ -511,10 +1108,33 @@
       "Syndicate Vendor: The Quills (The Quills, Neutral)"
     ]
   },
+  "murkray baithailuk": {
+    "itemName": "Murkray Bait(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
+  "murkray trophy blueprinthailuk": {
+    "itemName": "Murkray Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
   "mystic bond companion": {
     "itemName": "Mystic Bond (Companion)",
-    "count": 1,
+    "count": 4,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
       "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
     ]
   },
@@ -533,6 +1153,46 @@
       "Syndicate Vendor: Cephalon Suda (Cephalon Suda, Genius)"
     ]
   },
+  "norg baithailuk": {
+    "itemName": "Norg Bait(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
+  "norg trophy blueprinthailuk": {
+    "itemName": "Norg Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
+  "nosam cutterold man suumbaat": {
+    "itemName": "Nosam Cutter(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "ooltha blueprinthok": {
+    "itemName": "Ooltha Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
   "ostron armor set": {
     "itemName": "Ostron Armor Set",
     "count": 1,
@@ -540,11 +1200,61 @@
       "Syndicate Vendor: Ostron (Ostron (Hok), Kin)"
     ]
   },
+  "peppered baithailuk": {
+    "itemName": "Peppered Bait(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "peram fishing spearhailuk": {
+    "itemName": "Peram Fishing Spear(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
   "perrin armor set": {
     "itemName": "Perrin Armor Set",
     "count": 1,
     "examples": [
       "Syndicate Vendor: The Perrin Sequence (The Perrin Sequence, Partner)"
+    ]
+  },
+  "peye blueprinthok": {
+    "itemName": "Peye Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "pharomahailuk": {
+    "itemName": "Pharoma(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
+  "plains of eidolon sceneold man suumbaat": {
+    "itemName": "Plains of Eidolon Scene(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
     ]
   },
   "purged dagonic x10 blueprint": {
@@ -563,16 +1273,48 @@
   },
   "pyrotic alloy x20 blueprint": {
     "itemName": "Pyrotic Alloy x20 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)"
+    ]
+  },
+  "pyrotic alloy x20 blueprintold man suumbaat": {
+    "itemName": "Pyrotic Alloy x20 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "rabvee blueprinthok": {
+    "itemName": "Rabvee Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
   "radian sentirum x3 blueprint": {
     "itemName": "Radian Sentirum x3 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)"
+    ]
+  },
+  "radian sentirum x3 blueprintold man suumbaat": {
+    "itemName": "Radian Sentirum x3 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
     ]
   },
   "radiant zodian x3 blueprint": {
@@ -580,6 +1322,26 @@
     "count": 1,
     "examples": [
       "Syndicate Vendor: Solaris United (Solaris United (Smokefinger), Doer)"
+    ]
+  },
+  "red cetus signold man suumbaat": {
+    "itemName": "Red Cetus Sign(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
+    ]
+  },
+  "red spicesold man suumbaat": {
+    "itemName": "Red Spices(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
     ]
   },
   "red veil armor set": {
@@ -598,8 +1360,9 @@
   },
   "relic pack 3 x random void relics": {
     "itemName": "Relic Pack (3 x Random Void Relics)",
-    "count": 3,
+    "count": 4,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
       "Syndicate Vendor: Solaris United (Solaris United (Smokefinger), Rapscallion)",
       "Syndicate Vendor: Entrati (Entrati (Otak), Acquaintance)"
@@ -623,8 +1386,11 @@
   },
   "restorative bond companion": {
     "itemName": "Restorative Bond (Companion)",
-    "count": 1,
+    "count": 4,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
       "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
     ]
   },
@@ -644,11 +1410,41 @@
       "Syndicate Vendor: New Loka (New Loka, Flawless)"
     ]
   },
+  "ruhang blueprinthok": {
+    "itemName": "Ruhang Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "ruhang ii blueprinthok": {
+    "itemName": "Ruhang II Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
+    ]
+  },
   "scattered justice hek": {
     "itemName": "Scattered Justice (Hek)",
     "count": 1,
     "examples": [
       "Syndicate Vendor: Steel Meridian (Steel Meridian, Protector)"
+    ]
+  },
+  "seekalla blueprinthok": {
+    "itemName": "Seekalla Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
   "seeker of truth": {
@@ -665,6 +1461,16 @@
       "Syndicate Vendor: Entrati (Entrati (Son), Associate)"
     ]
   },
+  "sepfahn blueprinthok": {
+    "itemName": "Sepfahn Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
   "sequence burn spectra": {
     "itemName": "Sequence Burn (Spectra)",
     "count": 1,
@@ -672,11 +1478,31 @@
       "Syndicate Vendor: The Perrin Sequence (The Perrin Sequence, Senior Executive)"
     ]
   },
+  "sharrac trophy blueprinthailuk": {
+    "itemName": "Sharrac Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
   "shattering justice sobek": {
     "itemName": "Shattering Justice (Sobek)",
     "count": 1,
     "examples": [
       "Syndicate Vendor: Steel Meridian (Steel Meridian, Protector)"
+    ]
+  },
+  "shtung blueprinthok": {
+    "itemName": "Shtung Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
   "simaris offerings console": {
@@ -716,9 +1542,20 @@
   },
   "star crimzian x6 blueprint": {
     "itemName": "Star Crimzian x6 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)"
+    ]
+  },
+  "star crimzian x6 blueprintold man suumbaat": {
+    "itemName": "Star Crimzian x6 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
     ]
   },
   "stellated necrathene x10 blueprint": {
@@ -770,16 +1607,30 @@
   },
   "tandem bond beast": {
     "itemName": "Tandem Bond (Beast)",
-    "count": 1,
+    "count": 4,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
       "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
     ]
   },
   "tear azurite x10 blueprint": {
     "itemName": "Tear Azurite x10 Blueprint",
-    "count": 1,
+    "count": 2,
     "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
       "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)"
+    ]
+  },
+  "tear azurite x10 blueprintold man suumbaat": {
+    "itemName": "Tear Azurite x10 Blueprint(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
     ]
   },
   "tempered bapholite x20 blueprint": {
@@ -831,6 +1682,16 @@
       "Syndicate Vendor: The Perrin Sequence (The Perrin Sequence, Senior Executive)"
     ]
   },
+  "tralok trophy blueprinthailuk": {
+    "itemName": "Tralok Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
   "trapezium xenorhast x3 blueprint": {
     "itemName": "Trapezium Xenorhast X3 Blueprint",
     "count": 1,
@@ -845,6 +1706,116 @@
       "Syndicate Vendor: Solaris United (Solaris United (Smokefinger), Neutral)"
     ]
   },
+  "tulok fishing spearhailuk": {
+    "itemName": "Tulok Fishing Spear(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Neutral)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Neutral)"
+    ]
+  },
+  "twilight baithailuk": {
+    "itemName": "Twilight Bait(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
+    ]
+  },
+  "vargeet ii jai blueprinthok": {
+    "itemName": "Vargeet II Jai Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
+  "vargeet ii ruhang blueprinthok": {
+    "itemName": "Vargeet II Ruhang Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
+  "vargeet jai blueprinthok": {
+    "itemName": "Vargeet Jai Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
+  "vargeet jai ii blueprinthok": {
+    "itemName": "Vargeet Jai II Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
+  "vargeet ruhang blueprinthok": {
+    "itemName": "Vargeet Ruhang Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Visitor)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Visitor)"
+    ]
+  },
+  "vargeet ruhang ii blueprinthok": {
+    "itemName": "Vargeet Ruhang II Blueprint(Hok)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
+  "vasca curativeteasonai": {
+    "itemName": "Vasca Curative(Teasonai)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
+  "vasca kavat echolureteasonai": {
+    "itemName": "Vasca Kavat Echo-Lure(Teasonai)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
+  "vasca kavat pheromone ootateasonai": {
+    "itemName": "Vasca Kavat Pheromone Oota(Teasonai)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Trusted)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Trusted)"
+    ]
+  },
   "venerdo alloy x20 blueprint": {
     "itemName": "Venerdo Alloy X20 Blueprint",
     "count": 1,
@@ -852,39 +1823,14 @@
       "Syndicate Vendor: Solaris United (Solaris United (Smokefinger), Outworlder)"
     ]
   },
-  "vent pobber ventikid apparel blueprint": {
-    "itemName": "Vent Pobber Ventikid Apparel Blueprint",
-    "count": 1,
+  "veridos glyphold man suumbaat": {
+    "itemName": "Veridos Glyph(Old Man Suumbaat)",
+    "count": 4,
     "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
-    ]
-  },
-  "vent pobber ventikid cuirass blueprint": {
-    "itemName": "Vent Pobber Ventikid Cuirass Blueprint",
-    "count": 1,
-    "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
-    ]
-  },
-  "vent pobber ventikid greaves blueprint": {
-    "itemName": "Vent Pobber Ventikid Greaves Blueprint",
-    "count": 1,
-    "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
-    ]
-  },
-  "vent pobber ventikid mask blueprint": {
-    "itemName": "Vent Pobber Ventikid Mask Blueprint",
-    "count": 1,
-    "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
-    ]
-  },
-  "vent pobber ventikid pauldrons blueprint": {
-    "itemName": "Vent Pobber Ventikid Pauldrons Blueprint",
-    "count": 1,
-    "examples": [
-      "Syndicate Vendor: Ventkids (Ventkids, Neutral)"
+      "Syndicate Vendor: Ostron (Ostron (Hok), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Kin)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Kin)"
     ]
   },
   "vicious bond companion": {
@@ -927,11 +1873,31 @@
       "Syndicate Vendor: New Loka (New Loka, Flawless)"
     ]
   },
+  "wide fruit basketold man suumbaat": {
+    "itemName": "Wide Fruit Basket(Old Man Suumbaat)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Surah)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Surah)"
+    ]
+  },
   "winds of purity furis": {
     "itemName": "Winds of Purity (Furis)",
     "count": 1,
     "examples": [
       "Syndicate Vendor: New Loka (New Loka, Pure)"
+    ]
+  },
+  "yogwun trophy blueprinthailuk": {
+    "itemName": "Yogwun Trophy Blueprint(Hai-Luk)",
+    "count": 4,
+    "examples": [
+      "Syndicate Vendor: Ostron (Ostron (Hok), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Old Man Suumbaat), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Fisher Hai-Luk), Offworlder)",
+      "Syndicate Vendor: Ostron (Ostron (Master Teasonai), Offworlder)"
     ]
   },
   "zazvatkar akstiletto prime": {

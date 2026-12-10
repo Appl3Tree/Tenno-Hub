@@ -1,8 +1,8 @@
 {
   "dataset": "warframe-drop-data",
-  "syncedAt": "2026-11-08T17:56:05.801Z",
-  "sourceCommitSha": "e9f1c68006d0f0f7fb9443614e603b04243bbfe5",
-  "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-drop-data/git/trees/e9f1c68006d0f0f7fb9443614e603b04243bbfe5?recursive=1",
+  "syncedAt": "2026-12-10T02:29:55.872Z",
+  "sourceCommitSha": "2b4ea47762be36453bcdd12b5228e06fc3da8b3b",
+  "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-drop-data/git/trees/2b4ea47762be36453bcdd12b5228e06fc3da8b3b?recursive=1",
   "sourceBaseUrl": "https://raw.githubusercontent.com/WFCD/warframe-drop-data/<commit-sha>/data",
   "upstreamFiles": [
     "additionalItemByAvatar.json",
@@ -30,6 +30,22 @@
     "zarimanRewards.json"
   ],
   "changedFiles": [
-    "miscItems.json"
+    "additionalItemByAvatar.json",
+    "all.json",
+    "all.slim.json",
+    "blueprintLocations.json",
+    "cetusBountyRewards.json",
+    "deimosRewards.json",
+    "enemyBlueprintTables.json",
+    "enemyModTables.json",
+    "info.json",
+    "keyRewards.json",
+    "missionRewards.json",
+    "modLocations.json",
+    "relics.json",
+    "resourceByAvatar.json",
+    "solarisBountyRewards.json",
+    "syndicates.json",
+    "transientRewards.json"
   ]
 }
