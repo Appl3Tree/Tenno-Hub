@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-10
 
+## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (three simultaneous DoT types)
+
+- **Shared encounter math:** the bounded exact status history now tracks up to three simultaneous periodic DoT types. Each type retains its own three-bit count and damage seed; the existing 16-state / 512-transition caps and four-proc-per-type bound remain, with unsupported cases using the existing expected-value fallback. No weapon-specific behavior was added.
+- **Exact pool/death oracle:** two projectiles each select Slash, Toxin, or Electricity with equal probability against 6 Health. Their six unordered count vectors retain exact 1/9 or 2/9 probabilities. Electricity ticks at t=0 and t=1, alongside the first Slash/Toxin ticks at t=1. Exact capped status damage is **46/9 (5.1111)** with **8/9 (0.8889) Health remaining**. The prior two-type fallback scored 5.3333 damage and 0.6667 remaining.
+- **Cross-class optimizer audits:** Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, eight sampled legal one-mod replacements per objective for Braton Prime, Cedo, Laetum, and Kuva Nukor. **0 / 32** Expected TTK and **0 / 32** strict `[0,5s)` DPS samples improved. Every sampled build was legal, and all eight optimizer scores match the previous checkpoint within numerical precision. This is sparse same-model evidence, not global optimality or Underframe superiority.
+- **Runtime:** eight optimizer runs totaled **381.42s**, with a maximum of **85.63s** for Braton Prime Expected TTK. These are one-run local Node measurements, not controlled comparisons or browser Worker latency.
+- **Validation:** `targetDamage.test.ts` **142/142**; TypeScript; focused ESLint; diff check; production build (**999 modules**). The full repository suite was not rerun. Details and eight fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D34.
+- **Still open:** broader status/pool/death correlation beyond bounded histories, objective-matched native Underframe comparisons, and controlled Worker latency. Detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (four-proc joint DoT histories)
 
 - **Shared encounter math:** each of the two bounded active DoT history slots now stores zero through four same-type procs using a three-bit count. The 16-state / 512-transition caps and exact two-type coupling remain unchanged; counts or distributions outside those bounds keep the existing fallback. No weapon-specific behavior was added.

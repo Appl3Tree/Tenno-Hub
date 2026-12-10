@@ -1,0 +1,120 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "swapSize": 1,
+  "selectionSeed": 20261273,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Barrel Diffusion",
+      "rank": 5
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 501796.9179022269,
+  "optimizerDamageInWindow": 2508984.5895111347,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 501796.9179022269,
+    "damageInWindow": 2508984.5895111347,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 823,
+  "optimizerElapsedMs": 21363.3,
+  "rawProposalUniverse": 464,
+  "rawProposalsExamined": 16,
+  "rawProposalCoveragePercent": 3.448,
+  "requestedSample": 8,
+  "sampledLegalMoves": 8,
+  "legalAcceptanceRatePercent": 50,
+  "scoringElapsedMs": 58.5,
+  "improvementsFound": 0,
+  "bestSampledDps": 290040.0165632592,
+  "bestSampledDamageInWindow": 1450200.0828162958,
+  "bestSampledRemovedMods": [
+    "Pistol Elementalist"
+  ],
+  "bestSampledAddedMods": [
+    "Slip Magazine"
+  ],
+  "topImprovements": []
+}

@@ -1,0 +1,109 @@
+{
+  "weapon": "Cedo",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 1-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261262,
+  "candidatePool": 104,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 1,
+  "optimizerBuild": [
+    {
+      "name": "Primed Blunderbuss",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Hell",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Toxic Barrage",
+      "rank": 3
+    },
+    {
+      "name": "Primed Ravage",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Strafe",
+      "rank": 3
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Savvy",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 10.486979225791803,
+  "optimizerDps": 286069.03240751766,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 49885.1,
+  "rawProposalUniverse": 472,
+  "rawProposalsExamined": 12,
+  "rawProposalCoveragePercent": 2.542,
+  "requestedSample": 8,
+  "sampledLegalMoves": 8,
+  "legalAcceptanceRatePercent": 66.667,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 13.708661596094904,
+  "bestSampledDps": 218839.7444178351,
+  "bestSampledRemovedMods": [
+    "Primed Blunderbuss"
+  ],
+  "bestSampledAddedMods": [
+    "Flechette"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Hell",
+        "rank": 10
+      },
+      {
+        "name": "Primed Ravage",
+        "rank": 10
+      },
+      {
+        "name": "Primed Chilling Grasp",
+        "rank": 10
+      },
+      {
+        "name": "Toxic Barrage",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Strafe",
+        "rank": 3
+      },
+      {
+        "name": "Shotgun Barrage",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Savvy",
+        "rank": 10
+      },
+      {
+        "name": "Flechette",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

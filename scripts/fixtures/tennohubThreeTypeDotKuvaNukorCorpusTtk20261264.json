@@ -1,0 +1,109 @@
+{
+  "weapon": "Kuva Nukor",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 1-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261264,
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 1,
+  "optimizerBuild": [
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 3.5624999999999996,
+  "optimizerDps": 842105.2631578951,
+  "optimizerFormaUsed": 1,
+  "optimizerElapsedMs": 68841.4,
+  "rawProposalUniverse": 496,
+  "rawProposalsExamined": 11,
+  "rawProposalCoveragePercent": 2.218,
+  "requestedSample": 8,
+  "sampledLegalMoves": 8,
+  "legalAcceptanceRatePercent": 72.727,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 5.8,
+  "bestSampledDps": 517241.3793103447,
+  "bestSampledRemovedMods": [
+    "Lethal Torrent"
+  ],
+  "bestSampledAddedMods": [
+    "Embedded Catalyzer"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Embedded Catalyzer",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

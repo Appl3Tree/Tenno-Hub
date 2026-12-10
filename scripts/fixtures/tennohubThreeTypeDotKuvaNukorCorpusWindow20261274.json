@@ -1,0 +1,120 @@
+{
+  "weapon": "Kuva Nukor",
+  "attack": "Normal Attack",
+  "swapSize": 1,
+  "selectionSeed": 20261274,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    },
+    {
+      "name": "Hornet Strike",
+      "rank": 10
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 77,
+    "limit": 80,
+    "formaUsed": 2,
+    "legal": true
+  },
+  "optimizerDps": 599999.9999999997,
+  "optimizerDamageInWindow": 2999999.999999998,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Hornet Strike",
+        "rank": 10
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      }
+    ],
+    "damagePerSecond": 599999.9999999997,
+    "damageInWindow": 2999999.999999998,
+    "capacity": {
+      "used": 77,
+      "limit": 80,
+      "legal": true,
+      "formaUsed": 2
+    }
+  },
+  "optimizerCandidatesEvaluated": 897,
+  "optimizerElapsedMs": 27440.5,
+  "rawProposalUniverse": 464,
+  "rawProposalsExamined": 10,
+  "rawProposalCoveragePercent": 2.155,
+  "requestedSample": 8,
+  "sampledLegalMoves": 8,
+  "legalAcceptanceRatePercent": 80,
+  "scoringElapsedMs": 108.1,
+  "improvementsFound": 0,
+  "bestSampledDps": 512274.5881896562,
+  "bestSampledDamageInWindow": 2561372.940948281,
+  "bestSampledRemovedMods": [
+    "Galvanized Diffusion"
+  ],
+  "bestSampledAddedMods": [
+    "Galvanized Shot"
+  ],
+  "topImprovements": []
+}

@@ -1921,6 +1921,36 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps three simultaneous DoT types exact through Health capping and death", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 6,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { slash: 1, toxin: 1, electricity: 1 },
+            statusRollsPerAttack: 2,
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            dotDamagePerAttackByType: { slash: 48, toxin: 24, electricity: 12 },
+            dotDamagePerApplicationByType: { slash: 24, toxin: 12, electricity: 6 },
+        });
+
+        // Two projectiles choose among three equally weighted DoT types.
+        // The six unordered count vectors have probabilities 1/9 for each
+        // double type and 2/9 for each mixed pair. First ticks deal 4 Slash,
+        // 2 Toxin, and 1 Electricity damage per proc. Electricity ticks
+        // again at t=1, when the Slash/Toxin first ticks also land. Against
+        // 6 Health, exact capped damage is 46/9 and remaining Health is 8/9.
+        expect(result.statusDamageByPool.health).toBeCloseTo(46 / 9, 12);
+        expect(result.remainingPools.health).toBeCloseTo(8 / 9, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("reuses the bounded history slots for nonoverlapping DoT cohorts", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

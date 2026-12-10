@@ -778,8 +778,8 @@ interface EncounterPoolState {
     magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
     /** Packed three-bit status-proc count for each tracked periodic status cohort. */
     activeDotStatusMask: number;
-    /** Per-proc seed multiplier for the two bounded DoT cohorts, after its hit. */
-    activeDotStatusDamageMultipliers: [number, number];
+    /** Per-proc seed multiplier for each bounded DoT cohort, after its hit. */
+    activeDotStatusDamageMultipliers: number[];
     /** Current attack's single-projectile proc seed, consumed by status branching. */
     pendingDotDamageMultipliersByType?: Partial<Record<StatusDamageType, number>>;
     /** Current attack's per-projectile proc seeds, consumed by exact status branching. */
@@ -974,7 +974,7 @@ interface HeatDotState {
  * expected stacks are a mean-field estimate, not random rolls; Viral, Magnetic,
  * and Corrosive use tracked status-presence probability for their first-stack
  * bonus. Heat armor strip uses its documented ramp/decay timeline; same-source Heat DoT refresh/stacking
- * is one shared tick stream. Up to two active per-event DoT proc-count cohorts
+ * is one shared tick stream. Up to three active per-event DoT proc-count cohorts
  * remain exact; their packed history slots are reused after the final tick.
  * Simultaneous Electricity ticks share one pulse
  * while keeping their timers. Configured Electricity/Gas ticks deplete separate
@@ -1081,7 +1081,7 @@ export function simulateExpectedWeaponEncounter(
     let poolStateDistributionExact = true;
     const maxEncounterPoolStates = 16;
     const maxPoolTransitionsPerEvent = 512;
-    const maxTrackedDotStatusCohorts = 2;
+    const maxTrackedDotStatusCohorts = 3;
     const baselineDotDamageMultiplierByType: Partial<Record<StatusDamageType, number>> = {};
     const baselineHitDamageOutcomes = input.hitDamageMultiplierOutcomes ?? (
         input.critChance !== undefined && input.critMultiplier !== undefined
@@ -1116,7 +1116,7 @@ export function simulateExpectedWeaponEncounter(
             magneticBreakProcTimes: { overguard: null, shields: null },
             magneticBreakProcEventIds: { overguard: null, shields: null },
             activeDotStatusMask: 0,
-            activeDotStatusDamageMultipliers: [1, 1],
+            activeDotStatusDamageMultipliers: Array.from({ length: maxTrackedDotStatusCohorts }, () => 1),
             pendingDotDamageMultipliersByType: undefined,
         }];
     const aliveProbability = () => encounterPoolStates.reduce((sum, state) => sum + state.probability, 0);
@@ -1174,7 +1174,7 @@ export function simulateExpectedWeaponEncounter(
             magneticBreakProcTimes: Record<MagneticBreakSourcePool, number | null>;
             magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
             activeDotStatusMask: number;
-            activeDotStatusDamageMultiplierSums: [number, number];
+            activeDotStatusDamageMultiplierSums: number[];
             pendingDotDamageMultiplierSums: Partial<Record<StatusDamageType, number>>;
         }>();
         for (const state of encounterPoolStates) {
@@ -1195,12 +1195,12 @@ export function simulateExpectedWeaponEncounter(
                 magneticBreakProcTimes: { ...state.magneticBreakProcTimes },
                 magneticBreakProcEventIds: { ...state.magneticBreakProcEventIds },
                 activeDotStatusMask: state.activeDotStatusMask,
-                activeDotStatusDamageMultiplierSums: [0, 0],
+                activeDotStatusDamageMultiplierSums: Array.from({ length: maxTrackedDotStatusCohorts }, () => 0),
                 pendingDotDamageMultiplierSums: Object.fromEntries(STATUS_DAMAGE_TYPES.map((type) => [type, 0])),
             };
             group.probability += state.probability;
             for (const pool of TARGET_POOLS) group.pools[pool] += state.pools[pool] * state.probability;
-            for (let index = 0; index < 2; index++) {
+            for (let index = 0; index < maxTrackedDotStatusCohorts; index++) {
                 group.activeDotStatusDamageMultiplierSums[index] +=
                     state.activeDotStatusDamageMultipliers[index] * state.probability;
             }
@@ -1221,10 +1221,9 @@ export function simulateExpectedWeaponEncounter(
             magneticBreakProcTimes: group.magneticBreakProcTimes,
             magneticBreakProcEventIds: group.magneticBreakProcEventIds,
             activeDotStatusMask: group.activeDotStatusMask,
-            activeDotStatusDamageMultipliers: [
-                group.probability > 0 ? group.activeDotStatusDamageMultiplierSums[0] / group.probability : 1,
-                group.probability > 0 ? group.activeDotStatusDamageMultiplierSums[1] / group.probability : 1,
-            ] as [number, number],
+            activeDotStatusDamageMultipliers: group.activeDotStatusDamageMultiplierSums.map((sum) =>
+                group.probability > 0 ? sum / group.probability : 1,
+            ),
             pendingDotDamageMultipliersByType: Object.fromEntries(STATUS_DAMAGE_TYPES.map((type) => [
                 type,
                 group.probability > 0
@@ -1283,7 +1282,7 @@ export function simulateExpectedWeaponEncounter(
             ...(withExtraProjectileDistribution ? [withExtraProjectileDistribution] : []),
             ...(projectileDistribution ? [projectileDistribution] : []),
         ];
-        // Keep at most two active status-count slots attached to the bounded
+        // Keep at most three active status-count slots attached to the bounded
         // pool histories. Completed events release their slot after the final
         // tick. Each slot uses three bits for zero to four same-type procs. A
         // vector outcome preserves mutually exclusive status types from the
@@ -1330,10 +1329,7 @@ export function simulateExpectedWeaponEncounter(
             for (const outcome of selectedDistribution.outcomes) {
                 const probability = outcome.probability / selectedDistribution.totalProbability;
                 let activeDotStatusMask = state.activeDotStatusMask;
-                const activeDotStatusDamageMultipliers: [number, number] = [
-                    state.activeDotStatusDamageMultipliers[0],
-                    state.activeDotStatusDamageMultipliers[1],
-                ];
+                const activeDotStatusDamageMultipliers = [...state.activeDotStatusDamageMultipliers];
                 const pendingDotDamageMultipliersByType = { ...state.pendingDotDamageMultipliersByType };
                 for (const type of uniqueTypes) {
                     const slot = slotsByType[type]!;
@@ -1798,10 +1794,7 @@ export function simulateExpectedWeaponEncounter(
                 expectedKillTimeWeightedSum += state.probability * eventTime;
             } else {
                 let activeDotStatusMask = state.activeDotStatusMask;
-                const activeDotStatusDamageMultipliers: [number, number] = [
-                    state.activeDotStatusDamageMultipliers[0],
-                    state.activeDotStatusDamageMultipliers[1],
-                ];
+                const activeDotStatusDamageMultipliers = [...state.activeDotStatusDamageMultipliers];
                 for (const contribution of statusDamageContributions ?? []) {
                     if (contribution.branchTracked && contribution.expiresAfterTick) {
                         activeDotStatusMask &= ~contribution.statusCountMask;
@@ -4676,7 +4669,7 @@ function weightedStatusProcCountVectorDistribution(
 ): StatusProcCountVectorOutcome[] | null {
     const projectileCount = finiteNonNegative(projectileCountRaw);
     const uniqueTypes = [...new Set(types)];
-    if (uniqueTypes.length === 0 || uniqueTypes.length > 2 || projectileCount <= 0 || projectileCount > 12) return null;
+    if (uniqueTypes.length === 0 || uniqueTypes.length > 3 || projectileCount <= 0 || projectileCount > 12) return null;
     const typeProbabilities = uniqueTypes.map((type) => clampProbability(typeProbabilitiesByType[type] ?? 0));
     const selectedProbability = typeProbabilities.reduce((sum, probability) => sum + probability, 0);
     if (selectedProbability > 1 + 1e-9) return null;
@@ -4807,7 +4800,7 @@ function weightedProjectileStatusProcCountVectorDistribution(
     const projectileCount = finiteNonNegative(projectileCountRaw);
     const uniqueTypes = [...new Set(types)];
     if (
-        uniqueTypes.length === 0 || uniqueTypes.length > 2 ||
+        uniqueTypes.length === 0 || uniqueTypes.length > 3 ||
         !Number.isInteger(projectileCount) || projectileCount <= 0 || projectileCount > 12
     ) return null;
 

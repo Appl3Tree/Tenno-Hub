@@ -1,3 +1,37 @@
+## D34-EXACT-THREE-SIMULTANEOUS-DOT-TYPES-20261210
+
+The bounded finite-encounter history now tracks three simultaneous periodic damage-over-time types. The history keeps one three-bit proc count and per-proc damage seed per type, up to four procs of each type, while retaining the 16 encounter-state / 512-transition bounds. Unsupported status distributions and expansions beyond these bounds keep the existing expected-value fallback. This is shared encounter math and adds no weapon-specific behavior.
+
+The exact oracle has two projectiles, each choosing Slash, Toxin, or Electricity with equal probability, against 6 Health. The six unordered count vectors have probability 1/9 for each repeated type and 2/9 for each mixed pair. Per proc, Slash deals 4 and Toxin 2 on its first tick; Electricity deals 1 at t=0 and ticks again at t=1, when the first Slash/Toxin ticks also land. Exact capped damage is **46/9 (5.111111)** and remaining Health is **8/9 (0.888889)**. Before the three-type branch was enabled, the two-type fallback scored **5.333333** damage and **0.666667** remaining Health.
+
+Cross-class mixed-defense audit: Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic; eight legal one-mod replacement samples per profile and objective, using eight slots, Catalyst, up to three Forma, and maximum-rank eligible mods. All sampled builds were capacity-legal.
+
+| Objective | Profile | Optimizer score | Optimizer time | Sampled improvements |
+| --- | --- | ---: | ---: | ---: |
+| Expected TTK | Braton Prime / Normal Attack | 3.9118s | 85.63s | 0 / 8 |
+| Expected TTK | Cedo / Normal Attack | 10.4870s | 49.89s | 0 / 8 |
+| Expected TTK | Laetum / Normal Attack | 4.0000s | 81.18s | 0 / 8 |
+| Expected TTK | Kuva Nukor / Normal Attack | 3.5625s | 68.84s | 0 / 8 |
+| Strict `[0,5s)` DPS | Braton Prime / Normal Attack | 215,702.28 | 26.58s | 0 / 8 |
+| Strict `[0,5s)` DPS | Cedo / Normal Attack | 248,932.33 | 20.50s | 0 / 8 |
+| Strict `[0,5s)` DPS | Laetum / Normal Attack | 501,796.92 | 21.36s | 0 / 8 |
+| Strict `[0,5s)` DPS | Kuva Nukor / Normal Attack | 600,000.00 | 27.44s | 0 / 8 |
+
+Across both objectives, the seeded audit found **zero improvements across 64 legal builds**. All eight scores match the four-proc/two-type checkpoint within numerical precision. The Kuva Nukor reaches the 600,000 DPS ceiling implied by the target's 3,000,000 total pools. The optimizer runs totaled **381.42s** in one local Node run, with an 85.63s maximum; these sparse same-model checks do not establish global optimality, Underframe superiority, native parity, or browser Worker latency.
+
+Validation: exact three-type pool/death oracle; `targetDamage.test.ts` **142/142**; `npx tsc -b --pretty false`; focused ESLint; `git diff --check`; and production build (**999 modules**). The full repository suite was not rerun.
+
+Fixtures (four Expected TTK and four strict-window samples):
+
+- `scripts/fixtures/tennohubThreeTypeDotBratonCorpusTtk20261261.json`
+- `scripts/fixtures/tennohubThreeTypeDotCedoCorpusTtk20261262.json`
+- `scripts/fixtures/tennohubThreeTypeDotLaetumCorpusTtk20261263.json`
+- `scripts/fixtures/tennohubThreeTypeDotKuvaNukorCorpusTtk20261264.json`
+- `scripts/fixtures/tennohubThreeTypeDotBratonCorpusWindow20261271.json`
+- `scripts/fixtures/tennohubThreeTypeDotCedoCorpusWindow20261272.json`
+- `scripts/fixtures/tennohubThreeTypeDotLaetumCorpusWindow20261273.json`
+- `scripts/fixtures/tennohubThreeTypeDotKuvaNukorCorpusWindow20261274.json`
+
 ## D33-EXACT-FOUR-PROC-JOINT-DOT-HISTORIES-20261210
 
 Each bounded DoT count slot now stores zero through four same-type procs using three bits. The scorer still tracks at most two active DoT types, 16 encounter states, and 512 transitions per event. A positive-probability count above four or a distribution exceeding the existing bounds uses the existing expected-value fallback. This extends shared encounter math across weapon classes without adding weapon-specific rules.
