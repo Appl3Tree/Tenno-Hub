@@ -1,3 +1,17 @@
+## D29-BROWSER-OPTIMIZER-LATENCY-MIXED-CORPUS-20261210
+
+A local in-app-browser timing sample measured the Braton Prime Normal Attack / Expected TTK optimizer on the same mixed-defense Corpus profile used by the recent cross-class audits: Realistic ramp-up, 2,000,000 Health, 500,000 Shields, 500,000 Overguard, and 300 Armor. Weapon Rank and Mastery Rank were 30; Catalyst was allowed; Forma search was enabled up to three; Exilus and Arcane search were off; Owned Only was off. The two mixed-profile runs started from the prior optimizer-generated build, not an empty configuration.
+
+| Run | Click-to-result |
+| --- | ---: |
+| First mixed-defense run | 46.789s |
+| Repeat mixed-defense run | 49.569s |
+| Median | 48.179s |
+
+The button entered a cancellable optimization state; the page remained observable while the search ran. Reload restored the original no-weapon planner state, no build was saved, and IAB reported no console warnings or errors. The three shared scorer files in the port-80 development checkout matched the worktree by SHA-256.
+
+An earlier exploratory run on the default low-durability target took 11.043s; it is not comparable to the mixed-defense measurements. These two runs are a browser-side baseline, not a controlled latency benchmark, a browser/Node comparison, or evidence of optimizer quality. The next performance check should cover representative profile classes and repeated clean starting configurations. Local Node audit timings are recorded with their fixtures in D28 and earlier sections.
+
 ## D28-SHARED-SINGLE-PROJECTILE-DOT-CRIT-HISTORIES-20261210
 
 The shared encounter scorer now retains a direct hit's critical damage tier on its own bounded DoT-proc history for supported single-projectile events. Hit outcomes carry conditional per-status seed multipliers, including the existing hit-location DoT rules; the encounter stores the ratio against the expected seed already represented in the production DoT input. When exact status-count and pool histories remain supported, the proc's ticks inherit the inducing hit's seed before target-pool caps and death handling. This avoids assigning the mean critical seed to every surviving history.

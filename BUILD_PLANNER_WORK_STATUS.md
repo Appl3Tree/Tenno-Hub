@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-10
 
+## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (browser optimizer latency baseline)
+
+- **Port-80 local source:** the user’s page is served by npm run dev in C:\Users\forrest\Repos\Tenno-Hub. Its `damageCalc.ts`, `targetDamage.ts`, and `targetDamage.test.ts` SHA-256 hashes match this worktree.
+- **In-app-browser timing:** Braton Prime / Normal Attack / Expected TTK, Corpus mixed custom pools (2M Health / 500k Shields / 500k Overguard / 300 Armor), Realistic, MR30 / weapon Rank 30, Catalyst allowed, Forma search up to three, no Exilus/Arcane or Owned Only. Two runs started from the prior optimized build and took **46.789s** and **49.569s** click-to-result (48.179s median). A separate default-target exploratory run took 11.043s and is not comparable.
+- **Responsiveness and restoration:** the optimizer remained cancellable and the browser page remained observable during scoring. Reload returned the planner to its original no-weapon state; no build was saved and IAB recorded no console errors/warnings.
+- **Boundary:** this is a two-run browser baseline, not a controlled timing study or browser/Node comparison. Expand measurements to clean starting builds and additional weapon/profile strata. Exact-score correctness and optimizer quality remain separate from latency. See benchmark section D29.
+- **Still open:** objective-matched native Underframe comparisons, broader exact critical/status/tick/pool/death histories, and controlled Worker-latency profiling across profiles. Detailed weapon-specific mechanics remain paused.
+
 ## Update 45: Tau data refresh (2026-12-09)
 
 - Refreshed the WFCD item feed (`eb46cc5bf4f368ce06b4cc2c3a9e77032deb5d7d`), WFCD drop-data feed (`2b4ea47762be36453bcdd12b5228e06fc3da8b3b`), and Public Export Plus feed (`930e171eb426373c2accff86f0ec2579c38d2a19`). Regenerated the item catalog and acquisition/search indexes; the official-derived drop snapshot now contains Tau Fornax/Perita rewards and the 22 Prime Legends relics. The updater reported and retained 13 `NaN` drop chances and one relic row without `relicName`; the generator omits that malformed relic from the lean relic index.
