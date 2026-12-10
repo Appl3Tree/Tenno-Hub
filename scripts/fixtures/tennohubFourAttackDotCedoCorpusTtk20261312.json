@@ -1,0 +1,1570 @@
+{
+  "weapon": "Cedo",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 104,
+  "eligibleFullPoolCandidates": 59,
+  "optimizerBuild": [
+    {
+      "name": "Primed Blunderbuss",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Hell",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Toxic Barrage",
+      "rank": 3
+    },
+    {
+      "name": "Primed Ravage",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Strafe",
+      "rank": 3
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Savvy",
+      "rank": 10
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 10.486979225791803,
+    "damagePerSecond": 286069.03240751766
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 50296.2,
+  "exactLegalOneModNeighbors": 270,
+  "exactScoresComputed": 270,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Primed Blunderbuss",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Hell",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Toxic Barrage",
+      "rank": 3
+    },
+    {
+      "name": "Primed Ravage",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Strafe",
+      "rank": 3
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Savvy",
+      "rank": 10
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 10.486979225791803,
+    "damagePerSecond": 286069.03240751766
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.685639686684073,
+        "damagePerSecond": 280750.6230757953
+      },
+      "arcane": null,
+      "proxyScore": 376194.788752172,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Accelerated Blast"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.827540015892836,
+        "damagePerSecond": 277071.2456935327
+      },
+      "arcane": null,
+      "proxyScore": 361497.7720258009,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Primed Cleanse Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Frigid Blast",
+          "rank": 3
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.827540015892836,
+        "damagePerSecond": 277071.2456935325
+      },
+      "arcane": null,
+      "proxyScore": 335822.2750922737,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Frigid Blast"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.827540015892836,
+        "damagePerSecond": 277071.24569353246
+      },
+      "arcane": null,
+      "proxyScore": 354467.8975401509,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Frail Momentum"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Deceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.151883625512866,
+        "damagePerSecond": 269012.8502719227
+      },
+      "arcane": null,
+      "proxyScore": 347639.4573322402,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Critical Deceleration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Repeater Clip",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.151883625512866,
+        "damagePerSecond": 269012.85027192277
+      },
+      "arcane": null,
+      "proxyScore": 341631.16283201636,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Repeater Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.16810080599387,
+        "damagePerSecond": 268622.2171624664
+      },
+      "arcane": null,
+      "proxyScore": 345642.50062491035,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Vigilante Armaments"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.872764923021517,
+        "damagePerSecond": 252679.1374587854
+      },
+      "arcane": null,
+      "proxyScore": 430580.0123079611,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Accelerated Blast"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Chilling Reload",
+          "rank": 3
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 12.451518738952046,
+        "damagePerSecond": 240934.46453364036
+      },
+      "arcane": null,
+      "proxyScore": 322274.0609808605,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Chilling Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 12.640861618798956,
+        "damagePerSecond": 237325.59460492202
+      },
+      "arcane": null,
+      "proxyScore": 356648.03613272123,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Frail Momentum"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.872764923021517,
+        "damagePerSecond": 252679.1374587854
+      },
+      "arcane": null,
+      "proxyScore": 430580.0123079611,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Accelerated Blast"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Hunter Track",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.276262912929958,
+        "damagePerSecond": 210139.02715975555
+      },
+      "arcane": null,
+      "proxyScore": 380857.44643943734,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Hunter Track"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lingering Torment",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.276262912929958,
+        "damagePerSecond": 210139.02715975555
+      },
+      "arcane": null,
+      "proxyScore": 380857.44643943734,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Lingering Torment"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.685639686684073,
+        "damagePerSecond": 280750.6230757953
+      },
+      "arcane": null,
+      "proxyScore": 376194.788752172,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Accelerated Blast"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.827540015892836,
+        "damagePerSecond": 277071.2456935327
+      },
+      "arcane": null,
+      "proxyScore": 361497.7720258009,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Primed Cleanse Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 12.640861618798956,
+        "damagePerSecond": 237325.59460492202
+      },
+      "arcane": null,
+      "proxyScore": 356648.03613272123,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Frail Momentum"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.827540015892836,
+        "damagePerSecond": 277071.24569353246
+      },
+      "arcane": null,
+      "proxyScore": 354467.8975401509,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Frail Momentum"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Repeater Clip",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 12.941135928795678,
+        "damagePerSecond": 231818.90805463356
+      },
+      "arcane": null,
+      "proxyScore": 350991.4476734082,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Repeater Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Deceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.151883625512866,
+        "damagePerSecond": 269012.8502719227
+      },
+      "arcane": null,
+      "proxyScore": 347639.4573322402,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Critical Deceleration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.16810080599387,
+        "damagePerSecond": 268622.2171624664
+      },
+      "arcane": null,
+      "proxyScore": 345642.50062491035,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Vigilante Armaments"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Flechette",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.708661596094904,
+        "damagePerSecond": 218839.7444178351
+      },
+      "arcane": null,
+      "proxyScore": 343508.6879403902,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Flechette"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Repeater Clip",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.151883625512866,
+        "damagePerSecond": 269012.85027192277
+      },
+      "arcane": null,
+      "proxyScore": 341631.16283201636,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Repeater Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Frigid Blast",
+          "rank": 3
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.827540015892836,
+        "damagePerSecond": 277071.2456935325
+      },
+      "arcane": null,
+      "proxyScore": 335822.2750922737,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Frigid Blast"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Atomic Fallout",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 12.757384493132026,
+        "damagePerSecond": 235157.91983968648
+      },
+      "arcane": null,
+      "proxyScore": 327527.09161119664,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Atomic Fallout"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Chilling Reload",
+          "rank": 3
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 12.451518738952046,
+        "damagePerSecond": 240934.46453364036
+      },
+      "arcane": null,
+      "proxyScore": 322274.0609808605,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Chilling Reload"
+      }
+    }
+  ],
+  "blazeProposals": [
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.843864229765014,
+        "damagePerSecond": 202103.7078730739
+      },
+      "arcane": null,
+      "proxyScore": 276495.5974526731,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.322342409548675,
+        "damagePerSecond": 209462.9435754801
+      },
+      "arcane": null,
+      "proxyScore": 249662.9078861887,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 16.092587126802137,
+        "damagePerSecond": 186421.2370802401
+      },
+      "arcane": null,
+      "proxyScore": 233116.4645284288,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 28.666046089226928,
+        "damagePerSecond": 104653.42833337144
+      },
+      "arcane": null,
+      "proxyScore": 133867.9158915916,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 36.655579520944485,
+        "damagePerSecond": 81842.92921315948
+      },
+      "arcane": null,
+      "proxyScore": 107526.00823018442,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 90.01446248155294,
+        "damagePerSecond": 33327.97771930038
+      },
+      "arcane": null,
+      "proxyScore": 37938.76787443149,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Blaze"
+      }
+    }
+  ],
+  "springLoadedChamberProposals": []
+}

@@ -1079,10 +1079,10 @@ export function simulateExpectedWeaponEncounter(
     let primaryKilledAt = killed ? 0 : null;
     let expectedKillTimeWeightedSum = 0;
     let poolStateDistributionExact = true;
-    const maxEncounterPoolStates = 32;
+    const maxEncounterPoolStates = 128;
     const maxPoolTransitionsPerEvent = 512;
     const maxTrackedDotStatusTypesPerEvent = 3;
-    const maxTrackedDotStatusCohorts = 9;
+    const maxTrackedDotStatusCohorts = 12;
     const baselineDotDamageMultiplierByType: Partial<Record<StatusDamageType, number>> = {};
     const baselineHitDamageOutcomes = input.hitDamageMultiplierOutcomes ?? (
         input.critChance !== undefined && input.critMultiplier !== undefined
@@ -1283,7 +1283,7 @@ export function simulateExpectedWeaponEncounter(
             ...(withExtraProjectileDistribution ? [withExtraProjectileDistribution] : []),
             ...(projectileDistribution ? [projectileDistribution] : []),
         ];
-        // Keep at most three full three-type attacks' active status-count slots
+        // Keep at most four full three-type attacks' active status-count slots
         // attached to bounded pool histories. Completed events release their
         // slots after the final tick. Each slot uses three bits for zero to
         // four same-type procs. A vector outcome preserves mutually exclusive

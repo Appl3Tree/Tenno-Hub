@@ -1,3 +1,41 @@
+## D38-FOUR-ATTACK-THREE-TYPE-DOT-HISTORIES-20261210
+
+The bounded exact periodic-status history now keeps twelve active cohort slots and up to 128 encounter pool states, enough to retain four overlapping attacks when each attack can produce one mutually exclusive Slash, Toxin, or Electricity proc. The existing limits remain three status types per event, four same-type procs per cohort, and 512 transitions per event. Histories or expansions beyond these bounds still use the existing expected-value fallback. This changes shared encounter math only.
+
+### Exact four-attack Health-cap oracle
+
+Four attacks at t=0, 1, 2, and 3 each make one equally weighted status roll among Slash, Toxin, and Electricity. By t=3, their respective per-type contributions are 12/6/4, 8/4/3, 4/2/2, and 0/0/1. Enumerating all 81 equally likely ordered histories and capping each at 16 Health gives **1124/81 (13.876543) expected status damage** and **172/81 (2.123457) Health remaining**; 39 histories kill the target. With the previous 32-state / nine-cohort bound, the oracle returned **13.703704** damage. Regression: `keeps four overlapping three-type DoT cohorts exact through Health capping` in `targetDamage.test.ts`.
+
+### Full legal one-mod neighborhoods
+
+All eight full-pool add/remove/replacement scans use Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic state; eight slots, Catalyst, up to three Forma, and maximum-rank eligible mods. Every baseline and scored neighbor is capacity-legal.
+
+| Objective | Profile | Optimizer score | Legal neighbors | Improving neighbors |
+| --- | --- | ---: | ---: | ---: |
+| Expected TTK | Braton Prime / Normal Attack | 3.9118s | 216 | 0 |
+| Expected TTK | Cedo / Normal Attack | 10.4870s | 270 | 0 |
+| Expected TTK | Laetum / Normal Attack | 4.0000s | 271 | 0 |
+| Expected TTK | Kuva Nukor / Normal Attack | 3.5625s | 405 | 0 |
+| Strict `[0,5s)` DPS | Braton Prime / Normal Attack | 215,702.28 | 215 | 0 |
+| Strict `[0,5s)` DPS | Cedo / Normal Attack | 248,932.33 | 284 | 0 |
+| Strict `[0,5s)` DPS | Laetum / Normal Attack | 501,796.92 | 293 | 0 |
+| Strict `[0,5s)` DPS | Kuva Nukor / Normal Attack | 600,000.00 | 412 | 0 |
+
+The complete legal one-mod neighborhood has **zero improvements across 2,366 neighbors**: 1,162 Expected TTK and 1,204 strict-window. All eight optimizer scores reproduce D37 within numerical precision; Kuva Nukor reaches the 600,000 DPS ceiling implied by the target's total pools. This is local stability for four profiles only, not global optimality, Underframe superiority, native parity, or live-game accuracy.
+
+`targetDamage.test.ts` passes **145/145**; `npm run build` passes TypeScript and transforms **999 modules**; focused ESLint and `git diff --check` pass. The full repository suite was not rerun. The recorded optimizer runs totaled **423.21s** in one local Node run; fixed-window scoring used one optimizer run per profile. These are not controlled timing or browser Worker comparisons.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubFourAttackDotBratonCorpusTtk20261311.json`
+- `scripts/fixtures/tennohubFourAttackDotCedoCorpusTtk20261312.json`
+- `scripts/fixtures/tennohubFourAttackDotLaetumCorpusTtk20261313.json`
+- `scripts/fixtures/tennohubFourAttackDotKuvaNukorCorpusTtk20261314.json`
+- `scripts/fixtures/tennohubFourAttackDotBratonCorpusWindow20261315.json`
+- `scripts/fixtures/tennohubFourAttackDotCedoCorpusWindow20261316.json`
+- `scripts/fixtures/tennohubFourAttackDotLaetumCorpusWindow20261317.json`
+- `scripts/fixtures/tennohubFourAttackDotKuvaNukorCorpusWindow20261318.json`
+
 ## D37-THREE-ATTACK-THREE-TYPE-DOT-HISTORIES-20261210
 
 The bounded exact periodic-status history now keeps nine active cohort slots and up to 32 encounter pool states, enough to retain three overlapping attacks when each attack can produce one mutually exclusive Slash, Toxin, or Electricity proc. The existing limits remain three status types per event, four same-type procs per cohort, and 512 transitions per event. Histories or expansions beyond these bounds still use the existing expected-value fallback. This changes shared encounter math only.
