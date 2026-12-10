@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+    assertNoUnexpectedGrowth,
     assertNoUnexpectedShrink,
     collectDropDataIntegrityIssues,
     DROP_DATA_REQUIRED_FILES,
@@ -313,6 +314,7 @@ async function downloadInventory(
                         // correct shrink signal for this intentional schema change.
                         allowRepresentationShrink: config.key === "warframe-items",
                     });
+                    assertNoUnexpectedGrowth(file.name, currentInfo, info);
                 }
             } catch (error) {
                 throw new Error(`${config.label} rejected ${file.name} from ${url}: ${(error as Error).message}`);
@@ -396,7 +398,10 @@ async function stageDataset(config: DatasetConfig): Promise<PreparedDataset> {
             const allRaw = JSON.stringify(all);
             const allInfo = inspectJsonText(WARFRAME_ITEMS_GENERATED_FILE, allRaw);
             const priorAll = await readCurrentJsonInfo(path.join(config.targetDir, WARFRAME_ITEMS_GENERATED_FILE));
-            if (priorAll) assertNoUnexpectedShrink(WARFRAME_ITEMS_GENERATED_FILE, priorAll, allInfo, { allowRepresentationShrink: true });
+            if (priorAll) {
+                assertNoUnexpectedShrink(WARFRAME_ITEMS_GENERATED_FILE, priorAll, allInfo, { allowRepresentationShrink: true });
+                assertNoUnexpectedGrowth(WARFRAME_ITEMS_GENERATED_FILE, priorAll, allInfo);
+            }
             stageFiles.set(WARFRAME_ITEMS_GENERATED_FILE, allRaw);
             console.log(`  generated All.json: ${all.length} unique items; ${allInfo.bytes} bytes; component refs resolved`);
         }

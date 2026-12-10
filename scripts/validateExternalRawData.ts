@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
     DROP_DATA_REQUIRED_FILES,
+    collectDropDataIntegrityIssues,
     inspectJsonText,
     validateDropDataAggregateMatches,
     validateDropDataJsonFile,
@@ -19,6 +20,7 @@ const ITEMS_DIR = path.join(ROOT, "external/warframe-items/raw");
 const DROP_DIR = path.join(ROOT, "external/warframe-drop-data/raw");
 
 async function main(): Promise<void> {
+    const allowKnownUpstreamDefects = process.argv.includes("--allow-known-upstream-defects");
     const errors: string[] = [];
     let itemCount = 0;
     let itemFileCount = 0;
@@ -50,7 +52,13 @@ async function main(): Promise<void> {
             // Keep syntactically valid tables available for aggregate/source
             // comparison even when field-level integrity checks reject them.
             dropValues.set(fileName, info.value);
-            validateDropDataJsonFile(fileName, info.value);
+            validateDropDataJsonFile(fileName, info.value, { allowKnownUpstreamDefects });
+            if (allowKnownUpstreamDefects) {
+                const knownIssues = collectDropDataIntegrityIssues(fileName, info.value);
+                if (knownIssues.length > 0) {
+                    console.warn(`  [known upstream defect] ${knownIssues.length} issue(s) in ${fileName}; bounded allowlist accepted these rows`);
+                }
+            }
             dropFileCount++;
         } catch (error) {
             errors.push(`warframe-drop-data/${fileName}: ${(error as Error).message}`);

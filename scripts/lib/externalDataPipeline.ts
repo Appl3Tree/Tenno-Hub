@@ -246,9 +246,42 @@ export function collectDropDataIntegrityIssues(fileName: string, value: unknown)
     return issues;
 }
 
-export function validateDropDataJsonFile(fileName: string, value: unknown): void {
+const KNOWN_UPSTREAM_DROP_DATA_ISSUE_LIMITS = new Map([
+    ["all.slim.json|chance|NaN", 13],
+    ["relics.json|relicName|missing", 1],
+]);
+
+export function assertOnlyKnownUpstreamDropDataIntegrityIssues(issues: ExternalDataIntegrityIssue[]): void {
+    const counts = new Map<string, number>();
+    for (const issue of issues) {
+        const key = issue.file === "all.slim.json" && issue.field === "chance" && issue.value === "NaN"
+            ? "all.slim.json|chance|NaN"
+            : issue.file === "relics.json" && issue.field === "relicName" && issue.value === undefined
+                ? "relics.json|relicName|missing"
+                : undefined;
+        if (!key) {
+            throw new Error(`Unrecognized upstream drop-data integrity issue: ${issue.file}[${issue.index}].${issue.field}=${JSON.stringify(issue.value)}`);
+        }
+        const count = (counts.get(key) ?? 0) + 1;
+        counts.set(key, count);
+        const maximum = KNOWN_UPSTREAM_DROP_DATA_ISSUE_LIMITS.get(key)!;
+        if (count > maximum) {
+            throw new Error(`Known upstream defect limit exceeded for ${key}: ${count} found, maximum ${maximum}`);
+        }
+    }
+}
+
+export function validateDropDataJsonFile(
+    fileName: string,
+    value: unknown,
+    options: { allowKnownUpstreamDefects?: boolean } = {},
+): void {
     validateDropDataJsonStructure(fileName, value);
     const issues = collectDropDataIntegrityIssues(fileName, value);
+    if (options.allowKnownUpstreamDefects) {
+        assertOnlyKnownUpstreamDropDataIntegrityIssues(issues);
+        return;
+    }
     if (issues.length > 0) {
         const examples = issues.slice(0, 8).map((issue) => `${issue.file}[${issue.index}].${issue.field}=${JSON.stringify(issue.value)}`);
         throw new Error(`${fileName} contains ${issues.length} integrity issue(s): ${examples.join(", ")}${issues.length > examples.length ? ", …" : ""}`);
@@ -269,6 +302,19 @@ export function assertNoUnexpectedShrink(
     }
     if (current.count > 20 && next.count < Math.floor(current.count * 0.1)) {
         throw new Error(`${fileName} record/key count shrank suspiciously from ${current.count} to ${next.count}`);
+    }
+}
+
+/** Reject unexpectedly explosive source or generated-data growth (over 10x). */
+export function assertNoUnexpectedGrowth(fileName: string, current: JsonInfo, next: JsonInfo): void {
+    if (current.kind !== next.kind) {
+        throw new Error(`${fileName} changed JSON root kind from ${current.kind} to ${next.kind}`);
+    }
+    if (current.bytes > 1024 && next.bytes > current.bytes * 10) {
+        throw new Error(`${fileName} grew suspiciously from ${current.bytes} bytes to ${next.bytes} bytes`);
+    }
+    if (current.count > 20 && next.count > current.count * 10) {
+        throw new Error(`${fileName} record/key count grew suspiciously from ${current.count} to ${next.count}`);
     }
 }
 

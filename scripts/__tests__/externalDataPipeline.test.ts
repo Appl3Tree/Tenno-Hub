@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+    assertNoUnexpectedGrowth,
     assertNoUnexpectedShrink,
     collectDropDataIntegrityIssues,
     discoverJsonFilesFromTree,
@@ -258,6 +259,40 @@ describe("safe dataset replacement", () => {
         expect(() => assertNoUnexpectedShrink("category.json", sameIdentityCount, compactRepresentation)).toThrow(/shrank suspiciously/);
         expect(() => assertNoUnexpectedShrink("category.json", sameIdentityCount, compactRepresentation, { allowRepresentationShrink: true }))
             .not.toThrow();
+    });
+
+    it("rejects unexpected tenfold growth by bytes or record count", () => {
+        const currentRows = Array.from({ length: 100 }, (_, id) => ({ id }));
+        const hugeCount = Array.from({ length: 1001 }, (_, id) => ({ id }));
+        expect(() => assertNoUnexpectedGrowth(
+            "items.json",
+            inspectJsonText("items.json", JSON.stringify(currentRows)),
+            inspectJsonText("items.json", JSON.stringify(hugeCount)),
+        )).toThrow(/record\/key count grew suspiciously/);
+
+        const currentPayload = Array.from({ length: 100 }, (_, id) => ({ id, payload: "x".repeat(20) }));
+        const hugePayload = Array.from({ length: 100 }, (_, id) => ({ id, payload: "x".repeat(1000) }));
+        expect(() => assertNoUnexpectedGrowth(
+            "items.json",
+            inspectJsonText("items.json", JSON.stringify(currentPayload)),
+            inspectJsonText("items.json", JSON.stringify(hugePayload)),
+        )).toThrow(/grew suspiciously/);
+    });
+
+    it("only tolerates the bounded known WFCD defects in automation mode", () => {
+        const knownSlimRows = Array.from({ length: 13 }, () => ({ item: "Fixture", place: "Fixture", chance: "NaN" }));
+        expect(() => validateDropDataJsonFile("all.slim.json", knownSlimRows)).toThrow(/integrity issue/);
+        expect(() => validateDropDataJsonFile("all.slim.json", knownSlimRows, { allowKnownUpstreamDefects: true })).not.toThrow();
+
+        const overLimitSlimRows = [...knownSlimRows, { item: "Fixture", place: "Fixture", chance: "NaN" }];
+        expect(() => validateDropDataJsonFile("all.slim.json", overLimitSlimRows, { allowKnownUpstreamDefects: true }))
+            .toThrow(/limit exceeded/);
+
+        const knownRelicIssue = { relics: [{ state: "Intact", tier: "Requiem", rewards: [] }] };
+        expect(() => validateDropDataJsonFile("relics.json", knownRelicIssue, { allowKnownUpstreamDefects: true })).not.toThrow();
+        const unexpectedRelicIssues = { relics: [{ state: "Intact", rewards: [] }] };
+        expect(() => validateDropDataJsonFile("relics.json", unexpectedRelicIssues, { allowKnownUpstreamDefects: true }))
+            .toThrow(/Unrecognized upstream drop-data integrity issue/);
     });
 
     it("rolls all directories back when one staged replacement fails", async () => {

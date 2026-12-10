@@ -124,6 +124,30 @@ npm run refresh:data
 This updates both raw datasets and then runs `generate:data`. To review changes
 before writing, first run `npm run update:data:check`.
 
+## Automated refresh and recovery
+
+GitHub Actions runs the `Refresh Warframe Data` workflow daily at 08:17 UTC and
+also supports `workflow_dispatch`. It checks out the latest `main`, runs
+`npm run refresh:data`, validates the raw feeds and generated snapshot sizes,
+runs the focused data-pipeline tests and source audit, and builds the app. It
+commits validated raw and generated data directly to `main` without a pull
+request. The same workflow deploys GitHub Pages after the commit because a
+push made with `GITHUB_TOKEN` does not trigger another workflow.
+
+The updater rejects source files that shrink by 90% or grow by more than 10x;
+the generated snapshot guard applies the same bounds to every JSON artifact.
+External-data automation permits only the currently documented WFCD defects:
+up to 13 `all.slim.json` rows with a `"NaN"` chance and one Intact relic row
+missing `relicName`. Any new defect, extra occurrence, malformed table,
+unresolved source, failing focused test, or build error blocks the commit. The
+strict `npm run validate:external-data` command remains available and still
+fails on any integrity defect.
+
+Before an update commit is pushed, the workflow tags the previous `main` as
+`warframe-data-backup-<run id>`. Each data commit also remains in `main` history.
+To roll back an accepted snapshot, revert that automated data commit; the
+regular main-branch workflow will redeploy the restored data.
+
 ## Wiki blueprint data
 
 The Lua-style wiki blueprint dump remains a separate source:
@@ -144,19 +168,23 @@ npm run lint
 npm run build
 ```
 
+The scheduled workflow uses `npm run validate:external-data:refresh`,
+`npm run validate:data-snapshot`, `npm run validate:sources`,
+`npm run test:data-refresh`, and `npm run build` as its automated gates.
+
 The automated tests include source-inventory discovery, required-file checks,
-component aggregation and resolution, shrink detection, and rollback of failed
-multi-dataset replacements. External validation also cross-checks each
+component aggregation and resolution, extreme growth/shrink detection, and
+rollback of failed multi-dataset replacements. External validation also cross-checks each
 normalized mission-reward relic key against the named Intact relic catalog.
 The current synced item snapshot contains 26
 upstream JSON categories at commit
-`23804b64bc248069ce39adb9f52e9f546d8f343e`; its complete local `All.json` has
+`eb46cc5bf4f368ce06b4cc2c3a9e77032deb5d7d`; its complete local `All.json` has
 20,166 unique identities. The current drop-data snapshot has 23 top-level JSON
-files at commit `e9f1c68006d0f0f7fb9443614e603b04243bbfe5`. The curated Public
-Export Plus snapshot is pinned in
-`external/warframe-public-export-plus/raw/.last-sync.json`.
+files at commit `2b4ea47762be36453bcdd12b5228e06fc3da8b3b`. The curated Public
+Export Plus snapshot is pinned at commit
+`930e171eb426373c2accff86f0ec2579c38d2a19`.
 
-At the current upstream snapshot, `npm run generate:data` creates 3,532 relic
+At the current upstream snapshot, `npm run generate:data` creates 3,934 relic
 mission reward rows. This includes both rotational reward tables and flat
 reward arrays (used by Sanctuary Onslaught); refinement suffixes such as
 `(Radiant)` resolve to the same canonical base relic key.
