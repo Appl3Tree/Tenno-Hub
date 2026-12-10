@@ -1,3 +1,23 @@
+## D47-SEVEN-ATTACK-EXACT-STATUS-HISTORY-20261210
+
+The bounded exact status history now keeps 21 active DoT cohorts, enough for seven rapid attacks that can each branch into Slash, Toxin, or Electricity. The encounter-pool state ceiling is 4,096 to admit the 2,187 status histories; direct-hit pool transitions remain capped at 1,024 to constrain optimizer work. Larger or unsupported histories continue through the existing fallback. This does not make status, pool, and death history exact without bound.
+
+### Exact seven-attack Health-cap oracle
+
+Seven attacks at 0, 0.1, ..., 0.6 seconds each choose one equally likely status type. Across 2,187 histories, exact Health capping against 100 Health applies **198,886/2,187 (90.940101) status damage** and leaves **19,814/2,187 (9.059899) Health**. A mean-field collapse applies 98 damage and leaves 2 Health. Regression: `keeps twenty-one concurrent three-type DoT cohorts exact across seven attacks` in `targetDamage.test.ts`.
+
+### Braton Prime optimizer and fixed-window checks
+
+Both audits use Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, and up to three Forma. The Expected TTK full-catalog optimizer scored **3.91177s**, and its exact legal one-mod scan found **zero improvements across 216 neighbors**. The optimizer call took **192.9s** in this single local Node run; the D45 single-run value was 187.1s, so no controlled runtime claim follows.
+
+The strict `[0,5s)` audit scored **215,702.28 DPS**. Its exact legal one-mod scan found **zero improvements across 215 neighbors**; the best neighbor scored 200,772.69 DPS. These are one-profile local checks, not global-optimality evidence or an Underframe comparison.
+
+### Direct-transition budget experiment
+
+A diagnostic raised both state and direct-transition ceilings to 4,096. Braton's optimizer call took **363.5s** and produced **3.92287s**, compared with 192.9s and 3.91177s under the retained 1,024 direct-transition ceiling. This single-run experiment changed both the retained history work and result, so it is not a controlled accuracy or performance comparison. The broader direct-transition setting was not kept because of its measured optimizer cost. Diagnostic fixture: `scripts/fixtures/tennohubSevenAttackStatusHistoryBratonTtkAudit4096TransitionTrial20261210.json`.
+
+Fixtures: `scripts/fixtures/tennohubSevenAttackStatusHistoryBratonExpectedTtkAudit1024Transitions20261210.json` and `scripts/fixtures/tennohubSevenAttackStatusHistoryBratonFixedWindowAudit20261210.json`. The exact cohort oracle and four-class D45 neighborhood checks provide shared-model evidence only. Multi-class audits with the new status-only limit, native objective-matched Underframe comparisons, practical browser Worker latency, the full repository suite, and broader status/pool/death correlations remain open.
+
 ## D46-CROSS-CLASS-UNDERFRAME-BUILD-EXPECTED-TTK-RESCORE-20261210
 
 Four saved Underframe Auto Build lists and fresh Tenno-Hub optimizer builds were rescored with the same current-source finite Expected TTK model. Each profile used Realistic conditionals, eight standard slots, a Catalyst, max-rank mods, up to three Forma, and no Arcane or Exilus optimization. The target for each pair is the target recorded in the fixture; some captured Underframe lists were originally generated against different targets and were rescored here.

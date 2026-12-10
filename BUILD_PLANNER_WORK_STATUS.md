@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-10
 
+## CURRENT CHECKPOINT — 2026-12-10 (seven-attack exact status boundary)
+
+- **Shared encounter math:** the bounded status history now has 21 active DoT cohorts, enough to preserve seven attacks with up to three mutually exclusive status types each. The pool-state ceiling is 4,096; direct-hit transitions remain capped at 1,024, and larger cases keep the existing fallback.
+- **Exact Health-cap oracle:** seven rapid attacks create 2,187 equally likely status histories. Against 100 Health, exact Health capping applies **198,886/2,187 status damage** and leaves **19,814/2,187 Health**; a mean-field collapse would instead leave 2 Health. The regression is `keeps twenty-one concurrent three-type DoT cohorts exact across seven attacks`.
+- **Optimizer check:** Braton Prime / Corpus mixed defenses / Realistic / Expected TTK scored **3.91177s**, with no improving move across **216 legal one-mod neighbors**. Optimizer time was **192.9s**, versus 187.1s in the prior single run; these local timings are uncontrolled. A separate strict `[0,5s)` audit found no improvement across **215 legal neighbors** (215,702.28 baseline DPS; best neighbor 200,772.69).
+- **Bound selection:** a diagnostic run raising direct-hit transitions to 4,096 increased the Braton optimizer time to **363.5s** and changed the score to 3.92287s. That wider transition bound was rejected; its trial fixture remains for comparison. The retained 1,024 direct-transition budget keeps the observed Braton result aligned with the previous bounded model while the status-only oracle exercises the seven-attack capacity.
+- **Validation:** `targetDamage.test.ts` and `damageCalc.test.ts` pass **355/355**; the six- and seven-attack oracle checks pass. `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Still open:** multi-class seven-attack audits, broader joint status/pool/death histories, native objective-matched Underframe comparison, controlled browser Worker latency, and the full repository suite. Existing cross-class neighborhood audits remain bounded evidence, not proof of global optimality or Underframe superiority. Detailed weapon-specific mechanics remain paused.
+- Fixtures: `scripts/fixtures/tennohubSevenAttackStatusHistoryBratonExpectedTtkAudit1024Transitions20261210.json`, `scripts/fixtures/tennohubSevenAttackStatusHistoryBratonFixedWindowAudit20261210.json`, and the rejected-cap comparison `scripts/fixtures/tennohubSevenAttackStatusHistoryBratonTtkAudit4096TransitionTrial20261210.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-10 (cross-class Underframe list rescore)
 
 - **Comparison:** rescored four saved Underframe Auto Build lists and fresh Tenno-Hub Auto Optimize builds with the same current-source finite Expected TTK model, on each fixture's recorded target. Both lists fit within three Forma; Arcanes and Exilus were off.

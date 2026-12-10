@@ -1,0 +1,1392 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 3.9117679375892713,
+    "damagePerSecond": 766916.6596443945
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 192934.1,
+  "exactLegalOneModNeighbors": 216,
+  "exactScoresComputed": 216,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 3.9117679375892713,
+    "damagePerSecond": 766916.6596443945
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.327244258872645,
+        "damagePerSecond": 693281.8719092992
+      },
+      "arcane": null,
+      "proxyScore": 39896.502119727615,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Speed Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.641573859660777,
+        "damagePerSecond": 646332.4921041429
+      },
+      "arcane": null,
+      "proxyScore": 36392.51208242569,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Fervor",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.671441940824994,
+        "damagePerSecond": 642199.9969179084
+      },
+      "arcane": null,
+      "proxyScore": 36649.59096728516,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Vigilante Fervor"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.692011866827821,
+        "damagePerSecond": 639384.5721511897
+      },
+      "arcane": null,
+      "proxyScore": 29069.075465134243,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Split Chamber"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.862212943632561,
+        "damagePerSecond": 617003.005581795
+      },
+      "arcane": null,
+      "proxyScore": 43951.53488311773,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Vital Sense"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.070981210855948,
+        "damagePerSecond": 591601.4820913957
+      },
+      "arcane": null,
+      "proxyScore": 43235.31508783722,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "High Voltage"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.070981210855948,
+        "damagePerSecond": 591601.4820913948
+      },
+      "arcane": null,
+      "proxyScore": 47699.702890115856,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Thermite Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.131524008350729,
+        "damagePerSecond": 584621.6436126926
+      },
+      "arcane": null,
+      "proxyScore": 33946.08838636427,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "High Voltage"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.1315240083507305,
+        "damagePerSecond": 584621.643612693
+      },
+      "arcane": null,
+      "proxyScore": 38723.67893809012,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Stormbringer"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.175365344467641,
+        "damagePerSecond": 579669.2214602662
+      },
+      "arcane": null,
+      "proxyScore": 35864.50546112585,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Hammer Shot"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.746950884518178,
+        "damagePerSecond": 522015.9455480571
+      },
+      "arcane": null,
+      "proxyScore": 71417.5360055394,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vital Sense"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.043291945940003,
+        "damagePerSecond": 496418.1818181825
+      },
+      "arcane": null,
+      "proxyScore": 67410.18185282536,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Wildfire"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.999999999999998,
+        "damagePerSecond": 500000.00000000006
+      },
+      "arcane": null,
+      "proxyScore": 67181.31624251074,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Thermite Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.769146247665082,
+        "damagePerSecond": 386142.81471424445
+      },
+      "arcane": null,
+      "proxyScore": 60755.69630445109,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Serration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.21920668058455,
+        "damagePerSecond": 574799.9999999992
+      },
+      "arcane": null,
+      "proxyScore": 59541.41285250163,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "High Voltage"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Sawtooth Clip",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 8.40621909680255,
+        "damagePerSecond": 356878.63538331015
+      },
+      "arcane": null,
+      "proxyScore": 54752.73023417047,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Sawtooth Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.2524997253049115,
+        "damagePerSecond": 479808.0978490093
+      },
+      "arcane": null,
+      "proxyScore": 53538.807859931,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Hammer Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.359250232321404,
+        "damagePerSecond": 407650.2232284721
+      },
+      "arcane": null,
+      "proxyScore": 53358.46839491192,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Bladed Rounds",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 8.138353028249632,
+        "damagePerSecond": 368624.9526883969
+      },
+      "arcane": null,
+      "proxyScore": 49827.59898621742,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Bladed Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.307438742995274,
+        "damagePerSecond": 410540.5608600863
+      },
+      "arcane": null,
+      "proxyScore": 49284.214185510566,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vigilante Armaments"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.070981210855948,
+        "damagePerSecond": 591601.4820913948
+      },
+      "arcane": null,
+      "proxyScore": 47699.702890115856,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Thermite Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.274145698274928,
+        "damagePerSecond": 266095.54996783746
+      },
+      "arcane": null,
+      "proxyScore": 47475.920833956756,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hellfire"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.202192166805837,
+        "damagePerSecond": 416539.8437751622
+      },
+      "arcane": null,
+      "proxyScore": 46411.75316721128,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Speed Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.246643281794762,
+        "damagePerSecond": 413984.7765843106
+      },
+      "arcane": null,
+      "proxyScore": 45730.13072481182,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.279749478079328,
+        "damagePerSecond": 568208.7781731917
+      },
+      "arcane": null,
+      "proxyScore": 45324.20483766911,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Wildfire"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": [
+    {
+      "score": {
+        "ttkSeconds": 7.246643281794762,
+        "damagePerSecond": 413984.7765843106
+      },
+      "arcane": null,
+      "proxyScore": 45730.13072481182,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 4.641573859660777,
+        "damagePerSecond": 646332.4921041429
+      },
+      "arcane": null,
+      "proxyScore": 36392.51208242569,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 16.847540449501384,
+        "damagePerSecond": 178067.53507980445
+      },
+      "arcane": null,
+      "proxyScore": 31466.216619854524,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 7.221601687101927,
+        "damagePerSecond": 415420.3084002997
+      },
+      "arcane": null,
+      "proxyScore": 26096.712648372493,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 9.617061837415395,
+        "damagePerSecond": 311945.5869908658
+      },
+      "arcane": null,
+      "proxyScore": 16479.415875280647,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 58.10390381283339,
+        "damagePerSecond": 51631.64268038979
+      },
+      "arcane": null,
+      "proxyScore": 15502.005549946409,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 193.27774742505554,
+        "damagePerSecond": 15521.704075962385
+      },
+      "arcane": null,
+      "proxyScore": 15125.796669096959,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 40.326004436249356,
+        "damagePerSecond": 74393.6832309372
+      },
+      "arcane": null,
+      "proxyScore": 10525.574592808764,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Spring-Loaded Chamber"
+      }
+    }
+  ]
+}

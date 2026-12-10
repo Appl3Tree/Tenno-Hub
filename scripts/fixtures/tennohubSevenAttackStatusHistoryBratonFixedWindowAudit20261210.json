@@ -1,0 +1,298 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Braton Prime",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "",
+      "",
+      "",
+      "madurai",
+      "",
+      "madurai",
+      "madurai",
+      ""
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 215702.28215538143,
+      "damageInWindow": 1078511.410776907,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 92,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 454442.56231233745,
+          "shields": 86985.06358078787,
+          "health": 2557.2927123869918
+        },
+        "statusDamageByPool": {
+          "overguard": 45557.43768766342,
+          "shields": 413014.9364192131,
+          "health": 861735.6422044093
+        },
+        "statusApplicationsByType": {
+          "impact": 2.45039640223062,
+          "puncture": 5,
+          "slash": 23.278765821190834,
+          "heat": 23.278765821190834,
+          "magnetic": 10,
+          "electricity": 19.999999999999996
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1135707.0650832467
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 1864292.934916798,
+        "damagePerAttack": 20264.05364039998,
+        "damagePerSecond": 372858.5869833596
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 1078511.410776907,
+        "damagePerSecond": 215702.28215538143,
+        "directDamageByPool": {
+          "overguard": 454442.56231233745,
+          "shields": 86985.06358078787,
+          "health": 2557.2927123869918
+        },
+        "statusDamageByPool": {
+          "overguard": 45557.43768766342,
+          "shields": 413014.9364192131,
+          "health": 75954.11806451812
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 49341.7,
+        "score": {
+          "damagePerSecond": 215702.28215538143,
+          "damageInWindow": 1078511.410776907,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 807,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 807
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 215,
+  "exactScoresComputed": 215,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 200772.68681934584,
+    "damageInWindow": 1003863.4340967292,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Thermite Rounds",
+      "incoming": "Malignant Force"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 200772.68681934584,
+      "damageInWindow": 1003863.4340967292,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Thermite Rounds",
+        "incoming": "Malignant Force"
+      }
+    },
+    {
+      "damagePerSecond": 199991.1053180644,
+      "damageInWindow": 999955.5265903219,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Serration",
+        "incoming": "Amalgam Serration"
+      }
+    },
+    {
+      "damagePerSecond": 197758.05884723546,
+      "damageInWindow": 988790.2942361773,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Split Chamber",
+        "incoming": "Galvanized Chamber"
+      }
+    },
+    {
+      "damagePerSecond": 194278.31599545566,
+      "damageInWindow": 971391.5799772782,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Thermite Rounds",
+        "incoming": "Radiated Reload"
+      }
+    },
+    {
+      "damagePerSecond": 189214.19274004805,
+      "damageInWindow": 946070.9637002402,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vile Acceleration",
+        "incoming": "Speed Trigger"
+      }
+    },
+    {
+      "damagePerSecond": 185414.3979622034,
+      "damageInWindow": 927071.989811017,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Thermite Rounds",
+        "incoming": "Rifle Aptitude"
+      }
+    },
+    {
+      "damagePerSecond": 185303.60339112376,
+      "damageInWindow": 926518.0169556189,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Split Chamber",
+        "incoming": "Vigilante Armaments"
+      }
+    },
+    {
+      "damagePerSecond": 182884.9613777818,
+      "damageInWindow": 914424.806888909,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "remove",
+        "outgoing": "Thermite Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 182884.9613777818,
+      "damageInWindow": 914424.806888909,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Thermite Rounds",
+        "incoming": "Argon Scope"
+      }
+    },
+    {
+      "damagePerSecond": 182884.9613777818,
+      "damageInWindow": 914424.806888909,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Thermite Rounds",
+        "incoming": "Continuous Misery"
+      }
+    }
+  ]
+}

@@ -2117,6 +2117,33 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBeCloseTo(4 / 729, 12);
     });
 
+    it("keeps twenty-one concurrent three-type DoT cohorts exact across seven attacks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 100,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1, toxin: 1, electricity: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 0.1,
+            maxAttacks: 7,
+            maxDurationSeconds: 10,
+            dotDamagePerAttackByType: { slash: 48, toxin: 24, electricity: 12 },
+            dotDamagePerApplicationByType: { slash: 24, toxin: 12, electricity: 6 },
+        });
+
+        // Seven attacks create 2,187 equally likely status histories. Exact
+        // Health capping leaves 19,814/2,187 Health and applies the remainder
+        // as status damage; a mean-field collapse would leave 2 Health.
+        expect(result.attacks).toBe(7);
+        expect(result.statusDamageByPool.health).toBeCloseTo(198_886 / 2_187, 11);
+        expect(result.remainingPools.health).toBeCloseTo(19_814 / 2_187, 11);
+    });
+
     it("reuses the bounded history slots for nonoverlapping DoT cohorts", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},
