@@ -1,0 +1,61 @@
+{
+  "change": "BigInt-backed periodic-status count mask",
+  "objective": "finite Expected TTK",
+  "seed": "deterministic exact one-mod scan",
+  "faction": "Corpus",
+  "target": {
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "state": "realistic",
+  "slots": 8,
+  "formaLimit": 3,
+  "results": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "optimizerTtk": 3.9117679375892713,
+      "bestNeighborTtk": 3.9117679375892713,
+      "legalNeighbors": 216,
+      "improvement": false,
+      "optimizerMs": 165229.4,
+      "baselineForma": 3,
+      "bestForma": 3
+    },
+    {
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "optimizerTtk": 10.486979225791803,
+      "bestNeighborTtk": 10.486979225791803,
+      "legalNeighbors": 270,
+      "improvement": false,
+      "optimizerMs": 71611.4,
+      "baselineForma": 3,
+      "bestForma": 3
+    },
+    {
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "optimizerTtk": 23.862653931810968,
+      "bestNeighborTtk": 23.862653931810968,
+      "legalNeighbors": 345,
+      "improvement": false,
+      "optimizerMs": 84923.2,
+      "baselineForma": 3,
+      "bestForma": 3
+    },
+    {
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "optimizerTtk": 3.5624999999999996,
+      "bestNeighborTtk": 3.5624999999999996,
+      "legalNeighbors": 405,
+      "improvement": false,
+      "optimizerMs": 134033.9,
+      "baselineForma": 1,
+      "bestForma": 1
+    }
+  ]
+}

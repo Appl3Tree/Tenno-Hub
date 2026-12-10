@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (cross-class Expected TTK three-mod sample)
+## CURRENT CHECKPOINT — 2026-12-10 (BigInt status-mask correction)
+
+- **Shared encounter correctness:** periodic-status proc counts now use a `bigint` mask. Twelve active three-bit cohorts need 36 bits; Number bitwise operations truncate at 32 bits and merged high cohort fields into earlier fields.
+- **Exact Health-cap oracle:** four rapid attacks branch into one Slash, Toxin, or Electricity proc each. Across 81 histories, the correct capped result is **3160/81 status damage** and **80/81 Health remaining**; the prior Number-mask path returned **3153/81** damage. The regression is `keeps twelve concurrent three-type DoT cohorts separate above 32 packed bits`.
+- **Current-source cross-class scans:** exact legal one-mod searches found **0 improving moves across 1,236 Expected TTK neighbors** and **0 across 1,256 strict `[0,5s)` DPS neighbors** in Braton Prime, Cedo, Broken War, and Kuva Nukor. All baselines and scored moves fit within three Forma. Full results are in D43.
+- **Validation:** `targetDamage.test.ts` and `damageCalc.test.ts` pass **352/352**; the two focused four/twelve-cohort oracles pass **2/2**; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Still open:** broader status/pool/death-history correlation, objective-matched native Underframe comparisons, controlled browser Worker latency, and wider-than-one-mod local-search evidence. Detailed weapon-specific mechanics remain paused.
+
+## PRIOR CHECKPOINT — 2026-12-10 (cross-class Expected TTK three-mod sample)
 
 - **Optimizer quality audit:** seed `20261322` sampled 256 exact legal three-mod replacements in each of 12 weapon profiles under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. Finite Expected TTK found **0 improving triples across 3,072 legal builds**, after 7,974 raw proposals. Every optimizer baseline and sampled build was capacity-legal.
 - **Scope:** profiles cover rifles, hybrid shotguns, Incarnon weapons, spooling rifles, melee, beam secondaries, bows, explosives, Archguns, companion weapons, and heavy melee. This is bounded local evidence for one target setup, not exhaustive three-mod search or global-optimality evidence.
@@ -10,7 +18,7 @@ Last updated: 2026-12-10
 - **Still open:** objective-matched native Underframe comparisons, controlled browser Worker latency, and status/pool-history boundaries beyond the current bounds. Detailed weapon-specific mechanics remain paused.
 - Full results and fixture are in `BUILD_PLANNER_BENCHMARK.md` section D42.
 
-## PRIOR CHECKPOINT — 2026-12-10 (cross-class strict-window three-mod sample)
+## EARLIER CHECKPOINT — 2026-12-10 (cross-class strict-window three-mod sample)
 
 - **Optimizer quality audit:** seed `20261321` sampled 256 exact legal three-mod replacements in each of 12 weapon profiles under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The strict `[0,5s)` objective found **0 improving triples across 3,072 legal builds**, after 7,230 raw proposals. Every baseline and sampled build was capacity-legal.
 - **Scope:** profiles cover rifles, hybrid shotguns, Incarnon weapons, spooling rifles, melee, beam secondaries, bows, explosives, Archguns, companion weapons, and heavy melee. This is bounded local evidence for one target setup, not exhaustive three-mod search or global-optimality evidence.
@@ -18,7 +26,7 @@ Last updated: 2026-12-10
 - **Follow-up:** the matching Expected TTK three-mod sample is recorded in D42 with zero improving triples; native Underframe and browser validation remain open. Detailed weapon-specific mechanics remain paused.
 - Full results and fixture are in `BUILD_PLANNER_BENCHMARK.md` section D41.
 
-## EARLIER CHECKPOINT — 2026-12-10 (cross-class Expected TTK pair sample)
+## HISTORICAL CHECKPOINT — 2026-12-10 (cross-class Expected TTK pair sample)
 
 - **Optimizer quality audit:** seed `20261319` sampled 256 exact legal two-mod replacements for each of 12 weapon profiles under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. Finite Expected TTK found **0 improving pairs across 3,072 legal builds**, after 6,355 raw proposals. Every optimizer baseline and sampled build was capacity-legal.
 - **Scope:** profiles cover rifles, hybrid shotguns, Incarnon weapons, spooling rifles, melee, beam secondaries, bows, explosives, Archguns, companion weapons, and heavy melee. This is bounded local evidence for one target setup, not exhaustive pair search or global-optimality evidence.
@@ -26,7 +34,7 @@ Last updated: 2026-12-10
 - **Follow-up:** the matching Expected TTK three-mod sample is recorded in D42; native Underframe and browser validation remain open. Detailed weapon-specific mechanics remain paused.
 - Full results and fixture are in `BUILD_PLANNER_BENCHMARK.md` section D40.
 
-## HISTORICAL CHECKPOINT — 2026-12-10 (cross-class strict-window pair sample)
+## OLDER CHECKPOINT — 2026-12-10 (cross-class strict-window pair sample)
 
 - **Optimizer quality audit:** seed `20261320` sampled 256 exact legal two-mod replacements for each of 12 weapon profiles under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The strict `[0,5s)` objective found **0 improving pairs across 3,072 legal builds**, after 5,725 raw proposals. Every optimizer baseline and sampled build was capacity-legal.
 - **Scope:** profiles cover rifles, hybrid shotguns, Incarnon weapons, spooling rifles, melee, beam secondaries, bows, explosives, Archguns, companion weapons, and heavy melee. Samples are bounded local evidence for this one target setup, not exhaustive pair search or global-optimality evidence.
@@ -34,7 +42,7 @@ Last updated: 2026-12-10
 - **Follow-up:** the matching Expected TTK pair sample completed with zero improvements across 3,072 legal pairs; see D40. Objective-matched native Underframe comparisons, controlled browser Worker latency, and broader search remain open. Detailed weapon-specific mechanics remain paused.
 - Full results and the fixture are in `BUILD_PLANNER_BENCHMARK.md` section D39.
 
-## OLDER CHECKPOINT — 2026-12-10 (four overlapping attacks with three DoT types)
+## ARCHIVED CHECKPOINT — 2026-12-10 (four overlapping attacks with three DoT types)
 
 - **Shared encounter math:** bounded exact histories now retain twelve active DoT cohorts across up to 128 encounter pool states, covering four overlapping attacks that can each branch among three mutually exclusive DoT types. Per-event types remain capped at three, same-type procs at four per cohort, and transitions at 512 per event; unsupported or over-bound cases retain the expected-value fallback. No weapon-specific behavior was added.
 - **Exact four-attack Health-cap oracle:** four attacks at t=0, 1, 2, and 3 choose Slash, Toxin, or Electricity equally against 16 Health. Exact capping over 81 histories gives **1124/81 status damage** and **172/81 Health remaining**; the previous 32-state / nine-cohort bound returned **13.703704 damage**.

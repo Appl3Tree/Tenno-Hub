@@ -144,7 +144,8 @@ interface AttackDamageMultiplierOutcome {
 
 const MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES = 64;
 const DOT_STATUS_COUNT_BITS = 3;
-const DOT_STATUS_COUNT_MASK = (1 << DOT_STATUS_COUNT_BITS) - 1;
+// Twelve three-bit cohort slots span 36 bits, beyond JavaScript Number bitwise width.
+const DOT_STATUS_COUNT_MASK = (1n << BigInt(DOT_STATUS_COUNT_BITS)) - 1n;
 const MAX_EXACT_DOT_PROCS_PER_TYPE = 4;
 
 const projectileDotSeedRowKey = (row: Partial<Record<StatusDamageType, number>>) => Object.entries(row)
@@ -729,7 +730,7 @@ interface ScheduledStatusTick {
 
 interface ScheduledStatusDamageContribution {
     eventId: number;
-    statusCountMask: number;
+    statusCountMask: bigint;
     statusCountShift: number;
     expectedDamage: number;
     damageWhenPresent: number;
@@ -751,7 +752,7 @@ interface StatusProcCountVectorOutcome {
 }
 
 interface StatusProcCountSlot {
-    mask: number;
+    mask: bigint;
     shift: number;
 }
 
@@ -776,8 +777,8 @@ interface EncounterPoolState {
     magneticBreakProcTimes: Record<MagneticBreakSourcePool, number | null>;
     /** Unique event identity prevents same-time break events from sharing proc ticks. */
     magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
-    /** Packed three-bit status-proc count for each tracked periodic status cohort. */
-    activeDotStatusMask: number;
+    /** BigInt-packed three-bit status-proc count for each tracked periodic status cohort. */
+    activeDotStatusMask: bigint;
     /** Per-proc seed multiplier for each bounded DoT cohort, after its hit. */
     activeDotStatusDamageMultipliers: number[];
     /** Current attack's single-projectile proc seed, consumed by status branching. */
@@ -1116,7 +1117,7 @@ export function simulateExpectedWeaponEncounter(
             enemyShieldGateUntil: Number.NEGATIVE_INFINITY,
             magneticBreakProcTimes: { overguard: null, shields: null },
             magneticBreakProcEventIds: { overguard: null, shields: null },
-            activeDotStatusMask: 0,
+            activeDotStatusMask: 0n,
             activeDotStatusDamageMultipliers: Array.from({ length: maxTrackedDotStatusCohorts }, () => 1),
             pendingDotDamageMultipliersByType: undefined,
         }];
@@ -1174,7 +1175,7 @@ export function simulateExpectedWeaponEncounter(
             enemyShieldGateUntil: number;
             magneticBreakProcTimes: Record<MagneticBreakSourcePool, number | null>;
             magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
-            activeDotStatusMask: number;
+            activeDotStatusMask: bigint;
             activeDotStatusDamageMultiplierSums: number[];
             pendingDotDamageMultiplierSums: Partial<Record<StatusDamageType, number>>;
         }>();
@@ -1318,7 +1319,7 @@ export function simulateExpectedWeaponEncounter(
         ).filter((index) => !activeDotStatusSlots.has(index)).slice(0, uniqueTypes.length);
         const slotsByType = Object.fromEntries(uniqueTypes.map((type, index) => {
             const shift = availableSlots[index]! * DOT_STATUS_COUNT_BITS;
-            return [type, { mask: DOT_STATUS_COUNT_MASK << shift, shift }];
+            return [type, { mask: DOT_STATUS_COUNT_MASK << BigInt(shift), shift }];
         })) as Partial<Record<StatusDamageType, StatusProcCountSlot>>;
         const nextStates: EncounterPoolState[] = [];
         for (const state of encounterPoolStates) {
@@ -1335,7 +1336,7 @@ export function simulateExpectedWeaponEncounter(
                 for (const type of uniqueTypes) {
                     const slot = slotsByType[type]!;
                     activeDotStatusMask = (activeDotStatusMask & ~slot.mask) |
-                        ((outcome.counts[type] ?? 0) << slot.shift);
+                        (BigInt(outcome.counts[type] ?? 0) << BigInt(slot.shift));
                     const slotIndex = slot.shift / DOT_STATUS_COUNT_BITS;
                     const pendingMultiplier = pendingDotDamageMultipliersByType[type];
                     if (slotIndex < activeDotStatusDamageMultipliers.length && pendingMultiplier !== undefined) {
@@ -1747,8 +1748,10 @@ export function simulateExpectedWeaponEncounter(
                 statusDamageContributions
                     ? statusDamageContributions.reduce((sum, contribution) => {
                         if (!contribution.branchTracked) return sum + contribution.expectedDamage;
-                        const statusCount = (state.activeDotStatusMask & contribution.statusCountMask) >>>
-                            contribution.statusCountShift;
+                        const statusCount = Number(
+                            (state.activeDotStatusMask & contribution.statusCountMask) >>
+                                BigInt(contribution.statusCountShift),
+                        );
                         const statusCountSlotIndex = contribution.statusCountShift / DOT_STATUS_COUNT_BITS;
                         const dotDamageMultiplier = finiteNonNegative(
                             state.activeDotStatusDamageMultipliers[statusCountSlotIndex] ?? 1,
@@ -1877,7 +1880,7 @@ export function simulateExpectedWeaponEncounter(
         type: StatusDamageType,
         expectedDamage: number,
         eventId: number,
-        statusCountMask: number,
+        statusCountMask: bigint,
         statusCountShift: number,
         branchTracked: boolean,
         presenceProbability: number,
@@ -2998,9 +3001,9 @@ export function simulateExpectedWeaponEncounter(
             const fallbackStatusCountSlot = jointStatusCountSlot === undefined && branchDistribution
                 ? branchDotStatusCounts(type, branchDistribution)
                 : undefined;
-            const statusCountMask = jointStatusCountSlot?.mask ?? fallbackStatusCountSlot?.mask ?? 0;
+            const statusCountMask = jointStatusCountSlot?.mask ?? fallbackStatusCountSlot?.mask ?? 0n;
             const statusCountShift = jointStatusCountSlot?.shift ?? fallbackStatusCountSlot?.shift ?? 0;
-            const branchTracked = statusCountMask !== 0;
+            const branchTracked = statusCountMask !== 0n;
             const damagePerStatusProc = canTrackExactProcCount && applications > 0
                 ? damagePerScheduledTick / applications
                 : undefined;

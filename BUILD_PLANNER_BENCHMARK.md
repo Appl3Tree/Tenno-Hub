@@ -1,3 +1,30 @@
+## D43-BIGINT-STATUS-MASK-CORRECTNESS-AND-NEIGHBOR-AUDIT-20261210
+
+The bounded periodic-status encounter stored each proc count in a three-bit field. Twelve concurrently active cohorts require 36 bits, but JavaScript Number bitwise operators truncate to 32 bits and alias the last slots. The packed mask is now a `bigint`, preserving all twelve fields.
+
+### Exact high-cohort Health-cap oracle
+
+Four attacks at 0, 0.1, 0.2, and 0.3 seconds each choose one equally likely Slash, Toxin, or Electricity proc. With 40 Health and the full status duration, enumerating the 81 histories caps at **3160/81 (39.012346) expected status damage** and leaves **80/81 Health**. The previous Number mask scored **3153/81 (38.925926)** for this oracle. Regression: `keeps twelve concurrent three-type DoT cohorts separate above 32 packed bits` in `targetDamage.test.ts`.
+
+### Current-source full legal one-mod neighborhoods
+
+All scans use Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, MR30, and up to three Forma. Baselines and neighbors were capacity-legal.
+
+| Objective | Profile | Optimizer score | Best one-mod neighbor | Legal neighbors | Improving neighbors |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Expected TTK | Braton Prime / Normal Attack | 3.912 s | 3.912 s | 216 | 0 |
+| Expected TTK | Cedo / Normal Attack | 10.487 s | 10.487 s | 270 | 0 |
+| Expected TTK | Broken War / Normal Attack | 23.863 s | 23.863 s | 345 | 0 |
+| Expected TTK | Kuva Nukor / Normal Attack | 3.563 s | 3.563 s | 405 | 0 |
+| Strict `[0,5s)` DPS | Braton Prime / Normal Attack | 215,702.28 | 200,772.69 | 215 | 0 |
+| Strict `[0,5s)` DPS | Cedo / Normal Attack | 248,932.33 | 246,337.82 | 284 | 0 |
+| Strict `[0,5s)` DPS | Broken War / Normal Attack | 30,247.15 | 29,540.27 | 345 | 0 |
+| Strict `[0,5s)` DPS | Kuva Nukor / Normal Attack | 600,000.00 | 600,000.00 | 412 | 0 |
+
+The Expected TTK optimizer calls totaled **455.80s**. Fixed-window audits totaled **188.82s** across optimizer and neighbor scoring. These are local Node/PowerShell measurements, not controlled timing comparisons or browser Worker latency. The Kuva Nukor fixed-window score is capped at 600,000 DPS for the configured target pools; its tiny floating-point neighbor delta is below the optimizer's improvement tolerance.
+
+This confirms one-mod local stability in four weapon classes after the math fix; it is not global optimality, objective-matched Underframe evidence, or live-game validation. Fixtures: `scripts/fixtures/tennohubBigIntDotStatusMaskExpectedTtkAudit20261210.json` and `scripts/fixtures/tennohubBigIntDotStatusMaskWindowAudit20261210.json`.
+
 ## D42-CROSS-CLASS-EXPECTED-TTK-TRIPLE-SAMPLE-20261210
 
 Seed `20261322` sampled 256 legal three-mod replacements around each Auto Optimize build across 12 cross-class profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each build used eight slots, a Catalyst, MR30, up to three Forma, maximum-rank incoming mods, and no Arcane or Exilus optimization. Scoring used finite Expected TTK; all optimizer baselines and sampled builds were capacity-legal.
