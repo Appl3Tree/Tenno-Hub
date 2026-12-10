@@ -152,18 +152,27 @@ export function playKomiMove(position: KomiPosition, point: number): KomiMoveRes
     };
 }
 
-export function getKomiLegalMoves(position: KomiPosition): number[] {
+type LegalKomiMove = { point: number; result: Extract<KomiMoveResult, { ok: true }> };
+
+function getKomiLegalMoveResults(position: KomiPosition): LegalKomiMove[] {
     if (position.winner) return [];
-    const moves: number[] = [];
+    const moves: LegalKomiMove[] = [];
     for (let point = 0; point < position.board.length; point += 1) {
-        if (playKomiMove(position, point).ok) moves.push(point);
+        const result = playKomiMove(position, point);
+        if (result.ok) moves.push({ point, result });
     }
     return moves;
 }
 
-function rateKomiMove(position: KomiPosition, point: number): KomiRecommendation | null {
-    const result = playKomiMove(position, point);
-    if (!result.ok) return null;
+export function getKomiLegalMoves(position: KomiPosition): number[] {
+    return getKomiLegalMoveResults(position).map(({ point }) => point);
+}
+
+function rateKomiMove(
+    position: KomiPosition,
+    point: number,
+    result: Extract<KomiMoveResult, { ok: true }>,
+): KomiRecommendation {
     const next = result.position;
     const ownGroup = findKomiGroup(next.board, point, next.size);
     const ownLiberties = countKomiLiberties(next.board, ownGroup, next.size);
@@ -199,6 +208,21 @@ function rateKomiMove(position: KomiPosition, point: number): KomiRecommendation
                 : `Keeps ${ownLiberties} open liberties and expands toward the center.`;
 
     return { point, score, capturedCount: result.capturedCount, kind, title, reason };
+}
+
+interface RatedKomiAction {
+    recommendation: KomiRecommendation;
+    position: KomiPosition;
+}
+
+function getRatedKomiActions(position: KomiPosition): RatedKomiAction[] {
+    return getKomiLegalMoveResults(position)
+        .map(({ point, result }) => ({
+            recommendation: rateKomiMove(position, point, result),
+            position: result.position,
+        }))
+        .sort((a, b) => b.recommendation.score - a.recommendation.score
+            || a.recommendation.point - b.recommendation.point);
 }
 
 /**
@@ -267,22 +291,16 @@ export function getKomiRecommendation(position: KomiPosition): KomiRecommendatio
         };
     }
 
-    const rated = getKomiLegalMoves(position)
-        .map((point) => rateKomiMove(position, point))
-        .filter((move): move is KomiRecommendation => move !== null)
-        .sort((a, b) => b.score - a.score || a.point - b.point);
-    return rated[0] ?? null;
+    return getRatedKomiActions(position)[0]?.recommendation ?? null;
 }
 
 export function chooseKomiPracticeMove(position: KomiPosition, difficulty: KomiDifficulty): number | null {
-    const legal = getKomiLegalMoves(position);
-    if (legal.length === 0) return null;
-    if (difficulty === "easy") return legal[Math.floor(Math.random() * legal.length)];
+    if (difficulty === "easy") {
+        const legal = getKomiLegalMoves(position);
+        return legal.length > 0 ? legal[Math.floor(Math.random() * legal.length)] : null;
+    }
 
-    const rated = legal
-        .map((point) => rateKomiMove(position, point))
-        .filter((move): move is KomiRecommendation => move !== null)
-        .sort((a, b) => b.score - a.score || a.point - b.point);
+    const rated = getRatedKomiActions(position).map(({ recommendation }) => recommendation);
     if (rated.length === 0) return null;
     if (difficulty === "expert") return rated[0].point;
 
@@ -306,14 +324,12 @@ function chooseKomiRolloutMove(
     difficulty: KomiDifficulty,
     random: () => number,
 ): number | null {
-    const legal = getKomiLegalMoves(position);
-    if (legal.length === 0) return null;
-    if (difficulty === "easy") return legal[Math.floor(random() * legal.length)];
+    if (difficulty === "easy") {
+        const legal = getKomiLegalMoves(position);
+        return legal.length > 0 ? legal[Math.floor(random() * legal.length)] : null;
+    }
 
-    const rated = legal
-        .map((point) => rateKomiMove(position, point))
-        .filter((move): move is KomiRecommendation => move !== null)
-        .sort((a, b) => b.score - a.score || a.point - b.point);
+    const rated = getRatedKomiActions(position).map(({ recommendation }) => recommendation);
     if (rated.length === 0) return null;
     if (difficulty === "expert") return rated[0].point;
 
@@ -364,14 +380,14 @@ export function estimateKomiWinChance(
     firstMove: number,
     houseDifficulty: KomiDifficulty = "balanced",
 ): KomiWinEstimate | null {
-    if (position.toMove !== "you" || position.winner || !getKomiLegalMoves(position).includes(firstMove)) return null;
+    if (position.toMove !== "you" || position.winner) return null;
     const firstResult = playKomiMove(position, firstMove);
     if (!firstResult.ok) return null;
     if (firstResult.position.winner === "you") {
         return { winProbability: 1, winningResponses: 0, responsesChecked: 0, guaranteedWin: true };
     }
 
-    const houseReplies = getKomiLegalMoves(firstResult.position);
+    const houseReplies = getKomiLegalMoveResults(firstResult.position);
     if (houseReplies.length === 0) {
         return { winProbability: 0, winningResponses: 0, responsesChecked: 0, guaranteedWin: false };
     }
@@ -379,10 +395,7 @@ export function estimateKomiWinChance(
     const baseSeed = hashKomiEstimate(position, firstMove, houseDifficulty);
     let winningResponses = 0;
 
-    for (const houseReply of houseReplies) {
-        const houseResult = playKomiMove(firstResult.position, houseReply);
-        if (!houseResult.ok) continue;
-
+    for (const { point: houseReply, result: houseResult } of houseReplies) {
         const outcome = houseResult.position.winner ?? simulateKomiContinuation(
             houseResult.position,
             houseDifficulty,
