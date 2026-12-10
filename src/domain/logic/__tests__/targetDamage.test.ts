@@ -3912,6 +3912,40 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(28.125, 10);
     });
 
+    it("weights multi-projectile status sequences per retained pool history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 1_000,
+            shields: 62.5,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { viral: 1, slash: 1, magnetic: 1 },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 2_400 },
+            dotDamagePerApplicationByType: { slash: 2_400 },
+            attackIntervalSeconds: 5,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 0.25,
+        });
+
+        // Two projectile hits leave Shields in one quarter of the exact damage
+        // histories. Status weighting is fixed to each history's post-hit pool
+        // class for this bounded attack sequence: Viral and Slash each receive
+        // 1/3 of that quarter and 1/2 of the poolless three quarters.
+        expect(result.directDamageByPool.shields).toBeCloseTo(59.375, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(3.125, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(11 / 24, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(11 / 24, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(1 / 12, 10);
+        expect(result.statusDamageByPool.health).toBe(0);
+    });
+
     it("keeps pool-conditioned Viral and Slash outcomes joint through a capped tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },

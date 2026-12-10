@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (pool-conditioned joint DoT and Viral histories)
+## CURRENT CHECKPOINT — 2026-12-10 (multi-projectile pool-conditioned status histories)
+
+- **Shared encounter math:** pool-dependent Magnetic eligibility is now evaluated separately for each retained post-hit pool history when an integer attack sequence has 1–12 projectiles and exact pool histories are supported. This keeps multi-projectile Viral/DoT status distributions attached to the pool class used for that attack's status sequence.
+- **Exact mixed-pool oracle:** a two-projectile attack leaves Shields in one quarter of its direct-hit histories. On the following status sequence, exact pool-conditioned weighting yields **11/24 Viral**, **11/24 Slash**, and **1/12 Magnetic** applications; direct Shield damage is **59.375**, leaving **3.125 Shields**. The former conditional-mean-pool path predicted only **1/3 Viral**. Regression: `weights multi-projectile status sequences per retained pool history` in `targetDamage.test.ts`.
+- **Validation:** `targetDamage.test.ts` passes **157/157**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Optimizer audit:** the optional Braton Prime / Corpus mixed-defense comparator exceeded **five minutes** without producing output or a fixture and was stopped. Treat it as inconclusive, not as optimizer evidence. Existing cross-class replays remain background evidence only.
+- **Boundary and open work:** projectile counts must be integer and at most 12, pool histories and joint status shapes must remain within their existing exact-state budgets, and the status roll uses the post-hit pool class for the whole attack sequence. It does **not** model pool eligibility changing between projectiles inside one trigger pull. Fractional multishot and unsupported state shapes keep the existing fallback. Full-suite refresh, browser Worker latency, broader optimizer-quality audits, and objective-matched native Underframe comparisons remain open. Detailed weapon-specific mechanics remain paused.
+
+## PRIOR CHECKPOINT — 2026-12-10 (pool-conditioned joint DoT and Viral histories)
 
 - **Shared encounter math:** bounded single-projectile attacks now keep a separate joint Viral/DoT proc-count distribution for each retained pool history's Magnetic eligibility. This preserves the post-hit Shield/Overguard state, mutually exclusive status outcome, and later capped tick together. Multi-projectile attacks, unsupported status profiles, and state-budget overflow retain the existing fallback.
 - **Exact mixed-pool oracle:** the critical-hit split produces **5/12 Viral**, **5/12 Slash**, and **1/6 Magnetic** applications. The first Slash tick deals an expected **12.5/6 Shield damage** and **25 Health damage**, leaving **25/6 Shields** and **75 Health**. Regression: `keeps pool-conditioned Viral and Slash outcomes joint through a capped tick` in `targetDamage.test.ts`.

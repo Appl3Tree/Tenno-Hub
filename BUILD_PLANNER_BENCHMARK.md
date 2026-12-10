@@ -1,3 +1,17 @@
+## D55-MULTI-PROJECTILE-POOL-CONDITIONED-STATUS-HISTORIES-20261210
+
+For supported integer attacks with 1–12 projectiles, the shared encounter scorer now evaluates catalog-backed status weights separately for each retained post-hit pool history when some histories still have Shields/Overguard and others do not. The pool-conditioned joint proc-count distributions keep Viral and periodic DoT status outcomes correlated with that retained pool class. Fractional multishot, unsupported status profiles, pool-history overflow, or joint-distribution budget overflow retain the established fallback.
+
+The bounded sequence uses each history's pool class after the aggregate direct attack when projecting the status sequence. It does not model a defensive pool changing between individual projectiles within one trigger pull. Thus it fixes cross-history mean-pool weighting without claiming per-pellet pool or status timing.
+
+### Exact two-projectile mixed-pool oracle
+
+The synthetic encounter applies two Impact projectiles, each dealing 25 damage with a 50% chance to double through a critical hit, against 1,000 Health and 62.5 Shields. The direct outcomes leave 12.5 Shields in one quarter of histories; the remaining three quarters break Shields. Expected direct Shield damage is **59.375**, leaving **3.125 expected Shields**.
+
+The next status sequence has equal Viral, Slash, and Magnetic weights and one total status roll across the two projectiles. In the quarter of histories where Shields remain, each status receives one third of the eligible weight. In the other three quarters, Magnetic is unavailable, so Viral and Slash each receive one half. The exact aggregate applications are therefore **11/24 Viral**, **11/24 Slash**, and **1/12 Magnetic**. The former conditional-mean-pool projection treated Magnetic as eligible in every history and returned **1/3 Viral**. Regression: `weights multi-projectile status sequences per retained pool history` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+`targetDamage.test.ts` passes **157/157**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun. An optional Braton Prime / Corpus mixed-defense optimizer replay was interrupted after more than five minutes without output or a fixture, so it contributes no optimizer evidence. Current full-suite, browser Worker, broad search-neighborhood, and objective-matched native Underframe checks remain open.
+
 ## D54-POOL-CONDITIONED-JOINT-DOT-VIRAL-HISTORIES-20261210
 
 For a bounded single-projectile attack, when direct-hit critical outcomes leave some retained histories with Shields/Overguard and others without, the status scorer now constructs a separate joint proc-count distribution for each Magnetic-eligibility class. The later status branch selects the distribution matching that history's pool state, keeping Viral stack gains and damaging status counts mutually exclusive and attached to their capped tick histories. The shared result remains exact only while the existing discrete pool distribution, supported static status inputs, and joint-vector budgets hold; multishot, unsupported joint distributions, heterogeneous states without a supported conditioning key, and budget overflow keep the established fallback.

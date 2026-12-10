@@ -2556,7 +2556,9 @@ export function simulateExpectedWeaponEncounter(
         const canReweight = statusInput.statusProcWeightsByType !== undefined && statusInput.statusRollsPerAttack !== undefined;
         const hasPoolDependentMagneticEligibility = canReweight &&
             (exactViralStackHistoryEnabled || hasConfiguredDotDamage) &&
-            Math.abs(currentProjectileCount - 1) <= 1e-9 &&
+            Number.isInteger(currentProjectileCount) &&
+            currentProjectileCount > 0 &&
+            currentProjectileCount <= 12 &&
             poolStateDistributionExact &&
             finiteNonNegative(statusInput.statusProcWeightsByType?.magnetic ?? 0) > 1e-9 &&
             !statusImmuneTypes.has("magnetic") &&
