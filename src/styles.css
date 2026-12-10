@@ -1169,3 +1169,11 @@ body,
 .komi-win-chance-row.is-updating { border-color: rgba(75, 201, 232, 0.18); }
 .komi-win-chance-row.is-updating .komi-win-chance { opacity: 0.68; }
 .komi-win-chance-row.is-updating .komi-estimate-caption { color: #6d8d9c; }
+
+/* Keep the estimate and action areas mounted at a steady height across turns. */
+.komi-estimate-caption { flex: 0 1 45%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.komi-win-chance-row.is-stale .komi-win-chance { opacity: 0.68; }
+.komi-recommendation-action-slot { display: flex; min-height: 3.8rem; align-items: flex-start; box-sizing: border-box; }
+.komi-recommendation-action-slot .komi-apply-button,
+.komi-recommendation-action-slot .komi-cpu-note { margin-top: 0.55rem; }
+.komi-recommendation-action-slot .komi-cpu-note { margin-top: 0.55rem !important; }
