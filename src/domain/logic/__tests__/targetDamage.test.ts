@@ -3792,6 +3792,63 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.shields).toBeCloseTo(125, 10);
     });
 
+    it("keeps single-status Viral stack histories across repeated-hit Health caps", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 70,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: 0.5,
+            attackIntervalSeconds: 0.5,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 0.5,
+        });
+
+        // First-hit Viral is present on half the histories. The second hit
+        // deals 25 damage without Viral, or 50 capped to the 45 Health left
+        // with Viral: 25 + (25 + 45) / 2 = 60 expected direct damage. Applying
+        // the 50% mean Viral bonus before the cap incorrectly scores 62.5.
+        expect(result.directDamageByPool.health).toBeCloseTo(60, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(1, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("keeps Viral Health-cap histories with static non-Tau status rolls", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 70,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { viral: 1, corrosive: 1 },
+            statusRollsPerAttack: 0.5,
+            attackIntervalSeconds: 0.5,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 0.5,
+        });
+
+        // Viral is selected on each roll with 50% weight, so the first hit
+        // applies it on 25% of histories. Corrosive has no armor to strip, but
+        // confirms this branch works with a second static status type present.
+        expect(result.directDamageByPool.health).toBeCloseTo(55, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(0.5, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("returns probability-weighted kill time across all retained hit histories", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

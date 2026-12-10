@@ -1,3 +1,19 @@
+## D51-BOUNDED-VIRAL-STACK-HISTORY-20261210
+
+The shared encounter simulator now carries individual Viral stack expiration times on retained target-pool histories when the Viral proc-count marginal is static and bounded. The exact branch is limited to integer projectile counts through 12 and requires a supported per-attack Viral count distribution. Tau is excluded because it changes later status chance; Magnetic is excluded while Shields or Overguard can make its proc eligibility change. External, forced, and legacy expected status applications, custom Viral caps, per-status direct-damage bonuses, configured DoT damage, and attached/napalm sequences also remain on the prior mean-field path. If a count distribution is unavailable or the shared state budget collapses, Viral scoring returns to the existing expected-stack estimate. Other status histories are not jointly branched with Viral.
+
+### Exact Health-cap oracles
+
+With two 25-damage attacks against 70 Health and a 50% Viral chance per attack, the first attack leaves 45 Health. On attack two, half the histories deal 25 damage without Viral and half deal 50 capped to 45. Exact expected direct damage is **60**; applying the 50% mean Viral bonus before the cap gives **62.5**. A second regression includes equal Viral and Corrosive proc weights with 0.5 status rolls per attack: Viral is selected 25% of the time, producing **55** exact capped direct damage. These are synthetic shared-math oracles, not weapon-specific cases.
+
+Regressions: `keeps single-status Viral stack histories across repeated-hit Health caps` and `keeps Viral Health-cap histories with static non-Tau status rolls` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+### Cross-class replay
+
+The current-source finite Expected TTK replay rescored four captured Underframe lists and reran the Tenno-Hub optimizer. Candidate scores and mod lists exactly match the previous replay: Lex Prime **1.9231→1.8029s**, Braton Prime **43→30s**, Gram Prime **46.2042→27s**, and Acceltra Prime **6.1→3.9s**. All candidates remain capacity-legal within three Forma. Optimizer calls totaled **588.75s**, versus **472.42s** previously. These are uncontrolled single-run local Node timings; the increase does not establish a performance regression or cause. Same-model build-choice signals do not establish native parity, Underframe superiority, or global optimality. Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261210.json`.
+
+`targetDamage.test.ts` passes **153/153**; test-project TypeScript, focused ESLint, and diff checks pass. `npm run build` passes with **999 modules**; Vite reports the existing large-chunk warning. The full repository suite remains open at this checkpoint.
+
 ## D50-MIXED-DEFENSE-CRITICAL-DOT-JOINT-ORACLE-20261210
 
 Added an exact two-attack synthetic encounter oracle across Shields, Health, critical hits, and Slash DoT. Each attack deals 10 Impact damage to Shields and 5 Toxin damage that bypasses Shields, with a 50% chance to deal 3× critical damage. Each attack has a 50% Slash proc chance; the first tick arrives at t=1s, after the attacks at t=0 and t=0.5s.

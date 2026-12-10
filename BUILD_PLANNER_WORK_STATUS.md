@@ -2,7 +2,16 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (mixed-defense critical/DoT exact oracle)
+## CURRENT CHECKPOINT — 2026-12-10 (bounded Viral stack histories)
+
+- **Shared encounter math:** when Viral proc counts have a static, bounded marginal distribution, the simulator now keeps each stack's expiry attached to the retained target-pool history. This avoids applying an averaged Viral multiplier before a nonlinear Health cap. The branch supports integer projectile counts through 12, excludes dynamic Tau and pool-dependent Magnetic proc weighting, and falls back when the proc distribution or pool-state budget is unsupported. Other status and kill histories remain mean-field unless separately tracked.
+- **Exact Health-cap oracles:** two 25-damage hits against 70 Health with a 50% Viral chance per hit score **60 direct damage**; the old mean multiplier scores **62.5**. With equal Viral/Corrosive proc weights and 0.5 status rolls per attack, the Viral chance is 25% per hit and exact capped damage is **55**. Both cases are covered in `targetDamage.test.ts`.
+- **Cross-class replay:** Lex Prime **1.9231→1.8029s**, Braton Prime **43→30s**, Gram Prime **46.2042→27s**, and Acceltra Prime **6.1→3.9s**. Candidate mod lists and candidate scores match the prior replay exactly; all four candidates remain capacity-legal. Optimizer calls totaled **588.75s**, versus **472.42s** in the prior single run (+24.6%). These timings are uncontrolled and do not establish a regression or cause. Same-model build-choice signals are not native Underframe parity or superiority evidence.
+- **Validation:** `targetDamage.test.ts` passes **153/153**; test-project TypeScript, focused ESLint, and diff checks pass. `npm run build` passes with **999 modules**; Vite reports the existing large-chunk warning.
+- **Still open:** full repository suite; broader joint status/pool/tick/death histories; broader optimizer quality and objective-matched native Underframe comparisons. Detailed weapon-specific mechanics remain paused.
+- Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261210.json`.
+
+## PRIOR CHECKPOINT — 2026-12-10 (mixed-defense critical/DoT exact oracle)
 
 - **Shared encounter oracle:** added a mixed Shield/Health two-attack regression with critical-hit branches, Impact against Shields, Toxin bypassing Shields, and a crit-seeded Slash tick after attack two. Exact enumeration expects **15 Shield damage**, **27.5 direct Health damage**, **3.125 capped Slash damage**, and **19.375 Health remaining**; the branch that dies on attack two receives no later tick.
 - **Validation:** `targetDamage.test.ts` passes **151/151**; test-project TypeScript, focused ESLint for the changed tests, and CRLF-aware diff check pass. No production scoring behavior changed.
