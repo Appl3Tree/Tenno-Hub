@@ -129,6 +129,14 @@ const PAGE_ICONS: Record<string, React.ReactNode> = {
             <path d="M8 9h8M8 13h3M14 13h2" />
         </svg>
     ),
+    portau_solver: (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="4" width="7" height="10" rx="1.5" />
+            <rect x="14" y="4" width="7" height="10" rx="1.5" />
+            <path d="M6.5 8h.01M17.5 8h.01M6.5 11h.01M17.5 11h.01" />
+            <path d="M5 20h14M8 17l-3 3 3 3M16 17l3 3-3 3" />
+        </svg>
+    ),
     world_state: (
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
@@ -162,6 +170,12 @@ const WORK_MODE_ICONS: Record<WorkModeKey, React.ReactNode> = {
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="9" />
             <path d="M12 7v5l3 3" />
+        </svg>
+    ),
+    mini_games: (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M6 9h12a3 3 0 0 1 2.9 2.2l1 4a2 2 0 0 1-3.2 2l-2.2-1.7H7.5l-2.2 1.7a2 2 0 0 1-3.2-2l1-4A3 3 0 0 1 6 9z" />
+            <path d="M8 12v4m-2-2h4M16 13h.01M18 15h.01" />
         </svg>
     ),
     system: (

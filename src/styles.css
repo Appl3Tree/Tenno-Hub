@@ -606,3 +606,383 @@ body,
 .theme-light .pol-icon {
     filter: none;
 }
+
+/* PORTAU — compact in-game table view for the live solver */
+.portau-page {
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+    color: #e8f6ff;
+}
+.portau-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(126, 219, 255, 0.2);
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 50% -90%, rgba(29, 150, 209, 0.22), transparent 68%), linear-gradient(115deg, #07111d, #0d1d2b 52%, #130f18);
+    box-shadow: inset 0 1px rgba(255,255,255,0.04), 0 12px 26px rgba(0,0,0,0.2);
+}
+.portau-reset {
+    justify-self: end;
+    border: 1px solid rgba(174, 223, 245, 0.2);
+    border-radius: 999px;
+    padding: 0.4rem 0.75rem;
+    color: #b9d0de;
+    background: rgba(3, 12, 20, 0.45);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+.portau-reset:hover { border-color: rgba(107, 220, 255, 0.65); color: #e6f8ff; }
+.portau-match {
+    overflow: hidden;
+    padding: clamp(0.65rem, 2.5vw, 1.2rem);
+    border: 1px solid rgba(90, 191, 236, 0.2);
+    border-radius: 1.35rem;
+    background: radial-gradient(ellipse at 50% 48%, rgba(24, 82, 108, 0.3), transparent 70%), linear-gradient(180deg, #08131e, #0b1722 52%, #0a111c);
+    box-shadow: inset 0 1px rgba(255,255,255,0.035), 0 18px 44px rgba(0,0,0,0.22);
+}
+.portau-seat-row {
+    display: grid;
+    grid-template-columns: 5.35rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem;
+    border: 1px solid rgba(167, 208, 229, 0.12);
+    border-radius: 1rem;
+    background: linear-gradient(110deg, rgba(10, 25, 38, 0.92), rgba(14, 26, 37, 0.7));
+}
+.portau-seat-row-house { border-left: 2px solid rgba(255, 112, 141, 0.58); }
+.portau-seat-row-you { border-left: 2px solid rgba(67, 215, 255, 0.68); }
+.portau-seat-emblem {
+    display: grid;
+    width: 2.6rem;
+    height: 2.6rem;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 0.78rem;
+    box-shadow: 0 0 20px rgba(33, 179, 235, 0.08), inset 0 1px rgba(255,255,255,0.12);
+    font-size: 1rem;
+    font-weight: 900;
+}
+.portau-seat-you { color: #8beaff; background: radial-gradient(circle at 28% 20%, rgba(49,211,255,0.3), rgba(11,53,76,0.92) 68%); }
+.portau-seat-house { color: #ffb5c3; background: radial-gradient(circle at 28% 20%, rgba(255,103,139,0.28), rgba(64,23,38,0.95) 68%); }
+.portau-score-input {
+    width: 2.3rem;
+    border: 0;
+    border-bottom: 1px solid rgba(210,235,248,0.35);
+    border-radius: 0;
+    padding: 0.05rem 0;
+    color: #f2fbff;
+    background: transparent;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.portau-score-input:focus { border-color: #6bdbff; outline: none; }
+.portau-hand-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 0.72;
+    overflow: hidden;
+    border: 1px solid rgba(213, 234, 244, 0.9);
+    border-radius: 0.45rem;
+    background: linear-gradient(145deg, #fff 0%, #f0f5f6 55%, #dce8ed 100%);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.28), inset 0 0 0 2px rgba(255,255,255,0.72);
+}
+.portau-hand-card::before,
+.portau-hand-card::after {
+    position: absolute;
+    z-index: 1;
+    width: 0.35rem;
+    height: 0.35rem;
+    border: 1px solid rgba(74, 103, 119, 0.48);
+    content: "";
+    pointer-events: none;
+}
+.portau-hand-card::before { top: 0.22rem; right: 0.22rem; border-left: 0; border-bottom: 0; }
+.portau-hand-card::after { bottom: 0.22rem; left: 0.22rem; border-top: 0; border-right: 0; }
+.portau-card-glyph { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.35rem; opacity: 0.9; }
+.portau-card-you { color: #078db7; }
+.portau-card-house { color: #d33462; }
+.portau-fresh-toggle {
+    width: 100%;
+    min-height: 1.15rem;
+    margin-top: 0.2rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: #78909f;
+    font-size: 0.52rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    line-height: 1;
+    white-space: nowrap;
+}
+.portau-fresh-toggle:not(:disabled):hover { color: #d9f8ff; }
+.portau-fresh-toggle.is-active { border-color: rgba(113, 225, 255, 0.34); color: #9cecff; background: rgba(33, 169, 211, 0.13); }
+.portau-fresh-toggle:disabled { opacity: 0.38; }
+.portau-table-surface {
+    padding: 0.7rem 0.6rem 0.35rem;
+    border: 1px solid rgba(97, 206, 248, 0.19);
+    border-radius: 1.1rem;
+    background: radial-gradient(ellipse at 50% 90%, rgba(19, 116, 158, 0.18), transparent 72%), linear-gradient(180deg, rgba(12,31,44,0.98), rgba(7,19,29,0.97));
+    box-shadow: inset 0 1px rgba(255,255,255,0.035);
+}
+.portau-board-scroll {
+    overflow-x: auto;
+    padding: 0.35rem 0 0.15rem;
+    overscroll-behavior-inline: contain;
+    scrollbar-color: rgba(79, 197, 239, 0.35) transparent;
+    scrollbar-width: thin;
+}
+.portau-board-rail {
+    position: relative;
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.05rem;
+    padding: 0.15rem 0.15rem 0.05rem;
+    border-top: 1px solid rgba(70, 199, 247, 0.35);
+    border-bottom: 3px solid rgba(38, 170, 221, 0.72);
+    background: linear-gradient(180deg, rgba(12,38,55,0.62), rgba(9,25,37,0.9) 72%, rgba(16,68,89,0.42));
+}
+.portau-board-cell { position: relative; width: 3.3rem; height: 7.15rem; flex: 0 0 3.3rem; }
+.portau-slot-frame {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2.85rem;
+    height: 5.95rem;
+    transform: translateX(-50%);
+    clip-path: polygon(50% 0, 94% 25%, 88% 77%, 50% 100%, 12% 77%, 6% 25%);
+    background: linear-gradient(135deg, #9cf1ff 0%, #2184ae 25%, #0b3047 50%, #4ac7ee 74%, #102c40 100%);
+    filter: drop-shadow(0 0 5px rgba(57, 197, 245, 0.43));
+}
+.portau-slot-inner {
+    position: absolute;
+    inset: 3px;
+    clip-path: polygon(50% 0, 94% 25%, 88% 77%, 50% 100%, 12% 77%, 6% 25%);
+    background: linear-gradient(158deg, #17394e, #0a1723 57%, #1c526b);
+}
+.portau-slot-inner span { position: absolute; right: 0; bottom: 0.68rem; left: 0; color: #ddf8ff; text-align: center; text-shadow: 0 1px 5px rgba(72,208,255,0.75); font-size: 1.15rem; font-weight: 600; }
+.portau-board-card {
+    position: absolute;
+    top: 0.82rem;
+    left: 50%;
+    display: grid;
+    width: 2.08rem;
+    height: 3.08rem;
+    transform: translateX(-50%) rotate(-3deg);
+    place-items: center;
+    border: 1.5px solid #cbd8de;
+    border-radius: 0.24rem;
+    background: linear-gradient(145deg, #fff, #e6eef1);
+    box-shadow: 0 4px 9px rgba(0,0,0,0.38);
+    color: #183143;
+}
+.portau-board-card-you { border-color: #73dfff; }
+.portau-board-card-house { border-color: #ff91aa; }
+.portau-board-card-opening { border-color: #f2cf73; }
+.portau-board-card-corner { position: absolute; top: 0.12rem; left: 0.18rem; font-size: 0.52rem; font-weight: 900; line-height: 1; }
+.portau-board-card-mark { font-size: 0.95rem; }
+.portau-board-card-corner-bottom { top: auto; right: 0.18rem; bottom: 0.12rem; left: auto; transform: rotate(180deg); }
+.portau-open-mark { position: absolute; top: 2.1rem; left: 50%; transform: translateX(-50%); color: rgba(125,226,255,0.75); font-size: 1.1rem; }
+.portau-board-owner { position: absolute; right: 0; bottom: 0.11rem; left: 0; overflow: hidden; color: #9fc0d0; text-align: center; text-overflow: ellipsis; font-size: 0.46rem; font-weight: 800; letter-spacing: 0.045em; white-space: nowrap; }
+.portau-slot-picker { position: absolute; z-index: 10; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+.portau-slot-picker:focus-visible { border-radius: 0.5rem; outline: 2px solid #8de9ff; outline-offset: -2px; opacity: 0.04; }
+.portau-trades-input { width: 2.15rem; border: 1px solid rgba(112,205,239,0.32); border-radius: 0.45rem; padding: 0.25rem 0.2rem; color: #effbff; background: rgba(3,14,22,0.68); text-align: center; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.portau-trades-input:focus { border-color: #69d9ff; outline: none; }
+.portau-find-button {
+    width: 100%;
+    min-height: 2.85rem;
+    border: 1px solid rgba(98, 222, 255, 0.7);
+    border-radius: 0.8rem;
+    color: #041722;
+    background: linear-gradient(100deg, #8ceeff, #55c9f2 58%, #9deaff);
+    box-shadow: 0 8px 22px rgba(34, 160, 202, 0.17), inset 0 1px rgba(255,255,255,0.65);
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: filter 120ms ease, transform 120ms ease;
+}
+.portau-find-button:not(:disabled):hover { filter: brightness(1.06); }
+.portau-find-button:not(:disabled):active { transform: translateY(1px); }
+.portau-find-button:disabled { cursor: not-allowed; opacity: 0.46; }
+.portau-recommendation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 1px solid rgba(92, 215, 255, 0.42);
+    border-radius: 1rem;
+    background: radial-gradient(ellipse at 12% 0%, rgba(27, 155, 205, 0.2), transparent 55%), linear-gradient(115deg, #102333, #0b1722 66%, #101725);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.19), inset 0 1px rgba(255,255,255,0.06);
+}
+.portau-win-chance {
+    display: flex;
+    width: 4.4rem;
+    height: 4.4rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(105, 224, 255, 0.55);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 24%, rgba(47, 170, 211, 0.45), rgba(5, 29, 44, 0.95) 70%);
+    box-shadow: 0 0 20px rgba(62, 196, 239, 0.18), inset 0 0 12px rgba(51, 199, 240, 0.1);
+}
+.portau-details { color: #b3c9d5; font-size: 0.7rem; }
+.portau-details summary { width: fit-content; cursor: pointer; color: #9ab4c2; font-weight: 700; }
+.portau-details summary:hover { color: #d7f5ff; }
+.theme-light .portau-match .text-slate-300,
+.theme-light .portau-match .text-slate-400,
+.theme-light .portau-match .text-slate-500 { color: #b3c9d5 !important; }
+.theme-light .portau-match .text-slate-200 { color: #d8e8f0 !important; }
+.theme-light .portau-match .text-white { color: #fff !important; }
+@media (max-width: 380px) {
+    .portau-seat-row { grid-template-columns: 4.15rem minmax(0, 1fr); gap: 0.45rem; padding: 0.48rem; }
+    .portau-board-cell { width: 3.05rem; flex-basis: 3.05rem; }
+    .portau-slot-frame { width: 2.62rem; }
+    .portau-hand-card { border-radius: 0.35rem; }
+    .portau-match { padding: 0.55rem; }
+}
+
+/* Compact phone layout and direct card interactions. */
+.portau-page > :not([hidden]) ~ :not([hidden]) { margin-top: 0.4rem !important; }
+.portau-match > :not([hidden]) ~ :not([hidden]) { margin-top: 0.45rem !important; }
+.portau-hero { min-height: 2.8rem; padding: 0.42rem 0.55rem; }
+.portau-turn-toggle {
+    justify-self: start;
+    border: 1px solid rgba(73, 212, 255, 0.35);
+    border-radius: 999px;
+    padding: 0.34rem 0.48rem;
+    color: #a5efff;
+    background: rgba(16, 91, 121, 0.24);
+    font-size: 0.52rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+.portau-turn-toggle.is-house { border-color: rgba(255, 137, 164, 0.42); color: #ffc0cf; background: rgba(101, 27, 48, 0.28); }
+.portau-match { padding: 0.55rem; }
+.portau-seat-row { grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0.5rem; padding: 0.42rem; }
+.portau-seat-emblem { width: 2rem; height: 2rem; border-radius: 0.58rem; font-size: 0.8rem; }
+.portau-hand-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 46px)); gap: 0.28rem; align-items: start; }
+.portau-hand-card { width: 100%; aspect-ratio: 0.78; overflow: hidden; touch-action: manipulation; }
+.portau-hand-card.is-selected { outline: 2px solid #6de3ff; outline-offset: 1px; box-shadow: 0 0 12px rgba(71, 213, 255, 0.48), 0 5px 12px rgba(0,0,0,0.28); }
+.portau-card-play-button { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: grab; }
+.portau-card-play-button:active { cursor: grabbing; }
+.portau-card-editor { position: absolute; z-index: 8; top: 0.13rem; right: 0.13rem; width: 1rem; height: 1rem; cursor: pointer; opacity: 0; }
+.portau-card-editor.is-empty { inset: 0; width: 100%; height: 100%; }
+.portau-card-edit-icon { position: absolute; z-index: 3; top: 0.09rem; right: 0.18rem; color: #718795; font-size: 0.65rem; pointer-events: none; }
+.portau-fresh-badge { position: absolute; z-index: 9; bottom: 0.16rem; left: 0.16rem; display: grid; width: 0.9rem; height: 0.9rem; place-items: center; border: 1px solid rgba(22, 135, 170, 0.34); border-radius: 50%; color: #168aad; background: rgba(225, 250, 255, 0.9); font-size: 0.58rem; font-weight: 900; line-height: 1; }
+.portau-fresh-badge.is-active { border-color: #4ad4f6; color: #042432; background: #79e7ff; box-shadow: 0 0 8px rgba(65, 207, 245, 0.6); }
+.portau-table-surface { padding: 0.42rem 0.35rem 0.28rem; }
+.portau-table-surface > div:first-child { margin-bottom: 0.25rem !important; }
+.portau-board-scroll { overflow: visible; padding: 0; }
+.portau-board-rail { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); width: 100%; min-width: 0; align-items: stretch; gap: 0.03rem; padding: 0.08rem 0.04rem 0; }
+.portau-board-cell { width: auto; height: 4.55rem; min-width: 0; flex: initial; }
+.portau-slot-frame { width: calc(100% - 1px); max-width: 2rem; height: 3.72rem; }
+.portau-slot-inner { inset: 2px; }
+.portau-slot-inner span { bottom: 0.35rem; font-size: 0.78rem; }
+.portau-board-card { top: 0.48rem; width: calc(100% - 3px); max-width: 1.55rem; height: 2.05rem; border-width: 1px; }
+.portau-board-card-corner { top: 0.08rem; left: 0.1rem; font-size: 0.38rem; }
+.portau-board-card-mark { font-size: 0.7rem; }
+.portau-board-card-corner-bottom { right: 0.1rem; bottom: 0.08rem; left: auto; }
+.portau-open-mark { top: 1.38rem; font-size: 0.78rem; }
+.portau-board-owner { bottom: 0.05rem; font-size: 0.48rem; }
+.portau-owner-opening { color: #f2cf73; }
+.portau-owner-you { color: #75e4ff; }
+.portau-owner-house { color: #ff9ab0; }
+.portau-board-cell.is-legal .portau-slot-frame { filter: drop-shadow(0 0 7px rgba(85, 231, 255, 0.95)) brightness(1.25); }
+.portau-board-cell.is-legal .portau-slot-inner { background: linear-gradient(158deg, #24617b, #103448 57%, #2a7894); }
+.portau-slot-picker { z-index: 10; }
+.portau-turn-controls { display: grid; grid-template-columns: minmax(4.2rem, 1fr) auto minmax(5.4rem, 1.25fr); gap: 0.38rem; align-items: stretch; }
+.portau-discard-slot { display: grid; min-width: 0; min-height: 2.55rem; grid-template-columns: 0.75rem minmax(0, 1fr); grid-template-rows: 1fr auto; align-content: center; align-items: center; justify-items: start; gap: 0 0.25rem; border: 1px dashed rgba(255, 157, 176, 0.48); border-radius: 0.65rem; padding: 0.3rem 0.38rem; color: #ffd5de; background: linear-gradient(140deg, rgba(80,24,39,0.55), rgba(30,19,30,0.75)); text-align: left; }
+.portau-discard-slot:not(:disabled) { cursor: pointer; }
+.portau-discard-slot:not(:disabled):hover { border-color: #ff9fb5; background-color: rgba(109, 34, 54, 0.7); }
+.portau-discard-slot:disabled { opacity: 0.5; }
+.portau-discard-icon { grid-row: 1 / 3; color: #ff8ea8; font-size: 0.9rem; }
+.portau-discard-main { overflow: hidden; max-width: 100%; font-size: 0.54rem; font-weight: 900; letter-spacing: 0.035em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.portau-discard-cost { color: #c99ca8; font-size: 0.48rem; white-space: nowrap; }
+.portau-trades-control { display: flex; min-width: 2.9rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.12rem; color: #9cb6c5; font-size: 0.48rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.portau-trades-control > span:last-child { font-size: 0.55rem; }
+.portau-trades-input { width: 1.55rem; padding: 0.16rem 0.05rem; font-size: 0.7rem; }
+.portau-find-button { min-height: 2.55rem; padding: 0.35rem; border-radius: 0.65rem; font-size: 0.62rem; letter-spacing: 0.045em; }
+.portau-recommendation { gap: 0.5rem; padding: 0.65rem; border-radius: 0.8rem; }
+.portau-recommendation h2 { margin-top: 0.12rem !important; font-size: 1rem; }
+.portau-recommendation p { margin-top: 0.12rem !important; font-size: 0.65rem; }
+.portau-win-chance { width: 3.6rem; height: 3.6rem; }
+.portau-win-chance > span:first-child { font-size: 1.15rem; }
+.portau-win-chance > span:last-child { font-size: 0.43rem; }
+.portau-apply-button { grid-column: 1 / -1; min-height: 2rem; border: 1px solid rgba(97, 220, 255, 0.52); border-radius: 0.55rem; color: #c7f4ff; background: rgba(28, 117, 150, 0.24); font-size: 0.65rem; font-weight: 850; }
+.portau-apply-button:hover { border-color: #8beaff; background: rgba(28, 137, 174, 0.36); }
+.portau-details { grid-column: 1 / -1; font-size: 0.61rem; }
+.portau-details summary { font-size: 0.58rem; }
+@media (max-width: 380px) {
+    .portau-seat-row { grid-template-columns: 3.75rem minmax(0, 1fr); gap: 0.36rem; padding: 0.34rem; }
+    .portau-hand-grid { grid-template-columns: repeat(4, minmax(0, 41px)); gap: 0.2rem; }
+    .portau-board-cell { height: 4.25rem; }
+    .portau-slot-frame { height: 3.45rem; }
+    .portau-board-card { height: 1.88rem; }
+    .portau-match { padding: 0.42rem; }
+    .portau-turn-controls { grid-template-columns: minmax(3.8rem, 1fr) auto minmax(4.8rem, 1.15fr); gap: 0.25rem; }
+}
+@media (max-height: 760px) {
+    .portau-hero { min-height: 2.4rem; padding-block: 0.25rem; }
+    .portau-match { padding-block: 0.4rem; }
+    .portau-match > :not([hidden]) ~ :not([hidden]) { margin-top: 0.34rem !important; }
+    .portau-seat-row { padding-block: 0.28rem; }
+    .portau-board-cell { height: 4rem; }
+    .portau-slot-frame { height: 3.25rem; }
+    .portau-board-card { top: 0.38rem; height: 1.75rem; }
+    .portau-find-button, .portau-discard-slot { min-height: 2.25rem; }
+    .portau-recommendation { padding: 0.48rem 0.6rem; }
+    .portau-win-chance { width: 3.25rem; height: 3.25rem; }
+}
+
+/* Portau: score cues, unseen-card counts, and compact practice controls. */
+.portau-hero { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.42rem; padding: 0.42rem 0.55rem; }
+.portau-hero-actions { display: flex; align-items: center; justify-self: end; gap: 0.28rem; }
+.portau-random-button, .portau-reset { padding: 0.34rem 0.48rem; font-size: 0.58rem; white-space: nowrap; }
+.portau-random-button { border: 1px solid rgba(72, 214, 255, 0.48); border-radius: 999px; color: #b8f4ff; background: rgba(15, 105, 138, 0.3); font-weight: 850; }
+.portau-random-button:hover { border-color: #8beaff; background: rgba(25, 137, 172, 0.42); }
+.portau-difficulty-control { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; color: #8faec0; font-size: 0.48rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.portau-difficulty-select { max-width: 4.8rem; border: 1px solid rgba(108, 202, 233, 0.24); border-radius: 999px; padding: 0.12rem 0.36rem; color: #d9f3ff; background: #0b1a27; font-size: 0.53rem; line-height: 1.2; }
+.portau-table-status { display: flex; flex-direction: column; align-items: flex-end; gap: 0.22rem; }
+.portau-unseen-details { position: relative; color: #a9eaff; font-size: 0.53rem; }
+.portau-unseen-details summary { cursor: pointer; list-style: none; border: 1px solid rgba(103, 212, 248, 0.24); border-radius: 999px; padding: 0.2rem 0.4rem; background: rgba(8, 47, 66, 0.62); white-space: nowrap; }
+.portau-unseen-details summary::-webkit-details-marker { display: none; }
+.portau-unseen-details[open] .portau-unseen-list { position: absolute; z-index: 20; top: calc(100% + 0.25rem); right: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 0.18rem 0.45rem; min-width: 9.5rem; border: 1px solid rgba(103, 212, 248, 0.35); border-radius: 0.55rem; padding: 0.45rem; color: #d7f2ff; background: #0a1a27; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); }
+.portau-unseen-list span { white-space: nowrap; font-size: 0.5rem; }
+.portau-deck-warning { margin: 0; border: 1px solid rgba(255, 192, 93, 0.25); border-radius: 0.5rem; padding: 0.3rem 0.42rem; color: #ffe0a3; background: rgba(81, 52, 11, 0.24); font-size: 0.54rem; line-height: 1.35; }
+.portau-board-cell.portau-score-7:not(.is-legal) .portau-slot-frame { filter: drop-shadow(0 0 7px rgba(47, 190, 255, 0.9)) brightness(1.2); }
+.portau-board-cell.portau-score-7:not(.is-legal) .portau-slot-inner { border-color: rgba(115, 230, 255, 0.95); background: linear-gradient(158deg, #1e7497, #114766 57%, #1e7ea2); box-shadow: inset 0 0 0 1px rgba(144, 240, 255, 0.18), 0 0 12px rgba(38, 191, 255, 0.32); }
+.portau-board-cell.portau-score-4:not(.is-legal) .portau-slot-frame { filter: drop-shadow(0 0 3px rgba(62, 164, 212, 0.52)) brightness(1.08); }
+.portau-board-cell.portau-score-4:not(.is-legal) .portau-slot-inner { border-color: rgba(83, 180, 219, 0.72); background: linear-gradient(158deg, #17475f, #0e2e42 58%, #1c536c); }
+.portau-board-cell.portau-score-2:not(.is-legal) .portau-slot-inner { border-color: rgba(96, 148, 173, 0.42); }
+.portau-full-trade-button { grid-column: 1 / -1; min-height: 2rem; border: 1px solid rgba(109, 220, 255, 0.32); border-radius: 0.6rem; color: #bceeff; background: rgba(13, 68, 88, 0.42); font-size: 0.58rem; font-weight: 850; letter-spacing: 0.04em; }
+.portau-full-trade-button:hover { border-color: rgba(109, 220, 255, 0.75); background: rgba(16, 96, 122, 0.52); }
+.portau-hide-move-button { flex: 0 0 auto; border: 1px solid rgba(171, 218, 239, 0.24); border-radius: 999px; padding: 0.22rem 0.48rem; color: #b6d2e0; background: rgba(3, 12, 20, 0.42); font-size: 0.52rem; font-weight: 800; }
+.portau-hide-move-button:hover { border-color: rgba(116, 223, 255, 0.65); color: #e8faff; }
+.portau-find-controls { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr) auto; gap: 0.22rem; }
+.portau-find-controls .portau-find-button { width: 100%; }
+.portau-panel-toggle { min-width: 2.25rem; min-height: 2.25rem; border: 1px solid rgba(94, 214, 250, 0.3); border-radius: 0.55rem; padding-inline: 0.35rem; color: #aeeeff; background: rgba(13, 68, 88, 0.35); font-size: 0.53rem; font-weight: 850; }
+.portau-recommendation-empty { display: block; padding-block: 0.55rem; }
+.portau-recommendation-empty h2 { font-size: 0.8rem; }
+.portau-recommendation-empty p { max-width: 30rem; }
+@media (max-width: 380px) {
+    .portau-hero { gap: 0.24rem; padding-inline: 0.38rem; }
+    .portau-turn-toggle { padding-inline: 0.34rem; font-size: 0.46rem; }
+    .portau-hero-actions { gap: 0.18rem; }
+    .portau-random-button, .portau-reset { padding: 0.3rem 0.36rem; font-size: 0.52rem; }
+    .portau-difficulty-select { max-width: 4.15rem; padding-inline: 0.28rem; font-size: 0.49rem; }
+    .portau-hide-move-button { padding: 0.2rem 0.42rem; }
+}

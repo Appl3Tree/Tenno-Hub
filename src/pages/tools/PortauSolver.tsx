@@ -1,0 +1,1084 @@
+import { useEffect, useMemo, useState, type DragEvent, type PointerEvent } from "react";
+import {
+    analyzePortauMoves,
+    getPortauDeckAvailability,
+    PORTAU_CARDS,
+    PORTAU_HAND_SIZE,
+    PORTAU_JOKER,
+    PORTAU_RANKS,
+    PORTAU_TRADES_PER_TURN,
+    scorePortauSlot,
+    validatePortauInput,
+    type PortauAction,
+    type PortauActionEvaluation,
+    type PortauBoardCell,
+    type PortauCard,
+    type PortauDeckAvailability,
+    type PortauOwner,
+    type PortauSide,
+    type PortauSolverInput,
+} from "../../domain/logic/portauSolver";
+
+type SlotChoice = "open" | "opening-rank" | "you-rank" | "house-rank" | "opening-joker" | "you-joker" | "house-joker";
+type HandSelection = PortauCard | "";
+type PortauDifficulty = "easy" | "balanced" | "expert";
+const BOARD_CHOICES: Array<{ value: SlotChoice; label: string }> = [
+    { value: "open", label: "Open" },
+    { value: "opening-rank", label: "First card" },
+    { value: "you-rank", label: "You played" },
+    { value: "house-rank", label: "House played" },
+    { value: "opening-joker", label: "First Joker" },
+    { value: "you-joker", label: "Your Joker" },
+    { value: "house-joker", label: "House Joker" },
+];
+
+function slotChoice(cell: PortauBoardCell | null): SlotChoice {
+    if (!cell) return "open";
+    const kind = cell.kind === "joker" ? "joker" : "rank";
+    const owner = cell.owner === "opening" ? "opening" : cell.owner;
+    return (owner + "-" + kind) as SlotChoice;
+}
+
+function choiceCell(choice: SlotChoice): PortauBoardCell | null {
+    if (choice === "open") return null;
+    const parts = choice.split("-");
+    const owner: PortauOwner = parts[0] === "opening" ? "opening" : parts[0] as PortauOwner;
+    return { kind: parts[1] === "joker" ? "joker" : "rank", owner };
+}
+
+function ownerLabel(cell: PortauBoardCell | null): string {
+    if (!cell) return "OPEN";
+    if (cell.owner === "opening") return "START";
+    return cell.owner === "you" ? "YOU" : "HOUSE";
+}
+
+function ownerMark(cell: PortauBoardCell | null): string {
+    if (!cell) return "";
+    if (cell.owner === "opening") return "S";
+    return cell.owner === "you" ? "Y" : "H";
+}
+
+function moveFromHand(board: Array<PortauBoardCell | null>, card: PortauCard, slot: number): PortauAction | null {
+    const cell = board[slot];
+    if (card === PORTAU_JOKER) {
+        return cell ? null : { type: "play", card, slot, points: scorePortauSlot(board, slot) };
+    }
+    if (PORTAU_RANKS.indexOf(card as (typeof PORTAU_RANKS)[number]) !== slot) return null;
+    if (!cell) return { type: "play", card, slot, points: scorePortauSlot(board, slot) };
+    if (cell.kind === "joker") return { type: "steal", card: card as (typeof PORTAU_RANKS)[number], slot, points: 0 };
+    return null;
+}
+
+function hasPlayableCard(board: Array<PortauBoardCell | null>, hand: HandSelection[]): boolean {
+    return hand.some((card) => card && PORTAU_RANKS.some((_, slot) => moveFromHand(board, card, slot) !== null));
+}
+
+function swapBoardOwners(board: Array<PortauBoardCell | null>): Array<PortauBoardCell | null> {
+    return board.map((cell) => cell ? { ...cell, owner: cell.owner === "you" ? "house" : cell.owner === "house" ? "you" : "opening" } : null);
+}
+
+function availableCountForCard(card: PortauCard, counts: number[]): number {
+    return counts[PORTAU_CARDS.indexOf(card)];
+}
+
+function drawFromVisiblePool(
+    board: Array<PortauBoardCell | null>,
+    youHand: HandSelection[],
+    houseHand: HandSelection[],
+): PortauCard | null {
+    const counts = getPortauDeckAvailability(board, youHand, houseHand).availableCounts;
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    if (total === 0) return null;
+    let target = Math.floor(Math.random() * total);
+    for (let index = 0; index < counts.length; index += 1) {
+        target -= counts[index];
+        if (target < 0) return PORTAU_CARDS[index];
+    }
+    return null;
+}
+
+function actionTitle(action: PortauAction): string {
+    switch (action.type) {
+        case "play":
+            return "Play " + action.card;
+        case "steal":
+            return "Capture the Joker";
+        case "trade":
+            return "Trade " + action.card;
+        case "tradeAll":
+            return "Trade all four cards";
+    }
+}
+
+function actionDetail(action: PortauAction): string {
+    switch (action.type) {
+        case "play":
+            return "Place on " + PORTAU_RANKS[action.slot] + " · +" + action.points + " points";
+        case "steal":
+            return "Play " + action.card + " on " + PORTAU_RANKS[action.slot] + " · capture it";
+        case "trade":
+            return "Draw one card · costs 1 point";
+        case "tradeAll":
+            return "No playable card · free trade · the other player goes next";
+    }
+}
+
+function actionKey(action: PortauAction): string {
+    return action.type + "-" + ("card" in action ? action.card : "all") + "-" + ("slot" in action ? action.slot : "none");
+}
+
+function clearActionLabel(value: string): string {
+    return value === PORTAU_JOKER ? "Joker · wild" : value;
+}
+
+function CardPicker(props: {
+    side: "you" | "house";
+    index: number;
+    value: HandSelection;
+    selected: boolean;
+    canSelect: boolean;
+    availableCounts: number[];
+    onChange: (card: HandSelection) => void;
+    onSelect: () => void;
+    onPlayCard: () => void;
+    canDrag: boolean;
+    onDragStart: (event: DragEvent<HTMLDivElement>) => void;
+    onDragEnd: () => void;
+    fresh?: boolean;
+    onFreshChange?: (fresh: boolean) => void;
+}) {
+    const sideName = props.side === "you" ? "Your" : "House";
+    const accent = props.side === "you" ? "portau-card-you" : "portau-card-house";
+    return (
+        <div
+            className={props.selected ? "portau-hand-card is-selected" : "portau-hand-card"}
+            draggable={Boolean(props.value) && props.canDrag}
+            onDragStart={props.onDragStart}
+            onDragEnd={props.onDragEnd}
+        >
+            {props.value ? (
+                <>
+                    <span className="absolute left-1.5 top-1.5 text-sm font-black leading-none text-slate-900">{props.value}</span>
+                    <span className={"portau-card-glyph " + accent} aria-hidden="true">✦</span>
+                    <span className="absolute bottom-1.5 right-1.5 rotate-180 text-sm font-black leading-none text-slate-900">{props.value}</span>
+                    {props.canSelect ? <button type="button" className="portau-card-play-button" aria-label={"Select " + sideName + " card " + (props.index + 1) + " to play or discard"} title="Double-click to play on its matching rank. Jokers must be placed manually." aria-pressed={props.selected} onClick={props.onSelect} onDoubleClick={(event) => { event.preventDefault(); event.stopPropagation(); props.onPlayCard(); }} /> : null}
+                    <span className="portau-card-edit-icon" aria-hidden="true">⌄</span>
+                </>
+            ) : (
+                <span className="flex h-full flex-col items-center justify-center gap-0.5 text-slate-400" aria-hidden="true">
+                    <span className="text-xl leading-none">＋</span>
+                    <span className="text-[7px] font-semibold uppercase tracking-[0.12em]">Add</span>
+                </span>
+            )}
+            <select
+                className={props.value ? "portau-card-editor" : "portau-card-editor is-empty"}
+                value={props.value}
+                aria-label={sideName + " card " + (props.index + 1) + (props.value ? "; change rank" : "; add rank")}
+                onClick={(event) => event.stopPropagation()}
+                onChange={(event) => props.onChange(event.target.value as HandSelection)}
+            >
+                <option value="">Select card</option>
+                {PORTAU_CARDS.filter((card) => card === props.value || availableCountForCard(card, props.availableCounts) > 0).map((card) => {
+                    const count = availableCountForCard(card, props.availableCounts);
+                    return <option key={card} value={card}>{clearActionLabel(card)} · {count} unseen</option>;
+                })}
+            </select>
+            {props.onFreshChange && (props.value || props.fresh) ? (
+                <button
+                    type="button"
+                    className={props.fresh ? "portau-fresh-badge is-active" : "portau-fresh-badge"}
+                    aria-label={props.fresh ? "Remove fresh draw mark from " + sideName + " card " + (props.index + 1) : "Mark " + sideName + " card " + (props.index + 1) + " as a fresh draw"}
+                    aria-pressed={props.fresh ?? false}
+                    title="Toggle fresh draw"
+                    onClick={() => props.onFreshChange?.(!props.fresh)}
+                >
+                    {props.fresh ? "N" : "+"}
+                </button>
+            ) : null}
+        </div>
+    );
+}
+
+function ScoreControl(props: {
+    side: "you" | "house";
+    score: string;
+    onChange: (value: string) => void;
+}) {
+    const isYou = props.side === "you";
+    return (
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className={isYou ? "portau-seat-emblem portau-seat-you" : "portau-seat-emblem portau-seat-house"} aria-hidden="true">
+                {isYou ? "P" : "H"}
+            </div>
+            <div className="min-w-0">
+                <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-300">{isYou ? "You" : "House"}</div>
+                <label className="mt-0.5 flex items-center gap-1.5">
+                    <span className="sr-only">{isYou ? "Your" : "House"} score</span>
+                    <input
+                        className="portau-score-input"
+                        type="number"
+                        step="1"
+                        value={props.score}
+                        aria-label={isYou ? "Your score" : "House score"}
+                        onChange={(event) => props.onChange(event.target.value)}
+                    />
+                    <span className="text-[9px] uppercase tracking-wider text-slate-400">pts</span>
+                </label>
+            </div>
+        </div>
+    );
+}
+
+function SeatRow(props: {
+    side: "you" | "house";
+    score: string;
+    onScoreChange: (value: string) => void;
+    cards: HandSelection[];
+    freshCards?: boolean[];
+    selectedCardIndex: number | null;
+    canInteract: boolean;
+    availableCountsBySlot: number[][];
+    onCardChange: (index: number, card: HandSelection) => void;
+    onSelectCard: (index: number) => void;
+    onPlayCard: (index: number) => void;
+    onDragCard: (index: number, event: DragEvent<HTMLDivElement>) => void;
+    onDragEnd: () => void;
+    onFreshChange?: (index: number, fresh: boolean) => void;
+}) {
+    const isYou = props.side === "you";
+    return (
+        <section className={isYou ? "portau-seat-row portau-seat-row-you" : "portau-seat-row portau-seat-row-house"} aria-label={isYou ? "Your hand and score" : "House hand and score"}>
+            <ScoreControl side={props.side} score={props.score} onChange={props.onScoreChange} />
+            <div className="portau-hand-grid min-w-0">
+                {props.cards.map((card, index) => (
+                    <CardPicker
+                        key={props.side + "-card-" + index}
+                        side={props.side}
+                        index={index}
+                        value={card}
+                        selected={props.selectedCardIndex === index}
+                        canSelect={props.canInteract && Boolean(card)}
+                        canDrag={props.canInteract}
+                        availableCounts={props.availableCountsBySlot[index] ?? []}
+                        fresh={props.freshCards?.[index]}
+                        onChange={(value) => props.onCardChange(index, value)}
+                        onSelect={() => props.onSelectCard(index)}
+                        onPlayCard={() => props.onPlayCard(index)}
+                        onDragStart={(event) => props.onDragCard(index, event)}
+                        onDragEnd={props.onDragEnd}
+                        onFreshChange={props.onFreshChange ? (fresh) => props.onFreshChange?.(index, fresh) : undefined}
+                    />
+                ))}
+            </div>
+        </section>
+    );
+}
+
+function BoardTrack(props: {
+    board: Array<PortauBoardCell | null>;
+    onSlotChange: (slot: number, value: SlotChoice) => void;
+    selectedCard: PortauCard | null;
+    canInteract: boolean;
+    onSelectedPlay: (slot: number) => void;
+    onDropCard: (handIndex: number, slot: number) => void;
+    canChooseSlotChoice: (slot: number, choice: SlotChoice) => boolean;
+    availability: PortauDeckAvailability;
+}) {
+    const occupiedCount = props.board.filter(Boolean).length;
+    return (
+        <section className="portau-table-surface" aria-labelledby="portau-table-title">
+            <div className="mb-2 flex items-center justify-between gap-3 px-1">
+                <div>
+                    <h2 id="portau-table-title" className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-100">Table</h2>
+                    <p className="mt-0.5 text-[9px] text-slate-400">Select a card, tap a rank · S start · Y you · H House</p>
+                </div>
+                <div className="portau-table-status">
+                    <span className="shrink-0 rounded-full border border-cyan-200/20 bg-cyan-300/10 px-2.5 py-1 text-[10px] font-semibold text-cyan-100">
+                        {occupiedCount} / {PORTAU_RANKS.length}
+                    </span>
+                    <details className="portau-unseen-details">
+                        <summary>{props.availability.totalAvailable} unseen</summary>
+                        <div className="portau-unseen-list">
+                            {PORTAU_CARDS.filter((card) => availableCountForCard(card, props.availability.availableCounts) > 0).map((card) => (
+                                <span key={card}>{card === PORTAU_JOKER ? "Joker" : card} ×{availableCountForCard(card, props.availability.availableCounts)}</span>
+                            ))}
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <div className="portau-board-rail" role="group" aria-label="All 13 Portau rank slots">
+                {PORTAU_RANKS.map((rank, slot) => {
+                        const cell = props.board[slot];
+                        const label = cell ? (cell.kind === "joker" ? "Joker at " : "Card at ") + rank + ", " + ownerLabel(cell) : "Open " + rank + " slot";
+                        const content = cell?.kind === "joker" ? "★" : rank;
+                        const legalTarget = props.canInteract && props.selectedCard ? moveFromHand(props.board, props.selectedCard, slot) !== null : false;
+                        const score = cell ? 0 : scorePortauSlot(props.board, slot);
+                        const scoreClass = score === 7 ? "portau-score-7" : score === 4 ? "portau-score-4" : "portau-score-2";
+                        return (
+                            <div
+                                className={"portau-board-cell " + scoreClass + (legalTarget ? " is-legal" : "")}
+                                key={rank}
+                                onPointerDown={(event: PointerEvent<HTMLDivElement>) => {
+                                    if (!props.canInteract || !props.selectedCard) return;
+                                    event.preventDefault();
+                                    if (moveFromHand(props.board, props.selectedCard, slot)) props.onSelectedPlay(slot);
+                                }}
+                                onDragOver={(event: DragEvent<HTMLDivElement>) => {
+                                    if (props.canInteract && event.dataTransfer.types.includes("text/plain")) event.preventDefault();
+                                }}
+                                onDrop={(event: DragEvent<HTMLDivElement>) => {
+                                    if (!props.canInteract) return;
+                                    event.preventDefault();
+                                    const rawIndex = event.dataTransfer.getData("text/plain");
+                                    if (!/^\d+$/.test(rawIndex)) return;
+                                    props.onDropCard(Number(rawIndex), slot);
+                                }}
+                            >
+                                <div className="portau-slot-frame" aria-hidden="true">
+                                    <div className="portau-slot-inner"><span>{rank}</span></div>
+                                </div>
+                                {cell ? (
+                                    <div className={"portau-board-card " + (cell.owner === "you" ? "portau-board-card-you" : cell.owner === "house" ? "portau-board-card-house" : "portau-board-card-opening")} aria-hidden="true">
+                                        <span className="portau-board-card-corner">{content}</span>
+                                        <span className="portau-board-card-mark">{cell.kind === "joker" ? "★" : "✦"}</span>
+                                        <span className="portau-board-card-corner portau-board-card-corner-bottom">{content}</span>
+                                    </div>
+                                ) : (
+                                    <span className="portau-open-mark" aria-hidden="true">＋</span>
+                                )}
+                                <span className={"portau-board-owner " + (cell ? "portau-owner-" + cell.owner : "")} aria-hidden="true">{ownerMark(cell)}</span>
+                                <select
+                                    className="portau-slot-picker"
+                                    value={slotChoice(cell)}
+                                    aria-label={label + "; tap to change"}
+                                    onChange={(event) => props.onSlotChange(slot, event.target.value as SlotChoice)}
+                                >
+                                    {BOARD_CHOICES.filter(({ value }) => value === slotChoice(cell) || props.canChooseSlotChoice(slot, value)).map(({ value, label: choiceLabel }) => (
+                                        <option key={value} value={value}>{choiceLabel}</option>
+                                    ))}
+                                </select>
+                            </div>
+                        );
+                })}
+            </div>
+        </section>
+    );
+}
+
+function DiscardTarget(props: {
+    selectedCard: PortauCard | null;
+    selectedIsFresh: boolean;
+    hasDiscardableCard: boolean;
+    hasPlayableCard: boolean;
+    score: number;
+    tradesUsed: number;
+    onDiscardSelected: () => void;
+    onDropCard: (handIndex: number) => void;
+}) {
+    const canDiscardSelected = props.score > 0 && Boolean(props.selectedCard) && !props.selectedIsFresh && props.tradesUsed < PORTAU_TRADES_PER_TURN;
+    const blockedByScore = props.score <= 0;
+    return (
+        <button
+            type="button"
+            className="portau-discard-slot"
+            disabled={!props.hasDiscardableCard}
+            aria-label={blockedByScore ? "At zero points, one-card trades are unavailable" : canDiscardSelected ? "Discard " + props.selectedCard + " for a replacement card, costing one point" : props.selectedIsFresh ? "This card was drawn this turn and cannot be discarded" : props.tradesUsed >= PORTAU_TRADES_PER_TURN ? "All four trades this turn have been used" : "Drop a tradable card here to discard it for one point"}
+            onClick={() => { if (canDiscardSelected) props.onDiscardSelected(); }}
+            onDragOver={(event: DragEvent<HTMLButtonElement>) => {
+                if (props.hasDiscardableCard && event.dataTransfer.types.includes("text/plain")) event.preventDefault();
+            }}
+            onDrop={(event: DragEvent<HTMLButtonElement>) => {
+                if (!props.hasDiscardableCard) return;
+                event.preventDefault();
+                const rawIndex = event.dataTransfer.getData("text/plain");
+                if (!/^\d+$/.test(rawIndex)) return;
+                props.onDropCard(Number(rawIndex));
+            }}
+        >
+            <span className="portau-discard-icon" aria-hidden="true">⇩</span>
+            <span className="portau-discard-main">{blockedByScore ? (props.hasPlayableCard ? "0 points · play" : "0 points · trade all") : canDiscardSelected ? "Trade " + props.selectedCard : props.selectedIsFresh ? "Fresh · locked" : props.tradesUsed >= PORTAU_TRADES_PER_TURN ? "Trade limit" : "Discard"}</span>
+            <span className="portau-discard-cost">−1 · {props.tradesUsed}/{PORTAU_TRADES_PER_TURN}</span>
+        </button>
+    );
+}
+
+function Recommendation(props: { evaluation: PortauActionEvaluation; evaluations: PortauActionEvaluation[]; onApply: () => void; onHide: () => void }) {
+    const percent = Math.round(props.evaluation.winProbability * 100);
+    return (
+        <section className="portau-recommendation" aria-labelledby="portau-recommendation-title" aria-live="polite">
+            <div className="min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                <div className="text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-200">Recommended move</div>
+                    <button type="button" className="portau-hide-move-button" onClick={props.onHide}>Hide</button>
+                </div>
+                <h2 id="portau-recommendation-title" className="mt-1 text-xl font-bold leading-tight text-white sm:text-2xl">{actionTitle(props.evaluation.action)}</h2>
+                <p className="mt-1 text-xs text-slate-300">{actionDetail(props.evaluation.action)}</p>
+            </div>
+            <div className="portau-win-chance" role="img" aria-label={"Estimated win chance " + percent + " percent"}>
+                <span className="text-2xl font-bold tabular-nums text-white">{percent}%</span>
+                <span className="text-[8px] font-bold uppercase tracking-[0.14em] text-cyan-100">win chance</span>
+            </div>
+            <button type="button" className="portau-apply-button sm:col-span-2" onClick={props.onApply}>
+                {props.evaluation.action.type === "trade" ? "Apply discard · −1 point" : props.evaluation.action.type === "tradeAll" ? "Trade all four · end turn" : "Apply this move"}
+            </button>
+            {props.evaluations.length > 1 ? (
+                <details className="portau-details sm:col-span-2">
+                    <summary>More options and estimate details</summary>
+                    <div className="mt-2 divide-y divide-white/10">
+                        {props.evaluations.slice(1, 5).map((evaluation) => (
+                            <div key={actionKey(evaluation.action)} className="flex items-center justify-between gap-3 py-1.5 text-xs">
+                                <span className="min-w-0 text-slate-200">{actionTitle(evaluation.action)} <span className="text-slate-400">· {actionDetail(evaluation.action)}</span></span>
+                                <span className="shrink-0 font-semibold tabular-nums text-white">{Math.round(evaluation.winProbability * 100)}%</span>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="mt-2 text-[10px] leading-4 text-slate-300">Based on {props.evaluation.samples} simulated continuations; the House strategy is approximated.</p>
+                </details>
+            ) : <details className="portau-details sm:col-span-2">
+                <summary>How the estimate works</summary>
+                <p className="mt-2 text-[10px] leading-4 text-slate-300">Based on {props.evaluation.samples} simulated continuations; the House strategy is approximated.</p>
+            </details>}
+        </section>
+    );
+}
+
+export default function PortauSolver() {
+    const [board, setBoard] = useState<Array<PortauBoardCell | null>>(() => Array(PORTAU_RANKS.length).fill(null));
+    const [youHand, setYouHand] = useState<HandSelection[]>(() => Array(PORTAU_HAND_SIZE).fill(""));
+    const [houseHand, setHouseHand] = useState<HandSelection[]>(() => Array(PORTAU_HAND_SIZE).fill(""));
+    const [youFreshCards, setYouFreshCards] = useState<boolean[]>(() => Array(PORTAU_HAND_SIZE).fill(false));
+    const [houseFreshCards, setHouseFreshCards] = useState<boolean[]>(() => Array(PORTAU_HAND_SIZE).fill(false));
+    const [youScore, setYouScore] = useState("0");
+    const [houseScore, setHouseScore] = useState("0");
+    const [tradesUsed, setTradesUsed] = useState<Record<PortauSide, string>>({ you: "0", house: "0" });
+    const [evaluations, setEvaluations] = useState<PortauActionEvaluation[] | null>(null);
+    const [showMovePanel, setShowMovePanel] = useState(true);
+    const [movePanelMessage, setMovePanelMessage] = useState("");
+    const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);
+    const [turnOwner, setTurnOwner] = useState<PortauSide>("you");
+    const [isAnalyzing, setIsAnalyzing] = useState(false);
+    const [isHouseThinking, setIsHouseThinking] = useState(false);
+    const [practiceMode, setPracticeMode] = useState(false);
+    const [difficulty, setDifficulty] = useState<PortauDifficulty>("balanced");
+    const [lastHouseAction, setLastHouseAction] = useState("");
+    const [matchComplete, setMatchComplete] = useState(false);
+    const [analyzeError, setAnalyzeError] = useState("");
+
+    const isYourTurn = turnOwner === "you";
+    const activeHand = turnOwner === "you" ? youHand : houseHand;
+    const activeFreshCards = turnOwner === "you" ? youFreshCards : houseFreshCards;
+    const activeTradesUsed = Number(tradesUsed[turnOwner]);
+    const activeScore = Number(turnOwner === "you" ? youScore : houseScore);
+    const selectedCard = selectedCardIndex === null ? null : activeHand[selectedCardIndex] || null;
+    const selectedIsFresh = selectedCardIndex === null ? false : activeFreshCards[selectedCardIndex] ?? false;
+    const deckAvailability = useMemo(() => getPortauDeckAvailability(board, youHand, houseHand), [board, youHand, houseHand]);
+
+    function solverInputFor(side: PortauSide): PortauSolverInput | null {
+        const hand = side === "you" ? youHand : houseHand;
+        const opponentHand = side === "you" ? houseHand : youHand;
+        if (hand.some((card) => !card) || opponentHand.some((card) => !card)) return null;
+        const fresh = side === "you" ? youFreshCards : houseFreshCards;
+        const sideScore = Number(side === "you" ? youScore : houseScore);
+        const opponentScore = Number(side === "you" ? houseScore : youScore);
+        return {
+            board: side === "you" ? board : swapBoardOwners(board),
+            youHand: hand as PortauCard[],
+            houseHand: opponentHand as PortauCard[],
+            youFreshCards: fresh,
+            youScore: sideScore,
+            houseScore: opponentScore,
+            tradesUsedThisTurn: Number(tradesUsed[side]),
+        };
+    }
+
+    const analysisInput = useMemo(() => solverInputFor(turnOwner), [
+        turnOwner, board, youHand, houseHand, youFreshCards, houseFreshCards, youScore, houseScore, tradesUsed,
+    ]);
+    const validationErrors = useMemo(() => {
+        const current = turnOwner === "you" ? youHand : houseHand;
+        const missing = current.filter((card) => !card).length;
+        if (missing === PORTAU_HAND_SIZE) return ["Enter the active hand's four cards to find a move."];
+        if (missing > 0) return ["Enter the replacement card in the active hand's empty slot."];
+        if (!analysisInput) return ["Both visible hands need four cards to find a move."];
+        if (matchComplete) return ["The board is full; the match has ended."];
+        return validatePortauInput(analysisInput);
+    }, [analysisInput, turnOwner, youHand, houseHand, matchComplete]);
+    const topEvaluation = evaluations?.[0] ?? null;
+    const isReady = validationErrors.length === 0 && !matchComplete;
+    const tradeCount = activeTradesUsed;
+    const canInteract = !matchComplete && !isHouseThinking && (!practiceMode || isYourTurn);
+    const hasDiscardableCard = activeScore > 0 && tradeCount < PORTAU_TRADES_PER_TURN &&
+        activeHand.some((card, index) => Boolean(card) && !activeFreshCards[index]);
+    const canTradeAll = !matchComplete && (!practiceMode || isYourTurn) && activeHand.every(Boolean) &&
+        !hasPlayableCard(board, activeHand) && board.some((cell) => !cell);
+
+    function clearAnalysis(message = "Position changed. Find a fresh move when ready.") {
+        setEvaluations(null);
+        setAnalyzeError("");
+        setMovePanelMessage(message);
+    }
+
+    function updateHandCard(side: PortauSide, index: number, card: HandSelection) {
+        setPracticeMode(false);
+        const current = side === "you" ? youHand : houseHand;
+        const setter = side === "you" ? setYouHand : setHouseHand;
+        setter((previous) => previous.map((value, cardIndex) => cardIndex === index ? card : value));
+        if (current[index]) {
+            const freshSetter = side === "you" ? setYouFreshCards : setHouseFreshCards;
+            freshSetter((previous) => previous.map((fresh, cardIndex) => cardIndex === index ? false : fresh));
+        }
+        setSelectedCardIndex((previous) => previous === index ? null : previous);
+        clearAnalysis();
+    }
+
+    function updateBoardSlot(slot: number, choice: SlotChoice) {
+        setPracticeMode(false);
+        setBoard((previous) => previous.map((cell, index) => index === slot ? choiceCell(choice) : cell));
+        clearAnalysis();
+    }
+
+    function handEditCounts(side: PortauSide, index: number): number[] {
+        const card = (side === "you" ? youHand : houseHand)[index];
+        const counts = [...deckAvailability.rawCounts];
+        if (card) counts[PORTAU_CARDS.indexOf(card)] += 1;
+        return counts.map((count) => Math.max(0, count));
+    }
+
+    function canChooseSlotChoice(slot: number, choice: SlotChoice): boolean {
+        if (choice === "open") return true;
+        const current = board[slot];
+        const next = choiceCell(choice);
+        if (!next) return true;
+        if (current && current.kind === next.kind) return true;
+        const counts = [...deckAvailability.rawCounts];
+        if (current) counts[current.kind === "joker" ? PORTAU_CARDS.length - 1 : slot] += 1;
+        const cardIndex = next.kind === "joker" ? PORTAU_CARDS.length - 1 : slot;
+        return counts[cardIndex] > 0;
+    }
+
+    function setHand(side: PortauSide, cards: HandSelection[]) {
+        if (side === "you") setYouHand(cards);
+        else setHouseHand(cards);
+    }
+
+    function setFresh(side: PortauSide, cards: boolean[]) {
+        if (side === "you") setYouFreshCards(cards);
+        else setHouseFreshCards(cards);
+    }
+
+    function setScore(side: PortauSide, score: string) {
+        if (side === "you") setYouScore(score);
+        else setHouseScore(score);
+    }
+
+    function drawForHands(nextBoard: Array<PortauBoardCell | null>, nextYou: HandSelection[], nextHouse: HandSelection[]): PortauCard | null {
+        return drawFromVisiblePool(nextBoard, nextYou, nextHouse);
+    }
+
+    function applyActionForSide(action: PortauAction, side: PortauSide, preferredHandIndex?: number) {
+        if (matchComplete) return;
+        const hand = [...(side === "you" ? youHand : houseHand)];
+        const nextYou = [...youHand];
+        const nextHouse = [...houseHand];
+        const nextBoard = [...board];
+        const fresh = [...(side === "you" ? youFreshCards : houseFreshCards)];
+        const nextTrades = { ...tradesUsed };
+        const handIndex = preferredHandIndex ?? hand.findIndex((card, index) =>
+            card === ("card" in action ? action.card : "") && (action.type !== "trade" || !fresh[index])
+        );
+
+        if (action.type === "trade") {
+            if (handIndex < 0 || hand[handIndex] !== action.card || fresh[handIndex] || Number(side === "you" ? youScore : houseScore) <= 0 ||
+                Number(tradesUsed[side]) >= PORTAU_TRADES_PER_TURN) return;
+            hand[handIndex] = "";
+            fresh[handIndex] = true;
+            if (side === "you") nextYou[handIndex] = "";
+            else nextHouse[handIndex] = "";
+            if (practiceMode) {
+                const drawn = drawForHands(nextBoard, nextYou, nextHouse);
+                if (drawn) hand[handIndex] = side === "you" ? (nextYou[handIndex] = drawn) : (nextHouse[handIndex] = drawn);
+            }
+            setHand(side, side === "you" ? nextYou : nextHouse);
+            setFresh(side, fresh);
+            setScore(side, String(Number(side === "you" ? youScore : houseScore) - 1));
+            nextTrades[side] = String(Number(tradesUsed[side]) + 1);
+            setTradesUsed(nextTrades);
+            setSelectedCardIndex(null);
+            if (side === "house") {
+                setLastHouseAction("House traded " + action.card + " · −1");
+                setIsHouseThinking(false);
+            }
+            clearAnalysis("Trade applied. Find another move when ready.");
+            return;
+        }
+
+        if (action.type === "tradeAll") {
+            if (!hand.every(Boolean) || hasPlayableCard(board, hand) || !board.some((cell) => !cell)) return;
+            hand.fill("");
+            fresh.fill(false);
+            if (side === "you") nextYou.splice(0, nextYou.length, ...hand);
+            else nextHouse.splice(0, nextHouse.length, ...hand);
+            if (practiceMode) {
+                for (let index = 0; index < PORTAU_HAND_SIZE; index += 1) {
+                    const drawn = drawForHands(nextBoard, nextYou, nextHouse);
+                    if (!drawn) break;
+                    if (side === "you") nextYou[index] = drawn;
+                    else nextHouse[index] = drawn;
+                    fresh[index] = true;
+                }
+            }
+            setHand(side, side === "you" ? nextYou : nextHouse);
+            setFresh(side, fresh);
+            setTradesUsed({ ...nextTrades, [side]: "0" });
+            setTurnOwner(side === "you" ? "house" : "you");
+            setFresh(side === "you" ? "house" : "you", Array(PORTAU_HAND_SIZE).fill(false));
+            setTradesUsed((previous) => ({ ...previous, [side === "you" ? "house" : "you"]: "0" }));
+            setSelectedCardIndex(null);
+            if (side === "house") {
+                setLastHouseAction("House traded all four cards");
+                setIsHouseThinking(false);
+            }
+            setMatchComplete(false);
+            clearAnalysis("Full hand trade applied. Find your next move when ready.");
+            return;
+        }
+
+        const card = hand[handIndex];
+        if (!card) return;
+        const legalMove = moveFromHand(board, card, action.slot);
+        if (!legalMove || legalMove.type !== action.type) return;
+
+        nextBoard[action.slot] = {
+            kind: action.type === "steal" ? "rank" : card === PORTAU_JOKER ? "joker" : "rank",
+            owner: side,
+        };
+        if (action.type === "steal") {
+            hand[handIndex] = PORTAU_JOKER;
+        } else {
+            hand[handIndex] = "";
+            if (side === "you") nextYou.splice(0, nextYou.length, ...hand);
+            else nextHouse.splice(0, nextHouse.length, ...hand);
+            setScore(side, String(Number(side === "you" ? youScore : houseScore) + legalMove.points));
+            if (practiceMode) {
+                const drawn = drawForHands(nextBoard, nextYou, nextHouse);
+                if (drawn) {
+                    hand[handIndex] = drawn;
+                    if (side === "you") nextYou[handIndex] = drawn;
+                    else nextHouse[handIndex] = drawn;
+                }
+            }
+        }
+        if (side === "you") nextYou.splice(0, nextYou.length, ...hand);
+        else nextHouse.splice(0, nextHouse.length, ...hand);
+        if (practiceMode && action.type !== "steal" && hand[handIndex]) fresh[handIndex] = true;
+        setBoard(nextBoard);
+        setHand(side, hand);
+        setFresh(side, fresh);
+        setTradesUsed((previous) => ({ ...previous, [side]: "0", [side === "you" ? "house" : "you"]: "0" }));
+        const nextSide: PortauSide = side === "you" ? "house" : "you";
+        setTurnOwner(nextSide);
+        setFresh(nextSide, Array(PORTAU_HAND_SIZE).fill(false));
+        setMatchComplete(nextBoard.every(Boolean));
+        setSelectedCardIndex(null);
+        if (side === "house") {
+            setLastHouseAction(action.type === "steal"
+                ? "House captured the Joker at " + PORTAU_RANKS[action.slot]
+                : "House played " + action.card + " on " + PORTAU_RANKS[action.slot] + " · +" + legalMove.points);
+            setIsHouseThinking(false);
+        }
+        clearAnalysis(side === "you" ? "Move applied. Find your next move when ready." : "House move recorded. Find your next move when ready.");
+    }
+
+    function playHandCardAt(index: number, slot: number) {
+        if (!canInteract) return;
+        const card = activeHand[index];
+        if (!card) return;
+        const move = moveFromHand(board, card, slot);
+        if (move) applyActionForSide(move, turnOwner, index);
+    }
+
+    function playCardOnDoubleClick(side: PortauSide, index: number) {
+        if (!canInteract || side !== turnOwner) return;
+        const card = (side === "you" ? youHand : houseHand)[index];
+        if (!card || card === PORTAU_JOKER) return;
+        const slot = PORTAU_RANKS.indexOf(card as (typeof PORTAU_RANKS)[number]);
+        const move = moveFromHand(board, card, slot);
+        if (move) applyActionForSide(move, side, index);
+    }
+
+    function handleCardDragStart(index: number, event: DragEvent<HTMLDivElement>) {
+        if (!canInteract || !activeHand[index]) {
+            event.preventDefault();
+            return;
+        }
+        event.dataTransfer.setData("text/plain", String(index));
+        event.dataTransfer.effectAllowed = "move";
+        setSelectedCardIndex(index);
+    }
+
+    function discardHandCard(index: number) {
+        const card = activeHand[index];
+        if (!card || activeFreshCards[index] || activeScore <= 0) return;
+        applyActionForSide({ type: "trade", card, points: -1 }, turnOwner, index);
+    }
+
+    function tradeAll() {
+        applyActionForSide({ type: "tradeAll", points: 0 }, turnOwner);
+    }
+
+    function toggleTurn() {
+        if (matchComplete) return;
+        const nextOwner: PortauSide = isYourTurn ? "house" : "you";
+        setPracticeMode(false);
+        setTurnOwner(nextOwner);
+        setSelectedCardIndex(null);
+        setFresh(nextOwner, Array(PORTAU_HAND_SIZE).fill(false));
+        setTradesUsed((previous) => ({ ...previous, [nextOwner]: "0" }));
+        clearAnalysis();
+    }
+
+    async function handleAnalyze() {
+        setAnalyzeError("");
+        setEvaluations(null);
+        setMovePanelMessage("Finding a move…");
+        if (!analysisInput || validationErrors.length > 0 || !canInteract) return;
+        setIsAnalyzing(true);
+        await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+        try {
+            const nextEvaluations = analyzePortauMoves(analysisInput);
+            setEvaluations(nextEvaluations);
+            setMovePanelMessage(nextEvaluations.length > 0 ? "" : "No move found.");
+        } catch (error) {
+            setAnalyzeError(error instanceof Error ? error.message : "Could not find a move.");
+            setMovePanelMessage("Could not find a move.");
+        } finally {
+            setIsAnalyzing(false);
+        }
+    }
+
+    function randomPracticeStart() {
+        const pool = PORTAU_CARDS.flatMap((card) => Array<PortauCard>(4).fill(card));
+        const pull = () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0] ?? null;
+        const opening = pull();
+        if (!opening) return;
+        const openingSlot = opening === PORTAU_JOKER ? Math.floor(Math.random() * PORTAU_RANKS.length) : PORTAU_RANKS.indexOf(opening as (typeof PORTAU_RANKS)[number]);
+        const nextBoard = Array<PortauBoardCell | null>(PORTAU_RANKS.length).fill(null);
+        nextBoard[openingSlot] = { kind: opening === PORTAU_JOKER ? "joker" : "rank", owner: "opening" };
+        const nextYou = Array.from({ length: PORTAU_HAND_SIZE }, () => pull() ?? "");
+        const nextHouse = Array.from({ length: PORTAU_HAND_SIZE }, () => pull() ?? "");
+        const firstSide: PortauSide = Math.random() < 0.5 ? "you" : "house";
+
+        setBoard(nextBoard);
+        setYouHand(nextYou);
+        setHouseHand(nextHouse);
+        setYouFreshCards(Array(PORTAU_HAND_SIZE).fill(false));
+        setHouseFreshCards(Array(PORTAU_HAND_SIZE).fill(false));
+        setYouScore("0");
+        setHouseScore("0");
+        setTradesUsed({ you: "0", house: "0" });
+        setTurnOwner(firstSide);
+        setPracticeMode(true);
+        setLastHouseAction("");
+        setMatchComplete(false);
+        setSelectedCardIndex(null);
+        setIsHouseThinking(firstSide === "house");
+        clearAnalysis("");
+    }
+
+    function handleClear() {
+        setPracticeMode(false);
+        setBoard(Array(PORTAU_RANKS.length).fill(null));
+        setYouHand(Array(PORTAU_HAND_SIZE).fill(""));
+        setHouseHand(Array(PORTAU_HAND_SIZE).fill(""));
+        setYouFreshCards(Array(PORTAU_HAND_SIZE).fill(false));
+        setHouseFreshCards(Array(PORTAU_HAND_SIZE).fill(false));
+        setYouScore("0");
+        setHouseScore("0");
+        setTradesUsed({ you: "0", house: "0" });
+        setSelectedCardIndex(null);
+        setTurnOwner("you");
+        setLastHouseAction("");
+        setMatchComplete(false);
+        setIsHouseThinking(false);
+        clearAnalysis("");
+    }
+
+    function legalMovesFor(side: PortauSide): PortauAction[] {
+        const hand = side === "you" ? youHand : houseHand;
+        const moves: PortauAction[] = [];
+        const seen = new Set<PortauCard>();
+        for (const card of hand) {
+            if (!card || seen.has(card)) continue;
+            seen.add(card);
+            for (let slot = 0; slot < PORTAU_RANKS.length; slot += 1) {
+                const move = moveFromHand(board, card, slot);
+                if (move) moves.push(move);
+            }
+        }
+        return moves;
+    }
+
+    function chooseHouseAction(): PortauAction | null {
+        const moves = legalMovesFor("house");
+        if (moves.length === 0) {
+            if (houseHand.every(Boolean) && board.some((cell) => !cell)) return { type: "tradeAll", points: 0 };
+            return null;
+        }
+        if (difficulty === "expert") {
+            const input = solverInputFor("house");
+            if (input) return analyzePortauMoves(input, 60)[0]?.action ?? moves[0];
+        }
+        if (difficulty === "easy") return moves[Math.floor(Math.random() * moves.length)];
+        const opponentHand = youHand.filter(Boolean) as PortauCard[];
+        const plays = moves.filter((move): move is Extract<PortauAction, { type: "play" | "steal" }> => move.type === "play" || move.type === "steal");
+        return [...plays].sort((left, right) => {
+            const leftBlocks = opponentHand.some((card) => card === PORTAU_JOKER || PORTAU_RANKS.indexOf(card as (typeof PORTAU_RANKS)[number]) === left.slot);
+            const rightBlocks = opponentHand.some((card) => card === PORTAU_JOKER || PORTAU_RANKS.indexOf(card as (typeof PORTAU_RANKS)[number]) === right.slot);
+            const leftValue = left.points + (left.type === "steal" ? 1.5 : 0) + (leftBlocks ? 0.15 : 0);
+            const rightValue = right.points + (right.type === "steal" ? 1.5 : 0) + (rightBlocks ? 0.15 : 0);
+            return rightValue - leftValue;
+        })[0];
+    }
+
+    useEffect(() => {
+        if (!practiceMode || turnOwner !== "house" || matchComplete) return;
+        setIsHouseThinking(true);
+        const timeout = window.setTimeout(() => {
+            try {
+                const action = chooseHouseAction();
+                if (!action) {
+                    setIsHouseThinking(false);
+                    setTurnOwner("you");
+                    setFresh("you", Array(PORTAU_HAND_SIZE).fill(false));
+                    return;
+                }
+                applyActionForSide(action, "house");
+            } catch (error) {
+                setAnalyzeError(error instanceof Error ? error.message : "The House could not choose a move.");
+                setIsHouseThinking(false);
+            }
+        }, 420);
+        return () => window.clearTimeout(timeout);
+    }, [
+        practiceMode, turnOwner, matchComplete, difficulty, board, houseHand, youHand,
+        houseFreshCards, youFreshCards, tradesUsed, youScore, houseScore,
+    ]);
+
+    useEffect(() => {
+        if (!showMovePanel) return;
+        if (matchComplete) {
+            setEvaluations(null);
+            setMovePanelMessage("Match complete.");
+            setIsAnalyzing(false);
+            return;
+        }
+        if (!isYourTurn) {
+            setEvaluations(null);
+            setMovePanelMessage(practiceMode ? "House is taking its turn." : "House turn. Record the House move to continue.");
+            setIsAnalyzing(false);
+            return;
+        }
+        if (!analysisInput || validationErrors.length > 0) {
+            setEvaluations(null);
+            setMovePanelMessage(validationErrors[0] ?? "Complete the board and both hands to find a move.");
+            setIsAnalyzing(false);
+            return;
+        }
+
+        setAnalyzeError("");
+        setIsAnalyzing(true);
+        setMovePanelMessage("Finding a move…");
+        const timeout = window.setTimeout(() => {
+            try {
+                const nextEvaluations = analyzePortauMoves(analysisInput);
+                setEvaluations(nextEvaluations);
+                setMovePanelMessage(nextEvaluations.length > 0 ? "" : "No move found.");
+            } catch (error) {
+                setEvaluations(null);
+                setAnalyzeError(error instanceof Error ? error.message : "Could not find a move.");
+                setMovePanelMessage("Could not find a move.");
+            } finally {
+                setIsAnalyzing(false);
+            }
+        }, 100);
+        return () => {
+            window.clearTimeout(timeout);
+            setIsAnalyzing(false);
+        };
+    }, [showMovePanel, matchComplete, isYourTurn, practiceMode, analysisInput, validationErrors]);
+
+    return (
+        <div className="portau-page space-y-2 pb-2">
+            <header className="portau-hero">
+                <button
+                    type="button"
+                    className={isYourTurn ? "portau-turn-toggle" : "portau-turn-toggle is-house"}
+                    aria-pressed={!isYourTurn}
+                    title={isYourTurn ? "Tap to switch to the House turn" : "Tap to switch to your turn"}
+                    disabled={matchComplete || practiceMode}
+                    onClick={toggleTurn}
+                >
+                    {matchComplete ? "MATCH DONE" : isYourTurn ? "YOUR TURN" : isHouseThinking ? "HOUSE…" : "HOUSE TURN"}
+                </button>
+                <div className="text-center">
+                    <div className="text-[10px] font-semibold tracking-[0.34em] text-cyan-300">✦ &nbsp; PORTAU &nbsp; ✦</div>
+                    <h1 className="mt-1 text-[10px] font-medium text-slate-300">
+                        {lastHouseAction || (practiceMode ? "Random practice" : isYourTurn ? "Find your best move" : "Record the House move")}
+                    </h1>
+                    <label className="portau-difficulty-control">
+                        <span>CPU</span>
+                        <select className="portau-difficulty-select" aria-label="House difficulty" value={difficulty} onChange={(event) => setDifficulty(event.target.value as PortauDifficulty)}>
+                            <option value="easy">Easy</option>
+                            <option value="balanced">Balanced</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </label>
+                </div>
+                <div className="portau-hero-actions">
+                    <button type="button" className="portau-random-button" onClick={randomPracticeStart}>Random</button>
+                    <button type="button" className="portau-reset" onClick={handleClear}>Reset</button>
+                </div>
+            </header>
+
+            <div className="portau-match space-y-2">
+                <SeatRow
+                    side="house"
+                    score={houseScore}
+                    onScoreChange={(value) => { setPracticeMode(false); setHouseScore(value); clearAnalysis(); }}
+                    cards={houseHand}
+                    availableCountsBySlot={houseHand.map((_, index) => handEditCounts("house", index))}
+                    freshCards={houseFreshCards}
+                    onCardChange={(index, card) => updateHandCard("house", index, card)}
+                    selectedCardIndex={!isYourTurn ? selectedCardIndex : null}
+                    canInteract={!practiceMode && !isYourTurn && !matchComplete}
+                    onSelectCard={(index) => {
+                        if (practiceMode || isYourTurn || !houseHand[index]) return;
+                        setSelectedCardIndex((previous) => previous === index ? null : index);
+                    }}
+                    onPlayCard={(index) => playCardOnDoubleClick("house", index)}
+                    onDragCard={handleCardDragStart}
+                    onDragEnd={() => setSelectedCardIndex(null)}
+                    onFreshChange={(index, fresh) => {
+                        setPracticeMode(false);
+                        setHouseFreshCards((previous) => previous.map((value, cardIndex) => cardIndex === index ? fresh : value));
+                        clearAnalysis();
+                    }}
+                />
+
+                <BoardTrack
+                    board={board}
+                    onSlotChange={updateBoardSlot}
+                    selectedCard={canInteract ? selectedCard : null}
+                    canInteract={canInteract}
+                    canChooseSlotChoice={canChooseSlotChoice}
+                    availability={deckAvailability}
+                    onSelectedPlay={(slot) => { if (selectedCardIndex !== null) playHandCardAt(selectedCardIndex, slot); }}
+                    onDropCard={playHandCardAt}
+                />
+
+                <SeatRow
+                    side="you"
+                    score={youScore}
+                    onScoreChange={(value) => { setPracticeMode(false); setYouScore(value); clearAnalysis(); }}
+                    cards={youHand}
+                    availableCountsBySlot={youHand.map((_, index) => handEditCounts("you", index))}
+                    freshCards={youFreshCards}
+                    onCardChange={(index, card) => updateHandCard("you", index, card)}
+                    selectedCardIndex={isYourTurn ? selectedCardIndex : null}
+                    canInteract={!matchComplete && isYourTurn}
+                    onSelectCard={(index) => {
+                        if (!isYourTurn || (practiceMode && isHouseThinking) || !youHand[index]) return;
+                        setSelectedCardIndex((previous) => previous === index ? null : index);
+                    }}
+                    onPlayCard={(index) => playCardOnDoubleClick("you", index)}
+                    onDragCard={handleCardDragStart}
+                    onDragEnd={() => setSelectedCardIndex(null)}
+                    onFreshChange={(index, fresh) => {
+                        setPracticeMode(false);
+                        setYouFreshCards((previous) => previous.map((value, cardIndex) => cardIndex === index ? fresh : value));
+                        clearAnalysis();
+                    }}
+                />
+
+                <div className="portau-turn-controls">
+                    <DiscardTarget
+                        selectedCard={selectedCard}
+                        selectedIsFresh={selectedIsFresh}
+                        hasDiscardableCard={hasDiscardableCard && canInteract}
+                        hasPlayableCard={hasPlayableCard(board, activeHand)}
+                        score={activeScore}
+                        tradesUsed={tradeCount}
+                        onDiscardSelected={() => { if (selectedCardIndex !== null) discardHandCard(selectedCardIndex); }}
+                        onDropCard={discardHandCard}
+                    />
+                    <label className="portau-trades-control">
+                        <span>Trades</span>
+                        <span className="flex items-center gap-1">
+                            <input
+                                className="portau-trades-input"
+                                type="number"
+                                min="0"
+                                max={PORTAU_TRADES_PER_TURN}
+                                step="1"
+                                value={tradesUsed[turnOwner]}
+                                aria-label="One-card trades already used this turn"
+                                disabled={practiceMode || matchComplete}
+                                onChange={(event) => { setTradesUsed((previous) => ({ ...previous, [turnOwner]: event.target.value })); clearAnalysis(); }}
+                            />
+                            <span>/4</span>
+                        </span>
+                    </label>
+                    <div className="portau-find-controls">
+                        <button
+                            type="button"
+                            onClick={() => void handleAnalyze()}
+                            disabled={!isReady || isAnalyzing || !canInteract}
+                            className="portau-find-button"
+                        >
+                            {isHouseThinking ? "House thinking…" : isAnalyzing ? "Finding…" : practiceMode && !isYourTurn ? "House plays" : topEvaluation ? "Refresh move" : "Find move"}
+                        </button>
+                        <button
+                            type="button"
+                            className="portau-panel-toggle"
+                            aria-label={showMovePanel ? "Hide Find Move panel" : "Show Find Move panel"}
+                            title={showMovePanel ? "Hide Find Move panel" : "Show Find Move panel"}
+                            onClick={() => setShowMovePanel((visible) => !visible)}
+                        >
+                            {showMovePanel ? "Hide" : "Show"}
+                        </button>
+                    </div>
+                    {canTradeAll ? (
+                        <button type="button" className="portau-full-trade-button" onClick={tradeAll}>
+                            Trade all four · free · end turn
+                        </button>
+                    ) : null}
+                </div>
+
+                {deckAvailability.overages.length > 0 ? (
+                    <p className="portau-deck-warning">
+                        Visible cards exceed the deck: {deckAvailability.overages.map(({ card, copies }) => card + " +" + copies).join(", ")}. Extra copies are ignored in unseen draws.
+                    </p>
+                ) : null}
+                {validationErrors.length > 0 && !matchComplete ? <p className="px-1 text-[11px] text-amber-200">{validationErrors[0]}</p> : null}
+                {analyzeError ? <p className="rounded-lg border border-rose-300/20 bg-rose-950/50 px-3 py-2 text-xs text-rose-100">{analyzeError}</p> : null}
+
+                {showMovePanel ? (
+                    topEvaluation ? (
+                        <Recommendation evaluation={topEvaluation} evaluations={evaluations ?? []} onApply={() => applyActionForSide(topEvaluation.action, turnOwner)} onHide={() => setShowMovePanel(false)} />
+                    ) : (
+                        <section className="portau-recommendation portau-recommendation-empty" aria-live="polite">
+                            <div className="flex items-start justify-between gap-3">
+                                <div>
+                                    <div className="text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-200">Find Move</div>
+                                    <h2 className="mt-1 text-sm font-semibold leading-tight text-white">{movePanelMessage || (isAnalyzing ? "Finding a move…" : "Recommendation ready")}</h2>
+                                    <p className="mt-1 text-[10px] text-slate-300">The recommendation updates automatically when the position changes on your turn.</p>
+                                </div>
+                                <button type="button" className="portau-hide-move-button" onClick={() => setShowMovePanel(false)}>Hide</button>
+                            </div>
+                        </section>
+                    )
+                ) : null}
+            </div>
+        </div>
+    );
+}

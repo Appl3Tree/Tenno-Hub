@@ -122,7 +122,7 @@ export default function Shell(props: { children: React.ReactNode }) {
     }
 
     const activeRoute = getRouteByKey(activePage);
-    const wideWorkspace = activeRoute.mode === "planning" || activeRoute.mode === "collection";
+    const wideWorkspace = activeRoute.mode === "planning" || activeRoute.mode === "collection" || activeRoute.mode === "mini_games";
     const singleScrollCatalogRoute = ["inventory", "mods", "arcanes"].includes(activeRoute.key);
 
     return (
