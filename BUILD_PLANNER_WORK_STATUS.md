@@ -2,7 +2,16 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (BigInt status-mask correction)
+## CURRENT CHECKPOINT — 2026-12-10 (five-attack exact DoT histories)
+
+- **Shared encounter correctness:** the bounded exact history now retains five simultaneous attacks, each branching into up to Slash, Toxin, and Electricity. The cap is 15 concurrent DoT cohorts and 256 encounter pool states; the 512-transition ceiling remains. Larger histories still use the existing fallback. No weapon-specific mechanics were added.
+- **Exact Health-cap oracle:** five attacks at 0.1-second intervals create 243 equally likely histories. Against 40 Health the exact result is **3230/81 status damage** and **10/81 Health remaining**. The former 12-cohort/128-state bound returned 3238/81 damage and 2/81 remaining.
+- **Current-source cross-class audits:** full one-mod scans found **0 improving moves across 1,159 Expected TTK neighbors** and **0 across 1,256 strict `[0,5s)` DPS neighbors** for Braton Prime, Cedo, Broken War, and Kuva Nukor. Seeded pair sampling found **0 improvements across 512 legal two-mod replacements per objective**. All baselines and samples fit within three Forma.
+- **Validation:** `targetDamage.test.ts` and `damageCalc.test.ts` pass **353/353**; the exact four-/twelve-/fifteen-cohort oracles pass **3/3**; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Still open:** exact status histories beyond five rapid attacks, broader joint status/pool/death correlations, objective-matched native Underframe comparisons, and controlled browser Worker latency. One-/two-mod results are bounded local-search evidence, not global optimality or Underframe superiority. Detailed weapon-specific mechanics remain paused.
+- Full results and four fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D44.
+
+## PRIOR CHECKPOINT — 2026-12-10 (BigInt status-mask correction)
 
 - **Shared encounter correctness:** periodic-status proc counts now use a `bigint` mask. Twelve active three-bit cohorts need 36 bits; Number bitwise operations truncate at 32 bits and merged high cohort fields into earlier fields.
 - **Exact Health-cap oracle:** four rapid attacks branch into one Slash, Toxin, or Electricity proc each. Across 81 histories, the correct capped result is **3160/81 status damage** and **80/81 Health remaining**; the prior Number-mask path returned **3153/81** damage. The regression is `keeps twelve concurrent three-type DoT cohorts separate above 32 packed bits`.

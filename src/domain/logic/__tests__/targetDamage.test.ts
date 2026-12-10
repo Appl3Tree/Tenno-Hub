@@ -2064,6 +2064,33 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBeCloseTo(80 / 81, 12);
     });
 
+    it("keeps fifteen concurrent three-type DoT cohorts exact across five attacks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 40,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1, toxin: 1, electricity: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 0.1,
+            maxAttacks: 5,
+            maxDurationSeconds: 10,
+            dotDamagePerAttackByType: { slash: 48, toxin: 24, electricity: 12 },
+            dotDamagePerApplicationByType: { slash: 24, toxin: 12, electricity: 6 },
+        });
+
+        // Five attacks retain all fifteen type slots. Capping each of the 243
+        // equally likely proc histories at 40 gives 3230/81 damage and 10/81
+        // Health remaining.
+        expect(result.attacks).toBe(5);
+        expect(result.statusDamageByPool.health).toBeCloseTo(3230 / 81, 12);
+        expect(result.remainingPools.health).toBeCloseTo(10 / 81, 12);
+    });
+
     it("reuses the bounded history slots for nonoverlapping DoT cohorts", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

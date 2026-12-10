@@ -1080,10 +1080,10 @@ export function simulateExpectedWeaponEncounter(
     let primaryKilledAt = killed ? 0 : null;
     let expectedKillTimeWeightedSum = 0;
     let poolStateDistributionExact = true;
-    const maxEncounterPoolStates = 128;
+    const maxEncounterPoolStates = 256;
     const maxPoolTransitionsPerEvent = 512;
     const maxTrackedDotStatusTypesPerEvent = 3;
-    const maxTrackedDotStatusCohorts = 12;
+    const maxTrackedDotStatusCohorts = 15;
     const baselineDotDamageMultiplierByType: Partial<Record<StatusDamageType, number>> = {};
     const baselineHitDamageOutcomes = input.hitDamageMultiplierOutcomes ?? (
         input.critChance !== undefined && input.critMultiplier !== undefined

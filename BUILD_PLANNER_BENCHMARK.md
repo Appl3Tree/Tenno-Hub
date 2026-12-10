@@ -1,3 +1,32 @@
+## D44-FIVE-ATTACK-EXACT-STATUS-HISTORIES-AND-AUDITS-20261210
+
+The exact encounter history now retains five overlapping attacks that can each branch into Slash, Toxin, or Electricity: 15 concurrent DoT cohorts and up to 243 status histories. The pool-state ceiling increased from 128 to 256 so these histories remain exact; the 512-transition ceiling and existing fallback for larger cases remain. The BigInt count mask from D43 is required to represent all 15 three-bit counts without Number bitwise truncation.
+
+### Exact five-attack Health-cap oracle
+
+Five attacks at 0, 0.1, 0.2, 0.3, and 0.4 seconds each choose one equally likely Slash, Toxin, or Electricity proc. Against 40 Health, enumerating all 243 histories caps at **3230/81 (39.876543) expected status damage** and leaves **10/81 Health**. With the prior 12-cohort/128-state bounds, production returned **3238/81 (39.975309)** damage and **2/81 Health**, demonstrating the histories were being collapsed before the intended exact boundary. Regression: `keeps fifteen concurrent three-type DoT cohorts exact across five attacks` in `targetDamage.test.ts`.
+
+### Four-class local optimizer audits
+
+All profiles use Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, MR30, and up to three Forma. All optimizer baselines and sampled builds were capacity-legal.
+
+| Objective | Profile | Optimizer score | Best one-mod neighbor | Legal one-mod neighbors | Best sampled two-mod replacement | Legal sampled pairs | Improving pairs |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Expected TTK | Braton Prime / Normal Attack | 3.912 s | 3.912 s | 216 | 7.203 s | 128 | 0 |
+| Expected TTK | Cedo / Normal Attack | 10.487 s | 10.487 s | 270 | 14.233 s | 128 | 0 |
+| Expected TTK | Broken War / Normal Attack | 24.053 s | 24.053 s | 268 | 32.076 s | 128 | 0 |
+| Expected TTK | Kuva Nukor / Normal Attack | 3.563 s | 3.563 s | 405 | 6.293 s | 128 | 0 |
+| Strict `[0,5s)` DPS | Braton Prime / Normal Attack | 215,702.28 | 200,772.69 | 215 | 98,281.86 | 128 | 0 |
+| Strict `[0,5s)` DPS | Cedo / Normal Attack | 248,932.33 | 246,337.82 | 284 | 225,030.56 | 128 | 0 |
+| Strict `[0,5s)` DPS | Broken War / Normal Attack | 30,247.15 | 29,540.27 | 345 | 21,479.80 | 128 | 0 |
+| Strict `[0,5s)` DPS | Kuva Nukor / Normal Attack | 600,000.00 | 600,000.00 | 412 | 437,544.72 | 128 | 0 |
+
+Full legal one-mod scans found **zero improvements across 1,159 Expected TTK neighbors** and **zero across 1,256 strict-window neighbors**. Seeded two-mod sampling found **zero improvements across 512 legal pairs per objective**. Pair samples used 128 legal replacements per profile; the fixed-window sampler examined 998 raw proposals and the TTK sampler 1,161. The Kuva Nukor fixed-window baseline is capped at 600,000 DPS for the configured target pools; its tiny floating-point neighbor delta is below the optimizer's improvement tolerance.
+
+Recorded local optimizer calls totaled **425.82s** for the Expected TTK one-mod scans, **352.18s** for their pair samples, **163.32s** for the fixed-window one-mod audits, and **113.57s** for fixed-window pair optimizers. Fixed-window exact pair scoring added **16.01s**. These are single-run local measurements, not controlled comparisons or browser Worker latency.
+
+This validates the five-attack exact boundary and finds no improving move in these bounded four-class neighborhoods for the sampled Corpus setup. It is not exhaustive multi-mod search, global optimality, objective-matched Underframe evidence, or live-game validation. Fixtures: `scripts/fixtures/tennohubFiveAttackStatusHistoryExpectedTtkAudit20261210.json`, `scripts/fixtures/tennohubFiveAttackStatusHistoryWindowAudit20261210.json`, `scripts/fixtures/tennohubFiveAttackStatusHistoryTtkPairSample20261210.json`, and `scripts/fixtures/tennohubFiveAttackStatusHistoryWindowPairSample20261210.json`.
+
 ## D43-BIGINT-STATUS-MASK-CORRECTNESS-AND-NEIGHBOR-AUDIT-20261210
 
 The bounded periodic-status encounter stored each proc count in a three-bit field. Twelve concurrently active cohorts require 36 bits, but JavaScript Number bitwise operators truncate to 32 bits and alias the last slots. The packed mask is now a `bigint`, preserving all twelve fields.
