@@ -1,0 +1,168 @@
+name: Refresh Warframe Data
+
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warframe-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-validate-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Record current main snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          base_sha="$(git rev-parse HEAD)"
+          remote_sha="$(git rev-parse origin/main)"
+          if [[ "$base_sha" != "$remote_sha" ]]; then
+            echo "::error::main moved during checkout; this run will stop without changing the remote."
+            exit 1
+          fi
+          echo "BASE_SHA=$base_sha" >> "$GITHUB_ENV"
+          echo "BACKUP_TAG=warframe-data-backup-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
+          echo "Starting from last known-good main $base_sha."
+
+      - name: Refresh upstream and generated data
+        run: npm run refresh:data
+
+      - name: Validate raw feed structure and known upstream defects
+        run: npm run validate:external-data:refresh
+
+      - name: Guard generated snapshot size changes
+        run: npm run validate:data-snapshot
+
+      - name: Validate acquisition and source references
+        run: npm run validate:sources
+
+      - name: Run focused data pipeline tests
+        run: npm run test:data-refresh
+
+      - name: Build application
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+
+      - name: Commit validated snapshot and preserve backup tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- \
+            external/warframe-drop-data/raw \
+            external/warframe-items/raw \
+            external/warframe-public-export-plus/raw \
+            src/data/_generated
+
+          if git diff --cached --quiet; then
+            echo "No upstream or generated data changed."
+            exit 0
+          fi
+
+          git -c core.whitespace=cr-at-eol diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Warframe data (automated)"
+
+          git fetch origin main
+          remote_sha="$(git rev-parse origin/main)"
+          if [[ "$remote_sha" != "$BASE_SHA" ]]; then
+            echo "::error::main moved during refresh; no data commit or backup tag will be pushed."
+            exit 1
+          fi
+
+          git tag -a "$BACKUP_TAG" "$BASE_SHA" \
+            -m "Last known-good Warframe data snapshot before refresh run ${GITHUB_RUN_ID}"
+          git push --atomic origin "refs/tags/$BACKUP_TAG" HEAD:refs/heads/main
+          echo "Published validated data commit $(git rev-parse HEAD) to main."
+          echo "Previous snapshot is retained at tag $BACKUP_TAG."
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy-pages:
+    needs: refresh-validate-build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Wait for Pages artifact indexes to settle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          consecutive_visible=0
+          for attempt in $(seq 1 15); do
+            artifact_count=$(gh api \
+              -H "Accept: application/vnd.github+json" \
+              "/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" \
+              --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length')
+
+            if [ "$artifact_count" -eq 1 ]; then
+              consecutive_visible=$((consecutive_visible + 1))
+              echo "GitHub lists one github-pages artifact ($consecutive_visible/3 consecutive checks)."
+              if [ "$consecutive_visible" -ge 3 ]; then
+                echo "Artifact metadata remained visible for 10 seconds."
+                exit 0
+              fi
+            elif [ "$artifact_count" -gt 1 ]; then
+              echo "::error::Expected one github-pages artifact, found $artifact_count."
+              exit 1
+            else
+              consecutive_visible=0
+              if [ "$attempt" -lt 15 ]; then
+                echo "Pages artifact metadata is not visible yet (attempt $attempt/15); retrying in 5 seconds."
+              else
+                echo "Pages artifact metadata is still not visible on the last attempt (15/15)."
+              fi
+            fi
+
+            if [ "$attempt" -lt 15 ]; then sleep 5; fi
+          done
+
+          echo "::error::github-pages artifact metadata did not remain stable for three checks within 70 seconds."
+          exit 1
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

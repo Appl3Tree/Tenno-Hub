@@ -260,7 +260,13 @@ export default function KomiSolver() {
                         <div className="komi-ranks" style={{ gridTemplateRows: `repeat(${position.size}, minmax(0, 1fr))` }} aria-hidden="true">
                             {Array.from({ length: position.size }, (_, row) => <span key={row}>{position.size - row}</span>)}
                         </div>
-                        <div className="komi-board" style={{ gridTemplateColumns: `repeat(${position.size}, minmax(0, 1fr))` }}>
+                                                <div
+                            className="komi-board"
+                            style={{
+                                gridTemplateColumns: `repeat(${position.size}, minmax(0, 1fr))`,
+                                gridTemplateRows: `repeat(${position.size}, minmax(0, 1fr))`,
+                            }}
+                        >
                             {Array.from({ length: position.size }, (_, displayRow) => {
                                 const rank = position.size - displayRow;
                                 return Array.from({ length: position.size }, (_, column) => {
