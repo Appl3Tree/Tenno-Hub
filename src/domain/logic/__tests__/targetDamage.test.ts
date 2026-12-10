@@ -234,6 +234,42 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("preserves critical and Slash histories across repeated attacks and Health capping", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 },
+            health: 50,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1 },
+            statusRollsPerAttack: 0.5,
+            dotDamagePerAttackByType: { slash: 30 },
+            dotDamagePerApplicationByType: { slash: 60 },
+            attackIntervalSeconds: 0.5,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+        });
+
+        // The two direct hits leave 30, 10, or 0 Health depending on their
+        // critical outcomes. Only histories surviving both hits can receive
+        // the first attack's Slash tick at t=1; its damage remains tied to
+        // that projectile's critical tier (5 or 15) and its 50% proc roll.
+        // Exact joint enumeration yields 37.5 direct damage, 2.5 capped Slash
+        // damage, and 10 expected Health remaining. Averaging hit/DoT outcomes
+        // before the per-history Health cap produces a different result.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.health).toBeCloseTo(37.5, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.5, 12);
+        expect(result.remainingPools.health).toBeCloseTo(10, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("keeps multishot critical seeds correlated with the projectile's Slash proc", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },

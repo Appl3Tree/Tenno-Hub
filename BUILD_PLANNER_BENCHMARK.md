@@ -1,3 +1,11 @@
+## D49-REPEATED-HIT-CRITICAL-DOT-JOINT-ORACLE-20261210
+
+Added an exact two-attack synthetic encounter oracle for the shared direct-hit/status transition. Each 10-damage Impact hit has a 50% chance to deal 3× critical damage; each attack has a 50% Slash proc chance. A Slash proc seeded by a critical hit keeps that projectile's critical tier for its tick. The attacks arrive at t=0 and t=0.5s, and the first Slash tick resolves at t=1s, after the second direct hit.
+
+Starting from 50 Health, exhaustive branching over the two critical outcomes and first-hit Slash outcome yields **37.5 expected direct damage**, **2.5 Health-capped Slash damage**, and **10 expected Health remaining**. Direct-hit histories that have already killed the target are removed before the tick; surviving histories preserve the first projectile's 5- or 15-damage Slash seed. Regression: `preserves critical and Slash histories across repeated attacks and Health capping` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+`targetDamage.test.ts` passes **150/150**; the test-project TypeScript check, focused ESLint, and CRLF-aware diff check pass. The type check also found five exhaustive optimizer assertions that passed a nullable TTK value into a numeric matcher; a shared assertion helper now checks finite and null outcomes explicitly. This closes one exact single-target Health-history oracle across repeated direct hits, crit-seeded DoT, Health capping, and death. It adds no weapon-specific mechanic and changes no production scoring code. It does not validate mixed Shield/Overguard histories, the larger status/pool/death joint space, optimizer quality, or Underframe parity.
+
 ## D48-POST-D47-CROSS-CLASS-EXPECTED-TTK-REPLAY-20261210
 
 Re-ran `scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts` after the D47 seven-attack status-history change. The four captured Underframe lists, fresh optimizer candidates, and objective/target setup match the prior D46 replay.

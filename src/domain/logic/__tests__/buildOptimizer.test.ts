@@ -15,6 +15,15 @@ import { avgHitDamageMultiplier, calculateBuild, type ConditionalState } from ".
 import * as damageCalcModule from "../damageCalc";
 import { gasCloudOuterAnnulusCoverage, quantizeBaseCriticalDamageMultiplier } from "../damageRuleset";
 
+function expectTtkCloseTo(actual: number | null, expected: number | null, message: string): void {
+    if (actual === null || expected === null) {
+        expect(actual, message).toBe(expected);
+        return;
+    }
+
+    expect(actual, message).toBeCloseTo(expected, 8);
+}
+
 function makeWeapon(overrides: Partial<WeaponEntry> = {}): WeaponEntry {
     return {
         uniqueName: "/Test/Weapon",
@@ -10733,8 +10742,11 @@ describe("build optimizer scoring", () => {
             }
             expect(optimizedRank, `${scenario.weaponName} seed ${scenarioIndex} exact ranked three-slot TTK`)
                 .toBeCloseTo(bestRank, 8);
-            expect(optimizedScore.timeToKillSeconds, `${scenario.weaponName} seed ${scenarioIndex} TTK`)
-                .toBeCloseTo(exhaustiveBest.timeToKillSeconds, 8);
+            expectTtkCloseTo(
+                optimizedScore.timeToKillSeconds,
+                exhaustiveBest.timeToKillSeconds,
+                `${scenario.weaponName} seed ${scenarioIndex} TTK`,
+            );
             expect(optimizedScore.damagePerSecond, `${scenario.weaponName} seed ${scenarioIndex} DPS`)
                 .toBeCloseTo(exhaustiveBest.damagePerSecond, 8);
         }
@@ -10936,8 +10948,11 @@ describe("build optimizer scoring", () => {
             }
             expect(optimizedRank, `${scenario.weaponName} seed ${scenarioIndex} exact ranked three-slot TTK`)
                 .toBeCloseTo(bestRank, 8);
-            expect(optimizedScore.timeToKillSeconds, `${scenario.weaponName} seed ${scenarioIndex} TTK`)
-                .toBeCloseTo(exhaustiveBest.timeToKillSeconds, 8);
+            expectTtkCloseTo(
+                optimizedScore.timeToKillSeconds,
+                exhaustiveBest.timeToKillSeconds,
+                `${scenario.weaponName} seed ${scenarioIndex} TTK`,
+            );
             expect(optimizedScore.damagePerSecond, `${scenario.weaponName} seed ${scenarioIndex} DPS`)
                 .toBeCloseTo(exhaustiveBest.damagePerSecond, 8);
         }
@@ -12334,8 +12349,7 @@ describe("build optimizer scoring", () => {
             }
             expect(optimizedRank, scenario.weaponName + " exact ranked four-slot TTK")
                 .toBeCloseTo(bestRank, 8);
-            expect(optimizedScore.timeToKillSeconds, scenario.weaponName + " TTK")
-                .toBeCloseTo(exhaustiveBest.timeToKillSeconds, 8);
+            expectTtkCloseTo(optimizedScore.timeToKillSeconds, exhaustiveBest.timeToKillSeconds, scenario.weaponName + " TTK");
             expect(optimizedScore.damagePerSecond, scenario.weaponName + " TTK DPS")
                 .toBeCloseTo(exhaustiveBest.damagePerSecond, 8);
 
@@ -12575,8 +12589,7 @@ describe("build optimizer scoring", () => {
             }
             expect(optimizedRank, scenario.weaponName + " exact ranked four-slot TTK")
                 .toBeCloseTo(bestRank, 8);
-            expect(optimizedScore.timeToKillSeconds, scenario.weaponName + " TTK")
-                .toBeCloseTo(exhaustiveBest.timeToKillSeconds, 8);
+            expectTtkCloseTo(optimizedScore.timeToKillSeconds, exhaustiveBest.timeToKillSeconds, scenario.weaponName + " TTK");
             expect(optimizedScore.damagePerSecond, scenario.weaponName + " TTK DPS")
                 .toBeCloseTo(exhaustiveBest.damagePerSecond, 8);
 
@@ -12849,8 +12862,7 @@ describe("build optimizer scoring", () => {
             }
             expect(optimizedRank, scenario.weaponName + ` exact ranked ${slotCount}-slot TTK`)
                 .toBeCloseTo(bestRank, 8);
-            expect(optimizedScore.timeToKillSeconds, scenario.weaponName + " TTK")
-                .toBeCloseTo(exhaustiveBest.timeToKillSeconds, 8);
+            expectTtkCloseTo(optimizedScore.timeToKillSeconds, exhaustiveBest.timeToKillSeconds, scenario.weaponName + " TTK");
             expect(optimizedScore.damagePerSecond, scenario.weaponName + " TTK DPS")
                 .toBeCloseTo(exhaustiveBest.damagePerSecond, 8);
 

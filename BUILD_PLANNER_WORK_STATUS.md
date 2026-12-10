@@ -2,7 +2,13 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (post-D47 cross-class replay)
+## CURRENT CHECKPOINT — 2026-12-10 (repeated-hit critical/DoT exact oracle)
+
+- **Shared encounter oracle:** added a two-attack exact regression that keeps each projectile's critical tier correlated with its Slash proc, then applies the first tick only to histories that survived direct damage. Against 50 Health, the oracle expects **37.5 direct damage**, **2.5 capped Slash damage**, and **10 Health remaining** across the exact branches.
+- **Validation:** `targetDamage.test.ts` passes **150/150**; `npx tsc --noEmit -p tsconfig.test.json`, focused ESLint for the changed tests, and CRLF-aware diff check pass. The test type check also exposed five older exhaustive TTK assertions that assumed a numeric result; they now compare finite/null TTK outcomes explicitly. No production scoring behavior changed.
+- **Still open:** broaden this joint oracle across defense pools and status histories; objective-matched native Underframe comparisons, controlled browser Worker latency, and the full repository suite also remain open. Detailed weapon-specific mechanics remain paused.
+
+## PRIOR CHECKPOINT — 2026-12-10 (post-D47 cross-class replay)
 
 - **Replay:** reran the four-profile current-source finite Expected TTK optimizer comparison after the seven-attack status-history change. All four captured Underframe scores, Tenno-Hub candidate scores, and candidate mod lists exactly match the pre-D47 fixture; all candidates remain legal within three Forma.
 - **Results:** Lex Prime **1.923 → 1.803s**; Braton Prime **43 → 30s**; Gram Prime **46.204 → 27s**; Acceltra Prime **6.1 → 3.9s**. This confirms no changed build choice in these four profiles; it does not establish native score parity or global optimizer quality.
