@@ -234,6 +234,69 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps multishot critical seeds correlated with the projectile's Slash proc", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 20,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { slash: 1 },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // A crit on either projectile makes the two-hit event lethal, so only
+        // the 25% double-normal history reaches the Slash tick. In that history
+        // both eligible projectile seeds are half the average crit seed. Each
+        // proc's first tick is therefore 2 (not 4), for 0.5 expected damage.
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.5, 8);
+        // Remaining pools are probability-weighted across dead and live histories:
+        // 25% retain 10 Health before the tick, then lose 0.5 expected Health.
+        expect(result.remainingPools.health).toBeCloseTo(2, 8);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("retains which multishot critical seed produced each bounded Slash proc", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 25,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { slash: 1 },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // With one critical and one normal direct hit, only 5 Health remains.
+        // A Slash proc from the critical projectile deals 6 at the first tick;
+        // one from the normal projectile deals 2. Capping each proc history
+        // gives 2.0 expected status damage across all direct-hit outcomes.
+        expect(result.statusDamageByPool.health).toBeCloseTo(2, 8);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("uses the Wiki Auto-Spool rate ramp for finite target timing", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },

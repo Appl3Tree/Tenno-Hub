@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-10
 
+## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (bounded multishot crit/DoT histories)
+
+- **Shared math correction:** supported integer multishot attacks now retain each projectile's conditional critical seed alongside bounded direct-hit pool histories. When a static per-projectile status distribution is also exactly branchable, each Slash/Electricity/etc. proc inherits the seed from the projectile that applied it. The implementation is weapon-independent. Fractional multishot, dynamic/forced status rules, unstable Magnetic eligibility, unsupported DoT inputs, collapsed pool histories, and state expansions over the existing cap keep the expected-value fallback.
+- **Exact oracles:** the existing single-projectile Slash oracle still passes. A two-projectile oracle scores **0.5 expected first-tick Slash damage** when only the double-normal direct-hit history survives. A second oracle keeps the normal and critical proc sources distinct under a 5-Health cap and scores **2.0 expected Slash damage**; averaging the two seeds first overstates it. `targetDamage.test.ts` passes **138/138**.
+- **Bounded cross-class audit (seed 20261217):** before the final conservative bookkeeping gate, 32 legal four-mod replacements per profile found no improving sample in 12 profiles for either strict `[0,5s)` DPS (**384 legal samples**) or Expected TTK (**384 legal samples**). The gate skips per-projectile seed retention when the existing exact joint status path cannot consume it; it does not widen exact score coverage. Treat these as bounded same-model score audits, not global-optimality or Underframe-superiority evidence. Fixtures: `tennohubFixedWindowProjectileDotCritFourSwapSample20261217.json` and `tennohubExpectedTtkProjectileDotCritFourSwapSample20261217.json`.
+- **Runtime observation:** the fixed-window sample's optimizer runs averaged 22.34s (32.07s maximum); the TTK sample averaged 78.64s and peaked at 480.49s on Soma Prime. A post-gate single-profile Soma check returned the same 5.9647s TTK in 480.56s. These are uncontrolled local Node measurements, not Worker timings or a speedup claim; the slow TTK path remains open for later profiling.
+- **Validation:** final source passes `targetDamage.test.ts` **138/138**, `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the production build (998 modules). The full repository suite was not rerun for this narrow change. No visual component changed.
+- **Still open:** broader final-source objective audits, controlled Worker latency, and objective-matched native Underframe comparisons. Detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (browser optimizer latency baseline)
 
 - **Port-80 local source:** the user’s page is served by npm run dev in C:\Users\forrest\Repos\Tenno-Hub. Its `damageCalc.ts`, `targetDamage.ts`, and `targetDamage.test.ts` SHA-256 hashes match this worktree.

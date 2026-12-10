@@ -7323,4 +7323,31 @@ npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261215 --samples=256 --sw
 npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261215 --samples=256 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowDpsFractionalProjectileJointHistoriesMixedDefenseFourSwapSample20261215.json
 ```
 
+## D30-SHARED-MULTISHOT-DOT-CRIT-HISTORIES-20261217 — source-correlated periodic proc seeds
+
+The shared finite-encounter scorer now carries the conditional critical seed for each projectile through the direct-hit damage and pool branches. For supported static integer-multishot status rolls, the bounded status event records which projectile applied each periodic proc, then uses that projectile's normalized seed for the proc's tick history. This preserves the association among critical tier, direct pool damage, proc source, and capped target health. The scorer only enables this bookkeeping when the existing joint status path can consume it: at most 12 integer projectiles, no more than one ordinary status roll per projectile, at most two tracked DoT cohorts, stable status weights/pool eligibility, explicit per-application damage, and no forced or override applications. Fractional attacks, dynamic/unsupported status shapes, and expansions over the existing 16-state bound retain their prior expected-value fallback. No weapon-specific rule was added.
+
+Two exact synthetic oracles cover the multishot path. With two projectiles, 50% critical chance, 3× critical damage, and a 50% Slash chance per projectile, a 20-Health target is killed by any critical projectile; only the 25% double-normal branch reaches the first Slash tick. The expected tick contribution is **0.5 Health** after applying the two normal-hit seeds at half the average critical seed. A second 25-Health case retains normal and critical one-projectile proc sources under a 5-Health cap: their first ticks are 2 and 6, respectively, producing **2.0 expected Slash damage** across direct-hit and proc histories. These distinguish per-projectile seed histories from pre-averaging.
+
+Seed `20261217` sampled 32 exact legal four-mod replacements in each of the 12 cross-class Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic profiles. This optimizer quality audit ran before the final conservative bookkeeping gate; that gate only skips seed retention when the status transition cannot consume the per-projectile history. Both objectives found zero improving samples:
+
+| Objective | Improving samples | Legal sampled builds | Raw proposals examined | Optimizer time |
+| --- | ---: | ---: | ---: | ---: |
+| Strict `[0,5s)` DPS | 0 | 384 | 1,067 | 268.05s total; 22.34s mean; 32.07s maximum/profile |
+| Expected TTK | 0 | 384 | 1,236 | 943.66s total; 78.64s mean; 480.49s maximum/profile |
+
+The Expected TTK maximum was Soma Prime / Fully Spooled. A post-gate one-profile rerun returned the same 5.9647s TTK and took 480.56s, so no optimizer speedup is claimed; this remains a profiling target. These sparse samples are same-model build-choice signals, not exhaustive optimization, native parity, or Underframe superiority. The final target-damage test suite passes **138/138**; TypeScript, focused ESLint, whitespace checking, and the 998-module production build pass. The full repository suite was not rerun for this narrow patch.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkProjectileDotCritFourSwapSample20261217.json`
+- `scripts/fixtures/tennohubFixedWindowProjectileDotCritFourSwapSample20261217.json`
+
+Reproduce the cross-class samples with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261217 --samples=32 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkProjectileDotCritFourSwapSample20261217.json
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261217 --samples=32 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowProjectileDotCritFourSwapSample20261217.json
+```
+
 ## D21-PORT-80-AFENTIS-SOURCE-ALIGNMENT-20261209 — unlocked polarity order correction

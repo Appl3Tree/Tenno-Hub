@@ -103,8 +103,8 @@ export interface DirectTargetDamageInput {
     precomputedAttackDamageMultiplierOutcomes?: readonly AttackDamageMultiplierOutcome[] | null;
     /** Keep the shared fractional-multishot branch label for bounded status histories. */
     trackFractionalProjectilePresence?: boolean;
-    /** Retain a single projectile's critical tier for its own bounded DoT proc history. */
-    trackSingleProjectileDotCritStatus?: boolean;
+    /** Retain bounded projectile critical histories for their DoT proc outcomes when supported. */
+    trackProjectileDotCritStatus?: boolean;
 }
 
 export interface DirectPoolDamageOutcome {
@@ -115,6 +115,8 @@ export interface DirectPoolDamageOutcome {
     fractionalProjectilePresence?: boolean;
     /** Conditional DoT seed multipliers when this was a single-projectile hit. */
     dotDamageMultiplierByType?: Partial<Record<StatusDamageType, number>>;
+    /** Per-projectile DoT seeds for bounded multi-projectile proc histories. */
+    projectileDotDamageMultipliersByType?: readonly Partial<Record<StatusDamageType, number>>[];
 }
 
 export interface DirectTargetDamageResult {
@@ -136,9 +138,20 @@ interface AttackDamageMultiplierOutcome {
     fractionalProjectilePresence?: boolean;
     /** Retained only for one-projectile attacks so its proc inherits that hit's seed. */
     dotDamageMultiplierByType?: Partial<Record<StatusDamageType, number>>;
+    /** Per-projectile DoT seeds retained only for bounded encounter histories. */
+    projectileDotDamageMultipliersByType?: readonly Partial<Record<StatusDamageType, number>>[];
 }
 
 const MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES = 64;
+
+const projectileDotSeedRowKey = (row: Partial<Record<StatusDamageType, number>>) => Object.entries(row)
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([type, value]) => `${type}:${finiteNonNegative(value).toPrecision(11)}`)
+    .join(",");
+
+const canonicalizeProjectileDotSeeds = (
+    rows: readonly Partial<Record<StatusDamageType, number>>[],
+) => [...rows].sort((left, right) => projectileDotSeedRowKey(left).localeCompare(projectileDotSeedRowKey(right)));
 
 function mergeAttackDamageMultiplierOutcomes(
     outcomes: readonly AttackDamageMultiplierOutcome[],
@@ -155,7 +168,10 @@ function mergeAttackDamageMultiplierOutcomes(
             .sort(([left], [right]) => left.localeCompare(right))
             .map(([type, value]) => `${type}:${finiteNonNegative(value).toPrecision(11)}`)
             .join(",");
-        const key = `${multiplier.toPrecision(11)}|${presenceKey}|${dotDamageKey}`;
+        const projectileDotDamageKey = (outcome.projectileDotDamageMultipliersByType ?? [])
+            .map(projectileDotSeedRowKey)
+            .join(";");
+        const key = `${multiplier.toPrecision(11)}|${presenceKey}|${dotDamageKey}|${projectileDotDamageKey}`;
         const current = merged.get(key);
         if (current) current.probability += outcome.probability;
         else merged.set(key, {
@@ -166,6 +182,9 @@ function mergeAttackDamageMultiplierOutcomes(
                 : { fractionalProjectilePresence: outcome.fractionalProjectilePresence }),
             ...(outcome.dotDamageMultiplierByType
                 ? { dotDamageMultiplierByType: { ...outcome.dotDamageMultiplierByType } }
+                : {}),
+            ...(outcome.projectileDotDamageMultipliersByType
+                ? { projectileDotDamageMultipliersByType: outcome.projectileDotDamageMultipliersByType.map((row) => ({ ...row })) }
                 : {}),
         });
         if (merged.size > maxOutcomes) return null;
@@ -183,6 +202,7 @@ function getAttackDamageMultiplierOutcomes(
     projectileOutcomes: readonly HitDamageMultiplierOutcome[],
     maxOutcomes = 4096,
     trackFractionalProjectilePresence = false,
+    trackProjectileDotCritStatus = false,
 ): AttackDamageMultiplierOutcome[] | null {
     const projectileCount = finiteNonNegative(expectedProjectiles);
     if (projectileCount > 12 || projectileOutcomes.length === 0 || projectileOutcomes.length > 128) return null;
@@ -196,6 +216,9 @@ function getAttackDamageMultiplierOutcomes(
             ...(projectile.dotDamageMultiplierByType
                 ? { dotDamageMultiplierByType: projectile.dotDamageMultiplierByType }
                 : {}),
+            ...(trackProjectileDotCritStatus && projectile.dotDamageMultiplierByType
+                ? { projectileDotDamageMultipliersByType: [{ ...projectile.dotDamageMultiplierByType }] }
+                : {}),
         })), maxOutcomes);
     }
     let outcomes: AttackDamageMultiplierOutcome[] = [{ multiplier: 0, probability: 1 }];
@@ -207,6 +230,14 @@ function getAttackDamageMultiplierOutcomes(
         current.flatMap((state) => projectileOutcomes.map((projectile) => ({
             multiplier: state.multiplier + projectile.multiplier * scale,
             probability: state.probability * projectile.probability,
+            ...(trackProjectileDotCritStatus && projectile.dotDamageMultiplierByType
+                ? {
+                    projectileDotDamageMultipliersByType: canonicalizeProjectileDotSeeds([
+                        ...(state.projectileDotDamageMultipliersByType ?? []),
+                        projectile.dotDamageMultiplierByType,
+                    ]),
+                }
+                : {}),
         }))),
         maxOutcomes,
     );
@@ -226,11 +257,17 @@ function getAttackDamageMultiplierOutcomes(
             multiplier: outcome.multiplier,
             probability: outcome.probability * (1 - fractionalProjectile),
             ...(trackFractionalProjectilePresence ? { fractionalProjectilePresence: false } : {}),
+            ...(outcome.projectileDotDamageMultipliersByType
+                ? { projectileDotDamageMultipliersByType: outcome.projectileDotDamageMultipliersByType }
+                : {}),
         })),
         ...withFractionalProjectile.map((outcome) => ({
             multiplier: outcome.multiplier,
             probability: outcome.probability * fractionalProjectile,
             ...(trackFractionalProjectilePresence ? { fractionalProjectilePresence: true } : {}),
+            ...(outcome.projectileDotDamageMultipliersByType
+                ? { projectileDotDamageMultipliersByType: outcome.projectileDotDamageMultipliersByType }
+                : {}),
         })),
     ], maxOutcomes);
     return fractionalOutcomes;
@@ -358,6 +395,7 @@ export function calculateDirectDamageToInitialPools(
                 hitDamageMultiplierOutcomes,
                 shouldEnumeratePoolOutcomes ? MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES : 4096,
                 input.trackFractionalProjectilePresence === true,
+                input.trackProjectileDotCritStatus === true,
             )
             : null;
     const damageByPool = zeroPools();
@@ -418,6 +456,9 @@ export function calculateDirectDamageToInitialPools(
                         : { fractionalProjectilePresence: outcome.fractionalProjectilePresence }),
                     ...(outcome.dotDamageMultiplierByType
                         ? { dotDamageMultiplierByType: outcome.dotDamageMultiplierByType }
+                        : {}),
+                    ...(outcome.projectileDotDamageMultipliersByType
+                        ? { projectileDotDamageMultipliersByType: outcome.projectileDotDamageMultipliersByType }
                         : {}),
                 };
             })
@@ -702,6 +743,8 @@ interface StatusProcCountOutcome {
 interface StatusProcCountVectorOutcome {
     counts: Partial<Record<StatusDamageType, number>>;
     probability: number;
+    /** One tracked status outcome per projectile, when static rolls can be coupled exactly. */
+    countsByProjectile?: readonly Partial<Record<StatusDamageType, number>>[];
 }
 
 interface StatusProcCountSlot {
@@ -712,6 +755,7 @@ interface StatusProcCountSlot {
 interface JointStatusProcCountDistribution {
     types: readonly StatusDamageType[];
     outcomes: readonly StatusProcCountVectorOutcome[];
+    projectileOutcomes?: readonly StatusProcCountVectorOutcome[];
 }
 
 interface FractionalProjectileJointStatusProcCountDistribution {
@@ -735,6 +779,8 @@ interface EncounterPoolState {
     activeDotStatusDamageMultipliers: [number, number];
     /** Current attack's single-projectile proc seed, consumed by status branching. */
     pendingDotDamageMultipliersByType?: Partial<Record<StatusDamageType, number>>;
+    /** Current attack's per-projectile proc seeds, consumed by exact status branching. */
+    pendingDotDamageMultipliersByProjectileByType?: readonly Partial<Record<StatusDamageType, number>>[];
     /** Whether the current attack's fractional final projectile was present. */
     fractionalProjectilePresence?: boolean;
 }
@@ -1094,6 +1140,9 @@ export function simulateExpectedWeaponEncounter(
             .sort(([left], [right]) => left.localeCompare(right))
             .map(([type, multiplier]) => `${type}:${finiteNonNegative(multiplier).toPrecision(11)}`)
             .join(","),
+        (state.pendingDotDamageMultipliersByProjectileByType ?? [])
+            .map(projectileDotSeedRowKey)
+            .join(";"),
         state.fractionalProjectilePresence === undefined
             ? "untracked"
             : state.fractionalProjectilePresence ? "present" : "absent",
@@ -1192,6 +1241,7 @@ export function simulateExpectedWeaponEncounter(
         outcomes: readonly StatusProcCountVectorOutcome[],
         types: readonly StatusDamageType[],
         fractionalProjectileOutcomes?: FractionalProjectileJointStatusProcCountDistribution,
+        projectileOutcomes?: readonly StatusProcCountVectorOutcome[],
     ): Partial<Record<StatusDamageType, StatusProcCountSlot>> | undefined => {
         const uniqueTypes = [...new Set(types)];
         const normalizeOutcomes = (source: readonly StatusProcCountVectorOutcome[]) => {
@@ -1211,10 +1261,22 @@ export function simulateExpectedWeaponEncounter(
         const hasPendingProjectilePresence = encounterPoolStates.some(
             (state) => state.fractionalProjectilePresence !== undefined,
         );
+        const canTrackProjectileDotSeeds = !fractionalProjectileOutcomes &&
+            projectileOutcomes !== undefined &&
+            encounterPoolStates.every((state) => {
+                const projectileSeeds = state.pendingDotDamageMultipliersByProjectileByType;
+                return projectileSeeds !== undefined &&
+                    projectileSeeds.length === projectileOutcomes[0]?.countsByProjectile?.length &&
+                    uniqueTypes.every((type) => projectileSeeds.every((row) => row[type] !== undefined));
+            });
+        const projectileDistribution = canTrackProjectileDotSeeds
+            ? normalizeOutcomes(projectileOutcomes!)
+            : undefined;
         const allDistributions = [
             baseDistribution,
             ...(withoutExtraProjectileDistribution ? [withoutExtraProjectileDistribution] : []),
             ...(withExtraProjectileDistribution ? [withExtraProjectileDistribution] : []),
+            ...(projectileDistribution ? [projectileDistribution] : []),
         ];
         // Keep at most two status-count slots attached to the bounded pool
         // histories. A vector outcome preserves mutually exclusive status types
@@ -1235,10 +1297,13 @@ export function simulateExpectedWeaponEncounter(
             (fractionalProjectileOutcomes && encounterPoolStates.some(
                 (state) => state.fractionalProjectilePresence === undefined,
             )) ||
+            (projectileDistribution && projectileDistribution.totalProbability <= 0) ||
             encounterPoolStates.length === 0
         ) return undefined;
         const maximumOutcomeCount = Math.max(...allDistributions.map((distribution) => distribution.outcomes.length));
-        if (encounterPoolStates.length * maximumOutcomeCount > maxEncounterPoolStates) return undefined;
+        if (!projectileDistribution && encounterPoolStates.length * maximumOutcomeCount > maxEncounterPoolStates) {
+            return undefined;
+        }
 
         const slotsByType = Object.fromEntries(uniqueTypes.map((type, index) => {
             const shift = (trackedDotStatusCohorts + index) * 2;
@@ -1246,11 +1311,11 @@ export function simulateExpectedWeaponEncounter(
         })) as Partial<Record<StatusDamageType, StatusProcCountSlot>>;
         const nextStates: EncounterPoolState[] = [];
         for (const state of encounterPoolStates) {
-            const selectedDistribution = state.fractionalProjectilePresence === true
+            const selectedDistribution = projectileDistribution ?? (state.fractionalProjectilePresence === true
                 ? withExtraProjectileDistribution ?? baseDistribution
                 : state.fractionalProjectilePresence === false
                     ? withoutExtraProjectileDistribution ?? baseDistribution
-                    : baseDistribution;
+                    : baseDistribution);
             for (const outcome of selectedDistribution.outcomes) {
                 const probability = outcome.probability / selectedDistribution.totalProbability;
                 let activeDotStatusMask = state.activeDotStatusMask;
@@ -1267,6 +1332,17 @@ export function simulateExpectedWeaponEncounter(
                     const pendingMultiplier = pendingDotDamageMultipliersByType[type];
                     if (slotIndex < activeDotStatusDamageMultipliers.length && pendingMultiplier !== undefined) {
                         activeDotStatusDamageMultipliers[slotIndex] = finiteNonNegative(pendingMultiplier);
+                    } else if (slotIndex < activeDotStatusDamageMultipliers.length && projectileDistribution) {
+                        const projectileSeeds = state.pendingDotDamageMultipliersByProjectileByType ?? [];
+                        const projectileProcCounts = outcome.countsByProjectile ?? [];
+                        const procCount = outcome.counts[type] ?? 0;
+                        const seedSum = projectileSeeds.reduce((sum, seedByType, projectileIndex) =>
+                            sum + (projectileProcCounts[projectileIndex]?.[type] ?? 0) *
+                                finiteNonNegative(seedByType[type] ?? 0),
+                        0);
+                        activeDotStatusDamageMultipliers[slotIndex] = procCount > 0
+                            ? seedSum / procCount
+                            : 1;
                     }
                     delete pendingDotDamageMultipliersByType[type];
                 }
@@ -1277,12 +1353,21 @@ export function simulateExpectedWeaponEncounter(
                     activeDotStatusMask,
                     activeDotStatusDamageMultipliers,
                     pendingDotDamageMultipliersByType,
+                    pendingDotDamageMultipliersByProjectileByType: undefined,
                     fractionalProjectilePresence: undefined,
                 });
             }
         }
-        encounterPoolStates = nextStates;
-        finishEncounterPoolTransition();
+        if (projectileDistribution) {
+            const mergedStates = mergeEncounterPoolStates(nextStates);
+            if (mergedStates.length > maxEncounterPoolStates) return undefined;
+            encounterPoolStates = mergedStates;
+            updateConditionalRemainingPools();
+            killed = encounterPoolStates.length === 0;
+        } else {
+            encounterPoolStates = nextStates;
+            finishEncounterPoolTransition();
+        }
         trackedDotStatusCohorts += uniqueTypes.length;
         return slotsByType;
     };
@@ -1358,14 +1443,18 @@ export function simulateExpectedWeaponEncounter(
                     probability: 1,
                 }]
         );
-        const canTrackSingleProjectileDotCritStatus =
-            directInput.trackSingleProjectileDotCritStatus === true &&
-            Math.abs(projectileCount - 1) <= 1e-9 &&
+        const canTrackProjectileDotCritStatus =
+            directInput.trackProjectileDotCritStatus === true &&
+            Number.isInteger(projectileCount) &&
+            projectileCount > 0 &&
+            projectileCount <= 12 &&
             Math.abs(expectedDamageMultiplier - projectileCount) <= 1e-9 &&
             finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) <= 1e-9 &&
             hitDamageMultiplierOutcomes !== null &&
             hitDamageMultiplierOutcomes.every((outcome) => outcome.dotDamageMultiplierByType !== undefined) &&
             STATUS_DAMAGE_TYPES.some((type) => (baselineDotDamageMultiplierByType[type] ?? 0) > 0);
+        const canTrackSingleProjectileDotCritStatus = canTrackProjectileDotCritStatus &&
+            Math.abs(projectileCount - 1) <= 1e-9;
         const normalizedDotSeedMultipliers = (
             multiplierByType: Partial<Record<StatusDamageType, number>> | undefined,
         ): Partial<Record<StatusDamageType, number>> | undefined => {
@@ -1388,6 +1477,11 @@ export function simulateExpectedWeaponEncounter(
                 ),
             ])) as Partial<Record<StatusDamageType, number>>)
             : undefined;
+        const normalizedProjectileDotSeedMultipliers = (
+            projectileSeeds: readonly Partial<Record<StatusDamageType, number>>[] | undefined,
+        ) => projectileSeeds?.map((projectileSeedsByType) =>
+            normalizedDotSeedMultipliers(projectileSeedsByType) ?? {},
+        );
         const exactOutcomeSupported = hitDamageMultiplierOutcomes !== null &&
             Math.abs(expectedDamageMultiplier - projectileCount) <= 1e-9 &&
             !(projectileCount <= 0 && finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 0);
@@ -1399,6 +1493,7 @@ export function simulateExpectedWeaponEncounter(
                 hitDamageMultiplierOutcomes,
                 MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES,
                 directInput.trackFractionalProjectilePresence === true,
+                canTrackProjectileDotCritStatus,
             )
             : null;
 
@@ -1476,6 +1571,12 @@ export function simulateExpectedWeaponEncounter(
                                     ? normalizedDotSeedMultipliers(outcome.dotDamageMultiplierByType) ??
                                         state.pendingDotDamageMultipliersByType
                                     : state.pendingDotDamageMultipliersByType,
+                                pendingDotDamageMultipliersByProjectileByType:
+                                    canTrackProjectileDotCritStatus && projectileCount > 1
+                                        ? normalizedProjectileDotSeedMultipliers(
+                                            outcome.projectileDotDamageMultipliersByType,
+                                        ) ?? state.pendingDotDamageMultipliersByProjectileByType
+                                        : state.pendingDotDamageMultipliersByProjectileByType,
                                 ...magneticBreakProcTimesAfterPoolTransition(
                                     state,
                                     nextPools,
@@ -2108,7 +2209,17 @@ export function simulateExpectedWeaponEncounter(
                         );
                         return Math.abs(mean - finiteNonNegative(ordinaryApplications[type] ?? 0)) <= 1e-9;
                     })) {
-                        jointProcCountDistribution = { types: activeDotTypes, outcomes };
+                        const projectileOutcomes = weightedProjectileStatusProcCountVectorDistribution(
+                            currentProjectileCount,
+                            rolls,
+                            typeProbabilities,
+                            activeDotTypes,
+                        );
+                        jointProcCountDistribution = {
+                            types: activeDotTypes,
+                            outcomes,
+                            ...(projectileOutcomes ? { projectileOutcomes } : {}),
+                        };
                     }
                 }
             }
@@ -2785,6 +2896,7 @@ export function simulateExpectedWeaponEncounter(
                     fractionalProjectileJointProcCountDistribution.types.length
                     ? fractionalProjectileJointProcCountDistribution
                     : undefined,
+                jointDistributionForBranching!.projectileOutcomes,
             )
             : undefined;
         for (const [type, totalDamage] of Object.entries(input.dotDamagePerAttackByType ?? {}) as Array<[StatusDamageType, number]>) {
@@ -3209,13 +3321,60 @@ export function simulateExpectedWeaponEncounter(
             const poolsBeforeAttack = { ...remainingPools };
             const targetWasKilledBeforeAttack = killed;
             const magneticBreakEventId = nextMagneticBreakEventId++;
+            const statusWeightsForDotCritHistory = attackInput.statusProcWeightsByType ??
+                input.statusProcWeightsByType ?? {};
+            const statusImmuneTypesForDotCritHistory = new Set(input.statusImmuneTypes ?? []);
+            const dotCritTrackableTypes = STATUS_DAMAGE_TYPES.filter((type) => {
+                const rule = STATUS_EFFECT_RULES[type];
+                return type !== "heat" && type !== "gas" &&
+                    !statusImmuneTypesForDotCritHistory.has(type) &&
+                    finiteNonNegative(statusWeightsForDotCritHistory[type] ?? 0) > 0 &&
+                    rule.firstTickSeconds !== null &&
+                    countStatusDamageTicks(type, rule.durationSeconds * durationMultiplier) > 0 &&
+                    finiteNonNegative(input.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
+                    input.dotDamagePerApplicationByType?.[type] !== undefined &&
+                    input.dotSeedDamagePerApplicationByType?.[type] === undefined &&
+                    input.dotAccumulatorDamagePerApplicationByType?.[type] === undefined &&
+                    input.statusStackCaps?.[type] === undefined;
+            });
+            const hasForcedDotCritHistoryApplications = STATUS_DAMAGE_TYPES.some((type) =>
+                finiteNonNegative(input.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0,
+            );
+            const hasExpectedDotCritHistoryOverride = STATUS_DAMAGE_TYPES.some((type) =>
+                finiteNonNegative(input.expectedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0,
+            );
+            const magneticDotCritHistoryIsStable =
+                finiteNonNegative(statusWeightsForDotCritHistory.magnetic ?? 0) <= 0 ||
+                statusImmuneTypesForDotCritHistory.has("magnetic") ||
+                (poolsBeforeAttack.overguard <= Number.EPSILON && poolsBeforeAttack.shields <= Number.EPSILON);
+            const trackProjectileDotCritStatus = dotCritTrackableTypes.length > 0 && (
+                Math.abs(attackExpectedProjectiles - 1) <= 1e-9 || (
+                    Number.isInteger(attackExpectedProjectiles) &&
+                    attackExpectedProjectiles > 1 &&
+                    attackExpectedProjectiles <= 12 &&
+                    Math.abs(attackExpectedDamageMultiplier - attackExpectedProjectiles) <= 1e-9 &&
+                    finiteNonNegative(attackInput.singleProjectileDamageBonus ?? input.singleProjectileDamageBonus ?? 0) <= 1e-9 &&
+                    !attackInput.autoSpoolShotSequenceRule &&
+                    !input.autoSpoolShotSequenceRule &&
+                    finiteNonNegative(input.statusRollsPerAttack ?? 0) / attackExpectedProjectiles <= 1 + 1e-9 &&
+                    input.statusProcWeightsByType !== undefined &&
+                    finiteNonNegative(statusWeightsForDotCritHistory.tau ?? 0) <= 0 &&
+                    expectedTauStackCount() <= 1e-9 &&
+                    finiteNonNegative(input.directDamagePerStatusBonus ?? 0) <= 1e-9 &&
+                    !hasForcedDotCritHistoryApplications &&
+                    !hasExpectedDotCritHistoryOverride &&
+                    magneticDotCritHistoryIsStable &&
+                    poolStateDistributionExact &&
+                    dotCritTrackableTypes.length <= maxTrackedDotStatusCohorts
+                )
+            );
             const result = applyEncounterDirectAttack({
                 ...attackInput,
                 ...statusModifiers,
                 damageByType,
                 damageRampMultiplier: attackDamageMultiplier,
                 trackFractionalProjectilePresence,
-                trackSingleProjectileDotCritStatus: true,
+                trackProjectileDotCritStatus,
                 health: remainingPools.health,
                 shields: remainingPools.shields,
                 overguard: remainingPools.overguard,
@@ -3289,7 +3448,10 @@ export function simulateExpectedWeaponEncounter(
                 input,
                 directDamagePerStatusMultiplier,
             );
-            for (const state of encounterPoolStates) delete state.pendingDotDamageMultipliersByType;
+            for (const state of encounterPoolStates) {
+                delete state.pendingDotDamageMultipliersByType;
+                delete state.pendingDotDamageMultipliersByProjectileByType;
+            }
             encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);
             scheduleNightwatchNapalmTicks(attackTime, attackExpectedProjectiles);
             for (const runtime of timedDamageStacks) {
@@ -4611,6 +4773,77 @@ function weightedStatusProcCountVectorDistribution(
                 Partial<Record<StatusDamageType, number>>,
             probability: outcome.probability / totalProbability,
         }));
+}
+
+/**
+ * Bounded joint status outcomes retaining which projectile applied each proc.
+ * It supports only one fractional-or-whole status roll per projectile and
+ * rejects distributions that exceed the count/state cap. Unsupported attacks
+ * keep the aggregate status-count path.
+ */
+function weightedProjectileStatusProcCountVectorDistribution(
+    projectileCountRaw: number,
+    statusRollsPerAttackRaw: number,
+    typeProbabilitiesByType: Partial<Record<StatusDamageType, number>>,
+    types: readonly StatusDamageType[],
+    maximumCount = 2,
+    maximumOutcomes = 512,
+): StatusProcCountVectorOutcome[] | null {
+    const projectileCount = finiteNonNegative(projectileCountRaw);
+    const uniqueTypes = [...new Set(types)];
+    if (
+        uniqueTypes.length === 0 || uniqueTypes.length > 2 ||
+        !Number.isInteger(projectileCount) || projectileCount <= 0 || projectileCount > 12
+    ) return null;
+
+    const statusRollChancePerProjectile = finiteNonNegative(statusRollsPerAttackRaw) / projectileCount;
+    if (statusRollChancePerProjectile < 0 || statusRollChancePerProjectile > 1 + 1e-9) return null;
+    const typeProbabilities = uniqueTypes.map((type) => clampProbability(typeProbabilitiesByType[type] ?? 0));
+    const selectedProbability = typeProbabilities.reduce((sum, probability) => sum + probability, 0);
+    if (selectedProbability > 1 + 1e-9) return null;
+
+    const selectedEvents: Array<{ counts: Partial<Record<StatusDamageType, number>>; probability: number }> = [
+        { counts: {}, probability: Math.max(0, 1 - statusRollChancePerProjectile * selectedProbability) },
+        ...uniqueTypes.map((type, index) => ({
+            counts: { [type]: 1 } as Partial<Record<StatusDamageType, number>>,
+            probability: statusRollChancePerProjectile * (typeProbabilities[index] ?? 0),
+        })),
+    ];
+    let outcomes: StatusProcCountVectorOutcome[] = [{ counts: {}, countsByProjectile: [], probability: 1 }];
+    for (let projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++) {
+        const next = new Map<string, StatusProcCountVectorOutcome>();
+        for (const outcome of outcomes) {
+            for (const selectedEvent of selectedEvents) {
+                if (selectedEvent.probability <= 0) continue;
+                const counts = { ...outcome.counts };
+                let exceededCountCap = false;
+                for (const type of uniqueTypes) {
+                    counts[type] = (counts[type] ?? 0) + (selectedEvent.counts[type] ?? 0);
+                    if (counts[type]! > maximumCount) exceededCountCap = true;
+                }
+                if (exceededCountCap) return null;
+                const countsByProjectile = [
+                    ...(outcome.countsByProjectile ?? []),
+                    selectedEvent.counts,
+                ];
+                const patternKey = countsByProjectile.map((row) => uniqueTypes
+                    .map((type) => row[type] ?? 0)
+                    .join(","))
+                    .join(";");
+                const probability = outcome.probability * selectedEvent.probability;
+                const existing = next.get(patternKey);
+                if (existing) existing.probability += probability;
+                else next.set(patternKey, { counts, countsByProjectile, probability });
+            }
+        }
+        if (next.size > maximumOutcomes) return null;
+        outcomes = [...next.values()];
+    }
+
+    const totalProbability = outcomes.reduce((sum, outcome) => sum + outcome.probability, 0);
+    return totalProbability > 0
+        ? outcomes.map((outcome) => ({ ...outcome, probability: outcome.probability / totalProbability }))
+        : null;
 }
 
 function clampProbability(value: number): number {
