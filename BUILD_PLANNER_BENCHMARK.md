@@ -1,3 +1,11 @@
+## D50-MIXED-DEFENSE-CRITICAL-DOT-JOINT-ORACLE-20261210
+
+Added an exact two-attack synthetic encounter oracle across Shields, Health, critical hits, and Slash DoT. Each attack deals 10 Impact damage to Shields and 5 Toxin damage that bypasses Shields, with a 50% chance to deal 3× critical damage. Each attack has a 50% Slash proc chance; the first tick arrives at t=1s, after the attacks at t=0 and t=0.5s.
+
+Starting from 15 Shields and 50 Health, exhaustive branching over the two critical outcomes and first-hit Slash outcome yields **15 expected Shield damage**, **27.5 direct Health damage**, **3.125 Health-capped Slash damage**, and **19.375 expected Health remaining**. Two critical hits break Shields on the first attack and kill on the second; that history is removed before the Slash tick. Other histories retain their pool state and same-hit crit seed through Health capping. Regression: `keeps critical Shield-break histories correlated with later Slash ticks and death` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+`targetDamage.test.ts` passes **151/151**; test-project TypeScript, focused ESLint, and CRLF-aware diff check pass. This validates one exact single-target mixed-defense history and changes no production scoring code. It does not establish broad status/pool/death-history exactness, multi-class optimizer quality, or Underframe parity.
+
 ## D49-REPEATED-HIT-CRITICAL-DOT-JOINT-ORACLE-20261210
 
 Added an exact two-attack synthetic encounter oracle for the shared direct-hit/status transition. Each 10-damage Impact hit has a 50% chance to deal 3× critical damage; each attack has a 50% Slash proc chance. A Slash proc seeded by a critical hit keeps that projectile's critical tier for its tick. The attacks arrive at t=0 and t=0.5s, and the first Slash tick resolves at t=1s, after the second direct hit.

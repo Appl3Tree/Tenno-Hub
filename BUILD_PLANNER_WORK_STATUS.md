@@ -2,7 +2,13 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (repeated-hit critical/DoT exact oracle)
+## CURRENT CHECKPOINT — 2026-12-10 (mixed-defense critical/DoT exact oracle)
+
+- **Shared encounter oracle:** added a mixed Shield/Health two-attack regression with critical-hit branches, Impact against Shields, Toxin bypassing Shields, and a crit-seeded Slash tick after attack two. Exact enumeration expects **15 Shield damage**, **27.5 direct Health damage**, **3.125 capped Slash damage**, and **19.375 Health remaining**; the branch that dies on attack two receives no later tick.
+- **Validation:** `targetDamage.test.ts` passes **151/151**; test-project TypeScript, focused ESLint for the changed tests, and CRLF-aware diff check pass. No production scoring behavior changed.
+- **Still open:** broader status/pool/death histories and multi-class optimizer audits, objective-matched native Underframe comparisons, controlled browser Worker latency, and the full repository suite. Detailed weapon-specific mechanics remain paused.
+
+## PRIOR CHECKPOINT — 2026-12-10 (repeated-hit critical/DoT exact oracle)
 
 - **Shared encounter oracle:** added a two-attack exact regression that keeps each projectile's critical tier correlated with its Slash proc, then applies the first tick only to histories that survived direct damage. Against 50 Health, the oracle expects **37.5 direct damage**, **2.5 capped Slash damage**, and **10 Health remaining** across the exact branches.
 - **Validation:** `targetDamage.test.ts` passes **150/150**; `npx tsc --noEmit -p tsconfig.test.json`, focused ESLint for the changed tests, and CRLF-aware diff check pass. The test type check also exposed five older exhaustive TTK assertions that assumed a numeric result; they now compare finite/null TTK outcomes explicitly. No production scoring behavior changed.

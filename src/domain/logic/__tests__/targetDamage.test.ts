@@ -270,6 +270,43 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps critical Shield-break histories correlated with later Slash ticks and death", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10, toxin: 5 },
+            health: 50,
+            shields: 15,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1 },
+            statusRollsPerAttack: 0.5,
+            dotDamagePerAttackByType: { slash: 30 },
+            dotDamagePerApplicationByType: { slash: 60 },
+            attackIntervalSeconds: 0.5,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+        });
+
+        // Impact consumes the 15 Shields pool while Toxin bypasses it. A
+        // critical first hit can therefore move the second hit onto Health;
+        // two critical hits kill on attack two, before the first Slash tick.
+        // Enumerating the four ordered crit histories and the first-hit Slash
+        // roll yields 15 expected Shield damage, 27.5 direct Health damage,
+        // 3.125 capped Slash damage, and 19.375 expected Health remaining.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.shields).toBeCloseTo(15, 12);
+        expect(result.directDamageByPool.health).toBeCloseTo(27.5, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(3.125, 12);
+        expect(result.remainingPools.shields).toBeCloseTo(0, 12);
+        expect(result.remainingPools.health).toBeCloseTo(19.375, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("keeps multishot critical seeds correlated with the projectile's Slash proc", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },
