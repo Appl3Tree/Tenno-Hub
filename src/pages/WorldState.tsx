@@ -2194,7 +2194,7 @@ export default function WorldState() {
                         <WorkspaceStat
                             label="Intel status"
                             value={error ? "Stale" : loadState === "ok" ? "Live" : loadState === "loading" ? "Syncing" : "Retrying"}
-                            hint={data?.buildLabel ? `Warframe ${data.buildLabel}; shared five-minute refresh.` : "Shared five-minute refresh cadence."}
+                            hint={error ? "The latest available snapshot is retained while refreshes retry." : data?.buildLabel ? `Warframe ${data.buildLabel}; shared five-minute refresh.` : "Shared five-minute refresh cadence."}
                         />
                         <WorkspaceStat
                             label="Active fissures"
@@ -2242,7 +2242,7 @@ export default function WorldState() {
 
             {error && data && (
                 <div className="rounded-lg border border-amber-800/40 bg-amber-950/15 px-3 py-2 text-xs text-amber-200">
-                    Refresh failed; showing the last successful snapshot from {fetchedAt ? new Date(fetchedAt).toLocaleTimeString() : "an earlier request"}. {error}
+                    Showing the latest available snapshot fetched {fetchedAt ? new Date(fetchedAt).toLocaleTimeString() : "in an earlier request"}. {error}
                 </div>
             )}
 

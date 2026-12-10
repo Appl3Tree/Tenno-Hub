@@ -44,7 +44,7 @@ export default function KomiSolver() {
     const [status, setStatus] = useState("Click an intersection to record the next stone.");
     const [showStrategy, setShowStrategy] = useState(true);
     const [winEstimate, setWinEstimate] = useState<KomiWinEstimate | null>(null);
-    const [isEstimating, setIsEstimating] = useState(false);
+    const [winEstimatePositionKey, setWinEstimatePositionKey] = useState<string | null>(null);
 
     const legalPoints = useMemo(() => new Set(getKomiLegalMoves(position)), [position]);
     const currentSideBlocked = !position.winner && legalPoints.size === 0;
@@ -57,25 +57,46 @@ export default function KomiSolver() {
         if (!practiceMode && position.toMove === "house" && !position.winner) return null;
         return getKomiRecommendation(position);
     }, [position, practiceMode]);
+    const currentWinEstimateKey = JSON.stringify({
+        size: position.size,
+        board: position.board,
+        toMove: position.toMove,
+        captures: position.captures,
+        forbiddenPoints: position.forbiddenPoints,
+        moves: position.moves,
+        recommendation: recommendation?.point ?? null,
+        housePolicy: practiceMode ? difficulty : "balanced",
+    });
+    const isCurrentWinEstimate = winEstimate !== null && winEstimatePositionKey === currentWinEstimateKey;
+    const winEstimateIsUpdating = position.toMove === "you" && !!recommendation && !isCurrentWinEstimate;
+    const visibleWinEstimate = winEstimate && !(winEstimate.guaranteedWin && !isCurrentWinEstimate)
+        ? winEstimate
+        : null;
+    const winEstimateLabel = visibleWinEstimate?.guaranteedWin
+        ? "GUARANTEED WIN"
+        : visibleWinEstimate && !isCurrentWinEstimate ? "LAST ESTIMATE" : "EST. WIN CHANCE";
+    const winEstimateCaption = position.toMove === "house"
+        ? practiceMode ? "House turn" : "Awaiting House move"
+        : winEstimateIsUpdating
+            ? visibleWinEstimate ? "Updating · previous estimate" : "Calculating estimate…"
+            : visibleWinEstimate?.guaranteedWin
+                ? "Immediate capture wins"
+                : visibleWinEstimate ? `${visibleWinEstimate.samples} local rollouts` : "Estimate unavailable";
 
     useEffect(() => {
-        if (!recommendation || position.toMove !== "you" || position.winner || isDrawn) {
-            setIsEstimating(false);
-            return;
-        }
+        if (!recommendation || position.toMove !== "you" || position.winner || isDrawn) return;
 
-        // Keep the previous result visible while this position is recalculated.
-        setIsEstimating(true);
         const timeout = window.setTimeout(() => {
-            setWinEstimate(estimateKomiWinChance(
+            const estimate = estimateKomiWinChance(
                 position,
                 recommendation.point,
                 practiceMode ? difficulty : "balanced",
-            ));
-            setIsEstimating(false);
+            );
+            setWinEstimate(estimate);
+            setWinEstimatePositionKey(estimate ? currentWinEstimateKey : null);
         }, 100);
         return () => window.clearTimeout(timeout);
-    }, [difficulty, isDrawn, position, practiceMode, recommendation]);
+    }, [currentWinEstimateKey, difficulty, isDrawn, position, practiceMode, recommendation]);
     const moveNumbers = useMemo(() => {
         const numbers = new Map<number, number>();
         position.moves.forEach((move, index) => numbers.set(move.point, index + 1));
@@ -354,52 +375,54 @@ export default function KomiSolver() {
                                 <div className="komi-best-coordinate">{komiPointLabel(recommendation.point, position.size)}</div>
                                 <h2>{recommendation.title}</h2>
                                 <p>{recommendation.reason}</p>
-                                {position.toMove === "you" && (
-                                    <>
-                                        <div
-                                            className={`komi-win-chance-row${isEstimating ? " is-updating" : ""}`}
-                                            role="img"
-                                            aria-live="polite"
-                                            aria-label={isEstimating
-                                                ? "Recalculating your estimated win chance"
-                                                : winEstimate
-                                                    ? winEstimate.guaranteedWin
-                                                        ? "Guaranteed win: this move immediately reaches ten captures"
-                                                        : `Estimated chance of You winning: ${Math.min(99, Math.round(winEstimate.winProbability * 100))} percent`
-                                                    : "Estimating your chance of winning"}
-                                        >
-                                            <div className="komi-win-chance">
-                                                <strong>{winEstimate && !(isEstimating && winEstimate.guaranteedWin)
-                                                    ? `${winEstimate.guaranteedWin ? 100 : Math.min(99, Math.round(winEstimate.winProbability * 100))}%`
-                                                    : isEstimating ? "…" : "—"}</strong>
-                                                <span>{winEstimate?.guaranteedWin && !isEstimating ? "GUARANTEED WIN" : "EST. WIN CHANCE"}</span>
-                                            </div>
-                                            <span className="komi-estimate-caption">
-                                                {isEstimating
-                                                    ? winEstimate?.guaranteedWin ? "Recalculating…" : winEstimate ? "Updating · previous estimate" : "Calculating estimate…"
-                                                    : winEstimate?.guaranteedWin
-                                                        ? "Immediate capture ends match"
-                                                        : winEstimate ? `${winEstimate.samples} local rollouts` : "Estimate unavailable"}
-                                            </span>
-                                        </div>
-                                        <details className="komi-estimate-details">
-                                            <summary>How the estimate works</summary>
-                                            <p>Ordinary percentages are smoothed results from seeded continuations after this move. You follows the recommended tactical line; the House uses {practiceMode ? `${difficulty} CPU` : "a balanced local policy"}. Only simulated wins count as wins; draws and unfinished games count as non-wins. Because Warframe’s hidden AI policy is unknown, these are model estimates, not guaranteed real-game odds. A 100% chance appears only when this move immediately reaches ten captures and ends the match.</p>
-                                        </details>
-                                    </>
-                                )}
-                                {practiceMode && position.toMove === "house" ? (
-                                    <div className="komi-cpu-note">The local practice CPU chooses a move from legal placements and one-move capture threats. It does not copy Warframe’s hidden opponent policy.</div>
-                                ) : (
-                                    <button type="button" className="komi-apply-button" disabled={position.toMove !== "you" || practiceHouseTurn} onClick={applyRecommendation}>
-                                        Play {komiPointLabel(recommendation.point, position.size)}
-                                    </button>
-                                )}
+                                <div className="komi-recommendation-action-slot">
+                                    {practiceMode && position.toMove === "house" ? (
+                                        <div className="komi-cpu-note">The local practice CPU chooses a move from legal placements and one-move capture threats. It does not copy Warframe’s hidden opponent policy.</div>
+                                    ) : (
+                                        <button type="button" className="komi-apply-button" disabled={position.toMove !== "you" || practiceHouseTurn} onClick={applyRecommendation}>
+                                            Play {komiPointLabel(recommendation.point, position.size)}
+                                        </button>
+                                    )}
+                                </div>
                             </>
                         ) : (
                             <>
                                 <h2>No legal move found</h2>
                                 <p>The board has no open point that keeps your stones alive under the modeled rules.</p>
+                            </>
+                        )}
+                        {!position.winner && !isDrawn && !currentSideBlocked && (
+                            <>
+                                <div
+                                    className={`komi-win-chance-row${winEstimateIsUpdating ? " is-updating" : !isCurrentWinEstimate && visibleWinEstimate ? " is-stale" : ""}`}
+                                    role="img"
+                                    aria-live="polite"
+                                    aria-label={winEstimateIsUpdating
+                                        ? visibleWinEstimate
+                                            ? `Updating. Previous estimated chance: ${Math.min(99, Math.round(visibleWinEstimate.winProbability * 100))} percent`
+                                            : "Calculating your estimated win chance"
+                                        : position.toMove === "house"
+                                            ? visibleWinEstimate
+                                                ? `Last estimate: ${Math.min(99, Math.round(visibleWinEstimate.winProbability * 100))} percent. Waiting for the House move.`
+                                                : "Waiting for a player win estimate"
+                                            : visibleWinEstimate?.guaranteedWin
+                                                ? "Guaranteed win: this move immediately reaches ten captures"
+                                                : visibleWinEstimate
+                                                    ? `Estimated chance of You winning: ${Math.min(99, Math.round(visibleWinEstimate.winProbability * 100))} percent`
+                                                    : "Estimate unavailable"}
+                                >
+                                    <div className="komi-win-chance">
+                                        <strong>{visibleWinEstimate
+                                            ? `${visibleWinEstimate.guaranteedWin ? 100 : Math.min(99, Math.round(visibleWinEstimate.winProbability * 100))}%`
+                                            : "—"}</strong>
+                                        <span>{winEstimateLabel}</span>
+                                    </div>
+                                    <span className="komi-estimate-caption">{winEstimateCaption}</span>
+                                </div>
+                                <details className="komi-estimate-details">
+                                    <summary>How the estimate works</summary>
+                                    <p>Ordinary percentages are smoothed results from seeded continuations after the recommended move. You follows the recommended tactical line; the House uses {practiceMode ? `${difficulty} CPU` : "a balanced local policy"}. Only simulated wins count as wins; draws and unfinished games count as non-wins. Because Warframe’s hidden AI policy is unknown, these are model estimates, not guaranteed real-game odds. A 100% chance appears only when a move immediately reaches ten captures and ends the match.</p>
+                                </details>
                             </>
                         )}
                         <p className="komi-analysis-note">A 100% chance appears only when the recommended move immediately captures the tenth stone and ends the match. Other percentages are smoothed rollout estimates against an approximated House policy.</p>

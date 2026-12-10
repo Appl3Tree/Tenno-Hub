@@ -836,8 +836,76 @@ export function arbitrationCompletionKey(arbitration: Pick<Arbitration, "node" |
 
 const API = "https://api.warframestat.us/pc";
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+const STALE_SOURCE_RETRY_MS = 60 * 1000; // Retry stale feeds more often while keeping their data visible.
+const WORLD_STATE_CACHE_STORAGE_KEY = "tenno-hub.world-state-cache.v1";
 
-let _cache: { data: WorldStateData; fetchedAt: number } | null = null;
+function isPersistedWorldStateData(value: unknown): value is WorldStateData {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const data = value as Record<string, unknown>;
+    const requiredArrayFields = [
+        "alerts", "fissures", "events", "invasions", "dailyDeals", "syndicateMissions",
+        "archimedeas", "globalUpgrades", "news", "kuva", "persistentEnemies", "darkSectors",
+        "flashSales", "conclaveChallenges", "voidTraders",
+    ];
+    return typeof data.apiTimestamp === "string"
+        && typeof data.alertsApiTimestamp === "string"
+        && typeof data.buildLabel === "string"
+        && requiredArrayFields.every((field) => Array.isArray(data[field]));
+}
+
+function readPersistedWorldStateCache(): { data: WorldStateData; fetchedAt: number } | null {
+    if (typeof window === "undefined") return null;
+    try {
+        const raw = window.localStorage.getItem(WORLD_STATE_CACHE_STORAGE_KEY);
+        if (!raw) return null;
+        const saved = JSON.parse(raw) as { version?: unknown; data?: unknown; fetchedAt?: unknown };
+        if (saved.version !== 1 || !isPersistedWorldStateData(saved.data)
+            || typeof saved.fetchedAt !== "number" || !Number.isFinite(saved.fetchedAt)) return null;
+        return { data: saved.data, fetchedAt: saved.fetchedAt };
+    } catch {
+        // Storage may be disabled, full, or contain an interrupted write. Network refresh can still recover.
+        return null;
+    }
+}
+
+function persistWorldStateCache(cache: { data: WorldStateData; fetchedAt: number }): void {
+    if (typeof window === "undefined") return;
+    try {
+        window.localStorage.setItem(WORLD_STATE_CACHE_STORAGE_KEY, JSON.stringify({ version: 1, ...cache }));
+    } catch {
+        // Keep the in-memory snapshot usable if browser storage is unavailable or over quota.
+    }
+}
+
+function getWorldStateStaleWarning(data: WorldStateData | null, now = Date.now()): string | null {
+    if (!data) return null;
+    const timestamp = Date.parse(data.apiTimestamp);
+    if (!Number.isFinite(timestamp)) return "The World State snapshot has no valid source timestamp; showing the saved data while retrying.";
+    const age = now - timestamp;
+    if (age > WORLD_STATE_MAX_AGE_MS) {
+        return `The World State feed is ${Math.floor(age / 60_000)} minutes old; showing the latest saved data while retrying.`;
+    }
+    return null;
+}
+
+function hasWorldStateContent(data: WorldStateData): boolean {
+    const populatedArrays = [
+        data.alerts, data.fissures, data.events, data.invasions, data.dailyDeals,
+        data.syndicateMissions, data.archimedeas, data.globalUpgrades, data.news,
+        data.kuva, data.persistentEnemies, data.darkSectors, data.flashSales,
+        data.conclaveChallenges, data.voidTraders, data.calendar?.days,
+    ];
+    if (populatedArrays.some((items) => Array.isArray(items) && items.length > 0)) return true;
+    return [
+        data.cetusCycle, data.vallisCycle, data.cambionCycle, data.zarimanCycle, data.earthCycle,
+        data.duviriCycle, data.sortie, data.archonHunt, data.nightwave, data.voidTrader,
+        data.vaultTrader, data.steelPath, data.constructionProgress, data.sentientOutposts,
+        data.simaris, data.arbitration, data.descendia, data.clanWeeklyInitiative,
+        data.faceoffBonus, data.kinepage,
+    ].some(Boolean);
+}
+
+let _cache: { data: WorldStateData; fetchedAt: number } | null = readPersistedWorldStateCache();
 let _requestId = 0;
 let _inflight: { id: number; controller: AbortController; promise: Promise<WorldStateData> } | null = null;
 
@@ -850,11 +918,11 @@ export type WorldStateSnapshot = {
 };
 
 let _snapshot: WorldStateSnapshot = {
-    data: null,
-    fetchedAt: null,
+    data: _cache?.data ?? null,
+    fetchedAt: _cache?.fetchedAt ?? null,
     isLoading: false,
     isRefreshing: false,
-    error: null,
+    error: getWorldStateStaleWarning(_cache?.data ?? null),
 };
 const _listeners = new Set<() => void>();
 let _refreshTimer: ReturnType<typeof setTimeout> | null = null;
@@ -952,10 +1020,11 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
         fetchedAt: _cache?.fetchedAt ?? null,
         isLoading: !_cache,
         isRefreshing: !!_cache,
-        error: null,
+        error: getWorldStateStaleWarning(_cache?.data ?? null, now),
     });
 
     let succeeded = false;
+    let nextRefreshDelay: number | undefined;
     const promise = (async () => {
         try {
             // World State changes frequently. Always bypass browser HTTP caches;
@@ -971,13 +1040,10 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
             const apiTimestamp = typeof j.timestamp === "string" && Number.isFinite(Date.parse(j.timestamp)) ? j.timestamp : "";
             const apiTimestampMs = Date.parse(apiTimestamp);
             if (!Number.isFinite(apiTimestampMs)) {
-                throw new Error("World state API returned a missing or invalid source timestamp; the response was ignored.");
+                if (_cache) throw new Error("World state API returned a missing or invalid source timestamp; the saved snapshot was kept.");
             }
             const sourceAgeMs = fetchedAt - apiTimestampMs;
-            if (sourceAgeMs > WORLD_STATE_MAX_AGE_MS) {
-                throw new Error(`World state API snapshot is stale (${Math.floor(sourceAgeMs / 60_000)} minutes old); the response was ignored.`);
-            }
-            if (sourceAgeMs < -WORLD_STATE_CLOCK_SKEW_MS) {
+            if (Number.isFinite(apiTimestampMs) && sourceAgeMs < -WORLD_STATE_CLOCK_SKEW_MS) {
                 throw new Error("World state API timestamp is too far in the future; the response was ignored.");
             }
             const cachedTimestampMs = Date.parse(_cache?.data.apiTimestamp ?? "");
@@ -1477,9 +1543,17 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                 })(),
             };
 
+            if (_cache && hasWorldStateContent(_cache.data) && !hasWorldStateContent(data)) {
+                throw new Error("World state API returned an empty snapshot; the latest populated snapshot was kept.");
+            }
+
+            const staleWarning = getWorldStateStaleWarning(data, fetchedAt);
+            if (staleWarning) nextRefreshDelay = STALE_SOURCE_RETRY_MS;
+
             if (requestId === _requestId && !controller.signal.aborted) {
                 _cache = { data, fetchedAt };
-                publishSnapshot({ data, fetchedAt, isLoading: false, isRefreshing: false, error: null });
+                persistWorldStateCache(_cache);
+                publishSnapshot({ data, fetchedAt, isLoading: false, isRefreshing: false, error: staleWarning });
             }
             succeeded = true;
             return data;
@@ -1490,13 +1564,23 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     fetchedAt: _cache?.fetchedAt ?? null,
                     isLoading: false,
                     isRefreshing: false,
-                    error: error instanceof Error ? error.message : "Failed to load World State.",
+                    error: [
+                        error instanceof Error ? error.message : "Failed to load World State.",
+                        getWorldStateStaleWarning(_cache?.data ?? null),
+                    ].filter(Boolean).join(" "),
                 });
             }
             throw error;
         } finally {
             if (_inflight?.id === requestId) _inflight = null;
-            if (requestId === _requestId) scheduleRefresh(succeeded ? undefined : CACHE_TTL);
+            if (requestId === _requestId) {
+                const retryDelay = succeeded
+                    ? nextRefreshDelay
+                    : _cache && getWorldStateStaleWarning(_cache.data)
+                        ? STALE_SOURCE_RETRY_MS
+                        : CACHE_TTL;
+                scheduleRefresh(retryDelay);
+            }
         }
     })();
 
