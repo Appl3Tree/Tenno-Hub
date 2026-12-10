@@ -3980,6 +3980,13 @@ describe("damage calculation status eligibility", () => {
                 scenario.enhancement,
             );
             const weightedMean = outcomes.reduce((sum, outcome) => sum + outcome.multiplier * outcome.probability, 0);
+            const baselineCritMean = avgHitDamageMultiplier(
+                scenario.critChance,
+                scenario.critMultiplier,
+                [],
+                undefined,
+                scenario.enhancement,
+            );
             expect(weightedMean).toBeCloseTo(avgHitDamageMultiplier(
                 scenario.critChance,
                 scenario.critMultiplier,
@@ -3987,6 +3994,22 @@ describe("damage calculation status eligibility", () => {
                 scenario.hitLocation,
                 scenario.enhancement,
             ), 10);
+            for (const type of ["slash", "electricity", "toxin"] as const) {
+                const weightedDotSeedMean = outcomes.reduce(
+                    (sum, outcome) => sum + (outcome.dotDamageMultiplierByType?.[type] ?? 0) * outcome.probability,
+                    0,
+                );
+                expect(weightedDotSeedMean / baselineCritMean).toBeCloseTo(
+                    getHitLocationDotDamageMultiplier(
+                        scenario.critChance,
+                        scenario.critMultiplier,
+                        scenario.hitLocation,
+                        type,
+                        scenario.enhancement,
+                    ),
+                    10,
+                );
+            }
             expect(outcomes.reduce((sum, outcome) => sum + outcome.probability, 0)).toBeCloseTo(1, 12);
         }
     });

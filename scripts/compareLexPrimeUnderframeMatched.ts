@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 2016)
-Total output lines: 176
-
 import { filterBuilderExpertVariants, getModsForWeapon, type ModEntry } from "../src/domain/catalog/modCatalog";
 import { getWeaponCatalog } from "../src/domain/catalog/weaponCatalog";
 import { withSelectedAttack } from "../src/domain/catalog/weaponRules";
@@ -87,7 +84,8 @@ function capacityPlan(entries: Array<{ mod: ModEntry; rank: number }>) {
     const uniqueNames = entries.map(({ mod }) => (mod.uniqueName ?? mod.name).toLowerCase());
     const incompatibilityGroups = entries.map(({ mod }) => mod.incompatibilityGroup).filter((group): group is string => !!group);
     const legal = fitsWithinCapacity(CAPACITY_CONFIG, polarityPlan.mainPolarities, assigned.slotMods, assigned.slotRanks)
-        && formaCount <= MAX_F…16 tokens truncated…
+        && formaCount <= MAX_FORMA
+        && new Set(uniqueNames).size === uniqueNames.length
         && new Set(incompatibilityGroups).size === incompatibilityGroups.length;
     return { legal, usedCapacity, formaCount, polarities: polarityPlan.mainPolarities };
 }

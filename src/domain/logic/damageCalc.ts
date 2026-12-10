@@ -1083,7 +1083,17 @@ function emptyBreakdown(): Record<DamageKey, number> {
 export interface HitDamageMultiplierOutcome {
     multiplier: number;
     probability: number;
+    /** Conditional DoT seed multipliers for this hit, before weapon/target seed terms. */
+    dotDamageMultiplierByType?: Partial<Record<StatusDamageType, number>>;
 }
+
+type HitDamageMultiplierOutcomeWithDotCrit = HitDamageMultiplierOutcome & {
+    dotCriticalDamageMultiplier: number;
+};
+
+const DOT_STATUS_DAMAGE_TYPES: readonly StatusDamageType[] = [
+    "slash", "heat", "electricity", "toxin", "gas", "blast",
+];
 
 function normalizeHitDamageMultiplierOutcomes(
     outcomes: readonly HitDamageMultiplierOutcome[],
@@ -1093,10 +1103,20 @@ function normalizeHitDamageMultiplierOutcomes(
         const multiplier = Math.max(0, Number.isFinite(outcome.multiplier) ? outcome.multiplier : 0);
         const probability = Math.max(0, Number.isFinite(outcome.probability) ? outcome.probability : 0);
         if (probability <= 0) continue;
-        const key = multiplier.toPrecision(12);
+        const dotDamageKey = Object.entries(outcome.dotDamageMultiplierByType ?? {})
+            .sort(([left], [right]) => left.localeCompare(right))
+            .map(([type, value]) => `${type}:${Number.isFinite(value) ? value!.toPrecision(12) : "0"}`)
+            .join(",");
+        const key = `${multiplier.toPrecision(12)}|${dotDamageKey}`;
         const existing = merged.get(key);
         if (existing) existing.probability += probability;
-        else merged.set(key, { multiplier, probability });
+        else merged.set(key, {
+            multiplier,
+            probability,
+            ...(outcome.dotDamageMultiplierByType
+                ? { dotDamageMultiplierByType: { ...outcome.dotDamageMultiplierByType } }
+                : {}),
+        });
     }
     const normalized = [...merged.values()];
     const totalProbability = normalized.reduce((sum, outcome) => sum + outcome.probability, 0);
@@ -1161,15 +1181,16 @@ function getHitDamageOutcomesForCritChance(
     criticalDamageMultiplier: number,
     nonCriticalProcOutcomes: readonly HitDamageMultiplierOutcome[],
     critTierEnhancementChance: number,
-): HitDamageMultiplierOutcome[] {
+): HitDamageMultiplierOutcomeWithDotCrit[] {
     const critOutcomes = getCriticalTierOutcomes(critChance, critTierEnhancementChance);
-    const outcomes: HitDamageMultiplierOutcome[] = [];
+    const outcomes: HitDamageMultiplierOutcomeWithDotCrit[] = [];
     for (const crit of critOutcomes) {
         if (crit.tier <= 0) {
             for (const proc of nonCriticalProcOutcomes) {
                 outcomes.push({
                     multiplier: baseDamageMultiplier * proc.multiplier,
                     probability: crit.probability * proc.probability,
+                    dotCriticalDamageMultiplier: 1,
                 });
             }
         } else {
@@ -1177,6 +1198,7 @@ function getHitDamageOutcomesForCritChance(
             outcomes.push({
                 multiplier: baseDamageMultiplier * critDamage,
                 probability: crit.probability,
+                dotCriticalDamageMultiplier: critDamage,
             });
         }
     }
@@ -1201,6 +1223,19 @@ export function getHitDamageMultiplierOutcomes(
         Number.isFinite(critTierEnhancementChance) ? critTierEnhancementChance : 0,
     ));
     const procOutcomes = getNonCriticalProcOutcomes(nonCriticalHitDamageProcs);
+    const attachDotDamageMultipliers = (
+        outcome: HitDamageMultiplierOutcomeWithDotCrit,
+        hitLocationMultiplierForType: (type: StatusDamageType) => number = () => 1,
+    ): HitDamageMultiplierOutcome => {
+        const { dotCriticalDamageMultiplier, ...hitOutcome } = outcome;
+        return {
+            ...hitOutcome,
+            dotDamageMultiplierByType: Object.fromEntries(DOT_STATUS_DAMAGE_TYPES.map((type) => [
+                type,
+                dotCriticalDamageMultiplier * hitLocationMultiplierForType(type),
+            ])),
+        };
+    };
     if (!hitLocation) {
         return normalizeHitDamageMultiplierOutcomes(getHitDamageOutcomesForCritChance(
             normalizedCritChance,
@@ -1209,7 +1244,7 @@ export function getHitDamageMultiplierOutcomes(
             1,
             procOutcomes,
             normalizedEnhancementChance,
-        ));
+        ).map((outcome) => attachDotDamageMultipliers(outcome)));
     }
 
     const headshotRate = hitLocation.canHeadshot === false
@@ -1247,6 +1282,15 @@ export function getHitDamageMultiplierOutcomes(
     ));
 
     const outcomes: HitDamageMultiplierOutcome[] = [];
+    const bodyshotDotMultiplierForType = (type: StatusDamageType) => {
+        const bodyshotFactor = Math.max(0, 1 + bodyshotDamageBonus);
+        const doubledBodyshotPenalty = type === "slash" || type === "heat" ||
+            type === "toxin" || type === "blast";
+        return doubledBodyshotPenalty ? bodyshotFactor * bodyshotFactor : bodyshotFactor;
+    };
+    const headshotDotMultiplier = Math.max(0, baseHeadshotMultiplier) *
+        Math.max(0, 1 + headshotMultiplierBonus) *
+        (hitLocation.headIsWeakPoint ? Math.max(0, 1 + weakPointDamageBonus) : 1);
     for (const outcome of getHitDamageOutcomesForCritChance(
         normalizedCritChance,
         critMult,
@@ -1255,7 +1299,10 @@ export function getHitDamageMultiplierOutcomes(
         procOutcomes,
         normalizedEnhancementChance,
     )) {
-        outcomes.push({ ...outcome, probability: outcome.probability * (1 - headshotRate) });
+        outcomes.push({
+            ...attachDotDamageMultipliers(outcome, bodyshotDotMultiplierForType),
+            probability: outcome.probability * (1 - headshotRate),
+        });
     }
     const headshotVariants = [
         { critChance: baseHeadshotCritChance, probability: 1 - activeShotShare },
@@ -1272,7 +1319,7 @@ export function getHitDamageMultiplierOutcomes(
             normalizedEnhancementChance,
         )) {
             outcomes.push({
-                ...outcome,
+                ...attachDotDamageMultipliers(outcome, () => headshotDotMultiplier),
                 probability: outcome.probability * variant.probability * headshotRate,
             });
         }
@@ -4241,4 +4288,3 @@ export function estimateFiniteIndependentDotDps(
     );
     return (damagePerTick * expectedProcsPerShot * finiteTicks) / encounterDurationSeconds;
 }
-

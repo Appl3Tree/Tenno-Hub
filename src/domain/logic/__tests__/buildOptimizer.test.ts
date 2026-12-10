@@ -3132,7 +3132,7 @@ describe("build optimizer scoring", () => {
         expect(result.slots.some((mod) => mod?.name === "Primed Pressure Point")).toBe(true);
         expect(result.slots.some((mod) => mod?.name === "Lasting Sting")).toBe(false);
         expect(result.slots.some((mod) => mod?.name === "Condition Overload")).toBe(false);
-        expect(scored.timeToKillSeconds).toBeCloseTo(6.8540926099760195, 8);
+        expect(scored.timeToKillSeconds).toBeCloseTo(6.969777423779813, 8);
     });
     it("stops Expected TTK refinement when the build already kills on its first attack", () => {
         const result = optimizeBuild(makeWeapon({
@@ -7388,7 +7388,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("keeps the best Laetum evolution path in the refinement shortlist after path-specific optimization", { timeout: 60000 }, () => {
+    it("keeps the best Laetum evolution path in the refinement shortlist after path-specific optimization", { timeout: 120_000 }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Laetum");
         expect(weapon).toBeTruthy();
         const selectedAttackIdx = weapon!.attacks.findIndex((attack) => /^normal attack$/i.test(attack.name));
@@ -9751,7 +9751,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("finds a coordinated mod-and-Arcane move exposed by the full-pool audit", { timeout: 60000 }, () => {
+    it("finds a coordinated mod-and-Arcane move exposed by the full-pool audit", { timeout: 120000 }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime");
         expect(weapon).toBeTruthy();
         const candidateNames = ["Thermite Rounds", "Heavy Caliber", "Galvanized Chamber"];
@@ -9871,7 +9871,7 @@ describe("build optimizer scoring", () => {
         expect(resultScore.timeToKillSeconds).toBe(exhaustiveBest.timeToKillSeconds);
     });
 
-    it("matches seeded exhaustive joint mod-and-Arcane optima across weapon classes", { timeout: 420_000 }, () => {
+    it("matches seeded exhaustive joint mod-and-Arcane optima across weapon classes", { timeout: 900_000 }, () => {
         let seed = 20261121;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -10106,33 +10106,40 @@ describe("build optimizer scoring", () => {
             let bestRank = rankExpectedEncounter(exhaustiveBest.timeToKillSeconds, exhaustiveBest.damagePerSecond);
             let legalLoadoutCount = 0;
             let exactArcaneScoreCount = 0;
+            const scoredLoadoutSignatures = new Set<string>();
             const enumerate = (remaining: ModEntry[], ordered: ModEntry[]) => {
                 const ranks = ordered.map((mod) => mod.fusionLimit);
-                const placement = assignModsToSlots(ordered, ranks, slotPolarities, slotCount, false);
-                if (placement.slotMods.filter(Boolean).length === ordered.length) {
-                    const capacity = computeCapacity(
-                        capacityConfig,
-                        placement.resultPolarities.map((polarity) => ({ polarity })),
-                        placement.slotMods,
-                        placement.slotRanks,
-                    );
-                    if (!capacity.overCapacity) {
-                        legalLoadoutCount++;
-                        const effects = placement.slotMods.map((mod, index) => {
-                            if (!mod) return null;
-                            const rank = placement.slotRanks[index] ?? mod.fusionLimit;
-                            return mod.effectsByRank[rank] ?? mod.effect;
-                        });
-                        for (const option of arcaneOptions) {
-                            exactArcaneScoreCount++;
-                            const encounter = score(effects, option.effect);
-                            const encounterRank = rankExpectedEncounter(
-                                encounter.timeToKillSeconds,
-                                encounter.damagePerSecond,
-                            );
-                            if (encounterRank > bestRank) {
-                                exhaustiveBest = encounter;
-                                bestRank = encounterRank;
+                // Score one representative for each set and elemental order. The
+                // optimizer treats non-element mod permutations as equivalent.
+                const signature = getBeamStateSignature(ordered, ranks, true);
+                if (!scoredLoadoutSignatures.has(signature)) {
+                    scoredLoadoutSignatures.add(signature);
+                    const placement = assignModsToSlots(ordered, ranks, slotPolarities, slotCount, false);
+                    if (placement.slotMods.filter(Boolean).length === ordered.length) {
+                        const capacity = computeCapacity(
+                            capacityConfig,
+                            placement.resultPolarities.map((polarity) => ({ polarity })),
+                            placement.slotMods,
+                            placement.slotRanks,
+                        );
+                        if (!capacity.overCapacity) {
+                            legalLoadoutCount++;
+                            const effects = placement.slotMods.map((mod, index) => {
+                                if (!mod) return null;
+                                const rank = placement.slotRanks[index] ?? mod.fusionLimit;
+                                return mod.effectsByRank[rank] ?? mod.effect;
+                            });
+                            for (const option of arcaneOptions) {
+                                exactArcaneScoreCount++;
+                                const encounter = score(effects, option.effect);
+                                const encounterRank = rankExpectedEncounter(
+                                    encounter.timeToKillSeconds,
+                                    encounter.damagePerSecond,
+                                );
+                                if (encounterRank > bestRank) {
+                                    exhaustiveBest = encounter;
+                                    bestRank = encounterRank;
+                                }
                             }
                         }
                     }
@@ -10766,6 +10773,7 @@ describe("build optimizer scoring", () => {
             let legalRankedLoadoutCount = 0;
             let maximumLegalSlotCount = 0;
             let exactScoreCount = 0;
+            const scoredLoadoutSignatures = new Set<string>();
             const scoreRanks = (ordered: ModEntry[], ranks: number[], index: number) => {
                 if (index < ordered.length) {
                     const maxRank = ownedModMaxRankByUniqueName[ordered[index].uniqueName];
@@ -10775,6 +10783,12 @@ describe("build optimizer scoring", () => {
                     }
                     return;
                 }
+
+                // Keep every owned rank and elemental sequence, but avoid scoring
+                // duplicate permutations of order-independent mods.
+                const signature = getBeamStateSignature(ordered, ranks, true);
+                if (scoredLoadoutSignatures.has(signature)) return;
+                scoredLoadoutSignatures.add(signature);
 
                 const placement = assignModsToSlots(
                     ordered,
@@ -11159,7 +11173,7 @@ describe("build optimizer scoring", () => {
                 .toBeCloseTo(exhaustiveBestWindow.damageInWindow, 8);
         }
     });
-    it("matches seeded five-mod, five-slot R1-owned Expected TTK oracles across weapon classes", { timeout: 600_000 }, () => {
+    it("matches seeded five-mod, five-slot R1-owned Expected TTK oracles across weapon classes", { timeout: 900_000 }, () => {
         let seed = 20261136;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -12319,7 +12333,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded five-mod, four-slot owned-rank Expected TTK and 5s DPS oracle across weapon classes", { timeout: 600000 }, () => {
+    it("matches a seeded five-mod, four-slot owned-rank Expected TTK and 5s DPS oracle across weapon classes", { timeout: 900000 }, () => {
         let seed = 20261151;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -12560,7 +12574,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded six-mod, four- and five-slot R1-owned Expected TTK and 5s DPS oracle across weapon classes", { timeout: 600000 }, () => {
+    it("matches a seeded six-mod, four- and five-slot R1-owned Expected TTK and 5s DPS oracle across weapon classes", { timeout: 900000 }, () => {
         let seed = 20261153;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

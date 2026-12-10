@@ -1,0 +1,155 @@
+{
+  "method": {
+    "weapon": "Lex Prime",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "faction": "Grineer",
+    "target": {
+      "description": "Grineer custom target: 100,000 Health / 3,000 Armor",
+      "health": 100000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000,
+      "toxinBypassesShields": true
+    },
+    "objective": "Expected TTK",
+    "underframeAutoBuildObjective": "Luck Averaged was enabled, but the Underframe internal Auto Build ranking function was not independently confirmed to be finite Expected TTK. The paired builds are rescored with the same Tenno-Hub Expected TTK model; this does not establish native search-objective parity.",
+    "constraints": "Eight normal slots, Catalyst, max-rank mods, up to three Forma, Exilus off, Arcanes off, no external buffs/statuses, no headshots, Realistic state.",
+    "modelBoundary": "Both captured Underframe and Tenno-Hub builds are scored by Tenno-Hub's same single-target finite Expected TTK model. The Expected TTK optimizer's fast screening proxy is reported separately and is not the final comparison score. Underframe's native calculator is a separate model; similar DPS/TTK values do not establish parity."
+  },
+  "underframe": {
+    "runs": 3,
+    "selectedModsIdenticalAcrossRuns": true,
+    "mods": [
+      "Ice Storm R3",
+      "Pistol Pestilence R3",
+      "Primed Heated Charge R10",
+      "Galvanized Shot R10",
+      "Galvanized Diffusion R10",
+      "Anemic Agility R5",
+      "Lethal Torrent R5",
+      "Frostbite R3"
+    ],
+    "observedCapacityAfterAutoPolarize": "1 / 60",
+    "observedFormaCountAfterAutoPolarize": 3,
+    "repeatLuckAveragedNativeResult": "57,433 DPS / 1.75 s in all three runs",
+    "fixedBuild": {
+      "initialState": {
+        "mods": [
+          "Ice Storm R3",
+          "Pistol Pestilence R3",
+          "Primed Heated Charge R10",
+          "Galvanized Shot R10",
+          "Galvanized Diffusion R10",
+          "Anemic Agility R5",
+          "Lethal Torrent R5",
+          "Frostbite R3"
+        ],
+        "legalUnderTennoHubCapacityPlan": {
+          "legal": true,
+          "usedCapacity": 60,
+          "formaCount": 3,
+          "polarities": [
+            "madurai",
+            "",
+            "naramon",
+            "",
+            "vazarin",
+            "madurai",
+            "",
+            ""
+          ]
+        },
+        "fastScreeningProxyScore": 13502.733770135983,
+        "expectedEncounter": {
+          "finiteExpectedTTK": 9.89230749230769,
+          "expectedEncounterDPS": 10108.864901112345,
+          "attacks": 28
+        }
+      },
+      "realisticState": {
+        "mods": [
+          "Ice Storm R3",
+          "Pistol Pestilence R3",
+          "Primed Heated Charge R10",
+          "Galvanized Shot R10",
+          "Galvanized Diffusion R10",
+          "Anemic Agility R5",
+          "Lethal Torrent R5",
+          "Frostbite R3"
+        ],
+        "legalUnderTennoHubCapacityPlan": {
+          "legal": true,
+          "usedCapacity": 60,
+          "formaCount": 3,
+          "polarities": [
+            "madurai",
+            "",
+            "naramon",
+            "",
+            "vazarin",
+            "madurai",
+            "",
+            ""
+          ]
+        },
+        "fastScreeningProxyScore": 87015.3625269808,
+        "expectedEncounter": {
+          "finiteExpectedTTK": 1.9230769230769238,
+          "expectedEncounterDPS": 51999.999999999985,
+          "attacks": 11
+        }
+      }
+    }
+  },
+  "tennoHubOptimizer": {
+    "mods": [
+      "Galvanized Diffusion R10",
+      "Pistol Pestilence R3",
+      "Frostbite R3",
+      "Scorch R3",
+      "Primed Target Cracker R10",
+      "Lethal Torrent R5",
+      "Primed Expel Grineer R10",
+      "Galvanized Shot R10"
+    ],
+    "capacityValid": true,
+    "usedCapacity": 59,
+    "formaCount": 3,
+    "candidatesEvaluated": 575,
+    "refined": true,
+    "evaluation": {
+      "mods": [
+        "Galvanized Diffusion R10",
+        "Pistol Pestilence R3",
+        "Frostbite R3",
+        "Scorch R3",
+        "Primed Target Cracker R10",
+        "Lethal Torrent R5",
+        "Primed Expel Grineer R10",
+        "Galvanized Shot R10"
+      ],
+      "legalUnderTennoHubCapacityPlan": {
+        "legal": true,
+        "usedCapacity": 59,
+        "formaCount": 3,
+        "polarities": [
+          "madurai",
+          "",
+          "",
+          "",
+          "madurai",
+          "",
+          "madurai",
+          "vazarin"
+        ]
+      },
+      "fastScreeningProxyScore": 109569.60646313327,
+      "expectedEncounter": {
+        "finiteExpectedTTK": 1.8028846153846159,
+        "expectedEncounterDPS": 55466.66666666665,
+        "attacks": 7
+      }
+    }
+  }
+}

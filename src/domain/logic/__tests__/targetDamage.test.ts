@@ -203,6 +203,37 @@ describe("target damage progress across defense pools", () => {
         expect(result.directDamageByPool.health).toBe(1_000);
     });
 
+    it("keeps a single projectile's critical tier attached to its own Slash proc", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 },
+            health: 18,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1 },
+            statusRollsPerAttack: 0.5,
+            dotDamagePerAttackByType: { slash: 30 },
+            dotDamagePerApplicationByType: { slash: 60 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        // Half the direct hits are critical and immediately defeat the target.
+        // The surviving noncritical history has a 50% Slash proc chance and a
+        // 5-damage first tick; averaging crit and noncrit seeds before the
+        // pool transition would incorrectly remove another 0.75 expected Health.
+        expect(result.statusDamageByPool.health).toBeCloseTo(1.25, 8);
+        expect(result.remainingPools.health).toBeCloseTo(2.75, 8);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("uses the Wiki Auto-Spool rate ramp for finite target timing", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },
@@ -1527,6 +1558,298 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.attacks).toBe(1);
         expect(result.timeToKillSeconds).toBe(expectedFirstTick);
         expect(result.statusDamageByPool.health).toBe(1);
+    });
+
+    it("keeps a probabilistic DoT proc cohort attached to its target-death history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 6,
+            forcedStatusApplicationsPerAttackByType: { slash: 0.5 },
+            dotDamagePerAttackByType: { slash: 60 },
+            dotDamagePerApplicationByType: { slash: 60 },
+        });
+
+        // Half the histories receive a Slash proc. Its first 10-damage tick
+        // kills that half at t=1; the no-proc histories retain all 5 Health.
+        // Applying the 5 expected damage as a guaranteed tick would kill all
+        // histories and understate the remaining target pool.
+        expect(result.timeToKillSeconds).toBeNull();
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.5, 12);
+        expect(result.remainingPools.health).toBeCloseTo(2.5, 12);
+    });
+
+    it("keeps two independent Bernoulli DoT cohorts with target-death histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 100,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 10,
+            maxAttacks: 2,
+            maxDurationSeconds: 16,
+            forcedStatusApplicationsPerAttackByType: { slash: 0.5 },
+            dotDamagePerAttackByType: { slash: 60 },
+            dotDamagePerApplicationByType: { slash: 60 },
+        });
+
+        // Each proc deals 60 damage over its lifetime. Two independent 50%
+        // cohorts leave 100 / 40 / 0 Health for proc counts 0 / 1 / 2.
+        // Expected damage is .25*0 + .5*60 + .25*100 = 55.
+        expect(result.attacks).toBe(2);
+        expect(result.statusDamageByPool.health).toBeCloseTo(55, 12);
+        expect(result.remainingPools.health).toBeCloseTo(45, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("keeps a bounded two-proc DoT count distribution with target-death histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 150,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2,
+            statusProcWeightsByType: { slash: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            dotDamagePerAttackByType: { slash: 600 },
+            dotDamagePerApplicationByType: { slash: 600 },
+        });
+
+        // Two projectiles each have a 50% chance to proc Slash. Their first
+        // ticks deal 0 / 100 / 150 capped damage for 0 / 1 / 2 procs.
+        // E[damage] = .25*0 + .5*100 + .25*150 = 87.5.
+        expect(result.statusDamageByPool.health).toBeCloseTo(87.5, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("handles fractional status rolls and fractional multishot in DoT count histories", () => {
+        const simulate = (expectedProjectiles: number, statusRollsPerAttack: number) =>
+            simulateExpectedWeaponEncounter({
+                damageByType: {},
+                health: 150,
+                shields: 0,
+                overguard: 0,
+                armor: 0,
+                faction: "",
+                expectedProjectiles,
+                statusProcWeightsByType: { slash: 1 },
+                statusRollsPerAttack,
+                attackIntervalSeconds: 10,
+                maxAttacks: 1,
+                maxDurationSeconds: 1,
+                dotDamagePerAttackByType: { slash: 900 },
+                dotDamagePerApplicationByType: { slash: 600 },
+            });
+        const fractionalStatusRoll = simulate(1, 1.5);
+        const fractionalProjectile = simulate(1.5, 1.5);
+
+        // Each case yields one proc for half the histories and two for half.
+        // The first tick is 100 per proc, capped at the target's 150 Health.
+        expect(fractionalStatusRoll.statusDamageByPool.health).toBeCloseTo(125, 12);
+        expect(fractionalProjectile.statusDamageByPool.health).toBeCloseTo(125, 12);
+    });
+
+    it("keeps a fractional multishot projectile shared between direct damage and its DoT proc history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 },
+            health: 23,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            statusProcWeightsByType: { slash: 1 },
+            statusRollsPerAttack: 1.5,
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            dotDamagePerAttackByType: { slash: 18 },
+            dotDamagePerApplicationByType: { slash: 12 },
+        });
+
+        // The attack has either one projectile and one proc, or two projectiles
+        // and two procs. Their first ticks deal 2 damage against 13 or 3 Health,
+        // respectively, so the exact expectation is .5*2 + .5*3 = 2.5.
+        // Independent marginal branches incorrectly allow mismatched 1/2 counts.
+        expect(result.directDamageByPool.health).toBeCloseTo(15, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.5, 12);
+        expect(result.remainingPools.health).toBeCloseTo(5.5, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("keeps mutually exclusive fractional-multishot DoT types on the same projectile-count branch", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 },
+            health: 22,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            statusProcWeightsByType: { slash: 1, toxin: 1 },
+            statusRollsPerAttack: 1.5,
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            dotDamagePerAttackByType: { slash: 18, toxin: 18 },
+            dotDamagePerApplicationByType: { slash: 12, toxin: 12 },
+        });
+
+        // One projectile produces one of the two DoTs and leaves 12 Health;
+        // two projectiles produce two mutually exclusive weighted procs and
+        // leave 2 Health. Their first ticks contribute 2 and 2 capped damage,
+        // giving 2 expected damage; independent marginals return 2.5.
+        expect(result.directDamageByPool.health).toBeCloseTo(15, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2, 12);
+        expect(result.remainingPools.health).toBeCloseTo(5, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("keeps alternative Slash and Toxin proc histories mutually exclusive", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 7,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            statusProcWeightsByType: { slash: 1, toxin: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            dotDamagePerAttackByType: { slash: 60, toxin: 12 },
+            dotDamagePerApplicationByType: { slash: 60, toxin: 12 },
+        });
+
+        // One weighted status roll chooses Slash or Toxin. At the first tick,
+        // the Slash history deals 7 capped damage and kills; the Toxin history
+        // deals 2 and leaves 5 Health. The exact expected damage is therefore
+        // 4.5, with 2.5 expected Health remaining across both histories.
+        expect(result.statusDamageByPool.health).toBeCloseTo(4.5, 12);
+        expect(result.remainingPools.health).toBeCloseTo(2.5, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("preserves weighted DoT type counts across multiple projectiles", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 10,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2,
+            statusProcWeightsByType: { slash: 1, toxin: 1 },
+            statusRollsPerAttack: 2,
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            dotDamagePerAttackByType: { slash: 120, toxin: 24 },
+            dotDamagePerApplicationByType: { slash: 60, toxin: 12 },
+        });
+
+        // Two projectiles produce Slash/Toxin count vectors (2,0), (1,1),
+        // and (0,2) with probabilities 0.25/0.5/0.25. The first two histories
+        // kill the target; the all-Toxin history deals 4 and leaves 6 Health.
+        expect(result.statusDamageByPool.health).toBeCloseTo(8.5, 12);
+        expect(result.remainingPools.health).toBeCloseTo(1.5, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("uses expected ticks after the bounded two-cohort history budget", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 100,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 10,
+            maxAttacks: 5,
+            maxDurationSeconds: 46,
+            forcedStatusApplicationsPerAttackByType: { slash: 0.5 },
+            dotDamagePerAttackByType: { slash: 60 },
+            dotDamagePerApplicationByType: { slash: 60 },
+        });
+
+        // The first two cohorts are tracked exactly; the next three use
+        // expected ticks. Their damage is capped by the remaining target pools.
+        expect(result.attacks).toBe(5);
+        expect(result.statusDamageByPool.health).toBeCloseTo(97.5, 12);
+        // Remaining pools are probability-weighted across live and dead
+        // histories, so only the 25% no-proc branch retains 10 Health.
+        expect(result.remainingPools.health).toBeCloseTo(2.5, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("keeps DoT proc presence aligned with retained critical-hit defense histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 10,
+            shields: 5,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 10,
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 2,
+            forcedStatusApplicationsPerAttackByType: { electricity: 0.5 },
+            dotDamagePerAttackByType: { electricity: 60 },
+            dotDamagePerApplicationByType: { electricity: 60 },
+        });
+
+        // Normal hits leave four Shields; critical hits break the five-point
+        // Shield pool without same-hit spill. Half the histories receive an
+        // Electricity proc, whose pulses respect the pool reached in that history.
+        expect(result.statusDamageByPool.shields).toBeCloseTo(1, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(5, 12);
+        expect(result.remainingPools.shields).toBeCloseTo(1, 12);
+        expect(result.remainingPools.health).toBeCloseTo(5, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("does not invent simultaneous DoT procs from exclusive status-roll outcomes", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 8,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 2,
+            statusProcWeightsByType: { slash: 1, electricity: 1 },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 60, electricity: 60 },
+            dotDamagePerApplicationByType: { slash: 60, electricity: 60 },
+        });
+
+        // One status roll selects Slash or Electricity. Electricity kills at
+        // t=0 and Slash kills at t=1, so expected TTK is 0.5s. The old marginal
+        // tick path combined half of each proc stream and returned 1s.
+        expect(result.timeToKillSeconds).toBe(0.5);
+        expect(result.statusDamageByPool.health).toBeCloseTo(8, 12);
+        expect(result.remainingPools.health).toBe(0);
     });
 
     it.each(["electricity", "gas"] as const)("applies scheduled %s ticks to configured nearby pools", (type) => {

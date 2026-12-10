@@ -1,3 +1,221 @@
+## D28-SHARED-SINGLE-PROJECTILE-DOT-CRIT-HISTORIES-20261210
+
+The shared encounter scorer now retains a direct hit's critical damage tier on its own bounded DoT-proc history for supported single-projectile events. Hit outcomes carry conditional per-status seed multipliers, including the existing hit-location DoT rules; the encounter stores the ratio against the expected seed already represented in the production DoT input. When exact status-count and pool histories remain supported, the proc's ticks inherit the inducing hit's seed before target-pool caps and death handling. This avoids assigning the mean critical seed to every surviving history.
+
+This branch is deliberately bounded to exactly one projectile, no separate single-projectile damage bonus, exact pool histories, and the existing two-cohort periodic-status limit. Multishot, collapsed pool histories, and unsupported status-count shapes keep the expected-value fallback. Other status, tick, pool, and target-death histories are not all jointly enumerated. No weapon-specific rule was added.
+
+The synthetic exact oracle uses one 10-damage hit with 50% critical chance, 3× critical damage, a 50% Slash proc chance, and an 18-Health target. The critical half is defeated by direct damage; among the noncritical half, a Slash proc deals 5 damage on its first tick. The scorer returns **1.25 expected status damage**, **2.75 expected Health remaining**, and a non-finite Expected TTK because some histories survive. Treating the proc as the mean 10-damage tick would overstate status damage by 0.75 and understate remaining Health by the same amount.
+
+Seed `20261216` sampled 256 exact legal four-mod replacements in each of 12 profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight standard slots, Catalyst, and up to three Forma:
+
+| Objective | Improving samples | Legal sampled builds | Raw tuples examined / universe | Aggregate raw-tuple coverage | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Expected TTK | 0 | 3,072 | 10,043 / 394,627,660 | 0.002545% | 817.24s total; 68.10s mean; 343.01s max/profile |
+| Strict `[0,5s)` DPS | 0 | 3,072 | 8,608 / 283,828,790 | 0.003033% | 282.02s optimizer total; 23.50s mean; 32.01s max/profile; 36.25s candidate-scoring time |
+
+These sparse samples found no improving four-mod replacement from the optimizer baseline. They do not establish global optimality or superiority to Underframe. A fresh same-model replay of four captured Underframe lists also retained its previous candidate builds and objective scores: Lex Prime 1.9231s → 1.8029s, Braton Prime 43s → 30s, Gram Prime 46s → 27s, and Acceltra Prime 6.1s → 3.9s. Those are local build-choice signals, not native parity; the refreshed fixture is `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261210.json`.
+
+Focused worktree `targetDamage.test.ts` and `damageCalc.test.ts` pass **342/342**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **994-module** production build pass. The most recent full repository suite passed **62/62 files and 1,149/1,149 tests** before this patch; it was not repeated for this bounded change.
+
+The scorer and exact regression are synced to the user's port-80 `npm run dev` checkout, and their SHA-256 hashes match the worktree. Serving-checkout TypeScript and the focused exact DoT oracle and hit-outcome mean tests pass. Its two-file calculator test run reports 349/350 passed: one separate Wiki-quantization assertion for Nagantaka Prime expected Impact 0 but read 5.40625. This change only adds conditional hit/DoT metadata and does not change damage quantization or catalog data; the isolated assertion was left unchanged. Focused diff check passes. IAB visibly rendered the Build Planner after the sync, with no browser warnings or errors.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkSingleProjectileDotCritMixedDefenseFourSwapSample20261209.json`
+- `scripts/fixtures/tennohubFixedWindowDpsSingleProjectileDotCritMixedDefenseFourSwapSample20261209.json`
+
+Reproduce the cross-class samples with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261216 --samples=256 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkSingleProjectileDotCritMixedDefenseFourSwapSample20261209.json
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261216 --samples=256 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowDpsSingleProjectileDotCritMixedDefenseFourSwapSample20261209.json
+```
+
+## D27-UNDERFRAME-CROSS-CLASS-CURRENT-MODEL-EXPECTED-TTK-20261210
+
+Rescored four captured Underframe Auto Build lists and freshly optimized Tenno-Hub builds with the same current-source finite Expected TTK scorer. Each pair uses the same target, Realistic state, eight standard slots, Catalyst, max-rank search, up to three Forma, and no Exilus/Arcane. The targets are the current finite profiles in the fixture; Braton Prime, Gram Prime, and Acceltra Prime captures came from larger-health targets and were both rescored at the lower listed Health value.
+
+| Weapon | Target used for both lists | Captured list TTK | Tenno-Hub candidate TTK | Candidate capacity | Modeled TTK change |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Lex Prime | Grineer, 100k Health / 3k Armor | 1.9231s | 1.8029s | 59/60, 3 Forma | −6.25% |
+| Braton Prime | Grineer, 2M Health / 3k Armor | 43.0s | 30.0s | 60/60, 3 Forma | −30.23% |
+| Gram Prime | Grineer, 2M Health / 2.7k Armor | 46.0s | 27.0s | 55/60, 3 Forma | −41.30% |
+| Acceltra Prime | Corpus, 2M Health / 500k Shields / 500k Overguard / 300 Armor | 6.1s | 3.9s | 60/60, 2 Forma | −36.07% |
+
+All four candidates are legal under the Tenno-Hub optimizer's returned slot placements. Reproduce with `npx tsx scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts`; the exact mod lists, capacities, evaluation counts, and scores are saved in `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261210.json`.
+
+The replay was refreshed after the bounded DoT critical-seed change. It retained the same optimizer builds and same-model TTK scores; optimizer elapsed times in the fixture are from the refreshed run and are not a controlled timing comparison.
+
+This expands same-model build-choice evidence across primary, secondary, and melee classes, including one mixed-defense profile. Underframe's Auto Build goal is not verified as finite Expected TTK, the captured lists and candidates were not replayed side-by-side in Underframe under matched settings, and targets differ from some original captures. These results do not establish native parity, global optimality, or broad Underframe superiority.
+
+## D26-PORT-80-LEX-PRIME-WORKER-LATENCY-20261210
+
+Measured a real optimizer run in the in-app browser against the user's port-80 `npm run dev` checkout (`C:\Users\forrest\Repos\Tenno-Hub`, page tag `2bf6faea`). With Lex Prime selected and Expected TTK active, optimizing from an empty build completed in **14.48 seconds**. The result used four mods and filled the uncatalyzed 30/30 capacity. The browser console had no warnings or errors; the run did not save a build or alter inventory data.
+
+Source alignment check: `targetDamage.ts` has identical SHA-256 content in the math worktree and serving checkout. `damageCalc.ts`, `buildOptimizerCore.ts`, and `damageRuleset.ts` differ only by trailing blank lines. This confirms that the local dev app is using the updated shared encounter scorer. This is one browser latency measurement for one weapon/objective and does not characterize worst-case Worker time.
+
+## D24-SHARED-FRACTIONAL-HISTORY-SUITE-AND-PORT-80-INTEGRATION-20261210
+
+The current shared finite-encounter model carries fractional multishot presence through bounded direct-pool outcomes, then uses the matching N- or N+1-projectile status-count distribution. Production-shaped regression inputs retain `expectedDamageMultiplier: 1.5`; each conditional branch now resets that multiplier to its integer projectile count before enumerating exact status histories. Unsupported history shapes continue to use the existing expected-value fallback. The 12-profile four-mod TTK and strict-window samples are recorded under `D23-SHARED-FRACTIONAL-MULTISHOT-STATUS-HISTORIES-20261215` with their JSON fixtures.
+
+Validation results:
+
+- `targetDamage.test.ts`: **135/135**.
+- Cross-class four-mod samples: **0/3,072** improving legal builds for Expected TTK and **0/3,072** for strict `[0,5s)` DPS. The raw-tuple coverage was 0.002559% and 0.003031%; these bounded samples do not establish global optimality or Underframe superiority.
+- One-worker repository suite: **61/62 files and 1,148/1,149 tests**. The only failure was `matches seeded rank-limited joint mod, Arcane, and one-Forma Expected TTK optima`, which reached the existing 900-second timeout. The same test passed alone in **557.74s**; this isolated result does not convert the aggregate run into a pass.
+- A second one-worker full run again finished **61/62 files and 1,148/1,149 tests**, this time after the preceding rank-limited oracle passed. Its sole failure was the seeded six-mod, four-/five-slot R1-owned TTK and strict-window oracle at its 600-second limit. That exact test passed alone in **457.96s**. The test budget was raised to **900s**, based on the measured full-run timeout; production scoring behavior and oracle coverage are unchanged.
+- The follow-up one-worker run with that budget passed **62/62 files and 1,149/1,149 tests in 6,830.51s**. The 900-second change only prevents an aggregate-run timeout; no scoring code changed.
+- Local serving checkout `C:\Users\forrest\Repos\Tenno-Hub`: required shared scoring files and support modules were synced while preserving its unrelated dirty changes. `npx tsc -b --pretty false`, focused ESLint, the **995-module** production build, and focused CRLF-aware diff check pass. Focused `targetDamage`, `damageCalc`, and `damageRuleset` tests pass **376/376**; the filtered Afentis polarity regression passes **2/2**. `SavedBuildPlannerConfig` accepts each optimizer goal, and undefined reasoning percentage changes render as an em dash. IAB reloaded `http://localhost/Tenno-Hub/` and showed the Build Planner; no saved build or inventory data was edited.
+
+The aggregate suite now has a clean one-worker pass. Deeper joint status/tick/death histories and native Underframe candidate replays with matched target, capacity, and objective settings remain open. Weapon-specific mechanics remain paused. No remote push or merge occurred.
+
+## D25-LEX-PRIME-CURRENT-SCORER-EXPECTED-TTK-REPLAY-20261210
+
+Replayed the captured Underframe Lex Prime Auto Build list and a fresh current-source Tenno-Hub optimizer candidate through the same Tenno-Hub Expected TTK scorer: Grineer, 100,000 Health, 3,000 Armor, no Shields/Overguard, Realistic state, Normal Attack, eight slots, Catalyst, max-rank mods, three-Forma cap, no Exilus/Arcane/headshots/external status. The Underframe build scores **1.923077s** (11 attacks); the optimizer candidate scores **1.802885s** (7 attacks), a **6.25% lower modeled TTK**. The candidate is legal at 59/60 with three Forma and was selected after 575 optimizer candidates.
+
+The Tenno-Hub candidate is Galvanized Diffusion R10, Pistol Pestilence R3, Frostbite R3, Scorch R3, Primed Target Cracker R10, Lethal Torrent R5, Primed Expel Grineer R10, and Galvanized Shot R10. The saved Underframe list's previously observed native result was 57,433 Luck Averaged DPS / 1.75s, repeated in three runs. The Tenno-Hub candidate was not replayed in Underframe, and Underframe's internal Auto Build objective was not verified as finite Expected TTK. This is one same-model build-choice signal; it does not establish native parity, global optimality, or broad superiority.
+
+Fixture: `scripts/fixtures/underframeLexPrimeMatchedExpectedTtkCurrentSource20261210.json`. Reproduce with `npx tsx scripts/compareLexPrimeUnderframeMatched.ts`.
+
+## D21-PORT-80-AFENTIS-SOURCE-ALIGNMENT-20261209 — unlocked polarity order correction
+
+The user clarified that `http://localhost/Tenno-Hub/` is served by `npm run dev` from `C:\Users\forrest\Repos\Tenno-Hub`. Inspection confirmed that checkout runs Vite on port 80 at HEAD `2bf6faea`; the query's `?version=2bf6faea` tag reflects its Git HEAD. The issue was that this serving source had not received the unlocked-slot canonical search fix from the separate planner worktree. With Forma disabled, it had been pruning Owned Only candidates against physical slot order even when slots were unlocked.
+
+Source recheck for the shared Magnetic-break model found that the current [Wiki Magnetic Damage page](https://wiki.warframe.com/w/Damage/Magnetic_Damage) specifies 3% of maximum Shields or Overguard per Magnetic stack, capped at 30%. Both source trees already use `MAGNETIC_BREAK_ELECTRIC_DAMAGE_PER_STACK = 0.03`; the official Update 36 note confirms the forced Electricity event but does not state its amount. This verifies the damage fraction, while exact timing and which pool receives later ticks remain model-history questions.
+
+Backported the shared search correction and its Afentis regression to the serving checkout's `src/domain/logic/buildOptimizerCore.ts` and `src/domain/logic/__tests__/buildOptimizer.test.ts`. Replaying the two supplied exports against those exact files with all 84 owned mod entries, rank counts, and each saved layout now produces the same capacity-valid set in both cases: Vile Acceleration R5, Serration R10, Galvanized Chamber R10, and Thermite Rounds R3; score **8,257.787664952219**. The compact search treats unlocked slots as order-independent, checks capacity against the polarity multiset, preserves elemental order, and keeps locked-slot placement-aware search intact.
+
+On the serving checkout, the focused unlocked-polarity / elemental-order / Forma regressions pass **3/3**; `npx tsc -b --pretty false` and focused `git diff --check` pass. The source changes remain local and unstaged. The post-patch IAB inventory had no available browser, so visual reload verification is still open; no other browser was used. This resolves the reported Afentis slot-layout regression, while the broader shared math and Underframe comparison work remains open.
+
+## D20-AFENTIS-EXPORT-REPLAY-AND-FOUR-MOD-SAMPLES-20261208 — exact owned inventory and broader mixed-defense neighborhoods
+
+The two supplied Afentis / Radial Attack Owned Only exports have identical owned pools: 84 mod entries with 3,265 copies recorded across their rank counts, plus 12 owned Arcanes. Both use the same two Madurai and one Naramon polarity, but place them in different unlocked slots. Replaying the full owned pool, exact rank counts, and each layout through the current full-catalog optimizer returns the same selected set (Vile Acceleration R5, Serration R10, Galvanized Chamber R10, Thermite Rounds R3) and the same scaling score, **8,257.7877**. The two exports report 0 vs. 5 Forma used because the moved built-in polarities are cleared from their old slots; Forma spending is disabled in both optimizer configurations, so this derived count does not change the candidate budget. The full-inventory replay used the user-provided files locally; no inventory fixture was committed. A repository regression in `src/domain/logic/__tests__/buildOptimizer.test.ts` also checks that these Afentis layouts retain the same candidate mod set and score.
+
+The current source then received a larger four-mod sample under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, MR30, and up to three Forma. Seed `20261213` sampled 256 legal exact four-mod replacements in each of 12 profiles for each objective:
+
+| Objective | Improvements | Legal builds | Raw tuples examined | Mean coverage | Local optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Expected TTK | 0 | 3,072 | 10,344 | 0.004917% | 447.38s total; 148.83s max/profile |
+| Strict `[0,5s)` DPS | 0 | 3,072 | 8,511 | 0.006083% | 252.48s total; 28.73s max/profile |
+
+These samples are sparse relative to their legal proposal spaces. They add evidence that the tested candidates have no sampled four-mod improvement under this one mixed-defense profile, but they do not establish global optimality or superiority to Underframe. Timing is local Node time, not browser Worker latency.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkJointDotHistoriesMixedDefenseFourSwapSample20261213.json`
+- `scripts/fixtures/tennohubFixedWindowDpsJointDotHistoriesMixedDefenseFourSwapSample20261213.json`
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261213 --samples=256 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkJointDotHistoriesMixedDefenseFourSwapSample20261213.json
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261213 --samples=256 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowDpsJointDotHistoriesMixedDefenseFourSwapSample20261213.json
+```
+
+Port-80 browser check: IAB reloaded `http://localhost/Tenno-Hub/` and the Build Planner rendered from the local `npm run dev` site. The query tag `?version=2bf6faea` is not evidence of a separate stale deployment. If the visible data is behind, refresh local data and reload. The in-app profile had no selected weapon or imported inventory, so the exact Afentis inventory replay above was run locally against the supplied exports. No other browser was used.
+
+## D19-JOINT-DOT-COUNT-VECTORS-AND-MIXED-DEFENSE-AUDITS-20261208 — exclusive multi-type DoT histories
+
+The previous bounded count model could track a proc count for one DoT type, but separately averaging two types from the same weighted status roll could invent simultaneous Slash and Electricity/Toxin streams. The encounter scorer now derives a joint count vector for up to two periodic DoT types from supported static status rolls. Each type stores 0, 1, or 2 procs, preserving both mutual exclusivity within a roll and multi-projectile count outcomes. The vector is attached to the existing bounded pool histories and each DoT contribution is applied conditionally to that history's pools and death state.
+
+This path is restricted to integer projectile counts up to 12, static weighted status rolls, explicit per-application damage, and at most two trackable DoT types. It does not branch forced or overridden status inputs, Tau-driven status changes, dynamic Heat/Gas, per-status direct-damage bonuses, stack-capped applications, or uncertain histories after the defense-pool distribution collapses. The existing 16-state / 512-transition bound still applies. Other cases use the expected-value fallback. Crit/status-roll correlation, detailed stack/tick histories, and all target-death effects are not yet represented as one unrestricted joint process.
+
+Exact synthetic oracles: one weighted Slash-or-Toxin roll against 7 Health yields **4.5** expected DoT damage and **2.5** remaining Health; two projectiles with two weighted Slash/Toxin rolls produce `(2,0)`, `(1,1)`, and `(0,2)` outcomes with probabilities 0.25 / 0.5 / 0.25, yielding **8.5** capped damage and **1.5** remaining Health. The prior mutually exclusive Slash/Electricity TTK oracle now resolves at **0.5s**, versus 1s under the independently averaged type streams. `targetDamage.test.ts` passes **133/133**.
+
+Final-source mixed Corpus audits used 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, MR30, and up to three Forma. Each 12-profile objective found **zero improving one-mod neighbors**: Expected TTK checked **3,570** exact legal moves; strict `[0,5s)` DPS checked **3,750**. Seed `20261209` then sampled 256 exact legal two-mod replacements per profile and found **zero improvements across 3,072 legal builds for each objective**. Kuva Nukor and Mausolon (Archwing) reached the 600,000 DPS cap in the strict-window one-mod audit. These seeded neighborhoods and samples are local evidence, not exhaustive optimality or objective-matched Underframe evidence.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkJointDotHistoriesMixedDefenseHoldout20261209.json`
+- `scripts/fixtures/tennohubFixedWindowDpsJointDotHistoriesMixedDefenseHoldout20261209.json`
+- `scripts/fixtures/tennohubExpectedTtkJointDotHistoriesMixedDefensePairSample20261209.json`
+- `scripts/fixtures/tennohubFixedWindowDpsJointDotHistoriesMixedDefensePairSample20261209.json`
+
+Reproduce the audits with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkCorpus.ts --seed=20261208 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkJointDotHistoriesMixedDefenseHoldout20261209.json
+npx tsx scripts/auditFixedWindowDpsCorpus.ts --seed=20261208 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --runs=1 --output=scripts/fixtures/tennohubFixedWindowDpsJointDotHistoriesMixedDefenseHoldout20261209.json
+npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261209 --samples=256 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkJointDotHistoriesMixedDefensePairSample20261209.json
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261209 --samples=256 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowDpsJointDotHistoriesMixedDefensePairSample20261209.json
+```
+
+`npx tsc -b`, focused ESLint, `git diff --check`, and `npm run build` (994 modules) pass. The one-worker repository suite passes **62/62 files and 1,147/1,147 tests in 7,165.31s**. The local port-80 page is this checkout's `npm run dev` server; check local data freshness when reloading it rather than inferring a separate deployment from the query version.
+
+## D18-BOUNDED-DOT-PROC-COUNTS-AND-CROSS-CLASS-AUDITS-20261208 — bounded count histories
+
+The previous scorer tracked only whether a Bernoulli DoT cohort was present. That loses proc-count variance when two same-type applications can occur in one attack, especially when the target dies partway through a tick. The shared encounter model now derives the exact marginal count distribution for one trackable DoT type when status chance is static, each proc has explicit shared damage, and every positive-probability count is at most two. It accounts for whole and fractional status rolls and for fractional multishot. Up to two cohort counts are packed into the existing bounded pool histories (16 states maximum). Unsupported histories continue through the expected-value path.
+
+This is deliberately a bounded marginal transition: a DoT count is not jointly branched with critical-tier outcomes, direct-hit damage, other status types, or their target-death histories. Forced/legacy status inputs, Auto-Spool sequences, multiple trackable DoT types, dynamic Heat, Gas stack-specific behavior, missing per-application damage, counts above two, and state growth past 16 use the existing expected-value model. The change improves status-count/target-pool clipping for supported attacks; it does not make the full encounter stochastic.
+
+The exact oracle uses two projectiles with 50% Slash chance, one 100-damage first tick per proc, and a 150-Health target. Count probabilities 0/1/2 are 0.25/0.5/0.25, so clipped first-tick damage is `.25*0 + .5*100 + .25*150 = 87.5`; the old single expected tick returned 100. Separate fractional-status-roll and fractional-multishot oracles each return 125 for their 50/50 one-versus-two-proc histories. `targetDamage.test.ts` passes **131/131**, including the existing Bernoulli, mixed-defense, target-death, status-exclusivity, and fallback cases.
+
+Cross-class Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic audits, eight slots, up to three Forma:
+
+| Objective | Seed | Coverage | Improving legal moves |
+| --- | ---: | --- | ---: |
+| Expected TTK | `20261208` | 12 profiles; exact one-mod add/remove/replace; 3,570 legal neighbors | 0 |
+| Strict `[0,5s)` DPS | `20261208` | 12 profiles; exact one-mod add/remove/replace; 3,750 legal neighbors | 0 |
+| Expected TTK | `20261209` | 12 profiles; 256 sampled exact legal two-mod replacements each; 3,072 legal builds | 0 |
+| Strict `[0,5s)` DPS | `20261209` | 12 profiles; 256 sampled exact legal two-mod replacements each; 3,072 legal builds | 0 |
+
+Two fixed-window baselines—Kuva Nukor and Mausolon (Archwing)—reached the 600,000 DPS target-health cap. Compared with the preceding optimizer fixtures, seven fixed-window winners changed their mod sets, and candidate score movement went in both directions; two other lists only changed ordering. All new baselines remained stable under their exact one-mod scans and the seeded pair samples. This is local search evidence under Tenno-Hub's current scorer, not exhaustive optimality, objective-matched native parity, or broad Underframe superiority.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkDoTProcCountsMixedDefenseHoldout20261208.json`
+- `scripts/fixtures/tennohubFixedWindowDpsDoTProcCountsMixedDefenseHoldout20261208.json`
+- `scripts/fixtures/tennohubExpectedTtkDoTProcCountsMixedDefensePairSample20261209.json`
+- `scripts/fixtures/tennohubFixedWindowDpsDoTProcCountsMixedDefensePairSample20261209.json`
+
+`npx tsc -b`, focused ESLint on `targetDamage.ts` and its tests, `git diff --check`, and `npm run build` (994 modules) pass. The first full-suite attempt completed in **7,907.08s** with two timeout failures; after the two tests passed in isolation in **271.39s** and **451.50s**, a one-worker aggregate rerun passed **62/62 files and 1,145/1,145 tests in 8,247.50s** with their budgets set to 900s. The port-80 IAB page reloads successfully; it is this repository's local `npm run dev` page, and any lag should be checked against local data freshness. Its `?version=` tag alone is not evidence of a separate or stale deployment. No UI component changed in this math-only patch.
+
+## D17-BOUNDED-DOT-COHORT-HISTORIES-AND-CROSS-CLASS-AUDITS-20261208 — two-proc history and same-model build checks
+
+Historical predecessor: this section records the Bernoulli-presence-only implementation before D18 added same-type proc-count outcomes. Its focused and aggregate test results apply to that earlier source.
+
+The expected-encounter scorer now retains up to two independent, exactly Bernoulli periodic DoT proc-presence histories alongside bounded direct-hit defense-pool histories. A cohort is eligible only when one trackable DoT type is present for the attack, expected applications are at most one, and proc-presence probability equals expected applications. A compact bit mask carries active cohort identity through pool branches; the encounter still caps its distribution at 16 states. Later cohorts, ambiguous multi-type outcomes, repeated applications, dynamic Heat, and state growth beyond the bound use the established expected-value path. Tick magnitudes remain conditional expected scalars; critical tiers, status counts, Heat, and target death are not one joint stochastic history.
+
+Exact oracles cover one 50% Slash cohort attached to target-death histories, two independent 50% Slash cohorts with a capped finite-health outcome, fallback to expected ticks after the two-cohort limit, 50% Electricity attached to direct-hit/defense histories, and mutually exclusive Slash/Electricity outcomes. `targetDamage.test.ts` and `damageCalc.test.ts` pass **335/335**. `npx tsc -b`, focused ESLint, `git diff --check`, and the 994-module production build pass.
+
+Four five-slot owned-rank optimizer oracles pass **4/4 in 536.59s** with two cohorts tracked. The one-cohort variant took **490.43s** and a four-cohort experiment took **630.35s**. A delayed-first-tick two-cohort variant took **541.43s**, so the simpler immediate branch timing was retained. These are sequential local timings, not a controlled benchmark. The selected two-cohort bound costs about 9% over the one-cohort run in this four-oracle sample while modeling a second independent status event exactly.
+
+The current-source seed `20261208` exact-scored legal one-mod neighbors across 12 cross-class Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic profiles, with eight slots and up to three Forma. Expected TTK found **0 improvements across 3,570 legal neighbors**. Strict `[0,5s)` DPS found **0 improvements across 3,750 legal neighbors**. Kuva Nukor and Mausolon (Archwing) reached the **600,000 DPS** ceiling in the fixed-window audit. Fixtures: `scripts/fixtures/tennohubExpectedTtkDoTCohortMixedDefenseHoldout20261208.json` and `scripts/fixtures/tennohubFixedWindowDpsDoTCohortMixedDefenseHoldout20261208.json`. These are bounded one-mod local checks, not exhaustive/global-optimality evidence.
+
+A refreshed same-model Lex Prime comparison on Grineer / 100,000 Health / 3,000 Armor scores the captured Underframe list at **1.9231s** Expected TTK and Tenno-Hub's candidate at **1.8029s**. Underframe's native Luck Averaged result was **57,433 DPS / 1.75s** in three repeated runs; its Auto Build search objective was not confirmed to match finite Expected TTK. This is not objective-matched native parity or broad superiority evidence. The Lex helper `scripts/compareLexPrimeUnderframeMatched.ts` had transcript debris and a truncated capacity condition; both were repaired, including Forma and duplicate/incompatible-mod checks.
+
+The final two-cohort source passes the one-worker repository suite at **62/62 files and 1,143/1,143 tests in 6,076.02s**. The seeded four-weapon owned-rank Expected TTK / 5s DPS oracle passes twice in isolation (**458.31s** and **454.44s**); after one full-suite run exceeded its old 600-second cap, its timeout was raised to 900 seconds. The coordinated mod-and-Arcane audit passes in **43.29s** in isolation; after a full-suite timeout at 60 seconds, its cap was raised to 120 seconds. These timeout adjustments affect test budgets only. TypeScript, focused ESLint, `git diff --check`, and the 994-module production build pass.
+
+IAB was available for the final visual attempt. The existing port-80 page reported stale build `2bf6faea`. `npm run dev` selected port 81 because port 80 is occupied, and IAB navigation timed out. A direct Vite server reported ready at `http://localhost:5173/Tenno-Hub/`, but both the IAB navigation and an independent local HTTP request timed out. The temporary server was stopped. Current-source visual replay, objective-matched native Underframe comparison, and browser Worker latency remain open; no other browser was used.
+
+## D15-MAGNETIC-MIXED-HISTORY-VALIDATION-AND-FOUR-SWAP-20261207 — status-correlation boundary and higher-order sample
+
+The merged shared-math source passed a focused refresh: `targetDamage.test.ts` and `damageCalc.test.ts` pass **330/330**; the Laetum mixed-defense Expected TTK and Afentis Owned Only polarity regressions pass **2/2**. Focused ESLint, `git diff --check`, and `npm run build` pass (994 modules). The refreshed full repository suite passes **62/62 files and 1,138/1,138 tests in 5,517.84s**.
+
+A prototype that averaged Magnetic eligibility over retained pool histories without retaining status ownership failed exact-history checks: one break case fell from **3** to **1.5** expected Electricity damage; the distinct-break-time oracle fell from **37.5** to **31.875**. The prototype was removed without changing production math. The evidence shows that status type weighting and proc presence cannot be corrected as independent marginals while Magnetic-break damage remains branch-coupled; a valid correction must carry status presence/count with the pool history that received it.
+
+Seed `20261210` sampled **64** exact legal four-mod replacements in each of 12 cross-class profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with eight slots, Catalyst, MR30, and up to three Forma. It found **0 improvements in 768 legal swaps** from **2,263 examined raw proposals**. Kuva Nukor and Mausolon (Archwing) reached the **600,000 DPS** strict five-second score cap, so their no-improvement samples do not distinguish builds that tie at that cap. The remaining profiles are bounded samples, not global-optimality or Underframe-superiority evidence.
+
+Fixture: `scripts/fixtures/tennohubFixedWindowMagneticHistoryFourSwapSample20261207.json`.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261210 --samples=64 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowMagneticHistoryFourSwapSample20261207.json
+```
+
+## D16-EXPECTED-TTK-GRINEER-HIGH-ARMOR-FOUR-SWAP-20261207 — cross-class finite-encounter sample
+
+Seed `20261211` sampled **32** legal four-mod replacements in each of 12 cross-class profiles against Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard / Realistic. Every baseline had finite Expected TTK. The sample found **0 improvements across 384 exact-scored legal swaps** from **1,306 examined raw proposals**. Total optimizer time was **328.63s**; the maximum profile time was **54.54s**. This is bounded local-search evidence and does not establish global optimality or superiority to Underframe.
+
+Fixture: `scripts/fixtures/tennohubExpectedTtkGrineerHighArmorFourSwapSample20261207.json`.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261211 --samples=32 --swap-size=4 --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkGrineerHighArmorFourSwapSample20261207.json
+```
+
 ## D14-OWNED-ONLY-POLARITY-SLOT-INVARIANCE-20261207 — Afentis slot-move regression
 
 Two supplied Afentis / Radial Attack Owned Only exports had identical mods, ranks, and polarity counts, but moved the same two Madurai and one Naramon polarities among unlocked slots. The optimizer reproduced a score change from **8,257.79** to **3,806.71**; with a reduced candidate pool it changed from **8,257.79** to **6,981.99**. That exposed physical slot ordering in the unlocked-slot candidate search.
@@ -7037,3 +7255,58 @@ node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=
 ```
 
 The duplicate scratch was reloaded to its saved High Voltage R3 build after the diagnostic; its calculator was reset, and no build was saved/shared. Current-source visual review and browser Worker latency remain open. This is one-profile diagnostic evidence, not broad Underframe superiority or proof of live-game behavior.
+## D22-SHARED-MAGNETIC-JOINT-DOT-FOUR-SWAP-20261214 — fresh cross-class four-mod samples
+
+The bounded shared encounter scorer retains Magnetic-break Electricity streams and up to two periodic-DoT count cohorts on the direct-hit defense histories that produced them. Seed `20261214` sampled 256 exact legal four-mod replacements in each of 12 weapon profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, and up to three Forma.
+
+| Objective | Improving samples | Legal sampled builds | Raw tuples examined / universe | Aggregate raw-tuple coverage | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Expected TTK | 0 | 3,072 | 10,402 / 394,627,660 | 0.002636% | 445.89s total; 37.16s mean; 150.59s max/profile |
+| Strict `[0,5s)` DPS | 0 | 3,072 | 8,712 / 283,828,790 | 0.003069% | 254.97s total; 21.25s mean; 28.08s max/profile |
+
+Profiles cover Braton Prime, Cedo, Laetum, Soma Prime, Broken War, Kuva Nukor, Nataruk, Torid, Acceltra Prime, Mausolon (Archwing), Helstrum, and Arca Titron. Every accepted sample was exact-scored and capacity-legal within the three-Forma limit. The proposal spaces are much larger than the samples; these checks show no sampled four-mod improvement from each optimizer baseline, not global optimality, native parity, or superiority to Underframe. Runtime is local Node time, not browser Worker latency.
+
+The oracles for the bounded encounter histories pass `targetDamage.test.ts` **133/133**. A fresh one-worker repository run passes **62/62 files and 1,147/1,147 tests in 5,979.07s**. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the 994-module production build pass.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkMagneticJointDotHistoriesMixedDefenseFourSwapSample20261214.json`
+- `scripts/fixtures/tennohubFixedWindowDpsMagneticJointDotHistoriesMixedDefenseFourSwapSample20261214.json`
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261214 --samples=256 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkMagneticJointDotHistoriesMixedDefenseFourSwapSample20261214.json
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261214 --samples=256 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowDpsMagneticJointDotHistoriesMixedDefenseFourSwapSample20261214.json
+```
+
+## D23-SHARED-FRACTIONAL-MULTISHOT-STATUS-HISTORIES-20261215 — cross-class four-mod samples
+
+Fractional multishot represents either the floor projectile count or one additional projectile. The finite encounter scorer now keeps that event branch attached to direct pool damage and chooses the matching status-proc count distribution for the same projectile count. This prevents a fractional projectile from contributing direct damage on a different history from the status rolls it can produce. Exact tracking remains bounded to supported status inputs and pool histories; other shapes use the expected-value fallback.
+
+The conditional N/N+1 status distributions must set `expectedDamageMultiplier` to the branch count. The normal optimizer supplies an explicit multiplier, so retaining the original fractional value had silently disabled the exact distribution. Both regression fixtures now include the production-shaped `expectedDamageMultiplier: 1.5` input. The one-type Slash oracle scores **15 direct damage, 2.5 first-tick status damage, and 5.5 Health remaining**; the mutually exclusive Slash/Toxin oracle scores **15 direct, 2 status, and 5 Health remaining**.
+
+Seed `20261215` sampled 256 exact legal four-mod replacements in each of 12 weapon profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, and up to three Forma.
+
+| Objective | Improving samples | Legal sampled builds | Raw tuples examined / universe | Aggregate raw-tuple coverage | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Expected TTK | 0 | 3,072 | 10,098 / 394,627,660 | 0.002559% | 591.25s total; 49.27s mean; 198.78s max/profile |
+| Strict `[0,5s)` DPS | 0 | 3,072 | 8,602 / 283,828,790 | 0.003031% | 298.08s total; 24.84s mean; 32.55s max/profile |
+
+The profiles were Braton Prime, Cedo, Laetum, Soma Prime, Broken War, Kuva Nukor, Nataruk, Torid, Acceltra Prime, Mausolon (Archwing), Verglas Prime, and Gram Prime. Ten overlap with the prior seed: all ten retained the same optimizer build and objective score, while measured optimizer time was 1.26× for Expected TTK and 1.18× for fixed-window DPS in this single run. The timing comparison is uncontrolled and must not be read as a stable slowdown estimate; it is local Node time, not browser Worker latency. These sparse samples show no sampled four-mod improvement from the optimizer baselines, not global optimality or Underframe superiority.
+
+`targetDamage.test.ts` passes **135/135**. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the 994-module production build pass. A fresh one-worker repository suite is running; its aggregate result is pending.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubExpectedTtkFractionalProjectileJointHistoriesMixedDefenseFourSwapSample20261215.json`
+- `scripts/fixtures/tennohubFixedWindowDpsFractionalProjectileJointHistoriesMixedDefenseFourSwapSample20261215.json`
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkPairSample.ts --seed=20261215 --samples=256 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubExpectedTtkFractionalProjectileJointHistoriesMixedDefenseFourSwapSample20261215.json
+npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261215 --samples=256 --swap-size=4 --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --output=scripts/fixtures/tennohubFixedWindowDpsFractionalProjectileJointHistoriesMixedDefenseFourSwapSample20261215.json
+```
+
+## D21-PORT-80-AFENTIS-SOURCE-ALIGNMENT-20261209 — unlocked polarity order correction
