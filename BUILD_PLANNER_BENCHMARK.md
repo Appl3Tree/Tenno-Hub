@@ -1,3 +1,41 @@
+## D37-THREE-ATTACK-THREE-TYPE-DOT-HISTORIES-20261210
+
+The bounded exact periodic-status history now keeps nine active cohort slots and up to 32 encounter pool states, enough to retain three overlapping attacks when each attack can produce one mutually exclusive Slash, Toxin, or Electricity proc. The existing limits remain three status types per event, four same-type procs per cohort, and 512 transitions per event. Histories or expansions beyond these bounds still use the existing expected-value fallback. This changes shared encounter math only.
+
+### Exact three-attack Health-cap oracle
+
+Three attacks at t=0, 2, and 4 each make one equally weighted status roll among Slash, Toxin, and Electricity. Each proc contributes 24 Slash, 12 Toxin, or 6 Electricity damage over six ticks. Against 16 Health through t=4, enumerating all 27 equally likely ordered histories and capping each at Health yields **356/27 (13.185185) expected status damage** and **76/27 (2.814815) Health remaining**. The prior 16-state / six-cohort bound returned 13 damage and 3 Health remaining after history merging. Regression: `keeps three overlapping three-type DoT cohorts exact through Health capping` in `targetDamage.test.ts`.
+
+### Full legal one-mod neighborhoods
+
+All eight full-pool add/remove/replacement scans use Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic state; eight slots, Catalyst, up to three Forma, and maximum-rank eligible mods. Every baseline and scored neighbor is capacity-legal.
+
+| Objective | Profile | Optimizer score | Legal neighbors | Improving neighbors |
+| --- | --- | ---: | ---: | ---: |
+| Expected TTK | Braton Prime / Normal Attack | 3.9118s | 216 | 0 |
+| Expected TTK | Cedo / Normal Attack | 10.4870s | 270 | 0 |
+| Expected TTK | Laetum / Normal Attack | 4.0000s | 271 | 0 |
+| Expected TTK | Kuva Nukor / Normal Attack | 3.5625s | 405 | 0 |
+| Strict `[0,5s)` DPS | Braton Prime / Normal Attack | 215,702.28 | 215 | 0 |
+| Strict `[0,5s)` DPS | Cedo / Normal Attack | 248,932.33 | 284 | 0 |
+| Strict `[0,5s)` DPS | Laetum / Normal Attack | 501,796.92 | 293 | 0 |
+| Strict `[0,5s)` DPS | Kuva Nukor / Normal Attack | 600,000.00 | 412 | 0 |
+
+The complete legal one-mod neighborhood has **zero improvements across 2,366 neighbors**: 1,162 Expected TTK and 1,204 strict-window. The eight scores reproduce D36 within numerical precision; Kuva Nukor reaches the 600,000 DPS ceiling implied by the target's total pools. This is local stability for four profiles only, not global optimality, Underframe superiority, native parity, or live-game accuracy.
+
+`targetDamage.test.ts` passes **144/144**; `npm run build` passes TypeScript and transforms **999 modules**; focused ESLint and `git diff --check` pass. The full repository suite was not rerun. The recorded optimizer runs totaled **390.07s** in one local Node run; fixed-window scoring used one optimizer run per profile. These are not controlled timing or browser Worker comparisons.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubThreeAttackDotBratonCorpusTtk20261301.json`
+- `scripts/fixtures/tennohubThreeAttackDotCedoCorpusTtk20261302.json`
+- `scripts/fixtures/tennohubThreeAttackDotLaetumCorpusTtk20261303.json`
+- `scripts/fixtures/tennohubThreeAttackDotKuvaNukorCorpusTtk20261304.json`
+- `scripts/fixtures/tennohubThreeAttackDotBratonCorpusWindow20261305.json`
+- `scripts/fixtures/tennohubThreeAttackDotCedoCorpusWindow20261306.json`
+- `scripts/fixtures/tennohubThreeAttackDotLaetumCorpusWindow20261307.json`
+- `scripts/fixtures/tennohubThreeAttackDotKuvaNukorCorpusWindow20261308.json`
+
 ## D36-OVERLAPPING-THREE-TYPE-DOT-HISTORIES-20261210
 
 The bounded exact periodic-status history now has six active cohort slots, enough to retain the three mutually exclusive DoT types from each of two overlapping attacks. The maximum remains three status types per attack, four same-type procs per cohort, 16 encounter states, and 512 transitions per event. Unsupported histories and expansions beyond those bounds retain the existing expected-value fallback. This changes shared encounter math only.

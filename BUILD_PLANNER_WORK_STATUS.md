@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-10
 
+## CURRENT CHECKPOINT — 2026-12-10 (three overlapping attacks with three DoT types)
+
+- **Shared encounter math:** bounded exact histories now retain nine active DoT cohorts across up to 32 encounter pool states, covering three overlapping attacks that can each branch among three mutually exclusive DoT types. Per-event types remain capped at three, same-type procs at four per cohort, and transitions at 512 per event; unsupported or over-bound cases retain the expected-value fallback. No weapon-specific behavior was added.
+- **Exact three-attack Health-cap oracle:** three attacks at t=0, 2, and 4 choose Slash, Toxin, or Electricity equally against 16 Health. Exact capping over 27 histories gives **356/27 status damage** and **76/27 Health remaining** through t=4; the previous 16-state / six-cohort bound returned 13 damage and 3 Health remaining.
+- **Cross-class optimizer audits:** full legal one-mod add/remove/replacement scans under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic found **0 improving moves across 1,162 Expected TTK neighbors** and **0 across 1,204 strict `[0,5s)` DPS neighbors** in Braton Prime, Cedo, Laetum, and Kuva Nukor. Scores reproduce D36 within numerical precision. This is four-profile local-neighborhood evidence, not global optimality or Underframe superiority.
+- **Validation:** `targetDamage.test.ts` **144/144**, TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun. Recorded optimizer runs totaled **390.07s** in local Node, not a browser Worker measurement.
+- **Still open:** longer and wider status/pool/death histories beyond the bounded branching limits, objective-matched native Underframe comparisons, controlled browser Worker latency, and broader search beyond legal one-mod neighbors. Detailed weapon-specific mechanics remain paused.
+- Full results and eight fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D37.
+
 ## PRIOR CHECKPOINT — 2026-12-10 (full legal one-mod neighbor audits)
 
 - **Optimizer audit:** full legal one-mod add/remove/replacement scans under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic found **0 improving moves across 1,162 Expected TTK neighbors** and **0 across 1,204 strict `[0,5s)` DPS neighbors** in Braton Prime, Cedo, Laetum, and Kuva Nukor. Every returned baseline is capacity-legal; all eight scores reproduce the D34 seeded audit. This proves local one-mod stability for these profiles only, not global optimality or Underframe superiority.
@@ -10,7 +19,7 @@ Last updated: 2026-12-10
 - **Still open:** multi-mod/global search evidence, broader status/pool/death correlation, objective-matched native Underframe comparisons, and controlled Worker latency. Detailed weapon-specific mechanics remain paused.
 - Full results and eight exact-neighbor fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D35.
 
-## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (overlapping three-type DoT histories)
+## PRIOR CHECKPOINT — 2026-12-10 (overlapping three-type DoT histories)
 
 - **Shared encounter math:** the bounded exact status history now supports up to six active DoT cohorts, enough for two overlapping attacks that each branch among Slash, Toxin, and Electricity. The 16-state / 512-transition limits and four-proc-per-type cap remain; histories that exceed the bounds use the existing expected-value fallback.
 - **Two-attack health-cap oracle:** two attacks at t=0 and t=2 independently select one of those three types against 10 Health. At t=3, exact capping across the nine ordered histories yields **76/9 status damage** and **14/9 Health remaining**; the former three-slot fallback returned 8 damage and 2 Health remaining.

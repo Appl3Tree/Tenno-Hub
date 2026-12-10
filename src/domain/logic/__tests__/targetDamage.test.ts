@@ -1981,6 +1981,34 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps three overlapping three-type DoT cohorts exact through Health capping", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 16,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1, toxin: 1, electricity: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 2,
+            maxAttacks: 3,
+            maxDurationSeconds: 4,
+            dotDamagePerAttackByType: { slash: 48, toxin: 24, electricity: 12 },
+            dotDamagePerApplicationByType: { slash: 24, toxin: 12, electricity: 6 },
+        });
+
+        // By t=4, the first two attacks contribute 16/8/5 and 8/4/3 for
+        // Slash/Toxin/Electricity. The third contributes 0/0/1 because its
+        // Slash/Toxin procs have not ticked yet. Across 27 ordered histories,
+        // Health capping gives 356/27 damage and 76/27 Health remaining.
+        expect(result.attacks).toBe(3);
+        expect(result.statusDamageByPool.health).toBeCloseTo(356 / 27, 12);
+        expect(result.remainingPools.health).toBeCloseTo(76 / 27, 12);
+    });
+
     it("reuses the bounded history slots for nonoverlapping DoT cohorts", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

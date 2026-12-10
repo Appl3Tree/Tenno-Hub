@@ -1,0 +1,296 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Cedo",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 104,
+  "eligibleFullPoolCandidates": 59,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Frail Momentum",
+        "rank": 5
+      },
+      {
+        "name": "Primed Point Blank",
+        "rank": 10
+      },
+      {
+        "name": "Primed Chilling Grasp",
+        "rank": 10
+      },
+      {
+        "name": "Shell Shock",
+        "rank": 3
+      },
+      {
+        "name": "Shotgun Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Cleanse Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Hell's Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Shotgun Barrage",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "vazarin",
+      "",
+      "",
+      "madurai",
+      "madurai",
+      ""
+    ],
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 248932.3337048803,
+      "damageInWindow": 1244661.6685244015,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 54,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 499999.99999999994,
+          "shields": 326232.8298439422,
+          "health": 126421.25658741682
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 173767.1701560579,
+          "health": 385612.8749656616
+        },
+        "statusApplicationsByType": {
+          "puncture": 1.6229907692307697,
+          "magnetic": 1.798449230769231,
+          "electricity": 3.0705230769230774
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1487965.8684469217
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 1512034.1315530785,
+        "damagePerAttack": 28000.632065797752,
+        "damagePerSecond": 302406.8263106157
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 1244661.6685244015,
+        "damagePerSecond": 248932.3337048803,
+        "directDamageByPool": {
+          "overguard": 499999.99999999994,
+          "shields": 326232.8298439422,
+          "health": 126421.25658741682
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 173767.1701560579,
+          "health": 118240.41193698463
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 19330.9,
+        "score": {
+          "damagePerSecond": 248932.3337048803,
+          "damageInWindow": 1244661.6685244015,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 700,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 700
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 284,
+  "exactScoresComputed": 284,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 246337.82335457037,
+    "damageInWindow": 1231689.116772852,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Frail Momentum",
+      "incoming": "Accelerated Blast"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 246337.82335457037,
+      "damageInWindow": 1231689.116772852,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Frail Momentum",
+        "incoming": "Accelerated Blast"
+      }
+    },
+    {
+      "damagePerSecond": 242905.96589093277,
+      "damageInWindow": 1214529.829454664,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Shotgun Barrage",
+        "incoming": "Accelerated Blast"
+      }
+    },
+    {
+      "damagePerSecond": 235438.01474607908,
+      "damageInWindow": 1177190.0737303954,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Frail Momentum",
+        "incoming": "Magnetic Strafe"
+      }
+    },
+    {
+      "damagePerSecond": 234673.9434018992,
+      "damageInWindow": 1173369.717009496,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Hell's Chamber",
+        "incoming": "Galvanized Hell"
+      }
+    },
+    {
+      "damagePerSecond": 232510.058195656,
+      "damageInWindow": 1162550.29097828,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Shotgun Barrage",
+        "incoming": "Magnetic Strafe"
+      }
+    },
+    {
+      "damagePerSecond": 231939.01639893153,
+      "damageInWindow": 1159695.0819946576,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Shotgun Elementalist",
+        "incoming": "Atomic Fallout"
+      }
+    },
+    {
+      "damagePerSecond": 231364.89501735783,
+      "damageInWindow": 1156824.475086789,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Point Blank",
+        "incoming": "Shotgun Savvy"
+      }
+    },
+    {
+      "damagePerSecond": 224167.94956739372,
+      "damageInWindow": 1120839.7478369686,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Cleanse Corpus",
+        "incoming": "Accelerated Blast"
+      }
+    },
+    {
+      "damagePerSecond": 224164.21043300154,
+      "damageInWindow": 1120821.0521650077,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Cleanse Corpus",
+        "incoming": "Magnetic Strafe"
+      }
+    },
+    {
+      "damagePerSecond": 223456.52024298307,
+      "damageInWindow": 1117282.6012149153,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Frail Momentum",
+        "incoming": "Frigid Blast"
+      }
+    }
+  ]
+}
