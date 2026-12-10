@@ -5,6 +5,7 @@ import {
     getKomiLegalMoves,
     getKomiRecommendation,
     komiPointLabel,
+    otherKomiSide,
     playKomiMove,
     type KomiBoardSize,
     type KomiDifficulty,
@@ -26,9 +27,10 @@ function sideName(side: KomiSide): string {
     return side === "you" ? "You" : "House";
 }
 
-function captureSummary(position: KomiPosition, legalMoveCount: number): string {
+function captureSummary(position: KomiPosition, legalMoveCount: number, isDrawn: boolean): string {
     if (position.winner) return `${sideName(position.winner)} reached 10 captures and won.`;
-    if (legalMoveCount === 0) return "No legal moves remain on this board.";
+    if (isDrawn) return "Draw detected · neither side has a legal placement before reaching 10 captures.";
+    if (legalMoveCount === 0) return `${sideName(position.toMove)} has no legal placement. Restart if you want to win this match.`;
     return `${sideName(position.toMove)} to move · ${legalMoveCount} legal ${legalMoveCount === 1 ? "point" : "points"}`;
 }
 
@@ -41,6 +43,12 @@ export default function KomiSolver() {
     const [showStrategy, setShowStrategy] = useState(true);
 
     const legalPoints = useMemo(() => new Set(getKomiLegalMoves(position)), [position]);
+    const currentSideBlocked = !position.winner && legalPoints.size === 0;
+    const opponentHasLegalMoves = useMemo(() => {
+        if (!currentSideBlocked) return true;
+        return getKomiLegalMoves({ ...position, toMove: otherKomiSide(position.toMove) }).length > 0;
+    }, [currentSideBlocked, position]);
+    const isDrawn = currentSideBlocked && !opponentHasLegalMoves;
     const recommendation = useMemo(() => {
         if (!practiceMode && position.toMove === "house" && !position.winner) return null;
         return getKomiRecommendation(position);
@@ -52,7 +60,7 @@ export default function KomiSolver() {
     }, [position.moves]);
 
     useEffect(() => {
-        if (!practiceMode || position.toMove !== "house" || position.winner) return;
+        if (!practiceMode || position.toMove !== "house" || position.winner || legalPoints.size === 0) return;
         const timeout = window.setTimeout(() => {
             const point = chooseKomiPracticeMove(position, difficulty);
             if (point === null) {
@@ -68,7 +76,7 @@ export default function KomiSolver() {
                 : `House played ${komiPointLabel(point, position.size)}.`);
         }, 420);
         return () => window.clearTimeout(timeout);
-    }, [difficulty, practiceMode, position]);
+    }, [difficulty, legalPoints.size, practiceMode, position]);
 
     function playAt(point: number) {
         if (practiceMode && position.toMove === "house") return;
@@ -105,6 +113,12 @@ export default function KomiSolver() {
         setStatus("New match · You play first.");
     }
 
+    function restartMatch() {
+        setPosition(createKomiPosition(position.size));
+        setUndoStack([]);
+        setStatus(practiceMode ? "New practice match · You play first." : "New match · You play first.");
+    }
+
     function setNextSide(side: KomiSide) {
         if (practiceMode) return;
         setPosition((current) => ({ ...current, toMove: side }));
@@ -118,8 +132,14 @@ export default function KomiSolver() {
         setStatus("Practice match started · You play first.");
     }
 
-    const practiceHouseTurn = practiceMode && position.toMove === "house" && !position.winner;
-    const statusText = position.winner ? `${sideName(position.winner)} wins` : status || captureSummary(position, legalPoints.size);
+    const practiceHouseTurn = practiceMode && position.toMove === "house" && !position.winner && !currentSideBlocked;
+    const statusText = position.winner
+        ? `${sideName(position.winner)} wins`
+        : isDrawn
+            ? "Draw detected · neither side can make a legal move."
+            : currentSideBlocked
+                ? `${sideName(position.toMove)} has no legal move · restart to avoid a stuck match.`
+                : status || captureSummary(position, legalPoints.size, isDrawn);
 
     return (
         <div className="komi-page">
@@ -158,10 +178,10 @@ export default function KomiSolver() {
                     <span className="komi-score-caption">captures</span>
                 </div>
                 <div className="komi-turn-indicator">
-                    <span className={position.winner ? "komi-turn-pill is-finished" : `komi-turn-pill is-${position.toMove}`}>
-                        {position.winner ? "MATCH OVER" : practiceHouseTurn ? "HOUSE THINKING" : `${sideName(position.toMove).toUpperCase()} TO MOVE`}
+                    <span className={position.winner || currentSideBlocked ? "komi-turn-pill is-finished" : isDrawn ? "komi-turn-pill is-draw" : `komi-turn-pill is-${position.toMove}`}>
+                        {position.winner ? "MATCH OVER" : isDrawn ? "DRAW DETECTED" : currentSideBlocked ? "NO LEGAL MOVE" : practiceHouseTurn ? "HOUSE THINKING" : `${sideName(position.toMove).toUpperCase()} TO MOVE`}
                     </span>
-                    {position.winner ? <strong>{sideName(position.winner)} wins</strong> : <span>{position.moves.length} stones played</span>}
+                    {position.winner ? <strong>{sideName(position.winner)} wins</strong> : isDrawn ? <strong>Neither side can reach 10</strong> : <span>{position.moves.length} stones played</span>}
                 </div>
                 <div className="komi-score-seat is-house">
                     <span className="komi-score-stone" aria-hidden="true" />
@@ -203,7 +223,7 @@ export default function KomiSolver() {
                     <div className="komi-board-panel-head">
                         <div>
                             <h2>{position.size} × {position.size} board</h2>
-                            <p>{statusText}</p>
+                            <p role="status" aria-live="polite">{statusText}</p>
                         </div>
                         <span className="komi-orthogonal-tag">ORTHOGONAL CAPTURES</span>
                     </div>
@@ -263,7 +283,7 @@ export default function KomiSolver() {
                     </div>
 
                     <div className="komi-board-foot">
-                        <p>{captureSummary(position, legalPoints.size)}</p>
+                        <p>{captureSummary(position, legalPoints.size, isDrawn)}</p>
                         <div className="komi-legend">
                             <span><i className="is-you" /> You</span>
                             <span><i className="is-house" /> House</span>
@@ -273,7 +293,7 @@ export default function KomiSolver() {
                 </section>
 
                 <aside className="komi-side-panel">
-                    <section className="komi-recommendation-card">
+                    <section className={`komi-recommendation-card${isDrawn ? " is-draw" : currentSideBlocked ? " is-blocked" : ""}`}>
                         <div className="komi-card-topline">
                             <span className="komi-card-kicker">{!practiceMode && position.toMove === "house" && !position.winner ? "HOUSE TURN" : "BEST MOVE"}</span>
                             {recommendation && <span className={`komi-recommend-kind is-${recommendation.kind}`}>{recommendation.kind === "corner-trap" ? "PUBLISHED LINE" : "TACTICAL"}</span>}
@@ -282,6 +302,18 @@ export default function KomiSolver() {
                             <>
                                 <h2>{sideName(position.winner)} wins</h2>
                                 <p>The match is complete at {position.captures[position.winner]} captures.</p>
+                            </>
+                        ) : isDrawn ? (
+                            <>
+                                <h2>Draw detected</h2>
+                                <p>Neither side has a legal placement, and neither reached 10 captures. The published rules don’t define a separate stalemate result, but this board is locked under the modeled rules. Restart to begin a winnable match.</p>
+                                <button type="button" className="komi-apply-button" onClick={restartMatch}>Restart match</button>
+                            </>
+                        ) : currentSideBlocked ? (
+                            <>
+                                <h2>{sideName(position.toMove)} has no legal move</h2>
+                                <p>This match cannot progress on the current turn under the modeled rules. If you’re trying to win, restart now.</p>
+                                <button type="button" className="komi-apply-button" onClick={restartMatch}>Restart match</button>
                             </>
                         ) : !practiceMode && position.toMove === "house" ? (
                             <>

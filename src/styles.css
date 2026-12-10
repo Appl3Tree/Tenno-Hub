@@ -1045,6 +1045,7 @@ body,
 .komi-turn-pill { border: 1px solid rgba(85, 200, 232, 0.35); border-radius: 999px; padding: 0.3rem 0.6rem; color: #a6ecff; background: rgba(17, 91, 120, 0.24); font-size: 0.53rem; font-weight: 900; letter-spacing: 0.09em; white-space: nowrap; }
 .komi-turn-pill.is-house { border-color: rgba(177, 202, 214, 0.28); color: #d0dfe6; background: rgba(52, 66, 76, 0.32); }
 .komi-turn-pill.is-finished { border-color: rgba(244, 199, 106, 0.48); color: #ffe3a2; background: rgba(112, 75, 20, 0.22); }
+.komi-turn-pill.is-draw { border-color: rgba(244, 199, 106, 0.62); color: #ffe3a2; background: rgba(112, 75, 20, 0.3); }
 .komi-mode-row { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; margin-bottom: 0.65rem; }
 .komi-mode-switch { display: inline-flex; gap: 0.2rem; border: 1px solid rgba(105, 180, 207, 0.18); border-radius: 999px; padding: 0.17rem; background: rgba(5, 15, 24, 0.56); }
 .komi-mode-switch button, .komi-turn-control button { border: 0; border-radius: 999px; padding: 0.32rem 0.6rem; color: #7896a5; background: transparent; font-size: 0.59rem; font-weight: 800; }
@@ -1090,6 +1091,7 @@ body,
 .komi-ko-legend { color: #e4b27a; }
 .komi-side-panel { display: flex; flex-direction: column; gap: 0.55rem; }
 .komi-recommendation-card { padding: 0.8rem; }
+.komi-recommendation-card.is-draw, .komi-recommendation-card.is-blocked { border-color: rgba(244, 199, 106, 0.45); }
 .komi-card-topline { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .komi-card-kicker { color: #78d8f1; font-size: 0.55rem; font-weight: 950; letter-spacing: 0.15em; }
 .komi-recommend-kind { border: 1px solid rgba(96, 191, 219, 0.23); border-radius: 999px; padding: 0.17rem 0.4rem; color: #85b8c9; background: rgba(13, 68, 87, 0.28); font-size: 0.43rem; font-weight: 900; letter-spacing: 0.07em; }
