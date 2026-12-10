@@ -143,6 +143,7 @@ interface AttackDamageMultiplierOutcome {
 }
 
 const MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES = 64;
+const MAX_EXACT_DOT_PROCS_PER_TYPE = 3;
 
 const projectileDotSeedRowKey = (row: Partial<Record<StatusDamageType, number>>) => Object.entries(row)
     .sort(([left], [right]) => left.localeCompare(right))
@@ -1282,8 +1283,9 @@ export function simulateExpectedWeaponEncounter(
         ];
         // Keep at most two active status-count slots attached to the bounded
         // pool histories. Completed events release their slot after the final
-        // tick. A vector outcome preserves mutually exclusive status types from
-        // the same weighted roll; each slot encodes zero, one, or two procs.
+        // tick. Each slot uses two bits for zero to three same-type procs. A
+        // vector outcome preserves mutually exclusive status types from the
+        // same weighted roll.
         if (
             uniqueTypes.length === 0 ||
             uniqueTypes.length > maxTrackedDotStatusCohorts ||
@@ -1293,7 +1295,7 @@ export function simulateExpectedWeaponEncounter(
             allDistributions.some((distribution) => distribution.outcomes.some((outcome) =>
                 uniqueTypes.some((type) => {
                     const count = outcome.counts[type] ?? 0;
-                    return !Number.isInteger(count) || count < 0 || count > 2;
+                    return !Number.isInteger(count) || count < 0 || count > MAX_EXACT_DOT_PROCS_PER_TYPE;
                 }),
             )) ||
             (hasPendingProjectilePresence && !fractionalProjectileOutcomes) ||
@@ -2210,7 +2212,7 @@ export function simulateExpectedWeaponEncounter(
                         rolls,
                         typeProbabilities,
                         activeDotTypes,
-                        2,
+                        MAX_EXACT_DOT_PROCS_PER_TYPE,
                         maxEncounterPoolStates,
                     );
                     if (outcomes && activeDotTypes.every((type) => {
@@ -4584,7 +4586,7 @@ function weightedStatusProcCountDistribution(
     statusRollsPerAttackRaw: number,
     typeProbabilityRaw: number,
     statusChanceMultiplierRaw = 1,
-    maximumCount = 2,
+    maximumCount = MAX_EXACT_DOT_PROCS_PER_TYPE,
 ): StatusProcCountOutcome[] | null {
     const projectileCount = finiteNonNegative(projectileCountRaw);
     const typeProbability = clampProbability(typeProbabilityRaw);
@@ -4667,7 +4669,7 @@ function weightedStatusProcCountVectorDistribution(
     statusRollsPerAttackRaw: number,
     typeProbabilitiesByType: Partial<Record<StatusDamageType, number>>,
     types: readonly StatusDamageType[],
-    maximumCount = 2,
+    maximumCount = MAX_EXACT_DOT_PROCS_PER_TYPE,
     maximumOutcomes = 16,
 ): StatusProcCountVectorOutcome[] | null {
     const projectileCount = finiteNonNegative(projectileCountRaw);
@@ -4797,7 +4799,7 @@ function weightedProjectileStatusProcCountVectorDistribution(
     statusRollsPerAttackRaw: number,
     typeProbabilitiesByType: Partial<Record<StatusDamageType, number>>,
     types: readonly StatusDamageType[],
-    maximumCount = 2,
+    maximumCount = MAX_EXACT_DOT_PROCS_PER_TYPE,
     maximumOutcomes = 512,
 ): StatusProcCountVectorOutcome[] | null {
     const projectileCount = finiteNonNegative(projectileCountRaw);

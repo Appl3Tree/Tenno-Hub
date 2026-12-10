@@ -1864,6 +1864,35 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps three-projectile Slash and Toxin vectors exact through Health capping and death", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 10,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 3,
+            expectedDamageMultiplier: 3,
+            statusProcWeightsByType: { slash: 1, toxin: 1 },
+            statusRollsPerAttack: 3,
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            dotDamagePerAttackByType: { slash: 36, toxin: 18 },
+            dotDamagePerApplicationByType: { slash: 24, toxin: 12 },
+        });
+
+        // Each projectile applies Slash or Toxin with equal probability, so
+        // Slash count k is Binomial(3, 0.5) and Toxin count is 3-k. Their
+        // first ticks deal 4k + 2(3-k) damage against 10 Health, producing
+        // expected damage 8.75 and expected remaining Health 1.25. Histories
+        // with k >= 2 kill; mean-count fallback instead deals 9 and kills none.
+        expect(result.statusDamageByPool.health).toBeCloseTo(8.75, 12);
+        expect(result.remainingPools.health).toBeCloseTo(1.25, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("reuses the bounded history slots for nonoverlapping DoT cohorts", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

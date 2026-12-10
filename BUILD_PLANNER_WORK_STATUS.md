@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-10
 
+## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (three-proc joint DoT histories)
+
+- **Shared encounter math:** the bounded exact DoT history now represents zero through three same-type procs per attack in each of two active status slots. The 16-state and 512-transition bounds remain; larger counts or distributions still use the existing fallback. No weapon-specific behavior was added.
+- **Exact pool/death oracle:** three projectiles choose Slash or Toxin with equal probability. Against 10 Health, their first ticks produce **8.75 expected status damage**, **1.25 expected Health remaining**, and an exact **50% kill probability**. Mean-count fallback incorrectly scores 9 damage and no killed histories. The new oracle failed on the prior implementation; the earlier single-type probe measured fallback 6 versus exact 5.75.
+- **Cross-class optimizer audits:** under mixed Corpus defenses (2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic), four classes each had eight sampled legal one-mod replacements for Expected TTK and strict `[0,5s)` DPS. **0 / 32** sampled moves improved in either objective. All sampled builds were legal. These are sparse same-model samples, not global optimality or Underframe superiority.
+- **Runtime:** eight optimizer runs totaled **365s**, with a maximum of **82.2s** for Braton Prime Expected TTK. These are one-run local measurements; browser Worker latency remains open.
+- **Validation:** `targetDamage.test.ts` **140/140**; TypeScript; focused ESLint; diff check; production build (**999 modules**). The full repository suite was not rerun. Details and eight fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D32.
+- **Still open:** exact histories beyond three same-type procs and two concurrent DoT types, broader status/pool/death correlation, objective-matched native Underframe comparisons, and controlled Worker latency. Detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (reusable DoT history slots and multi-element TTK packages)
 
 - **Shared encounter histories:** up to two active periodic-DoT count cohorts now release their bounded history slots after their final scheduled tick. Later nonoverlapping applications can use those exact branches instead of falling back to mean status counts. Cohorts whose first tick falls beyond the scoring horizon are not allocated a slot. No weapon-specific behavior was added.
