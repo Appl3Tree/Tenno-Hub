@@ -1,3 +1,26 @@
+## D41-CROSS-CLASS-STRICT-WINDOW-TRIPLE-SAMPLE-20261210
+
+Seed `20261321` sampled 256 legal three-mod replacements around each Auto Optimize build across 12 cross-class profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each build used eight slots, a Catalyst, MR30, up to three Forma, maximum-rank incoming mods, and no Arcane or Exilus optimization. The strict `[0,5s)` scorer exact-evaluated each accepted build; all optimizer baselines and sampled builds were capacity-legal.
+
+| Profile | Auto Optimize strict `[0,5s)` DPS | Best sampled triple DPS | Raw proposals examined | Improving triples |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 215,702.28 | 122,616.11 | 808 | 0 |
+| Cedo / Normal Attack | 248,932.33 | 210,872.89 | 507 | 0 |
+| Laetum / Normal Attack | 501,796.92 | 223,631.86 | 585 | 0 |
+| Soma Prime / Fully Spooled | 354,201.42 | 214,116.37 | 558 | 0 |
+| Broken War / Normal Attack | 30,247.15 | 19,812.18 | 457 | 0 |
+| Kuva Nukor / Normal Attack | 600,000.00 | 291,635.39 | 464 | 0 |
+| Nataruk / Perfect Shot | 299,256.26 | 253,434.22 | 556 | 0 |
+| Torid / Grenade Impact | 53,306.85 | 30,247.70 | 899 | 0 |
+| Tenet Envoy / Rocket Explosion | 350,495.08 | 144,474.06 | 495 | 0 |
+| Corvas Prime / Charged Shot | 442,386.96 | 272,656.18 | 732 | 0 |
+| Verglas Prime / Normal Attack | 277,695.45 | 94,814.36 | 667 | 0 |
+| Gram Prime / Heavy Slam Attack | 270,620.40 | 201,808.46 | 502 | 0 |
+
+The sample found **zero improvements across 3,072 legal triples** from 7,230 raw proposals. Recorded optimizer and exact-scoring calls totaled **433.38s** in one local Node run (**351.59s optimizer, 81.79s scoring**); this is not browser Worker latency or a controlled timing comparison. These are bounded samples, not exhaustive three-mod neighborhoods, global-optimality proof, or objective-matched Underframe evidence.
+
+Fixture: `scripts/fixtures/tennohubCrossClassCorpusWindowTripleSample20261321.json`.
+
 ## D40-CROSS-CLASS-EXPECTED-TTK-PAIR-SAMPLE-20261210
 
 Seed `20261319` sampled 256 legal two-mod replacements around each Auto Optimize build across 12 cross-class profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each build used eight slots, a Catalyst, MR30, up to three Forma, maximum-rank incoming mods, and no Arcane or Exilus optimization. Scoring used finite Expected TTK; all baselines and sampled builds were capacity-legal.
