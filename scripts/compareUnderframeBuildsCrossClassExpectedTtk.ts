@@ -103,6 +103,31 @@ const PROFILES: Profile[] = [
 
 const REALISTIC: ConditionalState = { mode: "realistic" };
 const MAX_FORMA = 3;
+function option(name: string, fallback: string): string {
+    const prefix = `--${name}=`;
+    return process.argv.find((argument) => argument.startsWith(prefix))?.slice(prefix.length) ?? fallback;
+}
+
+function numericOverride(name: string): number | undefined {
+    const rawValue = option(name, "").trim();
+    if (!rawValue) return undefined;
+    const value = Number(rawValue);
+    if (!Number.isFinite(value) || value < 0) throw new Error(`--${name} must be a non-negative number`);
+    return value;
+}
+
+const selectedWeapon = option("weapon", "").trim().toLowerCase();
+const factionOverride = option("faction", "").trim();
+const targetOverrides = {
+    ...(numericOverride("health") !== undefined ? { health: numericOverride("health") } : {}),
+    ...(numericOverride("shields") !== undefined ? { shields: numericOverride("shields") } : {}),
+    ...(numericOverride("overguard") !== undefined ? { overguard: numericOverride("overguard") } : {}),
+    ...(numericOverride("armor") !== undefined ? { armor: numericOverride("armor") } : {}),
+};
+const outputPath = option(
+    "output",
+    "scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261210.json",
+);
 const CAPACITY_CONFIG = {
     weaponRank: 30,
     hasCatalyst: true,
@@ -175,7 +200,18 @@ function score(
 
 const catalog = getWeaponCatalog();
 const outputProfiles = [];
-for (const profile of PROFILES) {
+const selectedProfiles = PROFILES.filter((profile) =>
+    !selectedWeapon || profile.name.toLowerCase() === selectedWeapon,
+);
+if (selectedProfiles.length === 0) throw new Error(`No comparison profile found for ${selectedWeapon}`);
+for (const profile of selectedProfiles) {
+    const targetFaction = factionOverride || (profile.name === "Acceltra Prime" ? "Corpus" : "Grineer");
+    const target = { ...profile.target, ...targetOverrides };
+    if (Object.keys(targetOverrides).length > 0) {
+        target.description = `${targetFaction} audit target: ${target.health.toLocaleString("en-US")} Health / ` +
+            `${target.shields.toLocaleString("en-US")} Shields / ${target.overguard.toLocaleString("en-US")} Overguard / ` +
+            `${target.armor.toLocaleString("en-US")} Armor`;
+    }
     const fixture: CapturedBuildFixture = profile.fixturePath
         ? JSON.parse(readFileSync(resolve("scripts/fixtures", profile.fixturePath), "utf8")) as CapturedBuildFixture
         : { weaponName: profile.name, underframeMods: profile.underframeMods ?? [] };
@@ -189,12 +225,12 @@ for (const profile of PROFILES) {
     const pool = filterBuilderExpertVariants(getModsForWeapon(weapon));
     const baseline = resolveBuild(weapon, pool, fixture.underframeMods);
     const baselineCapacity = capacityPlan(weapon, baseline.entries);
-    const baselineScore = score(weapon, baseline.effects, profile.name === "Acceltra Prime" ? "Corpus" : "Grineer", profile.target);
+    const baselineScore = score(weapon, baseline.effects, targetFaction, target);
     const candidates = filterBuilderExpertVariants(getModsForWeapon(weapon));
     const startedAt = Date.now();
     const optimized = optimizeBuild(weapon, candidates, "timeToKill", weapon.baseSlotCount, {
-        targetFaction: profile.name === "Acceltra Prime" ? "Corpus" : "Grineer",
-        targetProfileOverride: profile.target,
+        targetFaction,
+        targetProfileOverride: target,
         conditionalState: REALISTIC,
         allowNonMaxRank: false,
         allowCatalyst: true,
@@ -224,7 +260,7 @@ for (const profile of PROFILES) {
         polarities: optimized.slotPolarities,
     };
     const optimizedEffects = optimizedEntries.map(({ mod, rank }) => mod.effectsByRank[rank] ?? mod.effect);
-    const optimizedScore = score(weapon, optimizedEffects, profile.name === "Acceltra Prime" ? "Corpus" : "Grineer", profile.target);
+    const optimizedScore = score(weapon, optimizedEffects, targetFaction, target);
     const baseTtk = baselineScore.finiteExpectedTtkSeconds;
     const candidateTtk = optimizedScore.finiteExpectedTtkSeconds;
 
@@ -232,8 +268,8 @@ for (const profile of PROFILES) {
         weapon: profile.name,
         category: catalogWeapon.category,
         attack: profile.attackName,
-        targetFaction: profile.name === "Acceltra Prime" ? "Corpus" : "Grineer",
-        target: profile.target,
+        targetFaction,
+        target,
         capturedTargetNote: profile.capturedTargetNote,
         underframeCaptureFixture: profile.fixturePath ?? "Embedded captured list from D25 Lex Prime replay.",
         underframeBuild: {
@@ -266,4 +302,4 @@ const report = {
 };
 const output = JSON.stringify(report, null, 2);
 console.log(output);
-writeFileSync(resolve("scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261210.json"), `${output}\n`, "utf8");
+writeFileSync(resolve(outputPath), `${output}\n`, "utf8");

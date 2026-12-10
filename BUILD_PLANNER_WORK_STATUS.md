@@ -2,7 +2,16 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (pool-conditioned Viral histories)
+## CURRENT CHECKPOINT — 2026-12-10 (pool-conditioned joint DoT and Viral histories)
+
+- **Shared encounter math:** bounded single-projectile attacks now keep a separate joint Viral/DoT proc-count distribution for each retained pool history's Magnetic eligibility. This preserves the post-hit Shield/Overguard state, mutually exclusive status outcome, and later capped tick together. Multi-projectile attacks, unsupported status profiles, and state-budget overflow retain the existing fallback.
+- **Exact mixed-pool oracle:** the critical-hit split produces **5/12 Viral**, **5/12 Slash**, and **1/6 Magnetic** applications. The first Slash tick deals an expected **12.5/6 Shield damage** and **25 Health damage**, leaving **25/6 Shields** and **75 Health**. Regression: `keeps pool-conditioned Viral and Slash outcomes joint through a capped tick` in `targetDamage.test.ts`.
+- **Optimizer integration:** Acceltra Prime / Rocket Explosion, Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic: captured list **6.1s**, Tenno-Hub candidate **3.9s** (36.07% lower same-model TTK), 843 candidates, **80.914s**, two Forma. This candidate uses Galvanized Chamber, so it does not directly exercise the new single-projectile branch. The two broader trial audits were interrupted before their first profile completed and produced no results.
+- **Validation:** `targetDamage.test.ts` passes **156/156**; test-project TypeScript, focused ESLint, and `git diff --check` pass. The full repository suite was not rerun.
+- **Still open:** exact current-source cross-class branch coverage and neighborhood audits, full repository suite, browser Worker latency, and objective-matched native Underframe comparison. The single-profile build-choice replay is bounded shared-model evidence, not proof of global optimality or broad Underframe superiority. Detailed weapon-specific mechanics remain paused.
+- Fixture and reproduction command: `scripts/fixtures/tennohubD54AcceltraMixedDefenseReplay20261210.json`; `node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --weapon="Acceltra Prime" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD54AcceltraMixedDefenseReplay20261210.json`.
+
+## PRIOR CHECKPOINT — 2026-12-10 (pool-conditioned Viral histories)
 
 - **Shared encounter math:** when one projectile is fired per attack and status weights include both Viral and Magnetic, exact retained hit histories now calculate proc outcomes from that history's remaining Shields/Overguard. This keeps Viral stack expiries correlated with whether Magnetic remains eligible under the planner's current pool rule. Expected applications and presence are probability-weighted across surviving pool histories. The bounded branch requires an exact pool distribution and does not alter the configured DoT path.
 - **Exact pool-boundary oracle:** a 50% critical-hit split leaves either 12.5 Shields or no Shields after the first Impact hit. With equal Viral/Magnetic weight and 0.5 status rolls, state-conditioned Viral applications are **0.375** on attack one and **0.5** on attack two, for **0.875 total**; the conditional-mean-pool calculation returned **0.75**. Exact Viral histories score **28.125 direct Health damage** across the two attacks. The synthetic oracle caps Magnetic stacks at zero to isolate proc weighting from Magnetic's separate damage effect.

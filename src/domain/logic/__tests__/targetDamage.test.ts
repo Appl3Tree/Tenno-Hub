@@ -3912,6 +3912,44 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(28.125, 10);
     });
 
+    it("keeps pool-conditioned Viral and Slash outcomes joint through a capped tick", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 100,
+            shields: 37.5,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { viral: 1, slash: 1, magnetic: 1 },
+            statusRollsPerAttack: 1,
+            statusImmuneTypes: ["electricity"],
+            dotDamagePerAttackByType: { slash: 2_400 },
+            dotDamagePerApplicationByType: { slash: 2_400 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        // The critical hit leaves two equally likely pool histories: Shields
+        // remain and Magnetic can proc, or Shields are gone and the Viral/Slash
+        // weights renormalize. Slash is therefore selected on 5/12 of all
+        // histories, not the 1/3 predicted from the mean Shield pool. Its first
+        // 120-damage tick is capped against each history's active pool: 12.5
+        // Shields in the retained-Shield branch and 100 Health otherwise.
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(5 / 12, 12);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(5 / 12, 12);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(1 / 6, 12);
+        expect(result.statusDamageByPool.shields).toBeCloseTo(12.5 / 6, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(25, 12);
+        expect(result.remainingPools.shields).toBeCloseTo(25 / 6, 12);
+        expect(result.remainingPools.health).toBeCloseTo(75, 12);
+    });
+
     it("returns probability-weighted kill time across all retained hit histories", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
