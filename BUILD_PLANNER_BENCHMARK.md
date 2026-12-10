@@ -1,3 +1,26 @@
+## D42-CROSS-CLASS-EXPECTED-TTK-TRIPLE-SAMPLE-20261210
+
+Seed `20261322` sampled 256 legal three-mod replacements around each Auto Optimize build across 12 cross-class profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each build used eight slots, a Catalyst, MR30, up to three Forma, maximum-rank incoming mods, and no Arcane or Exilus optimization. Scoring used finite Expected TTK; all optimizer baselines and sampled builds were capacity-legal.
+
+| Profile | Auto Optimize Expected TTK | Best sampled triple TTK | Raw proposals examined | Improving triples |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 3.912 s | 8.697 s | 1,012 | 0 |
+| Cedo / Normal Attack | 10.487 s | 15.482 s | 715 | 0 |
+| Laetum / Normal Attack | 4.000 s | 6.964 s | 714 | 0 |
+| Soma Prime / Fully Spooled | 5.965 s | 32.287 s | 481 | 0 |
+| Broken War / Normal Attack | 23.863 s | 43.437 s | 524 | 0 |
+| Kuva Nukor / Normal Attack | 3.563 s | 6.770 s | 489 | 0 |
+| Nataruk / Perfect Shot | 5.881 s | 8.375 s | 503 | 0 |
+| Torid / Grenade Impact | 9.000 s | 12.548 s | 843 | 0 |
+| Acceltra Prime / Rocket Explosion | 3.900 s | 6.100 s | 530 | 0 |
+| Corvas Prime / Charged Shot | 5.701 s | 8.366 s | 827 | 0 |
+| Verglas Prime / Normal Attack | 6.417 s | 13.354 s | 647 | 0 |
+| Arca Titron / Heavy Slam Attack | 5.905 s | 9.932 s | 689 | 0 |
+
+The sample found **zero improvements across 3,072 legal triples** from 7,974 raw proposals. Recorded optimizer calls totaled **1,493.31s (24.89 minutes)** in one local Node run; this is not browser Worker latency or a controlled timing comparison. These are bounded samples, not exhaustive three-mod neighborhoods, global-optimality proof, or objective-matched Underframe evidence.
+
+Fixture: `scripts/fixtures/tennohubCrossClassCorpusTtkTripleSample20261322.json`.
+
 ## D41-CROSS-CLASS-STRICT-WINDOW-TRIPLE-SAMPLE-20261210
 
 Seed `20261321` sampled 256 legal three-mod replacements around each Auto Optimize build across 12 cross-class profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each build used eight slots, a Catalyst, MR30, up to three Forma, maximum-rank incoming mods, and no Arcane or Exilus optimization. The strict `[0,5s)` scorer exact-evaluated each accepted build; all optimizer baselines and sampled builds were capacity-legal.
