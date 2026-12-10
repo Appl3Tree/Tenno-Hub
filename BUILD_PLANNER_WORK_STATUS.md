@@ -2,7 +2,16 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (six-attack exact DoT histories)
+## CURRENT CHECKPOINT — 2026-12-10 (cross-class Underframe list rescore)
+
+- **Comparison:** rescored four saved Underframe Auto Build lists and fresh Tenno-Hub Auto Optimize builds with the same current-source finite Expected TTK model, on each fixture's recorded target. Both lists fit within three Forma; Arcanes and Exilus were off.
+- **Same-model results:** Tenno-Hub's candidate scored **1.803 vs. 1.923s** for Lex Prime, **30 vs. 43s** for Braton Prime, **27 vs. 46.204s** for Gram Prime, and **3.9 vs. 6.1s** for Acceltra Prime (6.3%–41.6% lower TTK).
+- **Evidence boundary:** this compares build choices under the Tenno-Hub scorer. It does not compare native score readouts or confirm that Underframe optimizes finite TTK, so it does not establish Underframe parity or broad superiority. Exact D45 status histories cover the first six attacks; longer encounters continue through the existing fallback.
+- **Validation context:** D45's exact-oracle tests, 354/354 focused logic tests, TypeScript, focused ESLint, diff check, and 999-module build pass. This rescore only refreshed the comparison fixture; the full repository suite was not rerun.
+- **Still open:** objective-matched native Underframe comparisons, longer status/pool/death histories, and browser Worker latency. Detailed weapon-specific mechanics remain paused.
+- Fixture and method are in `BUILD_PLANNER_BENCHMARK.md` section D46.
+
+## PRIOR CHECKPOINT — 2026-12-10 (six-attack exact DoT histories)
 
 - **Shared encounter correctness:** exact status history now retains six simultaneous attacks, each branching into Slash, Toxin, or Electricity: 18 cohorts and up to 729 histories. Encounter pool states and per-event transitions are bounded at 1,024; larger histories use the existing fallback. No weapon-specific mechanics were added.
 - **Exact Health-cap oracle:** six attacks at 0.1-second intervals create 729 equally likely histories. Against 40 Health, the exact result is **29156/729 status damage** and **4/729 Health remaining**. The former 15-cohort/256-state bound collapsed on attack six and predicted a full kill.

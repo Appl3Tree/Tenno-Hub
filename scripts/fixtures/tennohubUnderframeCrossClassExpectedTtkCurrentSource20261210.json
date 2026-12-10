@@ -71,8 +71,8 @@
             ]
           },
           "currentModelExpectedTtk": {
-            "finiteExpectedTtkSeconds": 1.9230769230769238,
-            "encounterDps": 51999.999999999985,
+            "finiteExpectedTtkSeconds": 1.9230769230769222,
+            "encounterDps": 52000.000000000044,
             "attacks": 11
           }
         },
@@ -127,15 +127,15 @@
             ]
           },
           "currentModelExpectedTtk": {
-            "finiteExpectedTtkSeconds": 1.8028846153846159,
-            "encounterDps": 55466.66666666665,
+            "finiteExpectedTtkSeconds": 1.8028846153846143,
+            "encounterDps": 55466.66666666672,
             "attacks": 7
           },
-          "candidatesEvaluated": 575,
+          "candidatesEvaluated": 570,
           "refined": true,
-          "optimizerElapsedMs": 23692
+          "optimizerElapsedMs": 48264
         },
-        "sameModelExpectedTtkReductionPercent": 6.25000000000001
+        "sameModelExpectedTtkReductionPercent": 6.250000000000015
       },
       {
         "weapon": "Braton Prime",
@@ -203,8 +203,8 @@
             ]
           },
           "currentModelExpectedTtk": {
-            "finiteExpectedTtkSeconds": 43.00000000000002,
-            "encounterDps": 46511.627906974674,
+            "finiteExpectedTtkSeconds": 42.99999999999997,
+            "encounterDps": 46511.62790697477,
             "attacks": 588
           }
         },
@@ -259,15 +259,15 @@
             ]
           },
           "currentModelExpectedTtk": {
-            "finiteExpectedTtkSeconds": 30,
-            "encounterDps": 66666.66666666574,
+            "finiteExpectedTtkSeconds": 30.00000000000002,
+            "encounterDps": 66666.66666666558,
             "attacks": 375
           },
-          "candidatesEvaluated": 426,
+          "candidatesEvaluated": 423,
           "refined": true,
-          "optimizerElapsedMs": 72403
+          "optimizerElapsedMs": 235865
         },
-        "sameModelExpectedTtkReductionPercent": 30.23255813953492
+        "sameModelExpectedTtkReductionPercent": 30.232558139534788
       },
       {
         "weapon": "Gram Prime",
@@ -335,9 +335,9 @@
             ]
           },
           "currentModelExpectedTtk": {
-            "finiteExpectedTtkSeconds": 45.99999999999999,
-            "encounterDps": 43478.260869565274,
-            "attacks": 63
+            "finiteExpectedTtkSeconds": 46.20420114486034,
+            "encounterDps": 43286.10711674384,
+            "attacks": 64
           }
         },
         "tennoHubCandidate": {
@@ -391,15 +391,15 @@
             ]
           },
           "currentModelExpectedTtk": {
-            "finiteExpectedTtkSeconds": 27,
-            "encounterDps": 74074.07407407409,
+            "finiteExpectedTtkSeconds": 26.99999999999999,
+            "encounterDps": 74074.07407407413,
             "attacks": 34
           },
-          "candidatesEvaluated": 510,
+          "candidatesEvaluated": 502,
           "refined": true,
-          "optimizerElapsedMs": 18697
+          "optimizerElapsedMs": 85141
         },
-        "sameModelExpectedTtkReductionPercent": 41.304347826086946
+        "sameModelExpectedTtkReductionPercent": 41.563755392395926
       },
       {
         "weapon": "Acceltra Prime",
@@ -523,15 +523,15 @@
             ]
           },
           "currentModelExpectedTtk": {
-            "finiteExpectedTtkSeconds": 3.900000000000002,
-            "encounterDps": 769230.769230769,
+            "finiteExpectedTtkSeconds": 3.9,
+            "encounterDps": 769230.7692307695,
             "attacks": 40
           },
-          "candidatesEvaluated": 851,
+          "candidatesEvaluated": 843,
           "refined": true,
-          "optimizerElapsedMs": 27775
+          "optimizerElapsedMs": 43326
         },
-        "sameModelExpectedTtkReductionPercent": 36.065573770491795
+        "sameModelExpectedTtkReductionPercent": 36.065573770491824
       }
     ]
   }

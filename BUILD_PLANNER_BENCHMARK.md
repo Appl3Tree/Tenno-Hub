@@ -1,3 +1,16 @@
+## D46-CROSS-CLASS-UNDERFRAME-BUILD-EXPECTED-TTK-RESCORE-20261210
+
+Four saved Underframe Auto Build lists and fresh Tenno-Hub optimizer builds were rescored with the same current-source finite Expected TTK model. Each profile used Realistic conditionals, eight standard slots, a Catalyst, max-rank mods, up to three Forma, and no Arcane or Exilus optimization. The target for each pair is the target recorded in the fixture; some captured Underframe lists were originally generated against different targets and were rescored here.
+
+| Profile | Captured Underframe list TTK | Tenno-Hub optimizer TTK | Same-model TTK reduction | Both capacity-legal |
+| --- | ---: | ---: | ---: | --- |
+| Lex Prime / Normal Attack | 1.923 s | 1.803 s | 6.3% | Yes |
+| Braton Prime / Normal Attack | 43.000 s | 30.000 s | 30.2% | Yes |
+| Gram Prime / Normal Attack | 46.204 s | 27.000 s | 41.6% | Yes |
+| Acceltra Prime / Rocket Explosion | 6.100 s | 3.900 s | 36.1% | Yes |
+
+This is a bounded build-choice signal: the current Tenno-Hub optimizer found lower scores than the captured lists under one shared Tenno-Hub objective. It does not compare the tools' native score outputs, establish that Underframe's Auto Build searches finite Expected TTK, or prove broad superiority. Several encounters last longer than six attacks; D45 keeps the first six status histories exact and then uses the documented fallback. The benchmark was run on current local source; optimizer calls ranged from **43s to 236s**. Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261210.json`.
+
 ## D45-SIX-ATTACK-EXACT-STATUS-HISTORIES-AND-AUDITS-20261210
 
 The bounded exact status-history ceiling now covers six rapid attacks, each branching into Slash, Toxin, or Electricity: 18 concurrent DoT cohorts and 729 equally likely histories. Encounter-pool states, per-event transitions, and tracked cohorts are capped at 1,024, 1,024, and 18 respectively; larger cases continue through the existing expected-value fallback. The BigInt count mask preserves all 18 three-bit proc counts.
