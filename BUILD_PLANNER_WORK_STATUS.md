@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-10
 
+## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (full legal one-mod neighbor audits)
+
+- **Optimizer audit:** full legal one-mod add/remove/replacement scans under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic found **0 improving moves across 1,162 Expected TTK neighbors** and **0 across 1,204 strict `[0,5s)` DPS neighbors** in Braton Prime, Cedo, Laetum, and Kuva Nukor. Every returned baseline is capacity-legal; all eight scores reproduce the D34 seeded audit. This proves local one-mod stability for these profiles only, not global optimality or Underframe superiority.
+- **Runtime:** the eight full-pool audit runs totaled **381.64s** in one local Node run (TTK optimizer or fixed-window run timings); these measurements are not controlled comparisons or browser Worker latency. Kuva Nukor's strict-window score reaches the 600,000 DPS cap implied by the three 500k target pools.
+- **Validation context:** D34's exact three-type oracle, `targetDamage.test.ts` **142/142**, TypeScript, focused ESLint, diff check, and 999-module build remain the final-source validation. This checkpoint adds audit data and fixtures only; no scorer code changed.
+- **Still open:** multi-mod/global search evidence, broader status/pool/death correlation, objective-matched native Underframe comparisons, and controlled Worker latency. Detailed weapon-specific mechanics remain paused.
+- Full results and eight exact-neighbor fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D35.
+
 ## CURRENT CONTINUATION CHECKPOINT — 2026-12-10 (three simultaneous DoT types)
 
 - **Shared encounter math:** the bounded exact status history now tracks up to three simultaneous periodic DoT types. Each type retains its own three-bit count and damage seed; the existing 16-state / 512-transition caps and four-proc-per-type bound remain, with unsupported cases using the existing expected-value fallback. No weapon-specific behavior was added.

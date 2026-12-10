@@ -1,3 +1,33 @@
+## D35-FULL-LEGAL-ONE-MOD-NEIGHBOR-AUDITS-20261210
+
+Full-pool exact one-mod add/remove/replacement scans were run against the D34 optimizer baselines: Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic; eight slots, Catalyst, up to three Forma, and maximum-rank eligible mods. All baselines and scored neighbors are capacity-legal.
+
+| Objective | Profile | Optimizer score | Legal neighbors | Improving neighbors | Audit runtime |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Expected TTK | Braton Prime / Normal Attack | 3.9118s | 216 | 0 | 83.68s |
+| Expected TTK | Cedo / Normal Attack | 10.4870s | 270 | 0 | 50.97s |
+| Expected TTK | Laetum / Normal Attack | 4.0000s | 271 | 0 | 80.69s |
+| Expected TTK | Kuva Nukor / Normal Attack | 3.5625s | 405 | 0 | 69.38s |
+| Strict `[0,5s)` DPS | Braton Prime / Normal Attack | 215,702.28 | 215 | 0 | 25.57s |
+| Strict `[0,5s)` DPS | Cedo / Normal Attack | 248,932.33 | 284 | 0 | 21.91s |
+| Strict `[0,5s)` DPS | Laetum / Normal Attack | 501,796.92 | 293 | 0 | 21.66s |
+| Strict `[0,5s)` DPS | Kuva Nukor / Normal Attack | 600,000.00 | 412 | 0 | 27.78s |
+
+The exhaustive legal one-mod neighborhood contains **zero improvements across 2,366 scored builds** (1,162 Expected TTK and 1,204 strict-window). All baseline scores match D34; the Kuva Nukor fixed-window result is at the 600,000 DPS cap set by total target pools. These are local-neighborhood results for four profiles and two objectives, not global-optimality, Underframe-superiority, native-parity, or live-game-accuracy evidence. The eight optimizer runs totaled **381.64s** in this single local Node run; this is not a controlled runtime comparison or browser Worker measurement.
+
+This follow-up adds audit results and fixtures only; the scorer source is unchanged from D34. D34 validation remains current: exact three-type pool/death oracle, `targetDamage.test.ts` **142/142**, TypeScript, focused ESLint, diff check, and production build (**999 modules**). The full repository suite was not rerun.
+
+Fixtures (four Expected TTK and four strict-window exact-neighbor scans):
+
+- `scripts/fixtures/tennohubThreeTypeDotBratonCorpusTtkExact20261281.json`
+- `scripts/fixtures/tennohubThreeTypeDotCedoCorpusTtkExact20261282.json`
+- `scripts/fixtures/tennohubThreeTypeDotLaetumCorpusTtkExact20261283.json`
+- `scripts/fixtures/tennohubThreeTypeDotKuvaNukorCorpusTtkExact20261284.json`
+- `scripts/fixtures/tennohubThreeTypeDotBratonCorpusWindowExact20261285.json`
+- `scripts/fixtures/tennohubThreeTypeDotCedoCorpusWindowExact20261286.json`
+- `scripts/fixtures/tennohubThreeTypeDotLaetumCorpusWindowExact20261287.json`
+- `scripts/fixtures/tennohubThreeTypeDotKuvaNukorCorpusWindowExact20261288.json`
+
 ## D34-EXACT-THREE-SIMULTANEOUS-DOT-TYPES-20261210
 
 The bounded finite-encounter history now tracks three simultaneous periodic damage-over-time types. The history keeps one three-bit proc count and per-proc damage seed per type, up to four procs of each type, while retaining the 16 encounter-state / 512-transition bounds. Unsupported status distributions and expansions beyond these bounds keep the existing expected-value fallback. This is shared encounter math and adds no weapon-specific behavior.
