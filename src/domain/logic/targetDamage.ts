@@ -1076,10 +1076,6 @@ export function simulateExpectedWeaponEncounter(
         STATUS_DAMAGE_TYPES.some((type) => finiteNonNegative(values?.[type] ?? 0) > 1e-9);
     const exactViralProjectileCount = finiteNonNegative(input.expectedProjectiles ?? 1);
     const exactViralDamageMultiplier = finiteNonNegative(input.expectedDamageMultiplier ?? exactViralProjectileCount);
-    const magneticViralDistributionIsStable =
-        statusImmuneTypes.has("magnetic") ||
-        finiteNonNegative(input.statusProcWeightsByType?.magnetic ?? 0) <= 1e-9 ||
-        (remainingPools.shields <= 0 && remainingPools.overguard <= 0);
     const hasConfiguredDotDamage = [
         input.dotDamagePerAttackByType,
         input.dotDamagePerApplicationByType,
@@ -1091,7 +1087,6 @@ export function simulateExpectedWeaponEncounter(
         input.statusRollsPerAttack !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) > 0 &&
         (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9) &&
-        magneticViralDistributionIsStable &&
         !statusImmuneTypes.has("viral") &&
         externalStatusTypes.length === 0 &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
@@ -1103,6 +1098,7 @@ export function simulateExpectedWeaponEncounter(
         exactViralProjectileCount <= 12 &&
         Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
         !input.autoSpoolShotSequenceRule &&
+        (finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) <= 1e-9 || exactViralProjectileCount === 1) &&
         !input.attachedAttackDamageSequence &&
         !input.nightwatchNapalm &&
         finiteNonNegative(input.initialHeatStatusPresenceProbability ?? 0) <= 1e-9 &&
@@ -2141,25 +2137,46 @@ export function simulateExpectedWeaponEncounter(
     const branchExactViralStackHistory = (
         attackTime: number,
         expectedApplications: number,
-        outcomes: readonly StatusProcCountOutcome[] | undefined,
+        currentProjectileCount: number,
     ) => {
         if (!exactViralStackHistoryEnabled || expectedApplications <= 1e-9) return;
-        if (encounterPoolStates.some((state) => state.viralStackExpiries === undefined)) {
+        if (!poolStateDistributionExact || encounterPoolStates.some((state) => state.viralStackExpiries === undefined)) {
             dropExactViralStackHistory();
             return;
         }
-        if (!outcomes || outcomes.length === 0) {
-            dropExactViralStackHistory();
-            return;
-        }
-        const probabilityTotal = outcomes.reduce((sum, outcome) =>
-            sum + finiteNonNegative(outcome.probability), 0);
-        const expectedCount = outcomes.reduce((sum, outcome) =>
-            sum + Math.max(0, Math.floor(outcome.count)) * finiteNonNegative(outcome.probability), 0);
+
+        const alive = aliveProbability();
+        const outcomesByState = encounterPoolStates.map((state) => {
+            const projection = projectStatusSequence(currentProjectileCount, false, input, state.pools);
+            const stateExpectedApplications = finiteNonNegative(projection.ordinaryApplications.viral ?? 0);
+            const outcomes = stateExpectedApplications <= 1e-9
+                ? [{ count: 0, probability: 1 }]
+                : projection.ordinaryCountDistributions.viral;
+            const probabilityTotal = outcomes?.reduce((sum, outcome) =>
+                sum + finiteNonNegative(outcome.probability), 0) ?? 0;
+            const expectedCount = outcomes?.reduce((sum, outcome) =>
+                sum + Math.max(0, Math.floor(outcome.count)) * finiteNonNegative(outcome.probability), 0) ?? 0;
+            return {
+                state,
+                outcomes,
+                probabilityTotal,
+                expectedApplications: stateExpectedApplications,
+                expectedCount: probabilityTotal > 0 ? expectedCount / probabilityTotal : 0,
+            };
+        });
+        const projectedExpectedApplications = alive > 0
+            ? outcomesByState.reduce((sum, branch) =>
+                sum + branch.state.probability * branch.expectedApplications, 0) / alive
+            : 0;
         if (
-            probabilityTotal <= 0 ||
-            outcomes.some((outcome) => !Number.isInteger(outcome.count) || outcome.count < 0) ||
-            Math.abs(expectedCount / probabilityTotal - expectedApplications) > 1e-7
+            alive <= 0 ||
+            outcomesByState.some((branch) =>
+                !branch.outcomes ||
+                branch.probabilityTotal <= 0 ||
+                branch.outcomes.some((outcome) => !Number.isInteger(outcome.count) || outcome.count < 0) ||
+                Math.abs(branch.expectedCount - branch.expectedApplications) > 1e-7,
+            ) ||
+            Math.abs(projectedExpectedApplications - expectedApplications) > 1e-7
         ) {
             dropExactViralStackHistory();
             return;
@@ -2168,10 +2185,10 @@ export function simulateExpectedWeaponEncounter(
         const maxStacks = STATUS_EFFECT_RULES.viral.maxStacks ?? 10;
         const durationSeconds = STATUS_EFFECT_RULES.viral.durationSeconds * durationMultiplier;
         const nextStates: EncounterPoolState[] = [];
-        for (const state of encounterPoolStates) {
+        for (const { state, outcomes, probabilityTotal } of outcomesByState) {
             const activeExpiries = state.viralStackExpiries!
                 .filter((expiresAt) => expiresAt > attackTime + 1e-9);
-            for (const outcome of outcomes) {
+            for (const outcome of outcomes!) {
                 const probability = finiteNonNegative(outcome.probability) / probabilityTotal;
                 if (probability <= 0) continue;
                 const addedStacks = Math.min(outcome.count, Math.max(0, maxStacks - activeExpiries.length));
@@ -2187,6 +2204,7 @@ export function simulateExpectedWeaponEncounter(
         }
         encounterPoolStates = nextStates;
         finishEncounterPoolTransition();
+        exactViralHistoryBranchedAtAttack = true;
     };
 
     const applyBlastCollateral = (entries: ExpectedBlastStackEntry[] = blastStackEntries) => {
@@ -2221,7 +2239,12 @@ export function simulateExpectedWeaponEncounter(
         statusStackQueues.delete("blast");
     };
 
-    const projectStatusSequence = (currentProjectileCount: number, includeProjectilePresence = false, statusInput: ExpectedWeaponEncounterInput = input) => {
+    const projectStatusSequence = (
+        currentProjectileCount: number,
+        includeProjectilePresence = false,
+        statusInput: ExpectedWeaponEncounterInput = input,
+        poolsForProjection: Pick<Record<TargetDamagePool, number>, "overguard" | "shields"> = remainingPools,
+    ) => {
         const ordinaryApplications: Partial<Record<StatusDamageType, number>> = {};
         const ordinaryPresenceProbabilities: Partial<Record<StatusDamageType, number>> = {};
         const ordinaryCountDistributions: Partial<Record<StatusDamageType, StatusProcCountOutcome[]>> = {};
@@ -2243,7 +2266,7 @@ export function simulateExpectedWeaponEncounter(
         // Radiation can still be applied under Overguard; its effects remain
         // suppressed until the Overguard pool is removed. Magnetic has no
         // defensive effect once both Overguard and Shields are gone.
-        if (remainingPools.overguard <= 0 && remainingPools.shields <= 0) immuneTypes.add("magnetic");
+        if (poolsForProjection.overguard <= 0 && poolsForProjection.shields <= 0) immuneTypes.add("magnetic");
         const totalWeight = STATUS_DAMAGE_TYPES.reduce((sum, type) => {
             if (immuneTypes.has(type)) return sum;
             return sum + finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0);
@@ -2494,13 +2517,82 @@ export function simulateExpectedWeaponEncounter(
     };
 
     const expectedStatusApplicationsForCurrentPools = (currentProjectileCount: number, statusInput: ExpectedWeaponEncounterInput = input) => {
-        const projection = projectStatusSequence(currentProjectileCount, false, statusInput);
+        const canReweight = statusInput.statusProcWeightsByType !== undefined && statusInput.statusRollsPerAttack !== undefined;
+        const hasPoolDependentMagneticEligibility = canReweight &&
+            exactViralStackHistoryEnabled &&
+            !hasConfiguredDotDamage &&
+            Math.abs(currentProjectileCount - 1) <= 1e-9 &&
+            poolStateDistributionExact &&
+            finiteNonNegative(statusInput.statusProcWeightsByType?.magnetic ?? 0) > 1e-9 &&
+            !statusImmuneTypes.has("magnetic") &&
+            encounterPoolStates.some((state) => state.pools.overguard > Number.EPSILON || state.pools.shields > Number.EPSILON) &&
+            encounterPoolStates.some((state) => state.pools.overguard <= Number.EPSILON && state.pools.shields <= Number.EPSILON);
+        let projection = projectStatusSequence(currentProjectileCount, false, statusInput);
+        let magneticAvailabilityProbability = 1;
+        if (hasPoolDependentMagneticEligibility) {
+            const alive = aliveProbability();
+            const stateProjection: {
+                ordinaryApplications: Partial<Record<StatusDamageType, number>>;
+                ordinaryPresenceProbabilities: Partial<Record<StatusDamageType, number>>;
+                ordinaryCountDistributions: Partial<Record<StatusDamageType, StatusProcCountOutcome[]>>;
+                perProjectilePresence: Array<Partial<Record<StatusDamageType, number>>>;
+                jointProcCountDistribution: JointStatusProcCountDistribution | undefined;
+            } = {
+                ordinaryApplications: {},
+                ordinaryPresenceProbabilities: {},
+                ordinaryCountDistributions: {},
+                perProjectilePresence: [],
+                jointProcCountDistribution: undefined,
+            };
+            if (alive > 0) {
+                for (const state of encounterPoolStates) {
+                    const stateWeight = state.probability / alive;
+                    const localProjection = projectStatusSequence(
+                        currentProjectileCount,
+                        false,
+                        statusInput,
+                        state.pools,
+                    );
+                    for (const type of STATUS_DAMAGE_TYPES) {
+                        const applications = finiteNonNegative(localProjection.ordinaryApplications[type] ?? 0);
+                        const presence = finiteNonNegative(localProjection.ordinaryPresenceProbabilities[type] ?? 0);
+                        if (applications > 0) {
+                            stateProjection.ordinaryApplications[type] =
+                                finiteNonNegative(stateProjection.ordinaryApplications[type] ?? 0) +
+                                stateWeight * applications;
+                        }
+                        if (presence > 0) {
+                            stateProjection.ordinaryPresenceProbabilities[type] =
+                                finiteNonNegative(stateProjection.ordinaryPresenceProbabilities[type] ?? 0) +
+                                stateWeight * presence;
+                        }
+                    }
+                }
+                magneticAvailabilityProbability = encounterPoolStates.reduce((sum, state) =>
+                    sum + state.probability * Number(
+                        state.pools.overguard > Number.EPSILON || state.pools.shields > Number.EPSILON,
+                    ), 0) / alive;
+            } else {
+                magneticAvailabilityProbability = 0;
+            }
+            // A mixture of pool-conditioned proc distributions is not a single
+            // independent status distribution. Keep only the exact weighted
+            // first moments and presence probabilities; the Viral history branch
+            // below retains the pool/status correlation directly.
+            projection = stateProjection;
+        } else if (exactViralStackHistoryEnabled && !hasConfiguredDotDamage &&
+            Math.abs(currentProjectileCount - 1) <= 1e-9 &&
+            finiteNonNegative(statusInput.statusProcWeightsByType?.magnetic ?? 0) > 1e-9 &&
+            poolStateDistributionExact && encounterPoolStates.length > 0) {
+            magneticAvailabilityProbability = encounterPoolStates.some((state) =>
+                state.pools.overguard > Number.EPSILON || state.pools.shields > Number.EPSILON,
+            ) ? 1 : 0;
+        }
         const ordinaryApplications = { ...projection.ordinaryApplications };
         const forcedApplications: Partial<Record<StatusDamageType, number>> = {};
         const applications: Partial<Record<StatusDamageType, number>> = {};
         const presenceProbabilities: Partial<Record<StatusDamageType, number>> = {};
         const procCountDistributions: Partial<Record<StatusDamageType, StatusProcCountOutcome[]>> = {};
-        const canReweight = statusInput.statusProcWeightsByType !== undefined && statusInput.statusRollsPerAttack !== undefined;
         const immuneTypes = new Set(statusImmuneTypes);
         if (remainingPools.overguard <= 0 && remainingPools.shields <= 0) immuneTypes.add("magnetic");
         if (!canReweight) {
@@ -2518,7 +2610,8 @@ export function simulateExpectedWeaponEncounter(
             : 1;
         for (const [type, rawApplications] of Object.entries(statusInput.forcedStatusApplicationsPerAttackByType ?? {}) as Array<[StatusDamageType, number]>) {
             if (immuneTypes.has(type)) continue;
-            const count = finiteNonNegative(rawApplications) * projectileRatio;
+            const poolAvailability = type === "magnetic" ? magneticAvailabilityProbability : 1;
+            const count = finiteNonNegative(rawApplications) * projectileRatio * poolAvailability;
             if (count > 0) forcedApplications[type] = count;
         }
 
@@ -2535,7 +2628,9 @@ export function simulateExpectedWeaponEncounter(
             const ordinaryPresence = canReweight
                 ? finiteNonNegative(projection.ordinaryPresenceProbabilities[type] ?? 0)
                 : probabilityAtLeastOnePoissonArrival(ordinary);
-            const forcedPresence = Math.min(1, forced);
+            const forcedPresence = type === "magnetic"
+                ? magneticAvailabilityProbability * Math.min(1, forced / Math.max(magneticAvailabilityProbability, 1e-9))
+                : Math.min(1, forced);
             presenceProbabilities[type] = 1 - (1 - ordinaryPresence) * (1 - forcedPresence);
             const ordinaryCountDistribution = projection.ordinaryCountDistributions[type];
             if (
@@ -3666,7 +3761,7 @@ export function simulateExpectedWeaponEncounter(
                 branchExactViralStackHistory(
                     attackTime,
                     viralApplications,
-                    attackStatusState.procCountDistributions.viral,
+                    attackExpectedProjectiles,
                 );
             }
             scheduleNightwatchNapalmTicks(attackTime, attackExpectedProjectiles);

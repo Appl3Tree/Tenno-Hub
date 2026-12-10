@@ -3882,6 +3882,36 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("weights Viral procs per retained pool history when Magnetic becomes ineffective", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 1_000,
+            shields: 37.5,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { viral: 1, magnetic: 1 },
+            statusRollsPerAttack: 0.5,
+            statusStackCaps: { magnetic: 0 },
+            attackIntervalSeconds: 1,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+        });
+
+        // The first critical hit breaks Shields in half of the exact histories.
+        // Viral therefore has 50% of the eligible proc weight on those histories,
+        // but all of the eligible weight on the other half. The next hit's
+        // expected Viral multiplier is consequently higher than the multiplier
+        // computed from the conditional mean Shield pool.
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(0.875, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(28.125, 10);
+    });
+
     it("returns probability-weighted kill time across all retained hit histories", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

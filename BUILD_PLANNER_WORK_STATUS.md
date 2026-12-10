@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (joint Viral and DoT proc histories)
+## CURRENT CHECKPOINT — 2026-12-10 (pool-conditioned Viral histories)
+
+- **Shared encounter math:** when one projectile is fired per attack and status weights include both Viral and Magnetic, exact retained hit histories now calculate proc outcomes from that history's remaining Shields/Overguard. This keeps Viral stack expiries correlated with whether Magnetic remains eligible under the planner's current pool rule. Expected applications and presence are probability-weighted across surviving pool histories. The bounded branch requires an exact pool distribution and does not alter the configured DoT path.
+- **Exact pool-boundary oracle:** a 50% critical-hit split leaves either 12.5 Shields or no Shields after the first Impact hit. With equal Viral/Magnetic weight and 0.5 status rolls, state-conditioned Viral applications are **0.375** on attack one and **0.5** on attack two, for **0.875 total**; the conditional-mean-pool calculation returned **0.75**. Exact Viral histories score **28.125 direct Health damage** across the two attacks. The synthetic oracle caps Magnetic stacks at zero to isolate proc weighting from Magnetic's separate damage effect.
+- **Validation:** `targetDamage.test.ts` passes **155/155**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. Two existing Magnetic-break history regressions also pass.
+- **Still open:** mixed-pool Viral+DoT correlation, multi-projectile pool-dependent status weighting, the full repository suite, broader optimizer-quality audits, and objective-matched native Underframe comparisons. This single-projectile, no-configured-DoT branch is bounded math evidence, not cross-class optimizer or Underframe superiority evidence. Detailed weapon-specific mechanics remain paused.
+
+## PRIOR CHECKPOINT — 2026-12-10 (joint Viral and DoT proc histories)
 
 - **Shared encounter math:** the existing bounded joint status-roll branch now includes Viral stack expiries alongside up to two damaging DoT types. Same-attack weighted status outcomes remain correlated, and retained Viral stacks are applied per history to both later direct hits and status ticks. Joint Viral+DoT transitions have a 512-state per-event ceiling; three-DoT histories keep their existing joint branch, while a fourth Viral dimension or unsupported distributions fall back to the mean Viral estimate. This remains single-target encounter math; other status and kill histories are not all jointly branched.
 - **Exact oracle:** with equal Viral/Slash weights and 0.5 status rolls, the first hit selects Viral, Slash, or no proc with probabilities 0.25/0.25/0.5. Across two 25-damage hits against 70 Health, the exact branch scores **55 direct damage**, **2.5 Slash damage**, and **12.5 Health remaining**. The first-hit Viral history boosts the later hit; the mutually exclusive Slash history survives to its first tick. Regression: `keeps Viral and Slash outcomes correlated when one weighted roll selects a status`.
