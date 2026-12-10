@@ -1,3 +1,15 @@
+## D56-POOL-CONDITIONED-PROJECTILE-DOT-SEEDS-20261210
+
+The bounded pool-conditioned multi-projectile status branch now retains direct-hit critical DoT seeds through the later proc-count and tick histories. When each retained pool class provides a supported per-projectile status-count distribution matching the direct hit's seed list, the simulator selects that class-specific distribution and applies each Slash proc's normalized seed before the target-pool cap. The direct-hit setup no longer suppresses seed tracking solely because Magnetic can become unavailable after the hit; unsupported distributions still fall back.
+
+### Exact pool-conditioned Slash seed oracle
+
+The synthetic encounter fires two 25-Impact projectiles with a 50% chance to double each hit against 100,000 Health and 62.5 Shields. The no-critical outcome (probability 1/4) leaves 12.5 Shields; the other 3/4 of histories break Shields. Status weights are equal Slash and Magnetic, with one total status roll across the projectiles. Magnetic is unavailable in the poolless histories, giving an expected **0.875 Slash applications** across all histories.
+
+The poolless histories comprise one-critical outcomes (probability 1/2) and two-critical outcomes (probability 1/4). With a 2× critical multiplier, each normal Slash seed is **2/3** of the mean seed and each critical seed is **4/3**. The one-critical histories contribute **2/3** expected first Health-tick damage; the two-critical histories contribute **4/9**. Together they score **10/9** Health damage. Replacing those projectile seeds with the mean seed scores **1**, so the prior pool-conditioned fallback undercounts this oracle by **1/9**. Regression: `keeps multi-projectile critical seeds in pool-conditioned Slash histories` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+`targetDamage.test.ts` passes **158/158**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full suite and a new optimizer replay were not run for this item. The preceding Braton Prime mixed-defense replay exceeded five minutes without output and was stopped. This bounded synthetic result establishes the combined pool/status/crit-seed transition only; it does not establish optimizer superiority, native Underframe parity, or per-pellet pool timing.
+
 ## D55-MULTI-PROJECTILE-POOL-CONDITIONED-STATUS-HISTORIES-20261210
 
 For supported integer attacks with 1–12 projectiles, the shared encounter scorer now evaluates catalog-backed status weights separately for each retained post-hit pool history when some histories still have Shields/Overguard and others do not. The pool-conditioned joint proc-count distributions keep Viral and periodic DoT status outcomes correlated with that retained pool class. Fractional multishot, unsupported status profiles, pool-history overflow, or joint-distribution budget overflow retain the established fallback.

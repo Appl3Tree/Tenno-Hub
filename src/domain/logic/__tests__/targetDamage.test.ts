@@ -3946,6 +3946,37 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBe(0);
     });
 
+    it("keeps multi-projectile critical seeds in pool-conditioned Slash histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 100_000,
+            shields: 62.5,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { slash: 1, magnetic: 1 },
+            statusRollsPerAttack: 1,
+            statusImmuneTypes: ["electricity"],
+            dotDamagePerAttackByType: { slash: 8 },
+            dotDamagePerApplicationByType: { slash: 8 },
+            attackIntervalSeconds: 5,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // The poolless histories all contain at least one direct critical hit.
+        // Conditioning each Slash proc on its source projectile's normalized
+        // crit seed raises the exact Health tick from 1 to 10/9 damage.
+        expect(result.directDamageByPool.shields).toBeCloseTo(59.375, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(0.875, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(10 / 9, 10);
+    });
+
     it("keeps pool-conditioned Viral and Slash outcomes joint through a capped tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },
