@@ -1,3 +1,32 @@
+## D45-SIX-ATTACK-EXACT-STATUS-HISTORIES-AND-AUDITS-20261210
+
+The bounded exact status-history ceiling now covers six rapid attacks, each branching into Slash, Toxin, or Electricity: 18 concurrent DoT cohorts and 729 equally likely histories. Encounter-pool states, per-event transitions, and tracked cohorts are capped at 1,024, 1,024, and 18 respectively; larger cases continue through the existing expected-value fallback. The BigInt count mask preserves all 18 three-bit proc counts.
+
+### Exact six-attack Health-cap oracle
+
+Six attacks at 0, 0.1, 0.2, 0.3, 0.4, and 0.5 seconds choose one of the three status types with equal probability. Against 40 Health, only the all-Electricity history survives, with 4 Health; exact expected status damage is **29156/729 (39.994513)** and remaining Health is **4/729 (0.005487)**. The previous 15-cohort/256-state limits collapsed on the sixth attack and scored 40 damage with zero Health remaining. Regression: `keeps eighteen concurrent three-type DoT cohorts exact across six attacks` in `targetDamage.test.ts`.
+
+### Four-class local optimizer audits
+
+All profiles use Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, MR30, and up to three Forma. All optimizer baselines and scored candidates were capacity-legal.
+
+| Objective | Profile | Optimizer score | Best one-mod neighbor | Legal one-mod neighbors | Best sampled pair | Legal sampled pairs | Improving pairs |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Expected TTK | Braton Prime / Normal Attack | 3.912 s | 3.912 s | 216 | 5.642 s | 128 | 0 |
+| Expected TTK | Cedo / Normal Attack | 10.487 s | 10.487 s | 270 | 10.574 s | 128 | 0 |
+| Expected TTK | Broken War / Normal Attack | 24.119 s | 24.119 s | 268 | 30.345 s | 128 | 0 |
+| Expected TTK | Kuva Nukor / Normal Attack | 3.563 s | 3.563 s | 405 | 6.549 s | 128 | 0 |
+| Strict `[0,5s)` DPS | Braton Prime / Normal Attack | 215,702.28 | 200,772.69 | 215 | 182,050.57 | 128 | 0 |
+| Strict `[0,5s)` DPS | Cedo / Normal Attack | 248,932.33 | 246,337.82 | 284 | 208,527.81 | 128 | 0 |
+| Strict `[0,5s)` DPS | Broken War / Normal Attack | 30,247.15 | 29,540.27 | 345 | 25,425.43 | 128 | 0 |
+| Strict `[0,5s)` DPS | Kuva Nukor / Normal Attack | 600,000.00 | 600,000.00 | 412 | 300,031.09 | 128 | 0 |
+
+Full legal one-mod scans found **zero improvements across 1,159 Expected TTK neighbors** and **zero across 1,256 strict-window neighbors**. Seeded two-mod sampling found **zero improvements across 512 legal pairs per objective**. The TTK pair sample examined 1,219 raw proposals; the fixed-window sample examined 970. The Kuva Nukor fixed-window baseline is capped at 600,000 DPS for the configured target pools, and its floating-point neighbor delta is below the improvement tolerance.
+
+Single-run optimizer timings were **576.92s** for Expected TTK one-mod searches, **588.68s** for TTK pair-sample optimizer calls, **191.24s** for strict-window one-mod audits, and **138.20s** for fixed-window pair optimizers; fixed-window scoring of the sampled pairs added **41.45s**. Some runs exceeded D44's recorded one-run times, especially status-heavy Expected TTK profiles. These local Node measurements are uncontrolled and do not isolate the bounds' cost; browser Worker latency remains open.
+
+This validates the six-attack exact boundary and finds no improving move in these bounded four-class neighborhoods for the sampled Corpus setup. It does not establish exhaustive multi-mod search, global optimality, objective-matched Underframe evidence, or live-game accuracy. Fixtures: `scripts/fixtures/tennohubSixAttackStatusHistoryExpectedTtkAudit20261210.json`, `scripts/fixtures/tennohubSixAttackStatusHistoryTtkPairSample20261210.json`, `scripts/fixtures/tennohubSixAttackStatusHistoryWindowAudit20261210.json`, and `scripts/fixtures/tennohubSixAttackStatusHistoryWindowPairSample20261210.json`.
+
 ## D44-FIVE-ATTACK-EXACT-STATUS-HISTORIES-AND-AUDITS-20261210
 
 The exact encounter history now retains five overlapping attacks that can each branch into Slash, Toxin, or Electricity: 15 concurrent DoT cohorts and up to 243 status histories. The pool-state ceiling increased from 128 to 256 so these histories remain exact; the 512-transition ceiling and existing fallback for larger cases remain. The BigInt count mask from D43 is required to represent all 15 three-bit counts without Number bitwise truncation.

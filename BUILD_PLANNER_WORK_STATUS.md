@@ -2,7 +2,17 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (five-attack exact DoT histories)
+## CURRENT CHECKPOINT — 2026-12-10 (six-attack exact DoT histories)
+
+- **Shared encounter correctness:** exact status history now retains six simultaneous attacks, each branching into Slash, Toxin, or Electricity: 18 cohorts and up to 729 histories. Encounter pool states and per-event transitions are bounded at 1,024; larger histories use the existing fallback. No weapon-specific mechanics were added.
+- **Exact Health-cap oracle:** six attacks at 0.1-second intervals create 729 equally likely histories. Against 40 Health, the exact result is **29156/729 status damage** and **4/729 Health remaining**. The former 15-cohort/256-state bound collapsed on attack six and predicted a full kill.
+- **Current-source cross-class audits:** full one-mod scans found **0 improving moves across 1,159 Expected TTK neighbors** and **0 across 1,256 strict `[0,5s)` DPS neighbors** for Braton Prime, Cedo, Broken War, and Kuva Nukor. Seeded pair samples found **0 improvements across 512 legal two-mod replacements per objective**. All baselines and samples fit within three Forma.
+- **Validation:** `targetDamage.test.ts` and `damageCalc.test.ts` pass **354/354**; the exact four-/five-/six-attack cohort oracles pass **3/3**; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Runtime:** local optimizer-call totals ranged from 138s to 589s across the four audits. Some runs exceeded D44's recorded times, but the single-run measurements are uncontrolled and do not isolate the bounds' cost; browser Worker latency remains open.
+- **Still open:** exact histories beyond six rapid attacks, broader joint status/pool/death correlations, objective-matched native Underframe comparisons, and controlled browser Worker latency. One-/two-mod results are bounded local-search evidence, not global optimality or Underframe superiority. Detailed weapon-specific mechanics remain paused.
+- Full results and four fixtures are in `BUILD_PLANNER_BENCHMARK.md` section D45.
+
+## PRIOR CHECKPOINT — 2026-12-10 (five-attack exact DoT histories)
 
 - **Shared encounter correctness:** the bounded exact history now retains five simultaneous attacks, each branching into up to Slash, Toxin, and Electricity. The cap is 15 concurrent DoT cohorts and 256 encounter pool states; the 512-transition ceiling remains. Larger histories still use the existing fallback. No weapon-specific mechanics were added.
 - **Exact Health-cap oracle:** five attacks at 0.1-second intervals create 243 equally likely histories. Against 40 Health the exact result is **3230/81 status damage** and **10/81 Health remaining**. The former 12-cohort/128-state bound returned 3238/81 damage and 2/81 remaining.

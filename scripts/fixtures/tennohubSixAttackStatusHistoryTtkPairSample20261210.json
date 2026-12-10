@@ -1,0 +1,70 @@
+{
+  "change": "BigInt status mask; 1,024 encounter pool states and transitions; 18 tracked DoT cohorts",
+  "objective": "finite Expected TTK",
+  "sampleMethod": "seeded legal two-mod replacements around Auto Optimize",
+  "samplesPerProfile": 128,
+  "faction": "Corpus",
+  "target": {
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "state": "realistic",
+  "slots": 8,
+  "formaLimit": 3,
+  "results": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "optimizerTtk": 3.9117679375892713,
+      "bestPairTtk": 5.641573859660783,
+      "legalPairs": 128,
+      "rawProposals": 460,
+      "improvements": 0,
+      "optimizerMs": 239324.4,
+      "bestBuildLegal": true,
+      "bestForma": 3,
+      "seed": 20261331
+    },
+    {
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "optimizerTtk": 10.486979225791803,
+      "bestPairTtk": 10.574412532637075,
+      "legalPairs": 128,
+      "rawProposals": 320,
+      "improvements": 0,
+      "optimizerMs": 57277.4,
+      "bestBuildLegal": true,
+      "bestForma": 3,
+      "seed": 20261332
+    },
+    {
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "optimizerTtk": 24.118781631409156,
+      "bestPairTtk": 30.345488969541634,
+      "legalPairs": 128,
+      "rawProposals": 245,
+      "improvements": 0,
+      "optimizerMs": 183929.7,
+      "bestBuildLegal": true,
+      "bestForma": 3,
+      "seed": 20261333
+    },
+    {
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "optimizerTtk": 3.5624999999999973,
+      "bestPairTtk": 6.549450549450544,
+      "legalPairs": 128,
+      "rawProposals": 194,
+      "improvements": 0,
+      "optimizerMs": 108146.1,
+      "bestBuildLegal": true,
+      "bestForma": 3,
+      "seed": 20261334
+    }
+  ]
+}
