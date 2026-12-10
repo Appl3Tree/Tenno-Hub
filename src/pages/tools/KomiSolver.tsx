@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
     chooseKomiPracticeMove,
     createKomiPosition,
+    estimateKomiWinChance,
     getKomiLegalMoves,
     getKomiRecommendation,
     komiPointLabel,
@@ -11,6 +12,7 @@ import {
     type KomiDifficulty,
     type KomiPosition,
     type KomiSide,
+    type KomiWinEstimate,
 } from "../../domain/logic/komiSolver";
 
 const FILES = "ABCDEFGHI";
@@ -41,6 +43,8 @@ export default function KomiSolver() {
     const [difficulty, setDifficulty] = useState<KomiDifficulty>("balanced");
     const [status, setStatus] = useState("Click an intersection to record the next stone.");
     const [showStrategy, setShowStrategy] = useState(true);
+    const [winEstimate, setWinEstimate] = useState<KomiWinEstimate | null>(null);
+    const [isEstimating, setIsEstimating] = useState(false);
 
     const legalPoints = useMemo(() => new Set(getKomiLegalMoves(position)), [position]);
     const currentSideBlocked = !position.winner && legalPoints.size === 0;
@@ -53,6 +57,26 @@ export default function KomiSolver() {
         if (!practiceMode && position.toMove === "house" && !position.winner) return null;
         return getKomiRecommendation(position);
     }, [position, practiceMode]);
+
+    useEffect(() => {
+        if (!recommendation || position.toMove !== "you" || position.winner || isDrawn) {
+            setWinEstimate(null);
+            setIsEstimating(false);
+            return;
+        }
+
+        setWinEstimate(null);
+        setIsEstimating(true);
+        const timeout = window.setTimeout(() => {
+            setWinEstimate(estimateKomiWinChance(
+                position,
+                recommendation.point,
+                practiceMode ? difficulty : "balanced",
+            ));
+            setIsEstimating(false);
+        }, 100);
+        return () => window.clearTimeout(timeout);
+    }, [difficulty, isDrawn, position, practiceMode, recommendation]);
     const moveNumbers = useMemo(() => {
         const numbers = new Map<number, number>();
         position.moves.forEach((move, index) => numbers.set(move.point, index + 1));
@@ -325,6 +349,28 @@ export default function KomiSolver() {
                                 <div className="komi-best-coordinate">{komiPointLabel(recommendation.point, position.size)}</div>
                                 <h2>{recommendation.title}</h2>
                                 <p>{recommendation.reason}</p>
+                                {position.toMove === "you" && (
+                                    <>
+                                        <div
+                                            className="komi-win-chance-row"
+                                            role="img"
+                                            aria-live="polite"
+                                            aria-label={winEstimate
+                                                ? `Estimated chance of You winning: ${Math.round(winEstimate.winProbability * 100)} percent`
+                                                : "Estimating your chance of winning"}
+                                        >
+                                            <div className="komi-win-chance">
+                                                <strong>{winEstimate ? `${Math.round(winEstimate.winProbability * 100)}%` : isEstimating ? "…" : "—"}</strong>
+                                                <span>WIN CHANCE</span>
+                                            </div>
+                                            <span className="komi-estimate-caption">{isEstimating ? "Simulating…" : winEstimate ? `${winEstimate.samples} simulated games` : "Estimate unavailable"}</span>
+                                        </div>
+                                        <details className="komi-estimate-details">
+                                            <summary>How the estimate works</summary>
+                                            <p>Based on seeded continuations after this move. You follows the recommended tactical line; the House uses {practiceMode ? `${difficulty} CPU` : "a balanced local policy"}. Locked or unfinished games count as half a win. The House policy is approximated, not Warframe’s hidden AI.</p>
+                                        </details>
+                                    </>
+                                )}
                                 {practiceMode && position.toMove === "house" ? (
                                     <div className="komi-cpu-note">The local practice CPU chooses a move from legal placements and one-move capture threats. It does not copy Warframe’s hidden opponent policy.</div>
                                 ) : (
@@ -339,7 +385,7 @@ export default function KomiSolver() {
                                 <p>The board has no open point that keeps your stones alive under the modeled rules.</p>
                             </>
                         )}
-                        <p className="komi-analysis-note">Recommendations use the published A1 line when the observed moves match it, then fall back to local capture, liberty, and connection checks. They are not calibrated win percentages.</p>
+                        <p className="komi-analysis-note">Recommendations use the published A1 line when the observed moves match it, then fall back to local capture, liberty, and connection checks. Win chance is a rollout estimate against an approximated House policy.</p>
                     </section>
 
                     <details className="komi-rules-card" open>

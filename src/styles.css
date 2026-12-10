@@ -1099,6 +1099,14 @@ body,
 .komi-best-coordinate { margin-top: 0.5rem; color: #f3fcff; font-size: clamp(2rem, 5vw, 3rem); font-weight: 950; letter-spacing: -0.055em; line-height: 0.95; }
 .komi-recommendation-card h2 { margin: 0.4rem 0 0; color: #e7f7ff; font-size: 0.88rem; font-weight: 900; }
 .komi-recommendation-card > p { margin: 0.28rem 0 0; color: #9bb2bf; font-size: 0.64rem; line-height: 1.45; }
+.komi-win-chance-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.62rem; border: 1px solid rgba(75, 201, 232, 0.3); border-radius: 0.7rem; padding: 0.42rem 0.58rem; background: linear-gradient(100deg, rgba(17, 88, 112, 0.3), rgba(8, 26, 39, 0.42)); }
+.komi-win-chance { display: flex; align-items: baseline; gap: 0.38rem; }
+.komi-win-chance strong { color: #f1fcff; font-size: 1.22rem; font-weight: 950; line-height: 1; font-variant-numeric: tabular-nums; }
+.komi-win-chance span { color: #9beaff; font-size: 0.49rem; font-weight: 950; letter-spacing: 0.13em; }
+.komi-estimate-caption { color: #84a6b4; font-size: 0.5rem; text-align: right; }
+.komi-estimate-details { margin-top: 0.4rem; }
+.komi-estimate-details summary { cursor: pointer; color: #84aabc; font-size: 0.52rem; font-weight: 800; }
+.komi-estimate-details p { margin: 0.32rem 0 0; color: #7894a4; font-size: 0.52rem; line-height: 1.45; }
 .komi-apply-button { width: 100%; margin-top: 0.58rem; border: 1px solid rgba(72, 207, 241, 0.48); border-radius: 0.65rem; padding: 0.5rem 0.6rem; color: #cdf7ff; background: linear-gradient(100deg, rgba(23, 105, 132, 0.58), rgba(18, 67, 90, 0.65)); font-size: 0.68rem; font-weight: 900; }
 .komi-apply-button:not(:disabled):hover { border-color: rgba(113, 236, 255, 0.85); background: rgba(25, 123, 153, 0.65); }
 .komi-apply-button:disabled { opacity: 0.43; }

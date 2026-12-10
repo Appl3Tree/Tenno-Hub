@@ -38,6 +38,13 @@ export interface KomiRecommendation {
     reason: string;
 }
 
+export interface KomiWinEstimate {
+    winProbability: number;
+    samples: number;
+}
+
+const DEFAULT_KOMI_WIN_SAMPLES = 48;
+
 export function otherKomiSide(side: KomiSide): KomiSide {
     return side === "you" ? "house" : "you";
 }
@@ -279,4 +286,101 @@ export function chooseKomiPracticeMove(position: KomiPosition, difficulty: KomiD
 
     const shortlist = rated.slice(0, Math.min(5, rated.length));
     return shortlist[Math.floor(Math.random() * shortlist.length)].point;
+}
+
+function seededKomiRandom(seed: number): () => number {
+    let value = seed >>> 0;
+    return () => {
+        value += 0x6d2b79f5;
+        let mixed = value;
+        mixed = Math.imul(mixed ^ (mixed >>> 15), mixed | 1);
+        mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+        return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function chooseKomiRolloutMove(
+    position: KomiPosition,
+    difficulty: KomiDifficulty,
+    random: () => number,
+): number | null {
+    const legal = getKomiLegalMoves(position);
+    if (legal.length === 0) return null;
+    if (difficulty === "easy") return legal[Math.floor(random() * legal.length)];
+
+    const rated = legal
+        .map((point) => rateKomiMove(position, point))
+        .filter((move): move is KomiRecommendation => move !== null)
+        .sort((a, b) => b.score - a.score || a.point - b.point);
+    if (rated.length === 0) return null;
+    if (difficulty === "expert") return rated[0].point;
+
+    const shortlist = rated.slice(0, Math.min(5, rated.length));
+    return shortlist[Math.floor(random() * shortlist.length)].point;
+}
+
+function hashKomiEstimate(position: KomiPosition, firstMove: number, difficulty: KomiDifficulty): number {
+    const serialized = JSON.stringify({ position, firstMove, difficulty });
+    let hash = 2166136261;
+    for (let index = 0; index < serialized.length; index += 1) {
+        hash ^= serialized.charCodeAt(index);
+        hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+}
+
+function simulateKomiContinuation(
+    position: KomiPosition,
+    firstMove: number,
+    houseDifficulty: KomiDifficulty,
+    random: () => number,
+): KomiSide | "draw" {
+    const firstResult = playKomiMove(position, firstMove);
+    if (!firstResult.ok) return "draw";
+    let current = firstResult.position;
+    let turns = 1;
+    const turnLimit = position.size * position.size * 2;
+
+    while (!current.winner && turns < turnLimit) {
+        const point = current.toMove === "you"
+            ? getKomiRecommendation(current)?.point ?? null
+            : chooseKomiRolloutMove(current, houseDifficulty, random);
+        if (point === null) return "draw";
+        const result = playKomiMove(current, point);
+        if (!result.ok) return "draw";
+        current = result.position;
+        turns += 1;
+    }
+
+    return current.winner ?? "draw";
+}
+
+/**
+ * Estimates the chance that You wins after the recommended first move by simulating
+ * continuations. The House policy is local and approximate, not Warframe's hidden AI.
+ */
+export function estimateKomiWinChance(
+    position: KomiPosition,
+    firstMove: number,
+    houseDifficulty: KomiDifficulty = "balanced",
+    requestedSamples = DEFAULT_KOMI_WIN_SAMPLES,
+): KomiWinEstimate | null {
+    if (position.toMove !== "you" || position.winner || !getKomiLegalMoves(position).includes(firstMove)) return null;
+    const samples = Math.max(24, Math.min(120, Math.floor(requestedSamples)));
+    const baseSeed = hashKomiEstimate(position, firstMove, houseDifficulty);
+    let wins = 0;
+    let draws = 0;
+
+    for (let sample = 0; sample < samples; sample += 1) {
+        const outcome = simulateKomiContinuation(
+            position,
+            firstMove,
+            houseDifficulty,
+            seededKomiRandom(baseSeed + Math.imul(sample + 1, 0x9e3779b1)),
+        );
+        if (outcome === "you") wins += 1;
+        else if (outcome === "draw") draws += 1;
+    }
+
+    return { winProbability: (wins + draws * 0.5) / samples, samples };
 }
