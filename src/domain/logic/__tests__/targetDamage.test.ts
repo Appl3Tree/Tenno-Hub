@@ -3849,6 +3849,39 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps Viral and Slash outcomes correlated when one weighted roll selects a status", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 70,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { viral: 1, slash: 1 },
+            statusRollsPerAttack: 0.5,
+            attackIntervalSeconds: 1.5,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.5,
+            dotDamagePerAttackByType: { slash: 60 },
+            dotDamagePerApplicationByType: { slash: 60 },
+        });
+
+        // The first weighted roll selects Viral, Slash, or no proc with
+        // probability 0.25/0.25/0.5. Viral on hit one boosts hit two and
+        // defeats this target; Slash on hit one ticks before hit two for 10.
+        // Independent Viral/Slash marginals invent a history
+        // containing both effects and undercount the capped Slash damage.
+        expect(result.directDamageByPool.health).toBeCloseTo(55, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.5, 10);
+        expect(result.remainingPools.health).toBeCloseTo(12.5, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("returns probability-weighted kill time across all retained hit histories", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

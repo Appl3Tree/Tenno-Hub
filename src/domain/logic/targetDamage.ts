@@ -1105,7 +1105,6 @@ export function simulateExpectedWeaponEncounter(
         !input.autoSpoolShotSequenceRule &&
         !input.attachedAttackDamageSequence &&
         !input.nightwatchNapalm &&
-        !hasConfiguredDotDamage &&
         finiteNonNegative(input.initialHeatStatusPresenceProbability ?? 0) <= 1e-9 &&
         finiteNonNegative(input.directDamagePerStatusBonus ?? 0) <= 1e-9 &&
         finiteNonNegative(input.conditionOverloadDamagePerStatusBonus ?? 0) <= 1e-9 &&
@@ -1128,6 +1127,9 @@ export function simulateExpectedWeaponEncounter(
     // Allow seven three-way DoT outcome branches (3^7 = 2,187) to remain exact
     // when direct-hit pool transitions stay within their smaller work budget.
     const maxEncounterPoolStates = 4_096;
+    // Viral plus DoT correlations can multiply state identity across attacks;
+    // keep that more expensive joint branch inside a smaller per-event budget.
+    const maxViralDotHistoryStates = 512;
     const maxPoolTransitionsPerEvent = 1_024;
     const maxTrackedDotStatusTypesPerEvent = 3;
     const maxTrackedDotStatusCohorts = 21;
@@ -1156,6 +1158,7 @@ export function simulateExpectedWeaponEncounter(
     let nextMagneticBreakEventId = 1;
     let nextDotStatusEventId = 1;
     const activeDotStatusSlots = new Set<number>();
+    let exactViralHistoryBranchedAtAttack = false;
     let encounterPoolStates: EncounterPoolState[] = killed
         ? []
         : [{
@@ -1299,8 +1302,11 @@ export function simulateExpectedWeaponEncounter(
         types: readonly StatusDamageType[],
         fractionalProjectileOutcomes?: FractionalProjectileJointStatusProcCountDistribution,
         projectileOutcomes?: readonly StatusProcCountVectorOutcome[],
+        attackTime?: number,
     ): Partial<Record<StatusDamageType, StatusProcCountSlot>> | undefined => {
         const uniqueTypes = [...new Set(types)];
+        const trackedDotTypes = uniqueTypes.filter((type) => type !== "viral");
+        const branchesViralStacks = uniqueTypes.includes("viral");
         const normalizeOutcomes = (source: readonly StatusProcCountVectorOutcome[]) => {
             const normalized = source.filter((outcome) => outcome.probability > 0);
             return {
@@ -1324,7 +1330,7 @@ export function simulateExpectedWeaponEncounter(
                 const projectileSeeds = state.pendingDotDamageMultipliersByProjectileByType;
                 return projectileSeeds !== undefined &&
                     projectileSeeds.length === projectileOutcomes[0]?.countsByProjectile?.length &&
-                    uniqueTypes.every((type) => projectileSeeds.every((row) => row[type] !== undefined));
+                    trackedDotTypes.every((type) => projectileSeeds.every((row) => row[type] !== undefined));
             });
         const projectileDistribution = canTrackProjectileDotSeeds
             ? normalizeOutcomes(projectileOutcomes!)
@@ -1343,7 +1349,7 @@ export function simulateExpectedWeaponEncounter(
         if (
             uniqueTypes.length === 0 ||
             uniqueTypes.length > maxTrackedDotStatusTypesPerEvent ||
-            activeDotStatusSlots.size + uniqueTypes.length > maxTrackedDotStatusCohorts ||
+            activeDotStatusSlots.size + trackedDotTypes.length > maxTrackedDotStatusCohorts ||
             allDistributions.some((distribution) => distribution.totalProbability <= 0) ||
             !poolStateDistributionExact ||
             allDistributions.some((distribution) => distribution.outcomes.some((outcome) =>
@@ -1357,18 +1363,24 @@ export function simulateExpectedWeaponEncounter(
                 (state) => state.fractionalProjectilePresence === undefined,
             )) ||
             (projectileDistribution && projectileDistribution.totalProbability <= 0) ||
+            (branchesViralStacks && (
+                !exactViralStackHistoryEnabled ||
+                !Number.isFinite(attackTime) ||
+                encounterPoolStates.some((state) => state.viralStackExpiries === undefined)
+            )) ||
             encounterPoolStates.length === 0
         ) return undefined;
         const maximumOutcomeCount = Math.max(...allDistributions.map((distribution) => distribution.outcomes.length));
-        if (!projectileDistribution && encounterPoolStates.length * maximumOutcomeCount > maxEncounterPoolStates) {
+        const maxStatesForBranch = branchesViralStacks ? maxViralDotHistoryStates : maxEncounterPoolStates;
+        if (!projectileDistribution && encounterPoolStates.length * maximumOutcomeCount > maxStatesForBranch) {
             return undefined;
         }
 
         const availableSlots = Array.from(
             { length: maxTrackedDotStatusCohorts },
             (_, index) => index,
-        ).filter((index) => !activeDotStatusSlots.has(index)).slice(0, uniqueTypes.length);
-        const slotsByType = Object.fromEntries(uniqueTypes.map((type, index) => {
+        ).filter((index) => !activeDotStatusSlots.has(index)).slice(0, trackedDotTypes.length);
+        const slotsByType = Object.fromEntries(trackedDotTypes.map((type, index) => {
             const shift = availableSlots[index]! * DOT_STATUS_COUNT_BITS;
             return [type, { mask: DOT_STATUS_COUNT_MASK << BigInt(shift), shift }];
         })) as Partial<Record<StatusDamageType, StatusProcCountSlot>>;
@@ -1384,7 +1396,25 @@ export function simulateExpectedWeaponEncounter(
                 let activeDotStatusMask = state.activeDotStatusMask;
                 const activeDotStatusDamageMultipliers = [...state.activeDotStatusDamageMultipliers];
                 const pendingDotDamageMultipliersByType = { ...state.pendingDotDamageMultipliersByType };
+                let viralStackExpiries = state.viralStackExpiries;
                 for (const type of uniqueTypes) {
+                    if (type === "viral") {
+                        const viralMaxStacks = STATUS_EFFECT_RULES.viral.maxStacks ?? 10;
+                        const activeExpiries = viralStackExpiries!
+                            .filter((expiresAt) => expiresAt > attackTime! + 1e-9);
+                        const addedStacks = Math.min(
+                            outcome.counts.viral ?? 0,
+                            Math.max(0, viralMaxStacks - activeExpiries.length),
+                        );
+                        const durationSeconds = STATUS_EFFECT_RULES.viral.durationSeconds * durationMultiplier;
+                        viralStackExpiries = addedStacks > 0
+                            ? [...activeExpiries, ...Array.from(
+                                { length: addedStacks },
+                                () => attackTime! + durationSeconds,
+                            )]
+                            : activeExpiries;
+                        continue;
+                    }
                     const slot = slotsByType[type]!;
                     activeDotStatusMask = (activeDotStatusMask & ~slot.mask) |
                         (BigInt(outcome.counts[type] ?? 0) << BigInt(slot.shift));
@@ -1415,12 +1445,13 @@ export function simulateExpectedWeaponEncounter(
                     pendingDotDamageMultipliersByType,
                     pendingDotDamageMultipliersByProjectileByType: undefined,
                     fractionalProjectilePresence: undefined,
+                    ...(branchesViralStacks ? { viralStackExpiries } : {}),
                 });
             }
         }
         if (projectileDistribution) {
             const mergedStates = mergeEncounterPoolStates(nextStates);
-            if (mergedStates.length > maxEncounterPoolStates) return undefined;
+            if (mergedStates.length > maxStatesForBranch) return undefined;
             encounterPoolStates = mergedStates;
             updateConditionalRemainingPools();
             killed = encounterPoolStates.length === 0;
@@ -1429,6 +1460,7 @@ export function simulateExpectedWeaponEncounter(
             finishEncounterPoolTransition();
         }
         for (const slot of availableSlots) activeDotStatusSlots.add(slot);
+        if (branchesViralStacks) exactViralHistoryBranchedAtAttack = true;
         return slotsByType;
     };
     const branchDotStatusCounts = (
@@ -1809,8 +1841,26 @@ export function simulateExpectedWeaponEncounter(
                     health: resolvedForcedTargetPool === "health" ? state.pools.health : 0,
                 }
                 : state.pools;
+            let stateStatusModifiers = statusModifiers;
+            if (exactViralStackHistoryEnabled && state.viralStackExpiries !== undefined) {
+                const activeViralStacks = state.viralStackExpiries.filter(
+                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                ).length;
+                const configuredViralBonus = finiteNonNegative(statusModifiers.viralHealthDamageBonus ?? 0);
+                const baseViralBonus = Math.max(
+                    0,
+                    configuredViralBonus - expectedLinearStackBonus("viral", 1, 0.25),
+                );
+                const exactViralBonus = activeViralStacks > 0
+                    ? 1 + 0.25 * (activeViralStacks - 1)
+                    : 0;
+                stateStatusModifiers = {
+                    ...statusModifiers,
+                    viralHealthDamageBonus: baseViralBonus + exactViralBonus,
+                };
+            }
             const eventDamage = calculateStatusTickToTargetPools(
-                { ...input, ...statusModifiers },
+                { ...input, ...stateStatusModifiers },
                 targetPools,
                 statusType,
                 statusDamageContributions
@@ -2292,6 +2342,14 @@ export function simulateExpectedWeaponEncounter(
                         countStatusDamageTicks(type, rule.durationSeconds * durationMultiplier) > 0 &&
                         finiteNonNegative(statusInput.dotDamagePerAttackByType?.[type] ?? 0) > 0;
                 });
+                const canAddViralToJointTypes = exactViralStackHistoryEnabled &&
+                    activeDotTypes.length < maxTrackedDotStatusTypesPerEvent &&
+                        finiteNonNegative(ordinaryApplications.viral ?? 0) > 1e-9 &&
+                        !immuneTypes.has("viral");
+                const jointTypes = [
+                    ...activeDotTypes,
+                    ...(canAddViralToJointTypes ? ["viral" as const] : []),
+                ];
                 const forcedApplicationsExist = STATUS_DAMAGE_TYPES.some((type) =>
                     finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0,
                 );
@@ -2319,7 +2377,7 @@ export function simulateExpectedWeaponEncounter(
                     magneticEligibilityIsStable &&
                     poolStateDistributionExact &&
                     activeDotTypes.length > 0 &&
-                    activeDotTypes.length <= maxTrackedDotStatusTypesPerEvent &&
+                    jointTypes.length <= maxTrackedDotStatusTypesPerEvent &&
                     activeDotTypes.every((type) =>
                         type !== "heat" &&
                         type !== "gas" &&
@@ -2329,7 +2387,7 @@ export function simulateExpectedWeaponEncounter(
                         statusInput.statusStackCaps?.[type] === undefined,
                     );
                 if (canTrackJointCounts) {
-                    const typeProbabilities = Object.fromEntries(activeDotTypes.map((type) => [
+                    const typeProbabilities = Object.fromEntries(jointTypes.map((type) => [
                         type,
                         finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) / totalWeight,
                     ])) as Partial<Record<StatusDamageType, number>>;
@@ -2337,11 +2395,11 @@ export function simulateExpectedWeaponEncounter(
                         currentProjectileCount,
                         rolls,
                         typeProbabilities,
-                        activeDotTypes,
+                        jointTypes,
                         MAX_EXACT_DOT_PROCS_PER_TYPE,
                         maxEncounterPoolStates,
                     );
-                    if (outcomes && activeDotTypes.every((type) => {
+                    if (outcomes && jointTypes.every((type) => {
                         const mean = outcomes.reduce(
                             (sum, outcome) => sum + (outcome.counts[type] ?? 0) * outcome.probability,
                             0,
@@ -2352,10 +2410,10 @@ export function simulateExpectedWeaponEncounter(
                             currentProjectileCount,
                             rolls,
                             typeProbabilities,
-                            activeDotTypes,
+                            jointTypes,
                         );
                         jointProcCountDistribution = {
-                            types: activeDotTypes,
+                            types: jointTypes,
                             outcomes,
                             ...(projectileOutcomes ? { projectileOutcomes } : {}),
                         };
@@ -3023,9 +3081,14 @@ export function simulateExpectedWeaponEncounter(
                 }
                 : undefined
         );
+        const jointHasViralHistory = jointDistributionForBranching?.types.includes("viral") ?? false;
         const jointTypesMatchTrackableDots = jointDistributionForBranching !== undefined &&
-            jointDistributionForBranching.types.length === trackableDotTypes.length &&
-            trackableDotTypes.every((type) => jointDistributionForBranching.types.includes(type));
+            trackableDotTypes.every((type) => jointDistributionForBranching.types.includes(type)) &&
+            jointDistributionForBranching.types.every((type) =>
+                type === "viral" || trackableDotTypes.includes(type),
+            ) &&
+            jointDistributionForBranching.types.length === trackableDotTypes.length +
+                (jointHasViralHistory ? 1 : 0);
         const jointStatusCountSlots = jointTypesMatchTrackableDots
             ? branchDotStatusCountVector(
                 jointDistributionForBranching!.outcomes,
@@ -3037,6 +3100,7 @@ export function simulateExpectedWeaponEncounter(
                     ? fractionalProjectileJointProcCountDistribution
                     : undefined,
                 jointDistributionForBranching!.projectileOutcomes,
+                attackTime,
             )
             : undefined;
         for (const [type, totalDamage] of Object.entries(input.dotDamagePerAttackByType ?? {}) as Array<[StatusDamageType, number]>) {
@@ -3560,6 +3624,7 @@ export function simulateExpectedWeaponEncounter(
             attackIndex++;
             scheduleAttachedAttackDamageTicks(attackTime);
             const attackStatusState = expectedStatusApplicationsForCurrentPools(attackExpectedProjectiles);
+            exactViralHistoryBranchedAtAttack = false;
             const gasCloudGroup = scheduleAttackDots(
                 attackTime,
                 attackStatusState.applications,
@@ -3592,11 +3657,18 @@ export function simulateExpectedWeaponEncounter(
                 delete state.pendingDotDamageMultipliersByProjectileByType;
             }
             encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);
-            branchExactViralStackHistory(
-                attackTime,
-                attackStatusState.applications.viral ?? 0,
-                attackStatusState.procCountDistributions.viral,
-            );
+            const viralApplications = attackStatusState.applications.viral ?? 0;
+            if (!exactViralHistoryBranchedAtAttack && hasConfiguredDotDamage && viralApplications > 1e-9) {
+                // A separate marginal Viral branch would invent impossible
+                // co-occurrence with the damaging status outcomes above.
+                dropExactViralStackHistory();
+            } else if (!exactViralHistoryBranchedAtAttack) {
+                branchExactViralStackHistory(
+                    attackTime,
+                    viralApplications,
+                    attackStatusState.procCountDistributions.viral,
+                );
+            }
             scheduleNightwatchNapalmTicks(attackTime, attackExpectedProjectiles);
             for (const runtime of timedDamageStacks) {
                 recordTimedDamageStackTrigger(runtime, attackTime);

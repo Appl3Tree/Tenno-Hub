@@ -2,7 +2,16 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (bounded Viral stack histories)
+## CURRENT CHECKPOINT — 2026-12-10 (joint Viral and DoT proc histories)
+
+- **Shared encounter math:** the existing bounded joint status-roll branch now includes Viral stack expiries alongside up to two damaging DoT types. Same-attack weighted status outcomes remain correlated, and retained Viral stacks are applied per history to both later direct hits and status ticks. Joint Viral+DoT transitions have a 512-state per-event ceiling; three-DoT histories keep their existing joint branch, while a fourth Viral dimension or unsupported distributions fall back to the mean Viral estimate. This remains single-target encounter math; other status and kill histories are not all jointly branched.
+- **Exact oracle:** with equal Viral/Slash weights and 0.5 status rolls, the first hit selects Viral, Slash, or no proc with probabilities 0.25/0.25/0.5. Across two 25-damage hits against 70 Health, the exact branch scores **55 direct damage**, **2.5 Slash damage**, and **12.5 Health remaining**. The first-hit Viral history boosts the later hit; the mutually exclusive Slash history survives to its first tick. Regression: `keeps Viral and Slash outcomes correlated when one weighted roll selects a status`.
+- **Cross-class replay:** current-source finite Expected TTK rescored four captured Underframe lists and reran Auto Optimize. Lex Prime **1.9231→1.8029s**, Braton Prime **43→30s**, Gram Prime **46.2042→27s**, Acceltra Prime **6.1→3.9s**. Candidate lists match the prior replay, and all four remain capacity-legal. Optimizer calls totaled **532.77s** versus **588.75s** previously; these are uncontrolled single runs and do not establish a speedup or cause. This shared-model replay does not establish native Underframe parity or superiority.
+- **Validation:** `targetDamage.test.ts` passes **154/154**; test-project TypeScript, focused ESLint, diff checks, and the **999-module** production build pass. The full repository suite remains open.
+- **Still open:** wider multi-status/pool/tick/death histories; additional optimizer-quality audits and objective-matched native Underframe comparisons. Detailed weapon-specific mechanics remain paused.
+- Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkViralDotHistory20261210.json`.
+
+## PRIOR CHECKPOINT — 2026-12-10 (bounded Viral stack histories)
 
 - **Shared encounter math:** when Viral proc counts have a static, bounded marginal distribution, the simulator now keeps each stack's expiry attached to the retained target-pool history. This avoids applying an averaged Viral multiplier before a nonlinear Health cap. The branch supports integer projectile counts through 12, excludes dynamic Tau and pool-dependent Magnetic proc weighting, and falls back when the proc distribution or pool-state budget is unsupported. Other status and kill histories remain mean-field unless separately tracked.
 - **Exact Health-cap oracles:** two 25-damage hits against 70 Health with a 50% Viral chance per hit score **60 direct damage**; the old mean multiplier scores **62.5**. With equal Viral/Corrosive proc weights and 0.5 status rolls per attack, the Viral chance is 25% per hit and exact capped damage is **55**. Both cases are covered in `targetDamage.test.ts`.

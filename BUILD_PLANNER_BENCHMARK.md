@@ -1,3 +1,26 @@
+## D52-JOINT-VIRAL-DOT-PROC-HISTORIES-20261210
+
+The bounded weighted-status count-vector branch now carries Viral stack expiration times together with damaging status proc counts from the same attack. This preserves mutually exclusive proc outcomes instead of multiplying independent Viral and DoT marginals. Exact Viral stacks are applied per retained history to later direct hits and status ticks, including Health caps. The combined Viral+DoT branch is limited to a 512-state event budget; unsupported distributions drop Viral histories to the existing expected-stack fallback. When three damaging DoT types already use the full status vector, their joint branch remains enabled and Viral stays on the mean-field path. This does not jointly branch every status, defense-pool, tick, and kill history.
+
+### Exact oracle
+
+Against 70 Health, two 25-damage attacks with equal Viral/Slash weights and 0.5 status rolls produce first-hit outcomes Viral, Slash, or no proc with probabilities 0.25/0.25/0.5. The Viral history increases the second direct hit; the Slash history survives to its first 10-damage tick. Exact scoring is **55 direct damage**, **2.5 Slash damage**, and **12.5 expected Health remaining**. Independent Viral/Slash marginals create an impossible co-occurrence and a different capped DoT result. Regression: `keeps Viral and Slash outcomes correlated when one weighted roll selects a status` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+### Cross-class finite TTK replay
+
+The current-source replay rescored four captured Underframe lists and reran Tenno-Hub Auto Optimize with the same target/objective setup as D51:
+
+| Weapon | Captured list TTK | Tenno-Hub candidate TTK | Candidate list vs D51 | Optimizer time |
+| --- | ---: | ---: | --- | ---: |
+| Lex Prime | 1.9231s | 1.8029s | unchanged | 62.71s |
+| Braton Prime | 43s | 30s | unchanged | 305.77s |
+| Gram Prime | 46.2042s | 27s | unchanged | 110.04s |
+| Acceltra Prime | 6.1s | 3.9s | unchanged | 54.26s |
+
+All candidate builds remain capacity-legal within three Forma. Total optimizer time is **532.77s**, compared with **588.75s** in D51. The timings are uncontrolled single runs and do not establish a speedup or cause. A pre-limit four-class attempt exceeded ten minutes without a complete report; after adding the 512-state joint Viral+DoT event budget, the full four-profile rerun completed. The intermediate attempt is incomplete and is not used as a score result. A Braton-only fixed-build replay independently returned 43s for the captured Underframe list and 30s for the saved Tenno-Hub candidate. These are same-model build-choice signals only, not objective-matched native Underframe results or broad superiority evidence.
+
+Validation: `targetDamage.test.ts` **154/154**; test-project TypeScript, focused ESLint, diff check, and the **999-module** production build pass. The full repository suite remains open. Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkViralDotHistory20261210.json`.
+
 ## D51-BOUNDED-VIRAL-STACK-HISTORY-20261210
 
 The shared encounter simulator now carries individual Viral stack expiration times on retained target-pool histories when the Viral proc-count marginal is static and bounded. The exact branch is limited to integer projectile counts through 12 and requires a supported per-attack Viral count distribution. Tau is excluded because it changes later status chance; Magnetic is excluded while Shields or Overguard can make its proc eligibility change. External, forced, and legacy expected status applications, custom Viral caps, per-status direct-damage bonuses, configured DoT damage, and attached/napalm sequences also remain on the prior mean-field path. If a count distribution is unavailable or the shared state budget collapses, Viral scoring returns to the existing expected-stack estimate. Other status histories are not jointly branched with Viral.
