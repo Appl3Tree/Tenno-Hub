@@ -22,6 +22,19 @@ import {
 type SlotChoice = "open" | "opening-rank" | "you-rank" | "house-rank" | "opening-joker" | "you-joker" | "house-joker";
 type HandSelection = PortauCard | "";
 type PortauDifficulty = "easy" | "balanced" | "expert";
+
+function shiftHandLeft(
+    hand: HandSelection[],
+    fresh: boolean[],
+    index: number,
+    replacement: HandSelection = "",
+    replacementIsFresh = false,
+): void {
+    hand.splice(index, 1);
+    hand.push(replacement);
+    fresh.splice(index, 1);
+    fresh.push(replacementIsFresh);
+}
 const BOARD_CHOICES: Array<{ value: SlotChoice; label: string }> = [
     { value: "open", label: "Open" },
     { value: "opening-rank", label: "First card" },
@@ -590,15 +603,17 @@ export default function PortauSolver() {
         if (action.type === "trade") {
             if (handIndex < 0 || hand[handIndex] !== action.card || fresh[handIndex] || Number(side === "you" ? youScore : houseScore) <= 0 ||
                 Number(tradesUsed[side]) >= PORTAU_TRADES_PER_TURN) return;
-            hand[handIndex] = "";
-            fresh[handIndex] = true;
-            if (side === "you") nextYou[handIndex] = "";
-            else nextHouse[handIndex] = "";
+            shiftHandLeft(hand, fresh, handIndex, "", true);
+            const sideHand = side === "you" ? nextYou : nextHouse;
+            sideHand.splice(0, sideHand.length, ...hand);
             if (practiceMode) {
                 const drawn = drawForHands(nextBoard, nextYou, nextHouse);
-                if (drawn) hand[handIndex] = side === "you" ? (nextYou[handIndex] = drawn) : (nextHouse[handIndex] = drawn);
+                if (drawn) {
+                    hand[PORTAU_HAND_SIZE - 1] = drawn;
+                    sideHand[PORTAU_HAND_SIZE - 1] = drawn;
+                }
             }
-            setHand(side, side === "you" ? nextYou : nextHouse);
+            setHand(side, hand);
             setFresh(side, fresh);
             setScore(side, String(Number(side === "you" ? youScore : houseScore) - 1));
             nextTrades[side] = String(Number(tradesUsed[side]) + 1);
@@ -652,25 +667,20 @@ export default function PortauSolver() {
             kind: action.type === "steal" ? "rank" : card === PORTAU_JOKER ? "joker" : "rank",
             owner: side,
         };
-        if (action.type === "steal") {
-            hand[handIndex] = PORTAU_JOKER;
-        } else {
-            hand[handIndex] = "";
-            if (side === "you") nextYou.splice(0, nextYou.length, ...hand);
-            else nextHouse.splice(0, nextHouse.length, ...hand);
+        shiftHandLeft(hand, fresh, handIndex, action.type === "steal" ? PORTAU_JOKER : "");
+        const sideHand = side === "you" ? nextYou : nextHouse;
+        sideHand.splice(0, sideHand.length, ...hand);
+        if (action.type !== "steal") {
             setScore(side, String(Number(side === "you" ? youScore : houseScore) + legalMove.points));
             if (practiceMode) {
                 const drawn = drawForHands(nextBoard, nextYou, nextHouse);
                 if (drawn) {
-                    hand[handIndex] = drawn;
-                    if (side === "you") nextYou[handIndex] = drawn;
-                    else nextHouse[handIndex] = drawn;
+                    hand[PORTAU_HAND_SIZE - 1] = drawn;
+                    sideHand[PORTAU_HAND_SIZE - 1] = drawn;
+                    fresh[PORTAU_HAND_SIZE - 1] = true;
                 }
             }
         }
-        if (side === "you") nextYou.splice(0, nextYou.length, ...hand);
-        else nextHouse.splice(0, nextHouse.length, ...hand);
-        if (practiceMode && action.type !== "steal" && hand[handIndex]) fresh[handIndex] = true;
         setBoard(nextBoard);
         setHand(side, hand);
         setFresh(side, fresh);
