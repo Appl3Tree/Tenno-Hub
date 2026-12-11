@@ -1,3 +1,24 @@
+## D89-UNDERFRAME-CROSS-CLASS-CORPUS-BYPASS-REPLAY-20261211
+
+The saved Underframe builds and current Tenno-Hub candidates were both scored by the current Tenno-Hub finite Expected TTK model on one Corpus / Realistic target: 500,000 Health / 100,000 Shields / no Overguard / 3,000 Armor. Capacity is eight standard slots, Catalyst, max-rank search, and up to three Forma; Exilus and Arcanes are off. The replay comparator now marks any target override in its output note.
+
+| Profile | Saved Underframe list | Tenno-Hub candidate | Lower modeled TTK |
+| --- | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 18.823s | 7.195s | 61.8% |
+| Braton Prime / Normal Attack | 21.969s | 4.999s | 77.2% |
+| Gram Prime / Normal Attack | 31.990s | 13.598s | 57.5% |
+| Acceltra Prime / Rocket Explosion | 42.600s | 3.355s | 92.1% |
+
+Each baseline and candidate passed the current three-Forma capacity check. Candidate search evaluated 447–582 builds per profile and took **66.9–325.4s** of local Node time. The capture lists were saved under earlier conditions; this replay rescored them and the current candidates on the same target. These results show a same-model build-choice difference on four profiles, not native Underframe ranking, gameplay accuracy, global optimality, or broad superiority.
+
+Reports: `scripts/fixtures/tennohubUnderframeLexPrimeCorpusBypassExpectedTtkReplay20261211.json`, `scripts/fixtures/tennohubUnderframeBratonPrimeCorpusShieldBypassExpectedTtkReplay20261211.json`, `scripts/fixtures/tennohubUnderframeGramPrimeCorpusShieldBypassExpectedTtkReplay20261211.json`, and `scripts/fixtures/tennohubUnderframeAcceltraPrimeCorpusShieldBypassExpectedTtkReplay20261211.json`.
+
+Reproduce one profile with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --weapon='Lex Prime' --faction=Corpus --health=500000 --shields=100000 --overguard=0 --armor=3000 --output=scripts/fixtures/tennohubUnderframeLexPrimeCorpusBypassExpectedTtkReplay20261211.json
+```
+
 ## D88-SAME-VOLLEY-TOXIN-TRUE-POOL-HISTORIES-20261211
 
 The exact same-volley status/pool path no longer falls back solely because direct Toxin or True damage can bypass Shields. It retains the existing per-pellet pool update, so Impact consumes Shields while bypass damage reaches Health; Overguard still receives both damage types while present. The D87 Health-depletion rule stops later pellets once Health is empty.

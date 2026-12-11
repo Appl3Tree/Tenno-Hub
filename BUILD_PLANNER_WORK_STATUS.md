@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (current-source Underframe cross-class replay)
+
+- **Comparison setup:** Re-scored four saved Underframe mod lists and four current Tenno-Hub candidates with the current finite Expected TTK model on Corpus / Realistic / 500,000 Health / 100,000 Shields / no Overguard / 3,000 Armor. All Underframe and candidate builds are capacity-legal within three Forma; Exilus and Arcanes are off. The comparator now labels target overrides explicitly so captured-target notes cannot be mistaken for the replay target.
+- **Same-model results:** Lex Prime 18.823s → **7.195s** (61.8% lower); Braton Prime 21.969s → **4.999s** (77.2% lower); Gram Prime 31.990s → **13.598s** (57.5% lower); Acceltra Prime / Rocket Explosion 42.600s → **3.355s** (92.1% lower). These are four build-choice signals on one controlled target profile, not native Underframe scores or proof of global/broad superiority.
+- **Search cost:** The optimizer evaluated 447–582 candidates per profile; observed local Node optimizer time ranged from **66.9s to 325.4s**. These are not browser Worker timings.
+- **Reports:** `scripts/fixtures/tennohubUnderframeLexPrimeCorpusBypassExpectedTtkReplay20261211.json`, `scripts/fixtures/tennohubUnderframeBratonPrimeCorpusShieldBypassExpectedTtkReplay20261211.json`, `scripts/fixtures/tennohubUnderframeGramPrimeCorpusShieldBypassExpectedTtkReplay20261211.json`, and `scripts/fixtures/tennohubUnderframeAcceltraPrimeCorpusShieldBypassExpectedTtkReplay20261211.json`.
+- **Validation:** Test-project TypeScript, focused ESLint, and diff checks pass. This is common-model evidence only; Underframe's native objective and source builds may differ from the target used here.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (Toxin and True damage in same-volley pool histories)
 
 - **Shared encounter math:** The bounded exact same-volley path now retains its pool-by-pool projectile sequence when direct Toxin or True damage can bypass Shields. Each pellet routes those channels through the same pool calculator; Overguard still absorbs all damage while present, and later pellets stop after Health depletion.

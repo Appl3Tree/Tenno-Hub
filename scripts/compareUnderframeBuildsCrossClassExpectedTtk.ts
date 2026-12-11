@@ -270,7 +270,9 @@ for (const profile of selectedProfiles) {
         attack: profile.attackName,
         targetFaction,
         target,
-        capturedTargetNote: profile.capturedTargetNote,
+        capturedTargetNote: Object.keys(targetOverrides).length > 0
+            ? "The target above was set by this replay; the captured Underframe build may have been generated for another target."
+            : profile.capturedTargetNote,
         underframeCaptureFixture: profile.fixturePath ?? "Embedded captured list from D25 Lex Prime replay.",
         underframeBuild: {
             mods: fixture.underframeMods,

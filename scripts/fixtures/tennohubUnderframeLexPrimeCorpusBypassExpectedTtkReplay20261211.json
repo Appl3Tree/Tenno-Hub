@@ -1,0 +1,142 @@
+{
+  "method": {
+    "objective": "Tenno-Hub finite Expected TTK",
+    "conditionalState": "Realistic",
+    "capacity": "Eight standard slots, Catalyst, max-rank search, up to three Forma; Exilus and Arcanes off.",
+    "comparisonBoundary": "Captured Underframe mod lists and current Tenno-Hub candidates are both rescored by this same Tenno-Hub model on the target shown for each profile. Captures and candidate search may have different original targets. Underframe's Auto Build ranking objective is not assumed to match finite Expected TTK; these are build-choice signals, not native parity or broad superiority evidence.",
+    "profiles": [
+      {
+        "weapon": "Lex Prime",
+        "category": "Secondary",
+        "attack": "Normal Attack",
+        "targetFaction": "Corpus",
+        "target": {
+          "description": "Corpus audit target: 500,000 Health / 100,000 Shields / 0 Overguard / 3,000 Armor",
+          "health": 500000,
+          "shields": 100000,
+          "overguard": 0,
+          "armor": 3000,
+          "toxinBypassesShields": true
+        },
+        "capturedTargetNote": "The target above was set by this replay; the captured Underframe build may have been generated for another target.",
+        "underframeCaptureFixture": "Embedded captured list from D25 Lex Prime replay.",
+        "underframeBuild": {
+          "mods": [
+            {
+              "name": "Ice Storm",
+              "rank": 3
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Primed Heated Charge",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 60,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "",
+              "naramon",
+              "",
+              "vazarin",
+              "madurai",
+              "",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 18.823076523076914,
+            "encounterDps": 31875.766921757222,
+            "attacks": 50
+          }
+        },
+        "tennoHubCandidate": {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Primed Heated Charge",
+              "rank": 10
+            },
+            {
+              "name": "Semi-Pistol Cannonade",
+              "rank": 5
+            },
+            {
+              "name": "Creeping Bullseye",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Primed Target Cracker",
+              "rank": 10
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 60,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "",
+              "",
+              "naramon",
+              "",
+              "",
+              "vazarin",
+              "madurai"
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 7.1950066237515475,
+            "encounterDps": 83391.16714907961,
+            "attacks": 12
+          },
+          "candidatesEvaluated": 537,
+          "refined": true,
+          "optimizerElapsedMs": 93038
+        },
+        "sameModelExpectedTtkReductionPercent": 61.77560764346606
+      }
+    ]
+  }
+}
