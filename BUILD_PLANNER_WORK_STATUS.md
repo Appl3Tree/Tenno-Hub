@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (bounded same-volley Viral Health transitions)
+
+- **Shared math:** exact Health-only histories now resolve supported multi-projectile hits in order. For integer 2–12 projectile attacks with at most one static weighted status roll per projectile, Viral-only proc weights, no configured DoT or attached damage, and exact pool state, each hit applies the Viral stacks from earlier projectiles, caps damage against remaining Health, then branches its own Viral proc for later projectiles. Unsupported inputs and sequences beyond the 512-transition budget retain the existing aggregate path.
+- **Exact oracles:** four guaranteed Viral projectiles at 100 damage score **775** (100 + 200 + 225 + 250); two two-projectile volleys with 50% Viral chance per projectile score **634.375** in ordered direct damage; against 250 Health, a two-projectile 50% case scores **225** expected direct damage and leaves **25** expected Health. A 10-projectile case verifies clean fallback to the aggregate path after the transition budget is exceeded.
+- **Validation:** `targetDamage.test.ts` passes **162/162** and `damageCalc.test.ts` **206/206**. The optimizer-to-encounter integration passes **1/1** with an explicit 20-second test timeout (the default 5-second timeout expired at 6.8 seconds). `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The repository-wide suite was not rerun.
+- **Optimizer regression audit:** four current-source full-pool Expected TTK reruns reproduce their prior D60 builds and scores exactly. No improving legal one-mod neighbor appeared across **1,240** checks: Lex Prime **1.8029s** (276), Braton Prime **30s** (227), Gram Prime **27s** (355), and Acceltra Prime / Rocket Explosion **3.9s** (382). Optimizer calls totaled **447.07s** local Node time, excluding neighbor scoring; this is not browser Worker latency. These mixed-class controls show no regression in those profiles, not an optimizer gain from the synthetic Viral-only case or Underframe superiority.
+- **Boundary:** all projectiles share the attack timestamp; the path does not simulate per-pellet time, multiple status types, configured DoT histories, area coverage, or Overguard/Shield transitions within a volley. Those cases retain their established paths. Weapon-specific mechanics remain paused.
+- **Fixtures:** `scripts/fixtures/tennohubD63LexPrimeExpectedTtkFullPoolAudit20261211.json`, `scripts/fixtures/tennohubD63BratonPrimeExpectedTtkFullPoolAudit20261211.json`, `scripts/fixtures/tennohubD63GramPrimeExpectedTtkFullPoolAudit20261211.json`, and `scripts/fixtures/tennohubD63AcceltraPrimeExpectedTtkFullPoolAudit20261211.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (current-source cross-class two-mod samples)
 
 - **Optimizer quality:** sampled 256 legal two-mod replacements around each D59/D60 current-source Expected TTK candidate. All four full-pool optimizer reruns reproduced the exact saved build and baseline score. No improvement was found in **1,024 legal pairs**.

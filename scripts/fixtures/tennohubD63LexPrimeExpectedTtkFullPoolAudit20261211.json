@@ -1,0 +1,1287 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 100000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Primed Target Cracker",
+      "rank": 10
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Primed Expel Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 1.8028846153846143,
+    "damagePerSecond": 55466.66666666672
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 52833,
+  "exactLegalOneModNeighbors": 276,
+  "exactScoresComputed": 276,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Primed Target Cracker",
+      "rank": 10
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Primed Expel Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 1.8028846153846143,
+    "damagePerSecond": 55466.66666666672
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Pistol Gambit",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.8028846153846163,
+        "damagePerSecond": 55466.6666666666
+      },
+      "arcane": null,
+      "proxyScore": 109702.2925972541,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Primed Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Pressurized Magazine",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.00918484500574,
+        "damagePerSecond": 49771.42857142856
+      },
+      "arcane": null,
+      "proxyScore": 89624.4098436375,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Pressurized Magazine"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.0604395604395602,
+        "damagePerSecond": 48533.33333333334
+      },
+      "arcane": null,
+      "proxyScore": 103514.48013726562,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Creeping Bullseye"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Amalgam Barrel Diffusion",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.103365384615385,
+        "damagePerSecond": 47542.85714285714
+      },
+      "arcane": null,
+      "proxyScore": 90728.90278162481,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Amalgam Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.103365384615386,
+        "damagePerSecond": 47542.85714285714
+      },
+      "arcane": null,
+      "proxyScore": 94461.15109708131,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153832,
+        "damagePerSecond": 47542.85714285714
+      },
+      "arcane": null,
+      "proxyScore": 65342.83219323658,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Jolt"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153832,
+        "damagePerSecond": 47542.85714285717
+      },
+      "arcane": null,
+      "proxyScore": 76114.01482494928,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Carnis Stinger",
+          "rank": 5
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153815,
+        "damagePerSecond": 47542.857142857145
+      },
+      "arcane": null,
+      "proxyScore": 70177.95287519608,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Carnis Stinger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Concussion Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153832,
+        "damagePerSecond": 47542.85714285718
+      },
+      "arcane": null,
+      "proxyScore": 70063.64458070761,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Concussion Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153846,
+        "damagePerSecond": 47542.857142857225
+      },
+      "arcane": null,
+      "proxyScore": 79422.48766389844,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Deep Freeze"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153864,
+        "damagePerSecond": 47542.857142857116
+      },
+      "arcane": null,
+      "proxyScore": 110753.87673284543,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Pistol Gambit",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.8028846153846163,
+        "damagePerSecond": 55466.6666666666
+      },
+      "arcane": null,
+      "proxyScore": 109702.2925972541,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Primed Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.403846153846153,
+        "damagePerSecond": 41600.000000000015
+      },
+      "arcane": null,
+      "proxyScore": 109560.00407673285,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Accelerated Isotope"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.273076823076919,
+        "damagePerSecond": 23402.34078169298
+      },
+      "arcane": null,
+      "proxyScore": 108356.41505792436,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Accelerated Isotope"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153864,
+        "damagePerSecond": 47542.85714285709
+      },
+      "arcane": null,
+      "proxyScore": 107686.18735319066,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.8846153846153837,
+        "damagePerSecond": 34666.66666666673
+      },
+      "arcane": null,
+      "proxyScore": 104195.30434017762,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.0604395604395602,
+        "damagePerSecond": 48533.33333333334
+      },
+      "arcane": null,
+      "proxyScore": 103514.48013726562,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Creeping Bullseye"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pistol Gambit",
+          "rank": 10
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.884615384615382,
+        "damagePerSecond": 34666.66666666669
+      },
+      "arcane": null,
+      "proxyScore": 100271.39448032348,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Primed Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.273076823076919,
+        "damagePerSecond": 23402.340781692972
+      },
+      "arcane": null,
+      "proxyScore": 98829.17150682682,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Accelerated Isotope"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153832,
+        "damagePerSecond": 47542.857142857276
+      },
+      "arcane": null,
+      "proxyScore": 97159.3350317681,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153832,
+        "damagePerSecond": 47542.85714285719
+      },
+      "arcane": null,
+      "proxyScore": 96363.79492879391,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Magnetic Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153832,
+        "damagePerSecond": 47542.85714285722
+      },
+      "arcane": null,
+      "proxyScore": 95818.05119994361,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Magnetic Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Gambit",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153864,
+        "damagePerSecond": 47542.857142857116
+      },
+      "arcane": null,
+      "proxyScore": 95187.19685482138,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.103365384615386,
+        "damagePerSecond": 47542.85714285714
+      },
+      "arcane": null,
+      "proxyScore": 94461.15109708131,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1033653846153832,
+        "damagePerSecond": 47542.85714285724
+      },
+      "arcane": null,
+      "proxyScore": 93637.49462326287,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Hornet Strike"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

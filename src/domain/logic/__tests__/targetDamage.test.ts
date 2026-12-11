@@ -3085,11 +3085,79 @@ describe("finite expected-value weapon encounters", () => {
             statusRollsPerAttack: 1,
         });
 
-        // Each of the first attack's two projectiles has a 50% Viral chance:
-        // P(0/1/2 stacks) = 0.25/0.5/0.25. The second attack's exact expected
-        // Viral multiplier is 1.8125, so 200 + 200 * 1.8125 = 562.5.
+        // Each projectile reads Viral stacks applied by earlier projectiles
+        // in its volley. The ordered two-attack expectation is 634.375 damage.
         expect(result.attacks).toBe(2);
-        expect(result.directDamageByPool.health).toBeCloseTo(562.5, 8);
+        expect(result.directDamageByPool.health).toBeCloseTo(634.375, 8);
+    });
+
+    it("applies Viral stacks between projectiles in one Health-only volley", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 4,
+            expectedDamageMultiplier: 4,
+            statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: 4,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        expect(result.attacks).toBe(1);
+        expect(result.directDamageByPool.health).toBeCloseTo(775, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(4, 10);
+    });
+
+    it("caps each ordered Viral projectile hit against remaining Health", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 250,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        expect(result.attacks).toBe(1);
+        expect(result.directDamageByPool.health).toBeCloseTo(225, 10);
+        expect(result.remainingPools.health).toBeCloseTo(25, 10);
+    });
+
+    it("falls back to aggregate direct damage when a Viral volley exceeds the transition budget", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 10,
+            expectedDamageMultiplier: 10,
+            statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: 5,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        expect(result.attacks).toBe(1);
+        expect(result.directDamageByPool.health).toBeCloseTo(1_000, 10);
+        expect(result.remainingPools.health).toBeCloseTo(9_000, 10);
     });
 
     it("does not accumulate a status that the target is immune to", () => {

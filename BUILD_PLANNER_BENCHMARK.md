@@ -1,3 +1,34 @@
+## D63-BOUNDED-SAME-VOLLEY-VIRAL-HEALTH-SEQUENCE-20261211
+
+The in-game M62 measurement cited below establishes that later projectiles in a volley can read Viral stacks applied by earlier projectiles. `simulateExpectedWeaponEncounter` now has a bounded exact path for the supported Health-only case: integer 2–12 projectile attacks, no more than one static weighted status roll per projectile, Viral-only proc weights, no configured DoT/attached damage, and retained exact pool states. Each projectile's supported critical outcome is applied against the remaining Health with the current Viral stack count; its Viral roll then updates only subsequent projectiles in that attack. The path falls back to existing aggregate scoring for unsupported inputs or when an event exceeds 512 transitions. All projectiles share one event time.
+
+Exact arithmetic oracles:
+
+- Four 100-damage projectiles with guaranteed Viral procs score **775**: 100 + 200 + 225 + 250.
+- Two projectiles per attack with a 50% Viral chance per projectile score **634.375** total across two attacks when later projectiles read the stacks from earlier hits in the same volley.
+- Against 250 Health, two 100-damage projectiles with a 50% Viral chance score **225 expected direct damage** and leave **25 expected Health** after capping each hit.
+- A 10-projectile/50%-Viral case exceeds the bounded transition budget and confirms that direct damage falls back once to the aggregate path without double-counting.
+
+Validation: `targetDamage.test.ts` **162/162**, `damageCalc.test.ts` **206/206**, and the optimizer-to-encounter Expected TTK integration **1/1** (explicit 20-second timeout; the default 5-second timeout expired at 6.8 seconds). `npx tsc -b`, focused ESLint, `git diff --check`, and `npm run build` pass; Vite transformed **999 modules**. The full repository suite was not rerun.
+
+Reran the four D60 full-catalog optimizer and exact one-mod neighborhood audits. All candidate builds and TTK scores match the saved baselines. No improvement appeared across **1,240** legal neighbors. Optimizer calls totaled **447.07s** local Node time, excluding exact neighbor scoring; this uncontrolled value is not browser Worker latency. The sampled profiles exercise the wider optimizer for regression but do not establish an optimizer gain from this synthetic Viral-only path or native Underframe superiority.
+
+| Profile | Optimizer TTK | Best neighbor TTK | Legal one-mod neighbors | Improvements | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.8029s | 1.8029s | 276 | 0 | 52.83s |
+| Braton Prime / Normal Attack | 30.0000s | 30.0000s | 227 | 0 | 255.69s |
+| Gram Prime / Normal Attack | 27.0000s | 27.0000s | 355 | 0 | 94.69s |
+| Acceltra Prime / Rocket Explosion | 3.9000s | 3.9000s | 382 | 0 | 43.85s |
+
+The path does not simulate per-pellet time, mixed status types, configured DoT histories, area coverage, or Overguard/Shield transitions within a volley. It leaves those cases on the existing bounded or aggregate paths. The M62 evidence is empirical third-party measurement, not an official source; see the [measurement index](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md) and [mechanics write-up](https://github.com/magenie33/wfsim/blob/main/docs/MECHANICS.md#the-order-inside-one-trigger-pull).
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD63LexPrimeExpectedTtkFullPoolAudit20261211.json`
+- `scripts/fixtures/tennohubD63BratonPrimeExpectedTtkFullPoolAudit20261211.json`
+- `scripts/fixtures/tennohubD63GramPrimeExpectedTtkFullPoolAudit20261211.json`
+- `scripts/fixtures/tennohubD63AcceltraPrimeExpectedTtkFullPoolAudit20261211.json`
+
 ## D62-CURRENT-SOURCE-CROSS-CLASS-EXPECTED-TTK-PAIR-SAMPLES-20261212
 
 Sampled 256 legal two-mod replacements around each D59/D60 current-source candidate. Each run reran the full-catalog Expected TTK optimizer first; a separate comparison against the D60 fixtures confirms all four optimizer mod/rank sets match the audited baselines exactly. Every sample contains 256 capacity-legal, Forma-legal builds, and all optimizer builds are legal within the three-Forma limit.
