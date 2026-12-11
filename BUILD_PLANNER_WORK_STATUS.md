@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (bounded same-volley per-status damage branches)
+
+- **Shared encounter math:** Supported multishot attacks now branch critical outcomes, neutral status-type outcomes, and per-pellet direct damage together. A Radiation/Impact/Void proc from an earlier pellet can change later Galvanized-style direct per-status damage, and the exact status mask carries into later attacks. Condition Overload remains on the pre-attack snapshot for the whole volley.
+- **Bounds and fallback:** Exact sequencing is limited to at most six fired pellets with canonical integer or floor/ceiling fractional projectile counts, at most one ordinary status roll per pellet, Impact/Radiation/Void-only eligible procs, and Health-only pool histories. It requires exact bounded status history and a direct per-status bonus. DoT, Tau, external/forced/expected/unique status sources, shield/Overguard branches, blocked-area shield-gate events, and other unsupported inputs keep the existing fallback; over-budget events fall back without committing partial branches.
+- **Exact oracles:** A two-pellet 50% Radiation case with +80% direct damage per status scores **0.5s** Expected TTK versus **1.0s** on the prior mean-field path. Further closed-form checks cover crit/status branches (**0.25s**), two distinct neutral status types (**0.5s**), fractional 1/2-pellet histories (**0.875s**), and the pre-attack Condition Overload snapshot (**240** direct damage).
+- **Optimizer holdout:** Braton Prime / Impact-only statuses / Grineer / Realistic / 100,000 Health / zero Armor / eight slots / up to three Forma returned **3.0520s** Expected TTK. A full eligible-catalog exact scan found no improving one-mod build across **263** legal neighbors; the local Node optimizer run took **24.1s**. This is bounded same-model evidence, not global optimality, native accuracy, or Underframe superiority.
+- **Validation:** `targetDamage.test.ts` passes **194/194**; `npx tsc -b --pretty false`, focused ESLint, diff check, and the **999-module** production build pass. The production build retains the existing large-chunk warning.
+- **Remaining limit:** Same-volley status outcomes are not yet joined to Shields or Overguard transitions, Magnetic eligibility changes, or DoT histories. Those profiles continue through the existing bounded/fallback paths.
+- Fixture: `scripts/fixtures/tennohubSameVolleyNeutralStatusBratonDurableAudit20261211.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (bounded encounter outcome memoization)
 
 - **Shared simulator optimization:** finite encounters now reuse pure critical-hit multiplier outcomes for repeated crit chance/multiplier profiles within one encounter. Repeated multishot attack-outcome distributions are reused within one attack when projectile count, direct bonus, and tracked seed settings match. Both caches are scoped to the encounter/attack; they do not change branch probabilities, state limits, transition limits, or damage calculations.

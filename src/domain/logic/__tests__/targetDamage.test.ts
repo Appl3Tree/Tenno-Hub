@@ -4211,6 +4211,147 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeCloseTo(1.25, 10);
     });
 
+    it("branches neutral status procs with sequential multishot per-status damage", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 250,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { radiation: 1 },
+            statusRollsPerAttack: 1,
+            directDamagePerStatusBonus: 0.8,
+        });
+
+        // Each pellet has a 50% Radiation proc chance. A proc from the first
+        // pellet raises the second pellet from 100 to 180 damage. If the first
+        // pellet does not proc, both pellets deal 100 and leave 50 Health; the
+        // remaining branches die at the next attack, for a 0.5s mean TTK.
+        expect(result.timeToKillSeconds).toBeCloseTo(0.5, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(250, 10);
+    });
+
+    it("keeps critical and same-volley neutral-proc outcomes on one branch", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 300,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            critChance: 0.5,
+            critMultiplier: 2,
+            statusProcWeightsByType: { radiation: 1 },
+            statusRollsPerAttack: 1,
+            directDamagePerStatusBonus: 0.8,
+        });
+
+        // Three quarters of the critical/proc histories kill in the first
+        // volley; the remaining quarter kills on the next attack.
+        expect(result.timeToKillSeconds).toBeCloseTo(0.25, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(300, 10);
+    });
+
+    it("counts distinct neutral status types across successive pellets", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 500,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 3,
+            expectedDamageMultiplier: 3,
+            statusProcWeightsByType: { impact: 1, radiation: 1 },
+            statusRollsPerAttack: 3,
+            directDamagePerStatusBonus: 0.8,
+        });
+
+        // After two guaranteed rolls, half of the branches carry one distinct
+        // status type and half carry two. The third pellet therefore deals
+        // 180 or 260; the latter branches kill immediately, and the rest die
+        // to their retained status history at the next attack.
+        expect(result.timeToKillSeconds).toBeCloseTo(0.5, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(500, 10);
+    });
+
+    it("keeps fractional projectile presence attached to same-volley status branches", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 250,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 3,
+            maxDurationSeconds: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: [
+                { count: 1, probability: 0.5 },
+                { count: 2, probability: 0.5 },
+            ],
+            statusProcWeightsByType: { radiation: 1 },
+            statusRollsPerAttack: 0.75,
+            directDamagePerStatusBonus: 0.8,
+        });
+
+        // The one/two-pellet branches share a 50% proc chance per pellet.
+        // One quarter of histories dies on the first attack, five eighths on
+        // the second, and the final eighth on the third.
+        expect(result.timeToKillSeconds).toBeCloseTo(0.875, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(250, 10);
+    });
+
+    it("keeps Condition Overload on the pre-attack snapshot within multishot", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { radiation: 1 },
+            statusRollsPerAttack: 1,
+            conditionOverloadDamagePerStatusBonus: 0.8,
+            directDamagePerStatusBonus: 0.8,
+        });
+
+        // Only the direct per-status bonus reacts to a preceding pellet in
+        // this branch. Condition Overload still snapshots statuses at volley start.
+        expect(result.directDamageByPool.health).toBeCloseTo(240, 10);
+    });
+
     it("branches prior status types for multishot Galvanized damage", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

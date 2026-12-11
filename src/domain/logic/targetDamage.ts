@@ -1389,6 +1389,7 @@ export function simulateExpectedWeaponEncounter(
     const activeDotStatusSlots = new Set<number>();
     let exactViralHistoryBranchedAtAttack = false;
     let exactViralHistoryBranchedByDirectAttack = false;
+    let exactSameVolleyStatusHistoryBranchedByDirectAttack = false;
     let encounterPoolStates: EncounterPoolState[] = killed
         ? []
         : [{
@@ -2097,6 +2098,7 @@ export function simulateExpectedWeaponEncounter(
         magneticBreakEventId: number,
     ): DirectTargetDamageResult => {
         exactViralHistoryBranchedByDirectAttack = false;
+        exactSameVolleyStatusHistoryBranchedByDirectAttack = false;
         const poolsBefore = { ...remainingPools };
         const attackDamageMultiplierOutcomesCache = new WeakMap<
             readonly HitDamageMultiplierOutcome[],
@@ -2132,7 +2134,13 @@ export function simulateExpectedWeaponEncounter(
             outcomesByConfiguration.set(key, outcomes);
             return outcomes;
         };
-        const directInputForState = (state: EncounterPoolState): DirectTargetDamageInput => {
+        const directInputForState = (
+            state: EncounterPoolState,
+            options: {
+                singleProjectileStatusCountDamage?: boolean;
+                sameVolleyConditionOverloadTypes?: ReadonlySet<StatusDamageType>;
+            } = {},
+        ): DirectTargetDamageInput => {
             let stateInput = directInput;
             if (exactJointStatusHistoryEnabled && state.armorStatusHistory !== undefined) {
                 const corrosiveStacks = state.armorStatusHistory.corrosiveStackExpiries.filter(
@@ -2240,11 +2248,29 @@ export function simulateExpectedWeaponEncounter(
                         (expiresAt) => expiresAt > eventTime + 1e-9,
                     );
                 });
-                const history = stateInput.statusCountDamageBonusHistory;
+                const configuredHistory = stateInput.statusCountDamageBonusHistory;
+                const history = options.singleProjectileStatusCountDamage
+                    ? {
+                        ...configuredHistory,
+                        expectedProjectiles: 1,
+                        expectedDamageMultiplier: 1,
+                        projectileStatusPresenceByType: [],
+                    }
+                    : configuredHistory;
                 const damageBracket = Math.max(0.0001, finiteNonNegative(history.damageBracket));
-                const directStatusTypeCount = activeStatusTypes.filter((type) => type !== "tau").length;
+                const directStatusTypeCount = Math.min(
+                    16,
+                    activeStatusTypes.filter((type) => type !== "tau").length,
+                );
+                const conditionOverloadStatusTypeCount = Math.min(
+                    16,
+                    activeStatusTypes.filter((type) =>
+                        !options.sameVolleyConditionOverloadTypes?.has(type),
+                    ).length,
+                );
                 const exactMultiplier = 1 + (
-                    finiteNonNegative(history.conditionOverloadDamagePerStatusBonus) * activeStatusTypes.length +
+                    finiteNonNegative(history.conditionOverloadDamagePerStatusBonus) *
+                        conditionOverloadStatusTypeCount +
                     finiteNonNegative(history.directDamagePerStatusBonus) * directStatusTypeCount
                 ) / damageBracket;
                 let damageByType: Partial<Record<DamageType, number>>;
@@ -2289,7 +2315,8 @@ export function simulateExpectedWeaponEncounter(
                             directStatusTypeCount + additionalDirectStatusTypes,
                         );
                         const projectileMultiplier = 1 + (
-                            finiteNonNegative(history.conditionOverloadDamagePerStatusBonus) * activeStatusTypes.length +
+                            finiteNonNegative(history.conditionOverloadDamagePerStatusBonus) *
+                                conditionOverloadStatusTypeCount +
                             finiteNonNegative(history.directDamagePerStatusBonus) * projectileDirectStatusTypeCount
                         ) / damageBracket;
                         const quantizationBase = finiteNonNegative(stateInput.baseDamageTotal ?? 0) *
@@ -2630,7 +2657,276 @@ export function simulateExpectedWeaponEncounter(
             return true;
         };
 
+        // Galvanized-style direct bonuses can change later pellet damage. Keep
+        // those proc branches attached to the health transitions when the
+        // supported neutral status set leaves other per-pellet rules unchanged.
+        // Condition Overload still uses the pre-attack snapshot for this volley.
+        const tryApplySequentialStatusBonusProjectileDamage = (): boolean => {
+            const statusWeights = input.statusProcWeightsByType;
+            const statusRolls = finiteNonNegative(input.statusRollsPerAttack ?? 0);
+            const supportedProjectileCounts = getSupportedProjectileCountOutcomes(
+                projectileCount,
+                directInput.projectileCountOutcomes,
+            );
+            const maximumProjectiles = supportedProjectileCounts?.reduce(
+                (maximum, outcome) => Math.max(maximum, outcome.count),
+                0,
+            ) ?? 0;
+            if (
+                !exactStatusCountDamageBonusHistoryEnabled ||
+                !exactJointStatusHistoryEnabled ||
+                finiteNonNegative(input.directDamagePerStatusBonus ?? 0) <= 1e-9 ||
+                !poolStateDistributionExact ||
+                encounterPoolStates.length === 0 ||
+                !exactJointProjectileCountDistributionSupported ||
+                projectileCount <= 1 ||
+                projectileCount > maximumProjectiles ||
+                Math.abs(expectedDamageMultiplier - projectileCount) > 1e-9 ||
+                supportedProjectileCounts === null ||
+                supportedProjectileCounts.length === 0 ||
+                supportedProjectileCounts.length > 2 ||
+                maximumProjectiles > 6 ||
+                finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 1e-9 ||
+                statusRolls <= 0 ||
+                statusRolls / projectileCount > 1 + 1e-9 ||
+                expectedTauStackCount() > 1e-9 ||
+                statusWeights === undefined ||
+                !hitDamageMultiplierOutcomes ||
+                hasConfiguredDotDamage ||
+                input.autoSpoolShotSequenceRule ||
+                input.attachedAttackDamageSequence ||
+                input.nightwatchNapalm ||
+                (input.uniqueStatusProcsPerAttack?.length ?? 0) > 0 ||
+                encounterPoolStates.some((state) =>
+                    state.statusCountStackExpiriesByType === undefined ||
+                    state.pools.overguard > Number.EPSILON ||
+                    state.pools.shields > Number.EPSILON,
+                ) ||
+                input.enemyShieldGateHitMode === "blockedArea"
+            ) return false;
+
+            const types: StatusDamageType[] = [];
+            let totalEligibleWeight = 0;
+            for (const type of STATUS_DAMAGE_TYPES) {
+                if (statusImmuneTypes.has(type) || type === "magnetic") continue;
+                const configuredCap = input.statusStackCaps?.[type];
+                if (Number.isFinite(configuredCap) && Math.floor(finiteNonNegative(configuredCap ?? 0)) <= 0) {
+                    continue;
+                }
+                const weight = finiteNonNegative(statusWeights[type] ?? 0);
+                if (weight <= 0) continue;
+                if (!NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type)) return false;
+                types.push(type);
+                totalEligibleWeight += weight;
+            }
+            if (types.length === 0 || totalEligibleWeight <= 0) return false;
+
+            const typeProbabilities = Object.fromEntries(types.map((type) => [
+                type,
+                finiteNonNegative(statusWeights[type] ?? 0) / totalEligibleWeight,
+            ])) as Partial<Record<StatusDamageType, number>>;
+            const perProjectileStatusOutcomes = weightedStatusProcCountVectorDistribution(
+                1,
+                statusRolls / projectileCount,
+                typeProbabilities,
+                types,
+                1,
+                types.length + 1,
+            );
+            if (!perProjectileStatusOutcomes) return false;
+
+            const typeBits = new Map(types.map((type, index) => [type, 1 << index]));
+            const statusDuration = Object.fromEntries(types.map((type) => [
+                type,
+                STATUS_EFFECT_RULES[type].durationSeconds * durationMultiplier,
+            ])) as Partial<Record<StatusDamageType, number>>;
+            if (types.some((type) => finiteNonNegative(statusDuration[type] ?? 0) <= 0)) return false;
+
+            type SequentialStatusBranch = {
+                health: number;
+                statusMask: number;
+                probability: number;
+                defeated: boolean;
+            };
+            const sequentialAggregate = {
+                damageByPool: zeroPools(),
+                uncappedDamageByPool: zeroPools(),
+                poolBreakProbability: zeroPools(),
+            };
+            const nextStates: EncounterPoolState[] = [];
+            let totalTransitions = 0;
+            let overflowed = false;
+            let killedTimeWeightedSum = 0;
+            const gateMultiplierForHealth = (state: EncounterPoolState) => gatedDamageMultiplierFor(state);
+            const stateWithStatusMask = (state: EncounterPoolState, statusMask: number): EncounterPoolState => {
+                const expiriesByType = Object.fromEntries(
+                    Object.entries(state.statusCountStackExpiriesByType ?? {})
+                        .map(([type, expiries]) => [
+                            type,
+                            (expiries ?? []).filter((expiresAt) => expiresAt > eventTime + 1e-9),
+                        ])
+                        .filter(([, expiries]) => (expiries as number[]).length > 0),
+                ) as Partial<Record<StatusDamageType, number[]>>;
+                for (const type of types) {
+                    const bit = typeBits.get(type) ?? 0;
+                    if ((statusMask & bit) === 0) continue;
+                    expiriesByType[type] = [eventTime + finiteNonNegative(statusDuration[type] ?? 0)];
+                }
+                return { ...state, statusCountStackExpiriesByType: expiriesByType };
+            };
+            const stateKey = (branch: SequentialStatusBranch) =>
+                `${branch.health.toPrecision(12)}|${branch.statusMask}|${branch.defeated ? 1 : 0}`;
+            const addBranch = (
+                map: Map<string, SequentialStatusBranch>,
+                branch: SequentialStatusBranch,
+            ) => {
+                if (branch.probability <= 0) return;
+                totalTransitions++;
+                if (totalTransitions > maxPoolTransitionsPerEvent) {
+                    overflowed = true;
+                    return;
+                }
+                const key = stateKey(branch);
+                const prior = map.get(key);
+                if (prior) prior.probability += branch.probability;
+                else map.set(key, branch);
+            };
+
+            for (const state of encounterPoolStates) {
+                const gateMultiplier = gateMultiplierForHealth(state);
+                for (const countOutcome of supportedProjectileCounts) {
+                    let branches: SequentialStatusBranch[] = [{
+                        health: state.pools.health,
+                        statusMask: 0,
+                        probability: 1,
+                        defeated: state.pools.health <= Number.EPSILON,
+                    }];
+
+                for (let projectileIndex = 0; projectileIndex < countOutcome.count; projectileIndex++) {
+                    const merged = new Map<string, SequentialStatusBranch>();
+                    for (const branch of branches) {
+                        if (branch.defeated) {
+                            addBranch(merged, branch);
+                            if (overflowed) return false;
+                            continue;
+                        }
+
+                        const activeBeforeAttack = new Set(types.filter((type) =>
+                            (state.statusCountStackExpiriesByType?.[type] ?? []).some(
+                                (expiresAt) => expiresAt > eventTime + 1e-9,
+                            ),
+                        ));
+                        const sameVolleyConditionOverloadTypes = new Set(types.filter((type) =>
+                            (branch.statusMask & (typeBits.get(type) ?? 0)) !== 0 &&
+                            !activeBeforeAttack.has(type),
+                        ));
+                        const projectileState = stateWithStatusMask(state, branch.statusMask);
+                        const projectileInput = directInputForState(projectileState, {
+                            singleProjectileStatusCountDamage: true,
+                            sameVolleyConditionOverloadTypes,
+                        });
+                        const projectileHitOutcomes = projectileInput.hitDamageMultiplierOutcomes ??
+                            hitDamageMultiplierOutcomes;
+
+                        for (const hitOutcome of projectileHitOutcomes) {
+                            const hitProbability = finiteNonNegative(hitOutcome.probability);
+                            if (hitProbability <= 0) continue;
+                            const deterministicHitOutcome = { ...hitOutcome, probability: 1 };
+                            const hitResult = calculateDirectDamageToInitialPools({
+                                ...projectileInput,
+                                health: branch.health,
+                                shields: 0,
+                                overguard: 0,
+                                expectedProjectiles: 1,
+                                expectedDamageMultiplier: 1,
+                                expectedHitDamageMultiplier: finiteNonNegative(hitOutcome.multiplier),
+                                hitDamageMultiplierOutcomes: [deterministicHitOutcome],
+                                precomputedAttackDamageMultiplierOutcomes: [{
+                                    multiplier: finiteNonNegative(hitOutcome.multiplier),
+                                    probability: 1,
+                                }],
+                                singleProjectileDamageBonus: 0,
+                                includePoolDamageOutcomes: false,
+                            });
+                            const rawDamage = finiteNonNegative(hitResult.uncappedDamageByPool.health);
+                            const appliedDamage = Math.min(
+                                branch.health,
+                                rawDamage * gateMultiplier,
+                            );
+                            const nextHealth = Math.max(0, branch.health - appliedDamage);
+                            const hitBranchProbability = branch.probability * hitProbability;
+                            const weightedProbability = state.probability * countOutcome.probability *
+                                hitBranchProbability;
+                            sequentialAggregate.damageByPool.health += appliedDamage * weightedProbability;
+                            sequentialAggregate.uncappedDamageByPool.health += rawDamage * weightedProbability;
+
+                            const defeated = nextHealth <= Number.EPSILON;
+                            if (defeated) {
+                                sequentialAggregate.poolBreakProbability.health += weightedProbability;
+                                addBranch(merged, {
+                                    health: nextHealth,
+                                    statusMask: branch.statusMask,
+                                    probability: hitBranchProbability,
+                                    defeated: true,
+                                });
+                                if (overflowed) return false;
+                                continue;
+                            }
+
+                            for (const statusOutcome of perProjectileStatusOutcomes) {
+                                if (statusOutcome.probability <= 0) continue;
+                                let nextStatusMask = branch.statusMask;
+                                for (const type of types) {
+                                    if ((statusOutcome.counts[type] ?? 0) > 0) {
+                                        nextStatusMask |= typeBits.get(type) ?? 0;
+                                    }
+                                }
+                                addBranch(merged, {
+                                    health: nextHealth,
+                                    statusMask: nextStatusMask,
+                                    probability: hitBranchProbability *
+                                        finiteNonNegative(statusOutcome.probability),
+                                    defeated: false,
+                                });
+                                if (overflowed) return false;
+                            }
+                        }
+                    }
+                    branches = [...merged.values()];
+                }
+
+                for (const branch of branches) {
+                    const probability = state.probability * countOutcome.probability * branch.probability;
+                    if (branch.defeated) {
+                        killedTimeWeightedSum += probability * eventTime;
+                        continue;
+                    }
+                    const stateWithStatuses = stateWithStatusMask(state, branch.statusMask);
+                    nextStates.push({
+                        ...stateWithStatuses,
+                        pools: { ...state.pools, health: branch.health },
+                        probability,
+                    });
+                }
+                }
+            }
+
+            const mergedNextStates = mergeEncounterPoolStates(nextStates);
+            if (mergedNextStates.length > maxEncounterPoolStates) return false;
+            aggregate.damageByPool.health = sequentialAggregate.damageByPool.health;
+            aggregate.uncappedDamageByPool.health = sequentialAggregate.uncappedDamageByPool.health;
+            aggregate.poolBreakProbability.health = sequentialAggregate.poolBreakProbability.health;
+            expectedKillTimeWeightedSum += killedTimeWeightedSum;
+            encounterPoolStates = mergedNextStates;
+            finishEncounterPoolTransition();
+            exactSameVolleyStatusHistoryBranchedByDirectAttack = true;
+            activePool = "health";
+            transitionApplied = true;
+            return true;
+        };
+
         tryApplySequentialViralProjectileDamage();
+        if (!transitionApplied) tryApplySequentialStatusBonusProjectileDamage();
         const exactOutcomeSupported = hitDamageMultiplierOutcomes !== null &&
             Math.abs(expectedDamageMultiplier - projectileCount) <= 1e-9 &&
             !(projectileCount <= 0 && finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 0);
@@ -4514,7 +4810,8 @@ export function simulateExpectedWeaponEncounter(
         if (
             exactJointStatusHistoryEnabled &&
             (hasExactArmorOrCriticalHistoryProcType || exactStatusCountDamageBonusHistoryEnabled) &&
-            (!jointTypesMatchTrackableDots || jointStatusCountSlots === undefined)
+            (!jointTypesMatchTrackableDots || jointStatusCountSlots === undefined) &&
+            !exactSameVolleyStatusHistoryBranchedByDirectAttack
         ) {
             disableExactJointStatusHistory();
         }
@@ -5066,9 +5363,15 @@ export function simulateExpectedWeaponEncounter(
                 statusDamageMultiplierAtAttackStart,
                 directDamagePerStatusMultiplier,
                 attackStatusState.procCountDistributions,
-                attackStatusState.jointProcCountDistribution,
-                fractionalProjectileJointProcCountDistribution,
-                attackStatusState.poolConditionedJointProcCountDistributions,
+                exactSameVolleyStatusHistoryBranchedByDirectAttack
+                    ? undefined
+                    : attackStatusState.jointProcCountDistribution,
+                exactSameVolleyStatusHistoryBranchedByDirectAttack
+                    ? undefined
+                    : fractionalProjectileJointProcCountDistribution,
+                exactSameVolleyStatusHistoryBranchedByDirectAttack
+                    ? undefined
+                    : attackStatusState.poolConditionedJointProcCountDistributions,
             );
             for (const state of encounterPoolStates) delete state.fractionalProjectilePresence;
             encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);

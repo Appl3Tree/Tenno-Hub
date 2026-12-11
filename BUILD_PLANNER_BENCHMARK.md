@@ -1,3 +1,15 @@
+## D84-BOUNDED-SAME-VOLLEY-PER-STATUS-BRANCHES-20261211
+
+The existing multishot status-count path used an expected per-projectile presence value for Galvanized-style direct damage. That preserves mean damage in uncapped cases but loses the link between an earlier pellet’s status roll, the later pellet’s damage, and target death. A two-pellet closed-form control exposed the difference: base 100 damage per pellet, 50% Radiation chance per pellet, +80% direct damage per active status type, and 250 Health produced **1.0s** Expected TTK on the former mean-field path; exact sequential histories give **0.5s**. In the proc-first half, the second pellet deals 180 and kills; the other half leaves 50 Health for the next attack.
+
+The bounded exact branch now enumerates per-pellet hit outcomes and ordinary neutral status rolls together, carries a compact Impact/Radiation/Void presence mask through the volley, and persists those exact expiries to later attacks. It handles canonical integer and floor/ceiling fractional projectile counts, up to six fired pellets and the existing per-event transition budget. It applies only direct per-status bonuses; Condition Overload remains fixed to the pre-attack snapshot for the volley. The direct-damage-per-status and Condition Overload counts are capped at 16, matching the shared modifier model.
+
+Closed-form regressions cover the two-pellet 0.5s case, critical/status coupling (**0.25s**), two distinct neutral status types (**0.5s**), fractional 1/2-pellet outcomes (**0.875s**), and a mixed direct-bonus/Condition Overload control that remains **240** damage. The full `targetDamage.test.ts` suite passes **194/194** tests.
+
+The exact path requires Health-only pool states, one ordinary status roll or less per pellet, neutral eligible proc types only, no configured DoT, no Tau stacks, and no external/forced/expected/unique proc sources or unsupported attack sequences. Shield/Overguard, Magnetic eligibility, DoT, and over-budget cases retain the existing path; this change does not yet model status outcomes and defense-pool transitions inside the same mixed-pool volley.
+
+A Braton Prime full-catalog Expected TTK audit used Grineer / Realistic / 100,000 Health / zero Armor / Impact-only status eligibility / eight slots / up to three Forma. The winner scored **3.0520s** and the exact one-mod scan found no improvement across **263** legal neighbors; the single local Node optimizer run took **24.1s**. This is one bounded same-model search check, not a global optimum, a native Underframe comparison, or gameplay validation. Fixture: `scripts/fixtures/tennohubSameVolleyNeutralStatusBratonDurableAudit20261211.json`.
+
 ## D83-BOUNDED-ENCOUNTER-OUTCOME-MEMOIZATION-20261211
 
 A pre-change CPU profile of the durable Braton Prime audit sampled repeated critical-hit outcome normalization while scoring finite encounter states. The profile recorded about **19.2s** of self time in `normalizeHitDamageMultiplierOutcomes` across a **216.8s** profiled process; profiler overhead means those totals are diagnostic, not a clean latency measurement.
