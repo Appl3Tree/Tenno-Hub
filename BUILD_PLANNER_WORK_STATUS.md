@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-11
 
-## CURRENT CHECKPOINT — 2026-12-11 (current-source cross-class Expected TTK replay)
+## CURRENT CHECKPOINT — 2026-12-11 (current-source exact one-mod neighborhood audits)
+
+- **Optimizer quality:** ran full-catalog exact legal one-mod addition/removal/replacement scans for the same four current-source candidates in the D59 cross-class replay. Each audited build matches that replay and remains legal within three Forma. No improving neighbor was found across **1,240 legal builds**.
+- **Results:** Lex Prime **1.8029s**, 276 neighbors; Braton Prime **30.0000s**, 227; Gram Prime **27.0000s**, 355; Acceltra Prime / Rocket Explosion **3.9000s**, 382. Every best-neighbor TTK equals its optimizer baseline.
+- **Scope and timing:** eight standard slots, Catalyst, maximum-rank eligible mods, up to three Forma, Realistic state, no Arcane or Exilus search. The scan covers single-mod changes only; it does not establish global optimality or rule out coordinated swaps. Optimizer calls totaled **449.40s** local Node time (53.26s / 256.49s / 95.90s / 43.75s); this excludes the neighborhood scoring time and is not browser Worker latency.
+- **Validation boundary:** these are exact same-model local-neighborhood checks, not native parity or broad Underframe-superiority evidence. The in-app browser inventory returned no browsers, so no browser Worker timing or visual review was possible; no other browser was used.
+- Fixtures: `scripts/fixtures/tennohubLexPrimeCurrentSourceExpectedTtkFullPoolAudit20261211.json`, `scripts/fixtures/tennohubBratonPrimeCurrentSourceExpectedTtkFullPoolAudit20261211.json`, `scripts/fixtures/tennohubGramPrimeCurrentSourceExpectedTtkFullPoolAudit20261211.json`, and `scripts/fixtures/tennohubAcceltraPrimeCurrentSourceExpectedTtkFullPoolAudit20261211.json`.
+
+## PRIOR CHECKPOINT — 2026-12-11 (current-source cross-class Expected TTK replay)
 
 - **Replay:** rescored the four captured Underframe lists and reran Tenno-Hub Auto Optimize on the refreshed `origin/main` source with the shared finite Expected TTK objective. All four Tenno-Hub candidate mod lists and scores match the 2026-12-10 current-source fixture exactly. Every candidate is capacity-legal within three Forma.
 - **Same-model results:** Lex Prime **1.9231→1.8029s** (6.25% lower TTK); Braton Prime **43→30s** (30.23%); Gram Prime **46.2042→27s** (41.56%); Acceltra Prime / Rocket Explosion **6.1→3.9s** (36.07%). These rescore saved Underframe lists and Tenno-Hub candidates with the same local model and target; they are build-choice signals, not native parity or broad Underframe-superiority evidence.

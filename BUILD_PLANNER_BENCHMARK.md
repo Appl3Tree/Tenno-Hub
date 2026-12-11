@@ -1,3 +1,32 @@
+## D60-CURRENT-SOURCE-EXACT-ONE-MOD-NEIGHBORHOODS-20261211
+
+Ran `scripts/auditExpectedTtkFullPool.ts` on each of the four current-source candidates in D59. Settings were eight standard slots, Catalyst, maximum-rank eligible damage mods, up to three Forma, Realistic conditional state, and no Arcane or Exilus search. Each optimizer build exactly matches the corresponding D59 replay candidate and is capacity-legal. The script exhaustively scores legal one-mod additions, removals, and replacements from the eligible full catalog.
+
+| Profile | Optimizer TTK | Best neighbor TTK | Legal one-mod neighbors | Improving neighbors | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.8029s | 1.8029s | 276 | 0 | 53.26s |
+| Braton Prime / Normal Attack | 30.0000s | 30.0000s | 227 | 0 | 256.49s |
+| Gram Prime / Normal Attack | 27.0000s | 27.0000s | 355 | 0 | 95.90s |
+| Acceltra Prime / Rocket Explosion | 3.9000s | 3.9000s | 382 | 0 | 43.75s |
+
+In total, **1,240 legal single-mod neighbors** were scored with no improvement over the optimizer baselines. Optimizer calls totaled **449.40s** local Node time; these values exclude neighborhood-scoring time and are not browser Worker latency. The scans do not test coordinated multi-mod moves, prove global optimality, or establish native Underframe parity/superiority. The in-app browser inventory was empty, so browser timing and visual QA remain open; no other browser was used.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubLexPrimeCurrentSourceExpectedTtkFullPoolAudit20261211.json`
+- `scripts/fixtures/tennohubBratonPrimeCurrentSourceExpectedTtkFullPoolAudit20261211.json`
+- `scripts/fixtures/tennohubGramPrimeCurrentSourceExpectedTtkFullPoolAudit20261211.json`
+- `scripts/fixtures/tennohubAcceltraPrimeCurrentSourceExpectedTtkFullPoolAudit20261211.json`
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/auditExpectedTtkFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3
+npx tsx scripts/auditExpectedTtkFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3
+npx tsx scripts/auditExpectedTtkFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3
+npx tsx scripts/auditExpectedTtkFullPool.ts --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3
+```
+
 ## D59-CURRENT-SOURCE-CROSS-CLASS-EXPECTED-TTK-REPLAY-20261211
 
 Replayed the four saved Underframe build lists against current Tenno-Hub optimizer candidates after the automated catalog refresh. The objective is Tenno-Hub's finite Expected TTK; both lists are rescored by the same current Tenno-Hub model on each profile's documented target. Underframe's native Auto Build objective is not assumed to match.
