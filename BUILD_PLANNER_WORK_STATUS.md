@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (mixed-defense four-mod optimizer holdout)
+
+- **Search-quality check:** reran seeded legal four-mod replacement samples for Braton Prime and Cedo on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each profile sampled **32** legal four-out/four-in builds from a raw proposal universe of **31,858,820**; neither sample found an improvement over the current optimizer build.
+- **Results:** Braton Prime scores **3.9118s** Expected TTK; the best sample is **30.4238s**. Cedo scores **10.4870s**; the best sample is **34.0063s**. Both optimizer builds use three Forma. These samples reproduce the corresponding entries in `tennohubExpectedTtkReusableDotHistoryPostShortlistFourSwapSample20261218.json` to floating-point precision.
+- **Runtime and scope:** the two optimizer calls totaled **312.754s** local Node time, excluding sampled-build scoring. These sparse four-mod samples complement the current-source one-mod and two-mod audits; they do not establish exhaustive or global optimality, nor native Underframe superiority.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (compact active DoT seed keys)
 
 - **Shared math and runtime:** encounter-history state keys now include per-proc damage multipliers only for active DoT cohort slots. Newly allocated slots are included before history merging, so distinct active crit seeds remain separate while dormant slots no longer inflate every key.

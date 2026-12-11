@@ -1,3 +1,11 @@
+## D71-MIXED-DEFENSE-FOUR-MOD-OPTIMIZER-HOLDOUT-20261211
+
+Reran the seeded four-mod replacement sample for Braton Prime / Normal Attack and Cedo / Normal Attack on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each current-source optimizer used eight slots, a Catalyst, maximum-rank mods, up to three Forma, and no Arcane or Exilus search. Each sampled **32 legal four-out/four-in builds** from a raw proposal universe of **31,858,820**. Neither sample found an improvement.
+
+Braton Prime's optimizer result is **3.9117679s** Expected TTK; its best sampled build is **30.4237923s**. Cedo's optimizer result is **10.4869792s**; its best sampled build is **34.0063429s**. Both optimizer builds are capacity-legal at three Forma. The optimizer calls took **224.679s** (Braton) and **88.076s** (Cedo), **312.754s** total in local Node; sampled-build scoring is not included in those timings.
+
+Seeds **2674696987** (Braton Prime) and **1034165460** (Cedo) reproduce the corresponding results in [`tennohubExpectedTtkReusableDotHistoryPostShortlistFourSwapSample20261218.json`](scripts/fixtures/tennohubExpectedTtkReusableDotHistoryPostShortlistFourSwapSample20261218.json), within floating-point rounding. This is a small seeded sample, not an exhaustive search or global-optimality proof. It is not a native Underframe comparison.
+
 ## D69-COMPACT-ACTIVE-DOT-SEED-KEYS-20261211
 
 The eight-attack history extension raised active DoT cohorts from 21 to 24. Encounter state merging previously serialized every cohort's damage-seed multiplier into every key, including dormant slots. State keys now serialize only active slot indexes and multipliers. The merge receives newly allocated slots explicitly before the global active-slot set is updated; this keeps distinct active crit seeds from merging while avoiding fixed-width serialization for unused cohorts.
