@@ -1325,6 +1325,44 @@ export function simulateExpectedWeaponEncounter(
     const initialTrackedDotStatusCohorts =
         maxTrackedDotStatusCohorts - maxTrackedDotStatusTypesPerEvent;
     const baselineDotDamageMultiplierByType: Partial<Record<StatusDamageType, number>> = {};
+    const emptyNonCriticalHitDamageProcs: readonly NonCriticalHitDamageProc[] = [];
+    const emptyHitLocationProfile: HitLocationDamageProfile = {};
+    const hitDamageMultiplierOutcomeCache = new WeakMap<
+        object,
+        WeakMap<object, Map<string, HitDamageMultiplierOutcome[]>>
+    >();
+    const getCachedHitDamageMultiplierOutcomes = (
+        critChance: number,
+        critMultiplier: number,
+        nonCriticalHitDamageProcs: readonly NonCriticalHitDamageProc[] | undefined,
+        hitLocation: HitLocationDamageProfile | undefined,
+        critTierEnhancementChance: number | undefined,
+    ): HitDamageMultiplierOutcome[] => {
+        const procKey = nonCriticalHitDamageProcs ?? emptyNonCriticalHitDamageProcs;
+        const hitLocationKey = hitLocation ?? emptyHitLocationProfile;
+        let byHitLocation = hitDamageMultiplierOutcomeCache.get(procKey);
+        if (!byHitLocation) {
+            byHitLocation = new WeakMap();
+            hitDamageMultiplierOutcomeCache.set(procKey, byHitLocation);
+        }
+        let byCriticalStats = byHitLocation.get(hitLocationKey);
+        if (!byCriticalStats) {
+            byCriticalStats = new Map();
+            byHitLocation.set(hitLocationKey, byCriticalStats);
+        }
+        const key = `${critChance}|${critMultiplier}|${critTierEnhancementChance ?? 0}`;
+        const cached = byCriticalStats.get(key);
+        if (cached) return cached;
+        const outcomes = getHitDamageMultiplierOutcomes(
+            critChance,
+            critMultiplier,
+            nonCriticalHitDamageProcs,
+            hitLocation,
+            critTierEnhancementChance,
+        );
+        byCriticalStats.set(key, outcomes);
+        return outcomes;
+    };
     const baselineHitDamageOutcomes = input.hitDamageMultiplierOutcomes ?? (
         input.critChance !== undefined && input.critMultiplier !== undefined
             ? getHitDamageMultiplierOutcomes(
@@ -2060,6 +2098,40 @@ export function simulateExpectedWeaponEncounter(
     ): DirectTargetDamageResult => {
         exactViralHistoryBranchedByDirectAttack = false;
         const poolsBefore = { ...remainingPools };
+        const attackDamageMultiplierOutcomesCache = new WeakMap<
+            readonly HitDamageMultiplierOutcome[],
+            Map<string, AttackDamageMultiplierOutcome[] | null>
+        >();
+        const getCachedAttackDamageMultiplierOutcomes = (
+            expectedProjectiles: number,
+            singleProjectileDamageBonus: number,
+            projectileOutcomes: readonly HitDamageMultiplierOutcome[],
+            trackFractionalProjectilePresence: boolean,
+            trackProjectileDotCritStatus: boolean,
+        ): AttackDamageMultiplierOutcome[] | null => {
+            let outcomesByConfiguration = attackDamageMultiplierOutcomesCache.get(projectileOutcomes);
+            if (!outcomesByConfiguration) {
+                outcomesByConfiguration = new Map();
+                attackDamageMultiplierOutcomesCache.set(projectileOutcomes, outcomesByConfiguration);
+            }
+            const key = [
+                expectedProjectiles,
+                singleProjectileDamageBonus,
+                trackFractionalProjectilePresence ? 1 : 0,
+                trackProjectileDotCritStatus ? 1 : 0,
+            ].join("|");
+            if (outcomesByConfiguration.has(key)) return outcomesByConfiguration.get(key) ?? null;
+            const outcomes = getAttackDamageMultiplierOutcomes(
+                expectedProjectiles,
+                singleProjectileDamageBonus,
+                projectileOutcomes,
+                MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES,
+                trackFractionalProjectilePresence,
+                trackProjectileDotCritStatus,
+            );
+            outcomesByConfiguration.set(key, outcomes);
+            return outcomes;
+        };
         const directInputForState = (state: EncounterPoolState): DirectTargetDamageInput => {
             let stateInput = directInput;
             if (exactJointStatusHistoryEnabled && state.armorStatusHistory !== undefined) {
@@ -2101,9 +2173,11 @@ export function simulateExpectedWeaponEncounter(
                         : 0;
                 const punctureCritBonus = Math.min(0.25, punctureStacks * 0.05);
                 if (stateInput.critChance !== undefined && stateInput.critMultiplier !== undefined) {
-                    const hitOutcomes = getHitDamageMultiplierOutcomes(
-                        stateInput.critChance + punctureCritBonus,
-                        stateInput.critMultiplier + coldCritBonus,
+                    const critChance = stateInput.critChance + punctureCritBonus;
+                    const critMultiplier = stateInput.critMultiplier + coldCritBonus;
+                    const hitOutcomes = getCachedHitDamageMultiplierOutcomes(
+                        critChance,
+                        critMultiplier,
                         stateInput.nonCriticalHitDamageProcs,
                         stateInput.hitLocation,
                         stateInput.critTierEnhancementChance,
@@ -2562,11 +2636,10 @@ export function simulateExpectedWeaponEncounter(
             !(projectileCount <= 0 && finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 0);
         const precomputedAttackDamageMultiplierOutcomes =
             poolStateDistributionExact && encounterPoolStates.length > 0 && exactOutcomeSupported
-            ? getAttackDamageMultiplierOutcomes(
+            ? getCachedAttackDamageMultiplierOutcomes(
                 projectileCount,
                 finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0),
                 hitDamageMultiplierOutcomes,
-                MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES,
                 directInput.trackFractionalProjectilePresence === true,
                 canTrackProjectileDotCritStatus,
             )
@@ -2596,11 +2669,10 @@ export function simulateExpectedWeaponEncounter(
                     !(projectileCount <= 0 &&
                         finiteNonNegative(stateInput.singleProjectileDamageBonus ?? 0) > 0);
                 const statePrecomputedAttackDamageMultiplierOutcomes = stateExactOutcomeSupported
-                    ? getAttackDamageMultiplierOutcomes(
+                    ? getCachedAttackDamageMultiplierOutcomes(
                         projectileCount,
                         finiteNonNegative(stateInput.singleProjectileDamageBonus ?? 0),
                         stateHitDamageMultiplierOutcomes!,
-                        MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES,
                         stateInput.trackFractionalProjectilePresence === true,
                         canTrackProjectileDotCritStatus,
                     )

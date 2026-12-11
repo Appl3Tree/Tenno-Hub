@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (bounded encounter outcome memoization)
+
+- **Shared simulator optimization:** finite encounters now reuse pure critical-hit multiplier outcomes for repeated crit chance/multiplier profiles within one encounter. Repeated multishot attack-outcome distributions are reused within one attack when projectile count, direct bonus, and tracked seed settings match. Both caches are scoped to the encounter/attack; they do not change branch probabilities, state limits, transition limits, or damage calculations.
+- **Durable Braton holdout:** Grineer / Realistic / 2,000,000 Health / 3,000 Armor / eight slots / up to three Forma returned the same legal build and **30.0s** Expected TTK as the prior run. The exact one-mod audit scored **227** legal neighbors and found no improvement. One local Node run measured optimizer time at **159.1s**, compared with **167.0s** in the prior run (about **4.7% lower**); this is a single uncontrolled timing, not a browser Worker result or general speedup claim.
+- **Validation:** `targetDamage.test.ts` passes **189/189**; `npx tsc -b --pretty false`, focused ESLint, and `git diff --check` pass. Final-source production build is pending.
+- **Limits:** This is exact-value reuse, not a change in the finite encounter model. The target/optimizer holdout is bounded same-model evidence, not global optimality or Underframe parity/superiority. Full repository suite and practical browser Worker timing remain open.
+- Fixture: `scripts/fixtures/tennohubOutcomeMemoBratonDurableAudit20261211.json` (prior timing: `scripts/fixtures/tennohubMultishotStatusCountBratonDurableFullPoolAudit20261211.json`).
+
 ## CURRENT CHECKPOINT — 2026-12-11 (multishot status-count damage history)
 
 - **Shared encounter math:** Supported multishot encounters now apply Condition Overload and direct per-status damage bonuses from each branch's exact pre-attack status types. Direct per-status bonuses retain the existing sequential expected-pellet contribution within a volley; status outcomes from that volley update later attacks. Canonical integer/fractional projectile counts up to 12 are supported when the branch bounds remain satisfied.

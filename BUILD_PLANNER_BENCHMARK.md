@@ -1,3 +1,19 @@
+## D83-BOUNDED-ENCOUNTER-OUTCOME-MEMOIZATION-20261211
+
+A pre-change CPU profile of the durable Braton Prime audit sampled repeated critical-hit outcome normalization while scoring finite encounter states. The profile recorded about **19.2s** of self time in `normalizeHitDamageMultiplierOutcomes` across a **216.8s** profiled process; profiler overhead means those totals are diagnostic, not a clean latency measurement.
+
+The encounter simulator now reuses critical-hit outcome tables by the noncritical-proc profile, hit-location profile, critical chance/multiplier, and tier-enhancement chance. Within each attack it also reuses multishot attack-outcome distributions keyed by projectile count, single-projectile damage bonus, and the two tracking flags. These caches live only for one encounter or attack and preserve the exact generated outcomes. No encounter-state, probability, search, or transition bound changed.
+
+On Grineer / Realistic / 2,000,000 Health / 3,000 Armor / eight slots / up to three Forma, the full-catalog optimizer returned the same legal eight-mod build and **30.0000s** Expected TTK. The exact neighborhood scan scored **227** legal one-mod builds and found no improvement. Optimizer time was **159.1088s**, versus **167.0403s** in the prior single run (about **4.7% lower**). This is one uncontrolled local Node comparison; it does not establish a general speedup or browser Worker latency. Neither run changed the bounded same-model evidence into global optimality or Underframe-superiority evidence.
+
+The final-source `targetDamage.test.ts` suite passes **189/189**; test-project TypeScript and focused ESLint pass. See `scripts/fixtures/tennohubOutcomeMemoBratonDurableAudit20261211.json` and prior-timing fixture `scripts/fixtures/tennohubMultishotStatusCountBratonDurableFullPoolAudit20261211.json`.
+
+Reproduce the full-catalog optimization and exact legal one-mod scan with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=2000000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+```
+
 ## D82-MULTISHOT-STATUS-COUNT-BONUS-HISTORY-20261211
 
 For supported multishot encounter attacks, Condition Overload and direct per-status damage bonuses now read the exact active status types on each pre-attack pool/status branch. For projectile `j`, the direct-damage multiplier is rebuilt from that branch's starting status types plus the existing expected number of non-Tau status types applied by earlier projectiles in the same volley. Condition Overload remains fixed to the pre-attack snapshot for the full volley. Canonical integer and floor/ceiling fractional projectile counts are supported up to 12.
