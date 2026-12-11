@@ -1,3 +1,11 @@
+## D65-NEUTRAL-STATUS-WEIGHTS-IN-SAME-VOLLEY-VIRAL-HISTORY-20261211
+
+The D63 exact same-volley Health path previously required Viral-only status weights. That unnecessarily discarded exact ordering whenever a projectile could instead apply a status that does not change later single-target hit damage under the model's hit-assumed scope. The path now accepts Viral with Impact, Radiation, or Void competing status weights. Status effects that change damage, mitigation, active pools, or add immediate DoT remain excluded and use the established fallback.
+
+Exact oracle: two 100-damage projectiles, one status roll per projectile, and equal Viral/neutral weights give each projectile a 50% Viral chance. The first projectile always deals 100; it gives the second projectile a 50% chance to deal 200, for **250 expected direct Health damage**. Across the three neutral alternatives, the expected applications are one Viral and one Impact/Radiation/Void proc. Parameterized tests verify the result for all three weights.
+
+The three focused neutral-status oracles pass, and `targetDamage.test.ts` passes **165/165**. `npx tsc -b`, focused ESLint, `git diff --check`, and the production build pass; Vite transformed **999 modules**. The repository-wide suite was attempted earlier but stalled without a final report, so it remains incomplete. This synthetic oracle verifies the shared transition math; it does not establish an optimizer gain, a native Underframe comparison, or global optimality. Weapon-specific mechanics remain paused.
+
 ## D64-DEFENSE-POOL-SOURCE-RECONCILIATION-20261211
 
 The source review separates enemy Shield Gate behavior from Overguard depletion behavior. The current [Shield Gating Wiki page](https://wiki.warframe.com/w/Shield_Gating) documents a 0.1-second enemy window in which 5% of damage reaches Health; the [Multishot page](https://wiki.warframe.com/w/Multishot) describes separate projectile damage instances. The community wfsim M62 measurement confirms ordered same-trigger instance resolution and target-state rereads for its Laetum/Viral setup, but its target had no defense pools.
@@ -10,7 +18,7 @@ No scoring formula, tests, optimizer output, or fixtures changed in this source 
 
 ## D63-BOUNDED-SAME-VOLLEY-VIRAL-HEALTH-SEQUENCE-20261211
 
-The in-game M62 measurement cited below establishes that later projectiles in a volley can read Viral stacks applied by earlier projectiles. `simulateExpectedWeaponEncounter` now has a bounded exact path for the supported Health-only case: integer 2–12 projectile attacks, no more than one static weighted status roll per projectile, Viral-only proc weights, no configured DoT/attached damage, and retained exact pool states. Each projectile's supported critical outcome is applied against the remaining Health with the current Viral stack count; its Viral roll then updates only subsequent projectiles in that attack. The path falls back to existing aggregate scoring for unsupported inputs or when an event exceeds 512 transitions. All projectiles share one event time.
+The in-game M62 measurement cited below establishes that later projectiles in a volley can read Viral stacks applied by earlier projectiles. `simulateExpectedWeaponEncounter` now has a bounded exact path for the supported Health-only case: integer 2–12 projectile attacks, no more than one static weighted status roll per projectile, Viral plus only Impact/Radiation/Void competing proc weights, no configured DoT/attached damage, and retained exact pool states. Each projectile's supported critical outcome is applied against the remaining Health with the current Viral stack count; its Viral roll then updates only subsequent projectiles in that attack. The path falls back to existing aggregate scoring for unsupported inputs or when an event exceeds 512 transitions. All projectiles share one event time.
 
 Exact arithmetic oracles:
 
@@ -30,7 +38,7 @@ Reran the four D60 full-catalog optimizer and exact one-mod neighborhood audits.
 | Gram Prime / Normal Attack | 27.0000s | 27.0000s | 355 | 0 | 94.69s |
 | Acceltra Prime / Rocket Explosion | 3.9000s | 3.9000s | 382 | 0 | 43.85s |
 
-The path does not simulate per-pellet time, mixed status types, configured DoT histories, area coverage, or Overguard/Shield transitions within a volley. It leaves those cases on the existing bounded or aggregate paths. The M62 evidence is empirical third-party measurement, not an official source; see the [measurement index](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md) and [mechanics write-up](https://github.com/magenie33/wfsim/blob/main/docs/MECHANICS.md#the-order-inside-one-trigger-pull).
+The path does not simulate per-pellet time, damage-changing competing statuses, configured DoT histories, area coverage, or Overguard/Shield transitions within a volley. It leaves those cases on the existing bounded or aggregate paths. The M62 evidence is empirical third-party measurement, not an official source; see the [measurement index](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md) and [mechanics write-up](https://github.com/magenie33/wfsim/blob/main/docs/MECHANICS.md#the-order-inside-one-trigger-pull).
 
 Fixtures:
 

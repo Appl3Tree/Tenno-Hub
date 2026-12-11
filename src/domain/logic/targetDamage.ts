@@ -147,6 +147,13 @@ const DOT_STATUS_COUNT_BITS = 3;
 // Twelve three-bit cohort slots span 36 bits, beyond JavaScript Number bitwise width.
 const DOT_STATUS_COUNT_MASK = (1n << BigInt(DOT_STATUS_COUNT_BITS)) - 1n;
 const MAX_EXACT_DOT_PROCS_PER_TYPE = 4;
+// These proc effects do not change later single-target hit damage in the same
+// trigger. Damage-changing, pool-changing, and immediate-DoT types stay out.
+const NEUTRAL_SAME_VOLLEY_STATUS_TYPES = new Set<StatusDamageType>([
+    "impact",
+    "radiation",
+    "void",
+]);
 
 const projectileDotSeedRowKey = (row: Partial<Record<StatusDamageType, number>>) => Object.entries(row)
     .sort(([left], [right]) => left.localeCompare(right))
@@ -1670,6 +1677,7 @@ export function simulateExpectedWeaponEncounter(
                 finiteNonNegative(input.statusRollsPerAttack ?? 0) / projectileCount > 1 + 1e-9 ||
                 input.statusProcWeightsByType === undefined ||
                 STATUS_DAMAGE_TYPES.some((type) => type !== "viral" &&
+                    !NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type) &&
                     finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) > 1e-9) ||
                 !hitDamageMultiplierOutcomes ||
                 input.attachedAttackDamageSequence ||

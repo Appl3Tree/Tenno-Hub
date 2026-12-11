@@ -3114,6 +3114,34 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(4, 10);
     });
 
+    it.each(["impact", "radiation", "void"] as const)(
+        "keeps %s competing status weights in same-volley Viral probability",
+        (neutralType) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { [neutralType]: 50, viral: 50 },
+            statusRollsPerAttack: 2,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        // Each projectile procs either the selected neutral status or Viral.
+        // Viral from projectile one doubles only projectile two's Health damage.
+        expect(result.directDamageByPool.health).toBeCloseTo(250, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(1, 10);
+        expect(result.statusApplicationsByType[neutralType]).toBeCloseTo(1, 10);
+        },
+    );
+
     it("caps each ordered Viral projectile hit against remaining Health", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
