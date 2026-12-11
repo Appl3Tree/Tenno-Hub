@@ -26,7 +26,7 @@ Reproduce a 64-pair Braton sample with:
 node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --armor=3000 --seed=20261211 --samples=64 --swap-size=2 --immune=impact,puncture,slash,cold,electricity,toxin,blast,radiation,gas,magnetic,void,tau
 ```
 
-Focused encounter tests, TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun for this patch. These bounded search checks are not exhaustive optimality evidence or a native Underframe comparison.
+Focused encounter tests, TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The synced port-80 app also completed an Expected TTK Optimize smoke check on Braton Prime; the unsaved draft was reset to 0/8 slots. This confirms a local Worker result but is not a controlled latency measurement. The full repository suite was not rerun for this patch. These bounded search checks are not exhaustive optimality evidence or a native Underframe comparison.
 
 ## D75-HEAT-CORROSIVE-ARMOR-HISTORY-CROSS-CLASS-HOLDOUT-20261211
 
