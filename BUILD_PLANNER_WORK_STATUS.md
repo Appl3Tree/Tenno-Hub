@@ -2,7 +2,13 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (bounded Tau projectile status histories)
+## CURRENT CHECKPOINT — 2026-12-10 (same-trigger projectile/pool timing audit)
+
+- **Shared-model decision:** no sequential per-projectile defense-pool transition was added. The Warframe Wiki describes multishot projectiles as firing simultaneously, with each projectile producing a damage instance and per-projectile status chance. Its enemy Shield Gate notes a 0.1-second gate and 5% Health damage, but neither source specifies how same-trigger damage instances are ordered against changing Overguard/Shields/Health or when status eligibility is sampled within that trigger.
+- **Why this remains out of scoring:** imposing a projectile order could move later projectile damage and status eligibility across pool boundaries and apply an assumed Shield Gate window. That can change finite TTK and optimizer rankings. The bounded model therefore keeps aggregate direct-pool resolution and uses the documented post-attack pool class for its per-projectile status sequence until the engine ordering is verified. Sources: [Multishot](https://wiki.warframe.com/w/Multishot), [Damage Types](https://wiki.warframe.com/w/Damage_Types), and [Shield Gating](https://wiki.warframe.com/w/Shield_Gating).
+- **Scope:** this was a source audit only; scoring code and test results did not change. D57's exact bounded Tau/DoT sequence remains in effect, with its existing fallback boundaries. Detailed weapon-specific mechanics remain paused.
+
+## PRIOR CHECKPOINT — 2026-12-10 (bounded Tau projectile status histories)
 
 - **Shared encounter math:** bounded multi-projectile status sequences can now carry Tau stack outcomes from one projectile into later projectiles instead of feeding forward an expected Tau stack count. The exact sequence keeps tracked periodic DoT counts and projectile attribution together, so their capped tick uses the proc-history distribution.
 - **Exact capped-tick oracle:** three projectiles each have one weighted status roll, equal Tau/Slash weights, and start with zero Tau stacks. Expected applications remain **1.5 Tau** and **1.575 Slash**, but the exact sequence gives a **0.106875** chance of no Slash. Against the 47 Health remaining after direct damage, the first capped Slash tick deals **41.976875** expected damage; the prior presence fallback dealt 47. Regression: `keeps multi-projectile Tau and Slash proc histories joint through a capped tick` in `targetDamage.test.ts`.

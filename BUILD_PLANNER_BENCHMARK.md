@@ -1,3 +1,9 @@
+## D58-SAME-TRIGGER-PROJECTILE-POOL-ORDERING-AUDIT-20261210
+
+No scoring change was made. The [Warframe Wiki's Multishot page](https://wiki.warframe.com/w/Multishot) describes projectiles as firing simultaneously and says each projectile is a separate damage instance; the [Status Damage page](https://wiki.warframe.com/w/Status_Damage) describes status chance per projectile. The [Shield Gating page](https://wiki.warframe.com/w/Shield_Gating) documents an enemy gate window and reduced Health damage, but the checked sources do not specify how same-trigger projectile instances interleave pool depletion and that gate, or when pool-dependent status eligibility is sampled between those instances.
+
+The current bounded scorer therefore retains aggregate direct-pool resolution and uses the resulting post-attack pool class for its per-projectile status sequence. Inventing an order could shift damage and status eligibility between Overguard, Shields, and Health, changing finite TTK and optimizer rankings. Exact per-projectile pool transitions remain outside scoring until instance ordering and same-trigger gate behavior are independently verified. This source audit changed documentation only; no tests or optimizer replays were run.
+
 ## D56-POOL-CONDITIONED-PROJECTILE-DOT-SEEDS-20261210
 
 The bounded pool-conditioned multi-projectile status branch now retains direct-hit critical DoT seeds through the later proc-count and tick histories. When each retained pool class provides a supported per-projectile status-count distribution matching the direct hit's seed list, the simulator selects that class-specific distribution and applies each Slash proc's normalized seed before the target-pool cap. The direct-hit setup no longer suppresses seed tracking solely because Magnetic can become unavailable after the hit; unsupported distributions still fall back.
