@@ -1,0 +1,126 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 10000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "magnetic",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261211,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 0.6782319341267224,
+  "optimizerDps": 14744.218750000018,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 19669,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 172,
+  "rawProposalCoveragePercent": 0.359,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 37.209,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 0.847789917658403,
+  "bestSampledDps": 11795.37500000003,
+  "bestSampledRemovedMods": [
+    "Rime Rounds",
+    "Primed Bane Of Grineer"
+  ],
+  "bestSampledAddedMods": [
+    "Argon Scope",
+    "Stormbringer"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Stormbringer",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Spring-Loaded Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Argon Scope",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

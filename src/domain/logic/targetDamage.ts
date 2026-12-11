@@ -1190,6 +1190,8 @@ export function simulateExpectedWeaponEncounter(
         finiteNonNegative(input.conditionOverloadDamagePerStatusBonus ?? 0) <= 1e-9 &&
         finiteNonNegative(input.intrinsicDamagePerStatusBonus ?? 0) <= 1e-9 &&
         (input.uniqueStatusProcsPerAttack?.length ?? 0) === 0;
+    // Viral may share this armor history only when its stack history is also
+    // exact, so later hits keep both effects on the same encounter branch.
     let exactArmorStatusHistoryEnabled =
         input.statusProcWeightsByType !== undefined &&
         input.statusRollsPerAttack !== undefined &&
@@ -1198,7 +1200,8 @@ export function simulateExpectedWeaponEncounter(
         Math.abs(exactViralDamageMultiplier - 1) <= 1e-9 &&
         input.projectileCountOutcomes === undefined &&
         (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9) &&
-        finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) <= 1e-9 &&
+        (finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) <= 1e-9 ||
+            exactViralStackHistoryEnabled) &&
         (statusImmuneTypes.has("cold") || finiteNonNegative(input.statusProcWeightsByType.cold ?? 0) <= 1e-9) &&
         (statusImmuneTypes.has("puncture") || finiteNonNegative(input.statusProcWeightsByType.puncture ?? 0) <= 1e-9) &&
         (statusImmuneTypes.has("magnetic") || finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) <= 1e-9) &&

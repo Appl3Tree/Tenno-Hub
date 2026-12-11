@@ -1,0 +1,1315 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "magnetic",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "slash",
+    "cold",
+    "electricity",
+    "toxin",
+    "blast",
+    "radiation",
+    "gas",
+    "magnetic",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 0.6782319341267224,
+    "damagePerSecond": 14744.218750000018
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 19404.4,
+  "exactLegalOneModNeighbors": 215,
+  "exactScoresComputed": 215,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 0.6782319341267224,
+    "damagePerSecond": 14744.218750000018
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.911764705908
+      },
+      "arcane": null,
+      "proxyScore": 11515.239214885787,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Magnetic Capacity"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.911764705908
+      },
+      "arcane": null,
+      "proxyScore": 11515.239214885783,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.9117647059
+      },
+      "arcane": null,
+      "proxyScore": 18952.805154056514,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Thermite Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.911764705903
+      },
+      "arcane": null,
+      "proxyScore": 9768.810686795117,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Cryo Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Amalgam Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.911764705908
+      },
+      "arcane": null,
+      "proxyScore": 9780.388536497987,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Amalgam Serration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7240517938383182,
+        "damagePerSecond": 13811.166666666682
+      },
+      "arcane": null,
+      "proxyScore": 9973.749327370446,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Speed Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7630109258925627,
+        "damagePerSecond": 13105.972222222232
+      },
+      "arcane": null,
+      "proxyScore": 8676.151121086921,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Galvanized Aptitude"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Infected Clip",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7630109258925627,
+        "damagePerSecond": 13105.972222222254
+      },
+      "arcane": null,
+      "proxyScore": 9195.94833170528,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Infected Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Stormbringer",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7630109258925627,
+        "damagePerSecond": 13105.972222222254
+      },
+      "arcane": null,
+      "proxyScore": 9195.94833170528,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Stormbringer"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7691462476650907,
+        "damagePerSecond": 13001.428571428583
+      },
+      "arcane": null,
+      "proxyScore": 11272.264335364864,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Magnetic Capacity"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.9117647059
+      },
+      "arcane": null,
+      "proxyScore": 18952.805154056514,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Thermite Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.911764705908
+      },
+      "arcane": null,
+      "proxyScore": 11515.239214885787,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Magnetic Capacity"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.911764705908
+      },
+      "arcane": null,
+      "proxyScore": 11515.239214885783,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7691462476650907,
+        "damagePerSecond": 13001.428571428583
+      },
+      "arcane": null,
+      "proxyScore": 11272.264335364864,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Magnetic Capacity"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7691462476650907,
+        "damagePerSecond": 13001.428571428583
+      },
+      "arcane": null,
+      "proxyScore": 11272.264335364864,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8684759916492679,
+        "damagePerSecond": 11514.423076923107
+      },
+      "arcane": null,
+      "proxyScore": 10324.073704192686,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Sawtooth Clip",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8684759916492679,
+        "damagePerSecond": 11514.423076923089
+      },
+      "arcane": null,
+      "proxyScore": 10175.757054997795,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Sawtooth Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7691462476650907,
+        "damagePerSecond": 13001.428571428592
+      },
+      "arcane": null,
+      "proxyScore": 10167.970815332206,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Thermite Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8684759916492679,
+        "damagePerSecond": 11514.423076923089
+      },
+      "arcane": null,
+      "proxyScore": 10104.523094314201,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vital Sense"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.801670146137787,
+        "damagePerSecond": 12473.95833333332
+      },
+      "arcane": null,
+      "proxyScore": 10075.622169731068,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vigilante Armaments"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7240517938383182,
+        "damagePerSecond": 13811.166666666682
+      },
+      "arcane": null,
+      "proxyScore": 9973.749327370446,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Speed Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8818089428653928,
+        "damagePerSecond": 11340.325000000028
+      },
+      "arcane": null,
+      "proxyScore": 9824.49598682229,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Wildfire"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9282443171684333,
+        "damagePerSecond": 10773.025824175851
+      },
+      "arcane": null,
+      "proxyScore": 9807.467360446848,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Magnetic Capacity"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Amalgam Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.911764705908
+      },
+      "arcane": null,
+      "proxyScore": 9780.388536497987,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Amalgam Serration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "High Voltage",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.7206214300096425,
+        "damagePerSecond": 13876.911764705903
+      },
+      "arcane": null,
+      "proxyScore": 9768.810686795117,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Cryo Rounds"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

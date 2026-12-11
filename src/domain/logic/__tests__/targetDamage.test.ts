@@ -3872,6 +3872,37 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(expectedFirstHit + expectedSecondHit, 10);
     });
 
+    it("keeps Viral, Heat, and Corrosive histories joint when scoring later armored hits", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 1,
+            statusProcWeightsByType: { viral: 1, corrosive: 1, heat: 1 },
+            statusRollsPerAttack: 0.5,
+        });
+        const damageAtArmor = (armor: number) => 1_000 * enemyArmorDamageMultiplier(armor);
+        const expectedFirstHit = damageAtArmor(3_000);
+        const expectedSecondHit = 0.5 * damageAtArmor(3_000) +
+            (1 / 6) * 2 * damageAtArmor(3_000) +
+            (1 / 6) * damageAtArmor(3_000 * (1 - 0.26)) +
+            (1 / 6) * damageAtArmor(3_000 * (1 - 0.3));
+
+        // One half of the first attack has no proc. The other half is split
+        // evenly among Viral, Corrosive, and Heat; each affects only hit two.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedFirstHit + expectedSecondHit, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(1 / 3, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(1 / 3, 10);
+        expect(result.statusApplicationsByType.heat).toBeCloseTo(1 / 3, 10);
+    });
+
     it("branches Corrosive armor by its discrete stack count across attacks", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },

@@ -1,0 +1,126 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 10000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "magnetic",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261211,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Molten Impact",
+      "rank": 5
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Carnis Mandible",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 1.661312,
+  "optimizerDps": 6019.338932121119,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 15895.4,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 106,
+  "rawProposalCoveragePercent": 0.229,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 60.377,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 2,
+  "bestSampledDps": 5000,
+  "bestSampledRemovedMods": [
+    "Molten Impact",
+    "Carnis Mandible"
+  ],
+  "bestSampledAddedMods": [
+    "Primed Fury",
+    "Reflex Coil"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Reflex Coil",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

@@ -1,0 +1,126 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 10000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "magnetic",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261211,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Target Cracker",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Hornet Strike",
+      "rank": 10
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Gambit",
+      "rank": 5
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 0.4750196427830122,
+  "optimizerDps": 21051.76102068684,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 23534.6,
+  "rawProposalUniverse": 52948,
+  "rawProposalsExamined": 165,
+  "rawProposalCoveragePercent": 0.312,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 38.788,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 0.47947456133387556,
+  "bestSampledDps": 20856.16382270722,
+  "bestSampledRemovedMods": [
+    "Primed Target Cracker",
+    "Pistol Gambit"
+  ],
+  "bestSampledAddedMods": [
+    "Primed Convulsion",
+    "Sure Shot"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Hornet Strike",
+        "rank": 10
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Anemic Agility",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Sure Shot",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

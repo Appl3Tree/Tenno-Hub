@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (joint Viral and armor-status histories)
+
+- **Shared encounter math:** simple single-projectile attacks now retain Viral stack expiries jointly with discrete Corrosive stack expiries and Heat armor-strip timing. A later direct hit uses Viral amplification and armor mitigation from the same retained status branch, avoiding independent-average combinations.
+- **Scope boundary:** this joint path requires supported static ordinary status rolls, no Magnetic/Tau sequencing, no external/forced/expected status applications, no per-status direct-damage bonus, and no unsupported projectile or attack-sequence behavior. Existing fallbacks remain for unsupported combinations; Heat DoT ticks are not joined to this armor history.
+- **Exact oracle:** the two-hit 50% status-roll test splits the first proc among Viral, Corrosive, and Heat and compares the second hit to the explicit four-branch expectation. `targetDamage.test.ts` passes **174/174**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass.
+- **Cross-class optimizer audit:** Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic; only Viral, Corrosive, and Heat are status-eligible. With eight slots, Catalyst, MR30, three Forma, and no Arcane or Exilus optimization, full-catalog one-mod scans found no improving legal neighbor for Braton Prime (**0.678232s**, 215 neighbors), Laetum (**0.475020s**, 292), or Gram Prime (**1.661312s**, 350). Seed **20261211** found no improvement in **64** legal two-mod swaps per profile (192 total); best sampled TTKs were **0.847790s**, **0.479475s**, and **2.000000s**. Detailed reports are in `BUILD_PLANNER_BENCHMARK.md` and six `scripts/fixtures/tennohubJointViralArmorHistory*20261211.json` fixtures.
+- **Limits:** this is a bounded optimizer check under an artificial status-immunity control, not a representative encounter, exhaustive search, or native Underframe comparison. The full repository suite, current-source IAB check, Worker latency, and matched native Underframe replay remain open.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (cross-class Heat/Corrosive optimizer holdout)
 
 - **Scope:** current-source Expected TTK optimizer checks for the bounded Heat/Corrosive armor-history path. Detailed weapon-specific mechanics remain paused.

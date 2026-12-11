@@ -1,0 +1,1315 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "magnetic",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "slash",
+    "cold",
+    "electricity",
+    "toxin",
+    "blast",
+    "radiation",
+    "gas",
+    "magnetic",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Molten Impact",
+      "rank": 5
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Carnis Mandible",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 1.661312,
+    "damagePerSecond": 6019.338932121119
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 16081.8,
+  "exactLegalOneModNeighbors": 350,
+  "exactScoresComputed": 350,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Molten Impact",
+      "rank": 5
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Carnis Mandible",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 1.661312,
+    "damagePerSecond": 6019.338932121119
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Collision Force",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.661312,
+        "damagePerSecond": 6019.338932121119
+      },
+      "arcane": null,
+      "proxyScore": 26592.62863434387,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Collision Force"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.661312,
+        "damagePerSecond": 6019.338932121119
+      },
+      "arcane": null,
+      "proxyScore": 22106.680117886906,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Melee Prowess"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Amalgam Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.661312,
+        "damagePerSecond": 6019.338932121119
+      },
+      "arcane": null,
+      "proxyScore": 31161.852663975118,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Collision Force",
+          "rank": 5
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7151039999999997,
+        "damagePerSecond": 5830.550217362913
+      },
+      "arcane": null,
+      "proxyScore": 22087.97670425722,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Collision Force"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Saxum Thorax",
+          "rank": 5
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7151039999999997,
+        "damagePerSecond": 5830.550217362913
+      },
+      "arcane": null,
+      "proxyScore": 21016.963036866444,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Saxum Thorax"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7398709677419353,
+        "damagePerSecond": 5747.552654998517
+      },
+      "arcane": null,
+      "proxyScore": 32326.635385637703,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7398709677419353,
+        "damagePerSecond": 5747.552654998517
+      },
+      "arcane": null,
+      "proxyScore": 26633.48097478035,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7398709677419353,
+        "damagePerSecond": 5747.552654998517
+      },
+      "arcane": null,
+      "proxyScore": 38026.87661764085,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.767856689548387,
+        "damagePerSecond": 5656.567107006043
+      },
+      "arcane": null,
+      "proxyScore": 32147.160565026483,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Spoiled Strike",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.8024319999999998,
+        "damagePerSecond": 5548.059510705536
+      },
+      "arcane": null,
+      "proxyScore": 22981.018880745876,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Spoiled Strike"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.774208,
+        "damagePerSecond": 3604.6323851708303
+      },
+      "arcane": null,
+      "proxyScore": 39601.31287655246,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7398709677419353,
+        "damagePerSecond": 5747.552654998517
+      },
+      "arcane": null,
+      "proxyScore": 38026.87661764085,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2,
+        "damagePerSecond": 5000
+      },
+      "arcane": null,
+      "proxyScore": 33396.290147892156,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Melee Prowess"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7398709677419353,
+        "damagePerSecond": 5747.552654998517
+      },
+      "arcane": null,
+      "proxyScore": 32326.635385637703,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.767856689548387,
+        "damagePerSecond": 5656.567107006043
+      },
+      "arcane": null,
+      "proxyScore": 32147.160565026483,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Fury",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9483076923076923,
+        "damagePerSecond": 5132.659507264687
+      },
+      "arcane": null,
+      "proxyScore": 31893.682389866135,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Gladiator Vice",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9483076923076923,
+        "damagePerSecond": 5132.659507264687
+      },
+      "arcane": null,
+      "proxyScore": 31893.682389866135,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Gladiator Vice"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Berserker Fury",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9542998454404943,
+        "damagePerSecond": 5116.92206461083
+      },
+      "arcane": null,
+      "proxyScore": 31746.48716856032,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Berserker Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Amalgam Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.661312,
+        "damagePerSecond": 6019.338932121119
+      },
+      "arcane": null,
+      "proxyScore": 31161.852663975118,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Collision Force",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2,
+        "damagePerSecond": 5000
+      },
+      "arcane": null,
+      "proxyScore": 31102.920306107186,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Collision Force"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Saxum Thorax",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2,
+        "damagePerSecond": 5000
+      },
+      "arcane": null,
+      "proxyScore": 30993.61705990797,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Saxum Thorax"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Jugulus Barbs",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2,
+        "damagePerSecond": 5000
+      },
+      "arcane": null,
+      "proxyScore": 30534.054799041638,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Jugulus Barbs"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2,
+        "damagePerSecond": 5000
+      },
+      "arcane": null,
+      "proxyScore": 30488.20408181581,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Magnetic Rush"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.1846239999999995,
+        "damagePerSecond": 3140.0881234330964
+      },
+      "arcane": null,
+      "proxyScore": 30481.831666231243,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.729507467264,
+        "damagePerSecond": 3663.664642773
+      },
+      "arcane": null,
+      "proxyScore": 30422.039873118047,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Lasting Sting"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

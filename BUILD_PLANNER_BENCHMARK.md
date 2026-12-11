@@ -1,3 +1,33 @@
+## D76-JOINT-VIRAL-ARMOR-HISTORY-CROSS-CLASS-HOLDOUT-20261211
+
+`simulateExpectedWeaponEncounter` now keeps ordinary single-projectile Viral, Heat, and Corrosive status outcomes on the same finite encounter branch when the supported history conditions hold. Viral expiries, Corrosive expiries, and Heat armor-strip ramp state update from the same weighted status outcome; later direct hits then use that branch's Viral Health multiplier and remaining armor together. This prevents the scorer from multiplying or capping damage using independently averaged status histories.
+
+The exact regression uses 1,000 Impact damage, 3,000 Armor, two attacks one second apart, and a 50% status roll split evenly among Viral, Corrosive, and Heat. On attack two the expected result is enumerated from four first-hit outcomes: no proc (probability 1/2), one Viral proc (1/6), one Corrosive proc (1/6), or one Heat proc (1/6). The test compares the direct damage total with the explicit per-branch values and verifies the expected application counts. `targetDamage.test.ts` passes **174/174**.
+
+The branch is bounded to the existing exact-history envelope: one projectile per attack, supported static ordinary status rolls, positive duration, no Magnetic/Tau sequencing, no external/forced/expected status overrides, no direct-damage-per-status bonus, no attached sequence or Nightwatch Napalm, and no unsupported projectile outcomes. The branch retains armor and Viral state only; Heat DoT ticks remain on their existing path. Unsupported combinations continue to use existing fallbacks.
+
+The optimizer audit used Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic, eight slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. All status types except Viral, Corrosive, and Heat were immune. This artificial target isolates the shared history boundary. Exact legal one-mod scans found no improving neighbor:
+
+| Weapon | Expected TTK | Exact legal neighbors | Best neighbor |
+| --- | ---: | ---: | ---: |
+| Braton Prime | 0.678232s | 215 | 0.678232s |
+| Laetum | 0.475020s | 292 | 0.475020s |
+| Gram Prime | 1.661312s | 350 | 1.661312s |
+
+Seed **20261211** sampled 64 legal two-mod replacements per profile, with no improvements across 192 samples. The best sampled TTKs were 0.847790s, 0.479475s, and 2.000000s. Exact scan reports are `scripts/fixtures/tennohubJointViralArmorHistory{Braton,Laetum,Gram}20261211.json`; pair reports are `scripts/fixtures/tennohubJointViralArmorHistoryPair{Braton,Laetum,Gram}20261211.json`. Reproduce a one-mod scan with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --faction=Grineer --state=realistic --health=10000 --armor=3000 --slots=8 --forma=3 --immune=impact,puncture,slash,cold,electricity,toxin,blast,radiation,gas,magnetic,void,tau
+```
+
+Reproduce a 64-pair Braton sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --armor=3000 --seed=20261211 --samples=64 --swap-size=2 --immune=impact,puncture,slash,cold,electricity,toxin,blast,radiation,gas,magnetic,void,tau
+```
+
+Focused encounter tests, TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun for this patch. These bounded search checks are not exhaustive optimality evidence or a native Underframe comparison.
+
 ## D75-HEAT-CORROSIVE-ARMOR-HISTORY-CROSS-CLASS-HOLDOUT-20261211
 
 This current-source audit exercises the bounded Heat/Corrosive encounter histories with the full damage-mod pool and exact finite Expected TTK scoring. It used Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic; eight main slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. To isolate the two armor-history effects, all status types except Heat and Corrosive were immune. This artificial target control is a model-boundary test, not a representative enemy profile or a native Underframe comparison.
