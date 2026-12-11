@@ -1739,7 +1739,6 @@ export function simulateExpectedWeaponEncounter(
                 Math.abs(expectedDamageMultiplier - projectileCount) > 1e-9 ||
                 finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 1e-9 ||
                 finiteNonNegative(input.statusRollsPerAttack ?? 0) <= 0 ||
-                finiteNonNegative(input.statusRollsPerAttack ?? 0) / projectileCount > 1 + 1e-9 ||
                 input.statusProcWeightsByType === undefined ||
                 STATUS_DAMAGE_TYPES.some((type) => type !== "viral" &&
                     !NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type) &&
@@ -1761,12 +1760,19 @@ export function simulateExpectedWeaponEncounter(
             }, 0);
             if (viralWeight <= 0 || totalEligibleStatusWeight <= 0) return false;
 
-            const viralProcChance = probabilityAtLeastOneWeightedStatusType(
+            const viralProcCountOutcomes = weightedStatusProcCountDistribution(
                 1,
                 finiteNonNegative(input.statusRollsPerAttack ?? 0) / projectileCount,
                 viralWeight / totalEligibleStatusWeight,
+                1,
+                STATUS_EFFECT_RULES.viral.maxStacks ?? 10,
             );
-            if (viralProcChance <= 1e-12) return false;
+            if (
+                !viralProcCountOutcomes ||
+                viralProcCountOutcomes.reduce((sum, outcome) =>
+                    sum + outcome.count * finiteNonNegative(outcome.probability), 0,
+                ) <= 1e-12
+            ) return false;
 
             const configuredViralBonus = finiteNonNegative(directInput.viralHealthDamageBonus ?? 0);
             const baseViralBonus = Math.max(
@@ -1868,28 +1874,18 @@ export function simulateExpectedWeaponEncounter(
                                     probability: eventProbability,
                                     defeated,
                                 };
-                                if (defeated || viralProcChance >= 1 - 1e-12) {
-                                    if (!defeated && postHitBranch.viralStackCount < viralStackCap) {
-                                        postHitBranch.viralStackCount++;
-                                    }
-                                    addBranch(postHitBranch);
-                                } else if (viralProcChance <= 1e-12) {
+                                if (defeated) {
                                     addBranch(postHitBranch);
                                 } else {
-                                    addBranch({
-                                        ...postHitBranch,
-                                        probability: eventProbability * (1 - viralProcChance),
-                                    });
-                                    if (postHitBranch.viralStackCount < viralStackCap) {
+                                    for (const procOutcome of viralProcCountOutcomes) {
+                                        if (procOutcome.probability <= 0) continue;
                                         addBranch({
                                             ...postHitBranch,
-                                            viralStackCount: postHitBranch.viralStackCount + 1,
-                                            probability: eventProbability * viralProcChance,
-                                        });
-                                    } else {
-                                        addBranch({
-                                            ...postHitBranch,
-                                            probability: eventProbability * viralProcChance,
+                                            viralStackCount: Math.min(
+                                                viralStackCap,
+                                                postHitBranch.viralStackCount + procOutcome.count,
+                                            ),
+                                            probability: eventProbability * procOutcome.probability,
                                         });
                                     }
                                 }

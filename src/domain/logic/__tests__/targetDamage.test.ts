@@ -3263,6 +3263,55 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(650, 10);
     });
 
+    it.each([
+        {
+            label: "150% Viral-only Status Chance",
+            statusRollsPerAttack: 3,
+            statusProcWeightsByType: { viral: 1 },
+            expectedDamage: 312.5,
+            expectedViralApplications: 3,
+        },
+        {
+            label: "200% Status Chance split equally between Viral and Impact",
+            statusRollsPerAttack: 4,
+            statusProcWeightsByType: { impact: 50, viral: 50 },
+            expectedDamage: 281.25,
+            expectedViralApplications: 2,
+        },
+        {
+            label: "250% Viral-only Status Chance",
+            statusRollsPerAttack: 5,
+            statusProcWeightsByType: { viral: 1 },
+            expectedDamage: 337.5,
+            expectedViralApplications: 5,
+        },
+    ])("sequences multiple same-projectile Viral rolls at $label", ({
+        statusRollsPerAttack,
+        statusProcWeightsByType,
+        expectedDamage,
+        expectedViralApplications,
+    }) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType,
+            statusRollsPerAttack,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(expectedViralApplications, 10);
+    });
+
     it("caps each ordered Viral projectile hit against remaining Health", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
