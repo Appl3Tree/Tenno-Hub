@@ -13985,6 +13985,7 @@
   },
   "/Lotus/Weapons/Tenno/LongGuns/PrimeCedo/PrimeCedoWeapon": {
     "name": "Cedo Prime",
+    "vaulted": true,
     "isPrime": true,
     "components": [
       "/Lotus/Types/Recipes/Weapons/WeaponParts/CedoPrimeBarrel",
@@ -20008,6 +20009,7 @@
   },
   "/Lotus/Weapons/Tenno/Melee/Axe/PrimeZoren/PrimeZorenAxeWeapon": {
     "name": "Dual Zoren Prime",
+    "vaulted": true,
     "isPrime": true,
     "components": [
       "/Lotus/Types/Recipes/Weapons/WeaponParts/DualZorenPrimeBlade",
@@ -33099,6 +33101,7 @@
   },
   "/Lotus/Powersuits/Alchemist/LavosPrime": {
     "name": "Lavos Prime",
+    "vaulted": true,
     "isPrime": true,
     "components": [
       "/Lotus/Types/Recipes/WarframeRecipes/LavosPrimeBlueprint",

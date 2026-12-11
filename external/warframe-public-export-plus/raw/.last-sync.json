@@ -1,8 +1,8 @@
 {
   "dataset": "warframe-public-export-plus",
-  "syncedAt": "2026-12-10T02:29:56.312Z",
-  "sourceCommitSha": "930e171eb426373c2accff86f0ec2579c38d2a19",
-  "sourceTreeUrl": "https://api.github.com/repos/calamity-inc/warframe-public-export-plus/git/trees/930e171eb426373c2accff86f0ec2579c38d2a19?recursive=1",
+  "syncedAt": "2026-12-11T01:37:49.946Z",
+  "sourceCommitSha": "770729f942d238a431d9e75df816730dfaf30c1c",
+  "sourceTreeUrl": "https://api.github.com/repos/calamity-inc/warframe-public-export-plus/git/trees/770729f942d238a431d9e75df816730dfaf30c1c?recursive=1",
   "sourceBaseUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/<commit-sha>",
   "upstreamFiles": [
     "dict.en.json",
@@ -24,22 +24,6 @@
     "ExportWeapons.json"
   ],
   "changedFiles": [
-    "dict.en.json",
-    "ExportAbilities.json",
-    "ExportArcanes.json",
-    "ExportAvionics.json",
-    "ExportBoosterPacks.json",
-    "ExportCustoms.json",
-    "ExportDrones.json",
-    "ExportFlavour.json",
-    "ExportGear.json",
-    "ExportKeys.json",
-    "ExportRailjackWeapons.json",
-    "ExportRecipes.json",
-    "ExportResources.json",
-    "ExportSentinels.json",
-    "ExportUpgrades.json",
-    "ExportWarframes.json",
-    "ExportWeapons.json"
+    "ExportUpgrades.json"
   ]
 }
