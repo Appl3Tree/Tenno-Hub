@@ -3,6 +3,7 @@ import {
     calculateDirectDamageToInitialPools,
     calculateStatusTickToTargetPools,
     effectiveDamageProgressMultiplier,
+    getDiscreteProjectileCountOutcomes,
     simulateDirectAttackSequence,
     simulateExpectedWeaponEncounter,
 } from "../targetDamage";
@@ -3117,6 +3118,126 @@ describe("finite expected-value weapon encounters", () => {
     it.each(["impact", "radiation", "void"] as const)(
         "keeps %s competing status weights in same-volley Viral probability",
         (neutralType) => {
+            const result = simulateExpectedWeaponEncounter({
+                damageByType: { impact: 100 },
+                health: 10_000,
+                shields: 0,
+                overguard: 0,
+                armor: 0,
+                faction: "",
+                expectedProjectiles: 2,
+                expectedDamageMultiplier: 2,
+                statusProcWeightsByType: { [neutralType]: 50, viral: 50 },
+                statusRollsPerAttack: 2,
+                attackIntervalSeconds: 1,
+                attackCountLimit: 1,
+                maxAttacks: 1,
+                maxDurationSeconds: 1,
+            });
+
+            // Each projectile procs either the selected neutral status or Viral.
+            // Viral from projectile one doubles only projectile two's Health damage.
+            expect(result.directDamageByPool.health).toBeCloseTo(250, 10);
+            expect(result.statusApplicationsByType.viral).toBeCloseTo(1, 10);
+            expect(result.statusApplicationsByType[neutralType]).toBeCloseTo(1, 10);
+        },
+    );
+
+    it("sequences fractional Multishot through its floor-ceiling projectile outcomes", () => {
+        const projectileCountOutcomes = getDiscreteProjectileCountOutcomes(2.5);
+        expect(projectileCountOutcomes).toEqual([
+            { count: 2, probability: 0.5 },
+            { count: 3, probability: 0.5 },
+        ]);
+
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2.5,
+            expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes,
+            statusProcWeightsByType: { impact: 50, viral: 50 },
+            statusRollsPerAttack: 2.5,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        // N=2 averages 250 damage; N=3 averages 431.25, then the two
+        // outcomes are weighted equally by the 50% fractional pellet chance.
+        expect(result.directDamageByPool.health).toBeCloseTo(340.625, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(1.25, 10);
+        expect(result.statusApplicationsByType.impact).toBeCloseTo(1.25, 10);
+
+        const scoreCount = (count: number) => simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: count,
+            expectedDamageMultiplier: count,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(count),
+            statusProcWeightsByType: { impact: 50, viral: 50 },
+            statusRollsPerAttack: count,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+        expect(scoreCount(2).directDamageByPool.health).toBeCloseTo(250, 10);
+        expect(scoreCount(3).directDamageByPool.health).toBeCloseTo(431.25, 10);
+
+        const cappedResult = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 250,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2.5,
+            expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes,
+            statusProcWeightsByType: { impact: 50, viral: 50 },
+            statusRollsPerAttack: 2.5,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+        expect(cappedResult.directDamageByPool.health).toBeCloseTo(237.5, 10);
+        expect(cappedResult.remainingPools.health).toBeCloseTo(12.5, 10);
+
+        const repeatedResult = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2.5,
+            expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes,
+            statusProcWeightsByType: { impact: 50, viral: 50 },
+            statusRollsPerAttack: 2.5,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 2,
+        });
+        // Across two volleys the total projectile count is 4/5/6 with
+        // probabilities 1/4, 1/2, and 1/4; Viral stacks carry across attacks.
+        expect(repeatedResult.attacks).toBe(2);
+        expect(repeatedResult.directDamageByPool.health).toBeCloseTo(858.3984375, 9);
+    });
+
+    it("keeps cross-attack Viral history when within-trigger sequencing is disabled", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
             health: 10_000,
@@ -3126,21 +3247,21 @@ describe("finite expected-value weapon encounters", () => {
             faction: "",
             expectedProjectiles: 2,
             expectedDamageMultiplier: 2,
-            statusProcWeightsByType: { [neutralType]: 50, viral: 50 },
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(2),
+            sequentialViralProjectileDamageEnabled: false,
+            statusProcWeightsByType: { viral: 1 },
             statusRollsPerAttack: 2,
             attackIntervalSeconds: 1,
-            attackCountLimit: 1,
-            maxAttacks: 1,
-            maxDurationSeconds: 1,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 2,
         });
 
-        // Each projectile procs either the selected neutral status or Viral.
-        // Viral from projectile one doubles only projectile two's Health damage.
-        expect(result.directDamageByPool.health).toBeCloseTo(250, 10);
-        expect(result.statusApplicationsByType.viral).toBeCloseTo(1, 10);
-        expect(result.statusApplicationsByType[neutralType]).toBeCloseTo(1, 10);
-        },
-    );
+        // The first volley is aggregated at 200 damage; its two guaranteed
+        // Viral applications make the next volley deal 2.25x per projectile.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.health).toBeCloseTo(650, 10);
+    });
 
     it("caps each ordered Viral projectile hit against remaining Health", () => {
         const result = simulateExpectedWeaponEncounter({

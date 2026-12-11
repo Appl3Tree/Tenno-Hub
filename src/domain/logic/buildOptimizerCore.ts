@@ -47,6 +47,7 @@ import {
 import {
     calculateDirectDamageToInitialPools,
     effectiveDamageProgressMultiplier,
+    getDiscreteProjectileCountOutcomes,
     simulateExpectedWeaponEncounter,
     type ExpectedWeaponEncounterResult,
 } from "./targetDamage";
@@ -3803,6 +3804,11 @@ function expectedEncounterScoreForEffectsAtKillRate(
         nonCriticalHitDamageProcs: stats.nonCriticalHitDamageProcs,
         hitLocation: stats.hitLocation,
         expectedProjectiles: stats.multishot,
+        projectileCountOutcomes: stats.pelletHitEstimate === null
+            ? getDiscreteProjectileCountOutcomes(stats.multishot)
+            : undefined,
+        sequentialViralProjectileDamageEnabled:
+            !weapon.tags.includes("BEAM") && stats.pelletHitEstimate === null,
         expectedDamageMultiplier: stats.damageWeightedMultishot,
         singleProjectileDamageBonus: stats.singleProjectileDamageBonus,
         initialAttackDelaySeconds: stats.initialAttackDelaySeconds,

@@ -49,6 +49,56 @@ import {
 
 export type TargetDamagePool = "overguard" | "shields" | "health";
 
+export interface ProjectileCountOutcome {
+    count: number;
+    probability: number;
+}
+
+/** Exact floor/ceiling count distribution for fractional Multishot projectiles. */
+export function getDiscreteProjectileCountOutcomes(expectedProjectileCount: number): ProjectileCountOutcome[] {
+    if (!Number.isFinite(expectedProjectileCount) || expectedProjectileCount < 0) return [];
+    const nearestInteger = Math.round(expectedProjectileCount);
+    if (Math.abs(expectedProjectileCount - nearestInteger) <= 1e-9) {
+        return [{ count: nearestInteger, probability: 1 }];
+    }
+    const lowerCount = Math.floor(expectedProjectileCount);
+    const upperCount = lowerCount + 1;
+    const upperProbability = expectedProjectileCount - lowerCount;
+    return [
+        ...(upperProbability < 1 - 1e-12
+            ? [{ count: lowerCount, probability: 1 - upperProbability }]
+            : []),
+        ...(upperProbability > 1e-12
+            ? [{ count: upperCount, probability: upperProbability }]
+            : []),
+    ];
+}
+
+function getSupportedProjectileCountOutcomes(
+    expectedProjectileCount: number,
+    configuredOutcomes?: readonly ProjectileCountOutcome[],
+): readonly ProjectileCountOutcome[] | null {
+    const outcomes = configuredOutcomes ?? (
+        Number.isInteger(expectedProjectileCount)
+            ? [{ count: expectedProjectileCount, probability: 1 }]
+            : []
+    );
+    if (
+        !Number.isFinite(expectedProjectileCount) || expectedProjectileCount < 0 ||
+        outcomes.length === 0 ||
+        outcomes.some((outcome) =>
+            !Number.isInteger(outcome.count) || outcome.count < 0 || outcome.count > 12 ||
+            !Number.isFinite(outcome.probability) || outcome.probability < 0,
+        )
+    ) return null;
+    const probabilityTotal = outcomes.reduce((sum, outcome) => sum + outcome.probability, 0);
+    const expectedCount = outcomes.reduce((sum, outcome) => sum + outcome.count * outcome.probability, 0);
+    if (Math.abs(probabilityTotal - 1) > 1e-9 || Math.abs(expectedCount - expectedProjectileCount) > 1e-9) {
+        return null;
+    }
+    return outcomes;
+}
+
 export interface DirectTargetDamageInput {
     /** Quantized damage for one projectile/attack before crit and multishot. */
     damageByType: Partial<Record<DamageType, number>>;
@@ -84,6 +134,10 @@ export interface DirectTargetDamageInput {
     expectedHitDamageMultiplier?: number;
     /** Discrete per-projectile hit outcomes, used for bounded pool-threshold expectations. */
     hitDamageMultiplierOutcomes?: readonly HitDamageMultiplierOutcome[] | null;
+    /** Exact fired-projectile distribution; an empty array disables ordered projectile handling. */
+    projectileCountOutcomes?: readonly ProjectileCountOutcome[];
+    /** Disables within-trigger Viral sequencing when hits resolve as one event or only a hit-count estimate is available. */
+    sequentialViralProjectileDamageEnabled?: boolean;
     /** Wiki-backed target hit-location profile and player's headshot-share assumption. */
     hitLocation?: HitLocationDamageProfile;
     /** Additional direct-damage fraction applied to one projectile per attack. */
@@ -1096,6 +1150,10 @@ export function simulateExpectedWeaponEncounter(
         STATUS_DAMAGE_TYPES.some((type) => finiteNonNegative(values?.[type] ?? 0) > 1e-9);
     const exactViralProjectileCount = finiteNonNegative(input.expectedProjectiles ?? 1);
     const exactViralDamageMultiplier = finiteNonNegative(input.expectedDamageMultiplier ?? exactViralProjectileCount);
+    const exactViralProjectileOutcomes = getSupportedProjectileCountOutcomes(
+        exactViralProjectileCount,
+        input.projectileCountOutcomes,
+    );
     const hasConfiguredDotDamage = [
         input.dotDamagePerAttackByType,
         input.dotDamagePerApplicationByType,
@@ -1113,9 +1171,8 @@ export function simulateExpectedWeaponEncounter(
         !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
         input.statusStackCaps?.viral === undefined &&
         finiteNonNegative(input.statusDurationMultiplier ?? 1) > 0 &&
-        Number.isInteger(exactViralProjectileCount) &&
         exactViralProjectileCount > 0 &&
-        exactViralProjectileCount <= 12 &&
+        exactViralProjectileOutcomes !== null &&
         Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
         !input.autoSpoolShotSequenceRule &&
         (finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) <= 1e-9 || exactViralProjectileCount === 1) &&
@@ -1663,14 +1720,22 @@ export function simulateExpectedWeaponEncounter(
             normalizedDotSeedMultipliers(projectileSeedsByType) ?? {},
         );
         const tryApplySequentialViralProjectileDamage = (): boolean => {
+            const projectileCountOutcomes = getSupportedProjectileCountOutcomes(
+                projectileCount,
+                directInput.projectileCountOutcomes,
+            );
+            const maxProjectileCount = projectileCountOutcomes?.reduce(
+                (maximum, outcome) => Math.max(maximum, outcome.count),
+                0,
+            ) ?? 0;
             if (
+                directInput.sequentialViralProjectileDamageEnabled === false ||
                 !exactViralStackHistoryEnabled ||
                 !poolStateDistributionExact ||
                 encounterPoolStates.length === 0 ||
                 hasConfiguredDotDamage ||
-                !Number.isInteger(projectileCount) ||
-                projectileCount <= 1 ||
-                projectileCount > 12 ||
+                !projectileCountOutcomes ||
+                maxProjectileCount <= 1 ||
                 Math.abs(expectedDamageMultiplier - projectileCount) > 1e-9 ||
                 finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 1e-9 ||
                 finiteNonNegative(input.statusRollsPerAttack ?? 0) <= 0 ||
@@ -1733,124 +1798,127 @@ export function simulateExpectedWeaponEncounter(
                 const activeExpiries = (state.viralStackExpiries ?? [])
                     .filter((expiresAt) => expiresAt > eventTime + 1e-9);
                 const initialViralStackCount = Math.min(viralStackCap, activeExpiries.length);
-                let branches: SequentialViralBranch[] = [{
-                    health: state.pools.health,
-                    viralStackCount: initialViralStackCount,
-                    probability: 1,
-                    defeated: state.pools.health <= Number.EPSILON,
-                }];
                 const stateInput = directInputForState(state);
                 const gateMultiplier = gatedDamageMultiplierFor(state);
 
-                for (let projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++) {
-                    const merged = new Map<string, SequentialViralBranch>();
-                    const addBranch = (branch: SequentialViralBranch) => {
-                        if (branch.probability <= 1e-15) return;
-                        totalTransitions++;
-                        if (totalTransitions > maxPoolTransitionsPerEvent) return;
-                        const key = `${branch.health.toPrecision(12)}|${branch.viralStackCount}|${branch.defeated ? 1 : 0}`;
-                        const current = merged.get(key);
-                        if (current) current.probability += branch.probability;
-                        else merged.set(key, branch);
-                    };
+                for (const countOutcome of projectileCountOutcomes) {
+                    let branches: SequentialViralBranch[] = [{
+                        health: state.pools.health,
+                        viralStackCount: initialViralStackCount,
+                        probability: 1,
+                        defeated: state.pools.health <= Number.EPSILON,
+                    }];
 
-                    for (const branch of branches) {
-                        if (branch.defeated) {
-                            addBranch(branch);
-                            if (totalTransitions > maxPoolTransitionsPerEvent) return false;
-                            continue;
-                        }
-                        for (const hitOutcome of hitDamageMultiplierOutcomes) {
-                            const hitProbability = finiteNonNegative(hitOutcome.probability);
-                            if (hitProbability <= 0) continue;
-                            const hitInput = calculateDirectDamageToInitialPools({
-                                ...stateInput,
-                                expectedProjectiles: 1,
-                                expectedDamageMultiplier: 1,
-                                expectedHitDamageMultiplier: hitOutcome.multiplier,
-                                hitDamageMultiplierOutcomes: [{ multiplier: hitOutcome.multiplier, probability: 1 }],
-                                precomputedAttackDamageMultiplierOutcomes: [{
-                                    multiplier: hitOutcome.multiplier,
-                                    probability: 1,
-                                }],
-                                singleProjectileDamageBonus: 0,
-                                viralHealthDamageBonus: baseViralBonus +
-                                    viralBonusForStackCount(branch.viralStackCount),
-                                health: branch.health,
-                                shields: 0,
-                                overguard: 0,
-                                includePoolDamageOutcomes: true,
-                            });
-                            const rawHealthDamage = finiteNonNegative(hitInput.uncappedDamageByPool.health);
-                            const appliedHealthDamage = Math.min(
-                                branch.health,
-                                rawHealthDamage * gateMultiplier,
-                            );
-                            const nextHealth = Math.max(0, branch.health - appliedHealthDamage);
-                            const eventProbability = branch.probability * hitProbability;
-                            const weightedProbability = state.probability * eventProbability;
-                            sequentialAggregate.damageByPool.health += appliedHealthDamage * weightedProbability;
-                            sequentialAggregate.uncappedDamageByPool.health +=
-                                rawHealthDamage * weightedProbability;
-                            const defeated = nextHealth <= Number.EPSILON;
-                            if (defeated) sequentialAggregate.poolBreakProbability.health += weightedProbability;
+                    for (let projectileIndex = 0; projectileIndex < countOutcome.count; projectileIndex++) {
+                        const merged = new Map<string, SequentialViralBranch>();
+                        const addBranch = (branch: SequentialViralBranch) => {
+                            if (branch.probability <= 1e-15) return;
+                            totalTransitions++;
+                            if (totalTransitions > maxPoolTransitionsPerEvent) return;
+                            const key = `${branch.health.toPrecision(12)}|${branch.viralStackCount}|${branch.defeated ? 1 : 0}`;
+                            const current = merged.get(key);
+                            if (current) current.probability += branch.probability;
+                            else merged.set(key, branch);
+                        };
 
-                            const postHitBranch: SequentialViralBranch = {
-                                health: nextHealth,
-                                viralStackCount: branch.viralStackCount,
-                                probability: eventProbability,
-                                defeated,
-                            };
-                            if (defeated || viralProcChance >= 1 - 1e-12) {
-                                if (!defeated && postHitBranch.viralStackCount < viralStackCap) {
-                                    postHitBranch.viralStackCount++;
-                                }
-                                addBranch(postHitBranch);
-                            } else if (viralProcChance <= 1e-12) {
-                                addBranch(postHitBranch);
-                            } else {
-                                addBranch({
-                                    ...postHitBranch,
-                                    probability: eventProbability * (1 - viralProcChance),
+                        for (const branch of branches) {
+                            if (branch.defeated) {
+                                addBranch(branch);
+                                if (totalTransitions > maxPoolTransitionsPerEvent) return false;
+                                continue;
+                            }
+                            for (const hitOutcome of hitDamageMultiplierOutcomes) {
+                                const hitProbability = finiteNonNegative(hitOutcome.probability);
+                                if (hitProbability <= 0) continue;
+                                const hitInput = calculateDirectDamageToInitialPools({
+                                    ...stateInput,
+                                    expectedProjectiles: 1,
+                                    expectedDamageMultiplier: 1,
+                                    expectedHitDamageMultiplier: hitOutcome.multiplier,
+                                    hitDamageMultiplierOutcomes: [{ multiplier: hitOutcome.multiplier, probability: 1 }],
+                                    precomputedAttackDamageMultiplierOutcomes: [{
+                                        multiplier: hitOutcome.multiplier,
+                                        probability: 1,
+                                    }],
+                                    singleProjectileDamageBonus: 0,
+                                    viralHealthDamageBonus: baseViralBonus +
+                                        viralBonusForStackCount(branch.viralStackCount),
+                                    health: branch.health,
+                                    shields: 0,
+                                    overguard: 0,
+                                    includePoolDamageOutcomes: true,
                                 });
-                                if (postHitBranch.viralStackCount < viralStackCap) {
-                                    addBranch({
-                                        ...postHitBranch,
-                                        viralStackCount: postHitBranch.viralStackCount + 1,
-                                        probability: eventProbability * viralProcChance,
-                                    });
+                                const rawHealthDamage = finiteNonNegative(hitInput.uncappedDamageByPool.health);
+                                const appliedHealthDamage = Math.min(
+                                    branch.health,
+                                    rawHealthDamage * gateMultiplier,
+                                );
+                                const nextHealth = Math.max(0, branch.health - appliedHealthDamage);
+                                const eventProbability = branch.probability * hitProbability;
+                                const weightedProbability = state.probability * countOutcome.probability * eventProbability;
+                                sequentialAggregate.damageByPool.health += appliedHealthDamage * weightedProbability;
+                                sequentialAggregate.uncappedDamageByPool.health +=
+                                    rawHealthDamage * weightedProbability;
+                                const defeated = nextHealth <= Number.EPSILON;
+                                if (defeated) sequentialAggregate.poolBreakProbability.health += weightedProbability;
+
+                                const postHitBranch: SequentialViralBranch = {
+                                    health: nextHealth,
+                                    viralStackCount: branch.viralStackCount,
+                                    probability: eventProbability,
+                                    defeated,
+                                };
+                                if (defeated || viralProcChance >= 1 - 1e-12) {
+                                    if (!defeated && postHitBranch.viralStackCount < viralStackCap) {
+                                        postHitBranch.viralStackCount++;
+                                    }
+                                    addBranch(postHitBranch);
+                                } else if (viralProcChance <= 1e-12) {
+                                    addBranch(postHitBranch);
                                 } else {
                                     addBranch({
                                         ...postHitBranch,
-                                        probability: eventProbability * viralProcChance,
+                                        probability: eventProbability * (1 - viralProcChance),
                                     });
+                                    if (postHitBranch.viralStackCount < viralStackCap) {
+                                        addBranch({
+                                            ...postHitBranch,
+                                            viralStackCount: postHitBranch.viralStackCount + 1,
+                                            probability: eventProbability * viralProcChance,
+                                        });
+                                    } else {
+                                        addBranch({
+                                            ...postHitBranch,
+                                            probability: eventProbability * viralProcChance,
+                                        });
+                                    }
                                 }
+                                if (totalTransitions > maxPoolTransitionsPerEvent) return false;
                             }
-                            if (totalTransitions > maxPoolTransitionsPerEvent) return false;
                         }
+                        branches = [...merged.values()];
                     }
-                    branches = [...merged.values()];
-                }
 
-                for (const branch of branches) {
-                    const probability = state.probability * branch.probability;
-                    if (branch.defeated) {
-                        killedTimeWeightedSum += probability * eventTime;
-                        continue;
+                    for (const branch of branches) {
+                        const probability = state.probability * countOutcome.probability * branch.probability;
+                        if (branch.defeated) {
+                            killedTimeWeightedSum += probability * eventTime;
+                            continue;
+                        }
+                        const addedViralStacks = Math.max(0, branch.viralStackCount - initialViralStackCount);
+                        const viralStackExpiries = addedViralStacks > 0
+                            ? [
+                                ...activeExpiries,
+                                ...Array.from({ length: addedViralStacks }, () => eventTime + viralDuration),
+                            ]
+                            : activeExpiries;
+                        nextStates.push({
+                            ...state,
+                            pools: { ...state.pools, health: branch.health },
+                            probability,
+                            viralStackExpiries,
+                        });
                     }
-                    const addedViralStacks = Math.max(0, branch.viralStackCount - initialViralStackCount);
-                    const viralStackExpiries = addedViralStacks > 0
-                        ? [
-                            ...activeExpiries,
-                            ...Array.from({ length: addedViralStacks }, () => eventTime + viralDuration),
-                        ]
-                        : activeExpiries;
-                    nextStates.push({
-                        ...state,
-                        pools: { ...state.pools, health: branch.health },
-                        probability,
-                        viralStackExpiries,
-                    });
                 }
             }
 
