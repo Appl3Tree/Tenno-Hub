@@ -762,6 +762,14 @@ interface JointStatusProcCountDistribution {
     projectileOutcomes?: readonly StatusProcCountVectorOutcome[];
 }
 
+interface TauSequencedStatusDistribution {
+    jointProcCountDistribution: JointStatusProcCountDistribution;
+    ordinaryApplications: Partial<Record<StatusDamageType, number>>;
+    ordinaryPresenceProbabilities: Partial<Record<StatusDamageType, number>>;
+    ordinaryCountDistributions: Partial<Record<StatusDamageType, StatusProcCountOutcome[]>>;
+    perProjectilePresence: Array<Partial<Record<StatusDamageType, number>>>;
+}
+
 interface PoolConditionedJointStatusProcCountDistribution {
     magneticAvailable: boolean;
     distribution: JointStatusProcCountDistribution;
@@ -2366,6 +2374,9 @@ export function simulateExpectedWeaponEncounter(
             ? Math.max(0, Math.min(STATUS_EFFECT_RULES.tau.maxStacks ?? 10, tauTargetCap ?? 0))
             : STATUS_EFFECT_RULES.tau.maxStacks ?? 10;
         let expectedTauStacks = Math.min(tauStackCap, expectedTauStackCount());
+        // Exact intra-attack Tau branching needs a discrete starting stack.
+        // Fractional stacks from prior attacks remain on the mean-field path.
+        const initialTauStacks = expectedTauStacks;
         const tauCanIncreaseBetweenProjectiles =
             !immuneTypes.has("tau") &&
             expectedTauStacks < Math.min(10, tauStackCap) &&
@@ -2574,6 +2585,85 @@ export function simulateExpectedWeaponEncounter(
                     tauStackCap,
                     expectedTauStacks + tauOrdinaryApplications + forcedApplicationsPerProjectile.tau,
                 );
+            }
+        }
+        if (tauCanIncreaseBetweenProjectiles && Number.isInteger(currentProjectileCount)) {
+            const activeDotTypes = STATUS_DAMAGE_TYPES.filter((type) => {
+                const rule = STATUS_EFFECT_RULES[type];
+                const targetCap = statusInput.statusStackCaps?.[type];
+                return !immuneTypes.has(type) &&
+                    finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 &&
+                    rule.firstTickSeconds !== null &&
+                    countStatusDamageTicks(type, rule.durationSeconds * durationMultiplier) > 0 &&
+                    finiteNonNegative(statusInput.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
+                    finiteNonNegative(statusInput.dotDamagePerApplicationByType?.[type] ?? 0) > 0 &&
+                    type !== "heat" &&
+                    type !== "gas" &&
+                    statusInput.dotSeedDamagePerApplicationByType?.[type] === undefined &&
+                    statusInput.dotAccumulatorDamagePerApplicationByType?.[type] === undefined &&
+                    targetCap === undefined;
+            });
+            const jointTypes = activeDotTypes;
+            const magneticEligibilityIsStable =
+                finiteNonNegative(statusInput.statusProcWeightsByType?.magnetic ?? 0) <= 0 ||
+                statusImmuneTypes.has("magnetic") ||
+                poolsForProjection !== remainingPools ||
+                encounterPoolStates.every((state) => (
+                    state.pools.overguard > Number.EPSILON || state.pools.shields > Number.EPSILON
+                ) === (
+                    poolsForProjection.overguard > Number.EPSILON || poolsForProjection.shields > Number.EPSILON
+                ));
+            const forcedApplicationsExist = STATUS_DAMAGE_TYPES.some((type) =>
+                finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0,
+            );
+            const expectedApplicationsOverrideExists = STATUS_DAMAGE_TYPES.some((type) =>
+                finiteNonNegative(statusInput.expectedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0,
+            );
+            const canTrackTauJointCounts =
+                !statusInput.autoSpoolShotSequenceRule &&
+                currentProjectileCount > 0 &&
+                currentProjectileCount <= 12 &&
+                Math.abs(finiteNonNegative(
+                    statusInput.expectedDamageMultiplier ?? statusInput.expectedProjectiles ?? 1,
+                ) - currentProjectileCount) <= 1e-9 &&
+                finiteNonNegative(statusInput.directDamagePerStatusBonus ?? 0) <= 1e-9 &&
+                Math.abs(initialTauStacks - Math.round(initialTauStacks)) <= 1e-9 &&
+                !forcedApplicationsExist &&
+                !expectedApplicationsOverrideExists &&
+                magneticEligibilityIsStable &&
+                poolStateDistributionExact &&
+                jointTypes.length > 0 &&
+                jointTypes.length <= maxTrackedDotStatusTypesPerEvent;
+            if (canTrackTauJointCounts) {
+                const tauJoint = weightedTauSequencedProjectileStatusDistribution(
+                    currentProjectileCount,
+                    rolls,
+                    Object.fromEntries(STATUS_DAMAGE_TYPES.map((type) => [
+                        type,
+                        finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) /
+                            totalWeight,
+                    ])) as Partial<Record<StatusDamageType, number>>,
+                    jointTypes,
+                    initialTauStacks,
+                    Math.min(10, tauStackCap),
+                );
+                if (tauJoint) {
+                    for (const type of jointTypes) {
+                        ordinaryApplications[type] = tauJoint.ordinaryApplications[type] ?? 0;
+                        ordinaryPresenceProbabilities[type] = tauJoint.ordinaryPresenceProbabilities[type] ?? 0;
+                        ordinaryCountDistributions[type] = tauJoint.ordinaryCountDistributions[type] ?? [];
+                    }
+                    if (includeProjectilePresence) {
+                        perProjectilePresence.length = currentProjectileCount;
+                        for (let projectileIndex = 0; projectileIndex < currentProjectileCount; projectileIndex++) {
+                            perProjectilePresence[projectileIndex] = {
+                                ...perProjectilePresence[projectileIndex],
+                                ...tauJoint.perProjectilePresence[projectileIndex],
+                            };
+                        }
+                    }
+                    jointProcCountDistribution = tauJoint.jointProcCountDistribution;
+                }
             }
         }
         return {
@@ -5189,6 +5279,259 @@ function weightedStatusProcCountVectorDistribution(
                 Partial<Record<StatusDamageType, number>>,
             probability: outcome.probability / totalProbability,
         }));
+}
+
+/**
+ * Bounded joint status outcomes with Tau stacks updated after each projectile.
+ * Tau procs from a projectile affect the next projectile, while extra status
+ * rolls from Tau can select non-Tau types only. The distribution keeps only
+ * requested status counts and falls back when its bounded history exceeds the
+ * configured outcome ceiling.
+ */
+function weightedTauSequencedProjectileStatusDistribution(
+    projectileCountRaw: number,
+    statusRollsPerAttackRaw: number,
+    typeProbabilitiesByType: Partial<Record<StatusDamageType, number>>,
+    trackedTypesRaw: readonly StatusDamageType[],
+    startingTauStacksRaw: number,
+    tauStackCapRaw: number,
+    maximumCount = MAX_EXACT_DOT_PROCS_PER_TYPE,
+    maximumOutcomes = 512,
+): TauSequencedStatusDistribution | null {
+    const projectileCount = finiteNonNegative(projectileCountRaw);
+    const trackedTypes = [...new Set(trackedTypesRaw)].filter((type) => type !== "tau");
+    const startingTauStacks = finiteNonNegative(startingTauStacksRaw);
+    const tauStackCap = Math.max(0, Math.min(10, finiteNonNegative(tauStackCapRaw)));
+    if (
+        trackedTypes.length === 0 || trackedTypes.length > 3 ||
+        !Number.isInteger(projectileCount) || projectileCount <= 0 || projectileCount > 12 ||
+        Math.abs(startingTauStacks - Math.round(startingTauStacks)) > 1e-9 ||
+        startingTauStacks > tauStackCap + 1e-9
+    ) return null;
+
+    const typeProbabilities = trackedTypes.map((type) => clampProbability(typeProbabilitiesByType[type] ?? 0));
+    const tauProbability = clampProbability(typeProbabilitiesByType.tau ?? 0);
+    const trackedProbability = typeProbabilities.reduce((sum, probability) => sum + probability, 0);
+    if (trackedProbability + tauProbability > 1 + 1e-9) return null;
+
+    interface ProjectileOutcome {
+        counts: number[];
+        tauApplications: number;
+        probability: number;
+    }
+    interface SequenceOutcome {
+        counts: number[];
+        tauStacks: number;
+        countsByProjectile: number[][];
+        probability: number;
+    }
+    const vectorKey = (counts: readonly number[]) => counts.join(",");
+    const addProjectileOutcome = (
+        distribution: Map<string, ProjectileOutcome>,
+        outcome: ProjectileOutcome,
+    ) => {
+        if (outcome.probability <= 0) return;
+        const key = `${vectorKey(outcome.counts)}|${outcome.tauApplications}`;
+        const existing = distribution.get(key);
+        if (existing) existing.probability += outcome.probability;
+        else distribution.set(key, outcome);
+    };
+    const applyRoll = (
+        distribution: Map<string, ProjectileOutcome>,
+        rollChance: number,
+        includeTau: boolean,
+    ): Map<string, ProjectileOutcome> | null => {
+        const selectedProbabilities = [
+            ...typeProbabilities,
+            ...(includeTau ? [tauProbability] : []),
+        ].map((probability) => probability * rollChance);
+        const selectedMass = selectedProbabilities.reduce((sum, probability) => sum + probability, 0);
+        if (selectedMass > 1 + 1e-9) return null;
+        const next = new Map<string, ProjectileOutcome>();
+        for (const outcome of distribution.values()) {
+            addProjectileOutcome(next, {
+                ...outcome,
+                counts: [...outcome.counts],
+                probability: outcome.probability * Math.max(0, 1 - selectedMass),
+            });
+            for (let typeIndex = 0; typeIndex < trackedTypes.length; typeIndex++) {
+                const probability = selectedProbabilities[typeIndex] ?? 0;
+                if (probability <= 0) continue;
+                const counts = [...outcome.counts];
+                counts[typeIndex] = (counts[typeIndex] ?? 0) + 1;
+                if (counts[typeIndex]! > maximumCount) return null;
+                addProjectileOutcome(next, {
+                    ...outcome,
+                    counts,
+                    probability: outcome.probability * probability,
+                });
+            }
+            if (includeTau && tauProbability > 0) {
+                const tauProcProbability = selectedProbabilities[trackedTypes.length] ?? 0;
+                if (tauProcProbability > 0) {
+                    addProjectileOutcome(next, {
+                        ...outcome,
+                        counts: [...outcome.counts],
+                        tauApplications: outcome.tauApplications + 1,
+                        probability: outcome.probability * tauProcProbability,
+                    });
+                }
+            }
+        }
+        return next.size <= maximumOutcomes ? next : null;
+    };
+    const applyAttemptSeries = (
+        initial: Map<string, ProjectileOutcome>,
+        expectedRolls: number,
+        includeTau: boolean,
+    ): Map<string, ProjectileOutcome> | null => {
+        const wholeRolls = Math.floor(expectedRolls + 1e-12);
+        const fractionalRoll = expectedRolls - wholeRolls;
+        if (wholeRolls > 16) return null;
+        let distribution = initial;
+        for (let index = 0; index < wholeRolls; index++) {
+            const next = applyRoll(distribution, 1, includeTau);
+            if (!next) return null;
+            distribution = next;
+        }
+        if (fractionalRoll > 1e-12) {
+            const next = applyRoll(distribution, fractionalRoll, includeTau);
+            if (!next) return null;
+            distribution = next;
+        }
+        return distribution;
+    };
+    const statusChancePerProjectile = finiteNonNegative(statusRollsPerAttackRaw) / projectileCount;
+    if (statusChancePerProjectile > 16) return null;
+    let sequences = new Map<string, SequenceOutcome>([[
+        `${Math.round(startingTauStacks)}|`,
+        {
+            tauStacks: Math.round(startingTauStacks),
+            counts: trackedTypes.map(() => 0),
+            countsByProjectile: [],
+            probability: 1,
+        },
+    ]]);
+    for (let projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++) {
+        const nextSequences = new Map<string, SequenceOutcome>();
+        for (const sequence of sequences.values()) {
+            const vulnerability = 1 + Math.min(1, Math.min(10, sequence.tauStacks) * 0.1);
+            let projectileOutcomes = new Map<string, ProjectileOutcome>([[
+                `${vectorKey(trackedTypes.map(() => 0))}|0`,
+                { counts: trackedTypes.map(() => 0), tauApplications: 0, probability: 1 },
+            ]]);
+            const baseDistribution = applyAttemptSeries(projectileOutcomes, statusChancePerProjectile, true);
+            if (!baseDistribution) return null;
+            projectileOutcomes = baseDistribution;
+            const extraRolls = statusChancePerProjectile * (vulnerability - 1);
+            if (extraRolls > 1e-12) {
+                const bonusDistribution = applyAttemptSeries(projectileOutcomes, extraRolls, false);
+                if (!bonusDistribution) return null;
+                projectileOutcomes = bonusDistribution;
+            }
+            const projectileTotal = [...projectileOutcomes.values()].reduce(
+                (sum, outcome) => sum + outcome.probability,
+                0,
+            );
+            if (projectileTotal <= 0) return null;
+            for (const outcome of projectileOutcomes.values()) {
+                const counts = sequence.counts.map((count, index) => count + (outcome.counts[index] ?? 0));
+                if (counts.some((count) => count > maximumCount)) return null;
+                const countsByProjectile = [
+                    ...sequence.countsByProjectile,
+                    outcome.counts,
+                ];
+                const tauStacks = Math.min(tauStackCap, sequence.tauStacks + outcome.tauApplications);
+                const patternKey = countsByProjectile.map(vectorKey).join(";");
+                const key = `${tauStacks}|${patternKey}`;
+                const probability = sequence.probability * outcome.probability / projectileTotal;
+                const existing = nextSequences.get(key);
+                if (existing) existing.probability += probability;
+                else nextSequences.set(key, {
+                    tauStacks,
+                    counts,
+                    countsByProjectile,
+                    probability,
+                });
+            }
+        }
+        if (nextSequences.size > maximumOutcomes) return null;
+        sequences = nextSequences;
+    }
+
+    const totalProbability = [...sequences.values()].reduce((sum, outcome) => sum + outcome.probability, 0);
+    if (totalProbability <= 0) return null;
+    const finalSequences = [...sequences.values()];
+    const totalOutcomesByCounts = new Map<string, StatusProcCountVectorOutcome>();
+    const projectileOutcomesByPattern = new Map<string, StatusProcCountVectorOutcome>();
+    const countMassByType = new Map<StatusDamageType, Map<number, number>>(
+        trackedTypes.map((type) => [type, new Map<number, number>()]),
+    );
+    const presenceByType = Object.fromEntries(trackedTypes.map((type) => [type, 0])) as
+        Partial<Record<StatusDamageType, number>>;
+    const applicationsByType = Object.fromEntries(trackedTypes.map((type) => [type, 0])) as
+        Partial<Record<StatusDamageType, number>>;
+    const perProjectilePresence = Array.from(
+        { length: projectileCount },
+        () => ({} as Partial<Record<StatusDamageType, number>>),
+    );
+    for (const sequence of finalSequences) {
+        const probability = sequence.probability / totalProbability;
+        const counts = Object.fromEntries(trackedTypes.map((type, index) => [
+            type,
+            sequence.counts[index] ?? 0,
+        ])) as Partial<Record<StatusDamageType, number>>;
+        const countsByProjectile = sequence.countsByProjectile.map((projectileCounts) =>
+            Object.fromEntries(trackedTypes.map((type, index) => [
+                type,
+                projectileCounts[index] ?? 0,
+            ])) as Partial<Record<StatusDamageType, number>>,
+        );
+        const countKey = vectorKey(sequence.counts);
+        const countOutcome = totalOutcomesByCounts.get(countKey);
+        if (countOutcome) countOutcome.probability += probability;
+        else totalOutcomesByCounts.set(countKey, { counts, probability });
+        const patternKey = sequence.countsByProjectile.map(vectorKey).join(";");
+        const projectileOutcome = projectileOutcomesByPattern.get(patternKey);
+        if (projectileOutcome) projectileOutcome.probability += probability;
+        else projectileOutcomesByPattern.set(patternKey, { counts, countsByProjectile, probability });
+        for (let typeIndex = 0; typeIndex < trackedTypes.length; typeIndex++) {
+            const type = trackedTypes[typeIndex]!;
+            const count = sequence.counts[typeIndex] ?? 0;
+            applicationsByType[type] = finiteNonNegative(applicationsByType[type] ?? 0) + count * probability;
+            if (count > 0) presenceByType[type] = finiteNonNegative(presenceByType[type] ?? 0) + probability;
+            const distribution = countMassByType.get(type)!;
+            distribution.set(count, (distribution.get(count) ?? 0) + probability);
+            for (let projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++) {
+                if ((sequence.countsByProjectile[projectileIndex]?.[typeIndex] ?? 0) > 0) {
+                    const perProjectile = perProjectilePresence[projectileIndex]!;
+                    perProjectile[type] = finiteNonNegative(perProjectile[type] ?? 0) + probability;
+                }
+            }
+        }
+    }
+    const types = [...trackedTypes];
+    const toOutcome = (outcome: StatusProcCountVectorOutcome): StatusProcCountVectorOutcome => ({
+        counts: outcome.counts,
+        probability: outcome.probability,
+    });
+    const ordinaryCountDistributions = Object.fromEntries(trackedTypes.map((type) => [
+        type,
+        [...countMassByType.get(type)!.entries()]
+            .sort(([left], [right]) => left - right)
+            .map(([count, probability]) => ({ count, probability })),
+    ])) as Partial<Record<StatusDamageType, StatusProcCountOutcome[]>>;
+    return {
+        jointProcCountDistribution: {
+            types,
+            outcomes: [...totalOutcomesByCounts.values()].map(toOutcome),
+            projectileOutcomes: [...projectileOutcomesByPattern.values()],
+        },
+        ordinaryApplications: applicationsByType,
+        ordinaryPresenceProbabilities: presenceByType,
+        ordinaryCountDistributions,
+        perProjectilePresence,
+    };
 }
 
 /**

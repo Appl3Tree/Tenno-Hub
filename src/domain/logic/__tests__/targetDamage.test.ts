@@ -693,6 +693,40 @@ describe("target damage progress across defense pools", () => {
         expect(tauOnly.statusApplicationsByType.tau).toBeCloseTo(2, 8);
     });
 
+    it("keeps multi-projectile Tau and Slash proc histories joint through a capped tick", () => {
+        const encounter = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            rawDamageByType: { impact: 1 },
+            baseDamageTotal: 1,
+            dotDamagePerAttackByType: { slash: 900 },
+            dotDamagePerApplicationByType: { slash: 900 },
+            health: 50,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 3,
+            expectedDamageMultiplier: 3,
+            statusProcWeightsByType: { tau: 1, slash: 1 },
+            statusRollsPerAttack: 3,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        // Each projectile has one baseline status roll. A Tau proc adds one
+        // stack for later projectiles only; each stack adds another 10%
+        // Slash-eligible chance roll. The expected Slash count remains 1.575,
+        // while exact sequencing gives a 0.106875 chance of no Slash. The
+        // first tick is capped by 47 remaining Health, so it deals
+        // (1 - 0.106875) * 47 = 41.976875 expected damage.
+        expect(encounter.statusApplicationsByType.tau).toBeCloseTo(1.5, 10);
+        expect(encounter.statusApplicationsByType.slash).toBeCloseTo(1.575, 10);
+        expect(encounter.statusDamageByPool.health).toBeCloseTo(41.976875, 8);
+        expect(encounter.remainingPools.health).toBeCloseTo(5.023125, 8);
+    });
+
     it("treats a selected external Tau status as one maintained vulnerability stack", () => {
         const encounter = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

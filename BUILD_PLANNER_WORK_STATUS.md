@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-10
 
-## CURRENT CHECKPOINT — 2026-12-10 (pool-conditioned projectile DoT seeds)
+## CURRENT CHECKPOINT — 2026-12-10 (bounded Tau projectile status histories)
+
+- **Shared encounter math:** bounded multi-projectile status sequences can now carry Tau stack outcomes from one projectile into later projectiles instead of feeding forward an expected Tau stack count. The exact sequence keeps tracked periodic DoT counts and projectile attribution together, so their capped tick uses the proc-history distribution.
+- **Exact capped-tick oracle:** three projectiles each have one weighted status roll, equal Tau/Slash weights, and start with zero Tau stacks. Expected applications remain **1.5 Tau** and **1.575 Slash**, but the exact sequence gives a **0.106875** chance of no Slash. Against the 47 Health remaining after direct damage, the first capped Slash tick deals **41.976875** expected damage; the prior presence fallback dealt 47. Regression: `keeps multi-projectile Tau and Slash proc histories joint through a capped tick` in `targetDamage.test.ts`.
+- **Validation:** `targetDamage.test.ts` passes **159/159**; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Optimizer audit:** no build-optimizer or Underframe replay was run for this synthetic status case, so this is exact encounter-math evidence only, not an optimizer-quality or superiority claim.
+- **Boundary and open work:** exact sequencing is limited to integer 1–12 projectile attacks, an integer Tau stack snapshot at attack start, stable Magnetic eligibility per selected pool history, supported periodic DoT types, and at most 512 retained outcome patterns with up to four tracked procs per type. Fractional starting Tau stacks, forced or overridden applications, Auto Spool, unsupported DoT inputs, and state-budget overflow retain the existing projection. Tau stacks across attacks and untracked status histories remain mean-field; no per-projectile defense-pool transitions are added. Detailed weapon-specific mechanics remain paused.
+
+## PRIOR CHECKPOINT — 2026-12-10 (pool-conditioned projectile DoT seeds)
 
 - **Shared encounter math:** exact per-projectile critical DoT seeds now remain attached when a supported integer multi-projectile status sequence is also conditioned on each history's post-hit Magnetic eligibility. Each pool class uses its own per-projectile status-count distribution; unsupported and over-budget histories keep the existing fallback.
 - **Exact capped-tick oracle:** on the 75% of two-projectile histories that break Shields, Slash rolls use the inducing projectile's normalized crit seed. The expected first Health tick is **10/9**, versus **1** when the prior fallback replaces those source seeds with the mean seed. The test also confirms the separate pool-conditioned Slash application expectation (**0.875**). Regression: `keeps multi-projectile critical seeds in pool-conditioned Slash histories` in `targetDamage.test.ts`.
