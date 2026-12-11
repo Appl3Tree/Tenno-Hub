@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (lazy DoT seed-array growth)
+
+- **Shared encounter state:** encounter histories now allocate the first 21 DoT seed multipliers up front and grow the final three only when an eighth volley needs them. If histories collapse, the scorer retains enough slots for every active or newly activated cohort; omitted inactive seeds continue to mean the neutral 1× multiplier.
+- **Behavior:** this changes only the bounded history representation. The exact 24-cohort oracle remains unchanged, and no damage score or optimizer build choice changed in the focused checks.
+- **Validation:** `targetDamage.test.ts` passes **171/171**; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass.
+- **Optimizer regression:** Acceltra Prime / Rocket Explosion still selects its prior eight-mod, two-Forma build at **3.9s** Expected TTK after **843** candidates. One local Node run took **63.813s**; this is not a controlled timing comparison or browser Worker measurement.
+- **Boundary:** the full repository suite was not rerun. The in-app browser inventory remains empty, so native Underframe replay and visual verification remain open; no other browser was used. Weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (mixed-defense four-mod optimizer holdout)
 
 - **Search-quality check:** reran seeded legal four-mod replacement samples for Braton Prime and Cedo on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each profile sampled **32** legal four-out/four-in builds from a raw proposal universe of **31,858,820**; neither sample found an improvement over the current optimizer build.

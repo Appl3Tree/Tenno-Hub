@@ -1,3 +1,11 @@
+## D72-LAZY-DOT-SEED-ARRAY-GROWTH-20261211
+
+The eight-attack exact history bound needs 24 DoT cohort slots only when all three tracked status types remain active through an eighth volley. Encounter states previously allocated all 24 seed multipliers at initialization. They now allocate the first 21 slots and extend the array when a branch first writes one of the final three. State collapse sizes its seed averages to the highest active or newly active slot, and treats omitted inactive entries as the neutral **1×** seed. This preserves the eight-attack history while avoiding three unused entries in earlier states.
+
+The exact 24-cohort/eight-attack oracle remains unchanged. `targetDamage.test.ts` passes **171/171**; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+
+The Acceltra Prime / Rocket Explosion Expected TTK regression still selects the prior eight-mod, two-Forma candidate at **3.9s** after **843** candidates. One local Node run took **63.813s**. This is an output-preservation check, not a controlled performance comparison or browser Worker measurement. The in-app browser inventory remains empty, so native Underframe replay and visual validation are open; no other browser was used.
+
 ## D71-MIXED-DEFENSE-FOUR-MOD-OPTIMIZER-HOLDOUT-20261211
 
 Reran the seeded four-mod replacement sample for Braton Prime / Normal Attack and Cedo / Normal Attack on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each current-source optimizer used eight slots, a Catalyst, maximum-rank mods, up to three Forma, and no Arcane or Exilus search. Each sampled **32 legal four-out/four-in builds** from a raw proposal universe of **31,858,820**. Neither sample found an improvement.

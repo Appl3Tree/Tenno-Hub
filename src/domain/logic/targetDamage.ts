@@ -1206,6 +1206,8 @@ export function simulateExpectedWeaponEncounter(
     const maxPoolTransitionsPerEvent = 1_024;
     const maxTrackedDotStatusTypesPerEvent = 3;
     const maxTrackedDotStatusCohorts = 24;
+    const initialTrackedDotStatusCohorts =
+        maxTrackedDotStatusCohorts - maxTrackedDotStatusTypesPerEvent;
     const baselineDotDamageMultiplierByType: Partial<Record<StatusDamageType, number>> = {};
     const baselineHitDamageOutcomes = input.hitDamageMultiplierOutcomes ?? (
         input.critChance !== undefined && input.critMultiplier !== undefined
@@ -1242,7 +1244,7 @@ export function simulateExpectedWeaponEncounter(
             magneticBreakProcTimes: { overguard: null, shields: null },
             magneticBreakProcEventIds: { overguard: null, shields: null },
             activeDotStatusMask: 0n,
-            activeDotStatusDamageMultipliers: Array.from({ length: maxTrackedDotStatusCohorts }, () => 1),
+            activeDotStatusDamageMultipliers: Array.from({ length: initialTrackedDotStatusCohorts }, () => 1),
             pendingDotDamageMultipliersByType: undefined,
             ...(exactViralStackHistoryEnabled ? { viralStackExpiries: [] } : {}),
         }];
@@ -1308,7 +1310,12 @@ export function simulateExpectedWeaponEncounter(
         }
         return [...merged.values()];
     };
-    const collapseEncounterPoolStates = () => {
+    const collapseEncounterPoolStates = (newlyActiveDotStatusSlots: readonly number[] = []) => {
+        const trackedDotStatusCohortCount = Math.max(
+            initialTrackedDotStatusCohorts,
+            ...[...activeDotStatusSlots].map((slot) => slot + 1),
+            ...newlyActiveDotStatusSlots.map((slot) => slot + 1),
+        );
         const collapsed = new Map<string, {
             probability: number;
             pools: Record<TargetDamagePool, number>;
@@ -1337,14 +1344,14 @@ export function simulateExpectedWeaponEncounter(
                 magneticBreakProcTimes: { ...state.magneticBreakProcTimes },
                 magneticBreakProcEventIds: { ...state.magneticBreakProcEventIds },
                 activeDotStatusMask: state.activeDotStatusMask,
-                activeDotStatusDamageMultiplierSums: Array.from({ length: maxTrackedDotStatusCohorts }, () => 0),
+                activeDotStatusDamageMultiplierSums: Array.from({ length: trackedDotStatusCohortCount }, () => 0),
                 pendingDotDamageMultiplierSums: Object.fromEntries(STATUS_DAMAGE_TYPES.map((type) => [type, 0])),
             };
             group.probability += state.probability;
             for (const pool of TARGET_POOLS) group.pools[pool] += state.pools[pool] * state.probability;
-            for (let index = 0; index < maxTrackedDotStatusCohorts; index++) {
+            for (let index = 0; index < trackedDotStatusCohortCount; index++) {
                 group.activeDotStatusDamageMultiplierSums[index] +=
-                    state.activeDotStatusDamageMultipliers[index] * state.probability;
+                    (state.activeDotStatusDamageMultipliers[index] ?? 1) * state.probability;
             }
             for (const type of STATUS_DAMAGE_TYPES) {
                 group.pendingDotDamageMultiplierSums[type] =
@@ -1378,7 +1385,9 @@ export function simulateExpectedWeaponEncounter(
     };
     const finishEncounterPoolTransition = (newlyActiveDotStatusSlots: readonly number[] = []) => {
         encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates, newlyActiveDotStatusSlots);
-        if (encounterPoolStates.length > maxEncounterPoolStates) collapseEncounterPoolStates();
+        if (encounterPoolStates.length > maxEncounterPoolStates) {
+            collapseEncounterPoolStates(newlyActiveDotStatusSlots);
+        }
         updateConditionalRemainingPools();
         killed = encounterPoolStates.length === 0;
         if (killed && primaryKilledAt === null) primaryKilledAt = expectedKillTimeWeightedSum;
@@ -1566,9 +1575,9 @@ export function simulateExpectedWeaponEncounter(
                         (BigInt(outcome.counts[type] ?? 0) << BigInt(slot.shift));
                     const slotIndex = slot.shift / DOT_STATUS_COUNT_BITS;
                     const pendingMultiplier = pendingDotDamageMultipliersByType[type];
-                    if (slotIndex < activeDotStatusDamageMultipliers.length && pendingMultiplier !== undefined) {
+                    if (slotIndex < maxTrackedDotStatusCohorts && pendingMultiplier !== undefined) {
                         activeDotStatusDamageMultipliers[slotIndex] = finiteNonNegative(pendingMultiplier);
-                    } else if (slotIndex < activeDotStatusDamageMultipliers.length && selectedProjectileDistribution) {
+                    } else if (slotIndex < maxTrackedDotStatusCohorts && selectedProjectileDistribution) {
                         const projectileSeeds = state.pendingDotDamageMultipliersByProjectileByType ?? [];
                         const projectileProcCounts = outcome.countsByProjectile ?? [];
                         const procCount = outcome.counts[type] ?? 0;
