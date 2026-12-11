@@ -1255,7 +1255,10 @@ export function simulateExpectedWeaponEncounter(
                 : 0;
         }
     };
-    const encounterPoolStateKey = (state: EncounterPoolState): string => [
+    const encounterPoolStateKey = (
+        state: EncounterPoolState,
+        activeDotStatusSlotIndexes: readonly number[],
+    ): string => [
         state.pools.overguard.toPrecision(11),
         state.pools.shields.toPrecision(11),
         state.pools.health.toPrecision(11),
@@ -1267,7 +1270,9 @@ export function simulateExpectedWeaponEncounter(
         state.magneticBreakProcEventIds.overguard ?? "none",
         state.magneticBreakProcEventIds.shields ?? "none",
         state.activeDotStatusMask,
-        state.activeDotStatusDamageMultipliers.map((multiplier) => multiplier.toPrecision(11)).join(","),
+        activeDotStatusSlotIndexes
+            .map((index) => `${index}:${state.activeDotStatusDamageMultipliers[index]?.toPrecision(11) ?? "1"}`)
+            .join(","),
         Object.entries(state.pendingDotDamageMultipliersByType ?? {})
             .sort(([left], [right]) => left.localeCompare(right))
             .map(([type, multiplier]) => `${type}:${finiteNonNegative(multiplier).toPrecision(11)}`)
@@ -1282,11 +1287,18 @@ export function simulateExpectedWeaponEncounter(
             ? "viral-untracked"
             : `viral:${state.viralStackExpiries.map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
     ].join("|");
-    const mergeEncounterPoolStates = (states: EncounterPoolState[]): EncounterPoolState[] => {
+    const mergeEncounterPoolStates = (
+        states: EncounterPoolState[],
+        newlyActiveDotStatusSlots: readonly number[] = [],
+    ): EncounterPoolState[] => {
+        const activeDotStatusSlotIndexes = [...new Set([
+            ...activeDotStatusSlots,
+            ...newlyActiveDotStatusSlots,
+        ])].sort((left, right) => left - right);
         const merged = new Map<string, EncounterPoolState>();
         for (const state of states) {
             if (state.probability <= 0 || allPoolsEmpty(state.pools)) continue;
-            const key = encounterPoolStateKey(state);
+            const key = encounterPoolStateKey(state, activeDotStatusSlotIndexes);
             const existing = merged.get(key);
             if (existing) existing.probability += state.probability;
             else merged.set(key, {
@@ -1364,8 +1376,8 @@ export function simulateExpectedWeaponEncounter(
         poolStateDistributionExact = false;
         updateConditionalRemainingPools();
     };
-    const finishEncounterPoolTransition = () => {
-        encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);
+    const finishEncounterPoolTransition = (newlyActiveDotStatusSlots: readonly number[] = []) => {
+        encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates, newlyActiveDotStatusSlots);
         if (encounterPoolStates.length > maxEncounterPoolStates) collapseEncounterPoolStates();
         updateConditionalRemainingPools();
         killed = encounterPoolStates.length === 0;
@@ -1451,7 +1463,7 @@ export function simulateExpectedWeaponEncounter(
                 ? conditionedProjectileDistributions.values()
                 : []),
         ];
-        // Keep at most seven full three-type attacks' active status-count slots
+        // Keep at most eight full three-type attacks' active status-count slots
         // attached to bounded pool histories. Completed events release their
         // slots after the final tick. Each slot uses three bits for zero to
         // four same-type procs. A vector outcome preserves mutually exclusive
@@ -1584,14 +1596,14 @@ export function simulateExpectedWeaponEncounter(
             }
         }
         if (canTrackProjectileDotSeeds) {
-            const mergedStates = mergeEncounterPoolStates(nextStates);
+            const mergedStates = mergeEncounterPoolStates(nextStates, availableSlots);
             if (mergedStates.length > maxStatesForBranch) return undefined;
             encounterPoolStates = mergedStates;
             updateConditionalRemainingPools();
             killed = encounterPoolStates.length === 0;
         } else {
             encounterPoolStates = nextStates;
-            finishEncounterPoolTransition();
+            finishEncounterPoolTransition(availableSlots);
         }
         for (const slot of availableSlots) activeDotStatusSlots.add(slot);
         if (branchesViralStacks) exactViralHistoryBranchedAtAttack = true;

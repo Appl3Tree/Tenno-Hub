@@ -1,3 +1,13 @@
+## D69-COMPACT-ACTIVE-DOT-SEED-KEYS-20261211
+
+The eight-attack history extension raised active DoT cohorts from 21 to 24. Encounter state merging previously serialized every cohort's damage-seed multiplier into every key, including dormant slots. State keys now serialize only active slot indexes and multipliers. The merge receives newly allocated slots explicitly before the global active-slot set is updated; this keeps distinct active crit seeds from merging while avoiding fixed-width serialization for unused cohorts.
+
+The shared `targetDamage.test.ts` suite passes **171/171**, including the exact 24-cohort, eight-attack oracle and the pool-conditioned multi-projectile critical-seed regression. Test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass.
+
+After the key change, current-source Lex Prime still selects the previous build at **1.8028846s** across **570** candidates (**55.779s** in one run); Acceltra Prime / Rocket Explosion still selects the previous build at **3.9s** across **843** candidates (**64.277s**). On the same Acceltra profile, a D68 run without active-slot key compaction took **71.624s**; a one-run 4,096-state / 21-cohort control took **61.300s** and selected the same build and score. These timings are uncontrolled single runs, not a stable speedup or browser Worker estimate. The smaller-cap control does not retain the eighth-attack synthetic history.
+
+The compact key preserves the D68 result while reducing repeated key work. Full repository tests were not rerun. No native Underframe replay was available because the in-app browser inventory was empty; no other browser was used.
+
 ## D68-EIGHT-ATTACK-DOT-HISTORY-BOUND-20261211
 
 The shared finite-encounter scorer previously capped retained pool-history states at 4,096 and tracked at most 21 DoT status cohorts. Eight rapid attacks with three possible DoT outcomes per attack produce 6,561 ordered histories, so the prior cap collapsed the final volley to the aggregate path. The bound is now 8,192 states with 24 tracked cohorts, which retains this bounded history exactly.

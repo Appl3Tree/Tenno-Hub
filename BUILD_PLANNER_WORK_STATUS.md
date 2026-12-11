@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (compact active DoT seed keys)
+
+- **Shared math and runtime:** encounter-history state keys now include per-proc damage multipliers only for active DoT cohort slots. Newly allocated slots are included before history merging, so distinct active crit seeds remain separate while dormant slots no longer inflate every key.
+- **Validation:** `targetDamage.test.ts` passes **171/171**, including the 24-cohort eight-attack oracle and pool-conditioned projectile crit-seed coverage. `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass.
+- **Optimizer checks:** Lex Prime still returns its prior build and **1.8029s** Expected TTK after **570** candidates (**55.8s**); Acceltra Prime / Rocket Explosion still returns its prior build and **3.9s** after **843** candidates (**64.3s**). These are one-run checks and local Node timings.
+- **Runtime tradeoff:** on Acceltra Prime, a repeated D68 run took **71.6s** with the 8,192-state limit; active-slot keys took **64.3s**; a single old-limit control (4,096 states / 21 cohorts) took **61.3s** and returned the same build and score. This small observed difference is not a controlled performance estimate. The larger bound retains the eighth-attack exact oracle; the old-limit control collapses that synthetic history.
+- **Boundary:** exact history still falls back on overflow and beyond its bounded attacks. The full repository suite and native Underframe replay were not run; the in-app browser inventory was empty. Weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (eight-attack DoT history bound)
 
 - **Shared math:** raised the exact encounter-history limits so three competing DoT outcomes can remain distinct across eight rapid attacks: 6,561 ordered histories fit under the 8,192-state cap, with up to 24 active DoT cohorts.
