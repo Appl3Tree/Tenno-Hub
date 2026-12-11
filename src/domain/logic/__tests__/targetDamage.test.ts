@@ -3903,6 +3903,40 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.heat).toBeCloseTo(1 / 3, 10);
     });
 
+    it("keeps Viral, Corrosive, and Slash tick outcomes on the same encounter branch", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+            attackIntervalSeconds: 1.5,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.5,
+            expectedProjectiles: 1,
+            statusProcWeightsByType: { viral: 1, corrosive: 1, slash: 1 },
+            statusRollsPerAttack: 0.5,
+            dotDamagePerAttackByType: { slash: 60 },
+            dotDamagePerApplicationByType: { slash: 60 },
+        });
+        const damageAtArmor = (armor: number) => 1_000 * enemyArmorDamageMultiplier(armor);
+        const expectedFirstHit = damageAtArmor(3_000);
+        const expectedSecondHit = 0.5 * damageAtArmor(3_000) +
+            (1 / 6) * 2 * damageAtArmor(3_000) +
+            (1 / 6) * damageAtArmor(3_000 * (1 - 0.26)) +
+            (1 / 6) * damageAtArmor(3_000);
+
+        // Slash is mutually exclusive with Viral and Corrosive on hit one.
+        // Its first 10-damage tick lands before hit two only in the Slash branch.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedFirstHit + expectedSecondHit, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(10 / 6, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(1 / 3, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(1 / 3, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(1 / 3, 10);
+    });
+
     it("branches Corrosive armor by its discrete stack count across attacks", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },
