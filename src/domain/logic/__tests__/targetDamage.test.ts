@@ -4266,6 +4266,38 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(350, 10);
     });
 
+    it("keeps same-volley status branches attached across Overguard, Shield, and gate transitions", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            rawDamageByType: { impact: 1_000 },
+            baseDamageTotal: 1_000,
+            health: 80,
+            shields: 100,
+            overguard: 100,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 3,
+            expectedDamageMultiplier: 3,
+            statusProcWeightsByType: { radiation: 1 },
+            statusRollsPerAttack: 1.5,
+            directDamagePerStatusBonus: 0.8,
+            enemyShieldGateHitMode: "body",
+        });
+
+        // The first projectile breaks Overguard, the second breaks Shields,
+        // and that Shield break gates the third projectile's Health damage.
+        // Either of the first two Radiation procs raises that third hit to
+        // 1,800 raw damage, enough to kill through the 0.05 gate; otherwise
+        // the next attack finishes the remaining Health. No same-hit spill occurs.
+        expect(result.timeToKillSeconds).toBeCloseTo(0.25, 10);
+        expect(result.directDamageByPool.overguard).toBeCloseTo(100, 10);
+        expect(result.directDamageByPool.shields).toBeCloseTo(100, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(80, 10);
+    });
+
     it("keeps critical and same-volley neutral-proc outcomes on one branch", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

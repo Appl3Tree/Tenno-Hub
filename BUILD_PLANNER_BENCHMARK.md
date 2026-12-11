@@ -1,3 +1,15 @@
+## D86-BOUNDED-SAME-VOLLEY-DEFENSE-POOL-HISTORIES-20261211
+
+D84–D85 carried per-pellet direct damage and ordinary neutral status presence through Health-only histories. The sequence now also updates Overguard, Shields, Health, and the enemy Shield Gate expiry after each projectile. The next projectile reads those updated pools, preserving the existing no-spill behavior within one hit. When a projectile breaks Shields, later projectiles in that same volley see the 0.1-second gate.
+
+The new exact oracle starts with 100 Overguard / 100 Shields / 80 Health and fires three 1,000 Impact projectiles with 1.5 Radiation status rolls per volley and +80% direct damage per active status type. Hit one breaks Overguard; hit two breaks Shields and starts the gate; hit three deals 90 Health damage if Radiation landed on either earlier hit, otherwise it deals 50. The first case kills during the first volley; the second is finished by the next attack. Expected TTK is **0.25s**, and direct damage is **100 / 100 / 80** across Overguard / Shields / Health.
+
+The exact branch is bounded to six projectiles and six ordinary status rolls per projectile, neutral Impact/Radiation/Void procs, and the existing transition budget. It falls back for DoT, Tau, Magnetic break streams, external/forced/expected/unique procs, blocked-area Shield Gate, unsupported attack sequences, and Toxin/True Shield-bypass damage while Shields remain.
+
+A Braton Prime / Corpus / Realistic / 10,000 Health / 500 Shields / 500 Overguard / zero Armor full-catalog Expected TTK audit returned **0.4175s**. Its exact one-mod neighborhood found no improvement across **256** legal builds; the single local Node optimizer run took **42.7s**. This is one bounded same-model check, not a global optimum, native comparison, or Underframe-superiority claim. Fixture: `scripts/fixtures/tennohubSameVolleyPoolBratonAudit20261211.json`.
+
+`targetDamage.test.ts` passes **196/196**; TypeScript, focused ESLint, and diff checks pass. Production build validation follows this patch.
+
 ## D85-BOUNDED-MULTI-ROLL-SAME-VOLLEY-STATUS-PRESENCE-20261211
 
 D84 added exact per-projectile status branches for Galvanized-style direct damage, but its count-vector helper was bounded to at most one ordinary status roll per pellet. That left attacks above 100% status chance per projectile on the prior mean-field path.

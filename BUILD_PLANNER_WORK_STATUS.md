@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (bounded same-volley status and defense-pool branches)
+
+- **Shared encounter math:** Exact per-pellet status branches now carry Overguard, Shields, Health, and the enemy Shield Gate timer through the same volley. Each projectile uses the pool state left by the previous projectile; damage does not spill between pools during one hit. A Shield break starts the existing 0.1-second gate before later projectiles and attacks.
+- **Bounds and fallback:** At most six fired projectiles and six ordinary status rolls per projectile; canonical integer or floor/ceiling fractional projectile counts; Impact/Radiation/Void-only eligible status rolls; no DoT, Tau, Magnetic break event, external/forced/expected/unique proc source, blocked-area gate, or unsupported sequence. Toxin/True bypass damage falls back while Shields remain. Transition overflow falls back without committing the partial branch.
+- **Exact oracle:** With 100 Overguard, 100 Shields, 80 Health, three 1,000-damage Impact projectiles, 1.5 Radiation rolls per volley, and +80% direct damage per active status type, the first two hits break Overguard then Shields. The Shield break gates the third hit to 5%: a prior Radiation proc raises that hit to 1,800 raw / 90 applied and kills; without one it deals 50 and the next attack finishes. Expected TTK is **0.25s**; direct damage is **100 Overguard / 100 Shields / 80 Health**.
+- **Optimizer holdout:** Braton Prime / Corpus / Realistic / 10,000 Health / 500 Shields / 500 Overguard / zero Armor / Impact and Radiation status eligibility found **no improving exact one-mod neighbor across 256 legal builds**. The winner scores **0.4175s** Expected TTK; the local Node run took **42.7s**. This is one bounded same-model check, not global optimality or Underframe superiority.
+- **Validation:** `targetDamage.test.ts` passes **196/196**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The build retains the existing large-chunk warning.
+- **Remaining limit:** Mixed-pool exact branches still exclude Magnetic break streams, DoT histories, and Shield-bypass Toxin/True damage while Shields remain.
+- Fixture: `scripts/fixtures/tennohubSameVolleyPoolBratonAudit20261211.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (bounded multi-roll same-volley status presence)
 
 - **Shared encounter math:** Same-volley status branching now handles multiple ordinary rolls per projectile. It branches the exact Impact/Radiation/Void type-presence mask after each projectile, including a fractional final roll; later projectiles use the statuses that actually landed earlier in the same attack. Repeated rolls of one type merge because the shared direct-damage bonus is based on distinct active types.
