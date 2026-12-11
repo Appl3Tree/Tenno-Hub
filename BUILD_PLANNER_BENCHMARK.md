@@ -1,3 +1,13 @@
+## D64-DEFENSE-POOL-SOURCE-RECONCILIATION-20261211
+
+The source review separates enemy Shield Gate behavior from Overguard depletion behavior. The current [Shield Gating Wiki page](https://wiki.warframe.com/w/Shield_Gating) documents a 0.1-second enemy window in which 5% of damage reaches Health; the [Multishot page](https://wiki.warframe.com/w/Multishot) describes separate projectile damage instances. The community wfsim M62 measurement confirms ordered same-trigger instance resolution and target-state rereads for its Laetum/Viral setup, but its target had no defense pools.
+
+The remaining pool transition evidence is incomplete: wfsim M1 asks whether Toxin bypass is reduced by the enemy gate, M1b asks how many later hits fall inside its 0.1-second window, and M61 is an open shield-break spill measurement. These sources do not yet supply an exact, pool-specific same-volley oracle, so Tenno-Hub's aggregate direct-pool resolution remains unchanged.
+
+Overguard is a separate case. DE's [Update 33.6 notes](https://www.warframe.com/en/patch-notes/xbox/33-6-0) explicitly say the 0.5-second depletion protection applies only to Player Overguard, not enemy Overguard. The planner's in-game M82 checkpoint records enemy Overguard excess carrying into the underlying pool and says the depletion gate is player-only. A current Wiki Overguard search result uses broader wording; this reconciliation follows the direct developer note and the planner's in-game measurement rather than extending player protection to enemy targets.
+
+No scoring formula, tests, optimizer output, or fixtures changed in this source audit. A useful next measurement is a multi-projectile body hit that breaks Shields mid-volley, with individual damage numbers and remaining pools recorded, followed by Toxin and follow-up-hit timing controls. This remains shared defense math; detailed weapon mechanics stay paused.
+
 ## D63-BOUNDED-SAME-VOLLEY-VIRAL-HEALTH-SEQUENCE-20261211
 
 The in-game M62 measurement cited below establishes that later projectiles in a volley can read Viral stacks applied by earlier projectiles. `simulateExpectedWeaponEncounter` now has a bounded exact path for the supported Health-only case: integer 2–12 projectile attacks, no more than one static weighted status roll per projectile, Viral-only proc weights, no configured DoT/attached damage, and retained exact pool states. Each projectile's supported critical outcome is applied against the remaining Health with the current Viral stack count; its Viral roll then updates only subsequent projectiles in that attack. The path falls back to existing aggregate scoring for unsupported inputs or when an event exceeds 512 transitions. All projectiles share one event time.

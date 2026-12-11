@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (defense-pool source reconciliation)
+
+- **Enemy Shield Gate:** the Wiki documents a 0.1-second enemy gate and 5% Health damage during that window. Its Multishot page treats pellets as individual damage instances; the third-party M62 measurement confirms same-trigger instances can resolve in order, but only on an unarmored, poolless target. M1 (Toxin bypass under the gate), M1b (window width against follow-up hits), and M61 (shield-break spill) remain open in the measurement log.
+- **Enemy Overguard:** do not apply a generic 0.5-second Overguard depletion gate to enemy targets. DE's Update 33.6 note explicitly limits that protection to Player Overguard, and the planner's M82 in-game measurement records enemy Overguard spill into the underlying pool with no enemy depletion gate. A current Wiki summary appears broader, so the more direct developer note and M82 measurement take precedence for this model boundary.
+- **Scoring decision:** no formula changed. The exact same-volley Overguard/Shield/Health transition still needs a direct pool-specific measurement, especially the shield-breaking hit and later pellets inside the enemy Shield Gate. Existing aggregate pool resolution remains in place for that boundary.
+- **Next evidence needed:** record individual pellet damage and remaining pools for a multi-projectile body hit that breaks Shields mid-volley; repeat with Toxin bypass and with a follow-up hit inside/outside the 0.1-second window. This can settle the general transition without adding a weapon-specific mechanic.
+- **Sources:** [Warframe Update 33.6](https://www.warframe.com/en/patch-notes/xbox/33-6-0), [Shield Gating](https://wiki.warframe.com/w/Shield_Gating), [Multishot](https://wiki.warframe.com/w/Multishot), and the [wfsim measurement index](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md). Local M82 results and the M1/M61 status are recorded in the existing planner checkpoints.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (bounded same-volley Viral Health transitions)
 
 - **Shared math:** exact Health-only histories now resolve supported multi-projectile hits in order. For integer 2–12 projectile attacks with at most one static weighted status roll per projectile, Viral-only proc weights, no configured DoT or attached damage, and exact pool state, each hit applies the Viral stacks from earlier projectiles, caps damage against remaining Health, then branches its own Viral proc for later projectiles. Unsupported inputs and sequences beyond the 512-transition budget retain the existing aggregate path.
