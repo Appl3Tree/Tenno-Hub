@@ -1,0 +1,112 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 10000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261220,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Carnis Mandible",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 1.8270713694515432,
+  "optimizerDps": 5473.239944097989,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 34585.5,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 119,
+  "rawProposalCoveragePercent": 0.257,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 53.782,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 2.276772052853933,
+  "bestSampledDps": 4392.183217228533,
+  "bestSampledRemovedMods": [
+    "Primed Fury",
+    "Carnis Mandible"
+  ],
+  "bestSampledAddedMods": [
+    "Melee Prowess",
+    "Voltaic Strike"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Voltaic Strike",
+        "rank": 3
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Melee Prowess",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

@@ -1,0 +1,1287 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Carnis Mandible",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 1.8270713694515432,
+    "damagePerSecond": 5473.239944097989
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 31005.9,
+  "exactLegalOneModNeighbors": 346,
+  "exactScoresComputed": 346,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Carnis Mandible",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 1.8270713694515432,
+    "damagePerSecond": 5473.239944097989
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Amalgam Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.854983346294662,
+        "damagePerSecond": 5390.88397746268
+      },
+      "arcane": null,
+      "proxyScore": 26138.150365847785,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.854983346294662,
+        "damagePerSecond": 5390.88397746268
+      },
+      "arcane": null,
+      "proxyScore": 26652.41660423475,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9257063213944474,
+        "damagePerSecond": 5192.899814941031
+      },
+      "arcane": null,
+      "proxyScore": 30698.61047186299,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Voltaic Strike",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.940809689564312,
+        "damagePerSecond": 5152.488702921139
+      },
+      "arcane": null,
+      "proxyScore": 25670.621186359524,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Voltaic Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9409530846726928,
+        "damagePerSecond": 5152.108043706951
+      },
+      "arcane": null,
+      "proxyScore": 42443.4936711158,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Volcanic Edge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Pressure Point",
+          "rank": 5
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.940984619106862,
+        "damagePerSecond": 5152.024339379603
+      },
+      "arcane": null,
+      "proxyScore": 33938.88179931826,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Pressure Point"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9554079985424724,
+        "damagePerSecond": 5114.022243671821
+      },
+      "arcane": null,
+      "proxyScore": 33313.02477545697,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Melee Prowess"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Gladiator Might",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9556329703520503,
+        "damagePerSecond": 5113.433937555171
+      },
+      "arcane": null,
+      "proxyScore": 23566.821392153175,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Gladiator Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Fury",
+          "rank": 5
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9656359772628067,
+        "damagePerSecond": 5087.411970310612
+      },
+      "arcane": null,
+      "proxyScore": 32613.507481552177,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Gladiator Vice",
+          "rank": 5
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9656359772628067,
+        "damagePerSecond": 5087.411970310612
+      },
+      "arcane": null,
+      "proxyScore": 32613.507481552177,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Gladiator Vice"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.25,
+        "damagePerSecond": 4444.444444444444
+      },
+      "arcane": null,
+      "proxyScore": 58706.57503410918,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.6343575422707035,
+        "damagePerSecond": 3795.99194093465
+      },
+      "arcane": null,
+      "proxyScore": 56014.679267046056,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.5205354942679215,
+        "damagePerSecond": 3967.410902461606
+      },
+      "arcane": null,
+      "proxyScore": 50000.50517408783,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.5055425698309306,
+        "damagePerSecond": 3991.1515056296894
+      },
+      "arcane": null,
+      "proxyScore": 46871.389501948506,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Condition Overload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.6821196772804496,
+        "damagePerSecond": 3728.394405629042
+      },
+      "arcane": null,
+      "proxyScore": 46610.320611132986,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.9409530846726928,
+        "damagePerSecond": 5152.108043706951
+      },
+      "arcane": null,
+      "proxyScore": 42443.4936711158,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Volcanic Edge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.943977184027111,
+        "damagePerSecond": 3396.7654553357806
+      },
+      "arcane": null,
+      "proxyScore": 41337.62422544899,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.136924582787879,
+        "damagePerSecond": 4679.622332274254
+      },
+      "arcane": null,
+      "proxyScore": 39271.51409228659,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Condition Overload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.125672185580254,
+        "damagePerSecond": 4704.394246599344
+      },
+      "arcane": null,
+      "proxyScore": 38706.89490575256,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Molten Impact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.4069187335485145,
+        "damagePerSecond": 4154.68950430953
+      },
+      "arcane": null,
+      "proxyScore": 36990.720157822216,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Condition Overload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2,
+        "damagePerSecond": 5000
+      },
+      "arcane": null,
+      "proxyScore": 36072.5854325116,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.018150447666306,
+        "damagePerSecond": 4955.031975719911
+      },
+      "arcane": null,
+      "proxyScore": 35593.38813989877,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Volcanic Edge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.3257331732767237,
+        "damagePerSecond": 4299.719380925804
+      },
+      "arcane": null,
+      "proxyScore": 35419.39646905859,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Amalgam Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2,
+        "damagePerSecond": 5000
+      },
+      "arcane": null,
+      "proxyScore": 35376.58293631546,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Melee Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1968335291055565,
+        "damagePerSecond": 4552.006270621476
+      },
+      "arcane": null,
+      "proxyScore": 35214.86298350602,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Melee Elementalist"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

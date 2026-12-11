@@ -3888,6 +3888,7 @@ describe("finite expected-value weapon encounters", () => {
             critMultiplier: 10,
             expectedProjectiles: 2,
             expectedDamageMultiplier: 2,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(2),
             statusProcWeightsByType: { cold: 1, puncture: 1 },
             statusRollsPerAttack: 2,
             attackIntervalSeconds: 0.1,
@@ -3898,6 +3899,32 @@ describe("finite expected-value weapon encounters", () => {
         // rolls produce Cold2 / Cold1+Puncture1 / Puncture2 (0.25 / 0.5 / 0.25).
         // Each projectile in attack two therefore has an expected 5.99625x hit.
         expect(result.directDamageByPool.health).toBeCloseTo(2_299.25, 10);
+    });
+
+    it("keeps fractional projectile presence attached to joint Cold/Puncture histories", () => {
+        const projectileCount = 1.5;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 10,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            trackFractionalProjectilePresence: true,
+            statusProcWeightsByType: { cold: 1, puncture: 1 },
+            statusRollsPerAttack: projectileCount,
+            attackIntervalSeconds: 0.1,
+            maxAttacks: 2,
+        });
+
+        // Each attack has one guaranteed projectile and a 50% chance of the
+        // second. Status-roll count follows that same per-attack presence.
+        expect(result.directDamageByPool.health).toBeCloseTo(1_705.96875, 10);
     });
 
     it("tracks Cold freeze and residual-stack critical bonuses in bounded histories", () => {

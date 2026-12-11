@@ -1170,6 +1170,19 @@ export function simulateExpectedWeaponEncounter(
         exactViralProjectileCount,
         input.projectileCountOutcomes,
     );
+    const canonicalProjectileCountOutcomes = getDiscreteProjectileCountOutcomes(exactViralProjectileCount);
+    const exactJointProjectileCountDistributionSupported =
+        exactViralProjectileOutcomes !== null &&
+        exactViralProjectileCount > 0 &&
+        exactViralProjectileCount <= 12 &&
+        Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
+        exactViralProjectileOutcomes.length === canonicalProjectileCountOutcomes.length &&
+        canonicalProjectileCountOutcomes.every((canonicalOutcome) =>
+            exactViralProjectileOutcomes.some((outcome) =>
+                outcome.count === canonicalOutcome.count &&
+                Math.abs(outcome.probability - canonicalOutcome.probability) <= 1e-9,
+            ),
+        );
     const hasConfiguredDotDamage = [
         input.dotDamagePerAttackByType,
         input.dotDamagePerApplicationByType,
@@ -1205,11 +1218,7 @@ export function simulateExpectedWeaponEncounter(
         input.statusProcWeightsByType !== undefined &&
         input.statusRollsPerAttack !== undefined &&
         finiteNonNegative(input.statusRollsPerAttack) > 0 &&
-        Number.isInteger(exactViralProjectileCount) &&
-        exactViralProjectileCount > 0 &&
-        exactViralProjectileCount <= 12 &&
-        Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
-        input.projectileCountOutcomes === undefined &&
+        exactJointProjectileCountDistributionSupported &&
         (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9) &&
         (finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) <= 1e-9 ||
             exactViralStackHistoryEnabled) &&

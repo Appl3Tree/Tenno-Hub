@@ -1,3 +1,28 @@
+## D80-CANONICAL-PROJECTILE-JOINT-STATUS-20261211
+
+The normal optimizer passes an explicit projectile-count outcome distribution for every attack. That meant the prior joint-history gate—which accepted an omitted distribution—did not activate for its ordinary fixed integer multishot inputs. The gate now accepts only the canonical distribution for the expected count: a single fixed outcome for integer multishot or the floor/ceiling pair for fractional multishot. Custom distributions remain on the existing fallback. The exact branch retains the 1–12 projectile cap, up to six status types, four same-type applications per event, and existing state/transition budgets.
+
+The fractional oracle uses 1.5 expected projectiles over two attacks, equally weighted Cold/Puncture status rolls, and a 50% critical chance with a 10x critical multiplier. Each attack has one guaranteed projectile and a 50% chance of a second, with status rolls conditioned on the same presence branch. Expected direct damage is **1,705.96875**. The fixed two-projectile oracle now passes an explicit canonical distribution matching the optimizer and remains **2,299.25**.
+
+Full-catalog Expected TTK scans used Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic, eight slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. No exact legal one-mod neighbor improved the optimizer build:
+
+| Weapon | Expected TTK | Exact legal one-mod neighbors | Best neighbor |
+| --- | ---: | ---: | ---: |
+| Braton Prime | 0.508674s | 223 | 0.508674s |
+| Laetum | 0.413673s | 343 | 0.413673s |
+| Gram Prime | 1.827071s | 346 | 1.827071s |
+
+Independent seeds **20261218**, **20261219**, and **20261220** sampled 64 capacity-legal two-mod replacements for Braton Prime, Laetum, and Gram Prime. There were **zero improvements across 192 legal samples**. The best sampled TTKs were **0.627512s**, **0.496894s**, and **2.276772s**. Full-pool reports are `scripts/fixtures/tennohubFractionalMultishotJointStatusHistory{Braton,Laetum,Gram}FullPool20261211.json`; pair reports are `scripts/fixtures/tennohubFractionalMultishotJointStatusHistory{BratonPair20261218,LaetumPair20261219,GramPair20261220}.json`.
+
+`targetDamage.test.ts` passes **184/184**; test-project TypeScript, focused ESLint, diff check, and the **999-module** production build pass. The same encounter suite passes **184/184** in the local port-80 checkout. IAB completed an Expected TTK optimizer smoke check on Braton Prime, and the temporary build was reset to empty. The broader `buildOptimizer.test.ts` run remains incomplete and is not reported as passing. These are bounded same-model build-choice checks, not global optimality or native Underframe superiority/parity evidence. The exact history retains its current status/source exclusions and bounded fallback; the broader status/defense/tick/kill timeline remains outside this change.
+
+Reproduce a Braton Prime one-mod scan and 64-pair sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3 > scripts/fixtures/tennohubFractionalMultishotJointStatusHistoryBratonFullPool20261211.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --shields=0 --overguard=0 --armor=3000 --seed=20261218 --samples=64 --swap-size=2 --output=scripts/fixtures/tennohubFractionalMultishotJointStatusHistoryBratonPair20261218.json
+```
+
 ## D79-FIXED-MULTIPROJECTILE-JOINT-STATUS-20261211
 
 The bounded joint status-history branch now accepts fixed integer projectile counts from **1 through 12** when expected direct-damage multiplier equals the projectile count and no custom projectile-count distribution is supplied. This extends exact Cold/Puncture critical histories and their shared Viral, Corrosive/Heat armor, and supported DoT branches beyond single-projectile attacks. Fractional/custom counts and unsupported external, forced, or expected status sources keep the existing fallback. The branch still caps the joint vector at six status types, four applications per type per event, and the existing encounter-state and transition budgets.

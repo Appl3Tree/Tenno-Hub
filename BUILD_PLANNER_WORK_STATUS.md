@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (canonical projectile outcomes in joint histories)
+
+- **Shared encounter math:** The bounded joint status-history branch now accepts only the canonical projectile-count distribution for the expected multishot value: one fixed count for integer multishot or its floor/ceiling distribution for fractional multishot. This matters because the optimizer supplies projectile outcomes explicitly; the earlier fixed-count gate therefore left the joint history out of the normal optimizer path. Unsupported custom distributions still use the fallback. The exact path retains the existing 1–12 projectile, six status-type, four same-type procs per event, state, and transition bounds.
+- **Exact oracle:** A 1.5-projectile, two-attack case ties the extra projectile's presence to its status rolls, with equally weighted Cold/Puncture procs and critical rolls. It asserts **1,705.96875** expected direct damage. The fixed two-projectile oracle now also supplies the same explicit canonical distribution used by the optimizer and remains **2,299.25**.
+- **Cross-class optimizer audit:** Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic; full eligible catalog; eight slots, Catalyst, MR30, up to three Forma, no Arcane or Exilus search. Full-catalog one-mod scans found no improving neighbor for Braton Prime (**0.508674s**, 223 legal neighbors), Laetum (**0.413673s**, 343), or Gram Prime (**1.827071s**, 346). Seeds **20261218–20261220** sampled 64 capacity-legal two-mod swaps per profile (**192 total**) and found no improvements; best sampled TTKs were **0.627512s**, **0.496894s**, and **2.276772s**.
+- **Validation:** `targetDamage.test.ts` passes **184/184**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The same focused encounter suite passes **184/184** in the local port-80 checkout. IAB completed an Expected TTK optimizer smoke check on Braton Prime, and the temporary build was reset to empty. The broader `buildOptimizer.test.ts` run remains incomplete and is not counted as passing.
+- **Limits:** These bounded same-model checks do not establish global optimality or native Underframe parity/superiority. The exact history retains its current status/source exclusions and bounded fallbacks; broad status/defense/tick/kill histories remain out of scope for this change.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (fixed multi-projectile status histories)
 
 - **Shared encounter math:** The joint status-history path now accepts fixed integer projectile counts from 1 through 12 when the direct-damage multiplier matches that count. It retains exact Cold, Puncture, Corrosive/Heat armor, Viral, and supported DoT histories within the existing state, transition, six-status-type, and four-procs-per-type limits. Fractional or custom projectile-count distributions and unsupported status sources continue to fall back.
