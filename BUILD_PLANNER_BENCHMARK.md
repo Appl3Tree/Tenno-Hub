@@ -1,3 +1,28 @@
+## D79-FIXED-MULTIPROJECTILE-JOINT-STATUS-20261211
+
+The bounded joint status-history branch now accepts fixed integer projectile counts from **1 through 12** when expected direct-damage multiplier equals the projectile count and no custom projectile-count distribution is supplied. This extends exact Cold/Puncture critical histories and their shared Viral, Corrosive/Heat armor, and supported DoT branches beyond single-projectile attacks. Fractional/custom counts and unsupported external, forced, or expected status sources keep the existing fallback. The branch still caps the joint vector at six status types, four applications per type per event, and the existing encounter-state and transition budgets.
+
+The exact oracle uses two projectiles per attack, two status rolls split evenly between Cold and Puncture, 50% base critical chance, and a 10x base critical multiplier. The first attack deals **1,100** expected direct damage. Its Cold2 / Cold1+Puncture1 / Puncture2 branches change each projectile's next-attack hit expectation; the second attack contributes **1,199.25**, for **2,299.25** total.
+
+The full-catalog optimizer audit used Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic, eight slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. Exact legal one-mod neighborhoods found no improvement:
+
+| Weapon | Expected TTK | Exact legal one-mod neighbors | Best neighbor |
+| --- | ---: | ---: | ---: |
+| Braton Prime | 0.508674s | 223 | 0.508674s |
+| Laetum | 0.413673s | 343 | 0.413673s |
+| Gram Prime | 1.827071s | 346 | 1.827071s |
+
+Seeds **20261215–20261217** sampled **64** exact legal two-mod replacements per weapon, with **zero improvements across 192 legal builds**. Best sampled TTKs were **0.863869s**, **0.503921s**, and **2.041779s**, respectively. Full-catalog reports are `scripts/fixtures/tennohubFixedMultishotStatusHistoryBratonFullPool20261211.json`, `tennohubFixedMultishotStatusHistoryLaetumFullPool20261211.json`, and `tennohubFixedMultishotStatusHistoryGramFullPool20261211.json`. Pair reports are `tennohubFixedMultishotStatusHistoryBratonPair20261215.json`, `tennohubFixedMultishotStatusHistoryLaetumPair20261216.json`, and `tennohubFixedMultishotStatusHistoryGramPair20261217.json` in `scripts/fixtures/`.
+
+`targetDamage.test.ts` passes **183/183**; test-project TypeScript, focused ESLint, `git diff --check`, and the 999-module production build pass. These are bounded same-model optimizer checks, not global-optimality or Underframe-superiority evidence.
+
+Reproduce a full-pool scan and a matching pair sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --shields=0 --overguard=0 --armor=3000 --seed=20261215 --samples=64 --swap-size=2 --output=scripts/fixtures/tennohubFixedMultishotStatusHistoryBratonPair20261215.json
+```
+
 ## D78-JOINT-COLD-PUNCTURE-CRITICAL-HISTORY-20261211
 
 The bounded finite-encounter branch now stores Cold and Puncture stack expiries together with the existing supported Viral, Corrosive/Heat armor, and simple DoT proc histories. Before each direct attack, each encounter branch rebuilds its hit critical outcomes from its active Cold critical-damage stacks and Puncture critical-chance stacks. The histories preserve the correlation created when status rolls compete for the same proc slots.

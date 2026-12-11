@@ -3876,6 +3876,30 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(1_149.625, 10);
     });
 
+    it("branches Cold and Puncture histories across fixed multi-projectile attacks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 10,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { cold: 1, puncture: 1 },
+            statusRollsPerAttack: 2,
+            attackIntervalSeconds: 0.1,
+            maxAttacks: 2,
+        });
+
+        // Attack one has two independently rolled critical hits. Its two status
+        // rolls produce Cold2 / Cold1+Puncture1 / Puncture2 (0.25 / 0.5 / 0.25).
+        // Each projectile in attack two therefore has an expected 5.99625x hit.
+        expect(result.directDamageByPool.health).toBeCloseTo(2_299.25, 10);
+    });
+
     it("tracks Cold freeze and residual-stack critical bonuses in bounded histories", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

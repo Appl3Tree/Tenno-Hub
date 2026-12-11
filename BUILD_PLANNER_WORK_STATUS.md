@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (fixed multi-projectile status histories)
+
+- **Shared encounter math:** The joint status-history path now accepts fixed integer projectile counts from 1 through 12 when the direct-damage multiplier matches that count. It retains exact Cold, Puncture, Corrosive/Heat armor, Viral, and supported DoT histories within the existing state, transition, six-status-type, and four-procs-per-type limits. Fractional or custom projectile-count distributions and unsupported status sources continue to fall back.
+- **Exact oracle:** A two-projectile, two-attack case with equally weighted Cold/Puncture rolls, 50% critical chance, and 10x base critical multiplier asserts **2,299.25** total direct damage. The second attack uses the exact branch outcomes from both procs rather than separate mean Cold/Puncture bonuses.
+- **Cross-class optimizer audit:** Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic; full eligible catalog; eight slots, Catalyst, MR30, up to three Forma, no Arcane or Exilus search. Full-catalog one-mod scans found no improving neighbor for Braton Prime (**0.508674s**, 223 legal neighbors), Laetum (**0.413673s**, 343), or Gram Prime (**1.827071s**, 346). Seeds **20261215–20261217** found no improvement in **64** capacity-legal two-mod swaps per profile (**192 total**); all sampled builds stayed within three Forma.
+- **Validation:** `targetDamage.test.ts` passes **183/183**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The broader `buildOptimizer.test.ts` run remains incomplete; an earlier attempt was interrupted after about 17 minutes without a report and is not counted as passing.
+- **Limits:** These bounded same-model checks do not establish global optimality or native Underframe parity/superiority. Fractional multishot, Magnetic sequencing, and the broader status/defense/tick/kill timeline remain outside this exact path.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (joint Cold/Puncture critical histories)
 
 - **Shared encounter math:** The bounded single-projectile history now retains timed Cold and Puncture stacks on the same encounter branch as supported Viral, Corrosive/Heat armor, and simple DoT proc counts. Later direct hits rebuild critical outcomes per branch from that branch's active Cold critical-damage bonus and Puncture critical-chance bonus. Cold freeze begins at ten active stacks, blocks Cold procs while active, and restores three residual stacks with the existing fresh-duration assumption. Cold is capped at four while Overguard remains; Puncture respects its configured/ruleset stack cap and ten-second expiry.

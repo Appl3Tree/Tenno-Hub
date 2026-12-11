@@ -1205,8 +1205,10 @@ export function simulateExpectedWeaponEncounter(
         input.statusProcWeightsByType !== undefined &&
         input.statusRollsPerAttack !== undefined &&
         finiteNonNegative(input.statusRollsPerAttack) > 0 &&
-        Math.abs(exactViralProjectileCount - 1) <= 1e-9 &&
-        Math.abs(exactViralDamageMultiplier - 1) <= 1e-9 &&
+        Number.isInteger(exactViralProjectileCount) &&
+        exactViralProjectileCount > 0 &&
+        exactViralProjectileCount <= 12 &&
+        Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
         input.projectileCountOutcomes === undefined &&
         (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9) &&
         (finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) <= 1e-9 ||
