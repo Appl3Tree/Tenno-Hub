@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (probability-weighted Cold critical bonus)
+
+- **Shared encounter math:** Cold critical damage now uses both expected active stacks and the probability that at least one stack is active, while preserving the 45% ordinary-stack cap. This removes the first-stack bonus overstatement that occurs when multiple expected Cold applications can be absent in some histories.
+- **Exact oracle:** with 1.5 expected Cold stacks, `P(any) = 1 - e^-1.5`; the expected bonus is `0.05 * P(any) + 0.05 * 1.5 = 0.11384349199`. A two-hit synthetic critical-only case asserts the resulting 411.3843492 total damage. The Overguard cap and ten-stack freeze regressions were updated to use this probability-weighted rule.
+- **Cross-class optimizer audit:** Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic, full status set, eight slots, Catalyst, MR30, three Forma, no Arcane or Exilus optimization. Exact full-catalog one-mod scans found no improving neighbor for Braton Prime (**0.508674s**, 223 neighbors), Laetum (**0.413673s**, 343), or Gram Prime (**1.827071s**, 346). Seed **20261211** found no improvement in **64** legal two-mod swaps per profile (192 total); best sampled TTKs were **0.622415s**, **0.527126s**, and **1.988238s**. Six reports are saved as `scripts/fixtures/tennohubColdCritPresence{Braton,Laetum,Gram}{FullPoolAudit,PairSample}20261211.json`.
+- **Validation:** `targetDamage.test.ts` passes **177/177**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun; the unrelated `worldStateCache.test.ts` forced-refresh/late-response failure remains open from the previous checkpoint.
+- **Limits:** this improves the expected bonus below the ten-stack freeze threshold. The freeze threshold itself still uses the current mean-field Cold stack count; these bounded same-model search checks do not establish global optimality, native Underframe parity, or broad superiority.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (joint Viral and armor-status histories)
 
 - **Shared encounter math:** simple single-projectile attacks now retain Viral stack expiries jointly with discrete Corrosive stack expiries and Heat armor-strip timing. A later direct hit uses Viral amplification and armor mitigation from the same retained status branch, avoiding independent-average combinations.

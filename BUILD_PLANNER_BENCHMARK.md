@@ -1,3 +1,33 @@
+## D77-EXPECTED-COLD-CRITICAL-STACK-PRESENCE-20261211
+
+Cold critical damage uses the active-stack probability already retained by the shared expected-status queue. Below the ten-stack freeze threshold, the expected bonus is `min(0.45, 0.05 * P(any Cold stack) + 0.05 * E[Cold stacks])`, matching the first-stack `+10%`, each additional stack's `+5%`, and the 45% ordinary-stack cap. Using only the mean stack count overstated the bonus when the first-stack term was present in only some encounter histories. The existing ten-stack freeze branch remains mean-field: freeze begins when the expected stack count reaches ten.
+
+The closed-form oracle uses 1.5 expected Cold applications, for which `P(any) = 1 - e^-1.5 = 0.7768698399`. The expected Cold critical-damage bonus is **0.113843492**. With two 100-damage hits, guaranteed critical chance, and a 2× base critical multiplier, the first hit deals 200 and the second deals **211.384349**, totaling **411.384349**. Additional regressions update the Overguard four-stack cap and ten-stack freeze expectations for the probability-weighted pre-freeze bonus.
+
+Current-source full-catalog Expected TTK one-mod scans used Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic, the full status set, eight slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. No improving legal neighbor was found:
+
+| Weapon | Optimizer TTK | Exact legal neighbors | Best neighbor |
+| --- | ---: | ---: | ---: |
+| Braton Prime | 0.508674s | 223 | 0.508674s |
+| Laetum | 0.413673s | 343 | 0.413673s |
+| Gram Prime | 1.827071s | 346 | 1.827071s |
+
+Seed **20261211** sampled **64** legal two-mod replacements per profile (192 total), with no improvements. The best sampled TTKs were **0.622415s**, **0.527126s**, and **1.988238s**. All samples were capacity-legal within three Forma. The full exact reports are `scripts/fixtures/tennohubColdCritPresence{Braton,Laetum,Gram}FullPoolAudit20261211.json`; the pair reports are `scripts/fixtures/tennohubColdCritPresence{Braton,Laetum,Gram}PairSample20261211.json`. Local Node optimizer times are recorded in the fixtures and are not browser Worker measurements. This is bounded same-model search evidence, not exhaustive/global optimality, a native Underframe replay, or a superiority result.
+
+The encounter suite passes **177/177** tests; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun for this focused formula change; the previously observed unrelated World State forced-refresh/late-response test failure remains an open repository issue.
+
+Reproduce the Braton Prime one-mod scan with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --faction=Grineer --state=realistic --health=10000 --armor=3000 --slots=8 --forma=3
+```
+
+Reproduce the Braton Prime two-mod sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --shields=0 --overguard=0 --armor=3000 --seed=20261211 --samples=64 --swap-size=2 --output=scripts/fixtures/tennohubColdCritPresenceBratonPairSample20261211.json
+```
+
 ## D76-JOINT-VIRAL-ARMOR-HISTORY-CROSS-CLASS-HOLDOUT-20261211
 
 `simulateExpectedWeaponEncounter` now keeps ordinary single-projectile Viral, Heat, and Corrosive status outcomes on the same finite encounter branch when the supported history conditions hold. Viral expiries, Corrosive expiries, and Heat armor-strip ramp state update from the same weighted status outcome; later direct hits then use that branch's Viral Health multiplier and remaining armor together. This prevents the scorer from multiplying or capping damage using independently averaged status histories.

@@ -3689,7 +3689,7 @@ export function simulateExpectedWeaponEncounter(
         const corrosiveStrip = expectedLinearStackBonus("corrosive", 0.26, 0.06);
         const coldCritBonus = coldStacks >= 10
             ? 1
-            : scaleStatusStacks(Math.min(coldStacks, 9), 0.1, 0.05, 0.45);
+            : Math.min(0.45, expectedLinearStackBonus("cold", 0.1, 0.05));
         const punctureCritBonus = Math.min(0.25, punctureStacks * 0.05);
         const heatArmorStrip = getHeatArmorStripAtTime(time, heatArmorStripState.current, durationMultiplier);
         const weaponStatusTypeCount = STATUS_DAMAGE_TYPES.reduce((count, type) => {

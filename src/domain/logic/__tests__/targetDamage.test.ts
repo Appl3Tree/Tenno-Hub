@@ -3730,7 +3730,12 @@ describe("finite expected-value weapon encounters", () => {
         });
 
         expect(result.attacks).toBe(2);
-        expect(result.directDamageByPool.overguard).toBeCloseTo(312.5, 10);
+        const probabilityOfAnyColdStack = 1 - Math.exp(-10);
+        const coldCriticalDamageBonus = 0.2 + 0.05 * probabilityOfAnyColdStack;
+        expect(result.directDamageByPool.overguard).toBeCloseTo(
+            150 + 100 * (1 + 0.5 * (1 + coldCriticalDamageBonus)),
+            10,
+        );
     });
 
     it("keeps Blast's ten-stack detonation threshold on an Overguarded target", () => {
@@ -3793,9 +3798,10 @@ describe("finite expected-value weapon encounters", () => {
             expectedStatusApplicationsPerAttackByType: { cold: 2 },
         });
 
-        // 10%/+5% crit bonuses lead to 9 Cold stacks, freezing adds the full
-        // +1.0x critical multiplier for three seconds, and three stacks remain.
-        expect(result.directDamageByPool.health).toBeCloseTo(21.7, 10);
+        // Probability-weighted first-stack bonuses apply before the ten-stack
+        // freeze; the full +1.0x bonus applies during the freeze, then three
+        // residual stacks remain afterward.
+        expect(result.directDamageByPool.health).toBeCloseTo(21.692176743153503, 10);
         expect(result.statusApplicationsByType.cold).toBe(14);
     });
 
@@ -3818,6 +3824,51 @@ describe("finite expected-value weapon encounters", () => {
 
         expect(result.attacks).toBe(5);
         expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 10);
+    });
+
+    it("weights Cold critical damage by the probability that a stack is active", () => {
+        const expectedColdStacks = 1.5;
+        const probabilityOfAnyColdStack = 1 - Math.exp(-expectedColdStacks);
+        const expectedColdCriticalDamageBonus =
+            0.05 * probabilityOfAnyColdStack + 0.05 * expectedColdStacks;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 1,
+            critMultiplier: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            expectedStatusApplicationsPerAttackByType: { cold: expectedColdStacks },
+        });
+
+        expect(result.directDamageByPool.health).toBeCloseTo(
+            200 + 100 * (2 + expectedColdCriticalDamageBonus),
+            10,
+        );
+    });
+
+    it("keeps the ordinary Cold critical bonus capped at 45% before freeze", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            expectedStatusApplicationsPerAttackByType: { cold: 9 },
+        });
+
+        expect(result.directDamageByPool.health).toBeCloseTo(150 + 100 * 1.725, 10);
     });
 
     it("retains Heat presence and ramp timing across attacks for armor strip", () => {
