@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (bounded multi-roll same-volley status presence)
+
+- **Shared encounter math:** Same-volley status branching now handles multiple ordinary rolls per projectile. It branches the exact Impact/Radiation/Void type-presence mask after each projectile, including a fractional final roll; later projectiles use the statuses that actually landed earlier in the same attack. Repeated rolls of one type merge because the shared direct-damage bonus is based on distinct active types.
+- **Bounds and fallback:** This path supports at most six fired projectiles and six status rolls per projectile, canonical integer or floor/ceiling fractional projectile counts, Health-only pool histories, and the existing transition budget. It still requires a direct per-status bonus, neutral eligible proc types, and no DoT, Tau, external/forced/expected/unique status source, Shield/Overguard pool, or unsupported attack sequence. Other inputs retain the existing path.
+- **Exact oracle:** Two projectiles with three total status rolls (1.5 per projectile), equally weighted Impact/Radiation, 100 damage per projectile, +80% per active type, and 350 Health score **0.75s** Expected TTK and **350** Health damage. One quarter of first-projectile outcomes apply both types, so the second hit deals 260 and kills during the first volley; the other branches finish on the next volley.
+- **Validation:** `targetDamage.test.ts` passes **195/195**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The build retains the existing large-chunk warning.
+- **Remaining limit:** This remains a bounded neutral-status/Health-only transition. Status branches are not yet joined to Shields, Overguard, Magnetic break events, or DoT histories.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (bounded same-volley per-status damage branches)
 
 - **Shared encounter math:** Supported multishot attacks now branch critical outcomes, neutral status-type outcomes, and per-pellet direct damage together. A Radiation/Impact/Void proc from an earlier pellet can change later Galvanized-style direct per-status damage, and the exact status mask carries into later attacks. Condition Overload remains on the pre-attack snapshot for the whole volley.

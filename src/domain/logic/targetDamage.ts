@@ -2688,7 +2688,7 @@ export function simulateExpectedWeaponEncounter(
                 maximumProjectiles > 6 ||
                 finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 1e-9 ||
                 statusRolls <= 0 ||
-                statusRolls / projectileCount > 1 + 1e-9 ||
+                statusRolls / projectileCount > 6 + 1e-9 ||
                 expectedTauStackCount() > 1e-9 ||
                 statusWeights === undefined ||
                 !hitDamageMultiplierOutcomes ||
@@ -2725,13 +2725,10 @@ export function simulateExpectedWeaponEncounter(
                 type,
                 finiteNonNegative(statusWeights[type] ?? 0) / totalEligibleWeight,
             ])) as Partial<Record<StatusDamageType, number>>;
-            const perProjectileStatusOutcomes = weightedStatusProcCountVectorDistribution(
-                1,
+            const perProjectileStatusOutcomes = weightedStatusTypePresenceDistributionPerProjectile(
                 statusRolls / projectileCount,
                 typeProbabilities,
                 types,
-                1,
-                types.length + 1,
             );
             if (!perProjectileStatusOutcomes) return false;
 
@@ -2876,11 +2873,7 @@ export function simulateExpectedWeaponEncounter(
                             for (const statusOutcome of perProjectileStatusOutcomes) {
                                 if (statusOutcome.probability <= 0) continue;
                                 let nextStatusMask = branch.statusMask;
-                                for (const type of types) {
-                                    if ((statusOutcome.counts[type] ?? 0) > 0) {
-                                        nextStatusMask |= typeBits.get(type) ?? 0;
-                                    }
-                                }
+                                nextStatusMask |= statusOutcome.statusMask;
                                 addBranch(merged, {
                                     health: nextHealth,
                                     statusMask: nextStatusMask,
@@ -6730,6 +6723,77 @@ function weightedStatusProcCountVectorDistribution(
                 Partial<Record<StatusDamageType, number>>,
             probability: outcome.probability / totalProbability,
         }));
+}
+
+interface StatusTypePresenceOutcome {
+    statusMask: number;
+    probability: number;
+}
+
+/** Exact bounded status-type presence outcomes for the status rolls on one projectile. */
+function weightedStatusTypePresenceDistributionPerProjectile(
+    statusRollCountRaw: number,
+    typeProbabilitiesByType: Partial<Record<StatusDamageType, number>>,
+    types: readonly StatusDamageType[],
+): StatusTypePresenceOutcome[] | null {
+    const uniqueTypes = [...new Set(types)];
+    const statusRollCount = finiteNonNegative(statusRollCountRaw);
+    if (
+        uniqueTypes.length === 0 ||
+        uniqueTypes.length > MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT ||
+        statusRollCount <= 0 ||
+        statusRollCount > 6 + 1e-9
+    ) return null;
+
+    const probabilities = uniqueTypes.map((type) => clampProbability(typeProbabilitiesByType[type] ?? 0));
+    const selectedMass = probabilities.reduce((sum, probability) => sum + probability, 0);
+    if (selectedMass <= 0 || selectedMass > 1 + 1e-9) return null;
+
+    const typeBits = new Map(uniqueTypes.map((type, index) => [type, 1 << index]));
+    const applyStatusRoll = (
+        outcomes: Map<number, number>,
+        rollProbability: number,
+    ): Map<number, number> | null => {
+        const selectedProbabilities = probabilities.map((probability) => probability * rollProbability);
+        const selectedRollMass = selectedProbabilities.reduce((sum, probability) => sum + probability, 0);
+        if (selectedRollMass > 1 + 1e-9) return null;
+
+        const next = new Map<number, number>();
+        const add = (mask: number, probability: number) => {
+            if (probability <= 0) return;
+            next.set(mask, (next.get(mask) ?? 0) + probability);
+        };
+        const noProcProbability = Math.max(0, 1 - selectedRollMass);
+        for (const [mask, probability] of outcomes) {
+            add(mask, probability * noProcProbability);
+            for (let typeIndex = 0; typeIndex < uniqueTypes.length; typeIndex++) {
+                const selectedProbability = selectedProbabilities[typeIndex] ?? 0;
+                if (selectedProbability <= 0) continue;
+                add(mask | (typeBits.get(uniqueTypes[typeIndex]!) ?? 0), probability * selectedProbability);
+            }
+        }
+        return next.size <= 2 ** uniqueTypes.length ? next : null;
+    };
+
+    const wholeRolls = Math.floor(statusRollCount);
+    const fractionalRoll = statusRollCount - wholeRolls;
+    let outcomes = new Map<number, number>([[0, 1]]);
+    for (let rollIndex = 0; rollIndex < wholeRolls; rollIndex++) {
+        const next = applyStatusRoll(outcomes, 1);
+        if (!next) return null;
+        outcomes = next;
+    }
+    if (fractionalRoll > 1e-12) {
+        const next = applyStatusRoll(outcomes, fractionalRoll);
+        if (!next) return null;
+        outcomes = next;
+    }
+
+    const totalProbability = [...outcomes.values()].reduce((sum, probability) => sum + probability, 0);
+    if (totalProbability <= 0) return null;
+    return [...outcomes.entries()]
+        .sort(([leftMask], [rightMask]) => leftMask - rightMask)
+        .map(([statusMask, probability]) => ({ statusMask, probability: probability / totalProbability }));
 }
 
 /**

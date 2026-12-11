@@ -4239,6 +4239,33 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(250, 10);
     });
 
+    it("branches multiple status rolls per projectile by distinct status presence", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 350,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { impact: 1, radiation: 1 },
+            statusRollsPerAttack: 3,
+            directDamagePerStatusBonus: 0.8,
+        });
+
+        // Each projectile gets one guaranteed roll and a 50% second roll.
+        // The first projectile has a 25% chance to apply both distinct types,
+        // letting the second hit deal 260 and kill; other branches kill next volley.
+        expect(result.timeToKillSeconds).toBeCloseTo(0.75, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(350, 10);
+    });
+
     it("keeps critical and same-volley neutral-proc outcomes on one branch", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

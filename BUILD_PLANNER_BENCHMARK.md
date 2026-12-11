@@ -1,3 +1,13 @@
+## D85-BOUNDED-MULTI-ROLL-SAME-VOLLEY-STATUS-PRESENCE-20261211
+
+D84 added exact per-projectile status branches for Galvanized-style direct damage, but its count-vector helper was bounded to at most one ordinary status roll per pellet. That left attacks above 100% status chance per projectile on the prior mean-field path.
+
+The same-volley path now builds a bounded per-projectile type-presence distribution across whole and fractional ordinary status rolls. Duplicate rolls of an already-present type merge into the same mask; a new distinct Impact, Radiation, or Void status adds its bit before the next projectile. Exact histories still persist to later attacks. The scorer supports up to six fired projectiles and six status rolls per projectile, subject to the existing state and transition limits; unsupported profiles keep the fallback.
+
+The closed-form oracle uses two projectiles, three total status rolls (1.5 each), equally weighted Impact/Radiation, 100 damage per projectile, +80% direct damage per active status type, and 350 Health. The first projectile applies both types in **25%** of outcomes, so the second hit deals 260 and kills during the first volley; the remaining outcomes kill on the next volley. Expected TTK is **0.75s**, with **350** total direct Health damage. `targetDamage.test.ts` passes **195/195** tests.
+
+This extends the existing bounded single-target scorer; it does not change search heuristics. No new Underframe comparison or full-catalog optimizer sweep was run for this distribution change. The prior Braton audit remains bounded same-model evidence and is not a global-optimality or Underframe-superiority claim.
+
 ## D84-BOUNDED-SAME-VOLLEY-PER-STATUS-BRANCHES-20261211
 
 The existing multishot status-count path used an expected per-projectile presence value for Galvanized-style direct damage. That preserves mean damage in uncapped cases but loses the link between an earlier pellet’s status roll, the later pellet’s damage, and target death. A two-pellet closed-form control exposed the difference: base 100 damage per pellet, 50% Radiation chance per pellet, +80% direct damage per active status type, and 250 Health produced **1.0s** Expected TTK on the former mean-field path; exact sequential histories give **0.5s**. In the proc-first half, the second pellet deals 180 and kills; the other half leaves 50 Health for the next attack.
