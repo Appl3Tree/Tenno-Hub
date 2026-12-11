@@ -4157,6 +4157,87 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(firstHit + secondHit, 10);
     });
 
+    it("uses the pre-attack Condition Overload snapshot for a multishot volley", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 4,
+            maxDurationSeconds: 4,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { cold: 1, radiation: 1 },
+            statusRollsPerAttack: 2,
+            conditionOverloadDamagePerStatusBonus: 0.8,
+        });
+
+        // The first volley deals 200 damage and adds one or two status types
+        // with equal probability. On later volleys, both pellets use the
+        // pre-attack count: 360 damage with one type or 520 with two. Enumerating
+        // the status and pool branches gives an expected kill time of 2.125s.
+        expect(result.timeToKillSeconds).toBeCloseTo(2.125, 10);
+    });
+
+    it("keeps fractional multishot status bonuses coupled to projectile-count branches", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 400,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 3,
+            maxDurationSeconds: 3,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: [
+                { count: 1, probability: 0.5 },
+                { count: 2, probability: 0.5 },
+            ],
+            statusProcWeightsByType: { radiation: 1 },
+            statusRollsPerAttack: 1.5,
+            conditionOverloadDamagePerStatusBonus: 0.8,
+            directDamagePerStatusBonus: 0.8,
+        });
+
+        // The canonical one/two-projectile branch controls both the direct
+        // damage and within-volley status bonus. Later attacks use the active
+        // Radiation bonus; exact branch kill times average to 1.25s.
+        expect(result.timeToKillSeconds).toBeCloseTo(1.25, 10);
+    });
+
+    it("branches prior status types for multishot Galvanized damage", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 730,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 3,
+            maxDurationSeconds: 3,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { cold: 1, radiation: 1 },
+            statusRollsPerAttack: 2,
+            directDamagePerStatusBonus: 0.8,
+        });
+
+        // The first volley averages 320 damage and leaves one or two status
+        // types with equal probability. The next volley deals 400 from the
+        // one-type branch and 520 from the two-type branch, so only half the
+        // histories die at 1s; the rest die at 2s.
+        expect(result.timeToKillSeconds).toBeCloseTo(1.5, 10);
+    });
+
     it("expires exact per-status bonus histories between attack windows", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

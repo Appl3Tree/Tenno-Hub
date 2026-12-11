@@ -1,0 +1,112 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 10000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261222,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Accelerated Isotope",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 0.41367332874704116,
+  "optimizerDps": 24173.663867304655,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 36483.7,
+  "rawProposalUniverse": 52948,
+  "rawProposalsExamined": 120,
+  "rawProposalCoveragePercent": 0.227,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 53.333,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 0.5517241379310341,
+  "bestSampledDps": 18125.000000000004,
+  "bestSampledRemovedMods": [
+    "Jolt",
+    "Galvanized Diffusion"
+  ],
+  "bestSampledAddedMods": [
+    "Barrel Diffusion",
+    "Pummel"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Anemic Agility",
+        "rank": 5
+      },
+      {
+        "name": "Accelerated Isotope",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Pummel",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

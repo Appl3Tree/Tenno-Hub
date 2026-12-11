@@ -1,3 +1,32 @@
+## D82-MULTISHOT-STATUS-COUNT-BONUS-HISTORY-20261211
+
+For supported multishot encounter attacks, Condition Overload and direct per-status damage bonuses now read the exact active status types on each pre-attack pool/status branch. For projectile `j`, the direct-damage multiplier is rebuilt from that branch's starting status types plus the existing expected number of non-Tau status types applied by earlier projectiles in the same volley. Condition Overload remains fixed to the pre-attack snapshot for the full volley. Canonical integer and floor/ceiling fractional projectile counts are supported up to 12.
+
+Direct damage keeps the current model's within-volley sequential-pellet rule and marginal expected status-presence calculation. Status outcomes from the current volley update the exact history for later attacks, but the volley’s status-roll sequence is not jointly branched with its direct damage and pool transitions. External, forced, expected, and unique status sources; Tau/Magnetic streams; intrinsic per-status bonuses; target status vulnerability; auto-spool; attached attacks; and unsupported projectile distributions stay on the prior fallback. Multishot direct bonuses also require raw damage channels for branch-specific requantization. Existing transition/state caps may collapse an over-budget history to mean-field.
+
+Exact encounter oracles pass: multishot Condition Overload with two status types scores **2.125s** Expected TTK; canonical 1/2-projectile fractional multishot with Condition Overload and a direct bonus scores **1.25s**; prior status history with multishot Galvanized damage scores **1.5s**. Existing single-volley Galvanized checks remain **460** and **500** damage. The full `targetDamage.test.ts` suite passes **189/189**; test-project TypeScript, focused ESLint, diff check, and the **999-module** production build pass.
+
+Cross-class full-catalog audits used Grineer / Realistic / 8 slots / up to 3 Forma, with no Arcane/Exilus search. At 10,000 Health and 3,000 Armor:
+
+| Weapon | Expected TTK | Legal one-mod moves | Optimizer time |
+| --- | ---: | ---: | ---: |
+| Braton Prime | 0.508674s | 223 | 40.4s |
+| Laetum | 0.413673s | 343 | 36.6s |
+
+Neither scan found an improving legal one-mod neighbor. Same-seed **64**-build legal pair samples found no improvement for either weapon; the best sampled Expected TTKs were **0.801670s** for Braton Prime and **0.551724s** for Laetum. At 2,000,000 Health / 3,000 Armor, a durable Braton Prime scan scored **30.0s** and found no improving one-mod neighbor across **227** moves. Its one-run local Node optimizer time was **167.0s**, which is a material latency risk for long, status-rich searches and is not a browser Worker measurement.
+
+Reports: `scripts/fixtures/tennohubMultishotStatusCountBratonFullPoolAudit20261211.json`, `tennohubMultishotStatusCountLaetumFullPoolAudit20261211.json`, `tennohubMultishotStatusCountBratonDurableFullPoolAudit20261211.json`, `tennohubMultishotStatusCountBratonPair20261221.json`, and `tennohubMultishotStatusCountLaetumPair20261222.json`.
+
+Reproduce the durable Braton one-mod audit and the same-seed pair checks with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=2000000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --shields=0 --overguard=0 --armor=3000 --seed=20261221 --samples=64 --swap-size=2 --output=scripts/fixtures/tennohubMultishotStatusCountBratonPair20261221.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon=Laetum --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --shields=0 --overguard=0 --armor=3000 --seed=20261222 --samples=64 --swap-size=2 --output=scripts/fixtures/tennohubMultishotStatusCountLaetumPair20261222.json
+```
+
+No native Underframe replay was performed. These are bounded same-model optimizer checks, not proof of global optimality or superiority.
+
 ## D81-BOUNDED-STATUS-COUNT-DAMAGE-HISTORY-20261211
 
 For supported single-projectile finite encounters, Condition Overload and direct per-status damage bonuses now use the exact active status types carried by each encounter branch. Before a direct hit, the equivalent multiplier is `(damageBracket + CO bonus × active status-type count + direct bonus × active non-Tau status-type count) / damageBracket`. The scorer requantizes raw Damage 3.0 channels with that branch's multiplier. The current hit's proc outcome is added afterward, so it can affect only later hits. Cold/freeze, Puncture, Corrosive, Heat, and Viral reuse their existing exact histories; only other supported types occupy the new expiry map.

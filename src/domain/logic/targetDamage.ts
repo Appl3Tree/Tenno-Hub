@@ -155,6 +155,9 @@ export interface DirectTargetDamageInput {
         meanDamageMultiplier: number;
         conditionOverloadDamagePerStatusBonus: number;
         directDamagePerStatusBonus: number;
+        expectedProjectiles: number;
+        expectedDamageMultiplier: number;
+        projectileStatusPresenceByType: readonly Partial<Record<StatusDamageType, number>>[];
     };
     /** Chance to upgrade a landed Primary crit by one tier. */
     critTierEnhancementChance?: number;
@@ -1205,15 +1208,19 @@ export function simulateExpectedWeaponEncounter(
         (!Number.isFinite(input.statusStackCaps?.[type]) ||
             finiteNonNegative(input.statusStackCaps?.[type] ?? 0) > 0),
     );
-    // Keep exact per-status bonuses to single-projectile histories where one
-    // attack cannot gain a new status bonus from its own earlier pellets.
+    const statusCountDamageBonusHistorySupportsDirectDamage =
+        finiteNonNegative(input.directDamagePerStatusBonus ?? 0) <= 1e-9 ||
+        exactViralProjectileCount <= 1 + 1e-9 ||
+        (input.rawDamageByType !== undefined && Number.isFinite(input.baseDamageTotal));
+    // Apply each attack's per-status bonus from its pre-attack status snapshot.
+    // Direct per-status bonuses also retain the existing sequential expected
+    // pellet contribution within a volley.
     const exactStatusCountDamageBonusHistoryEnabled = hasPerStatusDamageBonus &&
         input.statusProcWeightsByType !== undefined &&
         finiteNonNegative(input.statusRollsPerAttack ?? 0) > 0 &&
         hasCountableStatusProcType &&
         exactJointProjectileCountDistributionSupported &&
-        Math.abs(exactViralProjectileCount - 1) <= 1e-9 &&
-        Math.abs(exactViralDamageMultiplier - 1) <= 1e-9 &&
+        statusCountDamageBonusHistorySupportsDirectDamage &&
         finiteNonNegative(input.intrinsicDamagePerStatusBonus ?? 0) <= 1e-9 &&
         externalStatusTypes.length === 0 &&
         finiteNonNegative(input.externalConditionOverloadStatusTypeCount ?? 0) <= 1e-9 &&
@@ -2166,22 +2173,95 @@ export function simulateExpectedWeaponEncounter(
                     finiteNonNegative(history.conditionOverloadDamagePerStatusBonus) * activeStatusTypes.length +
                     finiteNonNegative(history.directDamagePerStatusBonus) * directStatusTypeCount
                 ) / damageBracket;
-                const multiplierRatio = exactMultiplier /
-                    Math.max(1e-9, finiteNonNegative(history.meanDamageMultiplier));
-                const damageByType = stateInput.rawDamageByType !== undefined &&
-                        Number.isFinite(stateInput.baseDamageTotal)
-                    ? Object.fromEntries(DAMAGE_TYPES.map((type) => [
+                let damageByType: Partial<Record<DamageType, number>>;
+                const projectilePresence = history.projectileStatusPresenceByType;
+                const projectileCount = finiteNonNegative(history.expectedProjectiles);
+                const expectedDamageMultiplier = finiteNonNegative(history.expectedDamageMultiplier);
+                if (
+                    stateInput.rawDamageByType !== undefined &&
+                    Number.isFinite(stateInput.baseDamageTotal) &&
+                    projectileCount > 1 + 1e-9 &&
+                    projectilePresence.length > 0 &&
+                    expectedDamageMultiplier > 0
+                ) {
+                    const wholeProjectiles = Math.floor(projectileCount);
+                    const fractionalProjectile = projectileCount - wholeProjectiles;
+                    const damageWeightPerProjectile = expectedDamageMultiplier / projectileCount;
+                    const activeStatusTypeSet = new Set(activeStatusTypes);
+                    const noPresenceBeforeProjectile = new Map<StatusDamageType, number>(
+                        STATUS_DAMAGE_TYPES.filter((type) => type !== "tau").map((type) => [
+                            type,
+                            activeStatusTypeSet.has(type) ? 0 : 1,
+                        ]),
+                    );
+                    const weightedDamageByType = Object.fromEntries(
+                        DAMAGE_TYPES.map((type) => [type, 0]),
+                    ) as Record<DamageType, number>;
+
+                    for (let projectileIndex = 0; projectileIndex <= wholeProjectiles; projectileIndex++) {
+                        const projectileProbability = projectileIndex < wholeProjectiles
+                            ? 1
+                            : fractionalProjectile;
+                        if (projectileProbability <= 0) continue;
+
+                        let additionalDirectStatusTypes = 0;
+                        for (const type of STATUS_DAMAGE_TYPES) {
+                            if (type === "tau" || activeStatusTypeSet.has(type)) continue;
+                            additionalDirectStatusTypes += 1 -
+                                (noPresenceBeforeProjectile.get(type) ?? 1);
+                        }
+                        const projectileDirectStatusTypeCount = Math.min(
+                            16,
+                            directStatusTypeCount + additionalDirectStatusTypes,
+                        );
+                        const projectileMultiplier = 1 + (
+                            finiteNonNegative(history.conditionOverloadDamagePerStatusBonus) * activeStatusTypes.length +
+                            finiteNonNegative(history.directDamagePerStatusBonus) * projectileDirectStatusTypeCount
+                        ) / damageBracket;
+                        const quantizationBase = finiteNonNegative(stateInput.baseDamageTotal ?? 0) *
+                            damageBracket * projectileMultiplier;
+                        for (const type of DAMAGE_TYPES) {
+                            weightedDamageByType[type] += quantizeDamageContribution(
+                                finiteSigned(stateInput.rawDamageByType?.[type] ?? 0) *
+                                    finiteNonNegative(history.timedDamageBracketMultiplier) * projectileMultiplier,
+                                quantizationBase,
+                            ) * projectileProbability * damageWeightPerProjectile;
+                        }
+                        for (const type of STATUS_DAMAGE_TYPES) {
+                            if (type === "tau") continue;
+                            const previousNoPresence = noPresenceBeforeProjectile.get(type) ?? 1;
+                            const perProjectilePresence = finiteNonNegative(
+                                projectilePresence[projectileIndex]?.[type] ?? 0,
+                            );
+                            noPresenceBeforeProjectile.set(
+                                type,
+                                previousNoPresence * (1 - projectileProbability * perProjectilePresence),
+                            );
+                        }
+                    }
+
+                    damageByType = Object.fromEntries(DAMAGE_TYPES.map((type) => [
+                        type,
+                        weightedDamageByType[type] / expectedDamageMultiplier,
+                    ])) as Partial<Record<DamageType, number>>;
+                } else if (stateInput.rawDamageByType !== undefined &&
+                        Number.isFinite(stateInput.baseDamageTotal)) {
+                    damageByType = Object.fromEntries(DAMAGE_TYPES.map((type) => [
                         type,
                         quantizeDamageContribution(
                             finiteSigned(stateInput.rawDamageByType?.[type] ?? 0) *
                                 finiteNonNegative(history.timedDamageBracketMultiplier) * exactMultiplier,
                             finiteNonNegative(stateInput.baseDamageTotal ?? 0) * damageBracket * exactMultiplier,
                         ),
-                    ])) as Partial<Record<DamageType, number>>
-                    : Object.fromEntries(DAMAGE_TYPES.map((type) => [
+                    ])) as Partial<Record<DamageType, number>>;
+                } else {
+                    const multiplierRatio = exactMultiplier /
+                        Math.max(1e-9, finiteNonNegative(history.meanDamageMultiplier));
+                    damageByType = Object.fromEntries(DAMAGE_TYPES.map((type) => [
                         type,
                         finiteNonNegative(stateInput.damageByType[type] ?? 0) * multiplierRatio,
                     ])) as Partial<Record<DamageType, number>>;
+                }
                 stateInput = { ...stateInput, damageByType };
             }
             if (!exactViralStackHistoryEnabled || state.viralStackExpiries === undefined) return stateInput;
@@ -4849,6 +4929,13 @@ export function simulateExpectedWeaponEncounter(
                             input.conditionOverloadDamagePerStatusBonus ?? 0,
                         ),
                         directDamagePerStatusBonus: finiteNonNegative(input.directDamagePerStatusBonus ?? 0),
+                        expectedProjectiles: attackExpectedProjectiles,
+                        expectedDamageMultiplier: attackExpectedDamageMultiplier,
+                        projectileStatusPresenceByType:
+                            finiteNonNegative(input.directDamagePerStatusBonus ?? 0) > 1e-9 &&
+                                attackExpectedProjectiles > 1 + 1e-9
+                                ? statusPresenceByProjectile(attackExpectedProjectiles)
+                                : [],
                     },
                 } : {}),
                 health: remainingPools.health,

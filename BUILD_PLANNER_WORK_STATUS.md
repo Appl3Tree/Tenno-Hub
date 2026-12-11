@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (multishot status-count damage history)
+
+- **Shared encounter math:** Supported multishot encounters now apply Condition Overload and direct per-status damage bonuses from each branch's exact pre-attack status types. Direct per-status bonuses retain the existing sequential expected-pellet contribution within a volley; status outcomes from that volley update later attacks. Canonical integer/fractional projectile counts up to 12 are supported when the branch bounds remain satisfied.
+- **Bounds and fallback:** This path requires ordinary static status rolls, a supported projectile-count distribution, no external/forced/expected/unique status sources, and raw damage channels for multishot direct bonuses. Target status vulnerabilities, Tau/Magnetic streams, intrinsic per-status effects, attached sequences, auto-spool, and other unsupported events retain the prior fallback. Status rolls and pool/critical damage inside one multishot volley are not yet jointly branched.
+- **Exact oracles:** Integer multishot Condition Overload gives **2.125s** Expected TTK; canonical 1/2-projectile fractional multishot with status bonuses gives **1.25s**; prior Radiation/Cold branch history with a Galvanized bonus gives **1.5s**. Existing within-volley Galvanized oracles remain **460** and **500** damage.
+- **Cross-class optimizer audits:** Full-catalog 10,000-Health Grineer scans found no improving legal one-mod neighbor for Braton Prime (**0.508674s**, 223 moves) or Laetum (**0.413673s**, 343). Same-seed 64-build pair samples found no improvement for either. A durable Braton Prime profile at 2,000,000 Health / 3,000 Armor scored **30.0s** with no improving neighbor across **227** legal moves; the one-run local Node optimizer time was **167.0s**.
+- **Validation:** `targetDamage.test.ts` passes **189/189**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The production build retains the existing large-chunk warnings.
+- **Limits:** These are bounded same-model checks, not global optimality or Underframe parity/superiority evidence. Long-encounter optimizer latency remains a concern; this Node audit is not browser Worker timing. Full status-roll/critical/pool histories within a multishot volley remain mean-field.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (bounded status-count damage history)
 
 - **Shared encounter math:** Supported single-projectile finite encounters now keep exact active status-type expiries when Condition Overload or a direct per-status damage bonus is present. Before each direct hit, the scorer recalculates that additive base-damage bonus from the status types active on the same pool/critical branch. Procs from the current hit affect later attacks. Cold, Puncture, Corrosive, Heat, and Viral reuse their already exact histories; other supported status types use the new expiry map.
