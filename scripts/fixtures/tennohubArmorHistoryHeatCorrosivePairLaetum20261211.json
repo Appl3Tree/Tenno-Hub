@@ -1,0 +1,127 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 10000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "magnetic",
+      "viral",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261211,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Target Cracker",
+      "rank": 10
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Creeping Bullseye",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 0.5327874159839938,
+  "optimizerDps": 18769.212072194325,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 19395.1,
+  "rawProposalUniverse": 52948,
+  "rawProposalsExamined": 185,
+  "rawProposalCoveragePercent": 0.349,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 34.595,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 0.5817653734277265,
+  "bestSampledDps": 17189.06015509415,
+  "bestSampledRemovedMods": [
+    "Jolt",
+    "Lethal Torrent"
+  ],
+  "bestSampledAddedMods": [
+    "Galvanized Shot",
+    "Scorch"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

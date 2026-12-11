@@ -12,6 +12,7 @@ import {
     type TargetProfileOverride,
 } from "../src/domain/logic/buildOptimizer";
 import type { ConditionalState } from "../src/domain/logic/damageCalc";
+import { STATUS_DAMAGE_TYPES, type StatusDamageType } from "../src/domain/logic/damageRuleset";
 
 type Fixture = { category: string; weapon: string; attack: string; selection: "fixed" | "seeded" };
 type ScoredBuild = { timeToKillSeconds: number | null; damagePerSecond: number };
@@ -246,12 +247,23 @@ function runFixture(): void {
     const swapSize = integerOption("swap-size", 2, 4);
     if (swapSize < 1) throw new Error("--swap-size must be 1, 2, 3, or 4");
     if (sampleCount < 1) throw new Error("--samples must be at least 1");
+    const statusImmuneTypes = option("immune", "")
+        .split(",")
+        .map((type) => type.trim().toLowerCase())
+        .filter((type): type is StatusDamageType => {
+            if (!type) return false;
+            if (!STATUS_DAMAGE_TYPES.includes(type as StatusDamageType)) {
+                throw new Error(`Unsupported status immunity: ${type}`);
+            }
+            return true;
+        });
     const target: TargetProfileOverride = {
         description: `Seeded full-pool legal ${swapSize}-mod replacement sample: ${faction}, ${numberOption("health", 100000)} Health / ${numberOption("shields", 0)} Shields / ${numberOption("overguard", 0)} Overguard / ${numberOption("armor", 3000)} Armor`,
         health: numberOption("health", 100000),
         shields: numberOption("shields", 0),
         overguard: numberOption("overguard", 0),
         armor: numberOption("armor", 3000),
+        ...(statusImmuneTypes.length > 0 ? { statusImmuneTypes } : {}),
     };
     const slotCount = 8;
     const formaLimit = 3;

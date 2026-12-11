@@ -4,6 +4,7 @@ import { getArcanesForWeapon } from "../src/domain/catalog/arcaneCatalog";
 import { getArcaneEffectAtRank } from "../src/domain/logic/arcaneEffects";
 import { getUnmodeledScoringEffectLines } from "../src/domain/catalog/modEffectUtils";
 import { countPolarityChanges, fitsWithinCapacity } from "../src/domain/logic/capacityCalc";
+import { STATUS_DAMAGE_TYPES, type StatusDamageType } from "../src/domain/logic/damageRuleset";
 import {
     assignModsToSlots,
     debugScoreBuild,
@@ -55,12 +56,23 @@ const stateMode = option("state", "initial") as ConditionalState["mode"];
 if (!["initial", "fullyStacked", "realistic", "custom"].includes(stateMode)) {
     throw new Error(`Unsupported --state value: ${stateMode}`);
 }
+const statusImmuneTypes = option("immune", "")
+    .split(",")
+    .map((type) => type.trim().toLowerCase())
+    .filter((type): type is StatusDamageType => {
+        if (!type) return false;
+        if (!STATUS_DAMAGE_TYPES.includes(type as StatusDamageType)) {
+            throw new Error(`Unsupported status immunity: ${type}`);
+        }
+        return true;
+    });
 const target: TargetProfileOverride = {
     description: "Full-catalog exact one-mod neighborhood audit",
     health: numericOption("health", 100000),
     shields: numericOption("shields", 0),
     overguard: numericOption("overguard", 0),
     armor: numericOption("armor", 3000),
+    ...(statusImmuneTypes.length > 0 ? { statusImmuneTypes } : {}),
 };
 const slotCount = Math.max(1, Math.min(8, Math.floor(numericOption("slots", 8))));
 const formaLimit = Math.max(0, Math.min(slotCount, Math.floor(numericOption("forma", 3))));
@@ -311,6 +323,7 @@ console.log(JSON.stringify({
     attack: attack?.name ?? "weapon default",
     faction,
     target,
+    statusImmuneTypes: target.statusImmuneTypes,
     state: stateMode,
     slotCount,
     formaLimit,
