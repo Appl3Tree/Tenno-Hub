@@ -1,3 +1,9 @@
+## D61-SAME-TRIGGER-PROJECTILE-SEQUENCE-EVIDENCE-20261211
+
+An additional source review found the community wfsim project's in-game M62 measurement. Its Laetum volley resolves each projectile's direct hit and explosion in order, with later instances reading status changes from earlier instances. The reported unmitigated-body sequence is **200 / 1,200 / 450 / 1,500** across 0 / 1 / 2 / 3 Viral stacks. The project records this as an in-game measurement dated 2026-08-27; it is useful empirical evidence, but it is neither an official source nor a direct measurement from Tenno-Hub's own test setup. See the [measurement index](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md) and [mechanics write-up](https://github.com/magenie33/wfsim/blob/main/docs/MECHANICS.md#the-order-inside-one-trigger-pull).
+
+This narrows the earlier same-trigger timing uncertainty: a projectile volley can settle in sequence, and a later instance can read a status created earlier in that volley. The measured target has no defense pools, however, so M62 does not establish how same-trigger instances cross Overguard, Shields, and Health, whether the shield-breaking hit spills, or how the 0.1-second enemy Shield Gate affects later instances. Those pool rules stay outside scoring until a pool-specific measurement or direct source settles them. No calculator code, optimizer output, or validation result changed.
+
 ## D60-CURRENT-SOURCE-EXACT-ONE-MOD-NEIGHBORHOODS-20261211
 
 Ran `scripts/auditExpectedTtkFullPool.ts` on each of the four current-source candidates in D59. Settings were eight standard slots, Catalyst, maximum-rank eligible damage mods, up to three Forma, Realistic conditional state, and no Arcane or Exilus search. Each optimizer build exactly matches the corresponding D59 replay candidate and is capacity-legal. The script exhaustively scores legal one-mod additions, removals, and replacements from the eligible full catalog.

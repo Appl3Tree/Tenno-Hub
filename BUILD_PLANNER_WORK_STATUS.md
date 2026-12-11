@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (same-trigger projectile sequence evidence)
+
+- **New empirical evidence:** the community wfsim project records an in-game Laetum volley measurement in which each projectile's direct hit and explosion resolve before the next projectile, and each instance reads the target's newly applied Viral state. The reported unmitigated-body values are **200 / 1,200 / 450 / 1,500** at 0 / 1 / 2 / 3 Viral stacks. This is a third-party empirical measurement, not official documentation: [wfsim measurement index](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md) and [mechanics write-up](https://github.com/magenie33/wfsim/blob/main/docs/MECHANICS.md#the-order-inside-one-trigger-pull).
+- **What it resolves:** same-trigger projectile instances can observe status changes caused by earlier instances. This supports the existing shared per-projectile sequencing assumptions for effects such as Tau and status-count bonuses, and gives a concrete oracle for any future Viral-within-volley work.
+- **What remains open:** the measurement uses an unmitigated target and does not isolate Overguard/Shields depletion, shield-break spill, or the timing/width of enemy Shield Gate against later instances. The Wiki's separate multishot and Shield Gate descriptions do not settle those pool transitions. Tenno-Hub therefore retains aggregate direct-pool resolution and post-attack pool eligibility for this boundary until a pool-specific measurement or sufficiently direct source is available. No scoring code or optimizer result changed in this audit.
+- **Scope:** shared encounter math only; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (current-source exact one-mod neighborhood audits)
 
 - **Optimizer quality:** ran full-catalog exact legal one-mod addition/removal/replacement scans for the same four current-source candidates in the D59 cross-class replay. Each audited build matches that replay and remains legal within three Forma. No improving neighbor was found across **1,240 legal builds**.
@@ -19,10 +26,10 @@ Last updated: 2026-12-11
 - **Still open:** broader optimizer neighborhood audits, objective-matched native Underframe comparisons, practical browser Worker latency, and a clean full repository suite. Detailed weapon-specific mechanics remain paused.
 - Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261211.json`.
 
-## PRIOR CHECKPOINT — 2026-12-10 (same-trigger projectile/pool timing audit)
+## PRIOR CHECKPOINT — 2026-12-10 (same-trigger projectile/pool timing audit; partially superseded)
 
-- **Shared-model decision:** no sequential per-projectile defense-pool transition was added. The Warframe Wiki describes multishot projectiles as firing simultaneously, with each projectile producing a damage instance and per-projectile status chance. Its enemy Shield Gate notes a 0.1-second gate and 5% Health damage, but neither source specifies how same-trigger damage instances are ordered against changing Overguard/Shields/Health or when status eligibility is sampled within that trigger.
-- **Why this remains out of scoring:** imposing a projectile order could move later projectile damage and status eligibility across pool boundaries and apply an assumed Shield Gate window. That can change finite TTK and optimizer rankings. The bounded model therefore keeps aggregate direct-pool resolution and uses the documented post-attack pool class for its per-projectile status sequence until the engine ordering is verified. Sources: [Multishot](https://wiki.warframe.com/w/Multishot), [Damage Types](https://wiki.warframe.com/w/Damage_Types), and [Shield Gating](https://wiki.warframe.com/w/Shield_Gating).
+- **Updated evidence:** later community measurement M62 establishes ordered same-trigger instance resolution and target-state rereads for its Laetum/Viral setup. It does not measure the Overguard/Shield/Health transitions or Shield Gate edge at issue here. This checkpoint's blanket uncertainty about projectile ordering is superseded; the pool-specific uncertainty remains.
+- **Why pool transitions remain out of scoring:** imposing a pool order would decide how later damage spills across Overguard/Shields/Health and how a same-trigger Shield Gate affects later hits. Those details are not isolated by M62 and can change finite TTK and optimizer rankings. Sources: [Multishot](https://wiki.warframe.com/w/Multishot), [Damage Types](https://wiki.warframe.com/w/Damage_Types), [Shield Gating](https://wiki.warframe.com/w/Shield_Gating), and the [M62 measurement notes](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md).
 - **Scope:** this was a source audit only; scoring code and test results did not change. D57's exact bounded Tau/DoT sequence remains in effect, with its existing fallback boundaries. Detailed weapon-specific mechanics remain paused.
 
 ## PRIOR CHECKPOINT — 2026-12-10 (bounded Tau projectile status histories)
