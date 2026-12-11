@@ -1,0 +1,112 @@
+{
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261215,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 60,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Stormbringer",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 3.9,
+  "optimizerDps": 769230.7692307695,
+  "optimizerFormaUsed": 2,
+  "optimizerElapsedMs": 43575.2,
+  "rawProposalUniverse": 49560,
+  "rawProposalsExamined": 434,
+  "rawProposalCoveragePercent": 0.876,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "sampledLegalPairs": 256,
+  "legalAcceptanceRatePercent": 58.986,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 4.421052631578946,
+  "bestSampledDps": 678571.4285714285,
+  "bestSampledRemovedMods": [
+    "High Voltage",
+    "Vital Sense"
+  ],
+  "bestSampledAddedMods": [
+    "Hammer Shot",
+    "Vile Acceleration"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Stormbringer",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Hammer Shot",
+        "rank": 3
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

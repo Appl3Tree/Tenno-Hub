@@ -1,0 +1,112 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 2700 Armor",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 2700
+  },
+  "conditionalState": "realistic",
+  "seed": 20261214,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Condition Overload",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 26.99999999999999,
+  "optimizerDps": 74074.07407407413,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 94871.3,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 431,
+  "rawProposalCoveragePercent": 0.931,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "sampledLegalPairs": 256,
+  "legalAcceptanceRatePercent": 59.397,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 33.99997406510359,
+  "bestSampledDps": 58823.57428186193,
+  "bestSampledRemovedMods": [
+    "Galvanized Elementalist",
+    "Galvanized Steel"
+  ],
+  "bestSampledAddedMods": [
+    "Molten Impact",
+    "Organ Shatter"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Molten Impact",
+        "rank": 5
+      },
+      {
+        "name": "Condition Overload",
+        "rank": 5
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

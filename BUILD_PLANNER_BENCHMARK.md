@@ -1,3 +1,25 @@
+## D62-CURRENT-SOURCE-CROSS-CLASS-EXPECTED-TTK-PAIR-SAMPLES-20261212
+
+Sampled 256 legal two-mod replacements around each D59/D60 current-source candidate. Each run reran the full-catalog Expected TTK optimizer first; a separate comparison against the D60 fixtures confirms all four optimizer mod/rank sets match the audited baselines exactly. Every sample contains 256 capacity-legal, Forma-legal builds, and all optimizer builds are legal within the three-Forma limit.
+
+| Profile / target | Optimizer TTK | Best sampled pair TTK | Legal pairs | Improvements | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Grineer, 100k Health, 3,000 Armor | 1.8029s | 2.1034s | 256 | 0 | 52.93s |
+| Braton Prime / Grineer, 2M Health, 3,000 Armor | 30.0000s | 36.0000s | 256 | 0 | 255.92s |
+| Gram Prime / Grineer, 2M Health, 2,700 Armor | 27.0000s | 34.0000s | 256 | 0 | 94.87s |
+| Acceltra Prime / Rocket Explosion / Corpus, 2M Health, 500k Shields, 500k Overguard, 300 Armor | 3.9000s | 4.4211s | 256 | 0 | 43.58s |
+
+The four optimizer calls totaled **447.30s** local Node time. This excludes the pair scoring, is an uncontrolled measurement, and is not browser Worker latency. The sampler examined 2,314 raw proposals to obtain 1,024 legal pairs. These results strengthen bounded local stability across a pistol, rifle, heavy melee, and explosive primary; they do not rule out unsampled coordinated moves, establish global optimality, or demonstrate native Underframe parity/superiority.
+
+Settings: eight standard slots, Catalyst, MR30, maximum-rank eligible mods, up to three Forma, Realistic state, no Arcane or Exilus optimization. Each move replaces exactly two installed mods with two distinct eligible full-catalog mods and reassigns slots.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubLexPrimeCurrentSourceExpectedTtkPairSample20261212.json`
+- `scripts/fixtures/tennohubBratonPrimeCurrentSourceExpectedTtkPairSample20261212.json`
+- `scripts/fixtures/tennohubGramPrimeCurrentSourceExpectedTtkPairSample20261212.json`
+- `scripts/fixtures/tennohubAcceltraPrimeCurrentSourceExpectedTtkPairSample20261212.json`
+
 ## D61-SAME-TRIGGER-PROJECTILE-SEQUENCE-EVIDENCE-20261211
 
 An additional source review found the community wfsim project's in-game M62 measurement. Its Laetum volley resolves each projectile's direct hit and explosion in order, with later instances reading status changes from earlier instances. The reported unmitigated-body sequence is **200 / 1,200 / 450 / 1,500** across 0 / 1 / 2 / 3 Viral stacks. The project records this as an in-game measurement dated 2026-08-27; it is useful empirical evidence, but it is neither an official source nor a direct measurement from Tenno-Hub's own test setup. See the [measurement index](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md) and [mechanics write-up](https://github.com/magenie33/wfsim/blob/main/docs/MECHANICS.md#the-order-inside-one-trigger-pull).

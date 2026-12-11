@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (current-source cross-class two-mod samples)
+
+- **Optimizer quality:** sampled 256 legal two-mod replacements around each D59/D60 current-source Expected TTK candidate. All four full-pool optimizer reruns reproduced the exact saved build and baseline score. No improvement was found in **1,024 legal pairs**.
+- **Results:** Lex Prime **1.8029s** (best sample 2.1034s); Braton Prime **30.0000s** (best 36.0000s); Gram Prime **27.0000s** (best 34.0000s); Acceltra Prime / Rocket Explosion **3.9000s** (best 4.4211s). The four optimizer calls totaled **447.30s** local Node time; this excludes sampled-build scoring and is not browser Worker latency.
+- **Scope:** eight standard slots, Catalyst, MR30, maximum-rank incoming mods, up to three Forma, Realistic, no Arcane or Exilus search. These are seeded two-out/two-in samples, not exhaustive pairs or global-optimality evidence. They do not establish native Underframe parity or broad superiority.
+- **Fixtures:** `scripts/fixtures/tennohubLexPrimeCurrentSourceExpectedTtkPairSample20261212.json`, `scripts/fixtures/tennohubBratonPrimeCurrentSourceExpectedTtkPairSample20261212.json`, `scripts/fixtures/tennohubGramPrimeCurrentSourceExpectedTtkPairSample20261212.json`, and `scripts/fixtures/tennohubAcceltraPrimeCurrentSourceExpectedTtkPairSample20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (same-trigger projectile sequence evidence)
 
 - **New empirical evidence:** the community wfsim project records an in-game Laetum volley measurement in which each projectile's direct hit and explosion resolve before the next projectile, and each instance reads the target's newly applied Viral state. The reported unmitigated-body values are **200 / 1,200 / 450 / 1,500** at 0 / 1 / 2 / 3 Viral stacks. This is a third-party empirical measurement, not official documentation: [wfsim measurement index](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md) and [mechanics write-up](https://github.com/magenie33/wfsim/blob/main/docs/MECHANICS.md#the-order-inside-one-trigger-pull).
