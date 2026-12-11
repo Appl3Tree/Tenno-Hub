@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (bounded Heat and Corrosive armor histories)
+
+- **Shared encounter math:** for supported single-projectile attacks with static ordinary status rolls, each retained encounter history now carries its own Corrosive stack expiries and Heat ramp/recovery state. Direct hits use the armor strip in that history, preserving the correlation between proc outcomes and later armor mitigation. Expired status state is pruned before histories merge.
+- **Boundaries:** this applies to direct-hit armor only. Heat proc history is not joined to Heat DoT ticks. Multi-projectile, forced/overridden/external status, Viral, Cold, Puncture, Magnetic, status-dependent direct-damage bonuses, and unsupported or over-budget distributions use the existing mean-field fallback.
+- **Validation:** `targetDamage.test.ts` passes **173/173**; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass.
+- **Cross-class optimizer check:** with 3 slots, no Forma, and a restricted elemental-mod pool on Grineer / 10,000 Health / 3,000 Armor / Realistic, using a Puncture-immunity control so the bounded armor path is eligible, Braton Prime selects **Malignant Force / High Voltage / Hellfire** at **10.9986s**; Lex Prime selects **Pistol Pestilence / Jolt / Primed Heated Charge** at **11.9177s**; Gram Prime selects **Virulent Scourge / Voltaic Strike / Molten Impact** at **13.6649s**. Same-scorer one-mod replacement/removal scans checked **9 / 18 / 15** capacity-legal neighbors and found no improvement. This is a small optimizer regression check, not a broad quality or Underframe comparison.
+- **Boundary:** the full repository suite and native Underframe replay were not run; the in-app browser remains unavailable. Weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (lazy DoT seed-array growth)
 
 - **Shared encounter state:** encounter histories now allocate the first 21 DoT seed multipliers up front and grow the final three only when an eighth volley needs them. If histories collapse, the scorer retains enough slots for every active or newly activated cohort; omitted inactive seeds continue to mean the neutral 1× multiplier.

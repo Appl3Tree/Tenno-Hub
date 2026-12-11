@@ -7,6 +7,7 @@ import {
     simulateDirectAttackSequence,
     simulateExpectedWeaponEncounter,
 } from "../targetDamage";
+import { enemyArmorDamageMultiplier } from "../damageRuleset";
 import type {
     WeaponAttackLingeringDamageRule,
     WeaponAutoSpoolCadenceRule,
@@ -3819,9 +3820,8 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 10);
     });
 
-    it("uses Heat presence probability rather than fractional expected applications for shared armor strip", () => {
+    it("retains Heat presence and ramp timing across attacks for armor strip", () => {
         const perAttackPresence = 0.25;
-        const expectedPresenceAfterTwoAttacks = 1 - Math.pow(1 - perAttackPresence, 2);
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
             health: 10_000,
@@ -3838,10 +3838,65 @@ describe("finite expected-value weapon encounters", () => {
             maxAttacks: 3,
             maxDurationSeconds: 1,
         });
-        const expectedSecondHit = 100 * (1 - 0.9 * Math.sqrt(1 - 0.15 * perAttackPresence));
-        const expectedThirdHit = 100 * (1 - 0.9 * Math.sqrt(1 - 0.3 * expectedPresenceAfterTwoAttacks));
+        const damageAtStrip = (strip: number) => 100 * (1 - 0.9 * Math.sqrt(1 - strip));
+        const expectedSecondHit = (1 - perAttackPresence) * damageAtStrip(0) +
+            perAttackPresence * damageAtStrip(0.15);
+        const expectedThirdHit = 0.5625 * damageAtStrip(0) +
+            0.1875 * damageAtStrip(0.3) +
+            0.1875 * damageAtStrip(0.15) +
+            0.0625 * damageAtStrip(0.3);
 
         expect(result.directDamageByPool.health).toBeCloseTo(10 + expectedSecondHit + expectedThirdHit, 10);
+    });
+
+    it("keeps mutually exclusive Heat and Corrosive histories separate for armor mitigation", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            expectedProjectiles: 1,
+            statusProcWeightsByType: { corrosive: 1, heat: 1 },
+            statusRollsPerAttack: 1,
+        });
+        const expectedFirstHit = 1_000 * enemyArmorDamageMultiplier(3_000);
+        const expectedSecondHit = 1_000 * 0.5 * (
+            enemyArmorDamageMultiplier(3_000 * (1 - 0.26)) +
+            enemyArmorDamageMultiplier(3_000 * (1 - 0.3))
+        );
+
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedFirstHit + expectedSecondHit, 10);
+    });
+
+    it("branches Corrosive armor by its discrete stack count across attacks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 3,
+            maxDurationSeconds: 2,
+            expectedProjectiles: 1,
+            statusProcWeightsByType: { corrosive: 1 },
+            statusRollsPerAttack: 0.5,
+        });
+        const damageAtStacks = (stacks: number) => {
+            const strip = stacks > 0 ? 0.26 + 0.06 * (stacks - 1) : 0;
+            return 1_000 * enemyArmorDamageMultiplier(3_000 * (1 - strip));
+        };
+        const expectedDamage = damageAtStacks(0) +
+            0.5 * damageAtStacks(0) + 0.5 * damageAtStacks(1) +
+            0.25 * damageAtStacks(0) + 0.5 * damageAtStacks(1) + 0.25 * damageAtStacks(2);
+
+        expect(result.attacks).toBe(3);
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 10);
     });
 
     it("stretches Heat armor-strip ramp timing with status duration", () => {
