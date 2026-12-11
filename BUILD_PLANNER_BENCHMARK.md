@@ -6,7 +6,9 @@ The exact synthetic oracle uses eight attacks at 0.1-second intervals, equal Sla
 
 `targetDamage.test.ts` passes **171/171**. `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. A Braton Prime / Normal Attack / Grineer / Realistic Expected TTK benchmark evaluated **460 candidates** in each of two cases, scoring **0.835073s** and taking **44.46s** and **43.50s** in one local Node run per case, with three Forma and Arcane/Exilus optimization disabled. These timings have no paired pre-change control and are not browser Worker measurements.
 
-This is a bounded state-retention extension, not an optimizer-quality or Underframe comparison. It does not alter the existing aggregate fallback after eight attacks or on overflow, and it does not establish global optimality or broad class coverage.
+A four-profile current-source replay after this change reproduced the previously saved candidate builds, candidate counts, and same-model Expected TTK values exactly: Lex Prime **1.9231→1.8029s** (570 candidates), Braton Prime **43→30s** (423), Gram Prime **46.2042→27s** (502), and Acceltra Prime **6.1→3.9s** (843). The Underframe lists and Tenno-Hub candidates were both scored by the same local model; all lists fit within three Forma. The optimizer runs took **502.385s** total in this single local Node run. This is a regression check against [`tennohubUnderframeCrossClassExpectedTtkCurrentSource20261211.json`](scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261211.json), not a native Underframe comparison or superiority claim. The in-app browser inventory was empty, so a native replay was unavailable; no other browser was used.
+
+This is a bounded state-retention extension, and the replay found no D68 build-choice change in the four sampled profiles. It does not alter the existing aggregate fallback after eight attacks or on overflow, and it does not establish native Underframe superiority, global optimality, or broad class coverage.
 
 ## D67-MULTI-PROC-SAME-VOLLEY-VIRAL-HISTORIES-20261211
 
