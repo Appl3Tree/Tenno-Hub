@@ -1,3 +1,13 @@
+## D68-EIGHT-ATTACK-DOT-HISTORY-BOUND-20261211
+
+The shared finite-encounter scorer previously capped retained pool-history states at 4,096 and tracked at most 21 DoT status cohorts. Eight rapid attacks with three possible DoT outcomes per attack produce 6,561 ordered histories, so the prior cap collapsed the final volley to the aggregate path. The bound is now 8,192 states with 24 tracked cohorts, which retains this bounded history exactly.
+
+The exact synthetic oracle uses eight attacks at 0.1-second intervals, equal Slash/Toxin/Electricity status weights, and 100 starting Health. It resolves **634,668 / 6,561** expected DoT damage and **21,432 / 6,561** remaining Health, preserving the full probability distribution through Health capping. The oracle asserts the former attack-eight collapse no longer occurs.
+
+`targetDamage.test.ts` passes **171/171**. `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. A Braton Prime / Normal Attack / Grineer / Realistic Expected TTK benchmark evaluated **460 candidates** in each of two cases, scoring **0.835073s** and taking **44.46s** and **43.50s** in one local Node run per case, with three Forma and Arcane/Exilus optimization disabled. These timings have no paired pre-change control and are not browser Worker measurements.
+
+This is a bounded state-retention extension, not an optimizer-quality or Underframe comparison. It does not alter the existing aggregate fallback after eight attacks or on overflow, and it does not establish global optimality or broad class coverage.
+
 ## D67-MULTI-PROC-SAME-VOLLEY-VIRAL-HISTORIES-20261211
 
 The exact bounded same-volley Viral Health path previously restricted status chance to at most one roll per projectile. That excluded high-Status-Chance cases where an earlier projectile can apply multiple Viral stacks that increase the next projectile's Health damage. The [official Update 27.2 notes](https://www.warframe.com/uk/patch-notes/pc/27-2-0) describe multiple status effects from a damage instance above 100% Status Chance and explain duplicate stacking. The current [Status Chance Wiki page](https://wiki.warframe.com/w/Status_Chance) states that each proc's status type is drawn independently, including repeat procs of the same status.

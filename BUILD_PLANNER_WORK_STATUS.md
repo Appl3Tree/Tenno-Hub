@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (eight-attack DoT history bound)
+
+- **Shared math:** raised the exact encounter-history limits so three competing DoT outcomes can remain distinct across eight rapid attacks: 6,561 ordered histories fit under the 8,192-state cap, with up to 24 active DoT cohorts.
+- **Exact oracle:** with equal Slash, Toxin, and Electricity weights and per-application damage, eight attacks against 100 Health deal exactly **634,668 / 6,561** expected DoT damage and leave **21,432 / 6,561** Health. This catches the former 4,096-state collapse on attack eight.
+- **Validation:** `targetDamage.test.ts` passes **171/171**; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass.
+- **Optimizer timing check:** Braton Prime / Normal Attack / Grineer / Realistic Expected TTK evaluated **460 candidates** in each of two benchmark cases, taking **43.5s** and **44.5s** in local Node and returning **0.8351s** TTK with three Forma. This is a single-run timing sample, not a before/after performance comparison or browser Worker latency measurement.
+- **Boundary:** the extension keeps only bounded histories exact; later attacks or state overflow still use the existing aggregate fallback. The oracle covers three competing DoT types and does not establish cross-class optimizer gains, Underframe superiority, or global optimality. Weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (multiple Viral procs within one projectile)
 
 - **Shared math:** the bounded same-volley Viral Health sequence now branches over the exact per-projectile Viral proc-count distribution instead of assuming at most one status roll per projectile. This covers Status Chance above 100%, fractional extra status rolls, and repeat Viral procs on one damage instance. Each projectile resolves its direct hit first; its Viral proc count affects later projectiles in that volley.

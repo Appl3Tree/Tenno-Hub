@@ -1197,15 +1197,15 @@ export function simulateExpectedWeaponEncounter(
     let primaryKilledAt = killed ? 0 : null;
     let expectedKillTimeWeightedSum = 0;
     let poolStateDistributionExact = true;
-    // Allow seven three-way DoT outcome branches (3^7 = 2,187) to remain exact
+    // Allow eight three-way DoT outcome branches (3^8 = 6,561) to remain exact
     // when direct-hit pool transitions stay within their smaller work budget.
-    const maxEncounterPoolStates = 4_096;
+    const maxEncounterPoolStates = 8_192;
     // Viral plus DoT correlations can multiply state identity across attacks;
     // keep that more expensive joint branch inside a smaller per-event budget.
     const maxViralDotHistoryStates = 512;
     const maxPoolTransitionsPerEvent = 1_024;
     const maxTrackedDotStatusTypesPerEvent = 3;
-    const maxTrackedDotStatusCohorts = 21;
+    const maxTrackedDotStatusCohorts = 24;
     const baselineDotDamageMultiplierByType: Partial<Record<StatusDamageType, number>> = {};
     const baselineHitDamageOutcomes = input.hitDamageMultiplierOutcomes ?? (
         input.critChance !== undefined && input.critMultiplier !== undefined
