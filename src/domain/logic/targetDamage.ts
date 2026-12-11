@@ -1308,7 +1308,7 @@ export function simulateExpectedWeaponEncounter(
     let attackIndex = 0;
     let attacks = 0;
     let now = 0;
-    let killed = allPoolsEmpty(remainingPools);
+    let killed = isEncounterTargetDefeated(initialHealth, remainingPools);
     let primaryKilledAt = killed ? 0 : null;
     let expectedKillTimeWeightedSum = 0;
     let poolStateDistributionExact = true;
@@ -1493,7 +1493,7 @@ export function simulateExpectedWeaponEncounter(
         ])].sort((left, right) => left - right);
         const merged = new Map<string, EncounterPoolState>();
         for (const state of states) {
-            if (state.probability <= 0 || allPoolsEmpty(state.pools)) continue;
+            if (state.probability <= 0 || isEncounterTargetDefeated(initialHealth, state.pools)) continue;
             const key = encounterPoolStateKey(state, activeDotStatusSlotIndexes);
             const existing = merged.get(key);
             if (existing) existing.probability += state.probability;
@@ -2800,7 +2800,7 @@ export function simulateExpectedWeaponEncounter(
                         enemyShieldGateUntil: state.enemyShieldGateUntil,
                         statusMask: 0,
                         probability: 1,
-                        defeated: allPoolsEmpty(state.pools),
+                        defeated: isEncounterTargetDefeated(initialHealth, state.pools),
                     }];
 
                 for (let projectileIndex = 0; projectileIndex < countOutcome.count; projectileIndex++) {
@@ -2891,7 +2891,7 @@ export function simulateExpectedWeaponEncounter(
                                 }
                             }
 
-                            const defeated = allPoolsEmpty(nextPools);
+                            const defeated = isEncounterTargetDefeated(initialHealth, nextPools);
                             if (defeated) {
                                 addBranch(merged, {
                                     pools: nextPools,
@@ -3054,7 +3054,7 @@ export function simulateExpectedWeaponEncounter(
                             nextPools.shields <= Number.EPSILON
                             ? eventTime + ENEMY_SHIELD_GATE_DURATION_SECONDS
                             : state.enemyShieldGateUntil;
-                        if (allPoolsEmpty(nextPools)) {
+                        if (isEncounterTargetDefeated(initialHealth, nextPools)) {
                             expectedKillTimeWeightedSum += probability * eventTime;
                         } else {
                             nextStates.push({
@@ -3157,7 +3157,7 @@ export function simulateExpectedWeaponEncounter(
                 const nextShieldGateUntil = state.pools.shields > 0 && nextPools.shields <= Number.EPSILON
                     ? eventTime + ENEMY_SHIELD_GATE_DURATION_SECONDS
                     : state.enemyShieldGateUntil;
-                if (allPoolsEmpty(nextPools)) {
+                if (isEncounterTargetDefeated(initialHealth, nextPools)) {
                     expectedKillTimeWeightedSum += state.probability * eventTime;
                 } else {
                     nextStates.push({
@@ -3330,7 +3330,7 @@ export function simulateExpectedWeaponEncounter(
                 magneticBreakProcState.magneticBreakProcEventIds[magneticBreakEvent.sourcePool] = null;
                 magneticBreakProcState.magneticBreakProcTimes[magneticBreakEvent.sourcePool] = null;
             }
-            if (allPoolsEmpty(nextPools)) {
+            if (isEncounterTargetDefeated(initialHealth, nextPools)) {
                 expectedKillTimeWeightedSum += state.probability * eventTime;
             } else {
                 let activeDotStatusMask = state.activeDotStatusMask;
@@ -3658,7 +3658,7 @@ export function simulateExpectedWeaponEncounter(
             magneticDefenseDamageBonus: 0,
         };
         for (const targetPools of blastCollateralTargets) {
-            if (allPoolsEmpty(targetPools)) continue;
+            if (isEncounterTargetDefeated(initialHealth, targetPools)) continue;
             const damage = calculateStatusTickToTargetPools(radialInput, targetPools, "blast", radialDamage);
             addPools(blastCollateralDamageByPool, damage);
             subtractPools(targetPools, damage);
@@ -5762,7 +5762,7 @@ export function simulateExpectedWeaponEncounter(
                     magneticDefenseDamageBonus: 0,
                 };
                 for (const targetPools of electricGasCollateralTargets) {
-                    if (allPoolsEmpty(targetPools)) continue;
+                    if (isEncounterTargetDefeated(initialHealth, targetPools)) continue;
                     const collateralDamage = calculateStatusTickToTargetPools(
                         collateralInput,
                         targetPools,
@@ -5779,7 +5779,7 @@ export function simulateExpectedWeaponEncounter(
                     const outerRingTickDamage = tickDamage * outerRingCoverage;
                     if (outerRingTickDamage > 0) {
                         for (const targetPools of gasOuterCollateralTargets) {
-                            if (allPoolsEmpty(targetPools)) continue;
+                            if (isEncounterTargetDefeated(initialHealth, targetPools)) continue;
                             const collateralDamage = calculateStatusTickToTargetPools(
                                 collateralInput,
                                 targetPools,
@@ -6066,7 +6066,7 @@ export function simulateDirectAttackSequence(
                 comboMultiplierAtKill = currentComboMultiplier;
                 comboPoints = getHeavyAttackRetainedComboPoints(comboPoints, combo.heavyAttackEfficiency);
             }
-            if (allPoolsEmpty(remainingPools)) {
+            if (isEncounterTargetDefeated(initialPools.health, remainingPools)) {
                 return {
                     attacksToKill: attacks,
                     timeToKillSeconds: attackTime,

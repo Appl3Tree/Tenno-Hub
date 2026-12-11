@@ -83,6 +83,33 @@ function makeToridCloudProfile(projectiles = 1): AttachedAttackTickProfile {
 }
 
 describe("target damage progress across defense pools", () => {
+    for (const bypassType of ["toxin", "true"] as const) {
+        it(`ends finite scoring when ${bypassType} damage empties Health behind intact Shields`, () => {
+            const input = {
+                damageByType: { [bypassType]: 100 },
+                health: 50,
+                shields: 500,
+                overguard: 0,
+                armor: 0,
+                faction: "",
+                attackIntervalSeconds: 1,
+            };
+            const encounter = simulateExpectedWeaponEncounter({
+                ...input,
+                maxAttacks: 2,
+                maxDurationSeconds: 1,
+            });
+            const directSequence = simulateDirectAttackSequence(input);
+
+            expect(encounter.timeToKillSeconds).toBe(0);
+            expect(encounter.directDamageByPool.health).toBe(50);
+            expect(encounter.directDamageByPool.shields).toBe(0);
+            expect(encounter.remainingPools).toEqual({ overguard: 0, shields: 0, health: 0 });
+            expect(directSequence.timeToKillSeconds).toBe(0);
+            expect(directSequence.damageByPool.health).toBe(50);
+        });
+    }
+
     it("uses a half-open fixed window for attacks and attached damage ticks", () => {
         const direct = simulateExpectedWeaponEncounter({
             damageByType: { impact: 10 },
@@ -2826,7 +2853,7 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeCloseTo(4 * 0.7 + 2, 10);
     });
 
-    it("keeps Toxin behind Overguard, then routes its later ticks through Shields to Health", () => {
+    it("lets Toxin status ticks bypass Shields and kill after Overguard breaks", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { toxin: 1 },
             health: 2,
@@ -2843,8 +2870,9 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBe(2);
         expect(result.directDamageByPool.overguard).toBe(1);
         expect(result.statusDamageByPool.overguard).toBe(0);
+        expect(result.statusDamageByPool.shields).toBe(0);
         expect(result.statusDamageByPool.health).toBe(2);
-        expect(result.remainingPools.shields).toBe(2);
+        expect(result.remainingPools).toEqual({ overguard: 0, shields: 0, health: 0 });
     });
 
     it("applies Slash Bleed to Shields before Health and bypasses Armor", () => {

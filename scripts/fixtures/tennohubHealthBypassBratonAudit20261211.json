@@ -1,0 +1,1317 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 10000,
+    "shields": 500,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "puncture",
+      "slash",
+      "heat",
+      "cold",
+      "electricity",
+      "blast",
+      "gas",
+      "magnetic",
+      "viral",
+      "corrosive",
+      "radiation",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "puncture",
+    "slash",
+    "heat",
+    "cold",
+    "electricity",
+    "blast",
+    "gas",
+    "magnetic",
+    "viral",
+    "corrosive",
+    "radiation",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Vigilante Armaments",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 0.42389495882920214,
+    "damagePerSecond": 24770.287499999977
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 25851.5,
+  "exactLegalOneModNeighbors": 218,
+  "exactScoresComputed": 218,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Vigilante Armaments",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 0.42389495882920214,
+    "damagePerSecond": 24770.287499999977
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Bane Of Corpus",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4238949588292015,
+        "damagePerSecond": 24770.28750000006
+      },
+      "arcane": null,
+      "proxyScore": 39789.12443339562,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Bane Of Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Piercing Hit",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4238949588292015,
+        "damagePerSecond": 24770.28750000002
+      },
+      "arcane": null,
+      "proxyScore": 32208.892062257713,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Piercing Hit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Sawtooth Clip",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4238949588292015,
+        "damagePerSecond": 24770.28750000005
+      },
+      "arcane": null,
+      "proxyScore": 33003.548661175424,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Sawtooth Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4395121415229096,
+        "damagePerSecond": 23890.124999999996
+      },
+      "arcane": null,
+      "proxyScore": 35188.72026038724,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4426060214278898,
+        "damagePerSecond": 23723.129581757577
+      },
+      "arcane": null,
+      "proxyScore": 34385.11974482121,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vital Sense"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4430999957394227,
+        "damagePerSecond": 23696.682692307717
+      },
+      "arcane": null,
+      "proxyScore": 31539.7953342369,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Speed Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Fervor",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.44590063347281084,
+        "damagePerSecond": 23547.847237225866
+      },
+      "arcane": null,
+      "proxyScore": 30719.78066905265,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vigilante Fervor"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4662844547121224,
+        "damagePerSecond": 22518.443181818195
+      },
+      "arcane": null,
+      "proxyScore": 32163.403169221554,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Fanged Fusillade",
+          "rank": 5
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4662844547121224,
+        "damagePerSecond": 22518.443181818166
+      },
+      "arcane": null,
+      "proxyScore": 30989.34731116242,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Fanged Fusillade"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Infected Clip",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4662844547121224,
+        "damagePerSecond": 22518.44318181815
+      },
+      "arcane": null,
+      "proxyScore": 32205.951672201627,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Infected Clip"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Continuous Misery",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.549390176903637,
+        "damagePerSecond": 19112.09999999998
+      },
+      "arcane": null,
+      "proxyScore": 39982.7573017357,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Continuous Misery"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Bane Of Corpus",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4238949588292015,
+        "damagePerSecond": 24770.28750000006
+      },
+      "arcane": null,
+      "proxyScore": 39789.12443339562,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Bane Of Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Continuous Misery",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5510634464779622,
+        "damagePerSecond": 19054.06730769233
+      },
+      "arcane": null,
+      "proxyScore": 38262.52003905839,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Continuous Misery"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5510634464779622,
+        "damagePerSecond": 19054.06730769233
+      },
+      "arcane": null,
+      "proxyScore": 37173.590640559654,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Rifle Elementalist"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Hunter Track",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5510634464779622,
+        "damagePerSecond": 19054.06730769233
+      },
+      "arcane": null,
+      "proxyScore": 37173.59064055965,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Hunter Track"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Continuous Misery",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6331260412153068,
+        "damagePerSecond": 16584.375489981245
+      },
+      "arcane": null,
+      "proxyScore": 36441.36697178245,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Continuous Misery"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Bane Of Corpus",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4998238630906956,
+        "damagePerSecond": 21007.400357142833
+      },
+      "arcane": null,
+      "proxyScore": 35737.781315693224,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Bane Of Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4395121415229096,
+        "damagePerSecond": 23890.124999999996
+      },
+      "arcane": null,
+      "proxyScore": 35188.72026038724,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.48499551731081003,
+        "damagePerSecond": 21649.68463671607
+      },
+      "arcane": null,
+      "proxyScore": 34970.996703536024,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Hammer Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Continuous Misery",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6426306811166086,
+        "damagePerSecond": 16339.089166666643
+      },
+      "arcane": null,
+      "proxyScore": 34444.801003492204,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Continuous Misery"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.4426060214278898,
+        "damagePerSecond": 23723.129581757577
+      },
+      "arcane": null,
+      "proxyScore": 34385.11974482121,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vital Sense"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.46628445471212165,
+        "damagePerSecond": 22518.44318181823
+      },
+      "arcane": null,
+      "proxyScore": 34249.33352623597,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5510634464779626,
+        "damagePerSecond": 19054.06730769233
+      },
+      "arcane": null,
+      "proxyScore": 34168.615098168186,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Primed Bane Of Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Hunter Track",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6426306811166086,
+        "damagePerSecond": 16339.089166666643
+      },
+      "arcane": null,
+      "proxyScore": 33455.36556881541,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Hunter Track"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6426306811166086,
+        "damagePerSecond": 16339.089166666643
+      },
+      "arcane": null,
+      "proxyScore": 33455.36456011026,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Rifle Elementalist"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

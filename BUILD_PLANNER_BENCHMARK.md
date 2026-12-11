@@ -1,3 +1,13 @@
+## D87-HEALTH-DEPLETION-KILL-BOUNDARY-20261211
+
+Finite encounter and direct-sequence scoring now treats Health as the kill boundary when initial Health is positive. Once Health reaches zero, later direct damage, status ticks, collateral events, and same-volley branches stop even if Shields or Overguard remain. Zero-initial-Health profiles still require all pools to empty. Terminal `remainingPools` is normalized to zero after defeat; per-pool damage totals preserve where damage was actually applied.
+
+Closed-form regressions cover direct Toxin and True bypass damage against 50 Health behind 500 Shields: each applies 50 Health damage, zero Shield damage, and returns 0s TTK. The Toxin-over-Overguard regression also checks that later Toxin ticks bypass Shields and stop at Health depletion. `targetDamage.test.ts` passes **198/198**.
+
+The Braton Prime full-catalog Expected TTK audit used Corpus / Realistic / 10,000 Health / 500 Shields / no Overguard or Armor, with eight slots and up to three Forma. The optimizer returned **0.423895s**; an exact scan found no improving legal one-mod neighbor across **218** builds. One local Node run took **25.9s**. This is a bounded same-model build-choice check, not global-optimality, Underframe-superiority, or live-game evidence. Fixture: `scripts/fixtures/tennohubHealthBypassBratonAudit20261211.json`.
+
+The change applies the shared kill predicate to direct, same-volley, tick, collateral, state-merge, and direct-sequence paths. It does not join unsupported status, pool, tick, and kill histories into one exact timeline.
+
 ## D86-BOUNDED-SAME-VOLLEY-DEFENSE-POOL-HISTORIES-20261211
 
 D84–D85 carried per-pellet direct damage and ordinary neutral status presence through Health-only histories. The sequence now also updates Overguard, Shields, Health, and the enemy Shield Gate expiry after each projectile. The next projectile reads those updated pools, preserving the existing no-spill behavior within one hit. When a projectile breaks Shields, later projectiles in that same volley see the 0.1-second gate.

@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (Health depletion ends finite target scoring)
+
+- **Shared encounter math:** Finite scoring now ends when Health reaches zero if the target started with positive Health, even when Shields or Overguard remain. This kill boundary is applied to direct hits, same-volley branches, status ticks, collateral damage, exact and fallback transitions, and direct attack sequences. Profiles that start with zero Health retain the all-pools-empty rule.
+- **Exact oracles:** Direct Toxin and True damage each deal 50 Health damage to a 50-Health target behind 500 Shields, deal no Shield damage, and end the encounter at 0s. The Toxin-over-Overguard regression also confirms its later ticks bypass Shields and stop when Health is depleted. Terminal remaining-pool output is normalized to zero for a defeated target.
+- **Optimizer holdout:** Braton Prime / Corpus / Realistic / 10,000 Health / 500 Shields / no Overguard or Armor returned **0.4239s** Expected TTK. The exact full-catalog one-mod scan found no improving neighbor across **218** legal builds; the local Node run took **25.9s**. This is bounded same-model evidence, not global optimality or Underframe superiority. Fixture: `scripts/fixtures/tennohubHealthBypassBratonAudit20261211.json`.
+- **Validation:** `targetDamage.test.ts` passes **198/198**; TypeScript, focused ESLint, diff check, and production build validation are recorded for this patch.
+- **Remaining limits:** This fixes target death and scoring after Health depletion; it does not make status, defense-pool, tick, and kill histories fully joint for unsupported attack sequences.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (bounded same-volley status and defense-pool branches)
 
 - **Shared encounter math:** Exact per-pellet status branches now carry Overguard, Shields, Health, and the enemy Shield Gate timer through the same volley. Each projectile uses the pool state left by the previous projectile; damage does not spill between pools during one hit. A Shield break starts the existing 0.1-second gate before later projectiles and attacks.
