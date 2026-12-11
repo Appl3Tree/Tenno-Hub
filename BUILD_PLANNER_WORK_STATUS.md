@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (enemy Shield Gate evidence boundary)
+
+- **Source review:** Digital Extremes' Update 27.2 says enemy Shield Gate sends 5% of damage to Health, weakspot hits bypass it, and Toxin continues to bypass Shields. The current Wiki describes a 0.1-second, 5% gate and says separate status-effect/Xata damage instances can still land. These sources do not establish whether direct Toxin damage is gated or exactly how shield-break spill and later same-volley hits interact.
+- **Independent measurement status:** wfsim's current measurement index still leaves M1 (Toxin through the gate) unresolved, its M1b protocol for the number of follow-up hits in the window is marked not run, and M61 (shield-break spill) remains open. Its current mechanics write-up describes ordered projectiles and a timed gate, but explicitly leaves the Toxin interaction unverified pending M1. M62's measured ordered-volley example used a poolless target, so it does not settle these pool transitions.
+- **Scoring decision:** no formula change. Keep the existing bounded aggregate pool handling for unresolved same-volley shield transitions; changing it would require choosing unverified spill and Toxin-gate behavior. The existing sequential-attack 0.1-second gate path remains covered by its direct-hit tests.
+- **Next evidence needed:** in-game measurements for M1, M1b, and M61 (or a direct authoritative source resolving the same cases). This is an evidence boundary for shared encounter math; it does not block work on other independently supported optimization improvements.
+- **Sources:** [Warframe Update 27.2](https://www.warframe.com/patch-notes/pc/27-2-0), [Shield Gating](https://wiki.warframe.com/w/Shield_Gating), [wfsim measurements](https://github.com/magenie33/wfsim/blob/main/docs/MEASUREMENTS.md), and [wfsim mechanics](https://github.com/magenie33/wfsim/blob/main/docs/MECHANICS.md#shields-vs-health).
+
 ## CURRENT CHECKPOINT — 2026-12-11 (bounded Heat and Corrosive armor histories)
 
 - **Shared encounter math:** for supported single-projectile attacks with static ordinary status rolls, each retained encounter history now carries its own Corrosive stack expiries and Heat ramp/recovery state. Direct hits use the armor strip in that history, preserving the correlation between proc outcomes and later armor mitigation. Expired status state is pruned before histories merge.
