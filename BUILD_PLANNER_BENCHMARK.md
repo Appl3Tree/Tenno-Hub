@@ -1,3 +1,26 @@
+## D59-CURRENT-SOURCE-CROSS-CLASS-EXPECTED-TTK-REPLAY-20261211
+
+Replayed the four saved Underframe build lists against current Tenno-Hub optimizer candidates after the automated catalog refresh. The objective is Tenno-Hub's finite Expected TTK; both lists are rescored by the same current Tenno-Hub model on each profile's documented target. Underframe's native Auto Build objective is not assumed to match.
+
+| Profile | Saved Underframe TTK | Tenno-Hub candidate TTK | Reduction | Candidate legal | Forma | Candidates |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| Lex Prime | 1.9231s | 1.8029s | 6.25% | Yes | 3 | 570 |
+| Braton Prime | 43.0000s | 30.0000s | 30.23% | Yes | 3 | 423 |
+| Gram Prime | 46.2042s | 27.0000s | 41.56% | Yes | 3 | 502 |
+| Acceltra Prime / Rocket Explosion | 6.1000s | 3.9000s | 36.07% | Yes | 2 | 843 |
+
+All candidate mod lists and objective scores match the 2026-12-10 current-source fixture exactly. The four optimizer calls evaluated **2,338 candidates** in **443.08s** total; Braton Prime was the slowest at **253.17s**. The prior single run totaled 588.75s. These local timings are uncontrolled and do not establish a speedup or cause. This replay is a same-model build-choice signal, not native parity, global optimality, or broad Underframe superiority.
+
+Validation on this source: `targetDamage.test.ts` passes **159/159**; TypeScript, focused ESLint, diff check, and the **999-module** production build pass. The full repository suite did not produce a final report; the isolated unrelated `worldStateCache.test.ts` fails 1/7 because an older refresh response is rejected. Browser Worker latency remains unmeasured.
+
+Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261211.json`.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261211.json
+```
+
 ## D58-SAME-TRIGGER-PROJECTILE-POOL-ORDERING-AUDIT-20261210
 
 No scoring change was made. The [Warframe Wiki's Multishot page](https://wiki.warframe.com/w/Multishot) describes projectiles as firing simultaneously and says each projectile is a separate damage instance; the [Status Damage page](https://wiki.warframe.com/w/Status_Damage) describes status chance per projectile. The [Shield Gating page](https://wiki.warframe.com/w/Shield_Gating) documents an enemy gate window and reduced Health damage, but the checked sources do not specify how same-trigger projectile instances interleave pool depletion and that gate, or when pool-dependent status eligibility is sampled between those instances.

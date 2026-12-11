@@ -1,0 +1,538 @@
+{
+  "method": {
+    "objective": "Tenno-Hub finite Expected TTK",
+    "conditionalState": "Realistic",
+    "capacity": "Eight standard slots, Catalyst, max-rank search, up to three Forma; Exilus and Arcanes off.",
+    "comparisonBoundary": "Captured Underframe mod lists and current Tenno-Hub candidates are both rescored by this same Tenno-Hub model on the target shown for each profile. Captures and candidate search may have different original targets. Underframe's Auto Build ranking objective is not assumed to match finite Expected TTK; these are build-choice signals, not native parity or broad superiority evidence.",
+    "profiles": [
+      {
+        "weapon": "Lex Prime",
+        "category": "Secondary",
+        "attack": "Normal Attack",
+        "targetFaction": "Grineer",
+        "target": {
+          "description": "Grineer custom target: 100,000 Health / 3,000 Armor",
+          "health": 100000,
+          "shields": 0,
+          "overguard": 0,
+          "armor": 3000,
+          "toxinBypassesShields": true
+        },
+        "capturedTargetNote": "Same finite Expected TTK target as the existing Lex Prime comparison.",
+        "underframeCaptureFixture": "Embedded captured list from D25 Lex Prime replay.",
+        "underframeBuild": {
+          "mods": [
+            {
+              "name": "Ice Storm",
+              "rank": 3
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Primed Heated Charge",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 60,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "",
+              "naramon",
+              "",
+              "vazarin",
+              "madurai",
+              "",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 1.9230769230769222,
+            "encounterDps": 52000.000000000044,
+            "attacks": 11
+          }
+        },
+        "tennoHubCandidate": {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Scorch",
+              "rank": 3
+            },
+            {
+              "name": "Primed Target Cracker",
+              "rank": 10
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            },
+            {
+              "name": "Primed Expel Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 59,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "",
+              "",
+              "",
+              "madurai",
+              "",
+              "madurai",
+              "vazarin"
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 1.8028846153846143,
+            "encounterDps": 55466.66666666672,
+            "attacks": 7
+          },
+          "candidatesEvaluated": 570,
+          "refined": true,
+          "optimizerElapsedMs": 53255
+        },
+        "sameModelExpectedTtkReductionPercent": 6.250000000000015
+      },
+      {
+        "weapon": "Braton Prime",
+        "category": "Primary",
+        "attack": "Normal Attack",
+        "targetFaction": "Grineer",
+        "target": {
+          "description": "Grineer common finite target: 2,000,000 Health / 3,000 Armor",
+          "health": 2000000,
+          "shields": 0,
+          "overguard": 0,
+          "armor": 3000,
+          "toxinBypassesShields": true
+        },
+        "capturedTargetNote": "The captured Underframe list came from a 2,000,000,000-Health target; both lists are rescored on this 2,000,000-Health finite target.",
+        "underframeCaptureFixture": "underframeBratonOptimizerAutoBuild20261201.json",
+        "underframeBuild": {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Split Chamber",
+              "rank": 5
+            },
+            {
+              "name": "Vile Acceleration",
+              "rank": 5
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 59,
+            "formaCount": 3,
+            "polarities": [
+              "",
+              "",
+              "",
+              "madurai",
+              "",
+              "madurai",
+              "madurai",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 42.99999999999997,
+            "encounterDps": 46511.62790697477,
+            "attacks": 588
+          }
+        },
+        "tennoHubCandidate": {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Hellfire",
+              "rank": 5
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Vile Acceleration",
+              "rank": 5
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Bane Of Grineer",
+              "rank": 5
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 60,
+            "formaCount": 3,
+            "polarities": [
+              "",
+              "",
+              "naramon",
+              "",
+              "",
+              "madurai",
+              "madurai",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 30.00000000000002,
+            "encounterDps": 66666.66666666558,
+            "attacks": 375
+          },
+          "candidatesEvaluated": 423,
+          "refined": true,
+          "optimizerElapsedMs": 253169
+        },
+        "sameModelExpectedTtkReductionPercent": 30.232558139534788
+      },
+      {
+        "weapon": "Gram Prime",
+        "category": "Melee",
+        "attack": "Normal Attack",
+        "targetFaction": "Grineer",
+        "target": {
+          "description": "Grineer common finite target: 2,000,000 Health / 2,700 Armor",
+          "health": 2000000,
+          "shields": 0,
+          "overguard": 0,
+          "armor": 2700,
+          "toxinBypassesShields": true
+        },
+        "capturedTargetNote": "The captured Underframe list came from a 2,100,000,000-Health target; both lists are rescored on this 2,000,000-Health finite target.",
+        "underframeCaptureFixture": "underframeGramPrimeAutoBuild20261128.json",
+        "underframeBuild": {
+          "mods": [
+            {
+              "name": "Primed Fever Strike",
+              "rank": 10
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Berserker Fury",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Quickening",
+              "rank": 3
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 57,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "madurai",
+              "naramon",
+              "",
+              "",
+              "madurai",
+              "madurai",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 46.20420114486034,
+            "encounterDps": 43286.10711674384,
+            "attacks": 64
+          }
+        },
+        "tennoHubCandidate": {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Galvanized Elementalist",
+              "rank": 10
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 55,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "madurai",
+              "",
+              "",
+              "",
+              "vazarin",
+              "madurai",
+              "madurai"
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 26.99999999999999,
+            "encounterDps": 74074.07407407413,
+            "attacks": 34
+          },
+          "candidatesEvaluated": 502,
+          "refined": true,
+          "optimizerElapsedMs": 94013
+        },
+        "sameModelExpectedTtkReductionPercent": 41.563755392395926
+      },
+      {
+        "weapon": "Acceltra Prime",
+        "category": "Primary",
+        "attack": "Rocket Explosion",
+        "targetFaction": "Corpus",
+        "target": {
+          "description": "Corpus mixed-defense target: 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor",
+          "health": 2000000,
+          "shields": 500000,
+          "overguard": 500000,
+          "armor": 300,
+          "toxinBypassesShields": true
+        },
+        "capturedTargetNote": "The captured Underframe list came from the same pool sizes and faction but 2,000,000,000 Health; both lists are rescored on this 2,000,000-Health finite target.",
+        "underframeCaptureFixture": "underframeAcceltraPrimeStrictAutoBuild20261201.json",
+        "underframeBuild": {
+          "mods": [
+            {
+              "name": "Vigilante Armaments",
+              "rank": 5
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Primed Cryo Rounds",
+              "rank": 10
+            },
+            {
+              "name": "High Voltage",
+              "rank": 3
+            },
+            {
+              "name": "Point Strike",
+              "rank": 5
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Primed Bane of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Hammer Shot",
+              "rank": 3
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 57,
+            "formaCount": 3,
+            "polarities": [
+              "naramon",
+              "madurai",
+              "vazarin",
+              "",
+              "madurai",
+              "",
+              "madurai",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 6.100000000000002,
+            "encounterDps": 491803.27868852473,
+            "attacks": 48
+          }
+        },
+        "tennoHubCandidate": {
+          "mods": [
+            {
+              "name": "Stormbringer",
+              "rank": 5
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "High Voltage",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Vital Sense",
+              "rank": 5
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 60,
+            "formaCount": 2,
+            "polarities": [
+              "naramon",
+              "madurai",
+              "",
+              "",
+              "",
+              "madurai",
+              "madurai",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 3.9,
+            "encounterDps": 769230.7692307695,
+            "attacks": 40
+          },
+          "candidatesEvaluated": 843,
+          "refined": true,
+          "optimizerElapsedMs": 42643
+        },
+        "sameModelExpectedTtkReductionPercent": 36.065573770491824
+      }
+    ]
+  }
+}

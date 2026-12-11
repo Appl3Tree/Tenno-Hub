@@ -1,8 +1,17 @@
 # Build Planner Work Status
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
-## CURRENT CHECKPOINT — 2026-12-10 (same-trigger projectile/pool timing audit)
+## CURRENT CHECKPOINT — 2026-12-11 (current-source cross-class Expected TTK replay)
+
+- **Replay:** rescored the four captured Underframe lists and reran Tenno-Hub Auto Optimize on the refreshed `origin/main` source with the shared finite Expected TTK objective. All four Tenno-Hub candidate mod lists and scores match the 2026-12-10 current-source fixture exactly. Every candidate is capacity-legal within three Forma.
+- **Same-model results:** Lex Prime **1.9231→1.8029s** (6.25% lower TTK); Braton Prime **43→30s** (30.23%); Gram Prime **46.2042→27s** (41.56%); Acceltra Prime / Rocket Explosion **6.1→3.9s** (36.07%). These rescore saved Underframe lists and Tenno-Hub candidates with the same local model and target; they are build-choice signals, not native parity or broad Underframe-superiority evidence.
+- **Search cost:** the four optimizer calls evaluated **2,338 candidates** in **443.08s** total; Braton Prime was the slowest at **253.17s**. The prior single run totaled **588.75s**. The timing difference is uncontrolled and does not establish a speedup or cause; browser Worker latency remains unmeasured.
+- **Validation:** `targetDamage.test.ts` passes **159/159**; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass on this source. The attempted two-worker repository suite did not produce a final report. The isolated unrelated `worldStateCache.test.ts` currently fails 1/7 because a refresh response is rejected as older than the displayed snapshot; it is not counted as planner validation.
+- **Still open:** broader optimizer neighborhood audits, objective-matched native Underframe comparisons, practical browser Worker latency, and a clean full repository suite. Detailed weapon-specific mechanics remain paused.
+- Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSource20261211.json`.
+
+## PRIOR CHECKPOINT — 2026-12-10 (same-trigger projectile/pool timing audit)
 
 - **Shared-model decision:** no sequential per-projectile defense-pool transition was added. The Warframe Wiki describes multishot projectiles as firing simultaneously, with each projectile producing a damage instance and per-projectile status chance. Its enemy Shield Gate notes a 0.1-second gate and 5% Health damage, but neither source specifies how same-trigger damage instances are ordered against changing Overguard/Shields/Health or when status eligibility is sampled within that trigger.
 - **Why this remains out of scoring:** imposing a projectile order could move later projectile damage and status eligibility across pool boundaries and apply an assumed Shield Gate window. That can change finite TTK and optimizer rankings. The bounded model therefore keeps aggregate direct-pool resolution and uses the documented post-attack pool class for its per-projectile status sequence until the engine ordering is verified. Sources: [Multishot](https://wiki.warframe.com/w/Multishot), [Damage Types](https://wiki.warframe.com/w/Damage_Types), and [Shield Gating](https://wiki.warframe.com/w/Shield_Gating).
