@@ -4128,6 +4128,57 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.heat).toBeCloseTo(1 / 3, 10);
     });
 
+    it("keeps Condition Overload and direct per-status bonuses correlated with active status history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            expectedProjectiles: 1,
+            critChance: 0.5,
+            critMultiplier: 2,
+            statusProcWeightsByType: { cold: 1, radiation: 1 },
+            statusRollsPerAttack: 0.5,
+            conditionOverloadDamagePerStatusBonus: 0.8,
+            directDamagePerStatusBonus: 0.4,
+        });
+        const firstHit = 100 * 1.5;
+        const secondHit = 100 * (
+            0.5 * 1.5 +
+            0.25 * 2.2 * 1.55 +
+            0.25 * 2.2 * 1.5
+        );
+
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.health).toBeCloseTo(firstHit + secondHit, 10);
+    });
+
+    it("expires exact per-status bonus histories between attack windows", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 7,
+            maxAttacks: 3,
+            expectedProjectiles: 1,
+            statusProcWeightsByType: { radiation: 1 },
+            statusRollsPerAttack: 0.5,
+            conditionOverloadDamagePerStatusBonus: 0.8,
+        });
+
+        // Each later hit has a 50% chance that its preceding attack left an
+        // active Radiation status; the first proc has expired by attack three.
+        expect(result.attacks).toBe(3);
+        expect(result.directDamageByPool.health).toBeCloseTo(100 + 140 + 140, 10);
+    });
+
     it("keeps Viral, Corrosive, and Slash tick outcomes on the same encounter branch", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },

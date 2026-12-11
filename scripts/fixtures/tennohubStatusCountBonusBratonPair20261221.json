@@ -1,0 +1,112 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 10000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261221,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Stormbringer",
+      "rank": 5
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 0.5086739505950427,
+  "optimizerDps": 19658.958333333332,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 39814.2,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 174,
+  "rawProposalCoveragePercent": 0.363,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 36.782,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 0.8016701461377873,
+  "bestSampledDps": 12473.958333333332,
+  "bestSampledRemovedMods": [
+    "Vital Sense",
+    "Vile Acceleration"
+  ],
+  "bestSampledAddedMods": [
+    "Vigilante Armaments",
+    "Vigilante Supplies"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Stormbringer",
+        "rank": 5
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Spring-Loaded Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Vigilante Armaments",
+        "rank": 5
+      },
+      {
+        "name": "Vigilante Supplies",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

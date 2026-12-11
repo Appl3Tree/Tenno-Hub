@@ -1,3 +1,33 @@
+## D81-BOUNDED-STATUS-COUNT-DAMAGE-HISTORY-20261211
+
+For supported single-projectile finite encounters, Condition Overload and direct per-status damage bonuses now use the exact active status types carried by each encounter branch. Before a direct hit, the equivalent multiplier is `(damageBracket + CO bonus × active status-type count + direct bonus × active non-Tau status-type count) / damageBracket`. The scorer requantizes raw Damage 3.0 channels with that branch's multiplier. The current hit's proc outcome is added afterward, so it can affect only later hits. Cold/freeze, Puncture, Corrosive, Heat, and Viral reuse their existing exact histories; only other supported types occupy the new expiry map.
+
+The exact path is deliberately limited to one projectile per attack and static ordinary status rolls. Magnetic/Tau streams, external/forced/expected/unique procs, intrinsic per-status effects, target-status vulnerability, attached sequences, auto-spool, Nightwatch Napalm, and unsupported/over-budget distributions keep the prior fallback. Multi-projectile per-status bonuses and Condition Overload scaling of DoT seeds remain mean-field. This work does not make status, pool, tick, and kill histories one fully joint timeline.
+
+Two closed-form encounter oracles pass: mutually exclusive Cold/Radiation procs plus crits and both per-status bonuses score **392.75** total expected direct damage; a Radiation expiry case scores **380** over three attacks after the first proc expires before the third hit. `targetDamage.test.ts` passes **186/186**; test-project TypeScript, focused ESLint, and diff check pass.
+
+Full-catalog Expected TTK scans used Grineer, 3,000 Armor, Realistic, eight slots, up to three Forma, and no Arcane/Exilus search. The 10,000-Health Braton/Laetum/Gram checks had no improving legal one-mod neighbor:
+
+| Weapon | Health | Expected TTK | Legal one-mod moves | Optimizer time (one local Node run) |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime | 10,000 | 0.508674s | 223 | 39.2s |
+| Laetum | 10,000 | 0.413673s | 343 | 33.8s |
+| Gram Prime | 10,000 | 1.827071s | 346 | 24.3s |
+| Gram Prime | 2,000,000 | 28.000000s | 355 | 55.3s |
+
+At 2,000,000 Health, Gram Prime's optimizer build includes Condition Overload R5, so this profile exercises the bounded exact bonus path. The 10,000-Health Braton/Laetum builds include Galvanized Aptitude / Galvanized Shot but use multiple projectiles, so they remain on the documented fallback. Independent seeds **20261221**, **20261222**, and **20261223** sampled **64** capacity-legal two-mod swaps for Braton Prime, Laetum, and the sustained Gram Prime profile; none improved the optimizer build. Best sampled TTKs were **0.801670s**, **0.551724s**, and **39.564928s**. These are bounded same-model neighborhood checks. Timings are individual local Node runs, not controlled measurements or browser Worker latency.
+
+Reports are `scripts/fixtures/tennohubStatusCountBonus{Braton,Laetum,Gram}FullPoolAudit20261211.json`, `tennohubStatusCountBonusGramSustainedFullPoolAudit20261211.json`, `tennohubStatusCountBonus{BratonPair20261221,LaetumPair20261222}.json`, and `tennohubStatusCountBonusGramSustainedPair20261223.json`.
+
+Reproduce the sustained melee audit and pair sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Gram Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=2000000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Gram Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=2000000 --shields=0 --overguard=0 --armor=3000 --seed=20261223 --samples=64 --swap-size=2 --output=scripts/fixtures/tennohubStatusCountBonusGramSustainedPair20261223.json
+```
+
+No native Underframe replay was performed for this change; these results do not establish Underframe parity/superiority or global optimality.
+
 ## D80-CANONICAL-PROJECTILE-JOINT-STATUS-20261211
 
 The normal optimizer passes an explicit projectile-count outcome distribution for every attack. That meant the prior joint-history gate—which accepted an omitted distribution—did not activate for its ordinary fixed integer multishot inputs. The gate now accepts only the canonical distribution for the expected count: a single fixed outcome for integer multishot or the floor/ceiling pair for fractional multishot. Custom distributions remain on the existing fallback. The exact branch retains the 1–12 projectile cap, up to six status types, four same-type applications per event, and existing state/transition budgets.
