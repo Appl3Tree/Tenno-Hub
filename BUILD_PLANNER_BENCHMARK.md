@@ -1,3 +1,36 @@
+## D78-JOINT-COLD-PUNCTURE-CRITICAL-HISTORY-20261211
+
+The bounded finite-encounter branch now stores Cold and Puncture stack expiries together with the existing supported Viral, Corrosive/Heat armor, and simple DoT proc histories. Before each direct attack, each encounter branch rebuilds its hit critical outcomes from its active Cold critical-damage stacks and Puncture critical-chance stacks. The histories preserve the correlation created when status rolls compete for the same proc slots.
+
+Cold history applies the four-stack cap while Overguard remains. At ten stacks, it records the freeze interval, suppresses Cold procs until the freeze ends, and restores three residual stacks with the existing fresh-duration assumption. Puncture history uses the ruleset/configured stack cap and per-stack ten-second expiry. Direct outcomes remain exact only inside the supported envelope: one projectile, static ordinary status rolls, no Magnetic/Tau sequencing, external/forced/expected status overrides, status-count direct-damage bonuses, attached attack sequence, or Nightwatch Napalm. The joint vector is limited to six tracked status types and four procs of a type per event; existing state and transition caps trigger the mean-field fallback. Heat DoT ticks and the broader status/defense/kill timeline remain outside this joint branch.
+
+`targetDamage.test.ts` passes **182/182**. Hand-computed checks assert:
+
+- **1,149.625** direct damage for two crits after two status rolls split evenly between Cold and Puncture.
+- **1,490** across six hits that observe 0, 4, and 8 Cold stacks, the ten-stack freeze, and three residual stacks.
+- **425** direct Overguard damage with Cold capped at four stacks.
+- **300** direct damage when the Puncture stack from hit one expires before hit two.
+- **1,108.333333** direct damage for a six-status joint history containing Cold, Puncture, Corrosive, Heat, Slash, and Electricity.
+
+The full-catalog optimizer audit used Grineer / 10,000 Health / 3,000 Armor / no Shields or Overguard / Realistic, the full eligible mod pool, eight slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. Exact one-mod scans found no improving neighbor:
+
+| Weapon | Expected TTK | Exact legal one-mod neighbors | Best neighbor |
+| --- | ---: | ---: | ---: |
+| Braton Prime | 0.508674s | 223 | 0.508674s |
+| Laetum | 0.413673s | 343 | 0.413673s |
+| Gram Prime | 1.827071s | 346 | 1.827071s |
+
+Independent seeds **20261212**, **20261213**, and **20261214** sampled **64** exact legal two-mod replacements for Braton Prime, Laetum, and Gram Prime, respectively. They found **zero improvements across 192 legal builds**. The best sampled TTKs were **0.769146s**, **0.578234s**, and **2.031655s**; all samples were capacity-legal within three Forma. The full-pool fixtures are `scripts/fixtures/tennohubColdPunctureHistoryBratonFullPoolAudit20261211.json`, `tennohubColdPunctureHistoryLaetumFullPoolAudit20261211.json`, and `tennohubColdPunctureHistoryGramFullPoolAudit20261211.json`. Pair fixtures are `scripts/fixtures/tennohubColdPunctureHistoryBratonPairSample20261212.json`, `tennohubColdPunctureHistoryLaetumPairSample20261213.json`, and `tennohubColdPunctureHistoryGramPairSample20261214.json`.
+
+Validation completed: `npx tsc -b`, focused ESLint, `git diff --check`, and the 999-module production build pass. The broader `buildOptimizer.test.ts` file was started but interrupted after about 17 minutes without a result; it is not reported as passing. These bounded same-model audits do not establish global optimality or native Underframe superiority/parity.
+
+Reproduce one exact one-mod scan and the matching two-mod sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --state=realistic --health=10000 --shields=0 --overguard=0 --armor=3000 --seed=20261212 --samples=64 --swap-size=2 --output=scripts/fixtures/tennohubColdPunctureHistoryBratonPairSample20261212.json
+```
+
 ## D77-EXPECTED-COLD-CRITICAL-STACK-PRESENCE-20261211
 
 Cold critical damage uses the active-stack probability already retained by the shared expected-status queue. Below the ten-stack freeze threshold, the expected bonus is `min(0.45, 0.05 * P(any Cold stack) + 0.05 * E[Cold stacks])`, matching the first-stack `+10%`, each additional stack's `+5%`, and the 45% ordinary-stack cap. Using only the mean stack count overstated the bonus when the first-stack term was present in only some encounter histories. The existing ten-stack freeze branch remains mean-field: freeze begins when the expected stack count reaches ten.

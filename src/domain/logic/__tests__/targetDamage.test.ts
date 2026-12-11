@@ -3852,6 +3852,129 @@ describe("finite expected-value weapon encounters", () => {
         );
     });
 
+    it("branches Cold and Puncture stacks together before later critical outcomes", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 10,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { cold: 1, puncture: 1 },
+            statusRollsPerAttack: 2,
+            attackIntervalSeconds: 0.1,
+            maxAttacks: 2,
+        });
+
+        // Two independent status rolls produce Cold2 / Cold1+Puncture1 /
+        // Puncture2 with probabilities 0.25 / 0.5 / 0.25. The second hit's
+        // expected critical multiplier is therefore 5.99625.
+        expect(result.directDamageByPool.health).toBeCloseTo(1_149.625, 10);
+    });
+
+    it("tracks Cold freeze and residual-stack critical bonuses in bounded histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 1,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { cold: 1 },
+            statusRollsPerAttack: 4,
+            attackIntervalSeconds: 1,
+            maxAttacks: 6,
+        });
+
+        // Hits see 0, 4, 8, then 10 Cold stacks: the ordinary bonus caps at
+        // +45% before the ten-stack freeze raises it to +100%.
+        expect(result.attacks).toBe(6);
+        expect(result.directDamageByPool.health).toBeCloseTo(1_490, 10);
+    });
+
+    it("keeps the exact Cold critical bonus at four stacks while Overguard remains", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 5_000,
+            armor: 0,
+            faction: "",
+            critChance: 1,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { cold: 1 },
+            statusRollsPerAttack: 4,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+        });
+
+        expect(result.directDamageByPool.overguard).toBeCloseTo(425, 10);
+    });
+
+    it("expires exact Puncture critical stacks before a later attack", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { puncture: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 11,
+            maxAttacks: 2,
+        });
+
+        expect(result.directDamageByPool.health).toBeCloseTo(300, 10);
+    });
+
+    it("keeps critical and defense histories joint across six status types", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 10,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: {
+                cold: 1,
+                puncture: 1,
+                corrosive: 1,
+                heat: 1,
+                slash: 1,
+                electricity: 1,
+            },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 1, electricity: 1 },
+            dotDamagePerApplicationByType: { slash: 1, electricity: 1 },
+            attackIntervalSeconds: 0.1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.5,
+        });
+
+        // The first hit is 550. On the second hit, Cold or Puncture is selected
+        // with probability 1/6 each; the other four types do not alter crits.
+        expect(result.directDamageByPool.health).toBeCloseTo(1_108.3333333333333, 10);
+    });
+
     it("keeps the ordinary Cold critical bonus capped at 45% before freeze", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

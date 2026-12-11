@@ -201,6 +201,7 @@ const DOT_STATUS_COUNT_BITS = 3;
 // Twelve three-bit cohort slots span 36 bits, beyond JavaScript Number bitwise width.
 const DOT_STATUS_COUNT_MASK = (1n << BigInt(DOT_STATUS_COUNT_BITS)) - 1n;
 const MAX_EXACT_DOT_PROCS_PER_TYPE = 4;
+const MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT = 6;
 // These proc effects do not change later single-target hit damage in the same
 // trigger. Damage-changing, pool-changing, and immediate-DoT types stay out.
 const NEUTRAL_SAME_VOLLEY_STATUS_TYPES = new Set<StatusDamageType>([
@@ -865,11 +866,19 @@ interface EncounterPoolState {
     viralStackExpiries?: number[];
     /** Exact Corrosive stack expiries and Heat ramp state while the bounded armor history is supported. */
     armorStatusHistory?: EncounterArmorStatusHistory;
+    /** Exact Cold/Puncture stack history for critical outcomes on bounded direct-hit paths. */
+    criticalStatusHistory?: EncounterCriticalStatusHistory;
 }
 
 interface EncounterArmorStatusHistory {
     corrosiveStackExpiries: number[];
     heatArmorStripState: HeatArmorStripState | null;
+}
+
+interface EncounterCriticalStatusHistory {
+    coldStackExpiries: number[];
+    coldFreezeUntil: number | null;
+    punctureStackExpiries: number[];
 }
 
 interface HeatStatusApplicationOverride {
@@ -1190,9 +1199,9 @@ export function simulateExpectedWeaponEncounter(
         finiteNonNegative(input.conditionOverloadDamagePerStatusBonus ?? 0) <= 1e-9 &&
         finiteNonNegative(input.intrinsicDamagePerStatusBonus ?? 0) <= 1e-9 &&
         (input.uniqueStatusProcsPerAttack?.length ?? 0) === 0;
-    // Viral may share this armor history only when its stack history is also
-    // exact, so later hits keep both effects on the same encounter branch.
-    let exactArmorStatusHistoryEnabled =
+    // Viral, armor, Cold, and Puncture histories share one bounded branch so
+    // status rolls remain correlated with later direct-hit outcomes.
+    let exactJointStatusHistoryEnabled =
         input.statusProcWeightsByType !== undefined &&
         input.statusRollsPerAttack !== undefined &&
         finiteNonNegative(input.statusRollsPerAttack) > 0 &&
@@ -1202,13 +1211,13 @@ export function simulateExpectedWeaponEncounter(
         (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9) &&
         (finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) <= 1e-9 ||
             exactViralStackHistoryEnabled) &&
-        (statusImmuneTypes.has("cold") || finiteNonNegative(input.statusProcWeightsByType.cold ?? 0) <= 1e-9) &&
-        (statusImmuneTypes.has("puncture") || finiteNonNegative(input.statusProcWeightsByType.puncture ?? 0) <= 1e-9) &&
         (statusImmuneTypes.has("magnetic") || finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) <= 1e-9) &&
-        !statusImmuneTypes.has("corrosive") &&
-        !statusImmuneTypes.has("heat") &&
-        (finiteNonNegative(input.statusProcWeightsByType.corrosive ?? 0) > 1e-9 ||
-            finiteNonNegative(input.statusProcWeightsByType.heat ?? 0) > 1e-9) &&
+        (["cold", "puncture", "corrosive", "heat"] as const).some((type) =>
+            !statusImmuneTypes.has(type) &&
+            finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) > 1e-9 &&
+            (!Number.isFinite(input.statusStackCaps?.[type]) ||
+                finiteNonNegative(input.statusStackCaps?.[type] ?? 0) > 0),
+        ) &&
         externalStatusTypes.length === 0 &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
         !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
@@ -1245,6 +1254,7 @@ export function simulateExpectedWeaponEncounter(
     const maxViralDotHistoryStates = 512;
     const maxPoolTransitionsPerEvent = 1_024;
     const maxTrackedDotStatusTypesPerEvent = 3;
+    const maxJointStatusTypesPerEvent = MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT;
     const maxTrackedDotStatusCohorts = 24;
     const initialTrackedDotStatusCohorts =
         maxTrackedDotStatusCohorts - maxTrackedDotStatusTypesPerEvent;
@@ -1287,8 +1297,13 @@ export function simulateExpectedWeaponEncounter(
             activeDotStatusDamageMultipliers: Array.from({ length: initialTrackedDotStatusCohorts }, () => 1),
             pendingDotDamageMultipliersByType: undefined,
             ...(exactViralStackHistoryEnabled ? { viralStackExpiries: [] } : {}),
-            ...(exactArmorStatusHistoryEnabled ? {
+            ...(exactJointStatusHistoryEnabled ? {
                 armorStatusHistory: { corrosiveStackExpiries: [], heatArmorStripState: null },
+                criticalStatusHistory: {
+                    coldStackExpiries: [],
+                    coldFreezeUntil: null,
+                    punctureStackExpiries: [],
+                },
             } : {}),
         }];
     const aliveProbability = () => encounterPoolStates.reduce((sum, state) => sum + state.probability, 0);
@@ -1325,6 +1340,15 @@ export function simulateExpectedWeaponEncounter(
                     : `heat:${state.armorStatusHistory.heatArmorStripState.firstAppliedAt.toPrecision(12)},` +
                         `${state.armorStatusHistory.heatArmorStripState.lastAppliedAt.toPrecision(12)},` +
                         `${state.armorStatusHistory.heatArmorStripState.durationSeconds.toPrecision(12)}`,
+            ].join("|"),
+        state.criticalStatusHistory === undefined
+            ? "critical-status-untracked"
+            : [
+                `cold:${state.criticalStatusHistory.coldStackExpiries
+                    .map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
+                `freeze:${state.criticalStatusHistory.coldFreezeUntil?.toPrecision(12) ?? "none"}`,
+                `puncture:${state.criticalStatusHistory.punctureStackExpiries
+                    .map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
             ].join("|"),
         activeDotStatusSlotIndexes
             .map((index) => `${index}:${state.activeDotStatusDamageMultipliers[index]?.toPrecision(11) ?? "1"}`)
@@ -1364,18 +1388,19 @@ export function simulateExpectedWeaponEncounter(
         }
         return [...merged.values()];
     };
-    const disableExactArmorStatusHistory = () => {
-        if (!exactArmorStatusHistoryEnabled) return;
-        exactArmorStatusHistoryEnabled = false;
+    const disableExactJointStatusHistory = () => {
+        if (!exactJointStatusHistoryEnabled) return;
+        exactJointStatusHistoryEnabled = false;
         encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates.map((state) => {
             const meanFieldState = { ...state };
             delete meanFieldState.armorStatusHistory;
+            delete meanFieldState.criticalStatusHistory;
             return meanFieldState;
         }));
     };
     const collapseEncounterPoolStates = (newlyActiveDotStatusSlots: readonly number[] = []) => {
-        if (exactArmorStatusHistoryEnabled) {
-            disableExactArmorStatusHistory();
+        if (exactJointStatusHistoryEnabled) {
+            disableExactJointStatusHistory();
             if (encounterPoolStates.length <= maxEncounterPoolStates) {
                 updateConditionalRemainingPools();
                 return;
@@ -1471,11 +1496,13 @@ export function simulateExpectedWeaponEncounter(
         poolConditionedDistributions?: readonly PoolConditionedJointStatusProcCountDistribution[],
         dotTypesToTrack: readonly StatusDamageType[] = types.filter((type) => type !== "viral"),
         armorStatusTypesToTrack: readonly StatusDamageType[] = [],
+        criticalStatusTypesToTrack: readonly StatusDamageType[] = [],
     ): Partial<Record<StatusDamageType, StatusProcCountSlot>> | undefined => {
         const uniqueTypes = [...new Set(types)];
         const trackedDotTypes = [...new Set(dotTypesToTrack)];
         const trackedDotTypeSet = new Set(trackedDotTypes);
         const trackedArmorStatusTypeSet = new Set(armorStatusTypesToTrack);
+        const trackedCriticalStatusTypeSet = new Set(criticalStatusTypesToTrack);
         const branchesViralStacks = uniqueTypes.includes("viral");
         const normalizeOutcomes = (source: readonly StatusProcCountVectorOutcome[]) => {
             const normalized = source.filter((outcome) => outcome.probability > 0);
@@ -1553,7 +1580,7 @@ export function simulateExpectedWeaponEncounter(
         // status types from the same weighted roll.
         if (
             uniqueTypes.length === 0 ||
-            uniqueTypes.length > maxTrackedDotStatusTypesPerEvent ||
+            uniqueTypes.length > maxJointStatusTypesPerEvent ||
             activeDotStatusSlots.size + trackedDotTypes.length > maxTrackedDotStatusCohorts ||
             allDistributions.some((distribution) => distribution.totalProbability <= 0) ||
             !poolStateDistributionExact ||
@@ -1628,6 +1655,31 @@ export function simulateExpectedWeaponEncounter(
                 const pendingDotDamageMultipliersByType = { ...state.pendingDotDamageMultipliersByType };
                 let viralStackExpiries = state.viralStackExpiries;
                 let armorStatusHistory = state.armorStatusHistory;
+                let criticalStatusHistory = state.criticalStatusHistory;
+                if (criticalStatusHistory && attackTime !== undefined) {
+                    const statusTime = attackTime;
+                    const freezeEnd = criticalStatusHistory.coldFreezeUntil;
+                    let coldStackExpiries = criticalStatusHistory.coldStackExpiries.filter(
+                        (expiresAt) => expiresAt > statusTime + 1e-9,
+                    );
+                    let coldFreezeUntil = freezeEnd;
+                    if (freezeEnd !== null && statusTime >= freezeEnd - 1e-9) {
+                        coldFreezeUntil = null;
+                        const residualStacks = STATUS_EFFECT_RULES.cold.residualStacksAfterFreeze ?? 3;
+                        const residualExpiry = freezeEnd +
+                            STATUS_EFFECT_RULES.cold.durationSeconds * durationMultiplier;
+                        coldStackExpiries = residualStacks > 0 && residualExpiry > statusTime + 1e-9
+                            ? Array.from({ length: residualStacks }, () => residualExpiry)
+                            : [];
+                    }
+                    criticalStatusHistory = {
+                        coldStackExpiries,
+                        coldFreezeUntil,
+                        punctureStackExpiries: criticalStatusHistory.punctureStackExpiries.filter(
+                            (expiresAt) => expiresAt > statusTime + 1e-9,
+                        ),
+                    };
+                }
                 if (armorStatusHistory) {
                     const statusTime = attackTime!;
                     const activeHeatState = armorStatusHistory.heatArmorStripState;
@@ -1714,6 +1766,73 @@ export function simulateExpectedWeaponEncounter(
                             }
                         }
                     }
+                    if (trackedCriticalStatusTypeSet.has(type)) {
+                        if (!criticalStatusHistory || attackTime === undefined) return undefined;
+                        const statusTime = attackTime;
+                        if (type === "cold") {
+                            const freezeActive = criticalStatusHistory.coldFreezeUntil !== null &&
+                                statusTime < criticalStatusHistory.coldFreezeUntil - 1e-9;
+                            if (!freezeActive) {
+                                const configuredCap = input.statusStackCaps?.cold;
+                                let stackCap = STATUS_EFFECT_RULES.cold.maxStacks ?? 10;
+                                if (Number.isFinite(configuredCap)) {
+                                    stackCap = Math.min(stackCap, Math.max(0, Math.floor(configuredCap ?? 0)));
+                                }
+                                if (state.pools.overguard > Number.EPSILON) stackCap = Math.min(stackCap, 4);
+                                const activeExpiries = criticalStatusHistory.coldStackExpiries.filter(
+                                    (expiresAt) => expiresAt > statusTime + 1e-9,
+                                );
+                                const addedStacks = Math.min(
+                                    Math.max(0, Math.floor(outcome.counts.cold ?? 0)),
+                                    Math.max(0, stackCap - activeExpiries.length),
+                                );
+                                let coldStackExpiries = activeExpiries;
+                                let coldFreezeUntil = criticalStatusHistory.coldFreezeUntil;
+                                if (addedStacks > 0) {
+                                    const durationSeconds = STATUS_EFFECT_RULES.cold.durationSeconds *
+                                        durationMultiplier;
+                                    coldStackExpiries = [
+                                        ...activeExpiries,
+                                        ...Array.from({ length: addedStacks }, () => statusTime + durationSeconds),
+                                    ];
+                                    if (stackCap >= 10 && coldStackExpiries.length >= 10 && coldFreezeUntil === null) {
+                                        coldFreezeUntil = statusTime +
+                                            (STATUS_EFFECT_RULES.cold.freezeDurationSeconds ?? 3) * durationMultiplier;
+                                        coldStackExpiries = Array.from({ length: 10 }, () => coldFreezeUntil!);
+                                    }
+                                }
+                                criticalStatusHistory = {
+                                    ...criticalStatusHistory,
+                                    coldStackExpiries,
+                                    coldFreezeUntil,
+                                };
+                            }
+                        } else if (type === "puncture") {
+                            const configuredCap = input.statusStackCaps?.puncture;
+                            let stackCap = STATUS_EFFECT_RULES.puncture.maxStacks ?? 5;
+                            if (Number.isFinite(configuredCap)) {
+                                stackCap = Math.min(stackCap, Math.max(0, Math.floor(configuredCap ?? 0)));
+                            }
+                            const activeExpiries = criticalStatusHistory.punctureStackExpiries.filter(
+                                (expiresAt) => expiresAt > statusTime + 1e-9,
+                            );
+                            const addedStacks = Math.min(
+                                Math.max(0, Math.floor(outcome.counts.puncture ?? 0)),
+                                Math.max(0, stackCap - activeExpiries.length),
+                            );
+                            const durationSeconds = STATUS_EFFECT_RULES.puncture.durationSeconds *
+                                durationMultiplier;
+                            criticalStatusHistory = {
+                                ...criticalStatusHistory,
+                                punctureStackExpiries: addedStacks > 0
+                                    ? [
+                                        ...activeExpiries,
+                                        ...Array.from({ length: addedStacks }, () => statusTime + durationSeconds),
+                                    ]
+                                    : activeExpiries,
+                            };
+                        }
+                    }
                     if (!trackedDotTypeSet.has(type)) continue;
                     const slot = slotsByType[type]!;
                     activeDotStatusMask = (activeDotStatusMask & ~slot.mask) |
@@ -1744,6 +1863,9 @@ export function simulateExpectedWeaponEncounter(
                     activeDotStatusDamageMultipliers,
                     ...(trackedArmorStatusTypeSet.size > 0 && armorStatusHistory !== undefined
                         ? { armorStatusHistory }
+                        : {}),
+                    ...(trackedCriticalStatusTypeSet.size > 0 && criticalStatusHistory !== undefined
+                        ? { criticalStatusHistory }
                         : {}),
                     pendingDotDamageMultipliersByType,
                     pendingDotDamageMultipliersByProjectileByType: undefined,
@@ -1808,7 +1930,7 @@ export function simulateExpectedWeaponEncounter(
         const poolsBefore = { ...remainingPools };
         const directInputForState = (state: EncounterPoolState): DirectTargetDamageInput => {
             let stateInput = directInput;
-            if (exactArmorStatusHistoryEnabled && state.armorStatusHistory !== undefined) {
+            if (exactJointStatusHistoryEnabled && state.armorStatusHistory !== undefined) {
                 const corrosiveStacks = state.armorStatusHistory.corrosiveStackExpiries.filter(
                     (expiresAt) => expiresAt > eventTime + 1e-9,
                 ).length;
@@ -1822,6 +1944,47 @@ export function simulateExpectedWeaponEncounter(
                     ...stateInput,
                     armor: armorAfterBaseStrip * (1 - corrosiveStrip) * (1 - heatArmorStrip),
                 };
+            }
+            if (exactJointStatusHistoryEnabled && state.criticalStatusHistory !== undefined) {
+                const history = state.criticalStatusHistory;
+                const coldFreezeUntil = history.coldFreezeUntil;
+                let coldStacks = history.coldStackExpiries.filter(
+                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                ).length;
+                if (coldFreezeUntil !== null && eventTime < coldFreezeUntil - 1e-9) {
+                    coldStacks = 10;
+                } else if (coldFreezeUntil !== null) {
+                    const residualExpiry = coldFreezeUntil +
+                        STATUS_EFFECT_RULES.cold.durationSeconds * durationMultiplier;
+                    coldStacks = STATUS_EFFECT_RULES.cold.residualStacksAfterFreeze ?? 3;
+                    if (eventTime >= residualExpiry - 1e-9) coldStacks = 0;
+                }
+                const punctureStacks = history.punctureStackExpiries.filter(
+                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                ).length;
+                const coldCritBonus = coldStacks >= 10
+                    ? 1
+                    : coldStacks > 0
+                        ? Math.min(0.45, 0.1 + (coldStacks - 1) * 0.05)
+                        : 0;
+                const punctureCritBonus = Math.min(0.25, punctureStacks * 0.05);
+                if (stateInput.critChance !== undefined && stateInput.critMultiplier !== undefined) {
+                    const hitOutcomes = getHitDamageMultiplierOutcomes(
+                        stateInput.critChance + punctureCritBonus,
+                        stateInput.critMultiplier + coldCritBonus,
+                        stateInput.nonCriticalHitDamageProcs,
+                        stateInput.hitLocation,
+                        stateInput.critTierEnhancementChance,
+                    );
+                    stateInput = {
+                        ...stateInput,
+                        expectedHitDamageMultiplier: hitOutcomes.reduce(
+                            (sum, outcome) => sum + outcome.multiplier * outcome.probability,
+                            0,
+                        ),
+                        hitDamageMultiplierOutcomes: hitOutcomes,
+                    };
+                }
             }
             if (!exactViralStackHistoryEnabled || state.viralStackExpiries === undefined) return stateInput;
             const expectedQueueViralBonus = expectedLinearStackBonus("viral", 1, 0.25);
@@ -2144,10 +2307,34 @@ export function simulateExpectedWeaponEncounter(
             }> = [];
             let transitionCount = 0;
             for (const state of encounterPoolStates) {
+                const stateInput = directInputForState(state);
+                const stateHitDamageMultiplierOutcomes = stateInput.hitDamageMultiplierOutcomes ??
+                    hitDamageMultiplierOutcomes;
+                const stateExpectedDamageMultiplier = finiteNonNegative(
+                    stateInput.expectedDamageMultiplier ?? projectileCount,
+                );
+                const stateExactOutcomeSupported = stateHitDamageMultiplierOutcomes !== null &&
+                    Math.abs(stateExpectedDamageMultiplier - projectileCount) <= 1e-9 &&
+                    !(projectileCount <= 0 &&
+                        finiteNonNegative(stateInput.singleProjectileDamageBonus ?? 0) > 0);
+                const statePrecomputedAttackDamageMultiplierOutcomes = stateExactOutcomeSupported
+                    ? getAttackDamageMultiplierOutcomes(
+                        projectileCount,
+                        finiteNonNegative(stateInput.singleProjectileDamageBonus ?? 0),
+                        stateHitDamageMultiplierOutcomes!,
+                        MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES,
+                        stateInput.trackFractionalProjectilePresence === true,
+                        canTrackProjectileDotCritStatus,
+                    )
+                    : null;
+                if (!statePrecomputedAttackDamageMultiplierOutcomes) {
+                    transitionCount = maxPoolTransitionsPerEvent + 1;
+                    break;
+                }
                 const result = calculateDirectDamageToInitialPools({
-                    ...directInputForState(state),
+                    ...stateInput,
                     includePoolDamageOutcomes: true,
-                    precomputedAttackDamageMultiplierOutcomes,
+                    precomputedAttackDamageMultiplierOutcomes: statePrecomputedAttackDamageMultiplierOutcomes,
                     health: state.pools.health,
                     shields: state.pools.shields,
                     overguard: state.pools.overguard,
@@ -2203,6 +2390,13 @@ export function simulateExpectedWeaponEncounter(
                                 activeDotStatusMask: state.activeDotStatusMask,
                                 activeDotStatusDamageMultipliers: [...state.activeDotStatusDamageMultipliers],
                                 armorStatusHistory: state.armorStatusHistory,
+                                criticalStatusHistory: state.criticalStatusHistory === undefined
+                                    ? undefined
+                                    : {
+                                        ...state.criticalStatusHistory,
+                                        coldStackExpiries: [...state.criticalStatusHistory.coldStackExpiries],
+                                        punctureStackExpiries: [...state.criticalStatusHistory.punctureStackExpiries],
+                                    },
                                 viralStackExpiries: state.viralStackExpiries === undefined
                                     ? undefined
                                     : [...state.viralStackExpiries],
@@ -2295,6 +2489,13 @@ export function simulateExpectedWeaponEncounter(
                         activeDotStatusMask: state.activeDotStatusMask,
                         activeDotStatusDamageMultipliers: [...state.activeDotStatusDamageMultipliers],
                         armorStatusHistory: state.armorStatusHistory,
+                        criticalStatusHistory: state.criticalStatusHistory === undefined
+                            ? undefined
+                            : {
+                                ...state.criticalStatusHistory,
+                                coldStackExpiries: [...state.criticalStatusHistory.coldStackExpiries],
+                                punctureStackExpiries: [...state.criticalStatusHistory.punctureStackExpiries],
+                            },
                         viralStackExpiries: state.viralStackExpiries === undefined
                             ? undefined
                             : [...state.viralStackExpiries],
@@ -2468,6 +2669,13 @@ export function simulateExpectedWeaponEncounter(
                     activeDotStatusMask,
                     activeDotStatusDamageMultipliers,
                     armorStatusHistory: state.armorStatusHistory,
+                    criticalStatusHistory: state.criticalStatusHistory === undefined
+                        ? undefined
+                        : {
+                            ...state.criticalStatusHistory,
+                            coldStackExpiries: [...state.criticalStatusHistory.coldStackExpiries],
+                            punctureStackExpiries: [...state.criticalStatusHistory.punctureStackExpiries],
+                        },
                     viralStackExpiries: state.viralStackExpiries === undefined
                         ? undefined
                         : [...state.viralStackExpiries],
@@ -2902,14 +3110,14 @@ export function simulateExpectedWeaponEncounter(
             } else {
                 const activeDotTypes = STATUS_DAMAGE_TYPES.filter((type) => {
                     const rule = STATUS_EFFECT_RULES[type];
-                    return (!exactArmorStatusHistoryEnabled || (type !== "heat" && type !== "gas")) &&
+                    return (!exactJointStatusHistoryEnabled || (type !== "heat" && type !== "gas")) &&
                         !immuneTypes.has(type) &&
                         finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 &&
                         rule.firstTickSeconds !== null &&
                         countStatusDamageTicks(type, rule.durationSeconds * durationMultiplier) > 0 &&
                         finiteNonNegative(statusInput.dotDamagePerAttackByType?.[type] ?? 0) > 0;
                 });
-                const armorStatusTypes = exactArmorStatusHistoryEnabled
+                const armorStatusTypes = exactJointStatusHistoryEnabled
                     ? (["corrosive", "heat"] as const).filter((type) =>
                         !immuneTypes.has(type) &&
                         finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 &&
@@ -2917,9 +3125,19 @@ export function simulateExpectedWeaponEncounter(
                             finiteNonNegative(statusInput.statusStackCaps?.[type] ?? 0) > 0),
                     )
                     : [];
-                const jointHistoryTypes = [...new Set([...activeDotTypes, ...armorStatusTypes])];
+                const criticalStatusTypes = exactJointStatusHistoryEnabled
+                    ? (["cold", "puncture"] as const).filter((type) =>
+                        !immuneTypes.has(type) &&
+                        finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 &&
+                        (!Number.isFinite(statusInput.statusStackCaps?.[type]) ||
+                            finiteNonNegative(statusInput.statusStackCaps?.[type] ?? 0) > 0),
+                    )
+                    : [];
+                const jointHistoryTypes = [
+                    ...new Set([...activeDotTypes, ...armorStatusTypes, ...criticalStatusTypes]),
+                ];
                 const canAddViralToJointTypes = exactViralStackHistoryEnabled &&
-                    jointHistoryTypes.length < maxTrackedDotStatusTypesPerEvent &&
+                    jointHistoryTypes.length < maxJointStatusTypesPerEvent &&
                         finiteNonNegative(ordinaryApplications.viral ?? 0) > 1e-9 &&
                         !immuneTypes.has("viral");
                 const jointTypes = [
@@ -2957,7 +3175,7 @@ export function simulateExpectedWeaponEncounter(
                     magneticEligibilityIsStable &&
                     poolStateDistributionExact &&
                     jointHistoryTypes.length > 0 &&
-                    jointTypes.length <= maxTrackedDotStatusTypesPerEvent &&
+                    jointTypes.length <= maxJointStatusTypesPerEvent &&
                     activeDotTypes.every((type) =>
                         type !== "heat" &&
                         type !== "gas" &&
@@ -3155,7 +3373,7 @@ export function simulateExpectedWeaponEncounter(
     const expectedStatusApplicationsForCurrentPools = (currentProjectileCount: number, statusInput: ExpectedWeaponEncounterInput = input) => {
         const canReweight = statusInput.statusProcWeightsByType !== undefined && statusInput.statusRollsPerAttack !== undefined;
         const hasPoolDependentMagneticEligibility = canReweight &&
-            (exactViralStackHistoryEnabled || exactArmorStatusHistoryEnabled || hasConfiguredDotDamage) &&
+            (exactViralStackHistoryEnabled || exactJointStatusHistoryEnabled || hasConfiguredDotDamage) &&
             Number.isInteger(currentProjectileCount) &&
             currentProjectileCount > 0 &&
             currentProjectileCount <= 12 &&
@@ -3837,7 +4055,7 @@ export function simulateExpectedWeaponEncounter(
                 finiteNonNegative(input.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
                 finiteNonNegative(applicationsByType[type] ?? 0) > 0;
         });
-        const jointDotTypes = exactArmorStatusHistoryEnabled
+        const jointDotTypes = exactJointStatusHistoryEnabled
             ? trackableDotTypes.filter((type) =>
                 type !== "heat" &&
                 type !== "gas" &&
@@ -3857,14 +4075,20 @@ export function simulateExpectedWeaponEncounter(
                 : undefined
         );
         const jointHasViralHistory = jointDistributionForBranching?.types.includes("viral") ?? false;
-        const armorStatusTypesForBranching = exactArmorStatusHistoryEnabled
+        const armorStatusTypesForBranching = exactJointStatusHistoryEnabled
             ? (["corrosive", "heat"] as const).filter((type) =>
+                jointDistributionForBranching?.types.includes(type) ?? false,
+            )
+            : [];
+        const criticalStatusTypesForBranching = exactJointStatusHistoryEnabled
+            ? (["cold", "puncture"] as const).filter((type) =>
                 jointDistributionForBranching?.types.includes(type) ?? false,
             )
             : [];
         const expectedJointStatusTypes = new Set([
             ...jointDotTypes,
             ...armorStatusTypesForBranching,
+            ...criticalStatusTypesForBranching,
             ...(jointHasViralHistory ? ["viral" as const] : []),
         ]);
         const jointTypesMatchTrackableDots = jointDistributionForBranching !== undefined &&
@@ -3893,15 +4117,20 @@ export function simulateExpectedWeaponEncounter(
                 poolConditionedJointProcCountDistributions,
                 jointDotTypes,
                 armorStatusTypesForBranching,
+                criticalStatusTypesForBranching,
             )
             : undefined;
         if (
-            exactArmorStatusHistoryEnabled &&
-            (finiteNonNegative(input.statusProcWeightsByType?.corrosive ?? 0) > 1e-9 ||
-                finiteNonNegative(input.statusProcWeightsByType?.heat ?? 0) > 1e-9) &&
+            exactJointStatusHistoryEnabled &&
+            (["cold", "puncture", "corrosive", "heat"] as const).some((type) =>
+                !statusImmuneTypes.has(type) &&
+                finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) > 1e-9 &&
+                (!Number.isFinite(input.statusStackCaps?.[type]) ||
+                    finiteNonNegative(input.statusStackCaps?.[type] ?? 0) > 0),
+            ) &&
             (!jointTypesMatchTrackableDots || jointStatusCountSlots === undefined)
         ) {
-            disableExactArmorStatusHistory();
+            disableExactJointStatusHistory();
         }
         for (const [type, totalDamage] of Object.entries(input.dotDamagePerAttackByType ?? {}) as Array<[StatusDamageType, number]>) {
             // The expected encounter handles weapon Heat procs as one refreshed,
@@ -3959,7 +4188,7 @@ export function simulateExpectedWeaponEncounter(
                 0,
             );
             const jointStatusCountSlot = jointStatusCountSlots?.[type];
-            const countAlreadyTrackedByArmorHistory = exactArmorStatusHistoryEnabled &&
+            const countAlreadyTrackedByArmorHistory = exactJointStatusHistoryEnabled &&
                 (type === "heat" || type === "corrosive");
             const canTrackExactProcCount = !countAlreadyTrackedByArmorHistory &&
                 type !== "gas" &&
@@ -5677,7 +5906,12 @@ function weightedStatusProcCountVectorDistribution(
 ): StatusProcCountVectorOutcome[] | null {
     const projectileCount = finiteNonNegative(projectileCountRaw);
     const uniqueTypes = [...new Set(types)];
-    if (uniqueTypes.length === 0 || uniqueTypes.length > 3 || projectileCount <= 0 || projectileCount > 12) return null;
+    if (
+        uniqueTypes.length === 0 ||
+        uniqueTypes.length > MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT ||
+        projectileCount <= 0 ||
+        projectileCount > 12
+    ) return null;
     const typeProbabilities = uniqueTypes.map((type) => clampProbability(typeProbabilitiesByType[type] ?? 0));
     const selectedProbability = typeProbabilities.reduce((sum, probability) => sum + probability, 0);
     if (selectedProbability > 1 + 1e-9) return null;
