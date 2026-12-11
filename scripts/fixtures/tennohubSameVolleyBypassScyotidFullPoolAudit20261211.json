@@ -1,0 +1,1319 @@
+{
+  "weapon": "Scyotid",
+  "attack": "Auto",
+  "faction": "Grineer",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 10000,
+    "shields": 150,
+    "overguard": 0,
+    "armor": 3000,
+    "statusImmuneTypes": [
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "blast",
+      "gas",
+      "magnetic",
+      "viral",
+      "corrosive",
+      "void",
+      "tau",
+      "toxin",
+      "impact",
+      "heat"
+    ]
+  },
+  "statusImmuneTypes": [
+    "puncture",
+    "slash",
+    "cold",
+    "electricity",
+    "blast",
+    "gas",
+    "magnetic",
+    "viral",
+    "corrosive",
+    "void",
+    "tau",
+    "toxin",
+    "impact",
+    "heat"
+  ],
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 61,
+  "optimizerBuild": [
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Accelerated Isotope",
+      "rank": 3
+    },
+    {
+      "name": "Hornet Strike",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Gunslinger",
+      "rank": 5
+    },
+    {
+      "name": "Creeping Bullseye",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 0.8267195767195767,
+    "damagePerSecond": 12277.44
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 18367.1,
+  "exactLegalOneModNeighbors": 273,
+  "exactScoresComputed": 273,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Accelerated Isotope",
+      "rank": 3
+    },
+    {
+      "name": "Hornet Strike",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Gunslinger",
+      "rank": 5
+    },
+    {
+      "name": "Creeping Bullseye",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 0.8267195767195767,
+    "damagePerSecond": 12277.44
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pressurized Magazine",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8482282208922004,
+        "damagePerSecond": 11966.1192
+      },
+      "arcane": null,
+      "proxyScore": 9783.537045094195,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Pressurized Magazine"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Gambit",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9191176470588236,
+        "damagePerSecond": 11043.199999999999
+      },
+      "arcane": null,
+      "proxyScore": 8835.160404756132,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962
+      },
+      "arcane": null,
+      "proxyScore": 10060.322179924202,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Anemic Agility"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962.000000000004
+      },
+      "arcane": null,
+      "proxyScore": 9680.001066941433,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Expel Grineer",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962.000000000002
+      },
+      "arcane": null,
+      "proxyScore": 9821.659619140577,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Expel Grineer"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Hollow Point",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962.000000000002
+      },
+      "arcane": null,
+      "proxyScore": 9966.854084934934,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Hollow Point"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Target Cracker",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962.000000000004
+      },
+      "arcane": null,
+      "proxyScore": 10457.02723665304,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Target Cracker"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9827044025157232,
+        "damagePerSecond": 10328.640000000001
+      },
+      "arcane": null,
+      "proxyScore": 9798.128393435358,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9827044025157232,
+        "damagePerSecond": 10328.640000000001
+      },
+      "arcane": null,
+      "proxyScore": 9262.756998369514,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Jolt"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9827044025157232,
+        "damagePerSecond": 10328.640000000001
+      },
+      "arcane": null,
+      "proxyScore": 9262.756998369514,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Pistol Pestilence"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Target Cracker",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962.000000000004
+      },
+      "arcane": null,
+      "proxyScore": 10457.02723665304,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Target Cracker"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962
+      },
+      "arcane": null,
+      "proxyScore": 10060.322179924202,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Anemic Agility"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Hollow Point",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962.000000000002
+      },
+      "arcane": null,
+      "proxyScore": 9966.854084934934,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Hollow Point"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Expel Grineer",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962.000000000002
+      },
+      "arcane": null,
+      "proxyScore": 9821.659619140577,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Expel Grineer"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9827044025157232,
+        "damagePerSecond": 10328.640000000001
+      },
+      "arcane": null,
+      "proxyScore": 9798.128393435358,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pressurized Magazine",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8482282208922004,
+        "damagePerSecond": 11966.1192
+      },
+      "arcane": null,
+      "proxyScore": 9783.537045094195,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Pressurized Magazine"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9259259259259258,
+        "damagePerSecond": 10962.000000000004
+      },
+      "arcane": null,
+      "proxyScore": 9680.001066941433,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Sharpened Bullets",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9827044025157232,
+        "damagePerSecond": 10328.640000000001
+      },
+      "arcane": null,
+      "proxyScore": 9299.560575990963,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Sharpened Bullets"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9827044025157232,
+        "damagePerSecond": 10328.640000000001
+      },
+      "arcane": null,
+      "proxyScore": 9262.756998369514,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Jolt"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9827044025157232,
+        "damagePerSecond": 10328.640000000001
+      },
+      "arcane": null,
+      "proxyScore": 9262.756998369514,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Pistol Pestilence"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Sharpened Bullets",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1574074074074072,
+        "damagePerSecond": 8769.600000000002
+      },
+      "arcane": null,
+      "proxyScore": 9187.44403859734,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Sharpened Bullets"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Target Cracker",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.085069444444446,
+        "damagePerSecond": 9354.239999999994
+      },
+      "arcane": null,
+      "proxyScore": 8977.188183990598,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Target Cracker"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1574074074074072,
+        "damagePerSecond": 8769.600000000002
+      },
+      "arcane": null,
+      "proxyScore": 8962.647723535621,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Jolt"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1574074074074072,
+        "damagePerSecond": 8769.600000000002
+      },
+      "arcane": null,
+      "proxyScore": 8962.647723535621,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Pistol Pestilence"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.0850694444444453,
+        "damagePerSecond": 9354.240000000003
+      },
+      "arcane": null,
+      "proxyScore": 8918.181668027155,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Galvanized Shot"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

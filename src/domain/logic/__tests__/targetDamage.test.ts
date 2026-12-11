@@ -637,6 +637,41 @@ describe("target damage progress across defense pools", () => {
         expect(mixedStatuses.directDamageByPool.health).toBeCloseTo(500, 8);
     });
 
+    it.each(["toxin", "true"] as const)(
+        "branches same-volley %s damage through Health while Impact consumes Shields",
+        (bypassType) => {
+            const damageByType = { impact: 100, [bypassType]: 100 };
+            const encounter = simulateExpectedWeaponEncounter({
+                damageByType,
+                rawDamageByType: damageByType,
+                baseDamageTotal: 200,
+                health: 210,
+                shields: 150,
+                overguard: 0,
+                armor: 0,
+                faction: "",
+                expectedProjectiles: 2,
+                expectedDamageMultiplier: 2,
+                attackIntervalSeconds: 1,
+                shotsPerMagazine: 2,
+                reloadDurationSeconds: 0,
+                statusProcWeightsByType: { radiation: 1 },
+                statusRollsPerAttack: 1,
+                directDamagePerStatusBonus: 1,
+                attackCountLimit: 2,
+                maxAttacks: 2,
+                maxDurationSeconds: 2,
+            });
+
+            // Each pellet's bypass damage reaches Health while Impact consumes
+            // Shields. A first-pellet Radiation proc doubles pellet two and kills
+            // immediately in half of outcomes; other branches die next attack.
+            expect(encounter.timeToKillSeconds).toBeCloseTo(0.5, 10);
+            expect(encounter.directDamageByPool.shields).toBeCloseTo(150, 10);
+            expect(encounter.directDamageByPool.health).toBeCloseTo(210, 10);
+        },
+    );
+
     it("keeps proc-time DoT inheritance separate from the rejected tick-time diagnostic", () => {
         const input = {
             damageByType: { impact: 1 },

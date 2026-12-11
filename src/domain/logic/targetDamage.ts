@@ -2699,11 +2699,6 @@ export function simulateExpectedWeaponEncounter(
                 (input.uniqueStatusProcsPerAttack?.length ?? 0) > 0 ||
                 magneticBreakProcActive ||
                 encounterPoolStates.some((state) => state.statusCountStackExpiriesByType === undefined) ||
-                (encounterPoolStates.some((state) => state.pools.shields > Number.EPSILON) && (
-                    finiteNonNegative(directInput.damageByType.toxin ?? 0) > 1e-9 &&
-                        directInput.toxinBypassesShields !== false ||
-                    finiteNonNegative(directInput.damageByType.true ?? 0) > 1e-9
-                )) ||
                 input.enemyShieldGateHitMode === "blockedArea"
             ) return false;
 

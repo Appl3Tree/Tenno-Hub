@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (Toxin and True damage in same-volley pool histories)
+
+- **Shared encounter math:** The bounded exact same-volley path now retains its pool-by-pool projectile sequence when direct Toxin or True damage can bypass Shields. Each pellet routes those channels through the same pool calculator; Overguard still absorbs all damage while present, and later pellets stop after Health depletion.
+- **Exact oracle:** For two Impact + Toxin or Impact + True projectiles against 210 Health / 150 Shields, 50% Radiation proc chance, and +100% direct damage per active status type, the first-pellet proc branch kills during the first volley and the other branches die on the next attack. Exact Expected TTK is **0.5s**, with **150 Shield / 210 Health** damage. The former mean-field fallback scored this setup as an immediate **0s** kill.
+- **Optimizer holdout:** Scyotid Auto / Grineer / Realistic / 10,000 Health / 150 Shields / 3,000 Armor, with only Radiation status eligible, scored **0.8267s**. Its exact full-catalog one-mod scan found no improving neighbor across **273** legal builds; the local Node optimizer run took **18.4s**. This is bounded same-model evidence, not global optimality or Underframe superiority. Fixture: `scripts/fixtures/tennohubSameVolleyBypassScyotidFullPoolAudit20261211.json`.
+- **Validation:** `targetDamage.test.ts` passes **200/200**; TypeScript, focused ESLint, diff check, and production build validation are recorded for this patch.
+- **Remaining limits:** The same-volley branch remains bounded to at most six projectiles and six ordinary status rolls per projectile, neutral Impact/Radiation/Void proc types, and the existing transition budget. DoT, Tau, Magnetic break events, external/forced/expected/unique procs, blocked-area Shield Gate, and unsupported sequences retain fallback behavior.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (Health depletion ends finite target scoring)
 
 - **Shared encounter math:** Finite scoring now ends when Health reaches zero if the target started with positive Health, even when Shields or Overguard remain. This kill boundary is applied to direct hits, same-volley branches, status ticks, collateral damage, exact and fallback transitions, and direct attack sequences. Profiles that start with zero Health retain the all-pools-empty rule.

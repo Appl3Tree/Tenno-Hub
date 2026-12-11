@@ -1,3 +1,13 @@
+## D88-SAME-VOLLEY-TOXIN-TRUE-POOL-HISTORIES-20261211
+
+The exact same-volley status/pool path no longer falls back solely because direct Toxin or True damage can bypass Shields. It retains the existing per-pellet pool update, so Impact consumes Shields while bypass damage reaches Health; Overguard still receives both damage types while present. The D87 Health-depletion rule stops later pellets once Health is empty.
+
+The closed-form oracle uses two 100 Impact + 100 Toxin (or True) pellets, 210 Health, 150 Shields, one expected Radiation roll across the volley (50% per pellet), and +100% direct damage per active status type. If the first pellet procs Radiation, the second pellet is boosted and kills in the first volley; the other half survive with 10 Health and die at the next attack. Expected TTK is **0.5s**, with **150 Shield / 210 Health** damage. The previous mean-field fallback returned **0s** because it averaged within-volley status damage before target-death branching. `targetDamage.test.ts` passes **200/200**.
+
+The Scyotid Auto full-catalog holdout used Grineer / Realistic / 10,000 Health / 150 Shields / no Overguard / 3,000 Armor, with Radiation as the only eligible status. It scored **0.826720s**; the exact legal one-mod scan found no improving neighbor across **273** builds. One local Node run took **18.4s**. This is a bounded same-model secondary-weapon check, not global-optimality, Underframe-superiority, or live-game evidence. Fixture: `scripts/fixtures/tennohubSameVolleyBypassScyotidFullPoolAudit20261211.json`.
+
+The exact branch remains limited to six projectiles, six ordinary status rolls per projectile, neutral Impact/Radiation/Void status procs, and existing transition bounds. DoT, Tau, Magnetic break events, external/forced/expected/unique procs, blocked-area Shield Gate, and unsupported attack sequences still use fallback scoring.
+
 ## D87-HEALTH-DEPLETION-KILL-BOUNDARY-20261211
 
 Finite encounter and direct-sequence scoring now treats Health as the kill boundary when initial Health is positive. Once Health reaches zero, later direct damage, status ticks, collateral events, and same-volley branches stop even if Shields or Overguard remain. Zero-initial-Health profiles still require all pools to empty. Terminal `remainingPools` is normalized to zero after defeat; per-pool damage totals preserve where damage was actually applied.
