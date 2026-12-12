@@ -1,3 +1,19 @@
+## D91-CORROSIVE-MIXED-DEFENSE-OPTIMIZER-REFRESH-20261211
+
+The D90 same-volley Corrosive transition changes the Laetum optimizer choice on Corpus / Realistic / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor. The previous regression expected a Jolt build at **4.105263s**. The current optimizer selects Primed Expel Corpus R10, Frostbite R3, Primed Convulsion R10, Scorch R3, Anemic Agility R5, Galvanized Shot R10, Galvanized Diffusion R10, and Pistol Elementalist R5 at **4.000000s**. The full exact legal one-mod neighborhood has **271** builds and no improvement; optimizer time was **127.7s** in one local Node run. This is a bounded same-model local-search result, not global optimality or Underframe superiority.
+
+The cross-class Galvanized-cadence regression also changes Nataruk Perfect Shot's Expected TTK from **2.3052631579s** to **2.3052605636s**. Its optimizer result still matches the independent encounter scorer; the fixture expectation now reflects the current exact path.
+
+Fixture: `scripts/fixtures/tennohubCorrosiveVolleyLaetumMixedPoolFullPoolAudit20261211.json`.
+
+Reproduce the Laetum audit with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon=Laetum --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 > scripts/fixtures/tennohubCorrosiveVolleyLaetumMixedPoolFullPoolAudit20261211.json
+```
+
+The D90-focused `targetDamage.test.ts` suite passes **201/201**, and the two refreshed optimizer regressions pass **2/2**. Test-project TypeScript, focused ESLint, and diff check pass. The repository-wide one-worker suite was attempted after D90 but interrupted during long optimizer tests without a final report; it remains incomplete.
+
 ## D90-SAME-VOLLEY-CORROSIVE-ARMOR-HISTORY-20261211
 
 The bounded exact per-projectile status branch now carries Corrosive armor stacks through a multishot trigger. Each pellet resolves damage against the armor state left by earlier pellets; a Corrosive proc is added after its own hit, with normal duration and configured stack-cap handling. This enables the path when Corrosive is the only eligible status or alongside supported neutral Impact/Radiation/Void rolls. Magnetic remains excluded because its pool and break events have separate timing. Other unsupported status, sequence, and area cases keep their fallback behavior.

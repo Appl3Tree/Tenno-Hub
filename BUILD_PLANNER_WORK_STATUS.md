@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (Corrosive mixed-defense optimizer regression refresh)
+
+- **Optimizer impact:** The D90 same-volley Corrosive correction changes Laetum's mixed-defense Corpus Expected TTK winner from the previous Jolt list at **4.1053s** to **4.0000s** with Primed Expel Corpus, Frostbite, Primed Convulsion, Scorch, Anemic Agility, Galvanized Shot, Galvanized Diffusion, and Pistol Elementalist. A full exact one-mod scan found no improvement across **271** legal neighbors; the local Node audit took **127.7s**. Fixture: `scripts/fixtures/tennohubCorrosiveVolleyLaetumMixedPoolFullPoolAudit20261211.json`.
+- **Regression refresh:** The cross-class optimizer oracle now records Nataruk Perfect Shot at **2.3052605636s** (previous expectation **2.3052631579s**). The Laetum regression checks the updated 4.0s score and no longer requires Jolt, whose prior selection followed the old scorer.
+- **Validation:** The exact optimizer audit returned no improving legal one-mod neighbor. The D90-focused target-damage suite remains **201/201**; the refreshed optimizer regressions pass **2/2**, test-project TypeScript, focused ESLint, and diff check pass.
+- **Full-suite status:** A one-worker repository run emitted failures and then spent an extended period in timeout-heavy optimizer tests. It was interrupted without a final summary, so it is recorded as incomplete, not passed. Targeted checks remain the validation for this narrow follow-up.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (same-volley Corrosive armor history)
 
 - **Shared encounter math:** Bounded exact multishot branches now apply each Corrosive proc after its projectile, so later projectiles in the same trigger use armor reduced by earlier pellets. The proc never reduces armor for the hit that caused it. Corrosive can coexist with supported neutral Impact/Radiation/Void procs; Magnetic and other unsupported status histories retain the prior fallback.
