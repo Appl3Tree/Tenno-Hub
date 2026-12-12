@@ -5695,6 +5695,43 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBeCloseTo(1_000 - 73 / 36, 10);
     });
 
+    it("retains each projectile's critical seed across multiple DoT types and pool caps", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 80,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { slash: 1, toxin: 1 },
+            statusRollsPerAttack: 2,
+            dotDamagePerAttackByType: { slash: 12, toxin: 24 },
+            dotDamagePerApplicationByType: { slash: 12, toxin: 24 },
+            attackIntervalSeconds: 2,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // With no crits (25% of volleys), 30 Health remains and the two normal
+        // seeds deal 4 first-tick damage in expectation. With one crit (50%),
+        // 5 Health remains; the four equally likely Slash/Toxin assignments
+        // cap at 4, 5, 5, and 5 damage after applying their own source seed.
+        // Two crits (25%) kill the target before either DoT is scheduled. The
+        // exact expectation is 70 direct damage, 3.375 tick damage, and 6.625
+        // remaining Health. Status-application reporting retains the expected
+        // attack rolls even when a hit-history branch dies during the volley.
+        expect(result.directDamageByPool.health).toBeCloseTo(70, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(1, 10);
+        expect(result.statusApplicationsByType.toxin).toBeCloseTo(1, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(3.375, 10);
+        expect(result.remainingPools.health).toBeCloseTo(6.625, 10);
+    });
+
     it("weights multi-projectile status sequences per retained pool history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },

@@ -1,0 +1,48 @@
+{
+  "checkpoint": "D127-MULTIPLE-DOT-PROJECTILE-CRIT-SEED-CAP-ORACLE-20261212",
+  "purpose": "Verify multiple DoT types retain their source projectile's normalized critical seed when direct-hit histories and later tick damage are capped by Health.",
+  "input": {
+    "damageByType": { "impact": 25 },
+    "health": 80,
+    "shields": 0,
+    "overguard": 0,
+    "critChance": 0.5,
+    "critMultiplier": 2,
+    "expectedProjectiles": 2,
+    "expectedDamageMultiplier": 2,
+    "statusProcWeightsByType": { "slash": 1, "toxin": 1 },
+    "statusRollsPerAttack": 2,
+    "dotDamagePerAttackByType": { "slash": 12, "toxin": 24 },
+    "dotDamagePerApplicationByType": { "slash": 12, "toxin": 24 },
+    "attackCountLimit": 1,
+    "maxDurationSeconds": 1.1
+  },
+  "closedForm": {
+    "zeroCriticalHits": {
+      "probability": 0.25,
+      "directDamage": 50,
+      "healthBeforeTick": 30,
+      "expectedTickDamage": 4
+    },
+    "oneCriticalHit": {
+      "probability": 0.5,
+      "directDamage": 75,
+      "healthBeforeTick": 5,
+      "sourceSeedMultipliers": { "normal": 0.6666666666666666, "critical": 1.3333333333333333 },
+      "fourTypeAssignmentsCappedAtHealth": [4, 5, 5, 5],
+      "expectedTickDamage": 4.75
+    },
+    "twoCriticalHits": {
+      "probability": 0.25,
+      "directDamageCappedByHealth": 80,
+      "targetDefeatedBeforeStatusTicks": true
+    }
+  },
+  "expected": {
+    "directDamageByPool": { "overguard": 0, "shields": 0, "health": 70 },
+    "statusApplicationsByType": { "slash": 1, "toxin": 1 },
+    "statusDamageByPool": { "overguard": 0, "shields": 0, "health": 3.375 },
+    "remainingPools": { "overguard": 0, "shields": 0, "health": 6.625 }
+  },
+  "regressionTest": "retains each projectile's critical seed across multiple DoT types and pool caps in src/domain/logic/__tests__/targetDamage.test.ts"
+}

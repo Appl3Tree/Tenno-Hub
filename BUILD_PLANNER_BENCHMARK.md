@@ -1,4 +1,16 @@
-# D126-FRACTIONAL-MULTIPLE-DOT-HISTORIES-20261212
+# D127-MULTIPLE-DOT-PROJECTILE-CRIT-SEEDS-AND-POOL-CAPS-20261212
+
+This regression audit checks that separate DoT types retain the critical seed of the projectile that applied each proc, even when direct hits and later ticks are capped by the target's remaining Health. No production scoring code changed.
+
+## Exact one-volley oracle
+
+Two 25-Impact projectiles each produce one Slash-or-Toxin roll. Critical Chance is 50% with a 2× Critical Damage multiplier; Health is 80; per-application DoT damage is 12 Slash / 24 Toxin. The normalized source seeds are 2/3 for a normal hit and 4/3 for a critical hit. With zero criticals (25% probability), 30 Health remains and the first ticks deal 4. With one critical (50%), 5 Health remains; the four equally likely Slash/Toxin assignments cap at **4 / 5 / 5 / 5** damage, averaging 4.75. Two criticals (25%) defeat the target during the direct volley, so no tick damage follows. Expected totals are **70 direct Health damage**, **3.375 first-tick status damage**, and **6.625 Health remaining**. Regression: `retains each projectile's critical seed across multiple DoT types and pool caps` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+Fixture: `scripts/fixtures/tennohubMultipleDotProjectileCritSeedCapOracle20261212.json`.
+
+Validation: `targetDamage.test.ts` passes **237/237**; `npx tsc -b --pretty false`, focused ESLint, and `git diff --check` pass. This is a simulator regression only; the full repository suite, production build, and Underframe comparison were not run for this checkpoint.
+
+## D126-FRACTIONAL-MULTIPLE-DOT-HISTORIES-20261212
 
 The bounded exact fractional Magnetic/Viral path now accepts multiple explicitly per-application non-Heat/Gas DoTs. Every configured DoT type must have a supported status tick timeline, explicit per-application damage, and no configured seed, accumulator, or stack cap. DoT counts, pool state, Magnetic stacks, and Viral stacks remain attached to one outcome branch; existing status-vector, cohort, transition, and state budgets still apply. Unsupported sources and shapes keep their prior fallback.
 
