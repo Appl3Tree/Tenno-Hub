@@ -1,0 +1,883 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "cold",
+      "heat",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "viral",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "cold",
+    "heat",
+    "electricity",
+    "toxin",
+    "blast",
+    "radiation",
+    "gas",
+    "viral",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 4,
+  "formaLimit": 1,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Ice Storm",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 5.533217242159325,
+    "damagePerSecond": 22590.835409024905
+  },
+  "optimizerFormaUsed": 0,
+  "optimizerElapsedMs": 26946.1,
+  "exactLegalOneModNeighbors": 227,
+  "exactScoresComputed": 227,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Ice Storm",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 5.533217242159325,
+    "damagePerSecond": 22590.835409024905
+  },
+  "bestNeighborFormaUsed": 0,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.753591933620895,
+        "damagePerSecond": 21725.558823448588
+      },
+      "arcane": null,
+      "proxyScore": 20857.037326118818,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Deep Freeze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.383740697483162,
+        "damagePerSecond": 19580.995833568584
+      },
+      "arcane": null,
+      "proxyScore": 19490.43404442087,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Frostbite"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.4474159297822595,
+        "damagePerSecond": 19387.61224052463
+      },
+      "arcane": null,
+      "proxyScore": 16289.603096621388,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.905358827916499,
+        "damagePerSecond": 18101.883351037286
+      },
+      "arcane": null,
+      "proxyScore": 19447.10648978102,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Primed Expel Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.072432942090027,
+        "damagePerSecond": 17674.257362850352
+      },
+      "arcane": null,
+      "proxyScore": 15539.339189595648,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.190719874154778,
+        "damagePerSecond": 17383.516836649538
+      },
+      "arcane": null,
+      "proxyScore": 17980.8852608202,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.200591790362028,
+        "damagePerSecond": 17359.684264745043
+      },
+      "arcane": null,
+      "proxyScore": 18441.562457969703,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Magnetic Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.28478893047289,
+        "damagePerSecond": 17159.042107193316
+      },
+      "arcane": null,
+      "proxyScore": 17762.208853564727,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Amalgam Barrel Diffusion",
+          "rank": 5
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.333730048214976,
+        "damagePerSecond": 17044.532479133846
+      },
+      "arcane": null,
+      "proxyScore": 15517.933267032618,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Amalgam Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pummel",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.414552108231632,
+        "damagePerSecond": 16858.73916257532
+      },
+      "arcane": null,
+      "proxyScore": 16415.834883142765,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Pummel"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.753591933620895,
+        "damagePerSecond": 21725.558823448588
+      },
+      "arcane": null,
+      "proxyScore": 20857.037326118818,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Deep Freeze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.383740697483162,
+        "damagePerSecond": 19580.995833568584
+      },
+      "arcane": null,
+      "proxyScore": 19490.43404442087,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Frostbite"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.905358827916499,
+        "damagePerSecond": 18101.883351037286
+      },
+      "arcane": null,
+      "proxyScore": 19447.10648978102,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Primed Expel Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.200591790362028,
+        "damagePerSecond": 17359.684264745043
+      },
+      "arcane": null,
+      "proxyScore": 18441.562457969703,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Magnetic Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.190719874154778,
+        "damagePerSecond": 17383.516836649538
+      },
+      "arcane": null,
+      "proxyScore": 17980.8852608202,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.28478893047289,
+        "damagePerSecond": 17159.042107193316
+      },
+      "arcane": null,
+      "proxyScore": 17762.208853564727,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.5265216163947315,
+        "damagePerSecond": 16607.93742061636
+      },
+      "arcane": null,
+      "proxyScore": 16491.954122762592,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Primed Target Cracker"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.53864017730408,
+        "damagePerSecond": 16581.23972760054
+      },
+      "arcane": null,
+      "proxyScore": 16458.25446220672,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Creeping Bullseye"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Maim",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.862926303663889,
+        "damagePerSecond": 15897.389238120393
+      },
+      "arcane": null,
+      "proxyScore": 16444.13046299496,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Maim"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pummel",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.414552108231632,
+        "damagePerSecond": 16858.73916257532
+      },
+      "arcane": null,
+      "proxyScore": 16415.834883142765,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Pummel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.4474159297822595,
+        "damagePerSecond": 19387.61224052463
+      },
+      "arcane": null,
+      "proxyScore": 16289.603096621388,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pistol Gambit",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.882482811666087,
+        "damagePerSecond": 15857.947677982867
+      },
+      "arcane": null,
+      "proxyScore": 16142.554173635202,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Primed Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.95770937017744,
+        "damagePerSecond": 15708.037851753412
+      },
+      "arcane": null,
+      "proxyScore": 15942.051767079014,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Galvanized Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Expel Corpus",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.947342269254631,
+        "damagePerSecond": 15728.528577859217
+      },
+      "arcane": null,
+      "proxyScore": 15751.95162764989,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Expel Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.072432942090027,
+        "damagePerSecond": 17674.257362850352
+      },
+      "arcane": null,
+      "proxyScore": 15539.339189595648,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hornet Strike"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

@@ -1,0 +1,126 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "cold",
+      "heat",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "viral",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261243,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Target Cracker",
+      "rank": 10
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Creeping Bullseye",
+      "rank": 5
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Expel Corpus",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    }
+  ],
+  "optimizerTtkSeconds": 1.0952419911977798,
+  "optimizerDps": 114130.02880148651,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 23723.6,
+  "rawProposalUniverse": 52948,
+  "rawProposalsExamined": 127,
+  "rawProposalCoveragePercent": 0.24,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 50.394,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 1.4185353395969507,
+  "bestSampledDps": 88119.05950507821,
+  "bestSampledRemovedMods": [
+    "Primed Target Cracker",
+    "Expel Corpus"
+  ],
+  "bestSampledAddedMods": [
+    "Carnis Stinger",
+    "Hornet Strike"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Carnis Stinger",
+        "rank": 5
+      },
+      {
+        "name": "Hornet Strike",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

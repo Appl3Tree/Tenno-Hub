@@ -1,0 +1,126 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "cold",
+      "heat",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "viral",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261244,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Carnis Mandible",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 3.2412196043422643,
+  "optimizerDps": 38565.72995934537,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 51646.1,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 134,
+  "rawProposalCoveragePercent": 0.29,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 47.761,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 4.364302146612761,
+  "bestSampledDps": 28641.463354459873,
+  "bestSampledRemovedMods": [
+    "Carnis Mandible",
+    "Organ Shatter"
+  ],
+  "bestSampledAddedMods": [
+    "Gladiator Vice",
+    "Virulent Scourge"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Gladiator Vice",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

@@ -1,3 +1,43 @@
+## D124-FRACTIONAL-MAGNETIC-SLASH-DOT-HISTORIES-20261212
+
+The shared finite-encounter scorer now accepts canonical fractional Multishot for the existing bounded Magnetic + one explicit per-application non-Heat/Gas DoT path. Shield DoT ticks use the Magnetic stack count on each retained history instead of applying the mean Magnetic bonus across every history. This keeps a Magnetic proc from amplifying Slash damage on a separate, mutually exclusive Slash branch. The existing bounds remain: canonical projectile-count outcomes, at most 12 projectiles, one supported DoT type, no configured seed/accumulator or DoT cap, and no unsupported status source or mixture. Fractional histories outside this shape retain their fallback.
+
+### Exact one-attack oracle
+
+The synthetic case uses 1.5 expected projectiles, 25 Impact per projectile, 1,000 Health / 37.5 Shields, 1.5 equally weighted Magnetic/Slash status rolls, and 12 explicit Slash damage per application. Electricity is immune to isolate the Magnetic/Slash branches. The floor branch has one projectile, leaves 12.5 Shields, and splits its status roll between Magnetic and Slash. The ceiling branch has two projectiles, breaks Shields, and assigns both rolls to Slash. The expected result is **0.25 Magnetic / 1.25 Slash applications**, **31.25 direct Shield damage**, and through the first Slash tick **0.5 status damage to Shields / 2 status damage to Health**, leaving **5.75 Shields**. The test is `keeps fractional Magnetic and Slash proc histories attached to DoT ticks` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+### Cross-class Expected TTK checks
+
+All checks use Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with all status types immune except Magnetic and Slash.
+
+| Profile | Four-slot exact one-mod TTK | Legal neighbors | Eight-slot optimizer TTK | Seeded legal pairs | Best sampled TTK | Improvements |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime | 10.709499s | 212 | 2.964509s | 64 | 3.953271s | 0 |
+| Laetum | 5.533217s | 227 | 1.095242s | 64 | 1.418535s | 0 |
+| Gram Prime | 12.085440s | 208 | 3.241220s | 64 | 4.364302s | 0 |
+
+The full-catalog one-mod builds reproduce their prior D107 scores; the exact scan found no improvement in any profile. The pair audit seeds were **20261242 / 20261243 / 20261244** for Braton Prime / Laetum / Gram Prime. The Gram Prime four-slot one-mod build is a cross-class control; its eight-slot sampled baseline includes Magnetic and Slash-supporting mods. The one-mod and pair checks use different slot and Forma budgets. These are bounded same-model audits, not exhaustive search, global optimality, live-game validation, or native Underframe superiority. Desktop Node runtimes are not browser Worker measurements.
+
+Validation: `targetDamage.test.ts` passes **234/234**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubMagneticSlashTickHistoryBratonFullPool20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashTickHistoryLaetumFullPool20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashTickHistoryGramFullPool20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashTickHistoryBratonPairSample20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashTickHistoryLaetumPairSample20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashTickHistoryGramPairSample20261212.json`
+
+Reproduce one exact one-mod audit and the first pair sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --state=realistic --slots=4 --forma=1 --immune=impact,puncture,cold,heat,electricity,toxin,blast,radiation,gas,viral,void,tau
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=64 --swap-size=2 --seed=20261242 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --immune=impact,puncture,cold,heat,electricity,toxin,blast,radiation,gas,viral,void,tau --output=scripts/fixtures/tennohubMagneticSlashTickHistoryBratonPairSample20261212.json
+```
+
+Use the same commands for Laetum and Gram Prime, replacing the weapon name and pair seeds with **20261243** and **20261244** respectively.
+
 ## D123-EXPECTED-TTK-TRIPLE-SWAP-HOLDOUTS-20261212
 
 These seeded triple-replacement checks look for coordinated optimizer misses after D122's exact one-mod and pair audits. No sampled build improved the optimizer baseline.

@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (fractional Magnetic/Slash DoT histories)
+
+- **Shared encounter math:** The bounded Magnetic + one explicit non-Heat/Gas DoT history now accepts canonical fractional Multishot. Shield DoT ticks also replace the mean Magnetic bonus with each retained branch's actual active Magnetic stacks, preventing a Magnetic proc on one branch from amplifying Slash ticks on branches without it.
+- **Exact oracle:** At 1.5 projectiles with 25 Impact each against 1,000 Health / 37.5 Shields, 1.5 equally weighted Magnetic/Slash status rolls, and 12 Slash damage per proc, the floor/ceiling branches yield **0.25 Magnetic / 1.25 Slash applications**, **31.25 direct Shield damage**, and (through the first Slash tick) **0.5 status damage to Shields / 2 status damage to Health**. The same oracle checks **5.75 Shields remaining** after that tick.
+- **Cross-class optimizer audit:** Braton Prime, Laetum, and Gram Prime on Corpus / 100,000 Health / 25,000 Shields / Realistic with only Magnetic and Slash active reproduced their exact one-mod optima with no improvement across **212 / 227 / 208** legal neighbors. Seeded eight-slot pair samples **20261242–20261244** found no improvement across **192** capacity-legal builds (64 per profile). The one-mod and pair checks use different slot budgets.
+- **Validation:** `targetDamage.test.ts` passes **234/234**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Limits:** This remains a bounded path for canonical fractional counts up to 12 projectiles with the existing single explicit DoT and status-shape guards. It is not exhaustive optimizer evidence or native Underframe superiority.
+- **Report/fixtures:** D124 and six optimizer fixtures are in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (cross-class Expected TTK triple-swap holdouts)
 
 - **Magnetic/Viral control:** On Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with only Magnetic and Viral eligible, 64 legal three-mod replacements per Braton Prime, Laetum, and Gram Prime found no improvement (**192 total**). Best sampled TTKs were **2.362378s / 1.471330s / 4.041553s** against baselines **1.252610s / 0.742841s / 2.587907s**.

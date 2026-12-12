@@ -5576,6 +5576,43 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(1.25, 10);
     });
 
+    it("keeps fractional Magnetic and Slash proc histories attached to DoT ticks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 1_000,
+            shields: 37.5,
+            overguard: 0,
+            maxShields: 37.5,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            statusProcWeightsByType: { magnetic: 1, slash: 1 },
+            statusRollsPerAttack: 1.5,
+            statusImmuneTypes: ["electricity"],
+            dotDamagePerAttackByType: { slash: 12 },
+            dotDamagePerApplicationByType: { slash: 12 },
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+        // The one-projectile half leaves 12.5 Shields and splits its roll
+        // between Magnetic and Slash. The two-projectile half breaks Shields
+        // before status selection, so its two rolls both become Slash. These
+        // proc counts stay attached to their corresponding DoT histories.
+        expect(result.directDamageByPool.shields).toBeCloseTo(31.25, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(0, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(5.75, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.25, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(1.25, 10);
+        expect(result.statusDamageByPool.shields).toBeCloseTo(0.5, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2, 10);
+    });
+
     it("weights multi-projectile status sequences per retained pool history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },

@@ -1281,9 +1281,9 @@ export function simulateExpectedWeaponEncounter(
         );
     // Magnetic ordinary-proc stacks can share the joint branch with one
     // explicitly per-application non-Heat/Gas DoT when that is the only
-    // companion status. Canonical fractional projectile counts are enabled
-    // here only for the jointly tracked Magnetic/Viral path; fractional DoT,
-    // seed, accumulator, capped, and multi-type inputs retain their fallback.
+    // companion status. Canonical fractional projectile counts are also
+    // enabled for that narrow DoT shape; seed, accumulator, capped, and
+    // multi-type inputs retain their fallback.
     const exactMagneticBreakStackHistoryBaseEligible =
         input.statusProcWeightsByType !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) > 0 &&
@@ -1299,7 +1299,8 @@ export function simulateExpectedWeaponEncounter(
         (Math.abs(finiteNonNegative(input.expectedProjectiles ?? 1) -
             Math.round(finiteNonNegative(input.expectedProjectiles ?? 1))) <= 1e-9 ||
             (!statusImmuneTypes.has("viral") &&
-                finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) > 0)) &&
+                finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) > 0) ||
+            exactMagneticConfiguredDotHistorySupported) &&
         Math.abs(finiteNonNegative(input.expectedDamageMultiplier ?? input.expectedProjectiles ?? 1) -
             finiteNonNegative(input.expectedProjectiles ?? 1)) <= 1e-9 &&
         externalStatusTypes.length === 0 &&
@@ -3547,6 +3548,20 @@ export function simulateExpectedWeaponEncounter(
                 stateStatusModifiers = {
                     ...statusModifiers,
                     viralHealthDamageBonus: baseViralBonus + exactViralBonus,
+                };
+            }
+            if (exactMagneticBreakStackHistoryEnabled && state.statusCountStackExpiriesByType !== undefined) {
+                const expectedQueueMagneticBonus = expectedLinearStackBonus("magnetic", 1, 0.25);
+                const activeMagneticStacks = (state.statusCountStackExpiriesByType.magnetic ?? [])
+                    .filter((expiresAt) => expiresAt > eventTime + 1e-9).length;
+                const exactMagneticBonus = activeMagneticStacks > 0
+                    ? 1 + 0.25 * (activeMagneticStacks - 1)
+                    : 0;
+                stateStatusModifiers = {
+                    ...stateStatusModifiers,
+                    magneticDefenseDamageBonus:
+                        finiteSigned(stateStatusModifiers.magneticDefenseDamageBonus ?? 0) -
+                        expectedQueueMagneticBonus + exactMagneticBonus,
                 };
             }
             const eventDamage = calculateStatusTickToTargetPools(
