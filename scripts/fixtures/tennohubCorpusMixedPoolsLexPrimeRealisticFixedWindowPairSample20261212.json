@@ -1,0 +1,123 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261229,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Barrel Diffusion",
+      "rank": 5
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Primed Target Cracker",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Creeping Bullseye",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 58,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 284683.53301458503,
+  "optimizerDamageInWindow": 1423417.6650729252,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 284683.53301458503,
+    "damageInWindow": 1423417.6650729252,
+    "capacity": {
+      "used": 58,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 880,
+  "optimizerElapsedMs": 28128.7,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 489,
+  "rawProposalCoveragePercent": 1.057,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "sampledLegalPairs": 256,
+  "legalAcceptanceRatePercent": 52.352,
+  "scoringElapsedMs": 9022.5,
+  "improvementsFound": 0,
+  "bestSampledDps": 241076.77128936473,
+  "bestSampledDamageInWindow": 1205383.8564468236,
+  "bestSampledRemovedMods": [
+    "Primed Target Cracker",
+    "Creeping Bullseye"
+  ],
+  "bestSampledAddedMods": [
+    "Ice Storm",
+    "Magnetic Might"
+  ],
+  "topImprovements": []
+}

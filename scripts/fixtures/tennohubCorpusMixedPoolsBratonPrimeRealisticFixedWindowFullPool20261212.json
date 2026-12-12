@@ -1,0 +1,298 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Braton Prime",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "madurai",
+      "madurai",
+      "naramon"
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 220461.0553796091,
+      "damageInWindow": 1102305.2768980456,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 92,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 485824.28991037916,
+          "shields": 0,
+          "health": 1073.664961496399
+        },
+        "statusDamageByPool": {
+          "overguard": 14175.710089619823,
+          "shields": 499999.9999999997,
+          "health": 1119417.9559703607
+        },
+        "statusApplicationsByType": {
+          "impact": 2.309449999999997,
+          "puncture": 5,
+          "slash": 21.93977499999998,
+          "magnetic": 10,
+          "electricity": 20.000000000000018
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1998879508.3790677
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 2120491.620931856,
+        "damagePerAttack": 23048.82196665061,
+        "damagePerSecond": 424098.3241863712
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 1102305.2768980456,
+        "damagePerSecond": 220461.0553796091,
+        "directDamageByPool": {
+          "overguard": 485824.28991037916,
+          "shields": 0,
+          "health": 1073.664961496399
+        },
+        "statusDamageByPool": {
+          "overguard": 14175.710089619823,
+          "shields": 499999.9999999997,
+          "health": 101231.61193655033
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 35811.5,
+        "score": {
+          "damagePerSecond": 220461.0553796091,
+          "damageInWindow": 1102305.2768980456,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 733,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 733
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 254,
+  "exactScoresComputed": 254,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 209490.75342314158,
+    "damageInWindow": 1047453.7671157079,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Rifle Elementalist",
+      "incoming": "Bane Of Corpus"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 209490.75342314158,
+      "damageInWindow": 1047453.7671157079,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Bane Of Corpus"
+      }
+    },
+    {
+      "damagePerSecond": 208766.71796513104,
+      "damageInWindow": 1043833.5898256552,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Stormbringer"
+      }
+    },
+    {
+      "damagePerSecond": 206486.18846224848,
+      "damageInWindow": 1032430.9423112425,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Vigilante Armaments"
+      }
+    },
+    {
+      "damagePerSecond": 199617.75081900498,
+      "damageInWindow": 998088.7540950249,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Cryo Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 198908.6281123045,
+      "damageInWindow": 994543.1405615225,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Point Strike"
+      }
+    },
+    {
+      "damagePerSecond": 189254.12072125744,
+      "damageInWindow": 946270.6036062872,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Vigilante Fervor"
+      }
+    },
+    {
+      "damagePerSecond": 186315.72351741698,
+      "damageInWindow": 931578.6175870849,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Speed Trigger"
+      }
+    },
+    {
+      "damagePerSecond": 161292.74218634257,
+      "damageInWindow": 806463.7109317129,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Crash Course"
+      }
+    },
+    {
+      "damagePerSecond": 159916.3074563714,
+      "damageInWindow": 799581.537281857,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Piercing Hit"
+      }
+    },
+    {
+      "damagePerSecond": 158878.62434046337,
+      "damageInWindow": 794393.1217023169,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Hellfire"
+      }
+    }
+  ]
+}

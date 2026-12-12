@@ -1,0 +1,123 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261230,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 52,
+  "optimizerBuild": [
+    {
+      "name": "True Steel",
+      "rank": 5
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 57,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 49469.72542195684,
+  "optimizerDamageInWindow": 247348.62710978423,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "True Steel",
+        "rank": 5
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      }
+    ],
+    "damagePerSecond": 49469.72542195684,
+    "damageInWindow": 247348.62710978423,
+    "capacity": {
+      "used": 57,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 765,
+  "optimizerElapsedMs": 23533.1,
+  "rawProposalUniverse": 37128,
+  "rawProposalsExamined": 394,
+  "rawProposalCoveragePercent": 1.061,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "sampledLegalPairs": 256,
+  "legalAcceptanceRatePercent": 64.975,
+  "scoringElapsedMs": 10335.9,
+  "improvementsFound": 0,
+  "bestSampledDps": 36485.91095321465,
+  "bestSampledDamageInWindow": 182429.55476607324,
+  "bestSampledRemovedMods": [
+    "Magnetic Rush",
+    "Primed Fury"
+  ],
+  "bestSampledAddedMods": [
+    "Galvanized Elementalist",
+    "Gladiator Might"
+  ],
+  "topImprovements": []
+}

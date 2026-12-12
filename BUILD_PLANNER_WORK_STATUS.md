@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Realistic mixed-Corpus three-class optimizer holdout)
+
+- **Target/objective:** Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic**, deterministic strict **[0,5s)** scoring. Braton Prime, Lex Prime, and Gram Prime; eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Exact one-mod neighborhoods:** Scores were **220,461.055 / 284,683.533 / 49,469.725 DPS**. No improving legal neighbor was found across **254 / 345 / 349** exact moves. Best neighbors scored **209,490.753 / 284,679.417 / 48,269.604 DPS**.
+- **Coordinated two-mod samples:** Seeds **20261228–20261230** sampled **256 exact legal pairs per weapon (768 total)**; none improved its matching optimizer baseline. Best samples scored **159,466.295 / 241,076.771 / 36,485.911 DPS**. The sampler examined **1,490 of 124,992** raw proposals (**1.192% aggregate coverage**); every pair fixture reproduces the exact audit baseline and verifies capacity legality.
+- **Runtime:** Desktop Node optimizer calls took **36.11s / 28.13s / 23.53s**; sample scoring took **19.41s / 9.02s / 10.34s**. These are not browser Worker timings.
+- **Limits and code:** This is bounded local-search evidence across Primary, Secondary, and Melee, not exhaustive pair search, global optimality, or Underframe superiority. The shared pool/status encounter remains bounded and may fall back to mean-field state. No production code changed.
+- **Fixtures/report:** Six fixtures and reproduction commands are in `BUILD_PLANNER_BENCHMARK.md` under D120.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Lex mixed-pool Underframe Realistic replay)
 
 - **Target/objective:** Replayed the saved Lex Prime Underframe Auto Build list on its captured Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target under Tenno-Hub's Realistic deterministic strict **[0,5s)** scorer. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.

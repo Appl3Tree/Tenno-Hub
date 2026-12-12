@@ -1,0 +1,298 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Lex Prime",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "naramon",
+      "",
+      "madurai",
+      "",
+      "",
+      "naramon"
+    ],
+    "capacity": {
+      "used": 58,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 284683.53301458503,
+      "damageInWindow": 1423417.6650729252,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 8,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 498706.8701883397,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 1293.1298116606586,
+          "shields": 499999.99999999977,
+          "health": 1527431.591034306
+        },
+        "statusApplicationsByType": {
+          "impact": 0.23609756097560977,
+          "puncture": 2.0461788617886185,
+          "slash": 0.23609756097560977,
+          "magnetic": 7.161626016260164,
+          "electricity": 13.428048780487828
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1998472568.4089663
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 2527431.591034306,
+        "damagePerAttack": 315928.9488792883,
+        "damagePerSecond": 505486.31820686127
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 1423417.6650729252,
+        "damagePerSecond": 284683.53301458503,
+        "directDamageByPool": {
+          "overguard": 498706.8701883397,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 1293.1298116606586,
+          "shields": 499999.99999999977,
+          "health": 423417.6650729251
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 28241.4,
+        "score": {
+          "damagePerSecond": 284683.53301458503,
+          "damageInWindow": 1423417.6650729252,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 880,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 880
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 345,
+  "exactScoresComputed": 345,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 284679.4169020421,
+    "damageInWindow": 1423397.0845102104,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Creeping Bullseye",
+      "incoming": "Primed Pistol Gambit"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 284679.4169020421,
+      "damageInWindow": 1423397.0845102104,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Creeping Bullseye",
+        "incoming": "Primed Pistol Gambit"
+      }
+    },
+    {
+      "damagePerSecond": 284334.0512675006,
+      "damageInWindow": 1421670.256337503,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Barrel Diffusion",
+        "incoming": "Amalgam Barrel Diffusion"
+      }
+    },
+    {
+      "damagePerSecond": 284334.0512675006,
+      "damageInWindow": 1421670.256337503,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Barrel Diffusion",
+        "incoming": "Galvanized Diffusion"
+      }
+    },
+    {
+      "damagePerSecond": 279485.48204976256,
+      "damageInWindow": 1397427.4102488128,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Expel Corpus"
+      }
+    },
+    {
+      "damagePerSecond": 276650.26959956257,
+      "damageInWindow": 1383251.3479978128,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Sure Shot"
+      }
+    },
+    {
+      "damagePerSecond": 276650.26959956257,
+      "damageInWindow": 1383251.3479978128,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Sure Shot"
+      }
+    },
+    {
+      "damagePerSecond": 251545.64542135107,
+      "damageInWindow": 1257728.2271067554,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Pistol Elementalist",
+        "incoming": "Primed Expel Corpus"
+      }
+    },
+    {
+      "damagePerSecond": 249227.3420173354,
+      "damageInWindow": 1246136.710086677,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Frostbite",
+        "incoming": "Ice Storm"
+      }
+    },
+    {
+      "damagePerSecond": 241081.65957479674,
+      "damageInWindow": 1205408.2978739836,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Target Cracker",
+        "incoming": "Ice Storm"
+      }
+    },
+    {
+      "damagePerSecond": 241077.5647306248,
+      "damageInWindow": 1205387.823653124,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Creeping Bullseye",
+        "incoming": "Ice Storm"
+      }
+    }
+  ]
+}

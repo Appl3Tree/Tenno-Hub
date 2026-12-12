@@ -1,3 +1,45 @@
+## D120-REALISTIC-MIXED-CORPUS-THREE-CLASS-OPTIMIZER-HOLDOUT-20261212
+
+This cross-class audit uses Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic** and the deterministic strict **[0,5s)** objective. Each profile uses eight standard slots, Catalyst, MR30, up to three Forma, and no Exilus or Arcane search. The high Health target survives the full five-second window.
+
+### Exact one-mod neighborhoods
+
+| Profile | Optimizer strict-window DPS | Legal one-mod neighbors | Best neighbor | Improving neighbors | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 220,461.055 | 254 | 209,490.753 | 0 | 35.81s |
+| Lex Prime / Normal Attack | 284,683.533 | 345 | 284,679.417 | 0 | 28.24s |
+| Gram Prime / Normal Attack | 49,469.725 | 349 | 48,269.604 | 0 | 23.49s |
+
+### Coordinated two-mod samples
+
+| Profile | Legal pairs sampled | Best sampled DPS | Improvements | Raw proposals examined / universe | Optimizer time | Sample scoring time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 256 | 159,466.295 | 0 | 607 / 41,580 | 36.11s | 19.41s |
+| Lex Prime / Normal Attack | 256 | 241,076.771 | 0 | 489 / 46,284 | 28.13s | 9.02s |
+| Gram Prime / Normal Attack | 256 | 36,485.911 | 0 | 394 / 37,128 | 23.53s | 10.34s |
+
+The seeded sampler examined **1,490 of 124,992** raw outgoing/incoming pairs (**1.192% aggregate coverage**) and found no improving pair. Each pair sample's optimizer baseline matches its exact-neighborhood audit; all sampled builds pass the capacity and Forma constraints. The one-mod scans and sparse pair samples are bounded within-model evidence, not exhaustive search or global optimality. They do not establish Underframe superiority. Shared status/pool histories remain bounded and may fall back to mean-field state. Timings are desktop Node measurements, not browser Worker latency. No production code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeRealisticFixedWindowFullPool20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeRealisticFixedWindowFullPool20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeRealisticFixedWindowFullPool20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeRealisticFixedWindowPairSample20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeRealisticFixedWindowPairSample20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeRealisticFixedWindowPairSample20261212.json`
+
+Reproduce the one-mod audits and pair samples:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeRealisticFixedWindowFullPool20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Lex Prime' --attack='Normal Attack' --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeRealisticFixedWindowFullPool20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Gram Prime' --attack='Normal Attack' --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeRealisticFixedWindowFullPool20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=256 --swap-size=2 --seed=20261228 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeRealisticFixedWindowPairSample20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Lex Prime' --attack='Normal Attack' --samples=256 --swap-size=2 --seed=20261229 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeRealisticFixedWindowPairSample20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Gram Prime' --attack='Normal Attack' --samples=256 --swap-size=2 --seed=20261230 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeRealisticFixedWindowPairSample20261212.json -Encoding utf8NoBOM
+```
+
 ## D119-LEX-MIXED-POOL-UNDERFRAME-REALISTIC-REPLAY-20261212
 
 This check replays the same saved Lex Prime Underframe Auto Build list as D118 on its captured **Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target, but uses Tenno-Hub's `Realistic` state under the deterministic strict **[0,5s)** objective. Both the saved list and current Tenno-Hub optimizer candidate use eight standard slots, Catalyst, MR30, up to three Forma, with Exilus and Arcanes off.

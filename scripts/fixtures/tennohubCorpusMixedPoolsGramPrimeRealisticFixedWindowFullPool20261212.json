@@ -1,0 +1,298 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Gram Prime",
+    "category": "Melee",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "True Steel",
+        "rank": 5
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "naramon",
+      "",
+      "madurai",
+      "",
+      "",
+      "madurai"
+    ],
+    "capacity": {
+      "used": 57,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 49469.72542195684,
+      "damageInWindow": 247348.62710978423,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 7,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 165437.13009851618,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 212563.49551424966,
+          "shields": 0,
+          "health": 0
+        },
+        "statusApplicationsByType": {
+          "impact": 0.17482926829268292,
+          "puncture": 0.058276422764227655,
+          "slash": 0.6993170731707317,
+          "toxin": 2.097951219512195,
+          "magnetic": 0.5536260162601627
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 121999.37438723465,
+          "shields": 499999.99999999994,
+          "health": 1999999999.9999998
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 378000.62561276584,
+        "damagePerAttack": 54000.08937325226,
+        "damagePerSecond": 75600.12512255317
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 247348.62710978423,
+        "damagePerSecond": 49469.72542195684,
+        "directDamageByPool": {
+          "overguard": 165437.13009851618,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 81911.49701126805,
+          "shields": 0,
+          "health": 0
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 23493.2,
+        "score": {
+          "damagePerSecond": 49469.72542195684,
+          "damageInWindow": 247348.62710978423,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 765,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 765
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 349,
+  "exactScoresComputed": 349,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 48269.60372281387,
+    "damageInWindow": 241348.01861406933,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Organ Shatter",
+      "incoming": "Amalgam Organ Shatter"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 48269.60372281387,
+      "damageInWindow": 241348.01861406933,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Organ Shatter",
+        "incoming": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "damagePerSecond": 47818.16067179236,
+      "damageInWindow": 239090.80335896177,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "True Steel",
+        "incoming": "Galvanized Steel"
+      }
+    },
+    {
+      "damagePerSecond": 45879.85958248236,
+      "damageInWindow": 229399.2979124118,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Virulent Scourge",
+        "incoming": "Melee Prowess"
+      }
+    },
+    {
+      "damagePerSecond": 45776.998449133585,
+      "damageInWindow": 228884.99224566793,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Virulent Scourge",
+        "incoming": "Spoiled Strike"
+      }
+    },
+    {
+      "damagePerSecond": 45666.37898270469,
+      "damageInWindow": 228331.89491352346,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Virulent Scourge",
+        "incoming": "Carnis Mandible"
+      }
+    },
+    {
+      "damagePerSecond": 45107.92739428927,
+      "damageInWindow": 225539.63697144634,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Magnetic Rush",
+        "incoming": "Melee Elementalist"
+      }
+    },
+    {
+      "damagePerSecond": 44588.03068701886,
+      "damageInWindow": 222940.15343509428,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Virulent Scourge",
+        "incoming": "Gladiator Vice"
+      }
+    },
+    {
+      "damagePerSecond": 44242.52438852222,
+      "damageInWindow": 221212.62194261112,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Virulent Scourge",
+        "incoming": "Gladiator Might"
+      }
+    },
+    {
+      "damagePerSecond": 43947.474487178,
+      "damageInWindow": 219737.37243589,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Virulent Scourge",
+        "incoming": "Collision Force"
+      }
+    },
+    {
+      "damagePerSecond": 43860.74918659696,
+      "damageInWindow": 219303.74593298478,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Magnetic Rush",
+        "incoming": "Galvanized Elementalist"
+      }
+    }
+  ]
+}
