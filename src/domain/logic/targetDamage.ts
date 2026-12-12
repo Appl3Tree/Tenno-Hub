@@ -2657,13 +2657,26 @@ export function simulateExpectedWeaponEncounter(
             return true;
         };
 
-        // Galvanized-style direct bonuses can change later pellet damage. Keep
-        // those proc branches attached to the health transitions when the
-        // supported neutral status set leaves other per-pellet rules unchanged.
+        // Direct per-status bonuses and Corrosive armor strip can change later
+        // pellet damage. Keep those proc branches attached to the pool
+        // transitions when all other per-pellet rules stay within this bound.
         // Condition Overload still uses the pre-attack snapshot for this volley.
-        const tryApplySequentialStatusBonusProjectileDamage = (): boolean => {
+        const tryApplySequentialStatusProjectileDamage = (): boolean => {
             const statusWeights = input.statusProcWeightsByType;
             const statusRolls = finiteNonNegative(input.statusRollsPerAttack ?? 0);
+            const corrosiveStackCapInput = input.statusStackCaps?.corrosive;
+            const corrosiveStackCap = Number.isFinite(corrosiveStackCapInput)
+                ? Math.max(0, Math.min(
+                    STATUS_EFFECT_RULES.corrosive.maxStacks ?? 10,
+                    Math.floor(corrosiveStackCapInput ?? 0),
+                ))
+                : STATUS_EFFECT_RULES.corrosive.maxStacks ?? 10;
+            const corrosiveArmorPathEnabled =
+                !statusImmuneTypes.has("corrosive") &&
+                finiteNonNegative(statusWeights?.corrosive ?? 0) > 1e-9 &&
+                corrosiveStackCap > 0 &&
+                armorAfterBaseStrip > 0;
+            const statusCountDamagePathEnabled = hasPerStatusDamageBonus;
             const supportedProjectileCounts = getSupportedProjectileCountOutcomes(
                 projectileCount,
                 directInput.projectileCountOutcomes,
@@ -2673,9 +2686,9 @@ export function simulateExpectedWeaponEncounter(
                 0,
             ) ?? 0;
             if (
-                !exactStatusCountDamageBonusHistoryEnabled ||
+                (!statusCountDamagePathEnabled && !corrosiveArmorPathEnabled) ||
+                (statusCountDamagePathEnabled && !exactStatusCountDamageBonusHistoryEnabled) ||
                 !exactJointStatusHistoryEnabled ||
-                finiteNonNegative(input.directDamagePerStatusBonus ?? 0) <= 1e-9 ||
                 !poolStateDistributionExact ||
                 encounterPoolStates.length === 0 ||
                 !exactJointProjectileCountDistributionSupported ||
@@ -2698,25 +2711,31 @@ export function simulateExpectedWeaponEncounter(
                 input.nightwatchNapalm ||
                 (input.uniqueStatusProcsPerAttack?.length ?? 0) > 0 ||
                 magneticBreakProcActive ||
-                encounterPoolStates.some((state) => state.statusCountStackExpiriesByType === undefined) ||
+                (statusCountDamagePathEnabled && encounterPoolStates.some(
+                    (state) => state.statusCountStackExpiriesByType === undefined,
+                )) ||
                 input.enemyShieldGateHitMode === "blockedArea"
             ) return false;
 
             const types: StatusDamageType[] = [];
             let totalEligibleWeight = 0;
             for (const type of STATUS_DAMAGE_TYPES) {
-                if (statusImmuneTypes.has(type) || type === "magnetic") continue;
+                if (statusImmuneTypes.has(type)) continue;
+                const weight = finiteNonNegative(statusWeights[type] ?? 0);
+                if (weight <= 0) continue;
+                // Magnetic changes both later pool damage and break events;
+                // its within-volley timing remains on the existing fallback.
+                if (type === "magnetic") return false;
                 const configuredCap = input.statusStackCaps?.[type];
                 if (Number.isFinite(configuredCap) && Math.floor(finiteNonNegative(configuredCap ?? 0)) <= 0) {
                     continue;
                 }
-                const weight = finiteNonNegative(statusWeights[type] ?? 0);
-                if (weight <= 0) continue;
-                if (!NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type)) return false;
+                if (!NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type) && type !== "corrosive") return false;
                 types.push(type);
                 totalEligibleWeight += weight;
             }
             if (types.length === 0 || totalEligibleWeight <= 0) return false;
+            if (types.includes("corrosive") && statusRolls / projectileCount > 1 + 1e-9) return false;
 
             const typeProbabilities = Object.fromEntries(types.map((type) => [
                 type,
@@ -2740,6 +2759,7 @@ export function simulateExpectedWeaponEncounter(
                 pools: Record<TargetDamagePool, number>;
                 enemyShieldGateUntil: number;
                 statusMask: number;
+                corrosiveStacksFromVolley: number;
                 probability: number;
                 defeated: boolean;
             };
@@ -2752,7 +2772,11 @@ export function simulateExpectedWeaponEncounter(
             let totalTransitions = 0;
             let overflowed = false;
             let killedTimeWeightedSum = 0;
-            const stateWithStatusMask = (state: EncounterPoolState, statusMask: number): EncounterPoolState => {
+            const stateWithStatusMask = (
+                state: EncounterPoolState,
+                statusMask: number,
+                corrosiveStacksFromVolley: number,
+            ): EncounterPoolState => {
                 const expiriesByType = Object.fromEntries(
                     Object.entries(state.statusCountStackExpiriesByType ?? {})
                         .map(([type, expiries]) => [
@@ -2766,12 +2790,38 @@ export function simulateExpectedWeaponEncounter(
                     if ((statusMask & bit) === 0) continue;
                     expiriesByType[type] = [eventTime + finiteNonNegative(statusDuration[type] ?? 0)];
                 }
-                return { ...state, statusCountStackExpiriesByType: expiriesByType };
+                let armorStatusHistory = state.armorStatusHistory;
+                if (armorStatusHistory && corrosiveStacksFromVolley > 0) {
+                    const activeCorrosiveExpiries = armorStatusHistory.corrosiveStackExpiries.filter(
+                        (expiresAt) => expiresAt > eventTime + 1e-9,
+                    );
+                    const addedCorrosiveStacks = Math.min(
+                        Math.floor(corrosiveStacksFromVolley),
+                        Math.max(0, corrosiveStackCap - activeCorrosiveExpiries.length),
+                    );
+                    armorStatusHistory = {
+                        ...armorStatusHistory,
+                        corrosiveStackExpiries: addedCorrosiveStacks > 0
+                            ? [
+                                ...activeCorrosiveExpiries,
+                                ...Array.from(
+                                    { length: addedCorrosiveStacks },
+                                    () => eventTime + finiteNonNegative(statusDuration.corrosive ?? 0),
+                                ),
+                            ]
+                            : activeCorrosiveExpiries,
+                    };
+                }
+                return {
+                    ...state,
+                    ...(statusCountDamagePathEnabled ? { statusCountStackExpiriesByType: expiriesByType } : {}),
+                    ...(armorStatusHistory ? { armorStatusHistory } : {}),
+                };
             };
             const stateKey = (branch: SequentialStatusBranch) =>
                 `${branch.pools.overguard.toPrecision(12)}|${branch.pools.shields.toPrecision(12)}|` +
                 `${branch.pools.health.toPrecision(12)}|${branch.enemyShieldGateUntil.toPrecision(12)}|` +
-                `${branch.statusMask}|${branch.defeated ? 1 : 0}`;
+                `${branch.statusMask}|${branch.corrosiveStacksFromVolley}|${branch.defeated ? 1 : 0}`;
             const addBranch = (
                 map: Map<string, SequentialStatusBranch>,
                 branch: SequentialStatusBranch,
@@ -2794,6 +2844,7 @@ export function simulateExpectedWeaponEncounter(
                         pools: { ...state.pools },
                         enemyShieldGateUntil: state.enemyShieldGateUntil,
                         statusMask: 0,
+                        corrosiveStacksFromVolley: 0,
                         probability: 1,
                         defeated: isEncounterTargetDefeated(initialHealth, state.pools),
                     }];
@@ -2816,8 +2867,18 @@ export function simulateExpectedWeaponEncounter(
                             (branch.statusMask & (typeBits.get(type) ?? 0)) !== 0 &&
                             !activeBeforeAttack.has(type),
                         ));
+                        const activeCorrosiveStackCount = (state.armorStatusHistory?.corrosiveStackExpiries ?? [])
+                            .filter((expiresAt) => expiresAt > eventTime + 1e-9).length;
+                        const maximumCorrosiveStacksFromVolley = Math.max(
+                            0,
+                            corrosiveStackCap - activeCorrosiveStackCount,
+                        );
                         const projectileState = {
-                            ...stateWithStatusMask(state, branch.statusMask),
+                            ...stateWithStatusMask(
+                                state,
+                                branch.statusMask,
+                                branch.corrosiveStacksFromVolley,
+                            ),
                             pools: { ...branch.pools },
                             enemyShieldGateUntil: branch.enemyShieldGateUntil,
                         };
@@ -2892,6 +2953,7 @@ export function simulateExpectedWeaponEncounter(
                                     pools: nextPools,
                                     enemyShieldGateUntil: nextEnemyShieldGateUntil,
                                     statusMask: branch.statusMask,
+                                    corrosiveStacksFromVolley: branch.corrosiveStacksFromVolley,
                                     probability: hitBranchProbability,
                                     defeated: true,
                                 });
@@ -2903,10 +2965,19 @@ export function simulateExpectedWeaponEncounter(
                                 if (statusOutcome.probability <= 0) continue;
                                 let nextStatusMask = branch.statusMask;
                                 nextStatusMask |= statusOutcome.statusMask;
+                                const corrosiveBit = typeBits.get("corrosive") ?? 0;
+                                const corrosiveProc = corrosiveBit > 0 &&
+                                    (statusOutcome.statusMask & corrosiveBit) !== 0
+                                    ? 1
+                                    : 0;
                                 addBranch(merged, {
                                     pools: nextPools,
                                     enemyShieldGateUntil: nextEnemyShieldGateUntil,
                                     statusMask: nextStatusMask,
+                                    corrosiveStacksFromVolley: Math.min(
+                                        maximumCorrosiveStacksFromVolley,
+                                        branch.corrosiveStacksFromVolley + corrosiveProc,
+                                    ),
                                     probability: hitBranchProbability *
                                         finiteNonNegative(statusOutcome.probability),
                                     defeated: false,
@@ -2924,7 +2995,11 @@ export function simulateExpectedWeaponEncounter(
                         killedTimeWeightedSum += probability * eventTime;
                         continue;
                     }
-                    const stateWithStatuses = stateWithStatusMask(state, branch.statusMask);
+                    const stateWithStatuses = stateWithStatusMask(
+                        state,
+                        branch.statusMask,
+                        branch.corrosiveStacksFromVolley,
+                    );
                     nextStates.push({
                         ...stateWithStatuses,
                         pools: { ...branch.pools },
@@ -2949,7 +3024,7 @@ export function simulateExpectedWeaponEncounter(
         };
 
         tryApplySequentialViralProjectileDamage();
-        if (!transitionApplied) tryApplySequentialStatusBonusProjectileDamage();
+        if (!transitionApplied) tryApplySequentialStatusProjectileDamage();
         const exactOutcomeSupported = hitDamageMultiplierOutcomes !== null &&
             Math.abs(expectedDamageMultiplier - projectileCount) <= 1e-9 &&
             !(projectileCount <= 0 && finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 0);

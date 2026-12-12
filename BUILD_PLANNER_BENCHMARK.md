@@ -1,3 +1,27 @@
+## D90-SAME-VOLLEY-CORROSIVE-ARMOR-HISTORY-20261211
+
+The bounded exact per-projectile status branch now carries Corrosive armor stacks through a multishot trigger. Each pellet resolves damage against the armor state left by earlier pellets; a Corrosive proc is added after its own hit, with normal duration and configured stack-cap handling. This enables the path when Corrosive is the only eligible status or alongside supported neutral Impact/Radiation/Void rolls. Magnetic remains excluded because its pool and break events have separate timing. Other unsupported status, sequence, and area cases keep their fallback behavior.
+
+The exact regression fires two 100-Impact pellets at 1,000 Health / 100 Armor with one Corrosive roll per pellet. Expected Health damage is `100 × armorMultiplier(100) + 100 × armorMultiplier(74)`; the first proc strips 26% before the second pellet, while the second proc occurs after that pellet. The test also checks that two Corrosive stacks are recorded. `targetDamage.test.ts` passes **201/201**.
+
+Two full-catalog Expected TTK one-mod neighborhood audits use Grineer / Realistic / 10,000 Health / 3,000 Armor, no Shields or Overguard, eight slots, Catalyst, up to three Forma, no Exilus or Arcane, and every status except Corrosive immune:
+
+| Weapon | Optimizer TTK | Legal exact one-mod neighbors | Improving neighbors | Node optimizer time |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime | 0.7158s | 229 | 0 | 28.5s |
+| Laetum | 0.4969s | 290 | 0 | 33.2s |
+
+The winning builds include multishot and Corrosive, so the new same-volley path is exercised. These are bounded same-model local-search checks, not global-optimality, native Underframe, or broad superiority evidence.
+
+Fixtures: `scripts/fixtures/tennohubCorrosiveVolleyBratonFullPoolAudit20261211.json` and `scripts/fixtures/tennohubCorrosiveVolleyLaetumFullPoolAudit20261211.json`.
+
+Reproduce the audits with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --faction=Grineer --health=10000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --immune=impact,puncture,slash,cold,heat,electricity,toxin,blast,radiation,gas,magnetic,viral,void,tau --output=scripts/fixtures/tennohubCorrosiveVolleyBratonFullPoolAudit20261211.json
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon=Laetum --faction=Grineer --health=10000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --immune=impact,puncture,slash,cold,heat,electricity,toxin,blast,radiation,gas,magnetic,viral,void,tau --output=scripts/fixtures/tennohubCorrosiveVolleyLaetumFullPoolAudit20261211.json
+```
+
 ## D89-UNDERFRAME-CROSS-CLASS-CORPUS-BYPASS-REPLAY-20261211
 
 The saved Underframe builds and current Tenno-Hub candidates were both scored by the current Tenno-Hub finite Expected TTK model on one Corpus / Realistic target: 500,000 Health / 100,000 Shields / no Overguard / 3,000 Armor. Capacity is eight standard slots, Catalyst, max-rank search, and up to three Forma; Exilus and Arcanes are off. The replay comparator now marks any target override in its output note.

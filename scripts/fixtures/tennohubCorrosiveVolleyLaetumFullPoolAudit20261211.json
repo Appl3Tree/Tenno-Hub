@@ -1,0 +1,1319 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "heat",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "magnetic",
+      "viral",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "slash",
+    "cold",
+    "heat",
+    "electricity",
+    "toxin",
+    "blast",
+    "radiation",
+    "gas",
+    "magnetic",
+    "viral",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "optimizerBuild": [
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Gunslinger",
+      "rank": 5
+    },
+    {
+      "name": "Hornet Strike",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 0.4968875769224563,
+    "damagePerSecond": 20125.276751607285
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 33186.7,
+  "exactLegalOneModNeighbors": 290,
+  "exactScoresComputed": 290,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Gunslinger",
+      "rank": 5
+    },
+    {
+      "name": "Hornet Strike",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 0.4968875769224563,
+    "damagePerSecond": 20125.276751607285
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.49689437383878554,
+        "damagePerSecond": 20125.001462070166
+      },
+      "arcane": null,
+      "proxyScore": 21405.15702245375,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Jolt"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.49689439413423436,
+        "damagePerSecond": 20125.000640072685
+      },
+      "arcane": null,
+      "proxyScore": 23206.799512821402,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.49689440993788647,
+        "damagePerSecond": 20125.00000000005
+      },
+      "arcane": null,
+      "proxyScore": 20243.162784091975,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Frostbite"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.49689440993788647,
+        "damagePerSecond": 20125.00000000005
+      },
+      "arcane": null,
+      "proxyScore": 20243.162784091975,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Scorch"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Sure Shot",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.49689440993788847,
+        "damagePerSecond": 20125
+      },
+      "arcane": null,
+      "proxyScore": 17919.174307368427,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Sure Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Sure Shot",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.49689440993788847,
+        "damagePerSecond": 20125
+      },
+      "arcane": null,
+      "proxyScore": 17919.174307368427,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Sure Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Pressurized Magazine",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5039300780126958,
+        "damagePerSecond": 19844.0228839606
+      },
+      "arcane": null,
+      "proxyScore": 23206.421812124103,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Pressurized Magazine"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5156283865490005,
+        "damagePerSecond": 19393.812018240587
+      },
+      "arcane": null,
+      "proxyScore": 24632.539114388666,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Jolt"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Gambit",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5163747629907637,
+        "damagePerSecond": 19365.779888392542
+      },
+      "arcane": null,
+      "proxyScore": 28943.742626789026,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5193451876915524,
+        "damagePerSecond": 19255.016195392498
+      },
+      "arcane": null,
+      "proxyScore": 32482.175596584937,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Creeping Bullseye"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5614048896297363,
+        "damagePerSecond": 17812.456187539265
+      },
+      "arcane": null,
+      "proxyScore": 32663.49833359587,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Creeping Bullseye"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5193451876915524,
+        "damagePerSecond": 19255.016195392498
+      },
+      "arcane": null,
+      "proxyScore": 32482.175596584937,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Creeping Bullseye"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Gambit",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5163747629907637,
+        "damagePerSecond": 19365.779888392542
+      },
+      "arcane": null,
+      "proxyScore": 28943.742626789026,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Gambit",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6392290895182787,
+        "damagePerSecond": 15643.84375488289
+      },
+      "arcane": null,
+      "proxyScore": 28635.349697015125,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pistol Gambit",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6106870229007624,
+        "damagePerSecond": 16375.000000000011
+      },
+      "arcane": null,
+      "proxyScore": 27448.75602688771,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Primed Pistol Gambit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Expel Grineer",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6870843322395992,
+        "damagePerSecond": 14554.254158880762
+      },
+      "arcane": null,
+      "proxyScore": 27317.99376526145,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Expel Grineer"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.661157024793388,
+        "damagePerSecond": 15125.000000000004
+      },
+      "arcane": null,
+      "proxyScore": 27085.192835622853,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Creeping Bullseye"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Expel Grineer",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.638620560102268,
+        "damagePerSecond": 15658.750476806737
+      },
+      "arcane": null,
+      "proxyScore": 27026.923040875692,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Expel Grineer"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6386540781162037,
+        "damagePerSecond": 15657.928670081237
+      },
+      "arcane": null,
+      "proxyScore": 26924.677430380572,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6874139946627563,
+        "damagePerSecond": 14547.274390167126
+      },
+      "arcane": null,
+      "proxyScore": 26923.984239800946,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6895121152321615,
+        "damagePerSecond": 14503.008401285237
+      },
+      "arcane": null,
+      "proxyScore": 26494.718937676516,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Ice Storm"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6399513351580801,
+        "damagePerSecond": 15626.188196841285
+      },
+      "arcane": null,
+      "proxyScore": 26381.848299303256,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Ice Storm"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6896264099533699,
+        "damagePerSecond": 14500.604755952105
+      },
+      "arcane": null,
+      "proxyScore": 25762.42369071609,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Pistol Elementalist"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6399911990761237,
+        "damagePerSecond": 15625.214869260315
+      },
+      "arcane": null,
+      "proxyScore": 25708.69651061216,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Pistol Elementalist"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.5880181320462123,
+        "damagePerSecond": 17006.27830165973
+      },
+      "arcane": null,
+      "proxyScore": 25319.596388444952,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Accelerated Isotope"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

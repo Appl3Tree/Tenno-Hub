@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (same-volley Corrosive armor history)
+
+- **Shared encounter math:** Bounded exact multishot branches now apply each Corrosive proc after its projectile, so later projectiles in the same trigger use armor reduced by earlier pellets. The proc never reduces armor for the hit that caused it. Corrosive can coexist with supported neutral Impact/Radiation/Void procs; Magnetic and other unsupported status histories retain the prior fallback.
+- **Exact oracle:** Two 100-Impact pellets against 1,000 Health / 100 Armor, with one Corrosive proc roll per pellet, deal `100 × armorMultiplier(100) + 100 × armorMultiplier(74)` Health damage. The first stack removes 26% armor before pellet two; the second stack is applied only after pellet two. The focused `targetDamage.test.ts` suite passes **201/201**.
+- **Cross-class search checks:** Braton Prime / Grineer / Realistic / 10,000 Health / 3,000 Armor, with only Corrosive eligible, scored **0.7158s Expected TTK** and had no improving exact one-mod neighbor across **229** legal builds (28.5s local Node). Laetum under the same target/control scored **0.4969s** with no improving neighbor across **290** legal builds (33.2s). These bounded same-model checks confirm the path is exercised in rifle and pistol multishot builds; they do not establish global optimality or Underframe superiority.
+- **Reports and validation:** `scripts/fixtures/tennohubCorrosiveVolleyBratonFullPoolAudit20261211.json` and `scripts/fixtures/tennohubCorrosiveVolleyLaetumFullPoolAudit20261211.json`. Test-project TypeScript, focused ESLint, diff check, and the **999-module** production build pass. The full repository suite was not rerun for this narrow patch.
+- **Bounds:** Corrosive same-volley scoring requires no more than one status roll per projectile and retains the existing six-projectile / six-roll and transition bounds. DoT, Tau, Magnetic break events, external/forced/expected/unique procs, blocked-area Shield Gate, unsupported sequences, and profiles outside the exact branch use fallback scoring.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (current-source Underframe cross-class replay)
 
 - **Comparison setup:** Re-scored four saved Underframe mod lists and four current Tenno-Hub candidates with the current finite Expected TTK model on Corpus / Realistic / 500,000 Health / 100,000 Shields / no Overguard / 3,000 Armor. All Underframe and candidate builds are capacity-legal within three Forma; Exilus and Arcanes are off. The comparator now labels target overrides explicitly so captured-target notes cannot be mistaken for the replay target.

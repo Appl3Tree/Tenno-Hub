@@ -4361,6 +4361,34 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(80, 10);
     });
 
+    it("applies earlier Corrosive procs to later pellets in the same volley", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { corrosive: 1 },
+            statusRollsPerAttack: 2,
+        });
+
+        // The first hit uses 100 armor. Its Corrosive proc removes 26% before
+        // the second hit. The second Corrosive proc does not affect its own hit.
+        expect(result.directDamageByPool.health).toBeCloseTo(
+            100 * enemyArmorDamageMultiplier(100) + 100 * enemyArmorDamageMultiplier(74),
+            10,
+        );
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(2, 10);
+    });
+
     it("keeps critical and same-volley neutral-proc outcomes on one branch", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
