@@ -1,3 +1,17 @@
+# D133-OPTIMIZER-CPU-PROFILE-20261212
+
+A single CPU-profiled Node run of `scripts/benchmarkBuildOptimizer.ts` executed two Braton Prime Expected TTK benchmark cases with `--runs=1 --no-arcane --no-exilus`. The reported wall times were **24.118s** and **23.135s**. Each evaluated **585** encounter candidates and returned the same legal eight-mod / three-Forma build at **1.48335s** TTK for its benchmark target.
+
+The profile's dominant sampled path was the beam-search proxy scorer: `optimizeBuildInternal → beamSearch → scoreSlots → scoreEffectsCore → calculateBuild`, with **11,910** samples. The exact finite encounter calculation path had **133** samples. By function self samples, `calculateBuild` had **11,687**, anonymous/transformed frames **8,464**, and garbage collection **5,077**. These are sampled stack observations, not function invocation counts or controlled per-function wall times.
+
+This identifies repeated shared proxy scoring during beam search as the next performance target. Preserve candidate coverage and exact final scoring when investigating it. This was one profiled run across two different built-in Braton cases and includes profiler overhead; it does not measure the D130 Corpus / 100,000 Health profiles or browser Worker latency. No production code or score changed, and no safe speedup has yet been established.
+
+Reproduce with:
+
+```powershell
+node --cpu-prof --cpu-prof-dir=.tmp-d130-cpu-profile --cpu-prof-name=braton-current.cpuprofile --import tsx/esm scripts/benchmarkBuildOptimizer.ts '--weapon=Braton Prime' --goal=timeToKill --runs=1 --no-arcane --no-exilus
+```
+
 # D130-TAU-CONDITIONED-FRACTIONAL-STATUS-HISTORIES-20261212
 
 Fractional Multishot already retained the actual one-more-projectile branch, and supported integer histories retained Tau expiries. The combined fractional path had one missing condition: its floor/ceiling status tables were keyed by Magnetic eligibility only. If two retained histories had different active Tau counts, they could reuse the same fractional status distribution even though Tau changes later status odds. The fractional table now carries the `(Magnetic available, active Tau stacks)` condition through distribution pairing and state selection. Inputs outside the existing bounded exact path still use their prior fallback.

@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (optimizer CPU profile identifies proxy-scoring hot path)
+
+- **Profile:** A single CPU-profiled Node run of `scripts/benchmarkBuildOptimizer.ts` executed two Braton Prime Expected TTK benchmark cases (`--runs=1 --no-arcane --no-exilus`). The cases reported **24.118s** and **23.135s**, each evaluated **585** encounter candidates and returned the same legal eight-mod / three-Forma build at **1.48335s** TTK for its benchmark target.
+- **Hot path:** The profile recorded **11,910** samples in the beam-search proxy path `optimizeBuildInternal → beamSearch → scoreSlots → scoreEffectsCore → calculateBuild`, versus **133** in the exact finite encounter calculator path. The highest self-sample counts were `calculateBuild` (**11,687**), anonymous/transformed code (**8,464**), and garbage collection (**5,077**). These are profiler samples, not invocation counts or controlled wall-time attribution.
+- **Scope and limits:** This points performance work at repeated shared proxy scoring in beam search while retaining search coverage and exact final scoring. It is one profiled Node run across two different built-in Braton profiles, with profiler overhead; it does not measure the same Corpus / 100,000 Health profiles as D130, browser Worker latency, or prove that a proposed optimization is safe. No production scoring or search code changed.
+- **Profile command:** `node --cpu-prof --cpu-prof-dir=.tmp-d130-cpu-profile --cpu-prof-name=braton-current.cpuprofile --import tsx/esm scripts/benchmarkBuildOptimizer.ts '--weapon=Braton Prime' --goal=timeToKill --runs=1 --no-arcane --no-exilus`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (focused encounter validation; aggregate suite inconclusive)
 
 - **Focused validation:** `src/domain/logic/__tests__/targetDamage.test.ts` passes **241/241** tests in **5.09s**, including the D130 Tau-conditioned fractional status histories and the supported shared pool/status/tick histories.
