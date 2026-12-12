@@ -1,0 +1,115 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 4-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261216,
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 4,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Heated Charge",
+      "rank": 10
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Primed Expel Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 17.999999999999993,
+  "optimizerDps": 111111.11111111111,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 38307,
+  "rawProposalUniverse": 39049150,
+  "rawProposalsExamined": 189,
+  "rawProposalCoveragePercent": 0,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 33.862,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 56.033653221153834,
+  "bestSampledDps": 35692.8360909538,
+  "bestSampledRemovedMods": [
+    "Galvanized Diffusion",
+    "Pistol Pestilence",
+    "Frostbite",
+    "Scorch"
+  ],
+  "bestSampledAddedMods": [
+    "Augur Seeker",
+    "Barrel Diffusion",
+    "Lethal Momentum",
+    "Synth Charge"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Expel Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Augur Seeker",
+        "rank": 5
+      },
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Lethal Momentum",
+        "rank": 3
+      },
+      {
+        "name": "Synth Charge",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

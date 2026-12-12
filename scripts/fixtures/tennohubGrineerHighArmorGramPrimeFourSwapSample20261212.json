@@ -1,0 +1,115 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 4-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261216,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 4,
+  "optimizerBuild": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Condition Overload",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 27.999999999999986,
+  "optimizerDps": 71428.57142857148,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 48312.6,
+  "rawProposalUniverse": 29698900,
+  "rawProposalsExamined": 135,
+  "rawProposalCoveragePercent": 0,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 47.407,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 65.1380205022803,
+  "bestSampledDps": 30704.034058418885,
+  "bestSampledRemovedMods": [
+    "Primed Fury",
+    "Primed Smite Grineer",
+    "Virulent Scourge",
+    "Vicious Frost"
+  ],
+  "bestSampledAddedMods": [
+    "Carnis Mandible",
+    "Gladiator Vice",
+    "Magnetic Rush",
+    "Primed Pressure Point"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Condition Overload",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Carnis Mandible",
+        "rank": 5
+      },
+      {
+        "name": "Gladiator Vice",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

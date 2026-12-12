@@ -1,3 +1,27 @@
+## D110-GRINEER-HIGH-ARMOR-FOUR-MOD-SAMPLES-20261212
+
+This follow-up checks coordinated four-mod replacements around the D109 optimizer winners on Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic, with all modeled status types active. Builds use eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Seed **20261216** sampled 64 exact legal four-mod replacements for each profile.
+
+| Profile | Optimizer Expected TTK | Legal four-mod replacements sampled | Best sampled TTK | Improvements | Raw tuple universe |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 30.000000s | 64 | 87.000000s | 0 | 31,858,820 |
+| Lex Prime / Normal Attack | 18.000000s | 64 | 56.033653s | 0 | 39,049,150 |
+| Gram Prime / Normal Attack | 28.000000s | 64 | 65.138021s | 0 | 29,698,900 |
+
+All three best sampled builds were capacity legal within three Forma. The sampler examined 306, 189, and 135 raw proposals, respectively, before accepting 64 legal builds per profile. Each sample therefore covers a tiny part of its tuple universe; no improvement in this seeded sample is not proof that a better coordinated replacement does not exist. Optimizer baseline calls took 38.3–134.4 seconds in desktop Node, not browser Worker latency. No production scoring code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFourSwapSample20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorLexPrimeFourSwapSample20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorGramPrimeFourSwapSample20261212.json`
+
+Reproduce the Braton Prime four-mod sample:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=4 --seed=20261216 --output=scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFourSwapSample20261212.json
+```
+
 ## D109-GRINEER-HIGH-ARMOR-EXPECTED-TTK-CROSS-CLASS-HOLDOUT-20261212
 
 This cross-class holdout exercises finite Expected TTK against Grineer armor and a durable Health pool: 2,000,000 Health, no Shields or Overguard, and 3,000 Armor under Realistic status uptime, with all modeled status types active. Each optimizer uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. All three optimized builds use three Forma.

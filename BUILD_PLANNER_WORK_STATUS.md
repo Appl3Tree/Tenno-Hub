@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (four-mod high-armor replacement samples)
+
+- **Target:** Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic, all modeled status types active. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Four-mod replacement samples:** Seed **20261216** tested **64** exact legal four-mod replacements each for Braton Prime, Lex Prime, and Gram Prime (**192 total**). No sample improved its optimizer baseline; all best sampled builds were capacity legal. Best sampled Expected TTKs were **87.000s**, **56.034s**, and **65.138s** respectively.
+- **Limit:** The three outgoing/incoming tuple universes contain about **29.7–39.0 million** combinations each, so 64 legal samples cover only a tiny fraction. This is a seeded miss check, not exhaustive or global-optimality evidence. Baseline optimizer calls took 38–134 seconds in desktop Node; browser Worker latency was not measured.
+- **Reports:** Three fixtures are listed in `BUILD_PLANNER_BENCHMARK.md`. No production scoring code changed.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (high-armor Grineer Expected TTK neighborhoods)
 
 - **Target:** Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic, with all modeled status types active. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
