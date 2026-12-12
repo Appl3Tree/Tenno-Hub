@@ -1259,10 +1259,35 @@ export function simulateExpectedWeaponEncounter(
         input.dotSeedDamagePerApplicationByType,
         input.dotAccumulatorDamagePerApplicationByType,
     ].some(hasPositiveStatusValue);
-    // Magnetic ordinary-proc stacks can keep an exact bounded history even
-    // when no DoT or per-status damage bonus would otherwise activate the joint
-    // status path. The base guard is combined with the supported Viral history
-    // below; other mixed proc timelines retain the mean-field fallback.
+    const configuredDotTypes = STATUS_DAMAGE_TYPES.filter((type) => [
+        input.dotDamagePerAttackByType,
+        input.dotDamagePerApplicationByType,
+        input.dotSeedDamagePerApplicationByType,
+        input.dotAccumulatorDamagePerApplicationByType,
+    ].some((values) => finiteNonNegative(values?.[type] ?? 0) > 1e-9));
+    const exactMagneticSingleConfiguredDotHistorySupported = configuredDotTypes.length === 1 &&
+        Math.abs(exactViralProjectileCount - 1) <= 1e-9 &&
+        configuredDotTypes.every((type) =>
+            !statusImmuneTypes.has(type) &&
+            type !== "heat" && type !== "gas" &&
+            STATUS_EFFECT_RULES[type].firstTickSeconds !== null &&
+            finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) > 0 &&
+            (statusImmuneTypes.has("viral") ||
+                finiteNonNegative(input.statusProcWeightsByType?.viral ?? 0) <= 1e-9) &&
+            finiteNonNegative(input.critChance ?? 0) <= 1e-9 &&
+            finiteNonNegative(input.critTierEnhancementChance ?? 0) <= 1e-9 &&
+            finiteNonNegative(input.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
+            finiteNonNegative(input.dotDamagePerApplicationByType?.[type] ?? 0) > 0 &&
+            input.dotSeedDamagePerApplicationByType?.[type] === undefined &&
+            input.dotAccumulatorDamagePerApplicationByType?.[type] === undefined &&
+            input.statusStackCaps?.[type] === undefined,
+        );
+    // Single-projectile Magnetic ordinary-proc stacks can share the joint
+    // branch with one explicitly per-application non-Heat/Gas DoT when that is
+    // the only companion status and direct hits are noncritical. Viral,
+    // critical-seed, seed, accumulator, capped, multi-projectile, and multi-type
+    // DoT inputs retain their prior fallback until those histories can be
+    // joined without losing correlation.
     const exactMagneticBreakStackHistoryBaseEligible =
         input.statusProcWeightsByType !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) > 0 &&
@@ -1280,7 +1305,7 @@ export function simulateExpectedWeaponEncounter(
         Math.abs(finiteNonNegative(input.expectedDamageMultiplier ?? input.expectedProjectiles ?? 1) -
             finiteNonNegative(input.expectedProjectiles ?? 1)) <= 1e-9 &&
         externalStatusTypes.length === 0 &&
-        !hasConfiguredDotDamage &&
+        (!hasConfiguredDotDamage || exactMagneticSingleConfiguredDotHistorySupported) &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
         !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
         finiteNonNegative(input.intrinsicDamagePerStatusBonus ?? 0) <= 1e-9 &&
@@ -1314,7 +1339,8 @@ export function simulateExpectedWeaponEncounter(
         STATUS_DAMAGE_TYPES.every((type) =>
             type === "magnetic" || statusImmuneTypes.has(type) ||
                 finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9 ||
-                (type === "viral" && exactViralStackHistoryEnabled),
+                (type === "viral" && exactViralStackHistoryEnabled) ||
+                (exactMagneticSingleConfiguredDotHistorySupported && configuredDotTypes.includes(type)),
         );
     // Viral, armor, Cold, and Puncture histories share one bounded branch so
     // status rolls remain correlated with later direct-hit outcomes.

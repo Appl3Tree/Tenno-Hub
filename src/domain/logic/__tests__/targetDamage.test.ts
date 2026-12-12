@@ -5152,6 +5152,39 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(1.25, 10);
     });
 
+    it("keeps Magnetic stacks and configured Slash outcomes on the same Shield histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 74 },
+            health: 1_000,
+            shields: 150,
+            overguard: 0,
+            maxShields: 150,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 0.5,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.5,
+            statusProcWeightsByType: { magnetic: 1, slash: 1 },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 12 },
+            dotDamagePerApplicationByType: { slash: 12 },
+        });
+
+        // The first weighted roll selects Magnetic or Slash with equal
+        // probability. Only the Magnetic half doubles the next hit against
+        // Shields and breaks the remaining 76; in the Slash half, the next
+        // hit leaves two Shields and can still select either status. Slash
+        // ticks stay attached to those source histories and consume the final
+        // expected Shield point before their remaining damage reaches Health.
+        expect(result.directDamageByPool.shields).toBeCloseTo(149, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(0, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.75, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(1.25, 10);
+        expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.5, 10);
+        expect(result.statusDamageByPool.shields).toBeCloseTo(1, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.25, 10);
+    });
+
     it("keeps Magnetic break procs attached to the hit-history branch that breaks Shields", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

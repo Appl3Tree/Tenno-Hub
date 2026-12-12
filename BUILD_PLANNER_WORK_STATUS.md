@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (bounded single-projectile Magnetic/DoT histories)
+
+- **Shared encounter math:** A bounded single-projectile path now keeps Magnetic and one explicit per-application non-Heat/Gas DoT status in the same mutually exclusive ordinary-proc history. The Magnetic stack remains attached to the Shield branch it changes, and the DoT ticks stay attached to the branches that applied them.
+- **Exact oracle:** Two 74-Impact attacks against 1,000 Health / 150 Shields use one equally weighted Magnetic-or-Slash roll per attack, with 12 Slash damage per application. The first roll's Magnetic half doubles the second hit against Shields and breaks them; the Slash half leaves two Shields. Expected direct Shield damage is **149**, followed by **1 Shield damage / 2.25 Health damage** from status ticks. The oracle checks **0.75 Magnetic / 1.25 Slash / 0.5 Electricity applications**.
+- **Bounds:** This path requires one projectile, no critical chance or tier enhancement, no eligible Viral or additional unsupported status, one explicit per-application DoT type, no Heat/Gas, no DoT seed or accumulator, no DoT stack cap, and the existing stable-pool, ordinary-roll, no-external/forced/override/unique-status guards. Critical-seed, multishot, Viral+DoT, and other unsupported shapes keep their prior fallback.
+- **Validation:** `targetDamage.test.ts` passes **213/213**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Optimizer boundary:** This narrow path does not yet cover the critical, multishot builds most often selected by Auto Optimize. No optimizer-quality or Underframe comparison claim is attached; joining critical-seed histories is the next requirement before enabling this behavior for those builds.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (bounded mixed Magnetic/Viral histories)
 
 - **Shared encounter math:** Single-projectile attacks with bounded ordinary status rolls now retain mutually exclusive Magnetic and Viral outcomes together when Magnetic is eligible, Viral's exact stack history is supported, and no DoT or unsupported source is present. The joint status vector no longer appends a duplicate Viral type when it is already included by another tracked history. Other mixed Magnetic timelines remain on the existing fallback.
