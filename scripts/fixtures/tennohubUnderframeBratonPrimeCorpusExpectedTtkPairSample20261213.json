@@ -1,0 +1,112 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0
+  },
+  "conditionalState": "realistic",
+  "seed": 20261213,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 0.7630109258925643,
+  "optimizerDps": 163824.65277777764,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 40800.5,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 179,
+  "rawProposalCoveragePercent": 0.374,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 35.754,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 1.3185364245687292,
+  "bestSampledDps": 94802.08333333328,
+  "bestSampledRemovedMods": [
+    "Spring-Loaded Chamber",
+    "Magnetic Capacity"
+  ],
+  "bestSampledAddedMods": [
+    "High Voltage",
+    "Rime Rounds"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

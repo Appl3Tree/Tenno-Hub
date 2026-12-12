@@ -1,0 +1,1287 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0
+  },
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Melee Prowess",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 2.9191273182472544,
+    "damagePerSecond": 41572.98102904433
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 15484.6,
+  "exactLegalOneModNeighbors": 332,
+  "exactScoresComputed": 332,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Melee Prowess",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 2.9191273182472544,
+    "damagePerSecond": 41572.98102904433
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Amalgam Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.9191273182472544,
+        "damagePerSecond": 41485.894180777235
+      },
+      "arcane": null,
+      "proxyScore": 121804.52604344465,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Gladiator Might",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.985118638711611,
+        "damagePerSecond": 41332.78604099397
+      },
+      "arcane": null,
+      "proxyScore": 113455.85846634285,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Gladiator Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Fury",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.0367687707976394,
+        "damagePerSecond": 40925.96414686463
+      },
+      "arcane": null,
+      "proxyScore": 119801.00050556305,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Gladiator Vice",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.0367687707976394,
+        "damagePerSecond": 40925.96414686463
+      },
+      "arcane": null,
+      "proxyScore": 119801.00050556305,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Gladiator Vice"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Berserker Fury",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.044746076523224,
+        "damagePerSecond": 40818.73716638465
+      },
+      "arcane": null,
+      "proxyScore": 119247.27381046288,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Berserker Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.064103866624144,
+        "damagePerSecond": 40664.90406148092
+      },
+      "arcane": null,
+      "proxyScore": 103474.31140939436,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.159027325308816,
+        "damagePerSecond": 39567.675246874314
+      },
+      "arcane": null,
+      "proxyScore": 101507.01292812987,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Carnis Mandible"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Spoiled Strike",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.1937975772705145,
+        "damagePerSecond": 38679.15765913078
+      },
+      "arcane": null,
+      "proxyScore": 101483.20971748808,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Spoiled Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Jugulus Barbs",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.244775547169811,
+        "damagePerSecond": 37835.70839549126
+      },
+      "arcane": null,
+      "proxyScore": 112206.60473123883,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Jugulus Barbs"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Gladiator Might",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.24530676923077,
+        "damagePerSecond": 37197.3066004627
+      },
+      "arcane": null,
+      "proxyScore": 109821.09517931548,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Gladiator Might"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Amalgam Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.9191273182472544,
+        "damagePerSecond": 41485.894180777235
+      },
+      "arcane": null,
+      "proxyScore": 121804.52604344465,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.193209707642998,
+        "damagePerSecond": 28818.98171445801
+      },
+      "arcane": null,
+      "proxyScore": 121310.85494395779,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Condition Overload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.9283052754053034,
+        "damagePerSecond": 31459.50498765846
+      },
+      "arcane": null,
+      "proxyScore": 121202.64001470996,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.582069699965681,
+        "damagePerSecond": 25685.573779254093
+      },
+      "arcane": null,
+      "proxyScore": 120883.90142197715,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Fury",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.0367687707976394,
+        "damagePerSecond": 40925.96414686463
+      },
+      "arcane": null,
+      "proxyScore": 119801.00050556305,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Gladiator Vice",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.0367687707976394,
+        "damagePerSecond": 40925.96414686463
+      },
+      "arcane": null,
+      "proxyScore": 119801.00050556305,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Gladiator Vice"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Berserker Fury",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.044746076523224,
+        "damagePerSecond": 40818.73716638465
+      },
+      "arcane": null,
+      "proxyScore": 119247.27381046288,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Berserker Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Gladiator Might",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.985118638711611,
+        "damagePerSecond": 41332.78604099397
+      },
+      "arcane": null,
+      "proxyScore": 113455.85846634285,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Gladiator Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Jugulus Barbs",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.244775547169811,
+        "damagePerSecond": 37835.70839549126
+      },
+      "arcane": null,
+      "proxyScore": 112206.60473123883,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Jugulus Barbs"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Melee Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2482761146197032,
+        "damagePerSecond": 37502.98038642245
+      },
+      "arcane": null,
+      "proxyScore": 111181.2634702716,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Melee Elementalist"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Gladiator Might",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.24530676923077,
+        "damagePerSecond": 37197.3066004627
+      },
+      "arcane": null,
+      "proxyScore": 109821.09517931548,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Gladiator Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Saxum Thorax",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2482734338205788,
+        "damagePerSecond": 38017.376522011924
+      },
+      "arcane": null,
+      "proxyScore": 107749.66648268927,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Saxum Thorax"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Fury",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.343897568164135,
+        "damagePerSecond": 36328.08457260638
+      },
+      "arcane": null,
+      "proxyScore": 105410.86435121919,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Gladiator Vice",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.343897568164135,
+        "damagePerSecond": 36328.08457260638
+      },
+      "arcane": null,
+      "proxyScore": 105410.86435121919,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Gladiator Vice"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Berserker Fury",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.3498749323201804,
+        "damagePerSecond": 36263.26239417607
+      },
+      "arcane": null,
+      "proxyScore": 104923.7202320134,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Berserker Fury"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

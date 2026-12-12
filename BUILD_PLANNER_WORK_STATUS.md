@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (cross-class captured Underframe replay and neighborhood checks)
+
+- **Target:** Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with all modeled status types active. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Same-model replay:** Saved Underframe lists and current Tenno-Hub candidates were rescored under the same finite Expected TTK model. Braton Prime scored **2.307439s → 0.763011s** (**66.93%** lower); Lex Prime **0.950821s → 0.632964s** (**33.43%** lower); Gram Prime **5.945114s → 2.919127s** (**50.90%** lower). All six builds were capacity legal within three Forma.
+- **Neighborhood checks:** Exact full-catalog one-mod scans found no improvement across **204** Braton Prime, **380** Lex Prime, or **332** Gram Prime legal neighbors. Seed **20261213** found no improvement in **64** legal two-mod replacements per profile (**192 total**); all best sampled builds were capacity legal.
+- **Limit:** This is a same-model comparison against previously captured Underframe lists, not a fresh Underframe Auto Build run or native side-by-side score. The captures may have come from different targets, and Underframe's own ranking objective is not assumed to match finite Expected TTK. These results do not establish broad Underframe superiority or global optimality. Desktop Node timings are not browser Worker measurements.
+- **Reports:** Nine replay, exact-neighborhood, and pair-sample fixtures are listed in `BUILD_PLANNER_BENCHMARK.md`. No production scoring code changed in this checkpoint.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Magnetic/Slash mixed-pool optimizer holdout)
 
 - **Target:** Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with every status immune except Magnetic and Slash. Weapon specific mechanics remain out of scope.

@@ -1,0 +1,142 @@
+{
+  "method": {
+    "objective": "Tenno-Hub finite Expected TTK",
+    "conditionalState": "Realistic",
+    "capacity": "Eight standard slots, Catalyst, max-rank search, up to three Forma; Exilus and Arcanes off.",
+    "comparisonBoundary": "Captured Underframe mod lists and current Tenno-Hub candidates are both rescored by this same Tenno-Hub model on the target shown for each profile. Captures and candidate search may have different original targets. Underframe's Auto Build ranking objective is not assumed to match finite Expected TTK; these are build-choice signals, not native parity or broad superiority evidence.",
+    "profiles": [
+      {
+        "weapon": "Lex Prime",
+        "category": "Secondary",
+        "attack": "Normal Attack",
+        "targetFaction": "Corpus",
+        "target": {
+          "description": "Corpus audit target: 100,000 Health / 25,000 Shields / 0 Overguard / 0 Armor",
+          "health": 100000,
+          "shields": 25000,
+          "overguard": 0,
+          "armor": 0,
+          "toxinBypassesShields": true
+        },
+        "capturedTargetNote": "The target above was set by this replay; the captured Underframe build may have been generated for another target.",
+        "underframeCaptureFixture": "Embedded captured list from D25 Lex Prime replay.",
+        "underframeBuild": {
+          "mods": [
+            {
+              "name": "Ice Storm",
+              "rank": 3
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Primed Heated Charge",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 60,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "",
+              "naramon",
+              "",
+              "vazarin",
+              "madurai",
+              "",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 0.9508205818794215,
+            "encounterDps": 131465.39145473792,
+            "attacks": 7
+          }
+        },
+        "tennoHubCandidate": {
+          "mods": [
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Magnetic Might",
+              "rank": 3
+            },
+            {
+              "name": "Primed Pistol Gambit",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 55,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "",
+              "",
+              "",
+              "madurai",
+              "madurai",
+              "vazarin",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 0.6329639848245193,
+            "encounterDps": 197483.58989912286,
+            "attacks": 7
+          },
+          "candidatesEvaluated": 675,
+          "refined": true,
+          "optimizerElapsedMs": 37968
+        },
+        "sameModelExpectedTtkReductionPercent": 33.42971356663493
+      }
+    ]
+  }
+}

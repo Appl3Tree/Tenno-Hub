@@ -1,0 +1,112 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0
+  },
+  "conditionalState": "realistic",
+  "seed": 20261213,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Melee Prowess",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 2.9191273182472544,
+  "optimizerDps": 41572.98102904433,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 15309.5,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 109,
+  "rawProposalCoveragePercent": 0.236,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 58.716,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 3.217607074803501,
+  "bestSampledDps": 38848.74600719658,
+  "bestSampledRemovedMods": [
+    "Melee Prowess",
+    "Galvanized Elementalist"
+  ],
+  "bestSampledAddedMods": [
+    "Jagged Edge",
+    "Primed Fury"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Jagged Edge",
+        "rank": 5
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

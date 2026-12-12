@@ -1,3 +1,47 @@
+## D108-CROSS-CLASS-UNDERFRAME-CAPTURE-REPLAY-20261212
+
+This replay rescored three previously captured Underframe mod lists and the current Tenno-Hub optimizer candidates with one shared finite Expected TTK model and one target: Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with all modeled status types active. The candidate search uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. Every captured list and candidate is legal under this common capacity check.
+
+| Profile | Saved Underframe list, rescored by current model | Tenno-Hub candidate, same model | Lower modeled TTK |
+| --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 2.307439s | 0.763011s | 66.93% |
+| Lex Prime / Normal Attack | 0.950821s | 0.632964s | 33.43% |
+| Gram Prime / Normal Attack | 5.945114s | 2.919127s | 50.90% |
+
+The saved lists may have been generated against other targets. Underframe's own Auto Build objective is not assumed to match this finite Expected TTK objective; this is a same-model build-choice comparison, not a fresh native Underframe replay or broad superiority claim.
+
+### Current candidate neighborhood checks
+
+The exact full-catalog Expected TTK scans use the same eight-slot / three-Forma Corpus target. Braton Prime has **204** legal one-mod neighbors, Lex Prime **380**, and Gram Prime **332**; none improves its candidate. Seed **20261213** then sampled **64** exact legal two-mod replacements for each profile (**192** total); none improved, and each best sampled build was capacity legal.
+
+| Profile | Candidate Expected TTK | Exact one-mod neighbors / improvements | Sampled two-mod replacements / improvements | Best sampled TTK |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime | 0.763011s | 204 / 0 | 64 / 0 | 1.318536s |
+| Lex Prime | 0.632964s | 380 / 0 | 64 / 0 | 0.902521s |
+| Gram Prime | 2.919127s | 332 / 0 | 64 / 0 | 3.217607s |
+
+These are bounded local-search results, not exhaustive multi-mod optimality or native Underframe superiority evidence. The three comparison captures, full-pool audits, and pair samples took 15.3–40.8 seconds per optimizer run in desktop Node; this is not browser Worker latency.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubUnderframeBratonPrimeCorpusCurrentSource20261212.json`
+- `scripts/fixtures/tennohubUnderframeLexPrimeCorpusCurrentSource20261212.json`
+- `scripts/fixtures/tennohubUnderframeGramPrimeCorpusCurrentSource20261212.json`
+- `scripts/fixtures/tennohubUnderframeBratonPrimeCorpusExpectedTtkFullPool20261212.json`
+- `scripts/fixtures/tennohubUnderframeLexPrimeCorpusExpectedTtkFullPool20261212.json`
+- `scripts/fixtures/tennohubUnderframeGramPrimeCorpusExpectedTtkFullPool20261212.json`
+- `scripts/fixtures/tennohubUnderframeBratonPrimeCorpusExpectedTtkPairSample20261213.json`
+- `scripts/fixtures/tennohubUnderframeLexPrimeCorpusExpectedTtkPairSample20261213.json`
+- `scripts/fixtures/tennohubUnderframeGramPrimeCorpusExpectedTtkPairSample20261213.json`
+
+Reproduce a same-model replay, exact one-mod scan, and pair sample for Braton Prime:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --weapon='Braton Prime' --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubUnderframeBratonPrimeCorpusCurrentSource20261212.json
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --state=realistic --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=64 --swap-size=2 --seed=20261213 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0
+```
+
 ## D107-MAGNETIC-SLASH-MIXED-POOL-OPTIMIZER-HOLDOUT-20261212
 
 This holdout checks whether the current finite Expected TTK optimizer reaches a one-mod local optimum and avoids sampled two-mod regressions on a shared mixed-pool target while only Magnetic and Slash statuses can apply. The target is Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. All other status types are immune. No weapon specific mechanics or target geometry are involved.

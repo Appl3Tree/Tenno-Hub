@@ -1,0 +1,142 @@
+{
+  "method": {
+    "objective": "Tenno-Hub finite Expected TTK",
+    "conditionalState": "Realistic",
+    "capacity": "Eight standard slots, Catalyst, max-rank search, up to three Forma; Exilus and Arcanes off.",
+    "comparisonBoundary": "Captured Underframe mod lists and current Tenno-Hub candidates are both rescored by this same Tenno-Hub model on the target shown for each profile. Captures and candidate search may have different original targets. Underframe's Auto Build ranking objective is not assumed to match finite Expected TTK; these are build-choice signals, not native parity or broad superiority evidence.",
+    "profiles": [
+      {
+        "weapon": "Braton Prime",
+        "category": "Primary",
+        "attack": "Normal Attack",
+        "targetFaction": "Corpus",
+        "target": {
+          "description": "Corpus audit target: 100,000 Health / 25,000 Shields / 0 Overguard / 0 Armor",
+          "health": 100000,
+          "shields": 25000,
+          "overguard": 0,
+          "armor": 0,
+          "toxinBypassesShields": true
+        },
+        "capturedTargetNote": "The target above was set by this replay; the captured Underframe build may have been generated for another target.",
+        "underframeCaptureFixture": "underframeBratonOptimizerAutoBuild20261201.json",
+        "underframeBuild": {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Split Chamber",
+              "rank": 5
+            },
+            {
+              "name": "Vile Acceleration",
+              "rank": 5
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 59,
+            "formaCount": 3,
+            "polarities": [
+              "",
+              "",
+              "",
+              "madurai",
+              "",
+              "madurai",
+              "madurai",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 2.307438742995275,
+            "encounterDps": 54172.619047619075,
+            "attacks": 43
+          }
+        },
+        "tennoHubCandidate": {
+          "mods": [
+            {
+              "name": "Primed Cryo Rounds",
+              "rank": 10
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Spring-Loaded Chamber",
+              "rank": 5
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Aptitude",
+              "rank": 10
+            },
+            {
+              "name": "Vile Acceleration",
+              "rank": 5
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 59,
+            "formaCount": 3,
+            "polarities": [
+              "vazarin",
+              "",
+              "",
+              "",
+              "",
+              "madurai",
+              "vazarin",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 0.7630109258925643,
+            "encounterDps": 163824.65277777764,
+            "attacks": 19
+          },
+          "candidatesEvaluated": 485,
+          "refined": true,
+          "optimizerElapsedMs": 40426
+        },
+        "sameModelExpectedTtkReductionPercent": 66.93255982596081
+      }
+    ]
+  }
+}

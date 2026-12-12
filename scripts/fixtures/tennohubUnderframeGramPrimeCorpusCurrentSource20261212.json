@@ -1,0 +1,142 @@
+{
+  "method": {
+    "objective": "Tenno-Hub finite Expected TTK",
+    "conditionalState": "Realistic",
+    "capacity": "Eight standard slots, Catalyst, max-rank search, up to three Forma; Exilus and Arcanes off.",
+    "comparisonBoundary": "Captured Underframe mod lists and current Tenno-Hub candidates are both rescored by this same Tenno-Hub model on the target shown for each profile. Captures and candidate search may have different original targets. Underframe's Auto Build ranking objective is not assumed to match finite Expected TTK; these are build-choice signals, not native parity or broad superiority evidence.",
+    "profiles": [
+      {
+        "weapon": "Gram Prime",
+        "category": "Melee",
+        "attack": "Normal Attack",
+        "targetFaction": "Corpus",
+        "target": {
+          "description": "Corpus audit target: 100,000 Health / 25,000 Shields / 0 Overguard / 0 Armor",
+          "health": 100000,
+          "shields": 25000,
+          "overguard": 0,
+          "armor": 0,
+          "toxinBypassesShields": true
+        },
+        "capturedTargetNote": "The target above was set by this replay; the captured Underframe build may have been generated for another target.",
+        "underframeCaptureFixture": "underframeGramPrimeAutoBuild20261128.json",
+        "underframeBuild": {
+          "mods": [
+            {
+              "name": "Primed Fever Strike",
+              "rank": 10
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Berserker Fury",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Quickening",
+              "rank": 3
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 57,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "madurai",
+              "naramon",
+              "",
+              "",
+              "madurai",
+              "madurai",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 5.945113764787513,
+            "encounterDps": 21025.669977985304,
+            "attacks": 11
+          }
+        },
+        "tennoHubCandidate": {
+          "mods": [
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            },
+            {
+              "name": "Primed Pressure Point",
+              "rank": 10
+            },
+            {
+              "name": "Primed Fever Strike",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Melee Prowess",
+              "rank": 5
+            },
+            {
+              "name": "Primed Smite Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Elementalist",
+              "rank": 10
+            },
+            {
+              "name": "Organ Shatter",
+              "rank": 5
+            }
+          ],
+          "currentModelCapacity": {
+            "legal": true,
+            "usedCapacity": 57,
+            "formaCount": 3,
+            "polarities": [
+              "madurai",
+              "madurai",
+              "naramon",
+              "",
+              "",
+              "madurai",
+              "vazarin",
+              ""
+            ]
+          },
+          "currentModelExpectedTtk": {
+            "finiteExpectedTtkSeconds": 2.9191273182472544,
+            "encounterDps": 41572.98102904433,
+            "attacks": 3
+          },
+          "candidatesEvaluated": 498,
+          "refined": true,
+          "optimizerElapsedMs": 15337
+        },
+        "sameModelExpectedTtkReductionPercent": 50.89871390624956
+      }
+    ]
+  }
+}
