@@ -1,3 +1,24 @@
+## D118-LEX-MIXED-POOL-UNDERFRAME-SHARED-MODEL-REPLAY-20261212
+
+The saved Lex Prime Underframe Auto Build list from `underframeLexPrimeMixedDefenseAutoBuild20261203.json` was rescored on its captured **Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target with Tenno-Hub's deterministic strict **[0,5s)** objective and `Fully Stacked` conditional state. The setup uses eight standard slots, Catalyst, MR30, up to three Forma, with Exilus and Arcanes off.
+
+| Build | Strict-window DPS | Exact legal one-mod neighbors | Best neighbor | Capacity |
+| --- | ---: | ---: | ---: | --- |
+| Saved Underframe Auto Build list | 227,625.742 | 262 | 243,352.983 (+6.91%) | 60/60, 3 Forma |
+| Tenno-Hub optimizer candidate | 931,315.159 | D115 audit: 271 | No improving neighbor in D115 | 60/60, 3 Forma |
+
+The captured list's best one-mod transition replaces Primed Heated Charge with Primed Expel Corpus. The current Tenno-Hub candidate scores 4.09× the captured list under this shared deterministic model. The optimizer took **38.44s** in desktop Node; browser Worker latency was not measured.
+
+Underframe's saved native result is **323,266 Luck Averaged DPS**, and its observed Galvanized snapshots were Diffusion **4/4** and Shot **3/3**. That native objective and stack snapshot differ from the local replay, which applies `Fully Stacked` conditional state to both builds. The native readout is context, not a directly comparable score. This is one common-model build-choice signal; it does not establish native parity, broad Underframe superiority, or global optimality. Shared status/pool histories remain bounded and may fall back to mean-field state. No production code changed.
+
+Fixture: `scripts/fixtures/tennohubUnderframeLexPrimeCorpusFullyStackedFixedWindowReplay20261212.json`.
+
+Reproduce:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Lex Prime' --attack='Normal Attack' --baseline-file=scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubUnderframeLexPrimeCorpusFullyStackedFixedWindowReplay20261212.json -Encoding utf8NoBOM
+```
+
 ## D117-CORPUS-MIXED-POOL-FIXED-WINDOW-FOUR-MOD-SAMPLES-20261212
 
 This follow-up samples coordinated four-mod replacements around the D115 winners on Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked**. The objective is strict **[0,5s)** damage, with eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Seeds **20261225–20261227** sampled **64 exact legal four-mod replacements per profile (192 total)**.

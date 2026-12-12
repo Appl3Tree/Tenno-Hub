@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Lex mixed-pool Underframe shared-model replay)
+
+- **Target/objective:** Replayed the saved Lex Prime Underframe Auto Build list on its captured Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target using the same Tenno-Hub deterministic strict **[0,5s)** scorer as D115. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Scores:** The captured list scores **227,625.742 DPS** in the current model. Its best exact legal one-mod neighbor is **243,352.983 DPS** (Primed Heated Charge → Primed Expel Corpus, **+6.91%**); **262** exact legal neighbors were scored. The Tenno-Hub optimizer candidate scores **931,315.159 DPS** on the same profile (**4.09×** the captured-list score).
+- **Capacity and runtime:** The captured list is legal at **60/60** with three Forma in the current default slot assignment. The optimizer run took **38.44s** in desktop Node; this is not browser Worker latency.
+- **Comparison limits:** Underframe's saved native output is **323,266 Luck Averaged DPS** with Galvanized Diffusion at **4/4** and Galvanized Shot at **3/3**. The shared-model replay applies Tenno-Hub's `Fully Stacked` conditional snapshot to both lists, while Underframe's native objective and observed stack state differ. Do not compare those native and local scores as equivalent; this is one bounded same-model build-choice signal, not native parity, global optimality, or broad Underframe superiority. Shared status/pool histories remain bounded.
+- **Code/validation:** No production code changed. The replay independently scores the captured list, checks legality, and scans its exact one-mod neighborhood; the JSON fixture was parsed and key results checked.
+- **Report/fixture:** `BUILD_PLANNER_BENCHMARK.md` under D118; `scripts/fixtures/tennohubUnderframeLexPrimeCorpusFullyStackedFixedWindowReplay20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Corpus mixed-pool four-mod replacement samples)
 
 - **Target/objective:** Same Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked strict **[0,5s)** profile as D115–D116; eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
