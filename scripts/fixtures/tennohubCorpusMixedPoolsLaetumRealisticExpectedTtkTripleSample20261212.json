@@ -1,0 +1,113 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 3-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 25000 Overguard / 300 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 25000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261241,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 3,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Accelerated Isotope",
+      "rank": 3
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 0.8787862868759582,
+  "optimizerDps": 170689.96437489046,
+  "optimizerFormaUsed": 2,
+  "optimizerElapsedMs": 69067.8,
+  "rawProposalUniverse": 2117920,
+  "rawProposalsExamined": 60,
+  "rawProposalCoveragePercent": 0.003,
+  "requestedSample": 32,
+  "sampledLegalMoves": 32,
+  "legalAcceptanceRatePercent": 53.333,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 1.5842836288721949,
+  "bestSampledDps": 94680.01642280481,
+  "bestSampledRemovedMods": [
+    "Galvanized Diffusion",
+    "Anemic Agility",
+    "Accelerated Isotope"
+  ],
+  "bestSampledAddedMods": [
+    "Amalgam Barrel Diffusion",
+    "Jugulus Spines",
+    "Primed Expel Corpus"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Amalgam Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Jugulus Spines",
+        "rank": 5
+      },
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

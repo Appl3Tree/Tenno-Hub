@@ -1,0 +1,113 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 3-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 25000 Overguard / 300 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 25000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261242,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 3,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Melee Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 4.035169599886322,
+  "optimizerDps": 37088.32725755073,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 20742.9,
+  "rawProposalUniverse": 1727936,
+  "rawProposalsExamined": 73,
+  "rawProposalCoveragePercent": 0.004,
+  "requestedSample": 32,
+  "sampledLegalMoves": 32,
+  "legalAcceptanceRatePercent": 43.836,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 5.749266787390236,
+  "bestSampledDps": 26090.283430400596,
+  "bestSampledRemovedMods": [
+    "Primed Fever Strike",
+    "Virulent Scourge",
+    "Organ Shatter"
+  ],
+  "bestSampledAddedMods": [
+    "Reflex Coil",
+    "Shocking Touch",
+    "Voltaic Strike"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Shocking Touch",
+        "rank": 5
+      },
+      {
+        "name": "Voltaic Strike",
+        "rank": 3
+      },
+      {
+        "name": "Melee Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Reflex Coil",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

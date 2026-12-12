@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (cross-class Expected TTK triple-swap holdouts)
+
+- **Magnetic/Viral control:** On Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with only Magnetic and Viral eligible, 64 legal three-mod replacements per Braton Prime, Laetum, and Gram Prime found no improvement (**192 total**). Best sampled TTKs were **2.362378s / 1.471330s / 4.041553s** against baselines **1.252610s / 0.742841s / 2.587907s**.
+- **Mixed-defense holdout:** On Corpus / 100,000 Health / 25,000 Shields / 25,000 Overguard / 300 Armor / Realistic, 32 legal three-mod replacements per weapon found no improvement (**96 total**). Baseline TTKs were **1.059737s / 0.878786s / 4.035170s**; best sampled TTKs were **3.000000s / 1.584284s / 5.749267s**. All sampled builds were capacity legal.
+- **Search coverage:** The mixed-defense sample examined **256 / 5,666,360 raw triples (0.0045%)**. A planned 2B-Health Expected TTK sample stalled without output and was interrupted; these reported mixed-pool results use 100,000 Health while retaining Shields, Overguard, and Armor.
+- **Limits:** These seeded samples do not establish exhaustive search, global optimality, or Underframe superiority. They add bounded three-mod checks to D122's exact one-mod and pair audits; no scoring code changed.
+- **Report/fixtures:** D123 and six reproducible sample fixtures are in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (fractional multishot Magnetic/Viral histories)
 
 - **Shared encounter math:** Canonical fractional multishot now keeps exact Magnetic/Viral proc histories by pairing the floor/ceiling projectile outcomes with their retained post-hit Shield/Overguard states. This is limited to supported Magnetic/Viral inputs; fractional Magnetic-plus-DoT histories and unsupported state shapes retain the existing fallback. Proc rolls still resolve after the direct-hit sequence for a trigger.

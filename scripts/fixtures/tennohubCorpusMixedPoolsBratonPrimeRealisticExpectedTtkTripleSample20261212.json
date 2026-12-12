@@ -1,0 +1,113 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 3-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 25000 Overguard / 300 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 25000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261240,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 3,
+  "optimizerBuild": [
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 1.0597373970730057,
+  "optimizerDps": 141544.4999999999,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 47269.9,
+  "rawProposalUniverse": 1820504,
+  "rawProposalsExamined": 123,
+  "rawProposalCoveragePercent": 0.007,
+  "requestedSample": 32,
+  "sampledLegalMoves": 32,
+  "legalAcceptanceRatePercent": 26.016,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 3,
+  "bestSampledDps": 50000.000000000065,
+  "bestSampledRemovedMods": [
+    "Thermite Rounds",
+    "Galvanized Chamber",
+    "Vile Acceleration"
+  ],
+  "bestSampledAddedMods": [
+    "Firestorm",
+    "High Voltage",
+    "Primed Shred"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Spring-Loaded Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Firestorm",
+        "rank": 3
+      },
+      {
+        "name": "Primed Shred",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

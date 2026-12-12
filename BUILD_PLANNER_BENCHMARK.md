@@ -1,3 +1,48 @@
+## D123-EXPECTED-TTK-TRIPLE-SWAP-HOLDOUTS-20261212
+
+These seeded triple-replacement checks look for coordinated optimizer misses after D122's exact one-mod and pair audits. No sampled build improved the optimizer baseline.
+
+### Magnetic/Viral control
+
+Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic; every status is immune except Magnetic and Viral. Each profile uses eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. Seeds `20261234`–`20261236` checked 64 capacity-legal triple replacements per weapon (**192 total**).
+
+| Profile | Baseline Expected TTK | Triples sampled | Best sampled TTK | Improvements | Raw proposals examined / universe |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime | 1.252610s | 64 | 2.362378s | 0 | 257 / 1,820,504 |
+| Laetum | 0.742841s | 64 | 1.471330s | 0 | 150 / 2,117,920 |
+| Gram Prime | 2.587907s | 64 | 4.041553s | 0 | 146 / 1,727,936 |
+
+Together these samples examined **553 / 5,666,360 raw triples (0.0098%)**.
+
+### Mixed-defense holdout
+
+Corpus / 100,000 Health / 25,000 Shields / 25,000 Overguard / 300 Armor / Realistic, with all modeled statuses eligible. The same slot, Catalyst, MR, Forma, Arcane, and Exilus constraints apply. Seeds `20261240`–`20261242` checked 32 capacity-legal triple replacements per weapon (**96 total**).
+
+| Profile | Baseline Expected TTK | Triples sampled | Best sampled TTK | Improvements | Raw proposals examined / universe |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime | 1.059737s | 32 | 3.000000s | 0 | 123 / 1,820,504 |
+| Laetum | 0.878786s | 32 | 1.584284s | 0 | 60 / 2,117,920 |
+| Gram Prime | 4.035170s | 32 | 5.749267s | 0 | 73 / 1,727,936 |
+
+The mixed-defense sampler examined **256 / 5,666,360 raw triples (0.0045%)**. A separate planned 2B-Health version stalled without output and was interrupted; it contributes no result. The reported mixed-defense check uses 100,000 Health while retaining the Shield, Overguard, and Armor pools so the bounded encounter completes in practical time.
+
+These are sparse same-model miss checks. They do not establish exhaustive search, global optimality, objective-matched native Underframe superiority, or browser Worker performance. No scoring code changed and no validation suite was rerun for this audit-only checkpoint.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubFractionalMagneticViralBratonPrimeExpectedTtkTripleSample20261212.json`
+- `scripts/fixtures/tennohubFractionalMagneticViralLaetumExpectedTtkTripleSample20261212.json`
+- `scripts/fixtures/tennohubFractionalMagneticViralGramPrimeExpectedTtkTripleSample20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeRealisticExpectedTtkTripleSample20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsLaetumRealisticExpectedTtkTripleSample20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeRealisticExpectedTtkTripleSample20261212.json`
+
+Reproduce the Braton Prime mixed-defense sample:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=32 --swap-size=3 --seed=20261240 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=25000 --armor=300 --output=scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeRealisticExpectedTtkTripleSample20261212.json
+```
+
 ## D122-FRACTIONAL-MULTISHOT-MAGNETIC-VIRAL-POOL-HISTORIES-20261212
 
 The D121 joint Magnetic/Viral history path still fell back for fractional multishot even though the encounter already supports canonical floor/ceiling projectile outcomes. The eligibility gates now allow that bounded distribution when the attack supplies the canonical projectile-count outcomes and its damage multiplier matches the expected projectile count. Fractional Magnetic-plus-DoT, seed, accumulator, capped, and unsupported mixed-status configurations retain their prior fallback.
