@@ -1,3 +1,26 @@
+## D113-UNDERFRAME-BRATON-NO-ARCANE-HIGH-ARMOR-REPLAY-20261212
+
+This current-source common-model replay uses the saved Underframe Braton Prime Auto Build capture from 2026-11-29. The captured page used Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard, five-second Luck Averaged Auto Build, and no Arcane, Accurate Ammo, or headshots. Underframe reported **113,089 Best DPS** from Auto Build and **112,085 DPS** on a separate Luck Averaged recalculation, with 5,389 raw and 723 DoT average damage per shot. Its visible conditionals were Galvanized Chamber **5/5** and Galvanized Aptitude **2/2**.
+
+The current Tenno-Hub scorer replays both lists on that target using `Fully Stacked`, eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus. This is a convenient shared-model stack snapshot, not exact state parity: Underframe exposes the two Galvanized values above, while Tenno-Hub's `Fully Stacked` enables every modeled conditional effect. Tenno-Hub's deterministic half-open **[0, 5s)** score for the captured seven-mod list is **78,217.157 DPS**; its legal placement uses 58/60 capacity and three Forma. The exact legal one-mod neighborhood of that list contains **300** candidates. Its best replacement is **Hellfire R5 → Wildfire R3**, scoring **93,125.909 DPS** (+19.06% in this shared model).
+
+Tenno-Hub's full-catalog optimizer returns Malignant Force R3, Rime Rounds R3, Thermite Rounds R3, Spectral Serration R10, Galvanized Aptitude R10, Galvanized Chamber R10, Bladed Rounds R5, and Spring-Loaded Chamber R5. The build scores **108,893.494 DPS**, fits 59/60 with three Forma, and has no improving exact legal one-mod neighbor across **203** candidates (one tie). The optimizer evaluated 575 candidates in **24.4 seconds** in desktop Node.
+
+The optimizer build scores **39.22%** above the captured Underframe list under this same Tenno-Hub model, and the captured list has a legal one-mod improvement. This is a single-target, single-state build-choice signal. Underframe's native Luck Averaged results come from its private stochastic simulator and are not compared numerically with Tenno-Hub's deterministic score; the native 112,085/113,089 figures are preserved only as capture context. Fully Stacked may also grant conditional effects that were not visible in Underframe, so this does not establish objective or state parity, global optimality, broad superiority, or live-game accuracy. No production code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubUnderframeBratonPrimeNoArcaneFullyStackedHighArmorFixedWindowReplay20261212.json`
+- `scripts/fixtures/tennohubBratonPrimeHighArmorFullyStackedFixedWindowFullPool20261212.json`
+- `scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json`
+
+Reproduce the captured-list replay and the optimizer's exact one-mod neighborhood:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=fullyStacked --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json | Set-Content -LiteralPath scripts/fixtures/tennohubUnderframeBratonPrimeNoArcaneFullyStackedHighArmorFixedWindowReplay20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=fullyStacked --slots=8 --forma=3 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubBratonPrimeHighArmorFullyStackedFixedWindowFullPool20261212.json -Encoding utf8NoBOM
+```
+
 ## D112-GRINEER-HIGH-ARMOR-FIXED-WINDOW-FOUR-MOD-SAMPLES-20261212
 
 This follow-up samples coordinated four-mod replacements around the D111 strict five-second winners on Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic. Damage and attached status events are counted only in the half-open **[0, 5s)** interval. All modeled status types are active. Each profile uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. Seeded sampling tests **64 exact legal four-mod replacements per profile (192 total)**.

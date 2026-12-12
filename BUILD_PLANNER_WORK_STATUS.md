@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Underframe Braton high-armor common-model replay)
+
+- **Capture:** Replayed the saved no-Arcane Underframe Braton Prime Auto Build list from `underframeBratonAutoBuild20261129NoArcane.json` against its captured Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard target. Underframe's native Auto Build reported **113,089 Best DPS**; a separate native Luck Averaged calculation reported **112,085 DPS** with 5,389 raw / 723 DoT average damage per shot. Its visible Galvanized snapshots were Chamber **5/5** and Aptitude **2/2**.
+- **Shared scorer:** Under `Fully Stacked`, the captured list is legal and scores **78,217.157** deterministic strict **[0,5s)** DPS in Tenno-Hub. Its exact legal one-mod neighborhood checks **300** candidates; Hellfire R5 → Wildfire R3 improves the shared-model score to **93,125.909 DPS**. Tenno-Hub's full-catalog candidate scores **108,893.494 DPS**, fits at 59/60 with three Forma, and has no improving exact one-mod neighbor across **203** candidates (one tie).
+- **Limit:** Fully Stacked activates every modeled conditional, while the Underframe capture exposes only the two Galvanized values; this is not exact conditional-state parity. Underframe's native stochastic scores are not numerically compared with Tenno-Hub's deterministic score. This is one common-model build-choice signal, not global optimality, native parity, or broad Underframe superiority. Desktop Node search was **24.4s**; browser Worker latency was not measured. No production code changed.
+- **Reports:** Two replay/audit fixtures and the original Underframe capture are listed in `BUILD_PLANNER_BENCHMARK.md` under D113.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (high-armor fixed-window four-mod samples)
 
 - **Target:** Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic, strict event window **[0, 5s)**, all modeled status types active. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
