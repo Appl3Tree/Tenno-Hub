@@ -2,11 +2,18 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (current-source cross-class Expected TTK audit)
+
+- **Audit:** Replayed the current full-catalog Expected TTK optimizer on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Exact-scored every legal one-mod add/remove/replace around each result.
+- **Results:** Braton Prime returned **0.763011s** with no improving move across **204** legal neighbors (41.49s optimizer); Laetum returned **0.645426s** with no improvement across **412** neighbors (61.20s); Gram Prime returned **2.919127s** with no improvement across **332** neighbors (15.45s). All selected builds and scores match D125.
+- **Limits:** These are bounded local one-mod checks, not global optimality, multi-mod optimality, Underframe superiority, or live-game evidence. The profiles do not directly exercise the new Tau-conditioned fractional path; D130's exact synthetic oracle remains the evidence for that correction. Node timings are not browser Worker measurements.
+- **Fixtures:** `scripts/fixtures/tennohubD130BratonExpectedTtkFullPoolNeighborhood20261212.json`, `scripts/fixtures/tennohubD130LaetumExpectedTtkFullPoolNeighborhood20261212.json`, and `scripts/fixtures/tennohubD130GramPrimeExpectedTtkFullPoolNeighborhood20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Tau-conditioned fractional status histories across attacks)
 
 - **Shared encounter correction:** Fractional floor/ceiling status distributions now retain both Magnetic eligibility and the exact active Tau stack count. Previously the fractional table was keyed only by Magnetic eligibility, so distinct Tau histories could reuse the same later proc distribution even though Tau changes subsequent status odds.
 - **Exact three-attack oracle:** With 1.5 projectiles per attack, equal Tau/Viral weights, 10 Impact damage per projectile, and attacks at 0s/1s/2s, independent enumeration gives **15 / 24.9609375 / 30.7827978515625** direct Health damage per attack (**70.7437353515625 total**), **2.25 Tau**, and **2.45625 Viral** applications. The previous condition collapse returned **71.1620947265625**, overstating direct damage by **0.418359375**.
-- **Validation:** `targetDamage.test.ts` passes **241/241**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, fixture JSON parsing, and the **999-module** production build pass. The full repository suite and new optimizer neighborhood audit were not rerun. No native Underframe comparison is claimed.
+- **Validation:** `targetDamage.test.ts` passes **241/241**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, fixture JSON parsing, and the **999-module** production build pass. The full repository suite was not rerun. The current-source cross-class optimizer audit is recorded above; no native Underframe comparison is claimed.
 - **Report/fixture:** D130 and the independent enumeration are in `BUILD_PLANNER_BENCHMARK.md` and `scripts/fixtures/tennohubTauFractionalMultishotThreeAttackOracle20261212.json`.
 
 ## CURRENT CHECKPOINT — 2026-12-12 (Tau/Viral histories with fractional multishot)

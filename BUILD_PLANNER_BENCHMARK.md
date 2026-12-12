@@ -10,7 +10,33 @@ Regression: `keeps Tau-conditioned fractional status odds attached across later 
 
 Fixture: `scripts/fixtures/tennohubTauFractionalMultishotThreeAttackOracle20261212.json`.
 
-Validation: `targetDamage.test.ts` passes **241/241**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, fixture JSON parsing, and the **999-module** production build pass. The full repository suite and a new optimizer neighborhood audit were not run. D125 remains the latest cross-class optimizer neighborhood audit; this synthetic three-attack case validates the shared scorer condition, not optimizer optimality or Underframe superiority. No native Underframe comparison was made.
+# D130-OPTIMIZER-CROSS-CLASS-EXPECTED-TTK-20261212
+
+The current full-catalog Expected TTK optimizer was audited on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. Each run used eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. The script exact-scored every legal one-mod add, remove, or replacement around the selected build.
+
+| Profile | Expected TTK | Exact legal one-mod neighbors | Improving neighbors | Optimizer time |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 0.763011s | 204 | 0 | 41.49s |
+| Laetum / Normal Attack | 0.645426s | 412 | 0 | 61.20s |
+| Gram Prime / Normal Attack | 2.919127s | 332 | 0 | 15.45s |
+
+All three selected builds and scores match D125. These are bounded one-mod local optima under the current model, not global or multi-mod optimality, native Underframe superiority, or live-game accuracy. The profiles do not directly exercise D130's Tau-conditioned fractional history path. Local Node timings are uncontrolled single runs and are not browser Worker latency.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD130BratonExpectedTtkFullPoolNeighborhood20261212.json`
+- `scripts/fixtures/tennohubD130LaetumExpectedTtkFullPoolNeighborhood20261212.json`
+- `scripts/fixtures/tennohubD130GramPrimeExpectedTtkFullPoolNeighborhood20261212.json`
+
+Reproduce Braton Prime with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --state=realistic --slots=8 --forma=3
+```
+
+Use `--weapon='Laetum'` or `--weapon='Gram Prime'` for the other profiles.
+
+Validation: `targetDamage.test.ts` passes **241/241**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, fixture JSON parsing, and the **999-module** production build pass. The full repository suite was not rerun. The current-source cross-class optimizer audit is recorded in D130-OPTIMIZER-CROSS-CLASS-EXPECTED-TTK-20261212 above. This synthetic three-attack case validates the shared scorer condition, not optimizer optimality or Underframe superiority. No native Underframe comparison was made.
 
 # D129-TAU-FRACTIONAL-MULTISHOT-VIRAL-POOL-CAP-20261212
 
