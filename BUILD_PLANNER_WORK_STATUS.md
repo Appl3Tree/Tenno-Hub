@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Expected TTK full-pool audit ranking)
+
+- **Audit correctness:** the full-catalog one-mod Expected TTK audit now delegates to the same comparison helper as the production optimizer. When both builds kill within the encounter, only shorter kill time is an improvement; DPS is compared only when both fail to kill within the cap. This removes a mismatch that could report equal-time candidates as TTK gains.
+- **Exact tie control:** Gram Prime / Heavy Slam Attack against Corpus / 1 Health / no defense pools, one slot, zero Forma returned a **0s** baseline TTK and **0.8** DPS. The 58 legal exact neighbors included builds with higher reported DPS (up to **1.0352**) but all remained at 0s TTK; the audit correctly reported **no improvement**.
+- **Validation:** the new comparator oracle passes; the full-pool tie control reports `improvement: false`; `npx tsc -b --pretty false`, focused ESLint, and `git diff --check` pass. No production damage formula or search behavior changed, and the full repository suite was not rerun.
+- **Reproduce the tie control:** `node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Gram Prime' --attack='Heavy Slam Attack' --state=realistic --faction=Corpus --health=1 --shields=0 --overguard=0 --armor=0 --slots=1 --forma=0`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Expected TTK multi-mod candidate coverage)
 
 - **Optimizer correction:** the bounded mixed-defense Expected TTK rescue now draws its family-diverse candidates from the complete candidate ranking already built for pair search, rather than the proxy-shortlisted one-mod rows. This lets a mod whose solo proxy is weak participate in a stronger coordinated package. The four-mod rescue is considered when at least two target pools are present and the current encounter needs at least two attacks; it exact-scores at most 48 proposals from a pool of six candidate mods, then the existing exact one-mod closeout runs.

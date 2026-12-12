@@ -9,7 +9,7 @@ import { getWeaponCatalog, getWeaponDisplayName, selectedAttackUsesIncarnonForm,
 import type { WeaponEntry } from "../../catalog/weaponCatalog";
 import { emptyEffect } from "../../catalog/modCatalog";
 import { ENERGY_CHANNEL_MOD_PATH } from "../../catalog/modEffectUtils";
-import { assignModsToSlots, debugEvaluateExpectedEncounter, debugEvaluateFixedWindowDps, debugExpectedEncounterElementTheme, debugScoreBuild, debugScoreExpectedEncounter, explainBuild, getBeamStateSignature, getTargetProfileAssumptions, minimizePolaritiesByCapacity, normalizeOptimizeGoal, optimizeBuild, optimizeBuildCore, rankExpectedEncounter, scoreOptimizerResultForConfiguration } from "../buildOptimizer";
+import { assignModsToSlots, debugEvaluateExpectedEncounter, debugEvaluateFixedWindowDps, debugExpectedEncounterElementTheme, debugScoreBuild, debugScoreExpectedEncounter, explainBuild, getBeamStateSignature, getTargetProfileAssumptions, isExpectedEncounterBetter, minimizePolaritiesByCapacity, normalizeOptimizeGoal, optimizeBuild, optimizeBuildCore, rankExpectedEncounter, scoreOptimizerResultForConfiguration } from "../buildOptimizer";
 import { computeCapacity, countPolarityChanges } from "../capacityCalc";
 import { avgHitDamageMultiplier, calculateBuild, type ConditionalState } from "../damageCalc";
 import * as damageCalcModule from "../damageCalc";
@@ -6195,6 +6195,29 @@ describe("build optimizer scoring", () => {
         expect(normalizeOptimizeGoal("tennokaiDps")).toBe("tennokaiDps");
         expect(rankExpectedEncounter(0.8, 100)).toBeGreaterThan(rankExpectedEncounter(0.9, 1000));
         expect(rankExpectedEncounter(590, 1)).toBeGreaterThan(rankExpectedEncounter(null, 100000));
+    });
+
+    it("uses kill time alone to rank finite Expected TTK results", () => {
+        expect(isExpectedEncounterBetter(
+            { timeToKillSeconds: 0, score: 1000 },
+            { timeToKillSeconds: 0, score: 100 },
+        )).toBe(false);
+        expect(isExpectedEncounterBetter(
+            { timeToKillSeconds: 0.5, score: 10 },
+            { timeToKillSeconds: 0.6, score: 1 },
+        )).toBe(true);
+        expect(isExpectedEncounterBetter(
+            { timeToKillSeconds: 0.6, score: 1000 },
+            { timeToKillSeconds: 0.5, score: 1 },
+        )).toBe(false);
+        expect(isExpectedEncounterBetter(
+            { timeToKillSeconds: null, score: 101 },
+            { timeToKillSeconds: null, score: 100 },
+        )).toBe(true);
+        expect(isExpectedEncounterBetter(
+            { timeToKillSeconds: null, score: 101 },
+            { timeToKillSeconds: 0, score: 100 },
+        )).toBe(false);
     });
 
     it("ranks Expected TTK builds with the same finite encounter that reports their result", () => {

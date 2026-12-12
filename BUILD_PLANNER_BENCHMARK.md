@@ -1,3 +1,19 @@
+# D142-EXPECTED-TTK-AUDIT-RANKING-ALIGNMENT-20261212
+
+The full-catalog Expected TTK audit had a local `better()` comparator that treated higher DPS as an improvement when two finite kill times were equal. Production Expected TTK ranking uses finite kill time alone whenever both builds kill; DPS only breaks ties when neither build kills inside the encounter cap. The audit now calls the same exported `isExpectedEncounterBetter` helper as the optimizer, preventing the audit from counting equal-time outcomes as improvements or misordering equal-time neighbors.
+
+### Exact zero-time tie control
+
+Run `scripts/auditExpectedTtkFullPool.ts` for Gram Prime / Heavy Slam Attack on Corpus / 1 Health / no defense pools with one slot and zero Forma. The optimized build has **0s TTK** and **0.8 DPS**. The audit evaluates **58** legal exact neighbors, several with higher reported DPS and the same **0s TTK**, and reports `improvement: false`. This directly exercises the former false-positive condition.
+
+The comparator oracle in `buildOptimizer.test.ts` checks that higher score cannot beat a finite equal-TTK result, shorter finite TTK wins regardless of score, finite kills outrank capped failures, and score is used only when both TTK values are null. The focused oracle passes (1/1); `npx tsc -b --pretty false`, focused ESLint, and `git diff --check` pass. The full suite and production build were not rerun. No damage formula or optimizer search behavior changed; the update aligns the diagnostic audit with the production objective.
+
+Reproduce the full-pool control with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Gram Prime' --attack='Heavy Slam Attack' --state=realistic --faction=Corpus --health=1 --shields=0 --overguard=0 --armor=0 --slots=1 --forma=0
+```
+
 # D141-EXPECTED-TTK-COORDINATED-CANDIDATE-COVERAGE-20261212
 
 The mixed-defense Expected TTK rescue previously built its high-order candidate pool from `sortedProposals`, which contains only proxy-shortlisted one-mod moves. This excluded candidates whose individual proxy ranking was weak even when they formed a better multi-mod package. The rescue now reuses the complete family-ranked candidate set already built for pair search, preserving the bounded family-diverse package scan. It runs after the one- and two-mod searches stall when the target has at least two non-empty pools and the current simulation takes at least two attacks; it exact-scores at most 48 four-mod proposals from a pool of six candidate mods, then performs the existing exact one-mod closeout.

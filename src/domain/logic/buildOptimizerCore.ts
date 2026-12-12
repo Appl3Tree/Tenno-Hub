@@ -4002,7 +4002,7 @@ function expectedEncounterScoreForEffects(
     );
 }
 
-function isExpectedEncounterBetter(
+export function isExpectedEncounterBetter(
     candidate: { score: number; timeToKillSeconds: number | null },
     incumbent: { score: number; timeToKillSeconds: number | null },
 ): boolean {

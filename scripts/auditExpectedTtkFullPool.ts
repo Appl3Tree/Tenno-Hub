@@ -9,6 +9,7 @@ import {
     assignModsToSlots,
     debugScoreBuild,
     debugScoreExpectedEncounter,
+    isExpectedEncounterBetter,
     optimizeBuild,
     type TargetProfileOverride,
 } from "../src/domain/logic/buildOptimizer";
@@ -39,14 +40,10 @@ function better(
     candidate: { timeToKillSeconds: number | null; damagePerSecond: number },
     incumbent: { timeToKillSeconds: number | null; damagePerSecond: number },
 ): boolean {
-    if (candidate.timeToKillSeconds !== null) {
-        if (incumbent.timeToKillSeconds === null) return true;
-        return candidate.timeToKillSeconds < incumbent.timeToKillSeconds - 1e-9 ||
-            (Math.abs(candidate.timeToKillSeconds - incumbent.timeToKillSeconds) <= 1e-9 &&
-                candidate.damagePerSecond > incumbent.damagePerSecond + 1e-8);
-    }
-    return incumbent.timeToKillSeconds === null &&
-        candidate.damagePerSecond > incumbent.damagePerSecond + 1e-8;
+    return isExpectedEncounterBetter(
+        { timeToKillSeconds: candidate.timeToKillSeconds, score: candidate.damagePerSecond },
+        { timeToKillSeconds: incumbent.timeToKillSeconds, score: incumbent.damagePerSecond },
+    );
 }
 
 const weaponName = option("weapon", "Braton Prime");
