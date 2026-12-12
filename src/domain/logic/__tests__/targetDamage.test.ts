@@ -3851,6 +3851,34 @@ describe("finite expected-value weapon encounters", () => {
         expect(expectedValueFallback.directDamageByPool.health).toBeCloseTo(250, 10);
     });
 
+    it("keeps Tau-conditioned fractional status odds attached across later attacks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            statusProcWeightsByType: { tau: 1, viral: 1 },
+            statusRollsPerAttack: 1.5,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 3,
+            maxAttacks: 3,
+            maxDurationSeconds: 2,
+        });
+
+        // Independent enumeration retains each one/two-projectile outcome and
+        // its Tau stack count. A Tau stack raises later projectile status rolls;
+        // Viral stacks then scale later direct damage, so averaging the status
+        // tables across Tau histories changes the encounter score.
+        expect(result.directDamageByPool.health).toBeCloseTo(70.7437353515625, 10);
+        expect(result.statusApplicationsByType.tau).toBeCloseTo(2.25, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(2.45625, 10);
+    });
+
     it("carries bounded Tau stack histories across attacks and respects the stack cap", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

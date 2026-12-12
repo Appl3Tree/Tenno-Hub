@@ -1,3 +1,17 @@
+# D130-TAU-CONDITIONED-FRACTIONAL-STATUS-HISTORIES-20261212
+
+Fractional Multishot already retained the actual one-more-projectile branch, and supported integer histories retained Tau expiries. The combined fractional path had one missing condition: its floor/ceiling status tables were keyed by Magnetic eligibility only. If two retained histories had different active Tau counts, they could reuse the same fractional status distribution even though Tau changes later status odds. The fractional table now carries the `(Magnetic available, active Tau stacks)` condition through distribution pairing and state selection. Inputs outside the existing bounded exact path still use their prior fallback.
+
+## Exact three-attack oracle
+
+The synthetic encounter uses 1.5 expected projectiles per attack, represented by one or two projectiles at probability 0.5 each. Each projectile deals 10 Impact and contributes one baseline status roll; Tau and Viral weights are equal. Attacks occur at 0s, 1s, and 2s. Independent enumeration retains each projectile-count and Tau/Viral history. Expected direct Health damage by attack is **15**, **24.9609375**, and **30.7827978515625**; total direct Health damage is **70.7437353515625**. The status totals are **2.25 Tau** and **2.45625 Viral**. The prior Magnetic-only condition key returned **71.1620947265625** direct Health damage, an overstatement of **0.418359375**.
+
+Regression: `keeps Tau-conditioned fractional status odds attached across later attacks` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+Fixture: `scripts/fixtures/tennohubTauFractionalMultishotThreeAttackOracle20261212.json`.
+
+Validation: `targetDamage.test.ts` passes **241/241**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, fixture JSON parsing, and the **999-module** production build pass. The full repository suite and a new optimizer neighborhood audit were not run. D125 remains the latest cross-class optimizer neighborhood audit; this synthetic three-attack case validates the shared scorer condition, not optimizer optimality or Underframe superiority. No native Underframe comparison was made.
+
 # D129-TAU-FRACTIONAL-MULTISHOT-VIRAL-POOL-CAP-20261212
 
 The bounded exact Tau history now accepts canonical floor/ceiling projectile-count distributions. The exact eligibility check still requires matching expected damage and projectile counts, static ordinary status weights, no forced or overridden applications, and the existing projectile, status-vector, encounter-state, and transition bounds. Fractional Multishot's actual one-more-projectile branch remains attached while the scorer computes the per-branch Tau and Viral history. If the configured count distribution is missing or noncanonical, the prior fallback remains active.

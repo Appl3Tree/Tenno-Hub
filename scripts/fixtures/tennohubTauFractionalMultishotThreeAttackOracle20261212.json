@@ -1,0 +1,69 @@
+{
+  "checkpoint": "D130-TAU-FRACTIONAL-MULTISHOT-THREE-ATTACK-ORACLE-20261212",
+  "purpose": "Independent finite oracle for retaining the active Tau stack condition while branching later fractional-multishot status outcomes.",
+  "input": {
+    "damageByType": { "impact": 10 },
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0,
+    "expectedProjectiles": 1.5,
+    "expectedDamageMultiplier": 1.5,
+    "projectileCountOutcomes": [
+      { "count": 1, "probability": 0.5 },
+      { "count": 2, "probability": 0.5 }
+    ],
+    "statusProcWeightsByType": { "tau": 1, "viral": 1 },
+    "statusRollsPerAttack": 1.5,
+    "attackIntervalSeconds": 1,
+    "attackCountLimit": 3,
+    "maxAttacks": 3,
+    "maxDurationSeconds": 2
+  },
+  "independentEnumeration": {
+    "assumptions": [
+      "Each attack has one or two projectiles with equal probability.",
+      "Each projectile has one baseline status roll; Tau adds its stack-scaled fractional status roll to later projectiles, with the configured equal Tau/Viral weights.",
+      "Viral direct-health multiplier is 1 with no active stack, 2 with one stack, and increases by 0.25 for each additional stack.",
+      "All status stacks remain active through the three attacks and the Health pool is large enough to avoid caps."
+    ],
+    "attacks": [
+      {
+        "attack": 1,
+        "expectedDirectHealthDamage": 15,
+        "expectedTauStacksAfterAttack": 0.75,
+        "expectedViralStacksAfterAttack": 0.7625,
+        "viralPresenceProbabilityAfterAttack": 0.63125
+      },
+      {
+        "attack": 2,
+        "expectedDirectHealthDamage": 24.9609375,
+        "expectedTauStacksAfterAttack": 1.5,
+        "expectedViralStacksAfterAttack": 1.58125,
+        "viralPresenceProbabilityAfterAttack": 0.87583203125
+      },
+      {
+        "attack": 3,
+        "expectedDirectHealthDamage": 30.7827978515625,
+        "expectedTauStacksAfterAttack": 2.25,
+        "expectedViralStacksAfterAttack": 2.45625,
+        "viralPresenceProbabilityAfterAttack": 0.96194248046875
+      }
+    ],
+    "totalExpectedDirectHealthDamage": 70.7437353515625,
+    "totalExpectedTauApplications": 2.25,
+    "totalExpectedViralApplications": 2.45625
+  },
+  "preFixComparison": {
+    "scoreWithTauConditionsCollapsedByMagneticEligibility": 71.1620947265625,
+    "absoluteOverstatement": 0.418359375
+  },
+  "validation": {
+    "test": "keeps Tau-conditioned fractional status odds attached across later attacks",
+    "targetDamageTestCount": 241
+  },
+  "limits": [
+    "Bounded single-target synthetic oracle; it does not cover Magnetic pool transitions, external or forced procs, or state-budget fallback.",
+    "Does not establish native Underframe parity, global optimizer optimality, or live-game behavior."
+  ]
+}

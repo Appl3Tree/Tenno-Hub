@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Tau-conditioned fractional status histories across attacks)
+
+- **Shared encounter correction:** Fractional floor/ceiling status distributions now retain both Magnetic eligibility and the exact active Tau stack count. Previously the fractional table was keyed only by Magnetic eligibility, so distinct Tau histories could reuse the same later proc distribution even though Tau changes subsequent status odds.
+- **Exact three-attack oracle:** With 1.5 projectiles per attack, equal Tau/Viral weights, 10 Impact damage per projectile, and attacks at 0s/1s/2s, independent enumeration gives **15 / 24.9609375 / 30.7827978515625** direct Health damage per attack (**70.7437353515625 total**), **2.25 Tau**, and **2.45625 Viral** applications. The previous condition collapse returned **71.1620947265625**, overstating direct damage by **0.418359375**.
+- **Validation:** `targetDamage.test.ts` passes **241/241**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, fixture JSON parsing, and the **999-module** production build pass. The full repository suite and new optimizer neighborhood audit were not rerun. No native Underframe comparison is claimed.
+- **Report/fixture:** D130 and the independent enumeration are in `BUILD_PLANNER_BENCHMARK.md` and `scripts/fixtures/tennohubTauFractionalMultishotThreeAttackOracle20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Tau/Viral histories with fractional multishot)
 
 - **Shared encounter math:** Exact Tau stack histories now support canonical floor/ceiling projectile outcomes as well as integer multishot. The direct-hit branch label remains attached while Tau and Viral outcomes are projected for each actual projectile count, keeping capped Health damage on the matching history. The exact path requires the configured projectile distribution to match the canonical count distribution and expected damage multiplier; unsupported status inputs and budget overflow retain the fallback.

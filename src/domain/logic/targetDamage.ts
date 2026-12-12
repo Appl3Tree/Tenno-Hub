@@ -866,6 +866,8 @@ interface FractionalProjectileJointStatusProcCountDistribution {
 
 interface FractionalProjectilePoolConditionedStatusDistribution {
     magneticAvailable: boolean;
+    /** Exact active Tau stack count when status odds vary by retained Tau history. */
+    tauStacks?: number;
     withoutExtraProjectile: JointStatusProcCountDistribution;
     withExtraProjectile: JointStatusProcCountDistribution;
 }
@@ -1768,7 +1770,7 @@ export function simulateExpectedWeaponEncounter(
         const baseDistribution = normalizeOutcomes(outcomes);
         const conditionedDistributions = new Map<string, ReturnType<typeof normalizeOutcomes>>();
         const conditionedProjectileDistributions = new Map<string, ReturnType<typeof normalizeOutcomes>>();
-        const fractionalConditionedDistributions = new Map<boolean, {
+        const fractionalConditionedDistributions = new Map<string, {
             withoutExtraProjectile: ReturnType<typeof normalizeOutcomes>;
             withExtraProjectile: ReturnType<typeof normalizeOutcomes>;
             withoutExtraProjectileByProjectile?: ReturnType<typeof normalizeOutcomes>;
@@ -1789,24 +1791,27 @@ export function simulateExpectedWeaponEncounter(
             }
         }
         for (const conditioned of fractionalProjectileOutcomes?.poolConditionedDistributions ?? []) {
-            fractionalConditionedDistributions.set(conditioned.magneticAvailable, {
-                withoutExtraProjectile: normalizeOutcomes(conditioned.withoutExtraProjectile.outcomes),
-                withExtraProjectile: normalizeOutcomes(conditioned.withExtraProjectile.outcomes),
-                ...(conditioned.withoutExtraProjectile.projectileOutcomes
-                    ? {
-                        withoutExtraProjectileByProjectile: normalizeOutcomes(
-                            conditioned.withoutExtraProjectile.projectileOutcomes,
-                        ),
-                    }
-                    : {}),
-                ...(conditioned.withExtraProjectile.projectileOutcomes
-                    ? {
-                        withExtraProjectileByProjectile: normalizeOutcomes(
-                            conditioned.withExtraProjectile.projectileOutcomes,
-                        ),
-                    }
-                    : {}),
-            });
+            fractionalConditionedDistributions.set(
+                statusConditionKey(conditioned.magneticAvailable, conditioned.tauStacks),
+                {
+                    withoutExtraProjectile: normalizeOutcomes(conditioned.withoutExtraProjectile.outcomes),
+                    withExtraProjectile: normalizeOutcomes(conditioned.withExtraProjectile.outcomes),
+                    ...(conditioned.withoutExtraProjectile.projectileOutcomes
+                        ? {
+                            withoutExtraProjectileByProjectile: normalizeOutcomes(
+                                conditioned.withoutExtraProjectile.projectileOutcomes,
+                            ),
+                        }
+                        : {}),
+                    ...(conditioned.withExtraProjectile.projectileOutcomes
+                        ? {
+                            withExtraProjectileByProjectile: normalizeOutcomes(
+                                conditioned.withExtraProjectile.projectileOutcomes,
+                            ),
+                        }
+                        : {}),
+                },
+            );
         }
         const hasFractionalConditionedDistributions = fractionalConditionedDistributions.size > 0;
         const hasConditionedDistributions = conditionedDistributions.size > 0 ||
@@ -1845,7 +1850,10 @@ export function simulateExpectedWeaponEncounter(
             conditionedProjectileDistributions.get(statusConditionKey(magneticAvailabilityForState(state), undefined));
         const fractionalDistributionForState = (state: EncounterPoolState) => {
             if (state.fractionalProjectilePresence === undefined) return undefined;
-            const conditioned = fractionalConditionedDistributions.get(magneticAvailabilityForState(state));
+            const conditioned = fractionalConditionedDistributions.get(statusConditionKeyForState(state)) ??
+                fractionalConditionedDistributions.get(
+                    statusConditionKey(magneticAvailabilityForState(state), undefined),
+                );
             if (conditioned) {
                 return state.fractionalProjectilePresence
                     ? conditioned.withExtraProjectile
@@ -1858,7 +1866,10 @@ export function simulateExpectedWeaponEncounter(
         };
         const fractionalProjectileDistributionForState = (state: EncounterPoolState) => {
             if (state.fractionalProjectilePresence === undefined) return undefined;
-            const conditioned = fractionalConditionedDistributions.get(magneticAvailabilityForState(state));
+            const conditioned = fractionalConditionedDistributions.get(statusConditionKeyForState(state)) ??
+                fractionalConditionedDistributions.get(
+                    statusConditionKey(magneticAvailabilityForState(state), undefined),
+                );
             if (conditioned) {
                 return state.fractionalProjectilePresence
                     ? conditioned.withExtraProjectileByProjectile
@@ -1953,7 +1964,10 @@ export function simulateExpectedWeaponEncounter(
             (projectileDistribution && projectileDistribution.totalProbability <= 0) ||
             (hasConditionedDistributions && encounterPoolStates.some((state) =>
                 fractionalProjectileOutcomes
-                    ? !fractionalConditionedDistributions.has(magneticAvailabilityForState(state))
+                    ? !fractionalConditionedDistributions.has(statusConditionKeyForState(state)) &&
+                        !fractionalConditionedDistributions.has(
+                            statusConditionKey(magneticAvailabilityForState(state), undefined),
+                        )
                     : !conditionedDistributionForState(state),
             )) ||
             (branchesViralStacks && (
@@ -4837,19 +4851,22 @@ export function simulateExpectedWeaponEncounter(
         if (!withoutConditioned || !withConditioned || withoutConditioned.length !== withConditioned.length) {
             return undefined;
         }
-        const ceilingByAvailability = new Map(withConditioned.map((entry) => [
-            entry.magneticAvailable,
+        const conditionKey = (entry: PoolConditionedJointStatusProcCountDistribution) =>
+            `${Number(entry.magneticAvailable)}:${entry.tauStacks ?? "*"}`;
+        const ceilingByCondition = new Map(withConditioned.map((entry) => [
+            conditionKey(entry),
             entry.distribution,
         ]));
         const poolConditionedDistributions: FractionalProjectilePoolConditionedStatusDistribution[] = [];
         for (const floorEntry of withoutConditioned) {
-            const ceilingDistribution = ceilingByAvailability.get(floorEntry.magneticAvailable);
+            const ceilingDistribution = ceilingByCondition.get(conditionKey(floorEntry));
             if (
                 !ceilingDistribution ||
                 !sameStatusTypeSet(floorEntry.distribution.types, ceilingDistribution.types)
             ) return undefined;
             poolConditionedDistributions.push({
                 magneticAvailable: floorEntry.magneticAvailable,
+                ...(floorEntry.tauStacks === undefined ? {} : { tauStacks: floorEntry.tauStacks }),
                 withoutExtraProjectile: floorEntry.distribution,
                 withExtraProjectile: ceilingDistribution,
             });
