@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Lex mixed-pool Underframe Realistic replay)
+
+- **Target/objective:** Replayed the saved Lex Prime Underframe Auto Build list on its captured Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target under Tenno-Hub's Realistic deterministic strict **[0,5s)** scorer. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Captured list:** Scores **99,561.296 DPS** in the shared model. Its best exact legal one-mod neighbor is **108,312.684 DPS** (Primed Heated Charge → Primed Expel Corpus, **+8.79%**).
+- **Optimizer candidate:** Scores **284,683.533 DPS**, a **+185.94%** shared-model gain over the saved list. The candidate reproduced across independent optimizer runs and has no improving exact legal one-mod neighbor across **345** moves; the best neighbor is **284,679.417 DPS** (Creeping Bullseye → Primed Pistol Gambit). It uses **58/60** capacity and three Forma.
+- **Runtime and limits:** The first desktop Node optimizer run took **28.04s**, not a browser Worker measurement. This is one bounded same-model build-choice result, not native Underframe parity, global optimality, or broad superiority. The saved Underframe native result (**323,266 Luck Averaged DPS**) uses a different objective and observed Galvanized stacks (Diffusion **4/4**, Shot **3/3**); do not directly compare those values to the local strict-window score. Shared pool/status histories remain bounded.
+- **Code/validation:** No production code changed. The baseline and optimizer candidate are independently rescored; the exact legal one-mod neighborhood reproduced the optimizer's mod set and checked capacity.
+- **Report/fixtures:** D119 in `BUILD_PLANNER_BENCHMARK.md`; `scripts/fixtures/tennohubUnderframeLexPrimeCorpusRealisticFixedWindowReplay20261212.json`, `tennohubLexPrimeCorpusRealisticFixedWindowCandidateBuild20261212.json`, and `tennohubLexPrimeCorpusRealisticFixedWindowCandidateNeighborhood20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Lex mixed-pool Underframe shared-model replay)
 
 - **Target/objective:** Replayed the saved Lex Prime Underframe Auto Build list on its captured Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target using the same Tenno-Hub deterministic strict **[0,5s)** scorer as D115. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.

@@ -1,3 +1,29 @@
+## D119-LEX-MIXED-POOL-UNDERFRAME-REALISTIC-REPLAY-20261212
+
+This check replays the same saved Lex Prime Underframe Auto Build list as D118 on its captured **Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target, but uses Tenno-Hub's `Realistic` state under the deterministic strict **[0,5s)** objective. Both the saved list and current Tenno-Hub optimizer candidate use eight standard slots, Catalyst, MR30, up to three Forma, with Exilus and Arcanes off.
+
+| Build | Strict-window DPS | Exact legal one-mod neighbors | Best neighbor | Capacity |
+| --- | ---: | ---: | ---: | --- |
+| Saved Underframe Auto Build list | 99,561.296 | 262 | 108,312.684 (+8.79%) | legal, 3 Forma |
+| Tenno-Hub optimizer candidate | 284,683.533 | 345 | 284,679.417 (lower by 4.116) | 58/60, 3 Forma |
+
+The optimizer reproduced the same candidate mod set in a separate run. Its best legal one-mod neighbor replaces Creeping Bullseye with Primed Pistol Gambit and does not improve the score. The first optimizer run took **28.04s** in desktop Node; browser Worker latency was not measured. The saved list's best one-mod transition again replaces Primed Heated Charge with Primed Expel Corpus.
+
+Underframe's saved native score is **323,266 Luck Averaged DPS** with observed Galvanized Diffusion **4/4** and Galvanized Shot **3/3**. That objective and stack snapshot differ from this shared-model run; those values are not directly comparable. The **+185.94%** is a single same-model build-choice signal, not evidence of native parity, global optimality, or broad Underframe superiority. Shared status/pool histories remain bounded and may fall back to mean-field state. No production code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubUnderframeLexPrimeCorpusRealisticFixedWindowReplay20261212.json`
+- `scripts/fixtures/tennohubLexPrimeCorpusRealisticFixedWindowCandidateBuild20261212.json`
+- `scripts/fixtures/tennohubLexPrimeCorpusRealisticFixedWindowCandidateNeighborhood20261212.json`
+
+Reproduce the saved-list replay and candidate-neighborhood audit:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Lex Prime' --attack='Normal Attack' --baseline-file=scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubUnderframeLexPrimeCorpusRealisticFixedWindowReplay20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Lex Prime' --attack='Normal Attack' --baseline-file=scripts/fixtures/tennohubLexPrimeCorpusRealisticFixedWindowCandidateBuild20261212.json --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubLexPrimeCorpusRealisticFixedWindowCandidateNeighborhood20261212.json -Encoding utf8NoBOM
+```
+
 ## D118-LEX-MIXED-POOL-UNDERFRAME-SHARED-MODEL-REPLAY-20261212
 
 The saved Lex Prime Underframe Auto Build list from `underframeLexPrimeMixedDefenseAutoBuild20261203.json` was rescored on its captured **Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target with Tenno-Hub's deterministic strict **[0,5s)** objective and `Fully Stacked` conditional state. The setup uses eight standard slots, Catalyst, MR30, up to three Forma, with Exilus and Arcanes off.

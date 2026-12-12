@@ -1,0 +1,393 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Lex Prime",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json",
+    "requestedMods": [
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "naramon",
+      "",
+      "",
+      "vazarin",
+      "madurai",
+      ""
+    ],
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 99561.29602374644,
+      "damageInWindow": 497806.4801187322,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 8,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 350069.4961076563,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 149930.50389234332,
+          "shields": 211814.8528865603,
+          "health": 0
+        },
+        "statusApplicationsByType": {
+          "impact": 0.2458536585365854,
+          "puncture": 2.1307317073170733,
+          "slash": 0.2458536585365854,
+          "heat": 5.900487804878048,
+          "magnetic": 1.5570731707317071,
+          "electricity": 1.5570731707317083
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 288185.1471134392,
+          "health": 2000000000.0000012
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 711814.8528865599,
+        "damagePerAttack": 88976.85661081999,
+        "damagePerSecond": 142362.970577312
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 497806.4801187322,
+        "damagePerSecond": 99561.29602374644,
+        "directDamageByPool": {
+          "overguard": 350069.4961076563,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 147736.98401107595,
+          "shields": 0,
+          "health": 0
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 28039.2,
+        "score": {
+          "damagePerSecond": 284683.53301458503,
+          "damageInWindow": 1423417.6650729252,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 880,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 880
+  },
+  "tennoHubOptimizerBaseline": {
+    "mods": [
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "naramon",
+      "",
+      "madurai",
+      "vazarin",
+      "",
+      ""
+    ],
+    "capacity": {
+      "used": 58,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 284683.53301458503,
+      "damageInWindow": 1423417.6650729252,
+      "timeToKillSeconds": null,
+      "candidatesEvaluated": 880,
+      "refined": true
+    },
+    "runs": [
+      28039.2
+    ]
+  },
+  "exactLegalOneModNeighbors": 262,
+  "exactScoresComputed": 262,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 108312.68386167265,
+    "damageInWindow": 541563.4193083632,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Primed Heated Charge",
+      "incoming": "Primed Expel Corpus"
+    }
+  },
+  "improvesBaseline": true,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 108312.68386167265,
+      "damageInWindow": 541563.4193083632,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Heated Charge",
+        "incoming": "Primed Expel Corpus"
+      }
+    },
+    {
+      "damagePerSecond": 103848.73534260236,
+      "damageInWindow": 519243.6767130118,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Target Cracker",
+        "incoming": "Primed Expel Corpus"
+      }
+    },
+    {
+      "damagePerSecond": 101740.7366364717,
+      "damageInWindow": 508703.6831823585,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Diffusion",
+        "incoming": "Barrel Diffusion"
+      }
+    },
+    {
+      "damagePerSecond": 101728.415041576,
+      "damageInWindow": 508642.07520788,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Sure Shot"
+      }
+    },
+    {
+      "damagePerSecond": 101728.415041576,
+      "damageInWindow": 508642.07520788,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Sure Shot"
+      }
+    },
+    {
+      "damagePerSecond": 101622.66971257723,
+      "damageInWindow": 508113.3485628862,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Expel Corpus"
+      }
+    },
+    {
+      "damagePerSecond": 101334.25860445754,
+      "damageInWindow": 506671.2930222877,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Lethal Torrent"
+      }
+    },
+    {
+      "damagePerSecond": 101287.1218893548,
+      "damageInWindow": 506435.609446774,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Tainted Clip"
+      }
+    },
+    {
+      "damagePerSecond": 101095.08393336048,
+      "damageInWindow": 505475.4196668024,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Jugulus Spines"
+      }
+    },
+    {
+      "damagePerSecond": 99466.3122271576,
+      "damageInWindow": 497331.561135788,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Slip Magazine"
+      }
+    }
+  ]
+}
