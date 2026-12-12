@@ -1324,6 +1324,14 @@
       "Syndicate Vendor: Solaris United (Solaris United (Smokefinger), Doer)"
     ]
   },
+  "rakhalis charge dagath": {
+    "itemName": "Rakhali's Charge (Dagath)",
+    "count": 2,
+    "examples": [
+      "Syndicate Vendor: The Perrin Sequence (The Perrin Sequence, Partner)",
+      "Syndicate Vendor: Red Veil (Red Veil, Exalted)"
+    ]
+  },
   "red cetus signold man suumbaat": {
     "itemName": "Red Cetus Sign(Old Man Suumbaat)",
     "count": 4,

@@ -1784,7 +1784,7 @@
         "chance": 25.33
       },
       {
-        "itemName": "Carrier Prime",
+        "itemName": "Carrier Prime Blueprint",
         "chance": 25.33
       },
       {
@@ -31790,7 +31790,7 @@
         "chance": 25.33
       },
       {
-        "itemName": "Wyrm Prime",
+        "itemName": "Wyrm Prime Blueprint",
         "chance": 25.33
       },
       {
@@ -31875,6 +31875,38 @@
       },
       {
         "itemName": "Vadarya Prime Blueprint",
+        "chance": 25.33
+      }
+    ],
+    "locations": [],
+    "missions": []
+  },
+  {
+    "tier": "Meso",
+    "relicName": "V21",
+    "rewards": [
+      {
+        "itemName": "Vitrica Prime Handle",
+        "chance": 2
+      },
+      {
+        "itemName": "Kompressa Prime Receiver",
+        "chance": 11
+      },
+      {
+        "itemName": "2X Forma Blueprint",
+        "chance": 11
+      },
+      {
+        "itemName": "Kestrel Prime Blade",
+        "chance": 25.33
+      },
+      {
+        "itemName": "Paris Prime Upper Limb",
+        "chance": 25.33
+      },
+      {
+        "itemName": "Lex Prime Blueprint",
         "chance": 25.33
       }
     ],
