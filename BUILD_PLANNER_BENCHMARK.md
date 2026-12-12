@@ -10,6 +10,27 @@ Regression: `keeps Tau-conditioned fractional status odds attached across later 
 
 Fixture: `scripts/fixtures/tennohubTauFractionalMultishotThreeAttackOracle20261212.json`.
 
+# D131-CURRENT-SOURCE-SAVED-UNDERFRAME-EXPECTED-TTK-REPLAY-20261212
+
+Replayed the saved cross-class Underframe build-choice fixture through the current shared finite Expected TTK model after D130. Each saved list and fresh Tenno-Hub optimizer candidate was scored with the same model and target profile, Realistic state, eight standard slots, Catalyst, max-rank search, up to three Forma, and Exilus/Arcane optimization disabled.
+
+| Profile | Captured Underframe list TTK | Current Tenno-Hub candidate TTK | Same-model TTK reduction | Candidates evaluated | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.9231s | 1.8029s | 6.25% | 570 | 38.22s |
+| Braton Prime / Normal Attack | 43.0000s | 30.0000s | 30.23% | 423 | 139.80s |
+| Gram Prime / Normal Attack | 46.2042s | 27.0000s | 41.56% | 502 | 49.50s |
+| Acceltra Prime / Rocket Explosion | 6.1000s | 3.9000s | 36.07% | 843 | 35.64s |
+
+All returned candidates are capacity-legal within the three-Forma budget. The comparison re-scores old captured lists and new candidates through one local scorer; Underframe's native Auto Build objective and mechanics are not matched, and some captures were originally optimized on different targets. This is a bounded build-choice signal across four profiles, not native parity, live-game accuracy, global optimality, or broad Underframe superiority. Node wall times are single uncontrolled runs, not browser Worker latency. The profiles do not isolate D130's Tau-conditioned fractional status correction.
+
+Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD13020261212.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD13020261212.json
+```
+
 # D130-OPTIMIZER-CROSS-CLASS-EXPECTED-TTK-20261212
 
 The current full-catalog Expected TTK optimizer was audited on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. Each run used eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. The script exact-scored every legal one-mod add, remove, or replacement around the selected build.

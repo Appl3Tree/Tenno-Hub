@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (current-source saved Underframe builds, shared Expected TTK model)
+
+- **Replay:** Re-scored four captured Underframe Auto Build lists and freshly optimized Tenno-Hub candidates with the same current finite Expected TTK model, Realistic conditionals, eight slots, Catalyst, up to three Forma, and Exilus/Arcanes disabled.
+- **Results:** The current Tenno-Hub candidates had lower modeled TTK on all four saved profiles: Lex Prime **1.9231→1.8029s (6.25%)**, Braton Prime **43→30s (30.23%)**, Gram Prime **46.2042→27s (41.56%)**, and Acceltra Prime / Rocket Explosion **6.1→3.9s (36.07%)**. Returned candidates were capacity-legal and within three Forma.
+- **Limits:** This is a same-model build-choice signal on four captured lists. Underframe's native Auto Build objective and mechanics are not matched, some captured lists were originally searched on different targets, and no live Underframe replay or gameplay validation was available. It does not establish native parity, general superiority, or global optimality. Desktop Node search time is not browser Worker latency.
+- **Fixture:** `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD13020261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (current-source cross-class Expected TTK audit)
 
 - **Audit:** Replayed the current full-catalog Expected TTK optimizer on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Exact-scored every legal one-mod add/remove/replace around each result.
