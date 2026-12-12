@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Realistic optimizer profile confirms proxy-scoring hot path)
+
+- **Profile:** A single CPU-profiled Node run of the two Braton Prime Expected TTK benchmark cases used the planner's Realistic conditional state, eight standard slots, Catalyst, up to three Forma, and no Arcane or Exilus search. The cases reported **35.427s** and **34.193s**, each evaluated **460** encounter candidates and returned the same legal three-Forma build at **0.835073s** Expected TTK.
+- **Hot path:** The profile recorded **13,034** samples in beam-search proxy scoring (`optimizeBuildInternal → beamSearch → scoreSlots → scoreEffectsCore → calculateBuild`) and **298** in the exact encounter calculation path. Function self-sample counts were **12,200** for `calculateBuild`, **19,382** anonymous/transformed frames, **5,926** garbage-collection samples, and **1,425** in `simulateExpectedWeaponEncounter`. These are sampled frames, not call counts or controlled per-function times.
+- **Limits:** This confirms the D133 hotspot under Realistic conditionals but remains one profiled Node run across two benchmark cases. It includes profiler overhead, is not the D130 Corpus / 100,000 Health setup, and does not measure browser Worker latency. No candidate/search coverage, scoring, or production code changed; no safe speedup has yet been established.
+- **Profile command:** `node --cpu-prof --cpu-prof-dir=.tmp-d133-cpu-profile --cpu-prof-name=braton-realistic.cpuprofile --import tsx/esm scripts/benchmarkBuildOptimizer.ts '--weapon=Braton Prime' --goal=timeToKill --runs=1 --no-arcane --no-exilus --realistic`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (optimizer CPU profile identifies proxy-scoring hot path)
 
 - **Profile:** A single CPU-profiled Node run of `scripts/benchmarkBuildOptimizer.ts` executed two Braton Prime Expected TTK benchmark cases (`--runs=1 --no-arcane --no-exilus`). The cases reported **24.118s** and **23.135s**, each evaluated **585** encounter candidates and returned the same legal eight-mod / three-Forma build at **1.48335s** TTK for its benchmark target.

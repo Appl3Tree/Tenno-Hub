@@ -1,3 +1,17 @@
+# D134-REALISTIC-OPTIMIZER-CPU-PROFILE-20261212
+
+A single CPU-profiled Node run of the two Braton Prime Expected TTK benchmark cases used the Realistic conditional state, eight standard slots, Catalyst, up to three Forma, and no Arcane or Exilus search. The cases reported **35.427s** and **34.193s**, each evaluated **460** encounter candidates and returned the same legal three-Forma build at **0.835073s** Expected TTK.
+
+The dominant sampled path was beam-search proxy scoring: `optimizeBuildInternal → beamSearch → scoreSlots → scoreEffectsCore → calculateBuild`, with **13,034** samples. The exact encounter calculation path had **298** samples. Function self samples were **12,200** for `calculateBuild`, **19,382** anonymous/transformed frames, **5,926** garbage-collection samples, and **1,425** for `simulateExpectedWeaponEncounter`. These counts describe sampled frames, not invocation counts or controlled function-level wall times.
+
+This confirms D133's proxy-scoring hotspot under Realistic conditionals. It remains one profiled run across two built-in Braton cases and includes profiler overhead; it is not the D130 Corpus / 100,000 Health target and is not browser Worker latency. No production code or optimizer coverage changed, and no safe speedup has yet been established.
+
+Reproduce with:
+
+```powershell
+node --cpu-prof --cpu-prof-dir=.tmp-d133-cpu-profile --cpu-prof-name=braton-realistic.cpuprofile --import tsx/esm scripts/benchmarkBuildOptimizer.ts '--weapon=Braton Prime' --goal=timeToKill --runs=1 --no-arcane --no-exilus --realistic
+```
+
 # D133-OPTIMIZER-CPU-PROFILE-20261212
 
 A single CPU-profiled Node run of `scripts/benchmarkBuildOptimizer.ts` executed two Braton Prime Expected TTK benchmark cases with `--runs=1 --no-arcane --no-exilus`. The reported wall times were **24.118s** and **23.135s**. Each evaluated **585** encounter candidates and returned the same legal eight-mod / three-Forma build at **1.48335s** TTK for its benchmark target.
