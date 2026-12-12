@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (focused encounter validation; aggregate suite inconclusive)
+
+- **Focused validation:** `src/domain/logic/__tests__/targetDamage.test.ts` passes **241/241** tests in **5.09s**, including the D130 Tau-conditioned fractional status histories and the supported shared pool/status/tick histories.
+- **Aggregate validation:** `npx vitest run --configLoader runner --no-cache --reporter=dot --maxWorkers=2 --maxConcurrency=1` was interrupted after a prolonged silent stretch. Dot output showed failure markers, but the command never returned a summary or file names; treat it as **inconclusive**, not as a pass or an attributable regression.
+- **Scope:** No production code changed in this checkpoint. The current saved-build comparison remains D131; full-suite validation remains open and should be retried with progress reporting or focused file isolation after the planner work settles.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (current-source saved Underframe builds, shared Expected TTK model)
 
 - **Replay:** Re-scored four captured Underframe Auto Build lists and freshly optimized Tenno-Hub candidates with the same current finite Expected TTK model, Realistic conditionals, eight slots, Catalyst, up to three Forma, and Exilus/Arcanes disabled.

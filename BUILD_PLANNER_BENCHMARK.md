@@ -10,6 +10,12 @@ Regression: `keeps Tau-conditioned fractional status odds attached across later 
 
 Fixture: `scripts/fixtures/tennohubTauFractionalMultishotThreeAttackOracle20261212.json`.
 
+# D132-FOCUSED-ENCOUNTER-VALIDATION-20261212
+
+The current shared finite-encounter regression suite passes: `src/domain/logic/__tests__/targetDamage.test.ts`, **241/241** tests in **5.09s**. This includes D130's Tau-conditioned fractional status histories and the bounded direct-hit/pool/status/DoT histories.
+
+The aggregate command `npx vitest run --configLoader runner --no-cache --reporter=dot --maxWorkers=2 --maxConcurrency=1` did not produce a final summary. After a prolonged silent stretch, it was interrupted; dot output included failure markers, but no test names or stack traces were returned. Treat the aggregate attempt as **inconclusive**. No production code changed in this validation checkpoint.
+
 # D131-CURRENT-SOURCE-SAVED-UNDERFRAME-EXPECTED-TTK-REPLAY-20261212
 
 Replayed the saved cross-class Underframe build-choice fixture through the current shared finite Expected TTK model after D130. Each saved list and fresh Tenno-Hub optimizer candidate was scored with the same model and target profile, Realistic state, eight standard slots, Catalyst, max-rank search, up to three Forma, and Exilus/Arcane optimization disabled.
