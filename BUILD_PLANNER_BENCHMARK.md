@@ -1,3 +1,46 @@
+## D111-GRINEER-HIGH-ARMOR-FIXED-WINDOW-CROSS-CLASS-20261212
+
+This checkpoint audits the strict five-second damage objective on Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic. The score counts deterministic damage events in the half-open **[0, 5s)** interval and excludes status or attached-damage events at or after 5s. All modeled status types are active. Each search uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization.
+
+### Exact one-mod neighborhoods
+
+Full-catalog exact scans found no improving legal one-mod neighbor for Braton Prime (**31,729.153 DPS**, 227 neighbors), Lex Prime (**36,557.735 DPS**, 271), or Gram Prime (**10,554.653 DPS**, 366). Each returned baseline fits within three Forma.
+
+### Seeded two-mod samples
+
+Seed **20261217** sampled 64 exact legal two-mod replacements per profile (**192 total**). No sample improved its optimizer baseline, and all sampled builds were capacity legal.
+
+| Profile | Optimizer strict-window DPS | Legal pairs sampled | Best sampled DPS | Improvements |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 31,729.153 | 64 | 17,434.841 | 0 |
+| Lex Prime / Normal Attack | 36,557.735 | 64 | 29,572.932 | 0 |
+| Gram Prime / Normal Attack | 10,554.653 | 64 | 5,890.625 | 0 |
+
+### Difference from finite Expected TTK
+
+The Braton Prime finite Expected TTK winner from D109 scores **22,908.903 strict-window DPS** when rescored on this same target and interval. The fixed-window winner scores **31,729.153 DPS**, about **38.5% more within those five seconds**. The mod lists differ. This is a same-model, single-profile objective comparison: it shows why a five-second score and finite Expected TTK can select different builds, not that one build is better across fight lengths. The TTK winner scores 30.000 seconds under its finite Expected TTK objective.
+
+The one-mod and pair checks are bounded search evidence, not exhaustive multi-mod optimality. The target has no Shield or Overguard pool, so the result does not test those transitions. Optimizer calls took 25.3–36.1 seconds in desktop Node; browser Worker latency was not measured. No production scoring code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFixedWindowFullPool20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorLexPrimeFixedWindowFullPool20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorGramPrimeFixedWindowFullPool20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFixedWindowPairSample20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorLexPrimeFixedWindowPairSample20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorGramPrimeFixedWindowPairSample20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorBratonPrimeExpectedTtkBuildBaseline20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorBratonPrimeTtkBuildWindowReplay20261212.json`
+
+Reproduce the Braton Prime fixed-window exact scan, pair sample, and cross-objective replay:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFixedWindowFullPool20261212.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=2 --seed=20261217 > scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFixedWindowPairSample20261212.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 --optimizer-only --baseline-file=scripts/fixtures/tennohubGrineerHighArmorBratonPrimeExpectedTtkBuildBaseline20261212.json > scripts/fixtures/tennohubGrineerHighArmorBratonPrimeTtkBuildWindowReplay20261212.json
+```
+
 ## D110-GRINEER-HIGH-ARMOR-FOUR-MOD-SAMPLES-20261212
 
 This follow-up checks coordinated four-mod replacements around the D109 optimizer winners on Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic, with all modeled status types active. Builds use eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Seed **20261216** sampled 64 exact legal four-mod replacements for each profile.

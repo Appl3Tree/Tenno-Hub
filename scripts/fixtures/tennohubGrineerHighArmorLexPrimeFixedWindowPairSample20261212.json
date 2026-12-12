@@ -1,0 +1,123 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261217,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Barrel Diffusion",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Heated Charge",
+      "rank": 10
+    },
+    {
+      "name": "Primed Expel Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Primed Target Cracker",
+      "rank": 10
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Creeping Bullseye",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 60,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 36557.735142414014,
+  "optimizerDamageInWindow": 182788.67571207008,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Primed Expel Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 36557.735142414014,
+    "damageInWindow": 182788.67571207008,
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 848,
+  "optimizerElapsedMs": 25569.3,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 133,
+  "rawProposalCoveragePercent": 0.287,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 48.12,
+  "scoringElapsedMs": 2942.6,
+  "improvementsFound": 0,
+  "bestSampledDps": 29572.932316238082,
+  "bestSampledDamageInWindow": 147864.66158119042,
+  "bestSampledRemovedMods": [
+    "Primed Target Cracker",
+    "Creeping Bullseye"
+  ],
+  "bestSampledAddedMods": [
+    "Ice Storm",
+    "Magnetic Might"
+  ],
+  "topImprovements": []
+}

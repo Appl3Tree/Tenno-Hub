@@ -1,0 +1,123 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261217,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 55,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Wildfire",
+      "rank": 3
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Vigilante Armaments",
+      "rank": 5
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Primed Bane Of Grineer",
+      "rank": 10
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 60,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 31729.15340086156,
+  "optimizerDamageInWindow": 158645.7670043078,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Wildfire",
+        "rank": 3
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Vigilante Armaments",
+        "rank": 5
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Primed Bane Of Grineer",
+        "rank": 10
+      }
+    ],
+    "damagePerSecond": 31729.15340086156,
+    "damageInWindow": 158645.7670043078,
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 691,
+  "optimizerElapsedMs": 29590.4,
+  "rawProposalUniverse": 41580,
+  "rawProposalsExamined": 177,
+  "rawProposalCoveragePercent": 0.426,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 36.158,
+  "scoringElapsedMs": 7130.4,
+  "improvementsFound": 0,
+  "bestSampledDps": 17434.840588472398,
+  "bestSampledDamageInWindow": 87174.202942362,
+  "bestSampledRemovedMods": [
+    "Vile Acceleration",
+    "Serration"
+  ],
+  "bestSampledAddedMods": [
+    "Amalgam Serration",
+    "Magnetic Capacity"
+  ],
+  "topImprovements": []
+}

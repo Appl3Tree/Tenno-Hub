@@ -1,0 +1,298 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Lex Prime",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Grineer",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Primed Expel Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "",
+      "naramon",
+      "madurai",
+      "madurai",
+      "",
+      ""
+    ],
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 36557.735142414014,
+      "damageInWindow": 182788.67571207008,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 8,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 114217.90317932986
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 179068.40921998798
+        },
+        "statusApplicationsByType": {
+          "impact": 0.23609756097560977,
+          "puncture": 2.0461788617886185,
+          "slash": 0.23609756097560977,
+          "heat": 4.171056910569106,
+          "viral": 2.990569105691058
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1706713.6876006848
+        },
+        "remainingArmorAfterBaseStrip": 3000,
+        "totalDamage": 293286.31239931786,
+        "damagePerAttack": 36660.78904991473,
+        "damagePerSecond": 58657.26247986357
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 182788.67571207008,
+        "damagePerSecond": 36557.735142414014,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 114217.90317932986
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 68570.77253274023
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 25716.1,
+        "score": {
+          "damagePerSecond": 36557.735142414014,
+          "damageInWindow": 182788.67571207008,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 848,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 848
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 271,
+  "exactScoresComputed": 271,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 36520.86032264319,
+    "damageInWindow": 182604.30161321594,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Primed Expel Grineer",
+      "incoming": "Ice Storm"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 36520.86032264319,
+      "damageInWindow": 182604.30161321594,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Expel Grineer",
+        "incoming": "Ice Storm"
+      }
+    },
+    {
+      "damagePerSecond": 34137.842144418486,
+      "damageInWindow": 170689.21072209242,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Creeping Bullseye",
+        "incoming": "Ice Storm"
+      }
+    },
+    {
+      "damagePerSecond": 32588.709485620657,
+      "damageInWindow": 162943.54742810328,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Expel Grineer",
+        "incoming": "Primed Slip Magazine"
+      }
+    },
+    {
+      "damagePerSecond": 32588.709485620657,
+      "damageInWindow": 162943.54742810328,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Expel Grineer",
+        "incoming": "Tainted Clip"
+      }
+    },
+    {
+      "damagePerSecond": 31691.422941479403,
+      "damageInWindow": 158457.114707397,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Expel Grineer",
+        "incoming": "Hornet Strike"
+      }
+    },
+    {
+      "damagePerSecond": 31053.95363944442,
+      "damageInWindow": 155269.7681972221,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Target Cracker",
+        "incoming": "Ice Storm"
+      }
+    },
+    {
+      "damagePerSecond": 29915.68056450847,
+      "damageInWindow": 149578.40282254235,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Creeping Bullseye",
+        "incoming": "Pistol Gambit"
+      }
+    },
+    {
+      "damagePerSecond": 29754.59017103119,
+      "damageInWindow": 148772.95085515594,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Creeping Bullseye",
+        "incoming": "Scorch"
+      }
+    },
+    {
+      "damagePerSecond": 29282.82754563423,
+      "damageInWindow": 146414.13772817116,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Expel Grineer",
+        "incoming": "Scorch"
+      }
+    },
+    {
+      "damagePerSecond": 29114.846769385505,
+      "damageInWindow": 145574.23384692753,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Expel Grineer",
+        "incoming": "Lethal Torrent"
+      }
+    }
+  ]
+}

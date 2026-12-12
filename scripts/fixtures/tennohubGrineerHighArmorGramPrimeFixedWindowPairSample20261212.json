@@ -1,0 +1,123 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261217,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 52,
+  "optimizerBuild": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "True Steel",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 60,
+    "limit": 60,
+    "formaUsed": 1,
+    "legal": true
+  },
+  "optimizerDps": 10554.652920735427,
+  "optimizerDamageInWindow": 52773.26460367713,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "True Steel",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 10554.652920735427,
+    "damageInWindow": 52773.26460367713,
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 1
+    }
+  },
+  "optimizerCandidatesEvaluated": 848,
+  "optimizerElapsedMs": 35751.3,
+  "rawProposalUniverse": 37128,
+  "rawProposalsExamined": 101,
+  "rawProposalCoveragePercent": 0.272,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 63.366,
+  "scoringElapsedMs": 3668.4,
+  "improvementsFound": 0,
+  "bestSampledDps": 5890.625317028534,
+  "bestSampledDamageInWindow": 29453.12658514267,
+  "bestSampledRemovedMods": [
+    "Virulent Scourge",
+    "Vicious Frost"
+  ],
+  "bestSampledAddedMods": [
+    "Galvanized Elementalist",
+    "Strain Infection"
+  ],
+  "topImprovements": []
+}

@@ -1,0 +1,38 @@
+{
+  "weaponName": "Braton Prime",
+  "attackName": "Normal Attack",
+  "mods": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Hellfire",
+      "rank": 5
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Bane Of Grineer",
+      "rank": 5
+    }
+  ]
+}

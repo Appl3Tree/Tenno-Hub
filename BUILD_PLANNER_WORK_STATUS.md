@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (strict five-second high-armor objective)
+
+- **Target:** Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic. Strict scoring interval is **[0, 5s)**, with status ticks at or after 5s excluded. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Exact one-mod neighborhoods:** Full-catalog fixed-window scans found no improving neighbor across **227** Braton Prime, **271** Lex Prime, or **366** Gram Prime legal moves. Their strict five-second scores were **31,729.15**, **36,557.74**, and **10,554.65 DPS** respectively; all builds fit capacity.
+- **Seeded pair samples:** Seed **20261217** tested **64** exact legal two-mod replacements per profile (**192 total**) and found no improvements. Best sampled scores were **17,434.84**, **29,572.93**, and **5,890.63 DPS**.
+- **Objective contrast:** On Braton Prime, the finite Expected TTK winner scored **22,908.90 DPS** when rescored over the same strict five-second window, versus **31,729.15 DPS** for the five-second optimizer's build. These are different objective winners on one target, not a claim that either build is universally better.
+- **Limit:** Bounded same-model checks on a Health-only high-armor target; they do not validate Shield/Overguard transitions, global optimality, or browser Worker latency. Desktop Node optimizer runs took 25–36 seconds. Seven reports and the captured cross-objective baseline are listed in `BUILD_PLANNER_BENCHMARK.md`; no production code changed.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (four-mod high-armor replacement samples)
 
 - **Target:** Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic, all modeled status types active. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
