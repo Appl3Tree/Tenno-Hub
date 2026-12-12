@@ -1,0 +1,132 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261234,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 4,
+  "optimizerBuild": [
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Speed Trigger",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 1.2526096033402923,
+  "optimizerDps": 99791.66666666664,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 38640.3,
+  "rawProposalUniverse": 31858820,
+  "rawProposalsExamined": 1477,
+  "rawProposalCoveragePercent": 0.005,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "legalAcceptanceRatePercent": 17.332,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 3.522964509394569,
+  "bestSampledDps": 35481.481481481496,
+  "maximumSampledDps": 35481.481481481496,
+  "maximumDpsSampleTtkSeconds": 3.522964509394569,
+  "bestSampledRemovedMods": [
+    "Malignant Force",
+    "Magnetic Capacity",
+    "Vile Acceleration",
+    "Galvanized Aptitude"
+  ],
+  "bestSampledAddedMods": [
+    "Argon Scope",
+    "Fast Hands",
+    "Infected Clip",
+    "Sawtooth Clip"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Infected Clip",
+        "rank": 5
+      },
+      {
+        "name": "Speed Trigger",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Argon Scope",
+        "rank": 5
+      },
+      {
+        "name": "Fast Hands",
+        "rank": 5
+      },
+      {
+        "name": "Sawtooth Clip",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

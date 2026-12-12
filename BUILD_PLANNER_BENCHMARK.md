@@ -1,3 +1,24 @@
+# D143-EXPECTED-TTK-FOUR-MOD-CROSS-CLASS-SAMPLE-20261212
+
+The D141 mixed-defense Expected TTK search was checked against seeded legal four-mod replacement samples for three weapon classes. The target is Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. Status-immunity controls leave only Magnetic and Viral active. Each sample was capacity-legal within three Forma.
+
+| Weapon / attack | Optimizer TTK | Legal four-mod builds | Raw proposals examined | Raw tuple universe | Best sampled TTK | Improvements |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 1.252610s | 256 | 1,477 | 31,858,820 | 3.522965s | 0 |
+| Laetum / Normal Attack | 0.742841s | 256 | 649 | 39,049,150 | 1.634656s | 0 |
+| Gram Prime / Normal Attack | 2.539282s | 256 | 794 | 29,698,900 | 5.337507s | 0 |
+| **Total** | — | **768** | **2,920** | **100,606,870** | — | **0** |
+
+This checks one seeded sample per profile; examined raw tuples cover about 0.0029% of the combined four-mod universe. It is bounded local evidence, not exhaustive search, a global-optimality result, or proof of Underframe superiority. The desktop Node optimizer times were 38.64s / 80.91s / 29.97s for Braton Prime / Laetum / Gram Prime; these are not browser Worker timings. No production scoring or search code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD143BratonPrimeCorpusMagViralFourModSample20261212.json`
+- `scripts/fixtures/tennohubD143LaetumCorpusMagViralFourModSample20261212.json`
+- `scripts/fixtures/tennohubD143GramPrimeCorpusMagViralFourModSample20261212.json`
+
+Reproduce with `scripts/auditExpectedTtkPairSample.ts --worker --samples=256 --swap-size=4`, using the weapon, seed, and target values in each fixture.
+
 # D142-EXPECTED-TTK-AUDIT-RANKING-ALIGNMENT-20261212
 
 The full-catalog Expected TTK audit had a local `better()` comparator that treated higher DPS as an improvement when two finite kill times were equal. Production Expected TTK ranking uses finite kill time alone whenever both builds kill; DPS only breaks ties when neither build kills inside the encounter cap. The audit now calls the same exported `isExpectedEncounterBetter` helper as the optimizer, preventing the audit from counting equal-time outcomes as improvements or misordering equal-time neighbors.

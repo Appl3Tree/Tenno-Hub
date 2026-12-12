@@ -1,0 +1,132 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261235,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 4,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 2.5392818445695533,
+  "optimizerDps": 49226.51664970629,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 29969.5,
+  "rawProposalUniverse": 29698900,
+  "rawProposalsExamined": 794,
+  "rawProposalCoveragePercent": 0.003,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "legalAcceptanceRatePercent": 32.242,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 5.337507164680723,
+  "bestSampledDps": 23419.17231083983,
+  "maximumSampledDps": 23419.17231083983,
+  "maximumDpsSampleTtkSeconds": 5.337507164680723,
+  "bestSampledRemovedMods": [
+    "Primed Fury",
+    "Primed Fever Strike",
+    "Vicious Frost",
+    "Primed Smite Corpus"
+  ],
+  "bestSampledAddedMods": [
+    "Buzz Kill",
+    "Collision Force",
+    "Fury",
+    "North Wind"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "North Wind",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Buzz Kill",
+        "rank": 5
+      },
+      {
+        "name": "Collision Force",
+        "rank": 5
+      },
+      {
+        "name": "Fury",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}
