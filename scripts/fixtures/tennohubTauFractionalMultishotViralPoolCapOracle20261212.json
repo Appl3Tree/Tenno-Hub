@@ -1,0 +1,59 @@
+{
+  "checkpoint": "D129-TAU-FRACTIONAL-MULTISHOT-VIRAL-POOL-CAP-20261212",
+  "purpose": "Exact synthetic oracle for keeping Tau and Viral histories attached to canonical floor/ceiling projectile counts and Health caps across attacks.",
+  "input": {
+    "damageByType": { "impact": 100 },
+    "health": 250,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0,
+    "expectedProjectiles": 1.5,
+    "expectedDamageMultiplier": 1.5,
+    "projectileCountOutcomes": [
+      { "count": 1, "probability": 0.5 },
+      { "count": 2, "probability": 0.5 }
+    ],
+    "statusProcWeightsByType": { "tau": 1, "viral": 1 },
+    "statusRollsPerAttack": 1.5,
+    "attackTimesSeconds": [0, 1]
+  },
+  "independentEnumeration": {
+    "firstAttackExpectedHealthDamage": 150,
+    "oneProjectileFirstAttack": {
+      "probability": 0.5,
+      "remainingHealth": 150,
+      "firstStatus": { "tau": 0.5, "viral": 0.5 },
+      "secondAttackExpectedHealthDamage": 137.5
+    },
+    "twoProjectileFirstAttack": {
+      "probability": 0.5,
+      "remainingHealth": 50,
+      "secondAttackExpectedHealthDamage": 50
+    },
+    "secondAttackExpectedHealthDamage": 93.75,
+    "totalExpectedHealthDamage": 243.75,
+    "expectedHealthRemaining": 6.25,
+    "expectedTtkSeconds": null
+  },
+  "fallbackComparison": {
+    "projectileCountOutcomes": "omitted",
+    "meanFieldHealthDamage": 250,
+    "overstatement": 6.25
+  },
+  "bounds": [
+    "Uses canonical integer floor/ceiling projectile outcomes with matching expected damage multiplier.",
+    "Each discrete projectile branch has an integer count no greater than 12 and static ordinary status weights.",
+    "External, forced, overridden, unsupported sequence, and state-budget-overflow shapes retain the existing fallback."
+  ],
+  "validation": {
+    "test": "keeps Tau and Viral histories joint across fractional multishot and Health caps",
+    "targetDamageTestCount": 240,
+    "typescript": "npx tsc -b --pretty false",
+    "focusedLint": "npx eslint src/domain/logic/targetDamage.ts src/domain/logic/__tests__/targetDamage.test.ts",
+    "productionBuildModules": 999
+  },
+  "limits": [
+    "This is a bounded single-target oracle, not a general status/defense/death distribution.",
+    "It does not establish native Underframe parity, global optimizer optimality, or live-game behavior."
+  ]
+}

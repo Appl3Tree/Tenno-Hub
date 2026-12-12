@@ -1,3 +1,32 @@
+# D129-TAU-FRACTIONAL-MULTISHOT-VIRAL-POOL-CAP-20261212
+
+The bounded exact Tau history now accepts canonical floor/ceiling projectile-count distributions. The exact eligibility check still requires matching expected damage and projectile counts, static ordinary status weights, no forced or overridden applications, and the existing projectile, status-vector, encounter-state, and transition bounds. Fractional Multishot's actual one-more-projectile branch remains attached while the scorer computes the per-branch Tau and Viral history. If the configured count distribution is missing or noncanonical, the prior fallback remains active.
+
+## Exact fractional Tau/Viral Health-cap oracle
+
+The synthetic encounter fires 1.5 expected projectiles per attack, represented by one or two projectiles with probability 0.5 each. Each projectile deals 100 Impact damage and contributes one ordinary status roll; Tau and Viral have equal weights. The target has 250 Health, and attacks occur at 0s and 1s.
+
+On the first attack, the one-projectile branch deals 100 and leaves 150 Health; its first status is Tau or Viral with equal probability. On the second attack, that branch averages 137.5 capped Health damage: without Viral, the one-projectile outcome deals 100 and the two-projectile outcome is capped at 150; with one Viral stack, either outcome is capped at 150. The two-projectile first-attack branch deals 200 and leaves 50 Health, so the second attack deals 50 regardless of its projectile count or status history. Independent enumeration therefore gives **150** first-attack damage, **93.75** second-attack damage, **243.75** total, and **6.25** Health remaining, with no guaranteed kill.
+
+Without canonical `projectileCountOutcomes`, the supported discrete histories are unavailable and the existing mean-field path reports **250** damage for this case, an overstatement of **6.25**. The regression verifies both the exact result with canonical floor/ceiling counts and that the unconfigured fallback remains unchanged.
+
+## Cross-class optimizer control
+
+The D125 full-catalog Expected TTK profiles were replayed after the shared change: Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, eight slots, and up to three Forma.
+
+| Profile | Expected TTK | Exact legal one-mod neighbors | Improving neighbors |
+| --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 0.763011s | 204 | 0 |
+| Laetum / Normal Attack | 0.645426s | 412 | 0 |
+| Gram Prime / Normal Attack | 2.919127s | 332 | 0 |
+
+The selected builds and TTK values match D125. These three catalog profiles are regression controls and do not directly exercise Tau. The exact oracle is the evidence for the new fractional Tau/Viral path; these neighborhood checks are bounded local-search evidence and do not establish global optimality or Underframe superiority.
+
+Validation: `src/domain/logic/__tests__/targetDamage.test.ts` passes **240/240**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun. No native Underframe comparison was made.
+
+Fixture: `scripts/fixtures/tennohubTauFractionalMultishotViralPoolCapOracle20261212.json`.
+The matching D125 optimizer-control records are `scripts/fixtures/tennohubD125FractionalMagneticViralSlashBraton20261212.json`, `scripts/fixtures/tennohubD125FractionalMagneticViralSlashLaetum20261212.json`, and `scripts/fixtures/tennohubD125FractionalMagneticViralSlashGram20261212.json`.
+
 # D128-TAU-CROSS-ATTACK-STACK-HISTORIES-20261212
 
 The scorer previously carried only the mean Tau count between attacks. Because Tau is capped and each stack expires independently, that can overstate both active stacks and the extra ordinary status rolls. Supported static integer-projectile attacks now keep Tau expiry times on the bounded encounter histories and project each later attack from its branch's discrete stack count. Tau counts share the event's status vector, so supported downstream DoT/viral histories remain correlated. Existing encounter-state and transition bounds still force the expected-stack fallback when exceeded.

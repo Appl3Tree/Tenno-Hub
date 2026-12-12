@@ -3814,6 +3814,43 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.impact).toBeCloseTo(4.575, 10);
     });
 
+    it("keeps Tau and Viral histories joint across fractional multishot and Health caps", () => {
+        const input = {
+            damageByType: { impact: 100 },
+            health: 250,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            statusProcWeightsByType: { tau: 1, viral: 1 },
+            statusRollsPerAttack: 1.5,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+        } as const;
+        const result = simulateExpectedWeaponEncounter({
+            ...input,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+        });
+        const expectedValueFallback = simulateExpectedWeaponEncounter(input);
+
+        // The first trigger has one or two projectiles with equal probability.
+        // A one-projectile hit leaves 150 Health; its equally likely Tau or
+        // Viral history makes the capped second-trigger damage average 137.5.
+        // A two-projectile hit leaves 50 Health, so the second trigger deals
+        // 50 in either projectile-count branch. Total expected Health damage
+        // is 150 + (137.5 + 50) / 2 = 243.75, with 6.25 Health remaining.
+        expect(result.directDamageByPool.health).toBeCloseTo(243.75, 10);
+        expect(result.remainingPools.health).toBeCloseTo(6.25, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+        expect(expectedValueFallback.directDamageByPool.health).toBeCloseTo(250, 10);
+    });
+
     it("carries bounded Tau stack histories across attacks and respects the stack cap", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

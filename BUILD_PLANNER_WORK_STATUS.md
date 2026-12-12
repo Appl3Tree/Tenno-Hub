@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Tau/Viral histories with fractional multishot)
+
+- **Shared encounter math:** Exact Tau stack histories now support canonical floor/ceiling projectile outcomes as well as integer multishot. The direct-hit branch label remains attached while Tau and Viral outcomes are projected for each actual projectile count, keeping capped Health damage on the matching history. The exact path requires the configured projectile distribution to match the canonical count distribution and expected damage multiplier; unsupported status inputs and budget overflow retain the fallback.
+- **Exact oracle:** At 1.5 projectiles, 100 Impact per projectile, equal Tau/Viral weights, and 250 Health over two attacks, independent enumeration gives **150** expected first-attack damage and **93.75** second-attack damage. The scorer now returns **243.75** total / **6.25** remaining / no guaranteed TTK; the prior mean-field result was **250** damage.
+- **Cross-class optimizer control:** Braton Prime, Laetum, and Gram Prime on Corpus / 100,000 Health / 25,000 Shields / no Armor or Overguard / Realistic retain their D125 Expected TTK values (**0.763011s / 0.645426s / 2.919127s**). No improving exact one-mod neighbor was found across **204 / 412 / 332** legal moves. These profiles are catalog regression controls and do not directly exercise Tau.
+- **Validation:** `targetDamage.test.ts` passes **240/240**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun. No native Underframe comparison or superiority claim is made.
+- **Report/fixture:** D129 and the exact oracle are in `BUILD_PLANNER_BENCHMARK.md` and `scripts/fixtures/tennohubTauFractionalMultishotViralPoolCapOracle20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (bounded Tau histories across attacks)
 
 - **Shared encounter math:** Supported integer-projectile status events now carry each exact Tau stack's expiry on the same bounded encounter branch as the pool and tracked status outcomes. Later attacks project ordinary status rolls from each branch's active Tau count, cap new stacks per history, and expire stacks at the event boundary. Tau outcomes remain joint with supported Viral/DoT histories where the existing vector branch can retain them.

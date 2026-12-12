@@ -1104,10 +1104,11 @@ interface HeatDotState {
  * attacks until a bounded state/transition limit is reached, then collapse to
  * conditional mean pools. It preserves event order and pool depletion,
  * and can accumulate expected Viral, Corrosive, Magnetic, Cold, Puncture, and
- * Tau stacks between attacks. Supported integer-projectile Tau histories retain
- * discrete stack expirations across attacks; unsupported status shapes and
- * state-budget collapses use the expected-stack estimate. Tau vulnerability
- * boosts later ordinary rolls for other status types, while forced applications
+ * Tau stacks between attacks. Supported discrete projectile-count Tau
+ * histories, including canonical fractional floor/ceiling counts, retain stack
+ * expirations across attacks; unsupported status shapes and state-budget
+ * collapses use the expected-stack estimate. Tau vulnerability boosts later
+ * ordinary rolls for other status types, while forced applications
  * stay independent. Viral, Magnetic, and Corrosive use tracked status-presence
  * probability for their first-stack bonus. Heat armor strip uses its documented
  * ramp/decay timeline; same-source Heat DoT refresh/stacking
@@ -1333,9 +1334,7 @@ export function simulateExpectedWeaponEncounter(
         finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) > 0 &&
         !statusImmuneTypes.has("tau") &&
         finiteNonNegative(input.statusRollsPerAttack) > 0 &&
-        Number.isInteger(exactViralProjectileCount) &&
-        exactViralProjectileCount > 0 && exactViralProjectileCount <= 12 &&
-        Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
+        exactJointProjectileCountDistributionSupported &&
         externalStatusTypes.length === 0 &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
         !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
@@ -5791,6 +5790,11 @@ export function simulateExpectedWeaponEncounter(
             const conditionOverloadDamageMultiplier = statusModifiers.conditionOverloadDamageMultiplier ?? 1;
             const directDamagePerStatusMultiplier = statusModifiers.directDamagePerStatusMultiplier ?? 1;
             const fractionalProjectileCount = attackExpectedProjectiles - Math.floor(attackExpectedProjectiles);
+            const exactTauHistoryAvailableForFractionalAttack =
+                exactTauStackHistoryEnabled &&
+                poolStateDistributionExact &&
+                encounterPoolStates.length > 0 &&
+                encounterPoolStates.every((state) => state.tauStackExpiries !== undefined);
             const trackFractionalProjectilePresence =
                 fractionalProjectileCount > 1e-9 &&
                 Math.floor(attackExpectedProjectiles) > 0 &&
@@ -5801,8 +5805,9 @@ export function simulateExpectedWeaponEncounter(
                 !input.autoSpoolShotSequenceRule &&
                 finiteNonNegative(input.statusRollsPerAttack ?? 0) / attackExpectedProjectiles <= 6 + 1e-9 &&
                 (attackInput.statusProcWeightsByType ?? input.statusProcWeightsByType) !== undefined &&
-                finiteNonNegative((attackInput.statusProcWeightsByType ?? input.statusProcWeightsByType)?.tau ?? 0) <= 0 &&
-                expectedTauStackCount() <= 1e-9 &&
+                (finiteNonNegative((attackInput.statusProcWeightsByType ?? input.statusProcWeightsByType)?.tau ?? 0) <= 0 ||
+                    exactTauHistoryAvailableForFractionalAttack) &&
+                (expectedTauStackCount() <= 1e-9 || exactTauHistoryAvailableForFractionalAttack) &&
                 finiteNonNegative(input.directDamagePerStatusBonus ?? 0) <= 1e-9 &&
                 !STATUS_DAMAGE_TYPES.some((type) =>
                     finiteNonNegative(input.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0 ||
