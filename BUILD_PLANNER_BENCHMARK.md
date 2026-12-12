@@ -1,3 +1,29 @@
+## D117-CORPUS-MIXED-POOL-FIXED-WINDOW-FOUR-MOD-SAMPLES-20261212
+
+This follow-up samples coordinated four-mod replacements around the D115 winners on Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked**. The objective is strict **[0,5s)** damage, with eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Seeds **20261225–20261227** sampled **64 exact legal four-mod replacements per profile (192 total)**.
+
+| Profile | Optimizer strict-window DPS | Legal four-mod builds sampled | Best sampled DPS | Improvements | Raw proposals examined / universe | Optimizer time | Sample scoring time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 746,852.133 | 64 | 221,632.082 | 0 | 316 / 23,873,850 | 24.70s | 5.65s |
+| Lex Prime / Normal Attack | 931,315.159 | 64 | 264,302.149 | 0 | 226 / 29,698,900 | 38.48s | 3.20s |
+| Gram Prime / Normal Attack | 158,925.894 | 64 | 38,456.202 | 0 | 131 / 18,950,750 | 23.09s | 2.98s |
+
+The samples examined **673 of 72,523,500** raw tuples (**0.00093% aggregate coverage**) and found no improving candidate. This is a sparse same-model miss check, not exhaustive four-mod search, global optimality, or an Underframe comparison. The high-Health target survives the five-second window; the shared bounded status/pool encounter may still fall back to mean-field state. Timings are desktop Node measurements, not browser Worker latency. No production code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeFullyStackedFixedWindowFourSwapSample20261227.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeFullyStackedFixedWindowFourSwapSample20261227.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeFullyStackedFixedWindowFourSwapSample20261227.json`
+
+Reproduce the per-profile four-mod samples:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=64 --swap-size=4 --seed=20261225 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeFullyStackedFixedWindowFourSwapSample20261227.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Lex Prime' --attack='Normal Attack' --samples=64 --swap-size=4 --seed=20261226 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeFullyStackedFixedWindowFourSwapSample20261227.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Gram Prime' --attack='Normal Attack' --samples=64 --swap-size=4 --seed=20261227 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeFullyStackedFixedWindowFourSwapSample20261227.json -Encoding utf8NoBOM
+```
+
 ## D116-CORPUS-MIXED-POOL-FIXED-WINDOW-PAIR-SAMPLES-20261212
 
 This follow-up samples coordinated two-mod replacements around the D115 winners under the same Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked** profile. It uses the strict **[0,5s)** objective, eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Seeds **20261222–20261224** sampled **64 exact legal two-mod replacements per profile (192 total)**.

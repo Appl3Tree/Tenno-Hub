@@ -1,0 +1,126 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "swapSize": 4,
+  "selectionSeed": 20261225,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "fullyStacked",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 55,
+  "optimizerBuild": [
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 746852.1333832904,
+  "optimizerDamageInWindow": 3734260.666916452,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Spring-Loaded Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 746852.1333832904,
+    "damageInWindow": 3734260.666916452,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 512,
+  "optimizerElapsedMs": 24704.6,
+  "rawProposalUniverse": 23873850,
+  "rawProposalsExamined": 316,
+  "rawProposalCoveragePercent": 0.001,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 20.253,
+  "scoringElapsedMs": 5646.3,
+  "improvementsFound": 0,
+  "bestSampledDps": 221632.0815259299,
+  "bestSampledDamageInWindow": 1108160.4076296496,
+  "bestSampledRemovedMods": [
+    "Primed Cryo Rounds",
+    "Malignant Force",
+    "Spring-Loaded Chamber",
+    "Magnetic Capacity"
+  ],
+  "bestSampledAddedMods": [
+    "Continuous Misery",
+    "Fast Hands",
+    "Rime Rounds",
+    "Vigilante Fervor"
+  ],
+  "topImprovements": []
+}

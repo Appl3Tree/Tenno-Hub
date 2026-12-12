@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Corpus mixed-pool four-mod replacement samples)
+
+- **Target/objective:** Same Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked strict **[0,5s)** profile as D115–D116; eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Four-mod samples:** Seeds **20261225–20261227** tested **64 exact legal four-mod replacements** each for Braton Prime, Lex Prime, and Gram Prime (**192 total**). None improved the D115 baselines of **746,852.133 / 931,315.159 / 158,925.894 DPS**. Best sampled scores were **221,632.082 / 264,302.149 / 38,456.202 DPS**.
+- **Coverage and timing:** The samples examined **673** raw proposals out of **72,523,500** four-mod tuples (**0.00093% aggregate coverage**). Desktop Node optimizer runs took **24.70s / 38.48s / 23.09s**; sample scoring took **5.65s / 3.20s / 2.98s**. These are not browser Worker timings.
+- **Limit:** Sparse random samples do not establish exhaustive multi-mod search, global optimality, or Underframe superiority. Shared pool/status histories remain bounded and may fall back to mean-field state. No production code changed.
+- **Reports:** Three four-mod sample fixtures and reproduction commands are in `BUILD_PLANNER_BENCHMARK.md` under D117.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Corpus mixed-pool coordinated two-mod samples)
 
 - **Target/objective:** Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked, strict **[0,5s)**. Same eight-slot, Catalyst, MR30, up-to-three-Forma setup as D115; Exilus and Arcanes off.
