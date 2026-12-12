@@ -3064,7 +3064,8 @@ export function simulateExpectedWeaponEncounter(
                     continue;
                 }
                 if (!NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type) &&
-                    type !== "corrosive" && type !== "magnetic") return false;
+                    type !== "corrosive" && type !== "magnetic" &&
+                    !(type === "viral" && exactViralStackHistoryEnabled)) return false;
                 types.push(type);
                 totalEligibleWeight += weight;
             }
@@ -3161,6 +3162,30 @@ export function simulateExpectedWeaponEncounter(
                 }
                 return expiries.sort((left, right) => left - right);
             };
+            const viralTypeIndex = types.indexOf("viral");
+            const viralStackExpiriesAfterVolley = (
+                state: EncounterPoolState,
+                viralProcsFromVolley: number,
+            ) => {
+                const expiries = (state.viralStackExpiries ?? [])
+                    .filter((expiresAt) => expiresAt > eventTime + 1e-9);
+                const viralStackCap = STATUS_EFFECT_RULES.viral.maxStacks ?? 10;
+                for (let stackIndex = 0; stackIndex < viralProcsFromVolley; stackIndex++) {
+                    if (viralStackCap <= 0) break;
+                    const nextExpiry = eventTime + finiteNonNegative(statusDuration.viral ?? 0);
+                    if (expiries.length < viralStackCap) {
+                        expiries.push(nextExpiry);
+                    } else {
+                        let oldestIndex = 0;
+                        for (let index = 1; index < expiries.length; index++) {
+                            if ((expiries[index] ?? Number.POSITIVE_INFINITY) <
+                                (expiries[oldestIndex] ?? Number.POSITIVE_INFINITY)) oldestIndex = index;
+                        }
+                        expiries[oldestIndex] = nextExpiry;
+                    }
+                }
+                return expiries.sort((left, right) => left - right);
+            };
             const stateWithStatusMask = (
                 state: EncounterPoolState,
                 statusMask: number,
@@ -3186,6 +3211,12 @@ export function simulateExpectedWeaponEncounter(
                         expiriesByType[type] = [eventTime + finiteNonNegative(statusDuration[type] ?? 0)];
                     }
                 }
+                const viralStackExpiries = viralTypeIndex >= 0 && exactViralStackHistoryEnabled
+                    ? viralStackExpiriesAfterVolley(
+                        state,
+                        statusProcCountsFromVolley[viralTypeIndex] ?? 0,
+                    )
+                    : state.viralStackExpiries;
                 let armorStatusHistory = state.armorStatusHistory;
                 if (armorStatusHistory && corrosiveStacksFromVolley > 0) {
                     const activeCorrosiveExpiries = armorStatusHistory.corrosiveStackExpiries.filter(
@@ -3213,6 +3244,7 @@ export function simulateExpectedWeaponEncounter(
                     ...(statusCountDamagePathEnabled || magneticWithinVolleyPathEnabled
                         ? { statusCountStackExpiriesByType: expiriesByType }
                         : {}),
+                    ...(viralStackExpiries !== undefined ? { viralStackExpiries } : {}),
                     ...(armorStatusHistory ? { armorStatusHistory } : {}),
                 };
             };
@@ -3267,8 +3299,11 @@ export function simulateExpectedWeaponEncounter(
                             continue;
                         }
 
-                        const activeBeforeAttack = new Set(types.filter((type) =>
-                            (state.statusCountStackExpiriesByType?.[type] ?? []).some(
+                        const activeBeforeAttack = new Set(types.filter((type) => type === "viral"
+                            ? (state.viralStackExpiries ?? []).some(
+                                (expiresAt) => expiresAt > eventTime + 1e-9,
+                            )
+                            : (state.statusCountStackExpiriesByType?.[type] ?? []).some(
                                 (expiresAt) => expiresAt > eventTime + 1e-9,
                             ),
                         ));
@@ -3510,6 +3545,7 @@ export function simulateExpectedWeaponEncounter(
                 };
             }
             exactSameVolleyStatusHistoryBranchedByDirectAttack = true;
+            exactViralHistoryBranchedByDirectAttack = viralTypeIndex >= 0 && exactViralStackHistoryEnabled;
             transitionApplied = true;
             return true;
         };

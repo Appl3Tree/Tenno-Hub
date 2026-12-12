@@ -1,0 +1,54 @@
+{
+  "id": "D138-JOINT-MAGNETIC-VIRAL-OPTIMIZER-HOLDOUT-20261212",
+  "scope": "Current-source cross-class optimizer regression controls after enabling exact joint Magnetic/Viral projectile histories",
+  "target": {
+    "faction": "Corpus",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "conditionalState": "realistic"
+  },
+  "optimizerSetup": {
+    "standardSlots": 8,
+    "catalyst": true,
+    "maximumForma": 3,
+    "arcaneOptimization": false,
+    "exilusOptimization": false,
+    "neighborhood": "Every legal full-catalog one-mod add, remove, or replacement"
+  },
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "expectedTtkSeconds": 0.7630109258925643,
+      "damagePerSecond": 163824.65277777764,
+      "exactLegalOneModNeighbors": 204,
+      "improvingNeighbors": 0,
+      "optimizerElapsedMs": 42327.3
+    },
+    {
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "expectedTtkSeconds": 0.6454260381720343,
+      "damagePerSecond": 193670.52552454008,
+      "exactLegalOneModNeighbors": 412,
+      "improvingNeighbors": 0,
+      "optimizerElapsedMs": 63442.2
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "expectedTtkSeconds": 2.9191273182472544,
+      "damagePerSecond": 41572.98102904433,
+      "exactLegalOneModNeighbors": 332,
+      "improvingNeighbors": 0,
+      "optimizerElapsedMs": 16180.6
+    }
+  ],
+  "limits": [
+    "These are exact one-mod local-neighborhood controls, not exhaustive multi-mod/global optimization or Underframe-superiority evidence.",
+    "Selected builds, Expected TTK scores, and neighborhood sizes reproduce the D137 controls; these profiles do not show a changed optimizer winner from this math extension.",
+    "Desktop Node times are single local runs and do not measure browser Worker latency."
+  ]
+}

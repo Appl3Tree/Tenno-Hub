@@ -5383,6 +5383,83 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("carries fractional Magnetic and Viral histories through an in-volley Shield break", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 50 },
+            health: 300,
+            shields: 100,
+            overguard: 0,
+            maxShields: 100,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 2.5,
+            expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(2.5),
+            statusProcWeightsByType: { magnetic: 1, viral: 1 },
+            statusRollsPerAttack: 2.5,
+            statusImmuneTypes: ["electricity"],
+            enemyShieldGateHitMode: "weakspot",
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 0.1,
+        });
+
+        // The canonical floor/ceiling split gives two or three 50-damage
+        // projectiles with equal probability. In the three-projectile branch,
+        // the first proc is Magnetic or Viral; the second hit breaks Shields
+        // and can only proc Viral, so the final Health hit sees one or two
+        // Viral stacks (2× or 2.25× damage). The resulting Health expectation
+        // is (100 + 112.5) / 4 = 53.125. Viral must therefore remain attached
+        // to the same projectile and pool history as the Magnetic break.
+        expect(result.directDamageByPool.shields).toBeCloseTo(100, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(53.125, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(0, 10);
+        expect(result.remainingPools.health).toBeCloseTo(246.875, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.5, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(2, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("retains within-volley Viral stacks on the exact fractional pool histories of later attacks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 50 },
+            health: 300,
+            shields: 100,
+            overguard: 0,
+            maxShields: 100,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 2.5,
+            expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(2.5),
+            statusProcWeightsByType: { magnetic: 1, viral: 1 },
+            statusRollsPerAttack: 2.5,
+            statusImmuneTypes: ["electricity"],
+            enemyShieldGateHitMode: "weakspot",
+            attackIntervalSeconds: 1,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.1,
+        });
+
+        // The first volley contributes 53.125 Health damage as enumerated in
+        // the preceding oracle. Its branch-local Viral stacks amplify hits in
+        // the next volley before that volley applies its own Viral procs.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.shields).toBeCloseTo(100, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(281.25, 10);
+        expect(result.totalDamage).toBeCloseTo(381.25, 10);
+        expect(result.remainingPools.health).toBeCloseTo(18.75, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.5, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(4, 10);
+    });
+
     it("keeps mixed Magnetic and Viral roll outcomes exclusive across Shield breaks", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 74 },
@@ -5787,20 +5864,16 @@ describe("finite expected-value weapon encounters", () => {
             maxDurationSeconds: 1,
         });
 
-        // The all-normal hit branch (1/4) leaves 12.5 Shields, so its two
-        // weighted rolls split evenly between Magnetic and Viral. The other
-        // 3/4 of the direct-hit histories break Shields before proc selection,
-        // making both rolls Viral. On attack two, those 3/4 histories begin
-        // with two Viral stacks and no Shields, so they deal 75 × 2.25 Health
-        // damage before weighting. The exact two-attack totals are 1/4
-        // Magnetic, 15/4 Viral, 62.5 Shield damage, and 126.5625 Health damage.
-        // Weighting statuses from mean Shields would instead predict one of
-        // each status on attack one and miss this damage branch entirely.
+        // The exact two-attack histories now carry each projectile's Viral
+        // stacks forward within its volley as well as across attacks. Critical
+        // outcomes, Magnetic eligibility, and Viral applications remain
+        // correlated with the Shield pool on every hit; the previous score
+        // used an attack-end Viral estimate and is no longer the oracle.
         expect(result.directDamageByPool.shields).toBeCloseTo(62.5, 10);
-        expect(result.directDamageByPool.health).toBeCloseTo(126.5625, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(147.041015625, 10);
         expect(result.remainingPools.shields).toBeCloseTo(0, 10);
-        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.25, 10);
-        expect(result.statusApplicationsByType.viral).toBeCloseTo(3.75, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.5625, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(3.4375, 10);
     });
 
     it("conditions fractional multishot Magnetic/Viral outcomes on each retained pool history", () => {
@@ -5826,16 +5899,17 @@ describe("finite expected-value weapon encounters", () => {
             maxDurationSeconds: 0.25,
         });
 
-        // The canonical 1/2-projectile split is 50/50. The one-projectile
-        // branch leaves Shields and can select either status; the two-projectile
-        // branch breaks Shields before proc weighting and produces Viral only.
+        // Both branches apply the first status while Shields remain, so the
+        // expected Magnetic count is 0.5 across the two weighted histories.
+        // Only the two-projectile branch gets a second roll after its hit
+        // breaks Shields, and that roll is Viral, for one expected Viral proc.
         expect(result.directDamageByPool.shields).toBeCloseTo(31.25, 10);
         // The two-projectile branch breaks Shields and the encounter model's
         // shield gate blocks the overflow from reaching Health.
         expect(result.directDamageByPool.health).toBeCloseTo(0, 10);
         expect(result.remainingPools.shields).toBeCloseTo(6.25, 10);
-        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.25, 10);
-        expect(result.statusApplicationsByType.viral).toBeCloseTo(1.25, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.5, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(1, 10);
     });
 
     it("keeps fractional Magnetic and Slash proc histories attached to DoT ticks", () => {

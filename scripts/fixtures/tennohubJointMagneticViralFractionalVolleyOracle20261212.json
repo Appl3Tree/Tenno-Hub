@@ -1,0 +1,59 @@
+{
+  "id": "D138-JOINT-MAGNETIC-VIRAL-FRACTIONAL-VOLLEY-ORACLE-20261212",
+  "scope": "Exact shared single-target direct-hit history for a fractional multishot volley that breaks Shields mid-trigger",
+  "input": {
+    "projectileCountOutcomes": [
+      { "count": 2, "probability": 0.5 },
+      { "count": 3, "probability": 0.5 }
+    ],
+    "damagePerProjectile": { "impact": 50 },
+    "target": { "health": 300, "shields": 100, "overguard": 0, "armor": 0 },
+    "criticalChance": 0,
+    "statusRollsPerAttack": 2.5,
+    "statusWeights": { "magnetic": 1, "viral": 1 },
+    "statusImmuneTypes": ["electricity"],
+    "shieldGateHitMode": "weakspot"
+  },
+  "oneAttackEnumeration": {
+    "twoProjectileBranch": {
+      "probability": 0.5,
+      "directDamage": { "shields": 100, "health": 0 },
+      "expectedApplications": { "magnetic": 0.5, "viral": 1.5 }
+    },
+    "threeProjectileBranch": {
+      "probability": 0.5,
+      "firstStatusBranches": [
+        {
+          "status": "magnetic",
+          "probabilityWithinBranch": 0.5,
+          "viralStacksBeforeHealthHit": 1,
+          "directHealthDamage": 100
+        },
+        {
+          "status": "viral",
+          "probabilityWithinBranch": 0.5,
+          "viralStacksBeforeHealthHit": 2,
+          "directHealthDamage": 112.5
+        }
+      ],
+      "directDamage": { "shields": 100, "expectedHealth": 106.25 },
+      "expectedApplications": { "magnetic": 0.5, "viral": 2.5 }
+    },
+    "expectedResult": {
+      "directDamage": { "shields": 100, "health": 53.125, "total": 153.125 },
+      "remainingPools": { "shields": 0, "health": 246.875 },
+      "statusApplications": { "magnetic": 0.5, "viral": 2 },
+      "timeToKillSeconds": null
+    }
+  },
+  "twoAttackContinuation": {
+    "expectedDirectDamage": { "shields": 100, "health": 281.25, "total": 381.25 },
+    "expectedRemainingHealth": 18.75,
+    "survivalProbability": 0.25,
+    "timeToKillSeconds": null
+  },
+  "limits": [
+    "The oracle assumes one status roll per projectile and evaluates only direct hits; it does not model projectile sub-timing or status ticks during a volley.",
+    "Only the bounded exact Magnetic + Viral path for supported floor/ceiling projectile counts is covered. Unsupported status mixes, configured DoTs, transition-budget overflow, and weapon-specific event sequences retain their existing paths."
+  ]
+}

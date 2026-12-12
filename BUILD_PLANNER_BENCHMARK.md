@@ -1,3 +1,29 @@
+# D138-JOINT-MAGNETIC-VIRAL-FRACTIONAL-VOLLEY-20261212
+
+The bounded exact within-trigger Magnetic path now admits ordinary Viral procs when the existing exact Viral-stack history is available. Each supported projectile history carries its own Magnetic eligibility, Viral stack count, defense pools, and later-hit damage through a floor/ceiling multishot volley. These Viral stacks then remain on the retained encounter histories for later attacks.
+
+## Exact hand-enumerated oracle
+
+The attack has 2.5 expected projectiles, represented by two or three 50-Impact projectiles with probability 1/2 each. The target has 100 Shields and 300 Health, with no Critical Chance. Each projectile rolls one status, weighted evenly between Magnetic and Viral; after a hit depletes Shields, Magnetic is no longer eligible.
+
+In the two-projectile branch, 100 total Impact removes the Shields. The first status is Magnetic or Viral with equal chance; the second is Viral after Shields are gone, for 0.5 expected Magnetic and 1.5 Viral applications in this branch. In the three-projectile branch, the first projectile leaves 50 Shields. An early Magnetic proc increases the next hit's Shield damage, but the second projectile breaks the remaining pool in either status history. The final Health hit therefore sees either one Viral stack (100 damage) or two Viral stacks (112.5 damage), averaging 106.25 Health damage for this branch. Equal branch weights yield **100 Shield damage**, **53.125 Health damage**, **0.5 Magnetic**, and **2 Viral** applications; **246.875 Health** remains.
+
+Repeating the same attack provides a continuation oracle: the first volley leaves four equal-probability pool/status histories (2/3 projectiles × first Magnetic/Viral). Exact later-hit Viral multipliers yield **281.25 cumulative direct Health damage** after two attacks and **18.75 expected Health remaining**. Regression tests: `carries fractional Magnetic and Viral histories through an in-volley Shield break` and `retains within-volley Viral stacks on the exact fractional pool histories of later attacks` in `src/domain/logic/__tests__/targetDamage.test.ts`. Oracle fixture: `scripts/fixtures/tennohubJointMagneticViralFractionalVolleyOracle20261212.json`.
+
+## Validation and limits
+
+The change is restricted to the shared bounded exact path and requires supported floor/ceiling projectile counts, exact pool/status histories, no configured DoT sequence, and the currently supported status and transition budgets. It does not model projectile sub-timing or ticks inside a volley. Unsupported combinations keep their prior fallback.
+
+Cross-class full-catalog Expected TTK one-mod controls were rerun after implementation on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. All three reproduced their D137 scores and had no improving legal one-mod neighbor.
+
+| Profile | Optimizer TTK | Exact legal one-mod neighbors | Improving neighbors | Optimizer time |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 0.763011s | 204 | 0 | 42.33s |
+| Laetum / Normal Attack | 0.645426s | 412 | 0 | 63.44s |
+| Gram Prime / Normal Attack | 2.919127s | 332 | 0 | 16.18s |
+
+These bounded searches are not global-optimality or Underframe-superiority evidence. Desktop Node times do not measure browser Worker latency. Validation: `targetDamage.test.ts` passes **246/246**; `npx tsc -b --pretty false`, focused ESLint, both D138 fixture JSON parses, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun. The two fixture files are `scripts/fixtures/tennohubJointMagneticViralFractionalVolleyOracle20261212.json` and `scripts/fixtures/tennohubD138JointMagneticViralOptimizerHoldout20261212.json`.
+
 # D137-FRACTIONAL-MAGNETIC-VOLLEY-HISTORIES-20261212
 
 The bounded within-trigger Magnetic sequence now accepts supported canonical fractional projectile counts instead of collapsing those attacks to one mean-field event. It also retains Magnetic applications that occurred while Shields or Overguard were still available, even when later projectiles in the same volley remove the final defense pool.

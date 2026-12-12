@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (joint Magnetic/Viral fractional volleys)
+
+- **Shared encounter math:** the bounded exact within-trigger Magnetic path now accepts Viral alongside supported status types when exact Viral stack history is available. Floor/ceiling projectile branches carry their own Magnetic eligibility, Viral stacks, defense pools, and later-projectile damage; those Viral stacks remain attached to histories across later attacks.
+- **Exact oracle:** 2.5 expected 50-Impact projectiles face 100 Shields / 300 Health, with one status roll per projectile and equal Magnetic/Viral weights. Two-projectile and three-projectile histories are equally likely. The exact result is **100 Shield / 53.125 Health direct damage**, **246.875 Health remaining**, **0.5 Magnetic**, and **2 Viral** applications. In the three-projectile branch the final Health hit sees one Viral stack for 100 damage or two stacks for 112.5 damage; their expected contribution is 53.125 Health after branch weighting. A two-attack continuation yields **281.25 cumulative direct Health damage** and **18.75 expected Health remaining**.
+- **Validation:** `targetDamage.test.ts` passes **246/246**; `npx tsc -b --pretty false`, focused ESLint, both D138 fixture JSON parses, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Optimizer controls:** current-source full-catalog Expected TTK audits on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic reproduced the D137 winners: Braton Prime **0.763011s** (204 neighbors), Laetum **0.645426s** (412), and Gram Prime **2.919127s** (332). None had an improving legal one-mod neighbor. These controls are not multi-mod/global-optimality or Underframe-superiority evidence; desktop Node times do not measure browser Worker latency.
+- **Bounds:** this change is limited to the shared exact within-trigger path and the existing supported projectile/status/transition budget. It does not add projectile sub-timing or status ticks inside a volley. Unsupported combinations retain their previous fallback. Detailed weapon-specific mechanics remain paused.
+- **Fixtures:** `scripts/fixtures/tennohubJointMagneticViralFractionalVolleyOracle20261212.json` and `scripts/fixtures/tennohubD138JointMagneticViralOptimizerHoldout20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (fractional Magnetic floor/ceiling histories)
 
 - **Shared encounter math:** the bounded within-trigger Magnetic path now handles canonical fractional projectile counts (floor/ceiling branches) with the supported Magnetic + neutral/Corrosive status set. Exact in-volley Magnetic applications remain in the reported status totals even if later projectiles deplete Shields before the volley ends.
