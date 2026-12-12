@@ -1,3 +1,29 @@
+## D112-GRINEER-HIGH-ARMOR-FIXED-WINDOW-FOUR-MOD-SAMPLES-20261212
+
+This follow-up samples coordinated four-mod replacements around the D111 strict five-second winners on Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic. Damage and attached status events are counted only in the half-open **[0, 5s)** interval. All modeled status types are active. Each profile uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. Seeded sampling tests **64 exact legal four-mod replacements per profile (192 total)**.
+
+| Profile | Optimizer strict-window DPS | Legal four-mod replacements sampled | Best sampled DPS | Improvements | Raw tuple universe | Raw proposals examined |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 31,729.153 | 64 | 13,121.598 | 0 | 23,873,850 | 306 |
+| Lex Prime / Normal Attack | 36,557.735 | 64 | 8,744.551 | 0 | 29,698,900 | 185 |
+| Gram Prime / Normal Attack | 10,554.653 | 64 | 3,073.597 | 0 | 18,950,750 | 134 |
+
+All three optimizer baselines and sampled builds are capacity legal within three Forma. The samples found no improving four-mod replacement, but examined only about **0.001%** of each raw proposal universe and are not exhaustive. Optimizer baseline calls took **25.4–36.3 seconds** and exact-scored samples took **2.7–7.4 seconds** in desktop Node; these are not browser Worker timings. This uses the same shared scoring objective as the optimizer and does not compare against Underframe. No production code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFixedWindowFourSwapSample20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorLexPrimeFixedWindowFourSwapSample20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorGramPrimeFixedWindowFourSwapSample20261212.json`
+
+Reproduce each sample:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=4 --seed=20261218 | Set-Content -LiteralPath scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFixedWindowFourSwapSample20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Lex Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=4 --seed=20261219 | Set-Content -LiteralPath scripts/fixtures/tennohubGrineerHighArmorLexPrimeFixedWindowFourSwapSample20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Gram Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=4 --seed=20261220 | Set-Content -LiteralPath scripts/fixtures/tennohubGrineerHighArmorGramPrimeFixedWindowFourSwapSample20261212.json -Encoding utf8NoBOM
+```
+
 ## D111-GRINEER-HIGH-ARMOR-FIXED-WINDOW-CROSS-CLASS-20261212
 
 This checkpoint audits the strict five-second damage objective on Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic. The score counts deterministic damage events in the half-open **[0, 5s)** interval and excludes status or attached-damage events at or after 5s. All modeled status types are active. Each search uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization.

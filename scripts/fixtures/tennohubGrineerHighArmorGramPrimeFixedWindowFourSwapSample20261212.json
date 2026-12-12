@@ -1,0 +1,126 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "swapSize": 4,
+  "selectionSeed": 20261220,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 52,
+  "optimizerBuild": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "True Steel",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 60,
+    "limit": 60,
+    "formaUsed": 1,
+    "legal": true
+  },
+  "optimizerDps": 10554.652920735427,
+  "optimizerDamageInWindow": 52773.26460367713,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "True Steel",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 10554.652920735427,
+    "damageInWindow": 52773.26460367713,
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 1
+    }
+  },
+  "optimizerCandidatesEvaluated": 848,
+  "optimizerElapsedMs": 36002.5,
+  "rawProposalUniverse": 18950750,
+  "rawProposalsExamined": 134,
+  "rawProposalCoveragePercent": 0.001,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 47.761,
+  "scoringElapsedMs": 3014.1,
+  "improvementsFound": 0,
+  "bestSampledDps": 3073.5965788285203,
+  "bestSampledDamageInWindow": 15367.982894142602,
+  "bestSampledRemovedMods": [
+    "Primed Fury",
+    "Vicious Frost",
+    "Volcanic Edge",
+    "Organ Shatter"
+  ],
+  "bestSampledAddedMods": [
+    "Amalgam Organ Shatter",
+    "Blood Rush",
+    "Spoiled Strike",
+    "Voltaic Strike"
+  ],
+  "topImprovements": []
+}

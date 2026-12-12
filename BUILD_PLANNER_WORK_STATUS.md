@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (high-armor fixed-window four-mod samples)
+
+- **Target:** Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic, strict event window **[0, 5s)**, all modeled status types active. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Coordinated replacements:** Seeds **20261218–20261220** sampled **64 exact legal four-mod replacements** each for Braton Prime, Lex Prime, and Gram Prime (**192 total**). No sample improved the strict-window optimizer baseline. Every optimizer and sampled build fit the configured capacity and Forma budget.
+- **Scores / timing:** Baselines were **31,729.153**, **36,557.735**, and **10,554.653 DPS**. Best samples scored **13,121.598**, **8,744.551**, and **3,073.597 DPS**. Optimizer calls took **25.4–36.3s** and scoring took **2.7–7.4s** in desktop Node.
+- **Limit:** The raw tuple universes are **18.95–29.70 million** per profile; the 64 legal samples per profile cover only about **0.001%**. This is a bounded same-model search check, not global optimality, an objective-matched Underframe comparison, or browser Worker timing. No production scoring code changed.
+- **Reports:** Three exact sample outputs and reproduction commands are at the top of `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (strict five-second high-armor objective)
 
 - **Target:** Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic. Strict scoring interval is **[0, 5s)**, with status ticks at or after 5s excluded. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
