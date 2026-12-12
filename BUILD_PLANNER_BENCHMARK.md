@@ -1,3 +1,52 @@
+## D107-MAGNETIC-SLASH-MIXED-POOL-OPTIMIZER-HOLDOUT-20261212
+
+This holdout checks whether the current finite Expected TTK optimizer reaches a one-mod local optimum and avoids sampled two-mod regressions on a shared mixed-pool target while only Magnetic and Slash statuses can apply. The target is Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. All other status types are immune. No weapon specific mechanics or target geometry are involved.
+
+### Exact one-mod neighborhoods
+
+Each full-catalog scan uses four standard slots, a Catalyst, MR30, up to one Forma, no Arcane or Exilus optimization, and exact finite Expected TTK scoring. All three returned builds used zero Forma.
+
+| Profile | Optimizer build | Expected TTK | Legal one-mod neighbors | Improving neighbors |
+| --- | --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | Primed Cryo Rounds R10, Stormbringer R5, Serration R10, Galvanized Chamber R10 | 10.709499s | 212 | 0 |
+| Laetum / Normal Attack | Galvanized Diffusion R10, Primed Convulsion R10, Ice Storm R3, Semi-Pistol Cannonade R5 | 5.533217s | 227 | 0 |
+| Gram Prime / Normal Attack | Primed Pressure Point R10, Primed Smite Corpus R10, Primed Fever Strike R10, Galvanized Steel R10 | 12.085440s | 208 | 0 |
+
+The Gram Prime optimizer build did not select Magnetic, so its result is a cross-class optimizer control rather than a direct check that this build uses the mixed Magnetic/Slash path.
+
+### Seeded two-mod replacement samples
+
+A separate full-catalog sample uses eight slots, a Catalyst, MR30, up to three Forma, no Arcane or Exilus optimization, and the same target. Seed **20261212** sampled 64 capacity-legal two-mod replacements for each profile. All sampled builds were capacity legal, and none improved the optimizer baseline.
+
+| Profile | Optimizer Expected TTK | Legal pairs sampled | Best sampled TTK | Improvements |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 2.964509s | 64 | 3.391160s | 0 |
+| Laetum / Normal Attack | 1.095242s | 64 | 1.668682s | 0 |
+| Gram Prime / Normal Attack | 3.241220s | 64 | 4.326915s | 0 |
+
+The exact one-mod scans and pair samples use different slot and Forma budgets; their TTK values are not directly comparable. They are bounded local-search evidence only, not exhaustive multi-mod optimality, native Underframe comparison, or broad superiority evidence. Desktop Node optimizer times were 23.7–51.0 seconds for the pair-sample runs and are not browser Worker latency measurements.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubMagneticSlashMixedPoolsBratonFullPool20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashMixedPoolsLaetumFullPool20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashMixedPoolsGramFullPool20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashMixedPoolsBratonPairSample20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashMixedPoolsLaetumPairSample20261212.json`
+- `scripts/fixtures/tennohubMagneticSlashMixedPoolsGramPairSample20261212.json`
+
+Reproduce one full-catalog exact scan:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --state=realistic --slots=4 --forma=1 --immune=impact,puncture,cold,heat,electricity,toxin,blast,radiation,gas,viral,void,tau
+```
+
+Reproduce one seeded pair sample:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=64 --swap-size=2 --seed=20261212 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --immune=impact,puncture,cold,heat,electricity,toxin,blast,radiation,gas,viral,void,tau
+```
+
 ## D106-MAGNETIC-DOT-DIRECT-DAMAGE-FALLBACK-INVARIANT-20261212 — expand the overflow regression matrix
 
 The D105 regression showed that exceeding the bounded joint Magnetic/DoT transition budget could disable detailed status history without collapsing the exact pool distribution, causing later direct hits to be recorded as zero. The production fallback was fixed in D105. This checkpoint adds test coverage only; it does not change scoring code.

@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Magnetic/Slash mixed-pool optimizer holdout)
+
+- **Target:** Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with every status immune except Magnetic and Slash. Weapon specific mechanics remain out of scope.
+- **Exact one-mod neighborhoods:** Four standard slots, Catalyst, MR30, up to one Forma, no Arcane or Exilus search. Braton Prime scored **10.709499s** Expected TTK with no improving neighbor across **212** legal builds; Laetum scored **5.533217s** across **227**; Gram Prime scored **12.085440s** across **208**. Each scan found zero improving neighbors; the returned builds used zero Forma.
+- **Seeded pair samples:** In a separate eight-slot / Catalyst / up-to-three-Forma setup, seed **20261212** sampled **64** legal two-mod replacements each for Braton Prime, Laetum, and Gram Prime. It found zero improvements across **192** sampled legal builds. The optimizer baselines were **2.964509s**, **1.095242s**, and **3.241220s** respectively; every sampled build remained capacity legal.
+- **Limit:** These are bounded same-model local-search checks, with different capacity budgets between the exact one-mod scans and pair samples. They do not establish global optimality, native Underframe parity, or broad superiority. The full-catalog candidate for Gram Prime did not select Magnetic, so that row is a cross-class optimizer control, not evidence of the mixed Magnetic/Slash branch being selected by every class.
+- **Reports:** Six fixtures and reproduction commands are recorded in `BUILD_PLANNER_BENCHMARK.md`. No scoring code changed in this checkpoint.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Magnetic/Slash DoT direct-damage fallback invariant)
 
 - **Regression coverage:** expanded the D105 direct-damage fallback regression with 17 deterministic cases spanning 2, 4, 8, and 12 integer projectiles and one, two, three, four, or six status rolls. Each compares direct Overguard, Shield, and Health totals with and without an explicit 8-damage Slash DoT application, using 25 Impact, 50% Critical Chance / 2× Critical Damage, 37.5 Shields, 1,000,000 Health, and three attacks 0.5 seconds apart.

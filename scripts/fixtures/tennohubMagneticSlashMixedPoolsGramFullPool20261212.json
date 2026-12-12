@@ -1,0 +1,883 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "cold",
+      "heat",
+      "electricity",
+      "toxin",
+      "blast",
+      "radiation",
+      "gas",
+      "viral",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "cold",
+    "heat",
+    "electricity",
+    "toxin",
+    "blast",
+    "radiation",
+    "gas",
+    "viral",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 4,
+  "formaLimit": 1,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 12.08543989548111,
+    "damagePerSecond": 10343.024422862667
+  },
+  "optimizerFormaUsed": 0,
+  "optimizerElapsedMs": 35321.9,
+  "exactLegalOneModNeighbors": 208,
+  "exactScoresComputed": 208,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 12.08543989548111,
+    "damagePerSecond": 10343.024422862667
+  },
+  "bestNeighborFormaUsed": 0,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.166400616159487,
+        "damagePerSecond": 9493.862722556385
+      },
+      "arcane": null,
+      "proxyScore": 10485.942734468392,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Carnis Mandible"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.181187680081823,
+        "damagePerSecond": 9483.212213789224
+      },
+      "arcane": null,
+      "proxyScore": 10852.275154453893,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.235554597012172,
+        "damagePerSecond": 9444.25857517281
+      },
+      "arcane": null,
+      "proxyScore": 10979.713448289249,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.275187848141693,
+        "damagePerSecond": 9416.062614699491
+      },
+      "arcane": null,
+      "proxyScore": 11207.146013461888,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Galvanized Elementalist"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.348422083980301,
+        "damagePerSecond": 9364.402714686024
+      },
+      "arcane": null,
+      "proxyScore": 10231.751606440619,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Magnetic Rush"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Amalgam Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.43463620224004,
+        "damagePerSecond": 9304.308514074834
+      },
+      "arcane": null,
+      "proxyScore": 10642.909059174262,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.68641574679689,
+        "damagePerSecond": 9133.143571884732
+      },
+      "arcane": null,
+      "proxyScore": 9407.800753506175,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Magnetic Rush"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jagged Edge",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.20181068343829,
+        "damagePerSecond": 8801.694571648608
+      },
+      "arcane": null,
+      "proxyScore": 9300.931916469961,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Jagged Edge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Pressure Point",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.266660055515192,
+        "damagePerSecond": 8761.686303142666
+      },
+      "arcane": null,
+      "proxyScore": 10010.11619775428,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Pressure Point"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.358830530798613,
+        "damagePerSecond": 8705.444341855302
+      },
+      "arcane": null,
+      "proxyScore": 10007.535429217214,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Virulent Scourge"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.275187848141693,
+        "damagePerSecond": 9416.062614699491
+      },
+      "arcane": null,
+      "proxyScore": 11207.146013461888,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Galvanized Elementalist"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.235554597012172,
+        "damagePerSecond": 9444.25857517281
+      },
+      "arcane": null,
+      "proxyScore": 10979.713448289249,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.181187680081823,
+        "damagePerSecond": 9483.212213789224
+      },
+      "arcane": null,
+      "proxyScore": 10852.275154453893,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Amalgam Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.43463620224004,
+        "damagePerSecond": 9304.308514074834
+      },
+      "arcane": null,
+      "proxyScore": 10642.909059174262,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.166400616159487,
+        "damagePerSecond": 9493.862722556385
+      },
+      "arcane": null,
+      "proxyScore": 10485.942734468392,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Carnis Mandible"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 13.348422083980301,
+        "damagePerSecond": 9364.402714686024
+      },
+      "arcane": null,
+      "proxyScore": 10231.751606440619,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Magnetic Rush"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Pressure Point",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.266660055515192,
+        "damagePerSecond": 8761.686303142666
+      },
+      "arcane": null,
+      "proxyScore": 10010.11619775428,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Pressure Point"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.358830530798613,
+        "damagePerSecond": 8705.444341855302
+      },
+      "arcane": null,
+      "proxyScore": 10007.535429217214,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Virulent Scourge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Smite Corpus",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.73895019731916,
+        "damagePerSecond": 8480.929667754497
+      },
+      "arcane": null,
+      "proxyScore": 9701.841464996625,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Smite Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Gladiator Might",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.77752842470727,
+        "damagePerSecond": 8458.789346059142
+      },
+      "arcane": null,
+      "proxyScore": 9596.078770276092,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Gladiator Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.561680238578349,
+        "damagePerSecond": 8584.174212865677
+      },
+      "arcane": null,
+      "proxyScore": 9574.690724466149,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Vicious Frost"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.561680238578349,
+        "damagePerSecond": 8584.174212865677
+      },
+      "arcane": null,
+      "proxyScore": 9574.690724466149,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Volcanic Edge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Voltaic Strike",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.561680238578349,
+        "damagePerSecond": 8584.174212865677
+      },
+      "arcane": null,
+      "proxyScore": 9574.690724466149,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Voltaic Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 15.202584086375794,
+        "damagePerSecond": 8222.286375118429
+      },
+      "arcane": null,
+      "proxyScore": 9558.079323081194,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Collision Force",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 14.814852475690023,
+        "damagePerSecond": 8437.478551009193
+      },
+      "arcane": null,
+      "proxyScore": 9552.63576966952,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Collision Force"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}
