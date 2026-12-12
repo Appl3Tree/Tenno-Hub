@@ -1,3 +1,15 @@
+# D136-LETHAL-MULTISHOT-HISTORIES-20261212
+
+The bounded exact mixed-pool multishot transition now retains branches that defeat the target before the final projectile. Those histories contribute their actual direct damage and kill event, then skip later projectile/status rolls. Only surviving branches feed the post-volley status projection. Before this correction, any mid-volley lethal branch caused the entire event to revert to a mean-field volley calculation, which lost within-trigger Health damage after a Shield break.
+
+## Exact hand-enumerated oracle
+
+Three 50-Impact projectiles hit a target with 100 Shields and 75 Health. Each projectile independently has a 50% chance to deal 100 damage instead of 50. The first projectile being critical (probability 1/2) removes all Shields; the next two projectiles then deal 75 Health damage total. If the first projectile is normal (probability 1/2), the second removes the remaining 50 Shields; the third deals 50 Health damage when normal and 75 when critical, for 62.5 expected Health damage in this branch. Therefore total expected Health damage is `(1/2 × 75) + (1/2 × 62.5) = 68.75`. Only a normal first hit followed by a normal third hit survives: probability 1/4 with 25 Health remaining, so expected remaining Health is 6.25. Expected Shield damage is 100.
+
+The synthetic input uses equal Magnetic/Radiation weights to enable the shared branch, suppresses Electricity, and sets the existing weakspot shield-gate mode so direct Health transitions in the same trigger are isolated. The test is intentionally general and has no weapon-specific mechanic. Regression: `keeps lethal branches in exact Magnetic multishot histories` in `targetDamage.test.ts`. Independent enumeration: `scripts/fixtures/tennohubLethalMultishotBranchOracle20261212.json`.
+
+Validation: `targetDamage.test.ts` passes **243/243**; test-project TypeScript, focused ESLint, the fixture JSON parse, `git diff --check`, and the **999-module** production build pass. The repository suite was not rerun. The supported-history bounds remain unchanged, and hit/tick timing inside a volley is not modeled. D135's high-Health cross-class pair samples remain the latest optimizer neighborhood evidence. An exploratory low-Health sample had 0-second TTK for both the baseline and sampled build; its DPS tie-break is not a TTK-quality result.
+
 # D135-WITHIN-TRIGGER-MAGNETIC-POOL-SEQUENCING-20261212
 
 Supported multishot attacks now update Magnetic eligibility after each projectile's direct hit. A Magnetic proc from an earlier projectile increases later damage to Shields/Overguard; if a later projectile breaks one of those pools, its Magnetic-break Electricity stream stays attached to that exact pool/status history. The direct attack's expected status counts and presence are projected from the same surviving branches. Cases outside the bounded branch retain the existing scorer fallback.
@@ -28,7 +40,7 @@ Fixtures:
 - `scripts/fixtures/tennohubD135LaetumCorpusPairSample20261212.json`
 - `scripts/fixtures/tennohubD135BrokenWarCorpusPairSample20261212.json`
 
-Validation: `targetDamage.test.ts` passes **242/242**; TypeScript, focused ESLint, and `git diff --check` pass. A production build and full repository suite have not yet been rerun for this patch. The within-trigger bound is documented in `BUILD_PLANNER_WORK_STATUS.md`; it requires supported exact pool/Magnetic histories, 2–6 actual projectiles from the supported integer or floor/ceiling count distribution, at most one status roll per expected projectile, no configured DoT or Tau sequence, and the Magnetic + neutral/Corrosive status set. It falls back if a hit can kill during the trigger or any state/transition budget is exceeded.
+Validation at D135: `targetDamage.test.ts` passed **242/242**; TypeScript, focused ESLint, and `git diff --check` passed. The within-trigger bound required supported exact pool/Magnetic histories, 2–6 actual projectiles from the supported integer or floor/ceiling count distribution, at most one status roll per expected projectile, no configured DoT or Tau sequence, and the Magnetic + neutral/Corrosive status set. At that point the path fell back on a mid-trigger kill. D136 above removes that fallback for lethal branches; unsupported shapes and state/transition budget overflow continue to use the existing fallback.
 
 # D134-REALISTIC-OPTIMIZER-CPU-PROFILE-20261212
 

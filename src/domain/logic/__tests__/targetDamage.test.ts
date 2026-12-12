@@ -5307,6 +5307,43 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(0.1875, 10);
     });
 
+    it("keeps lethal branches in exact Magnetic multishot histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 50 },
+            health: 75,
+            shields: 100,
+            overguard: 0,
+            maxShields: 100,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 3,
+            expectedDamageMultiplier: 3,
+            statusProcWeightsByType: { magnetic: 1, radiation: 1 },
+            statusRollsPerAttack: 1,
+            statusImmuneTypes: ["electricity"],
+            enemyShieldGateHitMode: "weakspot",
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 0.1,
+        });
+
+        // Independent 50% crit outcomes give two surviving branches out of
+        // eight. On the first projectile, a crit clears Shields; the next two
+        // hits then remove all 75 Health. A normal first hit leaves 50 Shields,
+        // which the second hit clears; the third hit leaves 25 Health only when
+        // it is normal. Thus expected Health damage is
+        // (1/2 * 75) + (1/2 * (1/2 * 50 + 1/2 * 75)) = 68.75, and expected
+        // remaining Health is 1/4 * 25 = 6.25. Weakspot mode removes the
+        // synthetic Shield-gate delay so the in-volley Health hits are visible.
+        expect(result.directDamageByPool.shields).toBeCloseTo(100, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(68.75, 10);
+        expect(result.remainingPools.health).toBeCloseTo(6.25, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(0, 10);
+    });
+
     it("keeps mixed Magnetic and Viral roll outcomes exclusive across Shield breaks", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 74 },

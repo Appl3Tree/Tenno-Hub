@@ -1,0 +1,39 @@
+{
+  "id": "D136-LETHAL-MULTISHOT-BRANCH-ORACLE-20261212",
+  "scope": "Shared exact finite-encounter math; no weapon-specific behavior",
+  "attack": {
+    "baseDamage": "50 Impact per projectile",
+    "projectiles": 3,
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusRollsPerAttack": 1,
+    "statusWeights": {
+      "Magnetic": 1,
+      "Radiation": 1
+    },
+    "electricityImmune": true,
+    "shieldGateMode": "weakspot"
+  },
+  "target": {
+    "health": 75,
+    "shields": 100,
+    "overguard": 0,
+    "armor": 0
+  },
+  "independentEnumeration": {
+    "firstProjectileCriticalProbability": 0.5,
+    "healthDamageWhenFirstProjectileCritical": 75,
+    "firstProjectileNormalProbability": 0.5,
+    "healthDamageWhenFirstProjectileNormal": 62.5,
+    "expectedHealthDamage": 68.75,
+    "expectedShieldDamage": 100,
+    "survivalProbability": 0.25,
+    "remainingHealthWhenSurviving": 25,
+    "expectedRemainingHealth": 6.25
+  },
+  "notes": [
+    "A critical first hit clears Shields; the following two hits then deal a total of 75 Health damage, regardless of whether the second hit is lethal.",
+    "A normal first hit leaves 50 Shields; the second hit clears them, and the third deals 50 or 75 Health damage with equal probability.",
+    "Only living histories contribute post-volley status projections. The regression uses Electricity immunity to remove Magnetic-break tick damage and weakspot gate mode to isolate direct pool transitions."
+  ]
+}

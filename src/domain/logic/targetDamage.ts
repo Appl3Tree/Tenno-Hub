@@ -3390,10 +3390,12 @@ export function simulateExpectedWeaponEncounter(
 
                             const defeated = isEncounterTargetDefeated(initialHealth, nextPools);
                             if (defeated) {
-                                // A dead-target branch cannot contribute later
-                                // projectile statuses to the surviving status
-                                // queues, so retain the established fallback.
-                                if (magneticWithinVolleyPathEnabled) return false;
+                                // Keep lethal histories in the bounded volley
+                                // distribution so they contribute direct damage
+                                // and kill probability, while later projectiles
+                                // and their statuses are skipped. Only living
+                                // branches contribute the post-volley status
+                                // projection below.
                                 addBranch(merged, {
                                     pools: nextPools,
                                     enemyShieldGateUntil: nextEnemyShieldGateUntil,
