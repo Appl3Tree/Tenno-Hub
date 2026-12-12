@@ -1,3 +1,35 @@
+# D135-WITHIN-TRIGGER-MAGNETIC-POOL-SEQUENCING-20261212
+
+Supported multishot attacks now update Magnetic eligibility after each projectile's direct hit. A Magnetic proc from an earlier projectile increases later damage to Shields/Overguard; if a later projectile breaks one of those pools, its Magnetic-break Electricity stream stays attached to that exact pool/status history. The direct attack's expected status counts and presence are projected from the same surviving branches. Cases outside the bounded branch retain the existing scorer fallback.
+
+## Exact hand-enumerated oracle
+
+Two 50-Impact projectiles hit 1,000 Health behind 150 Shields. There is one total status roll per trigger, split evenly between Magnetic and Radiation, so each projectile has a 1/2 status-roll chance and a 1/4 Magnetic chance while Shields remain. The first projectile deals 50 Shield damage. If it procs Magnetic (probability 1/4), that active stack doubles the next projectile's Shield damage; the second projectile then removes the remaining 100 Shields and its post-hit status roll can only select Radiation. In the other 3/4 of histories, the second projectile deals 50 and leaves 50 Shields; Magnetic remains eligible for that projectile's status roll.
+
+Independent enumeration yields **112.5 expected Shield damage**, **37.5 expected Shields remaining**, **7/16 Magnetic applications**, and **9/16 Radiation applications**. A Shield-break event occurs in **1/4** of histories. With 150 maximum Shields, the first Magnetic-break Electricity tick is 0.75 damage; its branch-weighted Health damage is **0.1875**. The regression `sequences Magnetic eligibility and Shield-break procs within a multishot trigger` verifies these results, including the event-local stack count.
+
+## Cross-class optimizer samples
+
+Each profile used Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic; eight standard slots, Catalyst, up to three Forma, and no Arcane/Exilus optimization. The full-catalog Expected TTK optimizer returned the baseline, then a seeded legal two-mod replacement sample was exact-scored.
+
+| Profile | Optimizer TTK | Sampled legal pairs | Improvements | Best sampled TTK | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 3.9118s | 32 | 0 | 5.8789s | 136.56s |
+| Cedo / Normal Attack | 10.4870s | 16 | 0 | 21.5347s | 47.87s |
+| Laetum / Normal Attack | 4.0000s | 16 | 0 | 17.4559s | 113.27s |
+| Broken War / Normal Attack | 24.1188s | 16 | 0 | 36.6192s | 101.30s |
+
+These are bounded local samples, not exhaustive pair neighborhoods, global optimality, or Underframe-superiority evidence. A separate all-12-profile batch was stopped at profile 4 after that optimizer ran over five minutes without a result; the completed Braton, Cedo, and Laetum rows were repeated as individually saved fixtures. No outcomes are claimed for the remaining profiles in that batch.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD135BratonPrimeCorpusPairSample20261212.json`
+- `scripts/fixtures/tennohubD135CedoCorpusPairSample20261212.json`
+- `scripts/fixtures/tennohubD135LaetumCorpusPairSample20261212.json`
+- `scripts/fixtures/tennohubD135BrokenWarCorpusPairSample20261212.json`
+
+Validation: `targetDamage.test.ts` passes **242/242**; TypeScript, focused ESLint, and `git diff --check` pass. A production build and full repository suite have not yet been rerun for this patch. The within-trigger bound is documented in `BUILD_PLANNER_WORK_STATUS.md`; it requires supported exact pool/Magnetic histories, 2–6 actual projectiles from the supported integer or floor/ceiling count distribution, at most one status roll per expected projectile, no configured DoT or Tau sequence, and the Magnetic + neutral/Corrosive status set. It falls back if a hit can kill during the trigger or any state/transition budget is exceeded.
+
 # D134-REALISTIC-OPTIMIZER-CPU-PROFILE-20261212
 
 A single CPU-profiled Node run of the two Braton Prime Expected TTK benchmark cases used the Realistic conditional state, eight standard slots, Catalyst, up to three Forma, and no Arcane or Exilus search. The cases reported **35.427s** and **34.193s**, each evaluated **460** encounter candidates and returned the same legal three-Forma build at **0.835073s** Expected TTK.

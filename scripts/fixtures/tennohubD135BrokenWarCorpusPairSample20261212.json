@@ -1,0 +1,112 @@
+{
+  "weapon": "Broken War",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261216,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Shocking Touch",
+      "rank": 5
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Voltaic Strike",
+      "rank": 3
+    },
+    {
+      "name": "Lasting Sting",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 24.118781631409156,
+  "optimizerDps": 124384.39245592707,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 101304.8,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 28,
+  "rawProposalCoveragePercent": 0.06,
+  "requestedSample": 16,
+  "sampledLegalMoves": 16,
+  "sampledLegalPairs": 16,
+  "legalAcceptanceRatePercent": 57.143,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 36.61919771560027,
+  "bestSampledDps": 81924.24157676067,
+  "bestSampledRemovedMods": [
+    "Galvanized Steel",
+    "Shocking Touch"
+  ],
+  "bestSampledAddedMods": [
+    "Gladiator Might",
+    "Organ Shatter"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Lasting Sting",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Voltaic Strike",
+        "rank": 3
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Gladiator Might",
+        "rank": 5
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

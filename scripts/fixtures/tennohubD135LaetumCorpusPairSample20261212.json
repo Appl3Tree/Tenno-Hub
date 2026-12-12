@@ -1,0 +1,112 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261215,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 4.000000000000004,
+  "optimizerDps": 749999.999999999,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 113269.3,
+  "rawProposalUniverse": 52948,
+  "rawProposalsExamined": 49,
+  "rawProposalCoveragePercent": 0.093,
+  "requestedSample": 16,
+  "sampledLegalMoves": 16,
+  "sampledLegalPairs": 16,
+  "legalAcceptanceRatePercent": 32.653,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 17.455882352941178,
+  "bestSampledDps": 171861.8365627634,
+  "bestSampledRemovedMods": [
+    "Primed Expel Corpus",
+    "Galvanized Shot"
+  ],
+  "bestSampledAddedMods": [
+    "Creeping Bullseye",
+    "Lethal Momentum"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Anemic Agility",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      },
+      {
+        "name": "Lethal Momentum",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

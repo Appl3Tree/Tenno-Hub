@@ -1,0 +1,112 @@
+{
+  "weapon": "Cedo",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261214,
+  "candidatePool": 104,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Blunderbuss",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Hell",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Toxic Barrage",
+      "rank": 3
+    },
+    {
+      "name": "Primed Ravage",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Strafe",
+      "rank": 3
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Savvy",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 10.486979225791803,
+  "optimizerDps": 286069.03240751766,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 47865.4,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 38,
+  "rawProposalCoveragePercent": 0.079,
+  "requestedSample": 16,
+  "sampledLegalMoves": 16,
+  "sampledLegalPairs": 16,
+  "legalAcceptanceRatePercent": 42.105,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 21.53472584856397,
+  "bestSampledDps": 139309.8765731468,
+  "bestSampledRemovedMods": [
+    "Primed Ravage",
+    "Magnetic Strafe"
+  ],
+  "bestSampledAddedMods": [
+    "Accelerated Blast",
+    "Point Blank"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Blunderbuss",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Hell",
+        "rank": 10
+      },
+      {
+        "name": "Primed Chilling Grasp",
+        "rank": 10
+      },
+      {
+        "name": "Toxic Barrage",
+        "rank": 3
+      },
+      {
+        "name": "Shotgun Barrage",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Savvy",
+        "rank": 10
+      },
+      {
+        "name": "Accelerated Blast",
+        "rank": 3
+      },
+      {
+        "name": "Point Blank",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

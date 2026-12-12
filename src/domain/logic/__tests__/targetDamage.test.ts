@@ -5273,6 +5273,40 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.5, 10);
     });
 
+    it("sequences Magnetic eligibility and Shield-break procs within a multishot trigger", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 50 },
+            health: 1_000,
+            shields: 150,
+            overguard: 0,
+            maxShields: 150,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { magnetic: 1, radiation: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 0.1,
+        });
+
+        // The first projectile leaves 100 Shields and has a 1/4 chance to
+        // apply Magnetic (one 1/2 status roll split across two equal weights).
+        // That stack doubles the second projectile's Shield damage, breaking
+        // Shields in exactly 1/4 of histories. Its post-hit status roll then
+        // cannot select Magnetic, so Radiation is twice as likely there.
+        // The retained break branch also owns the first Magnetic Electricity
+        // tick: 1/4 * (3% of 150 / 6) = 0.1875 Health damage.
+        expect(result.directDamageByPool.shields).toBeCloseTo(112.5, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(37.5, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(7 / 16, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(9 / 16, 10);
+        expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.25, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.1875, 10);
+    });
+
     it("keeps mixed Magnetic and Viral roll outcomes exclusive across Shield breaks", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 74 },

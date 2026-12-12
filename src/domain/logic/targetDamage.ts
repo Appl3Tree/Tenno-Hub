@@ -1375,6 +1375,7 @@ export function simulateExpectedWeaponEncounter(
         STATUS_DAMAGE_TYPES.every((type) =>
             type === "magnetic" || statusImmuneTypes.has(type) ||
                 finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9 ||
+                NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type) ||
                 (type === "viral" && exactViralStackHistoryEnabled) ||
                 (exactMagneticConfiguredDotHistoriesSupported && configuredDotTypes.includes(type)),
         );
@@ -1503,6 +1504,12 @@ export function simulateExpectedWeaponEncounter(
     let exactViralHistoryBranchedAtAttack = false;
     let exactViralHistoryBranchedByDirectAttack = false;
     let exactSameVolleyStatusHistoryBranchedByDirectAttack = false;
+    let exactSameVolleyStatusProjectionForDirectAttack:
+        | {
+            applications: Partial<Record<StatusDamageType, number>>;
+            presenceProbabilities: Partial<Record<StatusDamageType, number>>;
+        }
+        | undefined;
     let encounterPoolStates: EncounterPoolState[] = killed
         ? []
         : [{
@@ -2400,6 +2407,7 @@ export function simulateExpectedWeaponEncounter(
     ): DirectTargetDamageResult => {
         exactViralHistoryBranchedByDirectAttack = false;
         exactSameVolleyStatusHistoryBranchedByDirectAttack = false;
+        exactSameVolleyStatusProjectionForDirectAttack = undefined;
         const poolsBefore = { ...remainingPools };
         const attackDamageMultiplierOutcomesCache = new WeakMap<
             readonly HitDamageMultiplierOutcome[],
@@ -2994,6 +3002,20 @@ export function simulateExpectedWeaponEncounter(
                 finiteNonNegative(statusWeights?.corrosive ?? 0) > 1e-9 &&
                 corrosiveStackCap > 0 &&
                 armorAfterBaseStrip > 0;
+            const magneticStackCapInput = input.statusStackCaps?.magnetic;
+            const magneticStackCap = Number.isFinite(magneticStackCapInput)
+                ? Math.max(0, Math.min(
+                    STATUS_EFFECT_RULES.magnetic.maxStacks ?? 10,
+                    Math.floor(magneticStackCapInput ?? 0),
+                ))
+                : STATUS_EFFECT_RULES.magnetic.maxStacks ?? 10;
+            const magneticStatusConfigured = !statusImmuneTypes.has("magnetic") &&
+                finiteNonNegative(statusWeights?.magnetic ?? 0) > 1e-9 &&
+                magneticStackCap > 0;
+            const magneticWithinVolleyPathEnabled = magneticStatusConfigured &&
+                exactMagneticBreakStackHistoryEnabled &&
+                statusRolls / Math.max(projectileCount, 1) <= 1 + 1e-9 &&
+                encounterPoolStates.every((state) => state.statusCountStackExpiriesByType !== undefined);
             const statusCountDamagePathEnabled = hasPerStatusDamageBonus;
             const supportedProjectileCounts = getSupportedProjectileCountOutcomes(
                 projectileCount,
@@ -3004,7 +3026,7 @@ export function simulateExpectedWeaponEncounter(
                 0,
             ) ?? 0;
             if (
-                (!statusCountDamagePathEnabled && !corrosiveArmorPathEnabled) ||
+                (!statusCountDamagePathEnabled && !corrosiveArmorPathEnabled && !magneticWithinVolleyPathEnabled) ||
                 (statusCountDamagePathEnabled && !exactStatusCountDamageBonusHistoryEnabled) ||
                 !exactJointStatusHistoryEnabled ||
                 !poolStateDistributionExact ||
@@ -3028,7 +3050,7 @@ export function simulateExpectedWeaponEncounter(
                 input.attachedAttackDamageSequence ||
                 input.nightwatchNapalm ||
                 (input.uniqueStatusProcsPerAttack?.length ?? 0) > 0 ||
-                magneticBreakProcActive ||
+                (magneticBreakProcActive && !magneticWithinVolleyPathEnabled) ||
                 (statusCountDamagePathEnabled && encounterPoolStates.some(
                     (state) => state.statusCountStackExpiriesByType === undefined,
                 )) ||
@@ -3041,28 +3063,52 @@ export function simulateExpectedWeaponEncounter(
                 if (statusImmuneTypes.has(type)) continue;
                 const weight = finiteNonNegative(statusWeights[type] ?? 0);
                 if (weight <= 0) continue;
-                // Magnetic changes both later pool damage and break events;
-                // its within-volley timing remains on the existing fallback.
-                if (type === "magnetic") return false;
+                if (type === "magnetic" && !magneticWithinVolleyPathEnabled) return false;
                 const configuredCap = input.statusStackCaps?.[type];
                 if (Number.isFinite(configuredCap) && Math.floor(finiteNonNegative(configuredCap ?? 0)) <= 0) {
                     continue;
                 }
-                if (!NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type) && type !== "corrosive") return false;
+                if (!NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type) &&
+                    type !== "corrosive" && type !== "magnetic") return false;
                 types.push(type);
                 totalEligibleWeight += weight;
             }
             if (types.length === 0 || totalEligibleWeight <= 0) return false;
-            const typeProbabilities = Object.fromEntries(types.map((type) => [
-                type,
-                finiteNonNegative(statusWeights[type] ?? 0) / totalEligibleWeight,
-            ])) as Partial<Record<StatusDamageType, number>>;
-            const perProjectileStatusOutcomes = weightedStatusTypePresenceDistributionPerProjectile(
-                statusRolls / projectileCount,
-                typeProbabilities,
-                types,
-            );
-            if (!perProjectileStatusOutcomes) return false;
+            const statusOutcomesForPoolAvailability = (magneticAvailable: boolean) => {
+                const eligibleWeight = types.reduce((sum, type) =>
+                    sum + (type === "magnetic" && !magneticAvailable
+                        ? 0
+                        : finiteNonNegative(statusWeights[type] ?? 0)), 0);
+                if (eligibleWeight <= 0) {
+                    return [{ statusMask: 0, corrosiveCount: 0, probability: 1 }];
+                }
+                const typeProbabilities = Object.fromEntries(types.map((type) => [
+                    type,
+                    type === "magnetic" && !magneticAvailable
+                        ? 0
+                        : finiteNonNegative(statusWeights[type] ?? 0) / eligibleWeight,
+                ])) as Partial<Record<StatusDamageType, number>>;
+                return weightedStatusTypePresenceDistributionPerProjectile(
+                    statusRolls / projectileCount,
+                    typeProbabilities,
+                    types,
+                );
+            };
+            const perProjectileStatusOutcomes = magneticWithinVolleyPathEnabled
+                ? null
+                : statusOutcomesForPoolAvailability(true);
+            const perProjectileMagneticAvailableOutcomes = magneticWithinVolleyPathEnabled
+                ? statusOutcomesForPoolAvailability(true)
+                : null;
+            const perProjectileMagneticUnavailableOutcomes = magneticWithinVolleyPathEnabled
+                ? statusOutcomesForPoolAvailability(false)
+                : null;
+            if (
+                (!magneticWithinVolleyPathEnabled && perProjectileStatusOutcomes === null) ||
+                (magneticWithinVolleyPathEnabled &&
+                    (perProjectileMagneticAvailableOutcomes === null ||
+                        perProjectileMagneticUnavailableOutcomes === null))
+            ) return false;
 
             const typeBits = new Map(types.map((type, index) => [type, 1 << index]));
             const statusDuration = Object.fromEntries(types.map((type) => [
@@ -3076,6 +3122,10 @@ export function simulateExpectedWeaponEncounter(
                 enemyShieldGateUntil: number;
                 statusMask: number;
                 corrosiveStacksFromVolley: number;
+                statusProcCountsFromVolley: number[];
+                magneticBreakProcTimes: Record<MagneticBreakSourcePool, number | null>;
+                magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
+                magneticBreakProcStackCounts: Record<MagneticBreakSourcePool, number | null>;
                 probability: number;
                 defeated: boolean;
             };
@@ -3088,15 +3138,43 @@ export function simulateExpectedWeaponEncounter(
             let totalTransitions = 0;
             let overflowed = false;
             let killedTimeWeightedSum = 0;
+            let survivingProbability = 0;
+            const survivingStatusApplications = Object.fromEntries(types.map((type) => [type, 0])) as
+                Partial<Record<StatusDamageType, number>>;
+            const survivingStatusPresence = Object.fromEntries(types.map((type) => [type, 0])) as
+                Partial<Record<StatusDamageType, number>>;
+            const magneticTypeIndex = types.indexOf("magnetic");
+            const magneticStackExpiriesAfterVolley = (
+                state: EncounterPoolState,
+                magneticProcsFromVolley: number,
+            ) => {
+                const expiries = (state.statusCountStackExpiriesByType?.magnetic ?? [])
+                    .filter((expiresAt) => expiresAt > eventTime + 1e-9);
+                for (let stackIndex = 0; stackIndex < magneticProcsFromVolley; stackIndex++) {
+                    if (magneticStackCap <= 0) break;
+                    const nextExpiry = eventTime + finiteNonNegative(statusDuration.magnetic ?? 0);
+                    if (expiries.length < magneticStackCap) {
+                        expiries.push(nextExpiry);
+                    } else {
+                        let oldestIndex = 0;
+                        for (let index = 1; index < expiries.length; index++) {
+                            if ((expiries[index] ?? Number.POSITIVE_INFINITY) <
+                                (expiries[oldestIndex] ?? Number.POSITIVE_INFINITY)) oldestIndex = index;
+                        }
+                        expiries[oldestIndex] = nextExpiry;
+                    }
+                }
+                return expiries.sort((left, right) => left - right);
+            };
             const stateWithStatusMask = (
                 state: EncounterPoolState,
                 statusMask: number,
                 corrosiveStacksFromVolley: number,
+                statusProcCountsFromVolley: readonly number[],
             ): EncounterPoolState => {
-                const expiriesByType = Object.fromEntries(
+                const expiriesByType: Partial<Record<StatusDamageType, number[]>> = Object.fromEntries(
                     Object.entries(state.statusCountStackExpiriesByType ?? {})
-                        .map(([type, expiries]) => [
-                            type,
+                        .map(([type, expiries]) => [type,
                             (expiries ?? []).filter((expiresAt) => expiresAt > eventTime + 1e-9),
                         ])
                         .filter(([, expiries]) => (expiries as number[]).length > 0),
@@ -3104,7 +3182,14 @@ export function simulateExpectedWeaponEncounter(
                 for (const type of types) {
                     const bit = typeBits.get(type) ?? 0;
                     if ((statusMask & bit) === 0) continue;
-                    expiriesByType[type] = [eventTime + finiteNonNegative(statusDuration[type] ?? 0)];
+                    if (type === "magnetic" && magneticWithinVolleyPathEnabled) {
+                        expiriesByType.magnetic = magneticStackExpiriesAfterVolley(
+                            state,
+                            statusProcCountsFromVolley[magneticTypeIndex] ?? 0,
+                        );
+                    } else if (statusCountDamagePathEnabled) {
+                        expiriesByType[type] = [eventTime + finiteNonNegative(statusDuration[type] ?? 0)];
+                    }
                 }
                 let armorStatusHistory = state.armorStatusHistory;
                 if (armorStatusHistory && corrosiveStacksFromVolley > 0) {
@@ -3130,14 +3215,23 @@ export function simulateExpectedWeaponEncounter(
                 }
                 return {
                     ...state,
-                    ...(statusCountDamagePathEnabled ? { statusCountStackExpiriesByType: expiriesByType } : {}),
+                    ...(statusCountDamagePathEnabled || magneticWithinVolleyPathEnabled
+                        ? { statusCountStackExpiriesByType: expiriesByType }
+                        : {}),
                     ...(armorStatusHistory ? { armorStatusHistory } : {}),
                 };
             };
             const stateKey = (branch: SequentialStatusBranch) =>
                 `${branch.pools.overguard.toPrecision(12)}|${branch.pools.shields.toPrecision(12)}|` +
                 `${branch.pools.health.toPrecision(12)}|${branch.enemyShieldGateUntil.toPrecision(12)}|` +
-                `${branch.statusMask}|${branch.corrosiveStacksFromVolley}|${branch.defeated ? 1 : 0}`;
+                `${branch.statusMask}|${branch.corrosiveStacksFromVolley}|` +
+                `${branch.statusProcCountsFromVolley.join(",")}|` +
+                `${branch.magneticBreakProcTimes.overguard?.toPrecision(12) ?? "none"}|` +
+                `${branch.magneticBreakProcTimes.shields?.toPrecision(12) ?? "none"}|` +
+                `${branch.magneticBreakProcEventIds.overguard ?? "none"}|` +
+                `${branch.magneticBreakProcEventIds.shields ?? "none"}|` +
+                `${branch.magneticBreakProcStackCounts.overguard ?? "none"}|` +
+                `${branch.magneticBreakProcStackCounts.shields ?? "none"}|${branch.defeated ? 1 : 0}`;
             const addBranch = (
                 map: Map<string, SequentialStatusBranch>,
                 branch: SequentialStatusBranch,
@@ -3161,6 +3255,10 @@ export function simulateExpectedWeaponEncounter(
                         enemyShieldGateUntil: state.enemyShieldGateUntil,
                         statusMask: 0,
                         corrosiveStacksFromVolley: 0,
+                        statusProcCountsFromVolley: types.map(() => 0),
+                        magneticBreakProcTimes: { ...state.magneticBreakProcTimes },
+                        magneticBreakProcEventIds: { ...state.magneticBreakProcEventIds },
+                        magneticBreakProcStackCounts: { ...state.magneticBreakProcStackCounts },
                         probability: 1,
                         defeated: isEncounterTargetDefeated(initialHealth, state.pools),
                     }];
@@ -3194,6 +3292,7 @@ export function simulateExpectedWeaponEncounter(
                                 state,
                                 branch.statusMask,
                                 branch.corrosiveStacksFromVolley,
+                                branch.statusProcCountsFromVolley,
                             ),
                             pools: { ...branch.pools },
                             enemyShieldGateUntil: branch.enemyShieldGateUntil,
@@ -3250,6 +3349,32 @@ export function simulateExpectedWeaponEncounter(
                                 nextPools.shields <= Number.EPSILON
                                 ? eventTime + ENEMY_SHIELD_GATE_DURATION_SECONDS
                                 : branch.enemyShieldGateUntil;
+                            const nextMagneticBreakProcTimes = { ...branch.magneticBreakProcTimes };
+                            const nextMagneticBreakProcEventIds = { ...branch.magneticBreakProcEventIds };
+                            const nextMagneticBreakProcStackCounts = { ...branch.magneticBreakProcStackCounts };
+                            const magneticStacksBeforeProjectile = magneticWithinVolleyPathEnabled
+                                ? (projectileState.statusCountStackExpiriesByType?.magnetic ?? []).filter(
+                                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                                ).length
+                                : 0;
+                            if (
+                                magneticWithinVolleyPathEnabled &&
+                                !statusImmuneTypes.has("electricity") &&
+                                durationMultiplier > 0 &&
+                                magneticStacksBeforeProjectile > 0
+                            ) {
+                                for (const pool of ["overguard", "shields"] as const) {
+                                    if (
+                                        branch.pools[pool] > 0 &&
+                                        nextPools[pool] <= Number.EPSILON &&
+                                        nextMagneticBreakProcEventIds[pool] === null
+                                    ) {
+                                        nextMagneticBreakProcTimes[pool] = eventTime;
+                                        nextMagneticBreakProcEventIds[pool] = magneticBreakEventId;
+                                        nextMagneticBreakProcStackCounts[pool] = magneticStacksBeforeProjectile;
+                                    }
+                                }
+                            }
                             const hitBranchProbability = branch.probability * hitProbability;
                             const weightedProbability = state.probability * countOutcome.probability *
                                 hitBranchProbability;
@@ -3265,11 +3390,19 @@ export function simulateExpectedWeaponEncounter(
 
                             const defeated = isEncounterTargetDefeated(initialHealth, nextPools);
                             if (defeated) {
+                                // A dead-target branch cannot contribute later
+                                // projectile statuses to the surviving status
+                                // queues, so retain the established fallback.
+                                if (magneticWithinVolleyPathEnabled) return false;
                                 addBranch(merged, {
                                     pools: nextPools,
                                     enemyShieldGateUntil: nextEnemyShieldGateUntil,
                                     statusMask: branch.statusMask,
                                     corrosiveStacksFromVolley: branch.corrosiveStacksFromVolley,
+                                    statusProcCountsFromVolley: branch.statusProcCountsFromVolley,
+                                    magneticBreakProcTimes: nextMagneticBreakProcTimes,
+                                    magneticBreakProcEventIds: nextMagneticBreakProcEventIds,
+                                    magneticBreakProcStackCounts: nextMagneticBreakProcStackCounts,
                                     probability: hitBranchProbability,
                                     defeated: true,
                                 });
@@ -3277,10 +3410,26 @@ export function simulateExpectedWeaponEncounter(
                                 continue;
                             }
 
-                            for (const statusOutcome of perProjectileStatusOutcomes) {
+                            const magneticAvailableAfterHit =
+                                nextPools.overguard > Number.EPSILON || nextPools.shields > Number.EPSILON;
+                            const statusOutcomes = magneticWithinVolleyPathEnabled
+                                ? magneticAvailableAfterHit
+                                    ? perProjectileMagneticAvailableOutcomes!
+                                    : perProjectileMagneticUnavailableOutcomes!
+                                : perProjectileStatusOutcomes!;
+                            for (const statusOutcome of statusOutcomes) {
                                 if (statusOutcome.probability <= 0) continue;
                                 let nextStatusMask = branch.statusMask;
                                 nextStatusMask |= statusOutcome.statusMask;
+                                const nextStatusProcCountsFromVolley = [...branch.statusProcCountsFromVolley];
+                                if (magneticWithinVolleyPathEnabled) {
+                                    for (let typeIndex = 0; typeIndex < types.length; typeIndex++) {
+                                        if ((statusOutcome.statusMask & (1 << typeIndex)) !== 0) {
+                                            nextStatusProcCountsFromVolley[typeIndex] =
+                                                (nextStatusProcCountsFromVolley[typeIndex] ?? 0) + 1;
+                                        }
+                                    }
+                                }
                                 addBranch(merged, {
                                     pools: nextPools,
                                     enemyShieldGateUntil: nextEnemyShieldGateUntil,
@@ -3289,6 +3438,10 @@ export function simulateExpectedWeaponEncounter(
                                         maximumCorrosiveStacksFromVolley,
                                         branch.corrosiveStacksFromVolley + statusOutcome.corrosiveCount,
                                     ),
+                                    statusProcCountsFromVolley: nextStatusProcCountsFromVolley,
+                                    magneticBreakProcTimes: nextMagneticBreakProcTimes,
+                                    magneticBreakProcEventIds: nextMagneticBreakProcEventIds,
+                                    magneticBreakProcStackCounts: nextMagneticBreakProcStackCounts,
                                     probability: hitBranchProbability *
                                         finiteNonNegative(statusOutcome.probability),
                                     defeated: false,
@@ -3310,11 +3463,29 @@ export function simulateExpectedWeaponEncounter(
                         state,
                         branch.statusMask,
                         branch.corrosiveStacksFromVolley,
+                        branch.statusProcCountsFromVolley,
                     );
+                    if (magneticWithinVolleyPathEnabled) {
+                        survivingProbability += probability;
+                        for (let typeIndex = 0; typeIndex < types.length; typeIndex++) {
+                            const type = types[typeIndex]!;
+                            const statusCount = branch.statusProcCountsFromVolley[typeIndex] ?? 0;
+                            survivingStatusApplications[type] =
+                                finiteNonNegative(survivingStatusApplications[type] ?? 0) +
+                                probability * statusCount;
+                            if (statusCount > 0) {
+                                survivingStatusPresence[type] =
+                                    finiteNonNegative(survivingStatusPresence[type] ?? 0) + probability;
+                            }
+                        }
+                    }
                     nextStates.push({
                         ...stateWithStatuses,
                         pools: { ...branch.pools },
                         enemyShieldGateUntil: branch.enemyShieldGateUntil,
+                        magneticBreakProcTimes: { ...branch.magneticBreakProcTimes },
+                        magneticBreakProcEventIds: { ...branch.magneticBreakProcEventIds },
+                        magneticBreakProcStackCounts: { ...branch.magneticBreakProcStackCounts },
                         probability,
                     });
                 }
@@ -3329,6 +3500,18 @@ export function simulateExpectedWeaponEncounter(
             expectedKillTimeWeightedSum += killedTimeWeightedSum;
             encounterPoolStates = mergedNextStates;
             finishEncounterPoolTransition();
+            if (magneticWithinVolleyPathEnabled && survivingProbability > 0) {
+                exactSameVolleyStatusProjectionForDirectAttack = {
+                    applications: Object.fromEntries(types.map((type) => [
+                        type,
+                        finiteNonNegative(survivingStatusApplications[type] ?? 0) / survivingProbability,
+                    ])) as Partial<Record<StatusDamageType, number>>,
+                    presenceProbabilities: Object.fromEntries(types.map((type) => [
+                        type,
+                        finiteNonNegative(survivingStatusPresence[type] ?? 0) / survivingProbability,
+                    ])) as Partial<Record<StatusDamageType, number>>,
+                };
+            }
             exactSameVolleyStatusHistoryBranchedByDirectAttack = true;
             transitionApplied = true;
             return true;
@@ -6056,6 +6239,13 @@ export function simulateExpectedWeaponEncounter(
                 input,
                 attackTime,
             );
+            if (exactSameVolleyStatusProjectionForDirectAttack) {
+                attackStatusState.applications =
+                    exactSameVolleyStatusProjectionForDirectAttack.applications;
+                attackStatusState.presenceProbabilities =
+                    exactSameVolleyStatusProjectionForDirectAttack.presenceProbabilities;
+                attackStatusState.procCountDistributions = {};
+            }
             const fractionalProjectileStatusDistribution = fractionalProjectileCount > 1e-9
                 ? fractionalJointProcCountDistributionForPools(
                     attackExpectedProjectiles,
