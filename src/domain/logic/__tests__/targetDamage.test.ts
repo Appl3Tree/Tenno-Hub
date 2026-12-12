@@ -5094,6 +5094,33 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.electricity).toBe(1);
     });
 
+    it("keeps bounded Magnetic stacks attached to the Shield-break histories they amplify", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 50 },
+            health: 1_000,
+            shields: 150,
+            overguard: 0,
+            maxShields: 150,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 10,
+            statusProcWeightsByType: { magnetic: 1 },
+            statusRollsPerAttack: 0.5,
+        });
+        // The first hit leaves Shields in every history. Half receive one
+        // Magnetic proc. On hit two, those histories deal 100 Shield damage
+        // and break the remaining Shields; the other half deal 50 and remain
+        // eligible for another status roll. Each breaking history receives one
+        // 4.5-damage Electricity proc, for 0.5 expected applications and 2.25
+        // expected Health damage.
+        expect(result.directDamageByPool.shields).toBeCloseTo(125, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.25, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.75, 10);
+        expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.5, 10);
+    });
+
     it("keeps Magnetic break procs attached to the hit-history branch that breaks Shields", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

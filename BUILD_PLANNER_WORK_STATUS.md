@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (bounded Magnetic stack / Shield-break histories)
+
+- **Shared encounter math:** Sole-Magnetic ordinary status rolls now retain bounded stack-count histories alongside defense-pool branches for supported integer projectile attacks. Each branch applies its own active Magnetic bonus to later hits; when it breaks Shields or Overguard, the resulting Electricity stream captures that branch's stack count and keeps it for every tick even after the source stacks expire.
+- **Exact oracle:** A 1,000-Health / 150-Shield target takes two 50-Impact hits, with a 50% Magnetic roll per attack. The first hit leaves Shields in every history; half receive Magnetic. On hit two those branches deal 100 damage and break Shields, while the others deal 50 and remain eligible for another roll. Expected direct Shield damage is **125**; the break stream produces **0.5 Electricity applications / 2.25 Health damage**. Expected Magnetic applications total **0.75** after the second-hit survivors' additional roll.
+- **Bounds and fallback:** Exact tracking is limited to sole-Magnetic ordinary rolls, at most six rolls per attack, at most 12 integer projectiles, and the current state/distribution limits. Mixed proc types, DoT, Tau, external/forced/override/unique statuses, fractional projectiles, unsupported sequences, and histories collapsed by existing bounds retain fallback scoring.
+- **Validation:** `targetDamage.test.ts` passes **211/211**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass with the existing large-chunk warning. The full repository suite was not rerun. This synthetic simulator oracle does not establish an optimizer gain, cross-class holdout result, or Underframe superiority.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (fractional projectiles with pool-conditioned DoT histories)
 
 - **Shared encounter math:** Fractional projectile presence, per-projectile critical seeds, and the status-count distribution now remain coupled when the retained encounter branches contain both Magnetic-eligible pools and Health-only states. The count projection uses each retained floor/ceiling projectile branch rather than projecting 1.5 projectiles independently inside every state.

@@ -794,6 +794,8 @@ interface ScheduledStatusTick {
     magneticBreakEventId?: number;
     magneticBreakSourceTime?: number;
     magneticBreakLastTickTime?: number;
+    /** Exact per-stack tick seed when bounded Magnetic stack histories are retained. */
+    magneticBreakDamagePerStackPerTick?: number;
     /** Heat stacks share one refreshable tick stream; resolve its damage when the tick lands. */
     dynamicHeat?: boolean;
     /** Expected overlapping blaze count for this Nightwatch Napalm tick. */
@@ -875,6 +877,8 @@ interface EncounterPoolState {
     magneticBreakProcTimes: Record<MagneticBreakSourcePool, number | null>;
     /** Unique event identity prevents same-time break events from sharing proc ticks. */
     magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
+    /** Active Magnetic stacks captured when each exact break stream was created. */
+    magneticBreakProcStackCounts: Record<MagneticBreakSourcePool, number | null>;
     /** BigInt-packed three-bit status-proc count for each tracked periodic status cohort. */
     activeDotStatusMask: bigint;
     /** Per-proc seed multiplier for each bounded DoT cohort, after its hit. */
@@ -1255,6 +1259,39 @@ export function simulateExpectedWeaponEncounter(
         input.dotSeedDamagePerApplicationByType,
         input.dotAccumulatorDamagePerApplicationByType,
     ].some(hasPositiveStatusValue);
+    // A sole-Magnetic, ordinary-proc profile can keep an exact bounded stack
+    // history even when no DoT or per-status damage bonus would otherwise
+    // activate the joint status path. Other proc mixtures keep the mean-field
+    // fallback because their proc exclusivity is not tracked by this history.
+    const exactMagneticBreakStackHistoryEnabled =
+        input.statusProcWeightsByType !== undefined &&
+        finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) > 0 &&
+        !statusImmuneTypes.has("magnetic") &&
+        STATUS_DAMAGE_TYPES.every((type) =>
+            type === "magnetic" || statusImmuneTypes.has(type) ||
+                finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9,
+        ) &&
+        finiteNonNegative(input.statusRollsPerAttack ?? 0) > 0 &&
+        finiteNonNegative(input.statusRollsPerAttack ?? 0) <= MAX_EXACT_DOT_PROCS_PER_TYPE &&
+        (!Number.isFinite(input.statusStackCaps?.magnetic) ||
+            finiteNonNegative(input.statusStackCaps?.magnetic ?? 0) > 0) &&
+        finiteNonNegative(input.statusDurationMultiplier ?? 1) > 0 &&
+        exactJointProjectileCountDistributionSupported &&
+        finiteNonNegative(input.expectedProjectiles ?? 1) > 0 &&
+        finiteNonNegative(input.expectedProjectiles ?? 1) <= 12 &&
+        Math.abs(finiteNonNegative(input.expectedProjectiles ?? 1) -
+            Math.round(finiteNonNegative(input.expectedProjectiles ?? 1))) <= 1e-9 &&
+        Math.abs(finiteNonNegative(input.expectedDamageMultiplier ?? input.expectedProjectiles ?? 1) -
+            finiteNonNegative(input.expectedProjectiles ?? 1)) <= 1e-9 &&
+        externalStatusTypes.length === 0 &&
+        !hasConfiguredDotDamage &&
+        !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
+        !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
+        finiteNonNegative(input.intrinsicDamagePerStatusBonus ?? 0) <= 1e-9 &&
+        !input.autoSpoolShotSequenceRule &&
+        !input.attachedAttackDamageSequence &&
+        !input.nightwatchNapalm &&
+        (input.uniqueStatusProcsPerAttack?.length ?? 0) === 0;
     const exactViralStackHistoryEnabled =
         input.statusProcWeightsByType !== undefined &&
         input.statusRollsPerAttack !== undefined &&
@@ -1407,6 +1444,7 @@ export function simulateExpectedWeaponEncounter(
             enemyShieldGateUntil: Number.NEGATIVE_INFINITY,
             magneticBreakProcTimes: { overguard: null, shields: null },
             magneticBreakProcEventIds: { overguard: null, shields: null },
+            magneticBreakProcStackCounts: { overguard: null, shields: null },
             activeDotStatusMask: 0n,
             activeDotStatusDamageMultipliers: Array.from({ length: initialTrackedDotStatusCohorts }, () => 1),
             pendingDotDamageMultipliersByType: undefined,
@@ -1418,10 +1456,11 @@ export function simulateExpectedWeaponEncounter(
                     coldFreezeUntil: null,
                     punctureStackExpiries: [],
                 },
-                ...(exactStatusCountDamageBonusHistoryEnabled
-                    ? { statusCountStackExpiriesByType: {} }
-                    : {}),
             } : {}),
+            ...((exactJointStatusHistoryEnabled && exactStatusCountDamageBonusHistoryEnabled) ||
+                exactMagneticBreakStackHistoryEnabled
+                ? { statusCountStackExpiriesByType: {} }
+                : {}),
         }];
     const aliveProbability = () => encounterPoolStates.reduce((sum, state) => sum + state.probability, 0);
     const updateConditionalRemainingPools = () => {
@@ -1446,6 +1485,8 @@ export function simulateExpectedWeaponEncounter(
         state.magneticBreakProcTimes.shields?.toPrecision(12) ?? "none",
         state.magneticBreakProcEventIds.overguard ?? "none",
         state.magneticBreakProcEventIds.shields ?? "none",
+        state.magneticBreakProcStackCounts.overguard ?? "none",
+        state.magneticBreakProcStackCounts.shields ?? "none",
         state.activeDotStatusMask,
         state.armorStatusHistory === undefined
             ? "armor-untracked"
@@ -1543,6 +1584,7 @@ export function simulateExpectedWeaponEncounter(
             enemyShieldGateUntil: number;
             magneticBreakProcTimes: Record<MagneticBreakSourcePool, number | null>;
             magneticBreakProcEventIds: Record<MagneticBreakSourcePool, number | null>;
+            magneticBreakProcStackCounts: Record<MagneticBreakSourcePool, number | null>;
             activeDotStatusMask: bigint;
             activeDotStatusDamageMultiplierSums: number[];
             pendingDotDamageMultiplierSums: Partial<Record<StatusDamageType, number>>;
@@ -1556,6 +1598,8 @@ export function simulateExpectedWeaponEncounter(
                 state.magneticBreakProcTimes.shields?.toPrecision(12) ?? "none",
                 state.magneticBreakProcEventIds.overguard ?? "none",
                 state.magneticBreakProcEventIds.shields ?? "none",
+                state.magneticBreakProcStackCounts.overguard ?? "none",
+                state.magneticBreakProcStackCounts.shields ?? "none",
                 state.activeDotStatusMask,
             ].join("|");
             const group = collapsed.get(key) ?? {
@@ -1564,6 +1608,7 @@ export function simulateExpectedWeaponEncounter(
                 enemyShieldGateUntil: state.enemyShieldGateUntil,
                 magneticBreakProcTimes: { ...state.magneticBreakProcTimes },
                 magneticBreakProcEventIds: { ...state.magneticBreakProcEventIds },
+                magneticBreakProcStackCounts: { ...state.magneticBreakProcStackCounts },
                 activeDotStatusMask: state.activeDotStatusMask,
                 activeDotStatusDamageMultiplierSums: Array.from({ length: trackedDotStatusCohortCount }, () => 0),
                 pendingDotDamageMultiplierSums: Object.fromEntries(STATUS_DAMAGE_TYPES.map((type) => [type, 0])),
@@ -1590,6 +1635,7 @@ export function simulateExpectedWeaponEncounter(
             enemyShieldGateUntil: group.enemyShieldGateUntil,
             magneticBreakProcTimes: group.magneticBreakProcTimes,
             magneticBreakProcEventIds: group.magneticBreakProcEventIds,
+            magneticBreakProcStackCounts: group.magneticBreakProcStackCounts,
             activeDotStatusMask: group.activeDotStatusMask,
             activeDotStatusDamageMultipliers: group.activeDotStatusDamageMultiplierSums.map((sum) =>
                 group.probability > 0 ? sum / group.probability : 1,
@@ -2173,19 +2219,36 @@ export function simulateExpectedWeaponEncounter(
         eventTime: number,
         procActive: boolean,
         eventId: number,
-    ): Pick<EncounterPoolState, "magneticBreakProcTimes" | "magneticBreakProcEventIds"> => {
+    ): Pick<EncounterPoolState,
+        "magneticBreakProcTimes" | "magneticBreakProcEventIds" | "magneticBreakProcStackCounts"
+    > => {
         const procTimes = { ...state.magneticBreakProcTimes };
         const procEventIds = { ...state.magneticBreakProcEventIds };
-        if (!procActive) return { magneticBreakProcTimes: procTimes, magneticBreakProcEventIds: procEventIds };
+        const procStackCounts = { ...state.magneticBreakProcStackCounts };
+        if (!procActive) return {
+            magneticBreakProcTimes: procTimes,
+            magneticBreakProcEventIds: procEventIds,
+            magneticBreakProcStackCounts: procStackCounts,
+        };
         for (const pool of ["overguard", "shields"] as const) {
             if (
                 state.pools[pool] > 0 && nextPools[pool] <= Number.EPSILON && procEventIds[pool] === null
             ) {
                 procTimes[pool] = eventTime;
                 procEventIds[pool] = eventId;
+                procStackCounts[pool] = exactMagneticBreakStackHistoryEnabled &&
+                    state.statusCountStackExpiriesByType !== undefined
+                    ? (state.statusCountStackExpiriesByType.magnetic ?? []).filter(
+                        (expiresAt) => expiresAt > eventTime + 1e-9,
+                    ).length
+                    : null;
             }
         }
-        return { magneticBreakProcTimes: procTimes, magneticBreakProcEventIds: procEventIds };
+        return {
+            magneticBreakProcTimes: procTimes,
+            magneticBreakProcEventIds: procEventIds,
+            magneticBreakProcStackCounts: procStackCounts,
+        };
     };
     const applyEncounterDirectAttack = (
         directInput: DirectTargetDamageInput,
@@ -2238,6 +2301,23 @@ export function simulateExpectedWeaponEncounter(
             } = {},
         ): DirectTargetDamageInput => {
             let stateInput = directInput;
+            if (
+                exactMagneticBreakStackHistoryEnabled &&
+                state.statusCountStackExpiriesByType !== undefined
+            ) {
+                const expectedQueueMagneticBonus = expectedLinearStackBonus("magnetic", 1, 0.25);
+                const activeMagneticStacks = (state.statusCountStackExpiriesByType.magnetic ?? [])
+                    .filter((expiresAt) => expiresAt > eventTime + 1e-9).length;
+                const exactMagneticBonus = activeMagneticStacks > 0
+                    ? 1 + 0.25 * (activeMagneticStacks - 1)
+                    : 0;
+                stateInput = {
+                    ...stateInput,
+                    magneticDefenseDamageBonus:
+                        finiteSigned(stateInput.magneticDefenseDamageBonus ?? 0) -
+                        expectedQueueMagneticBonus + exactMagneticBonus,
+                };
+            }
             if (exactJointStatusHistoryEnabled && state.armorStatusHistory !== undefined) {
                 const corrosiveStacks = state.armorStatusHistory.corrosiveStackExpiries.filter(
                     (expiresAt) => expiresAt > eventTime + 1e-9,
@@ -3387,6 +3467,7 @@ export function simulateExpectedWeaponEncounter(
             eventId: number;
             sourceTime: number;
             lastTickTime: number;
+            damagePerStackPerTick?: number;
         },
         magneticBreakProcActive = false,
         magneticBreakEventId = nextMagneticBreakEventId++,
@@ -3458,7 +3539,10 @@ export function simulateExpectedWeaponEncounter(
                             : 0;
                         return sum + contributionDamage;
                     }, 0)
-                    : tickDamage,
+                    : magneticBreakEvent?.damagePerStackPerTick !== undefined
+                        ? (state.magneticBreakProcStackCounts[magneticBreakEvent.sourcePool] ?? 0) *
+                            magneticBreakEvent.damagePerStackPerTick
+                        : tickDamage,
             );
             const nextPools = {
                 overguard: Math.max(0, state.pools.overguard - eventDamage.overguard),
@@ -3488,6 +3572,7 @@ export function simulateExpectedWeaponEncounter(
             ) {
                 magneticBreakProcState.magneticBreakProcEventIds[magneticBreakEvent.sourcePool] = null;
                 magneticBreakProcState.magneticBreakProcTimes[magneticBreakEvent.sourcePool] = null;
+                magneticBreakProcState.magneticBreakProcStackCounts[magneticBreakEvent.sourcePool] = null;
             }
             if (isEncounterTargetDefeated(initialHealth, nextPools)) {
                 expectedKillTimeWeightedSum += state.probability * eventTime;
@@ -3978,7 +4063,8 @@ export function simulateExpectedWeaponEncounter(
                             finiteNonNegative(statusInput.statusStackCaps?.[type] ?? 0) > 0),
                     )
                     : [];
-                const statusCountTypes = exactStatusCountDamageBonusHistoryEnabled
+                const statusCountTypes = exactStatusCountDamageBonusHistoryEnabled ||
+                    exactMagneticBreakStackHistoryEnabled
                     ? STATUS_DAMAGE_TYPES.filter((type) =>
                         !immuneTypes.has(type) &&
                         finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 &&
@@ -4232,7 +4318,8 @@ export function simulateExpectedWeaponEncounter(
     const expectedStatusApplicationsForCurrentPools = (currentProjectileCount: number, statusInput: ExpectedWeaponEncounterInput = input) => {
         const canReweight = statusInput.statusProcWeightsByType !== undefined && statusInput.statusRollsPerAttack !== undefined;
         const hasPoolDependentMagneticEligibility = canReweight &&
-            (exactViralStackHistoryEnabled || exactJointStatusHistoryEnabled || hasConfiguredDotDamage) &&
+            (exactViralStackHistoryEnabled || exactJointStatusHistoryEnabled || hasConfiguredDotDamage ||
+                exactMagneticBreakStackHistoryEnabled) &&
             currentProjectileCount > 0 &&
             currentProjectileCount <= 12 &&
             poolStateDistributionExact &&
@@ -4295,11 +4382,18 @@ export function simulateExpectedWeaponEncounter(
                     );
                     const magneticAvailable = state.pools.overguard > Number.EPSILON ||
                         state.pools.shields > Number.EPSILON;
-                    if (localProjection.jointProcCountDistribution) {
+                    let localJointProcCountDistribution = localProjection.jointProcCountDistribution;
+                    if (!magneticAvailable && exactMagneticBreakStackHistoryEnabled) {
+                        localJointProcCountDistribution = {
+                            types: ["magnetic"],
+                            outcomes: [{ counts: { magnetic: 0 }, probability: 1 }],
+                        };
+                    }
+                    if (localJointProcCountDistribution) {
                         if (!jointProcCountDistributionsByMagneticAvailability.has(magneticAvailable)) {
                             jointProcCountDistributionsByMagneticAvailability.set(
                                 magneticAvailable,
-                                localProjection.jointProcCountDistribution,
+                                localJointProcCountDistribution,
                             );
                         }
                     } else {
@@ -4826,26 +4920,43 @@ export function simulateExpectedWeaponEncounter(
         eventId: number,
     ) => {
         if (clampProbability(breakProbability) <= 0 || statusImmuneTypes.has("electricity") || durationMultiplier <= 0) return;
+        const exactMagneticStackHistoryAvailable = exactMagneticBreakStackHistoryEnabled &&
+            encounterPoolStates.every((state) => state.statusCountStackExpiriesByType !== undefined);
         const magneticStacks = stackCount("magnetic");
-        if (magneticStacks <= 0) return;
+        if (!exactMagneticStackHistoryAvailable && magneticStacks <= 0) return;
         const eventProbability = encounterPoolStates.reduce((sum, state) => {
             return state.magneticBreakProcEventIds[pool] === eventId
                 ? sum + state.probability
                 : sum;
         }, 0);
         if (eventProbability <= 0) return;
+        let magneticApplications = magneticStacks * eventProbability;
+        let magneticPresenceProbability: number | undefined;
+        if (exactMagneticStackHistoryAvailable) {
+            magneticApplications = 0;
+            magneticPresenceProbability = 0;
+            for (const state of encounterPoolStates) {
+                if (state.magneticBreakProcEventIds[pool] !== eventId) continue;
+                const activeStacks = state.magneticBreakProcStackCounts[pool] ?? 0;
+                magneticApplications += state.probability * activeStacks;
+                if (activeStacks > 0) magneticPresenceProbability += state.probability;
+            }
+            if (magneticApplications <= 0) return;
+        }
         const poolMaximum = pool === "overguard" ? maximumOverguard : maximumShields;
         const sourceMultiplier = finiteNonNegative(input.magneticBreakElectricSourceMultiplier ?? 1);
-        const totalDamage = poolMaximum * MAGNETIC_BREAK_ELECTRIC_DAMAGE_PER_STACK * magneticStacks *
+        const damagePerStack = poolMaximum * MAGNETIC_BREAK_ELECTRIC_DAMAGE_PER_STACK *
             sourceMultiplier * durationMultiplier * statusDamageMultiplier;
         const duration = MAGNETIC_BREAK_ELECTRIC_DURATION_SECONDS * durationMultiplier;
         const tickCount = countStatusDamageTicks("electricity", duration);
-        if (totalDamage <= 0 || tickCount <= 0) return;
+        if (damagePerStack <= 0 || tickCount <= 0) return;
 
         // The Wiki describes this as one forced Electricity proc per active
         // Magnetic stack, with total damage over the six-second duration.
-        // Mean-field stacks therefore schedule fractional expected applications.
-        const perTickDamage = totalDamage / tickCount;
+        // Exact bounded histories keep the stack count attached to each pool
+        // branch; unsupported histories retain the expected-stack fallback.
+        const perStackPerTick = damagePerStack / tickCount;
+        const perTickDamage = perStackPerTick * magneticStacks;
         for (let tickIndex = 0; tickIndex < tickCount; tickIndex++) {
             const tickTime = time + tickIndex;
             if (tickTime > maxDurationSeconds + 1e-9) break;
@@ -4858,9 +4969,18 @@ export function simulateExpectedWeaponEncounter(
                 magneticBreakEventId: eventId,
                 magneticBreakSourceTime: time,
                 magneticBreakLastTickTime: time + tickCount - 1,
+                ...(exactMagneticStackHistoryAvailable
+                    ? { magneticBreakDamagePerStackPerTick: perStackPerTick }
+                    : {}),
             });
         }
-        applyExpectedStatusApplications(time, { electricity: magneticStacks * eventProbability });
+        applyExpectedStatusApplications(
+            time,
+            { electricity: magneticApplications },
+            magneticPresenceProbability === undefined
+                ? {}
+                : { electricity: magneticPresenceProbability },
+        );
     };
 
     const currentStatusModifiers = (time: number, timedDamageBonus = 0) => {
@@ -5050,7 +5170,8 @@ export function simulateExpectedWeaponEncounter(
                 jointDistributionForBranching?.types.includes(type) ?? false,
             )
             : [];
-        const statusCountProcTypesForBranching = exactStatusCountDamageBonusHistoryEnabled
+        const statusCountProcTypesForBranching =
+            exactStatusCountDamageBonusHistoryEnabled || exactMagneticBreakStackHistoryEnabled
             ? (jointDistributionForBranching?.types ?? [])
             : [];
         const statusCountTypesForBranching = statusCountProcTypesForBranching.filter(
@@ -6002,6 +6123,7 @@ export function simulateExpectedWeaponEncounter(
                         eventId: tick.magneticBreakEventId,
                         sourceTime: tick.magneticBreakSourceTime,
                         lastTickTime: tick.magneticBreakLastTickTime,
+                    damagePerStackPerTick: tick.magneticBreakDamagePerStackPerTick,
                     }
                     : undefined,
                 magneticBreakProcActiveAtEvent(),
