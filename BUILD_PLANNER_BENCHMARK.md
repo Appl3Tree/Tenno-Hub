@@ -1,3 +1,53 @@
+## D121-MULTISHOT-MAGNETIC-VIRAL-POOL-HISTORIES-20261212
+
+The finite encounter scorer previously restricted exact Viral stack histories to single-projectile attacks whenever Magnetic was also an eligible proc. For a multishot attack against mixed defense pools, that meant status selection could use the mean Shield/Overguard pool instead of the exact pool state left by the direct-hit outcomes. Magnetic can be ineligible in the already-broken histories while remaining eligible in the histories that retain a defense pool; the status outcome and later Viral multiplier must follow those distinct branches.
+
+Exact Viral stack tracking now permits bounded integer multishot alongside Magnetic. The shared Magnetic path remains responsible for tracking Magnetic stack counts, and each retained pool branch selects its corresponding joint Magnetic/Viral proc distribution. The existing bounds still apply: supported integer projectile distribution (at most 12 projectiles), bounded status outcomes and pool histories, no external/forced/override status applications, and no unsupported attack-sequence mechanics. Fractional Magnetic/Viral attacks continue through the previous fallback. This still applies status rolls after the direct-hit sequence for the attack; it does not simulate pool eligibility changing pellet by pellet within one trigger.
+
+### Exact two-attack oracle
+
+Each attack has two 25-Impact projectiles, a 50% Critical Chance / 2× Critical Damage, and two guaranteed weighted status rolls split equally between Magnetic and Viral. The target starts at 100,000 Health and 62.5 Shields, with Electricity immune so Magnetic break pulses do not add a second effect to the oracle. On attack one, the all-normal direct-hit branch (probability 1/4) leaves 12.5 Shields; its rolls split between Magnetic and Viral. The other 3/4 of direct-hit histories break Shields before proc selection, so both rolls become Viral. Thus the first volley produces **0.25 Magnetic / 1.75 Viral applications**, not the 1 / 1 predicted when selecting statuses from mean Shields.
+
+On attack two, the Shieldless 3/4 of histories already have two Viral stacks. Their two projectiles average 75 base Health damage; two Viral stacks give a 2.25 multiplier, so this branch contributes `0.75 × 75 × 2.25 = 126.5625` expected Health damage. The remaining branch consumes the last Shields. Across both attacks, the exact results are **62.5 direct Shield damage**, **126.5625 direct Health damage**, **0.25 Magnetic applications**, and **3.75 Viral applications**. Regression: `conditions multishot Magnetic/Viral outcomes on each retained defense-pool history` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+### Cross-class optimizer audit
+
+The target is Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. Every status is immune except Magnetic and Viral. Each full-catalog search uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. The optimizer selected both Magnetic and Viral in all three builds.
+
+| Profile | Optimizer build | Expected TTK | Exact legal one-mod neighbors | Improving neighbors |
+| --- | --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | Rime Rounds, Malignant Force, Magnetic Capacity, Galvanized Chamber | 1.252610s | 218 | 0 |
+| Laetum / Normal Attack | Frostbite, Pistol Pestilence, Magnetic Might, Galvanized Diffusion, Galvanized Shot | 0.743456s | 385 | 0 |
+| Gram Prime / Normal Attack | Vicious Frost, Primed Fever Strike, Magnetic Rush, Primed Smite Corpus | 2.587907s | 323 | 0 |
+
+Seeded samples then checked 64 legal two-mod replacements per profile, using seeds `20261231`–`20261233`. None improved the optimizer baseline; all sampled builds were capacity legal.
+
+| Profile | Baseline Expected TTK | Legal pairs | Best sampled TTK | Improvements | Raw proposals examined / universe |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime | 1.252610s | 64 | 1.891962s | 0 | 237 / 47,908 |
+| Laetum | 0.743456s | 64 | 0.946116s | 0 | 105 / 52,948 |
+| Gram Prime | 2.587907s | 64 | 3.510864s | 0 | 118 / 46,284 |
+
+The pair samples cover **460 / 147,140 raw proposals (0.313%)** in aggregate, so they are bounded miss checks rather than an exhaustive pair search. Optimizer calls took about **26.6s / 32.8s / 28.4s** in local desktop Node; these are not browser Worker timings. The exact synthetic oracle and local optimizer audits do not establish native Underframe parity or superiority, global optimality, or live-game accuracy.
+
+Validation: `targetDamage.test.ts` passes **232/232**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubCorpusMagneticViralBratonPrimeExpectedTtkFullPool20261212.json`
+- `scripts/fixtures/tennohubCorpusMagneticViralLaetumExpectedTtkFullPool20261212.json`
+- `scripts/fixtures/tennohubCorpusMagneticViralGramPrimeExpectedTtkFullPool20261212.json`
+- `scripts/fixtures/tennohubCorpusMagneticViralBratonPrimeExpectedTtkPairSample20261212.json`
+- `scripts/fixtures/tennohubCorpusMagneticViralLaetumExpectedTtkPairSample20261212.json`
+- `scripts/fixtures/tennohubCorpusMagneticViralGramPrimeExpectedTtkPairSample20261212.json`
+
+Reproduce the Braton Prime exact scan and seeded pair sample:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --slots=8 --forma=3 --immune='impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau'
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=64 --swap-size=2 --seed=20261231 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --immune='impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau' --output=scripts/fixtures/tennohubCorpusMagneticViralBratonPrimeExpectedTtkPairSample20261212.json
+```
+
 ## D120-REALISTIC-MIXED-CORPUS-THREE-CLASS-OPTIMIZER-HOLDOUT-20261212
 
 This cross-class audit uses Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic** and the deterministic strict **[0,5s)** objective. Each profile uses eight standard slots, Catalyst, MR30, up to three Forma, and no Exilus or Arcane search. The high Health target survives the full five-second window.

@@ -1,0 +1,127 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261232,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    },
+    {
+      "name": "Hornet Strike",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 0.7434562383643404,
+  "optimizerDps": 168133.6352426193,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 32777.1,
+  "rawProposalUniverse": 52948,
+  "rawProposalsExamined": 105,
+  "rawProposalCoveragePercent": 0.198,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 60.952,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 0.9461157781050591,
+  "bestSampledDps": 132119.13688867723,
+  "bestSampledRemovedMods": [
+    "Frostbite",
+    "Hornet Strike"
+  ],
+  "bestSampledAddedMods": [
+    "Carnis Stinger",
+    "Deep Freeze"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Deep Freeze",
+        "rank": 5
+      },
+      {
+        "name": "Anemic Agility",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Carnis Stinger",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

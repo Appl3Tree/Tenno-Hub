@@ -5503,6 +5503,44 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(28.125, 10);
     });
 
+    it("conditions multishot Magnetic/Viral outcomes on each retained defense-pool history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 100_000,
+            shields: 62.5,
+            overguard: 0,
+            maxShields: 62.5,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { magnetic: 1, viral: 1 },
+            statusRollsPerAttack: 2,
+            statusImmuneTypes: ["electricity"],
+            attackIntervalSeconds: 1,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+        });
+
+        // The all-normal hit branch (1/4) leaves 12.5 Shields, so its two
+        // weighted rolls split evenly between Magnetic and Viral. The other
+        // 3/4 of the direct-hit histories break Shields before proc selection,
+        // making both rolls Viral. On attack two, those 3/4 histories begin
+        // with two Viral stacks and no Shields, so they deal 75 × 2.25 Health
+        // damage before weighting. The exact two-attack totals are 1/4
+        // Magnetic, 15/4 Viral, 62.5 Shield damage, and 126.5625 Health damage.
+        // Weighting statuses from mean Shields would instead predict one of
+        // each status on attack one and miss this damage branch entirely.
+        expect(result.directDamageByPool.shields).toBeCloseTo(62.5, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(126.5625, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(0, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.25, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(3.75, 10);
+    });
+
     it("weights multi-projectile status sequences per retained pool history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },

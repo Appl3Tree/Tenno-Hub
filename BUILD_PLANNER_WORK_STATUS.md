@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (multishot Magnetic/Viral pool-conditioned histories)
+
+- **Shared encounter math:** Exact Viral stack histories now remain enabled for supported integer multishot when Magnetic is also eligible. Proc outcomes are conditioned on each retained post-hit Shield/Overguard state, so Magnetic is excluded only on the histories where those pools are already gone. Fractional projectiles and unsupported state shapes retain the prior fallback.
+- **Exact two-attack oracle:** Two 25-Impact projectiles per attack, 50% Critical Chance / 2× Critical Damage, 62.5 Shields, and two equally weighted Magnetic/Viral status rolls produce **0.25 Magnetic / 3.75 Viral applications**, **62.5 direct Shield damage**, and **126.5625 direct Health damage** over two attacks. The old mean-pool path predicted one application of each status after the first volley and lost the history-specific Viral damage on attack two.
+- **Cross-class optimizer audit:** On Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor, with every status immune except Magnetic and Viral, Braton Prime, Laetum, and Gram Prime all selected builds with both Magnetic and Viral. Exact one-mod neighborhoods contained **218 / 385 / 323** legal moves and no improvement. Seeded 64-pair samples per profile also found no improvement (**192 total**), with every accepted build capacity legal.
+- **Evidence limits:** This is a bounded shared-model audit, not exhaustive search, global optimality, or native Underframe superiority. Proc selection is applied after the attack's direct-hit sequence using the retained post-hit pool class; changes in Magnetic eligibility between projectiles within one trigger remain outside this path. Desktop optimizer timings are not browser Worker timings.
+- **Validation:** `targetDamage.test.ts` passes **232/232**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Report/fixtures:** D121 and six reproducible fixtures are in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Realistic mixed-Corpus three-class optimizer holdout)
 
 - **Target/objective:** Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic**, deterministic strict **[0,5s)** scoring. Braton Prime, Lex Prime, and Gram Prime; eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.

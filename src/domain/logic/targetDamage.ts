@@ -1323,7 +1323,9 @@ export function simulateExpectedWeaponEncounter(
         exactViralProjectileOutcomes !== null &&
         Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
         !input.autoSpoolShotSequenceRule &&
-        (finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) <= 1e-9 || exactViralProjectileCount === 1) &&
+        (finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) <= 1e-9 ||
+            (exactJointProjectileCountDistributionSupported &&
+                Math.abs(exactViralProjectileCount - Math.round(exactViralProjectileCount)) <= 1e-9)) &&
         !input.attachedAttackDamageSequence &&
         !input.nightwatchNapalm &&
         finiteNonNegative(input.initialHeatStatusPresenceProbability ?? 0) <= 1e-9 &&
