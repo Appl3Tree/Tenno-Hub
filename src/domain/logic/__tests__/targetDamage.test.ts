@@ -5185,6 +5185,49 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(2.4375, 10);
     });
 
+    it("preserves direct damage when mixed Magnetic/DoT histories exceed the transition budget", () => {
+        const input = {
+            damageByType: { impact: 25 },
+            health: 1_000,
+            shields: 37.5,
+            overguard: 0,
+            maxShields: 37.5,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 4,
+            expectedDamageMultiplier: 4,
+            statusProcWeightsByType: { magnetic: 1, slash: 1 },
+            statusRollsPerAttack: 1,
+            attackIntervalSeconds: 0.5,
+            maxAttacks: 3,
+            maxDurationSeconds: 3,
+        } as const;
+        const withoutConfiguredDot = simulateExpectedWeaponEncounter(input);
+        const withConfiguredDot = simulateExpectedWeaponEncounter({
+            ...input,
+            dotDamagePerAttackByType: { slash: 8 },
+            dotDamagePerApplicationByType: { slash: 8 },
+        });
+
+        // The first volley is capped at 37.5 Shields. Two later volleys each
+        // deal 4 × 25 × 1.5 expected direct damage to Health. Tracking Slash
+        // ticks must not drop the third direct hit when its joint state space
+        // forces the per-event pool transition to collapse.
+        expect(withConfiguredDot.attacks).toBe(3);
+        expect(withoutConfiguredDot.directDamageByPool.shields).toBeCloseTo(37.5, 10);
+        expect(withConfiguredDot.directDamageByPool.shields).toBeCloseTo(37.5, 10);
+        expect(withoutConfiguredDot.directDamageByPool.health).toBeCloseTo(300, 10);
+        expect(withConfiguredDot.directDamageByPool.health).toBeCloseTo(300, 10);
+        expect(withConfiguredDot.directDamageByPool.health).toBeCloseTo(
+            withoutConfiguredDot.directDamageByPool.health,
+            10,
+        );
+        expect(withConfiguredDot.statusApplicationsByType.slash).toBeCloseTo(3, 10);
+        expect(withConfiguredDot.statusDamageByPool.health).toBeCloseTo(28 / 3, 10);
+    });
+
     it("keeps Magnetic break procs attached to the hit-history branch that breaks Shields", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

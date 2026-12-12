@@ -2,14 +2,22 @@
 
 Last updated: 2026-12-12
 
-## D104-SHARED-MAGNETIC-DOT-MULTISHOT-20261212 — widening rejected pending exact direct-hit oracle
+## CURRENT CHECKPOINT — 2026-12-12 (bounded integer-multishot Magnetic/DoT histories)
+
+- **Shared encounter math:** Integer-projectile Magnetic histories can now retain one explicit per-application non-Heat/Gas DoT alongside per-projectile critical seeds. When a direct-hit outcome expansion exceeds the 1,024-transition event budget, the scorer now collapses pool states before using its mean-field fallback. Previously, disabling the detailed status history could return early while leaving the exact pool distribution marked active; the following hit then recorded zero direct damage.
+- **Exact oracle:** Four 25-Impact projectiles, 50% Critical Chance / 2× Critical Damage, 37.5 Shields, 1,000 Health, and three attacks produce **37.5 direct Shield / 300 direct Health damage** both with and without configured Slash ticks. The Slash-Dot case separately records **3 Slash applications** and **28/3 Health damage** from ticks. The direct-health expectation is two post-Shield volleys × 4 projectiles × 25 damage × 1.5 expected critical multiplier.
+- **Bounds:** The mixed Magnetic/DoT joint path requires one explicit per-application non-Heat/Gas DoT type, integer projectile count up to 12, no eligible Viral, no configured seed/accumulator or stack cap, and the existing external/forced/override/unique-status guards. Fractional projectiles and unsupported mixtures retain fallback scoring.
+- **Validation:** `targetDamage.test.ts` passes **214/214**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Optimizer boundary:** This exact simulator regression does not include a new cross-class optimizer holdout or Underframe comparison. It closes a bounded direct-hit fallback defect only.
+
+## D104-SHARED-MAGNETIC-DOT-MULTISHOT-20261212 — widening experiment exposed the transition fallback defect
 
 - **Experiment:** Removing the single-projectile guard made 234 of 1,080 synthetic integer-multishot Magnetic/Slash-DoT comparisons differ from the D103 fallback by more than `1e-8`. This was a comparison sweep, not an optimizer audit.
-- **Concrete mismatch:** Four Impact projectiles at 25 damage each, 50% Critical Chance / 2× Critical Damage, 37.5 Shields, 1,000 Health, three attacks, and equal Magnetic/Slash status weights with 8 Slash damage per application produced **300 direct Health damage** under the D103 fallback and **150** under the widened path. Both produced 37.5 direct Shield damage and about 9.333 Slash damage to Health. The extra exact DoT path should not change direct Health damage after Shields are gone; the discrepancy is not understood.
-- **Decision:** The code widening was reverted. The verified single-projectile Magnetic/DoT boundary remains in place. The widened branch has no optimizer-quality or Underframe evidence and must stay blocked until an exact direct-hit/pool-transition oracle explains this change.
-- **Validation:** The widened candidate had passed `targetDamage.test.ts` (213/213), TypeScript, focused ESLint, diff check, and the 999-module production build, but those gates do not resolve the comparison mismatch. Keep the D103 validation record as the validation for current source.
+- **Concrete mismatch:** Four Impact projectiles at 25 damage each, 50% Critical Chance / 2× Critical Damage, 37.5 Shields, 1,000 Health, three attacks, and equal Magnetic/Slash status weights with 8 Slash damage per application initially produced **300 direct Health damage** under the D103 fallback and **150** under the widened path.
+- **Resolution:** The mismatch came from a per-event transition overflow. The fallback disabled detailed status histories but returned while retaining pool histories; direct damage was then silently skipped. D105 forces a pool collapse at that boundary and adds a regression for direct-damage invariance.
+- **Validation:** The initial widened candidate passed `targetDamage.test.ts` (213/213), TypeScript, focused ESLint, diff check, and the 999-module production build, but those gates did not detect the mismatch. D105's regression and current validation are recorded above.
 
-## CURRENT CHECKPOINT — 2026-12-12 (single-projectile Magnetic/DoT crit-seed histories)
+## D103 BASELINE CHECKPOINT — 2026-12-12 (single-projectile Magnetic/DoT crit-seed histories)
 
 - **Shared encounter math:** Pool-conditioned ordinary-proc vectors now preserve every eligible non-Magnetic status when Magnetic is unavailable, while recording Magnetic as zero for that branch. This keeps Slash counts and their direct-hit critical seeds attached to the same pool histories instead of replacing the entire vector with a synthetic Magnetic-only outcome.
 - **Exact oracle:** Two 74-Impact attacks against 1,000 Health / 150 Shields apply one equally weighted Magnetic-or-Slash roll per attack, with 12 Slash damage per application. Direct damage deals **149 Shields**. In the Slash-first branch, the second hit leaves two Shields; a later Slash tick removes them and triggers a second Magnetic-break event on the branch that also proc'd Magnetic. Expected status damage is **1 Shield / 2.4375 Health**, with **0.75 Magnetic / 1.25 Slash / 0.75 Electricity applications**.
@@ -17,7 +25,7 @@ Last updated: 2026-12-12
 - **Validation:** `targetDamage.test.ts` passes **213/213**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
 - **Optimizer boundary:** Multishot is still outside this path, so this is not evidence of optimizer quality for the builds Auto Optimize usually selects. No Underframe comparison is claimed.
 
-## CURRENT CHECKPOINT — 2026-12-12 (bounded single-projectile Magnetic/DoT histories)
+## D102 BASELINE CHECKPOINT — 2026-12-12 (bounded single-projectile Magnetic/DoT histories)
 
 - **Shared encounter math:** A bounded single-projectile path now keeps Magnetic and one explicit per-application non-Heat/Gas DoT status in the same mutually exclusive ordinary-proc history. The Magnetic stack remains attached to the Shield branch it changes, and the DoT ticks stay attached to the branches that applied them.
 - **Exact oracle:** Two 74-Impact attacks against 1,000 Health / 150 Shields use one equally weighted Magnetic-or-Slash roll per attack, with 12 Slash damage per application. The first roll's Magnetic half doubles the second hit against Shields and breaks them; the Slash half leaves two Shields. The Slash tick can then break that remainder on the branch that gained Magnetic, creating a second timed Electricity stream. Expected direct Shield damage is **149**, followed by **1 Shield damage / 2.4375 Health damage** from status ticks. The oracle checks **0.75 Magnetic / 1.25 Slash / 0.75 Electricity applications**.

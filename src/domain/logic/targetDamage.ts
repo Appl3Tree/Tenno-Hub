@@ -1265,8 +1265,7 @@ export function simulateExpectedWeaponEncounter(
         input.dotSeedDamagePerApplicationByType,
         input.dotAccumulatorDamagePerApplicationByType,
     ].some((values) => finiteNonNegative(values?.[type] ?? 0) > 1e-9));
-    const exactMagneticSingleConfiguredDotHistorySupported = configuredDotTypes.length === 1 &&
-        Math.abs(exactViralProjectileCount - 1) <= 1e-9 &&
+    const exactMagneticConfiguredDotHistorySupported = configuredDotTypes.length === 1 &&
         configuredDotTypes.every((type) =>
             !statusImmuneTypes.has(type) &&
             type !== "heat" && type !== "gas" &&
@@ -1280,10 +1279,10 @@ export function simulateExpectedWeaponEncounter(
             input.dotAccumulatorDamagePerApplicationByType?.[type] === undefined &&
             input.statusStackCaps?.[type] === undefined,
         );
-    // Single-projectile Magnetic ordinary-proc stacks can share the joint
+    // Integer-projectile Magnetic ordinary-proc stacks can share the joint
     // branch with one explicitly per-application non-Heat/Gas DoT when that is
     // the only companion status. Viral, seed, accumulator, capped,
-    // multi-projectile, and multi-type DoT inputs retain their prior fallback.
+    // fractional-projectile and multi-type DoT inputs retain their prior fallback.
     const exactMagneticBreakStackHistoryBaseEligible =
         input.statusProcWeightsByType !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) > 0 &&
@@ -1301,7 +1300,7 @@ export function simulateExpectedWeaponEncounter(
         Math.abs(finiteNonNegative(input.expectedDamageMultiplier ?? input.expectedProjectiles ?? 1) -
             finiteNonNegative(input.expectedProjectiles ?? 1)) <= 1e-9 &&
         externalStatusTypes.length === 0 &&
-        (!hasConfiguredDotDamage || exactMagneticSingleConfiguredDotHistorySupported) &&
+        (!hasConfiguredDotDamage || exactMagneticConfiguredDotHistorySupported) &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
         !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
         finiteNonNegative(input.intrinsicDamagePerStatusBonus ?? 0) <= 1e-9 &&
@@ -1336,7 +1335,7 @@ export function simulateExpectedWeaponEncounter(
             type === "magnetic" || statusImmuneTypes.has(type) ||
                 finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9 ||
                 (type === "viral" && exactViralStackHistoryEnabled) ||
-                (exactMagneticSingleConfiguredDotHistorySupported && configuredDotTypes.includes(type)),
+                (exactMagneticConfiguredDotHistorySupported && configuredDotTypes.includes(type)),
         );
     // Viral, armor, Cold, and Puncture histories share one bounded branch so
     // status rolls remain correlated with later direct-hit outcomes.
@@ -1591,10 +1590,13 @@ export function simulateExpectedWeaponEncounter(
             return meanFieldState;
         }));
     };
-    const collapseEncounterPoolStates = (newlyActiveDotStatusSlots: readonly number[] = []) => {
+    const collapseEncounterPoolStates = (
+        newlyActiveDotStatusSlots: readonly number[] = [],
+        forcePoolCollapse = false,
+    ) => {
         if (exactJointStatusHistoryEnabled) {
             disableExactJointStatusHistory();
-            if (encounterPoolStates.length <= maxEncounterPoolStates) {
+            if (!forcePoolCollapse && encounterPoolStates.length <= maxEncounterPoolStates) {
                 updateConditionalRemainingPools();
                 return;
             }
@@ -3372,13 +3374,13 @@ export function simulateExpectedWeaponEncounter(
                 finishEncounterPoolTransition();
                 transitionApplied = true;
             } else {
-                collapseEncounterPoolStates();
+                collapseEncounterPoolStates([], true);
             }
         } else if (!transitionApplied && poolStateDistributionExact && encounterPoolStates.length > 0) {
             // Preserve the bounded-state contract: if this event's full damage
             // distribution is unsupported, collapse before applying it instead
             // of carrying a mean hit as though it were exact.
-            collapseEncounterPoolStates();
+            collapseEncounterPoolStates([], true);
         }
 
         if (!transitionApplied && !poolStateDistributionExact && encounterPoolStates.length > 0) {
