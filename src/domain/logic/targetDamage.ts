@@ -5362,7 +5362,7 @@ export function simulateExpectedWeaponEncounter(
                     finiteNonNegative(attackInput.singleProjectileDamageBonus ?? input.singleProjectileDamageBonus ?? 0) <= 1e-9 &&
                     !attackInput.autoSpoolShotSequenceRule &&
                     !input.autoSpoolShotSequenceRule &&
-                    finiteNonNegative(input.statusRollsPerAttack ?? 0) / attackExpectedProjectiles <= 1 + 1e-9 &&
+                    finiteNonNegative(input.statusRollsPerAttack ?? 0) / attackExpectedProjectiles <= 6 + 1e-9 &&
                     input.statusProcWeightsByType !== undefined &&
                     finiteNonNegative(statusWeightsForDotCritHistory.tau ?? 0) <= 0 &&
                     expectedTauStackCount() <= 1e-9 &&
@@ -7170,9 +7170,9 @@ function weightedTauSequencedProjectileStatusDistribution(
 
 /**
  * Bounded joint status outcomes retaining which projectile applied each proc.
- * It supports only one fractional-or-whole status roll per projectile and
- * rejects distributions that exceed the count/state cap. Unsupported attacks
- * keep the aggregate status-count path.
+ * It retains each projectile's full status-count vector, including up to six
+ * ordinary rolls and a fractional final roll per projectile. Unsupported or
+ * over-budget attacks keep the aggregate status-count path.
  */
 function weightedProjectileStatusProcCountVectorDistribution(
     projectileCountRaw: number,
@@ -7189,41 +7189,45 @@ function weightedProjectileStatusProcCountVectorDistribution(
         !Number.isInteger(projectileCount) || projectileCount <= 0 || projectileCount > 12
     ) return null;
 
-    const statusRollChancePerProjectile = finiteNonNegative(statusRollsPerAttackRaw) / projectileCount;
-    if (statusRollChancePerProjectile < 0 || statusRollChancePerProjectile > 1 + 1e-9) return null;
+    const statusRollsPerProjectile = finiteNonNegative(statusRollsPerAttackRaw) / projectileCount;
+    if (statusRollsPerProjectile <= 0 || statusRollsPerProjectile > 6 + 1e-9) return null;
     const typeProbabilities = uniqueTypes.map((type) => clampProbability(typeProbabilitiesByType[type] ?? 0));
     const selectedProbability = typeProbabilities.reduce((sum, probability) => sum + probability, 0);
     if (selectedProbability > 1 + 1e-9) return null;
 
-    const selectedEvents: Array<{ counts: Partial<Record<StatusDamageType, number>>; probability: number }> = [
-        { counts: {}, probability: Math.max(0, 1 - statusRollChancePerProjectile * selectedProbability) },
-        ...uniqueTypes.map((type, index) => ({
-            counts: { [type]: 1 } as Partial<Record<StatusDamageType, number>>,
-            probability: statusRollChancePerProjectile * (typeProbabilities[index] ?? 0),
-        })),
-    ];
+    const perProjectileOutcomes = weightedStatusProcCountVectorDistribution(
+        1,
+        statusRollsPerProjectile,
+        Object.fromEntries(uniqueTypes.map((type, index) => [type, typeProbabilities[index]])) as
+            Partial<Record<StatusDamageType, number>>,
+        uniqueTypes,
+        maximumCount,
+        maximumOutcomes,
+    );
+    if (!perProjectileOutcomes) return null;
+
     let outcomes: StatusProcCountVectorOutcome[] = [{ counts: {}, countsByProjectile: [], probability: 1 }];
     for (let projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++) {
         const next = new Map<string, StatusProcCountVectorOutcome>();
         for (const outcome of outcomes) {
-            for (const selectedEvent of selectedEvents) {
-                if (selectedEvent.probability <= 0) continue;
+            for (const projectileOutcome of perProjectileOutcomes) {
+                if (projectileOutcome.probability <= 0) continue;
                 const counts = { ...outcome.counts };
                 let exceededCountCap = false;
                 for (const type of uniqueTypes) {
-                    counts[type] = (counts[type] ?? 0) + (selectedEvent.counts[type] ?? 0);
+                    counts[type] = (counts[type] ?? 0) + (projectileOutcome.counts[type] ?? 0);
                     if (counts[type]! > maximumCount) exceededCountCap = true;
                 }
                 if (exceededCountCap) return null;
                 const countsByProjectile = [
                     ...(outcome.countsByProjectile ?? []),
-                    selectedEvent.counts,
+                    projectileOutcome.counts,
                 ];
                 const patternKey = countsByProjectile.map((row) => uniqueTypes
                     .map((type) => row[type] ?? 0)
                     .join(","))
                     .join(";");
-                const probability = outcome.probability * selectedEvent.probability;
+                const probability = outcome.probability * projectileOutcome.probability;
                 const existing = next.get(patternKey);
                 if (existing) existing.probability += probability;
                 else next.set(patternKey, { counts, countsByProjectile, probability });

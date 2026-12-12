@@ -399,6 +399,69 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("retains projectile crit seeds when each pellet has multiple mixed status rolls", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 25,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack: 4,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // Two independent Slash/Radiation rolls happen on each pellet. With
+        // one normal and one critical hit, preserve how many Slash procs came
+        // from each seed before capping their combined first tick at 5 Health.
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(2, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(2, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(3.125, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it("retains projectile crit seeds across fractional multi-roll status histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 25,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack: 3,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // Each pellet gets one full roll plus a half-probability extra roll.
+        // Keeping the roll and critical-seed histories together gives 3.0
+        // expected tick damage for double-normal hits and 3.6875 before the
+        // 5-Health cap for one-normal/one-critical hits.
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(1.5, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(1.5, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.59375, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("reuses DoT history slots after an event's final tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

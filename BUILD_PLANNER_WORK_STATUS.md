@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (multi-roll projectile DoT crit-seed histories)
+
+- **Shared encounter math:** Periodic-proc histories now retain each projectile's full bounded status-count vector, not just whether that projectile applied a proc. This keeps the number of Slash applications associated with that pellet's own critical seed when multiple ordinary rolls are made per pellet, including a fractional final roll.
+- **Exact oracles:** With two projectiles, two Slash/Radiation rolls per pellet, and a 5-Health cap on the first Slash tick, the exact expected status damage is **3.125** (the former path scored 4.203125). With 1.5 rolls per pellet, the exact capped tick damage is **2.59375**. Both cases retain expected Slash/Radiation applications and correctly leave the target alive; the focused regressions and full `targetDamage.test.ts` pass **206/206**.
+- **Bounds:** This extends only the bounded source-correlated DoT path: at most 12 integer projectiles, at most six ordinary status rolls per projectile, up to three tracked proc types, per-type count cap four, at most 512 source-count outcomes, and the existing DoT cohort/transition, explicit per-application damage, stable status/pool, and no forced/override-application guards. Unsupported or over-budget histories keep the prior aggregate fallback. Weapon-specific mechanics remain paused.
+- **Validation:** Test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass with the existing large-chunk warning. No fresh optimizer candidate was found that exercised more than one DoT roll per pellet, so this patch is supported by exact simulator oracles rather than a new optimizer-quality claim. The full repository suite remains incomplete as recorded below.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (multi-roll Corrosive same-volley history)
 
 - **Shared encounter math:** The bounded same-volley projectile transition now retains the exact number of Corrosive procs from each pellet, in addition to the distinct status-type mask. Multiple rolls from one pellet apply after that pellet and reduce armor for later pellets. Integer, mixed-type, and fractional-roll outcomes are carried through the bounded history.
