@@ -1,0 +1,298 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Kuva Ogris",
+    "category": "Primary",
+    "attack": "Rocket Explosion",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Stormbringer",
+        "rank": 5
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Vigilante Armaments",
+        "rank": 5
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Semi-Rifle Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "",
+      "naramon",
+      "",
+      "",
+      "madurai",
+      "",
+      "",
+      "madurai"
+    ],
+    "capacity": {
+      "used": 62,
+      "limit": 80,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 266381.7673871528,
+      "damageInWindow": 1331908.8369357642,
+      "windowSeconds": 5,
+      "timeToKillSeconds": 7.766666566666665,
+      "encounter": {
+        "attacks": 5,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": 7.766666566666665,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 461087.9080462794,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 38912.09195372087,
+          "shields": 500000,
+          "health": 1999999.9999999993
+        },
+        "statusApplicationsByType": {
+          "puncture": 1.175,
+          "slash": 0.9138888888888891,
+          "blast": 2.088888888888889,
+          "magnetic": 8.747222222222224,
+          "electricity": 15.745
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 2999999.9999999995,
+        "damagePerAttack": 599999.9999999999,
+        "damagePerSecond": 599999.9999999999
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 1331908.8369357642,
+        "damagePerSecond": 266381.7673871528,
+        "directDamageByPool": {
+          "overguard": 461087.9080462794,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 38912.09195372087,
+          "shields": 500000,
+          "health": 331908.8369357639
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 69468.8,
+        "score": {
+          "damagePerSecond": 266381.7673871528,
+          "damageInWindow": 1331908.8369357642,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 2365,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 2365
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 426,
+  "exactScoresComputed": 426,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 263726.4966916665,
+    "damageInWindow": 1318632.4834583325,
+    "timeToKillSeconds": 7.766666566666665,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Split Chamber",
+      "incoming": "Galvanized Chamber"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 263726.4966916665,
+      "damageInWindow": 1318632.4834583325,
+      "timeToKillSeconds": 7.766666566666665,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Split Chamber",
+        "incoming": "Galvanized Chamber"
+      }
+    },
+    {
+      "damagePerSecond": 257961.7430387525,
+      "damageInWindow": 1289808.7151937624,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vigilante Armaments",
+        "incoming": "Primed Cryo Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 256794.76438383936,
+      "damageInWindow": 1283973.8219191968,
+      "timeToKillSeconds": 8.766666566666668,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vigilante Armaments",
+        "incoming": "Nightwatch Napalm"
+      }
+    },
+    {
+      "damagePerSecond": 252066.6659332954,
+      "damageInWindow": 1260333.329666477,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Primed Magazine Warp"
+      }
+    },
+    {
+      "damagePerSecond": 252066.6659332954,
+      "damageInWindow": 1260333.329666477,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Tainted Mag"
+      }
+    },
+    {
+      "damagePerSecond": 250792.5066050685,
+      "damageInWindow": 1253962.5330253425,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vigilante Armaments",
+        "incoming": "Radiated Reload"
+      }
+    },
+    {
+      "damagePerSecond": 242484.33112777784,
+      "damageInWindow": 1212421.6556388892,
+      "timeToKillSeconds": 9.766666566666665,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Stormbringer",
+        "incoming": "Cryo Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 236893.52442944533,
+      "damageInWindow": 1184467.6221472267,
+      "timeToKillSeconds": 10.766666566666686,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Stormbringer",
+        "incoming": "Nightwatch Napalm"
+      }
+    },
+    {
+      "damagePerSecond": 235554.97239397225,
+      "damageInWindow": 1177774.8619698612,
+      "timeToKillSeconds": 12.00000000000001,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "High Voltage",
+        "incoming": "Nightwatch Napalm"
+      }
+    },
+    {
+      "damagePerSecond": 234078.04982999992,
+      "damageInWindow": 1170390.2491499996,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Stormbringer",
+        "incoming": "Serration"
+      }
+    }
+  ]
+}

@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (mixed-pool fixed-window Ogris refresh)
+
+- **Optimizer result:** re-running Kuva Ogris / Rocket Explosion against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic now returns a legal build at **266,381.77 strict-window DPS**. The exact independent rescore reproduces **1,331,908.84 damage in [0, 5s)**. The build uses High Voltage R3, Stormbringer R5, Rime Rounds R3, Vigilante Armaments R5, Primed Bane Of Corpus R10, Semi-Rifle Cannonade R5, Rifle Elementalist R5, and Split Chamber R5.
+- **Neighborhood check:** the exact full-pool audit found no improving legal one-mod move across **426** neighbors. The best neighbor was **263,726.50 DPS** (Split Chamber → Galvanized Chamber). This is a bounded local optimum under the current deterministic model, not a global-optimality or Underframe-superiority claim.
+- **Regression refresh:** the prior test expected Hammer Shot and **261,756.27 DPS**. The current build scores **1.77%** higher, so the old mod assertion was stale; the regression now checks the refreshed exact score and confirms it exceeds the prior score.
+- **Latency:** one desktop Node run took **69.47s** and evaluated **2,365** candidates. This confirms optimizer responsiveness remains a material open issue; it is not a browser Worker benchmark.
+- **Aggregate suite:** an exploratory serial verbose run was interrupted after **967 passing tests** and eight failure markers. They included the known unrelated `worldStateCache` late-response case, obsolete specialized expectation assertions, and optimizer cases exceeding their configured 30-second timeouts. The aggregate remains incomplete; focused post-refresh validation is recorded separately.
+- **Fixture:** `scripts/fixtures/tennohubD145KuvaOgrisCorpusMixedPoolsFixedWindowNeighborhood20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (local IAB optimizer responsiveness)
 
 - **Rendered check:** the local port-80 Build Planner loaded in the Codex in-app browser. Braton Prime / Normal Attack / Expected TTK / Optimize was run from an empty build, then rerun from the resulting build. The first run completed in roughly 4–5 seconds and selected Infected Clip R5, Rime Rounds R3, and Galvanized Aptitude R10 (30/30 capacity). The repeat completed in roughly 23–24 seconds and returned the same three mods.

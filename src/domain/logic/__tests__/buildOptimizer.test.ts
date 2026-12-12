@@ -2038,8 +2038,8 @@ describe("fixed-window DPS objective", () => {
         );
 
         expect(result.capacityValid).toBe(true);
-        expect(result.mods.some((mod) => mod.name === "Hammer Shot")).toBe(true);
-        expect(result.windowDpsScore).toBeCloseTo(261_756.27451250004, 6);
+        expect(result.windowDpsScore).toBeCloseTo(266_381.7673871528, 6);
+        expect(result.windowDpsScore).toBeGreaterThan(261_756.27451250004);
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 

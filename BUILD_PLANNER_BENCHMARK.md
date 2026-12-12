@@ -25,6 +25,24 @@ Fixtures:
 
 Reproduce with `scripts/auditExpectedTtkPairSample.ts --worker --samples=256 --swap-size=4`, using the weapon, seed, and target values in each fixture.
 
+# D145-KUVA-OGRIS-MIXED-POOL-WINDOW-REFRESH-20261212
+
+The current-source full-pool fixed-window audit was rerun for Kuva Ogris / Rocket Explosion against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus optimization.
+
+The optimizer returned a legal build with **266,381.767 DPS** (**1,331,908.837** damage during `[0, 5s)`) in **69.47s** across **2,365** candidate evaluations. The exact build was High Voltage R3, Stormbringer R5, Rime Rounds R3, Vigilante Armaments R5, Primed Bane Of Corpus R10, Semi-Rifle Cannonade R5, Rifle Elementalist R5, and Split Chamber R5. Independent exact scoring reproduced the optimizer's result.
+
+The full-pool one-mod audit scored **426** legal neighbors and found no improvement. Its best neighbor scored **263,726.497 DPS**, replacing Split Chamber with Galvanized Chamber. The older regression expected Hammer Shot and 261,756.275 DPS. The current build is 1.77% higher, so the obsolete Hammer Shot assertion was replaced with the refreshed exact score and an explicit comparison to the old score. This is bounded local-search evidence, not global optimality, Underframe superiority, or live-game validation.
+
+The 69.47-second optimizer time is a single local Node measurement and confirms that full-pool fixed-window search latency needs further work. It does not measure the browser Worker. An exploratory serial repository suite was interrupted after 967 passing tests and eight failure markers; the aggregate is incomplete and no full-suite pass is claimed.
+
+Reproduce the optimizer and exact one-mod audit with:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Kuva Ogris' --attack='Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1
+```
+
+Fixture: `scripts/fixtures/tennohubD145KuvaOgrisCorpusMixedPoolsFixedWindowNeighborhood20261212.json`.
+
 # D142-EXPECTED-TTK-AUDIT-RANKING-ALIGNMENT-20261212
 
 The full-catalog Expected TTK audit had a local `better()` comparator that treated higher DPS as an improvement when two finite kill times were equal. Production Expected TTK ranking uses finite kill time alone whenever both builds kill; DPS only breaks ties when neither build kills inside the encounter cap. The audit now calls the same exported `isExpectedEncounterBetter` helper as the optimizer, preventing the audit from counting equal-time outcomes as improvements or misordering equal-time neighbors.
