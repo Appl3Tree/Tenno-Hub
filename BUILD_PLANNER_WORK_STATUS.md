@@ -2,11 +2,16 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (local IAB optimizer responsiveness)
+
+- **Rendered check:** the local port-80 Build Planner loaded in the Codex in-app browser. Braton Prime / Normal Attack / Expected TTK / Optimize was run from an empty build, then rerun from the resulting build. The first run completed in roughly 4–5 seconds and selected Infected Clip R5, Rime Rounds R3, and Galvanized Aptitude R10 (30/30 capacity). The repeat completed in roughly 23–24 seconds and returned the same three mods.
+- **Limits:** This is one end-to-end desktop browser smoke check, not an isolated Worker timer, controlled latency benchmark, mobile result, or optimizer-quality result. The UI showed its baseline evaluation status during the repeat. No build was saved or exported, and no code changed. Full repository validation remains open.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (four-mod Expected TTK package samples)
 
 - **Cross-class audit:** seeded 256-build four-mod replacement samples tested the D141 Expected TTK optimizer results on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with Magnetic and Viral as the only enabled status types. No sampled package improved TTK for Braton Prime (**1.252610s**), Laetum (**0.742841s**), or Gram Prime (**2.539282s**).
 - **Sample bounds:** the three runs exact-scored **768** legal builds and examined **2,920** proposals out of **100,606,870** raw tuples (about **0.0029%**). All generated builds were capacity-legal within three Forma. Best sampled TTKs were **3.522965s / 1.634656s / 5.337507s**. Optimizer desktop Node times were **38.64s / 80.91s / 29.97s**.
-- **Evidence limits:** these seeded samples probe coordinated four-mod changes but cover a very small fraction of possible packages. They are not exhaustive or proof of global optimality, Underframe superiority, or live-game accuracy. No production scoring or search code changed. Browser Worker timing and the full repository suite remain open.
+- **Evidence limits:** these seeded samples probe coordinated four-mod changes but cover a very small fraction of possible packages. They are not exhaustive or proof of global optimality, Underframe superiority, or live-game accuracy. No production scoring or search code changed. A single local IAB smoke check now provides rough end-to-end response observations; isolated Worker timing and the full repository suite remain open.
 - **Fixtures:** the three `tennohubD143*CorpusMagViralFourModSample20261212.json` files under `scripts/fixtures/`.
 
 ## CURRENT CHECKPOINT — 2026-12-12 (Expected TTK full-pool audit ranking)

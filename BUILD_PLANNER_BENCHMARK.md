@@ -1,3 +1,9 @@
+# D144-LOCAL-IAB-OPTIMIZER-RESPONSIVENESS-20261212
+
+The local port-80 Build Planner was opened in the Codex in-app browser. A Braton Prime / Normal Attack / Expected TTK / Optimize run started from an empty build and completed in approximately 4–5 seconds, selecting Infected Clip R5, Rime Rounds R3, and Galvanized Aptitude R10 at 30/30 capacity. A second run from that build completed in approximately 23–24 seconds and returned the same three mods. The UI displayed its baseline-evaluation status while the second run was active.
+
+These are single-run end-to-end desktop-browser observations, not isolated Worker execution time, controlled benchmarks, mobile latency, or build-quality evidence. No build was saved or exported, and no source behavior changed. Full repository validation remains open.
+
 # D143-EXPECTED-TTK-FOUR-MOD-CROSS-CLASS-SAMPLE-20261212
 
 The D141 mixed-defense Expected TTK search was checked against seeded legal four-mod replacement samples for three weapon classes. The target is Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. Status-immunity controls leave only Magnetic and Viral active. Each sample was capacity-legal within three Forma.
