@@ -5121,6 +5121,37 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.5, 10);
     });
 
+    it("keeps mixed Magnetic and Viral roll outcomes exclusive across Shield breaks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 74 },
+            health: 1_000,
+            shields: 150,
+            overguard: 0,
+            maxShields: 150,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 2,
+            statusProcWeightsByType: { magnetic: 1, viral: 1 },
+            statusRollsPerAttack: 1,
+        });
+
+        // Each attack's guaranteed roll selects Magnetic or Viral with equal
+        // probability. On attack two, only histories that selected Magnetic
+        // on attack one have enough Shield damage to break the remaining 76;
+        // averaging the Magnetic stack into every history incorrectly makes
+        // every branch break Shields.
+        expect(result.directDamageByPool.shields).toBeCloseTo(149, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(1, 10);
+        // The half of histories that break Shields also apply Viral after the
+        // break, amplifying the two in-window Electricity ticks to 1.5 total.
+        expect(result.statusDamageByPool.health).toBeCloseTo(1.5, 10);
+        expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.5, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.75, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(1.25, 10);
+    });
+
     it("keeps Magnetic break procs attached to the hit-history branch that breaks Shields", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

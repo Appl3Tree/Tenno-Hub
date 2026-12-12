@@ -1,0 +1,885 @@
+{
+  "weapon": "Gammacor",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 10000,
+    "shields": 1000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "slash",
+    "cold",
+    "electricity",
+    "toxin",
+    "heat",
+    "corrosive",
+    "radiation",
+    "gas",
+    "blast",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 4,
+  "formaLimit": 1,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Pathogen Rounds",
+      "rank": 5
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 0.9375000000000001,
+    "damagePerSecond": 11733.333333333334
+  },
+  "optimizerFormaUsed": 0,
+  "optimizerElapsedMs": 25123.2,
+  "exactLegalOneModNeighbors": 230,
+  "exactScoresComputed": 230,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Pathogen Rounds",
+      "rank": 5
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 0.9375000000000001,
+    "damagePerSecond": 11733.333333333334
+  },
+  "bestNeighborFormaUsed": 0,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9375000000000001,
+        "damagePerSecond": 11733.333333333336
+      },
+      "arcane": null,
+      "proxyScore": 13617.914856910727,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Pistol Pestilence"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9895833333333335,
+        "damagePerSecond": 11115.78947368421
+      },
+      "arcane": null,
+      "proxyScore": 16863.635496381678,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Deep Freeze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9999999999125079,
+        "damagePerSecond": 11000.000000962411
+      },
+      "arcane": null,
+      "proxyScore": 17580.59346555222,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Galvanized Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.0416666666553422,
+        "damagePerSecond": 10560.000000114804
+      },
+      "arcane": null,
+      "proxyScore": 14344.258989784661,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.0937500000000002,
+        "damagePerSecond": 10057.142857142857
+      },
+      "arcane": null,
+      "proxyScore": 15671.825725475323,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Ice Storm"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Amalgam Barrel Diffusion",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1666666666666654,
+        "damagePerSecond": 9428.571428571422
+      },
+      "arcane": null,
+      "proxyScore": 14177.897956090499,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Amalgam Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1666666666666665,
+        "damagePerSecond": 9428.571428571438
+      },
+      "arcane": null,
+      "proxyScore": 14853.035953999572,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.2500000000000058,
+        "damagePerSecond": 8799.999999999973
+      },
+      "arcane": null,
+      "proxyScore": 8976.36832095118,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Galvanized Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.2719298245613992,
+        "damagePerSecond": 8648.275862068964
+      },
+      "arcane": null,
+      "proxyScore": 10208.093172404138,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Anemic Agility"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.3565891472868172,
+        "damagePerSecond": 8108.5714285714275
+      },
+      "arcane": null,
+      "proxyScore": 10003.106278719099,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Gunslinger"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9999999999125079,
+        "damagePerSecond": 11000.000000962411
+      },
+      "arcane": null,
+      "proxyScore": 17580.59346555222,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Galvanized Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9895833333333335,
+        "damagePerSecond": 11115.78947368421
+      },
+      "arcane": null,
+      "proxyScore": 16863.635496381678,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Deep Freeze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.0937500000000002,
+        "damagePerSecond": 10057.142857142857
+      },
+      "arcane": null,
+      "proxyScore": 15671.825725475323,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Ice Storm"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1666666666666665,
+        "damagePerSecond": 9428.571428571438
+      },
+      "arcane": null,
+      "proxyScore": 14853.035953999572,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.0416666666553422,
+        "damagePerSecond": 10560.000000114804
+      },
+      "arcane": null,
+      "proxyScore": 14344.258989784661,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Amalgam Barrel Diffusion",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1666666666666654,
+        "damagePerSecond": 9428.571428571422
+      },
+      "arcane": null,
+      "proxyScore": 14177.897956090499,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Amalgam Barrel Diffusion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9375000000000001,
+        "damagePerSecond": 11733.333333333336
+      },
+      "arcane": null,
+      "proxyScore": 13617.914856910727,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Pistol Pestilence"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.5829770827620855,
+        "damagePerSecond": 6948.931933244675
+      },
+      "arcane": null,
+      "proxyScore": 11119.91760286454,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.749857838260218,
+        "damagePerSecond": 6286.224948957349
+      },
+      "arcane": null,
+      "proxyScore": 10561.530076757219,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Convulsion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.749857838260218,
+        "damagePerSecond": 6286.224948957349
+      },
+      "arcane": null,
+      "proxyScore": 10561.530076757219,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.749857838260218,
+        "damagePerSecond": 6286.22494895735
+      },
+      "arcane": null,
+      "proxyScore": 10464.635305410824,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Expel Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.4285714285714242,
+        "damagePerSecond": 7700.000000000001
+      },
+      "arcane": null,
+      "proxyScore": 10433.939284719832,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Accelerated Isotope"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.2719298245613992,
+        "damagePerSecond": 8648.275862068964
+      },
+      "arcane": null,
+      "proxyScore": 10208.093172404138,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Anemic Agility"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.3565891472868172,
+        "damagePerSecond": 8108.5714285714275
+      },
+      "arcane": null,
+      "proxyScore": 10003.106278719099,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Gunslinger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Pathogen Rounds",
+          "rank": 5
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Pressurized Magazine",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.393034825870642,
+        "damagePerSecond": 7896.4285714285725
+      },
+      "arcane": null,
+      "proxyScore": 9826.558536193454,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Pressurized Magazine"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

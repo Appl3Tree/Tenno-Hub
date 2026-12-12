@@ -1,6 +1,15 @@
 # Build Planner Work Status
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
+
+## CURRENT CHECKPOINT — 2026-12-12 (bounded mixed Magnetic/Viral histories)
+
+- **Shared encounter math:** Single-projectile attacks with bounded ordinary status rolls now retain mutually exclusive Magnetic and Viral outcomes together when Magnetic is eligible, Viral's exact stack history is supported, and no DoT or unsupported source is present. The joint status vector no longer appends a duplicate Viral type when it is already included by another tracked history. Other mixed Magnetic timelines remain on the existing fallback.
+- **Exact oracle:** Two 74-Impact attacks against 1,000 Health / 150 Shields each apply one guaranteed roll that selects Magnetic or Viral with equal probability. After hit one, 76 Shields remain. Only the Magnetic half breaks Shields on hit two, giving **149 expected direct Shield damage / 1 expected Shield remaining**. Those histories also apply Viral after the break, so two in-window Magnetic-break Electricity ticks deal **1.5 expected Health damage**. The oracle checks **0.5 Electricity / 0.75 Magnetic / 1.25 Viral applications**.
+- **Cross-class optimizer audits:** Corpus / 10,000 Health / 1,000 Shields / no Overguard or Armor / Realistic, four slots, up to one Forma, with every status immune except Magnetic and Viral. Full-catalog exact one-mod neighborhoods found no improving legal neighbor for Gammacor / Normal Attack (**0.9375s**, 230 moves), Battacor / Normal Attack (**0.781379s**, 216), or Arbucep / 4th Attack (**0.666667s**, 116). The optimizer selected Viral-capable builds in all three profiles. These are bounded same-model checks under an immunity control, not native Underframe comparisons or global-optimality evidence.
+- **Reports:** `scripts/fixtures/tennohubMixedMagneticViralGammacorFullPoolAudit20261211.json`, `tennohubMixedMagneticViralBattacorFullPoolAudit20261211.json`, and `tennohubMixedMagneticViralArbucepFullPoolAudit20261211.json`.
+- **Validation:** `targetDamage.test.ts` passes **212/212**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Bounds:** The new mixed path requires a supported single-projectile Viral history and excludes other eligible proc mixtures, configured DoT, fractional projectiles, external/forced/override/unique statuses, Tau, unsupported attack sequences, and state-budget collapse. Existing fallbacks remain in place for those cases.
 
 ## CURRENT CHECKPOINT — 2026-12-11 (bounded Magnetic stack / Shield-break histories)
 

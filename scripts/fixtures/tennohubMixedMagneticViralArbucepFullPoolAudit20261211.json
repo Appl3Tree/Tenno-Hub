@@ -1,0 +1,885 @@
+{
+  "weapon": "Arbucep",
+  "attack": "4th Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 10000,
+    "shields": 1000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "slash",
+    "cold",
+    "electricity",
+    "toxin",
+    "heat",
+    "corrosive",
+    "radiation",
+    "gas",
+    "blast",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 4,
+  "formaLimit": 1,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 38,
+  "eligibleFullPoolCandidates": 35,
+  "optimizerBuild": [
+    {
+      "name": "Primed Deadly Efficiency",
+      "rank": 10
+    },
+    {
+      "name": "Primed Dual Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Primed Venomous Clip",
+      "rank": 10
+    },
+    {
+      "name": "Primed Polar Magazine",
+      "rank": 10
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 0.6666666666666666,
+    "damagePerSecond": 16500
+  },
+  "optimizerFormaUsed": 0,
+  "optimizerElapsedMs": 3869.9,
+  "exactLegalOneModNeighbors": 116,
+  "exactScoresComputed": 116,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Primed Deadly Efficiency",
+      "rank": 10
+    },
+    {
+      "name": "Primed Dual Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Primed Venomous Clip",
+      "rank": 10
+    },
+    {
+      "name": "Primed Polar Magazine",
+      "rank": 10
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 0.6666666666666666,
+    "damagePerSecond": 16500
+  },
+  "bestNeighborFormaUsed": 0,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Rubedo-Lined Barrel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6666666666666666,
+        "damagePerSecond": 16500
+      },
+      "arcane": null,
+      "proxyScore": 15739.053719608362,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Primed Rubedo-Lined Barrel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Contamination Casing",
+          "rank": 3
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6666666666666666,
+        "damagePerSecond": 16500
+      },
+      "arcane": null,
+      "proxyScore": 13358.516753505439,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Contamination Casing"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Hypothermic Shell",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6666666666666666,
+        "damagePerSecond": 16500
+      },
+      "arcane": null,
+      "proxyScore": 13358.516753505439,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hypothermic Shell"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Magnetized Cycle",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.0256410256410255,
+        "damagePerSecond": 10725.000000000002
+      },
+      "arcane": null,
+      "proxyScore": 7698.07650659915,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Magnetized Cycle"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Automatic Trigger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1079171882454162,
+        "damagePerSecond": 9928.539891524251
+      },
+      "arcane": null,
+      "proxyScore": 11142.154471708815,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Automatic Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Magnetized Cycle",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1704484802466668,
+        "damagePerSecond": 9398.106952714226
+      },
+      "arcane": null,
+      "proxyScore": 11501.32331785269,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Magnetized Cycle"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Automatic Trigger",
+          "rank": 5
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.25,
+        "damagePerSecond": 8800
+      },
+      "arcane": null,
+      "proxyScore": 7515.615942789456,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Automatic Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Dual Rounds",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.2911310993066671,
+        "damagePerSecond": 8519.661563343154
+      },
+      "arcane": null,
+      "proxyScore": 13152.417306464675,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Dual Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Rubedo-Lined Barrel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.322766666666666,
+        "damagePerSecond": 8315.903535518992
+      },
+      "arcane": null,
+      "proxyScore": 12677.533477149354,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Primed Rubedo-Lined Barrel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Containment Breach",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.330289946666666,
+        "damagePerSecond": 8268.874035741546
+      },
+      "arcane": null,
+      "proxyScore": 11770.068335089169,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Containment Breach"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Rubedo-Lined Barrel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6666666666666666,
+        "damagePerSecond": 16500
+      },
+      "arcane": null,
+      "proxyScore": 15739.053719608362,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Primed Rubedo-Lined Barrel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Venomous Clip",
+          "rank": 5
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.3333333333333333,
+        "damagePerSecond": 8250
+      },
+      "arcane": null,
+      "proxyScore": 15365.906813179794,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Venomous Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Polar Magazine",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.3333333333333333,
+        "damagePerSecond": 8250
+      },
+      "arcane": null,
+      "proxyScore": 15365.906813179794,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Polar Magazine"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Contamination Casing",
+          "rank": 3
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6666666666666666,
+        "damagePerSecond": 16500
+      },
+      "arcane": null,
+      "proxyScore": 13358.516753505439,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Contamination Casing"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Hypothermic Shell",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.6666666666666666,
+        "damagePerSecond": 16500
+      },
+      "arcane": null,
+      "proxyScore": 13358.516753505439,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hypothermic Shell"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Dual Rounds",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.2911310993066671,
+        "damagePerSecond": 8519.661563343154
+      },
+      "arcane": null,
+      "proxyScore": 13152.417306464675,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Dual Rounds"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Rubedo-Lined Barrel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.322766666666666,
+        "damagePerSecond": 8315.903535518992
+      },
+      "arcane": null,
+      "proxyScore": 12677.533477149354,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Primed Rubedo-Lined Barrel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Deadly Efficiency",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.3333333333333333,
+        "damagePerSecond": 8250
+      },
+      "arcane": null,
+      "proxyScore": 12064.779854752052,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Deadly Efficiency"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Containment Breach",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.330289946666666,
+        "damagePerSecond": 8268.874035741546
+      },
+      "arcane": null,
+      "proxyScore": 11770.068335089169,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Containment Breach"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Magnetized Cycle",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1704484802466668,
+        "damagePerSecond": 9398.106952714226
+      },
+      "arcane": null,
+      "proxyScore": 11501.32331785269,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Magnetized Cycle"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Automatic Trigger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.1079171882454162,
+        "damagePerSecond": 9928.539891524251
+      },
+      "arcane": null,
+      "proxyScore": 11142.154471708815,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Automatic Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Dual Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Rubedo-Lined Barrel",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.3333333333333333,
+        "damagePerSecond": 8250
+      },
+      "arcane": null,
+      "proxyScore": 10967.981686138231,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Rubedo-Lined Barrel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Rubedo-Lined Barrel",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.3324866666666664,
+        "damagePerSecond": 8255.24207871999
+      },
+      "arcane": null,
+      "proxyScore": 10502.09873846692,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Rubedo-Lined Barrel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Critical Focus",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.535146244186051,
+        "damagePerSecond": 7165.441104819499
+      },
+      "arcane": null,
+      "proxyScore": 9848.358019946041,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Critical Focus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Deadly Efficiency",
+          "rank": 10
+        },
+        {
+          "name": "Primed Venomous Clip",
+          "rank": 10
+        },
+        {
+          "name": "Primed Polar Magazine",
+          "rank": 10
+        },
+        {
+          "name": "Hollowed Bullets",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.5110530243206666,
+        "damagePerSecond": 7279.691594505981
+      },
+      "arcane": null,
+      "proxyScore": 9561.226931625486,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Hollowed Bullets"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

@@ -8582,3 +8582,33 @@ npx tsx scripts/auditFixedWindowDpsPairSample.ts --seed=20261217 --samples=32 --
 ```
 
 ## D21-PORT-80-AFENTIS-SOURCE-ALIGNMENT-20261209 — unlocked polarity order correction
+
+## D101-SHARED-MAGNETIC-VIRAL-HISTORIES-20261212 — exact mixed-status pool branches
+
+The bounded encounter path now retains a single-projectile Magnetic/Viral status roll as one joint event when the existing Viral stack-history guards pass and no periodic damage or unsupported status source is configured. This keeps the exact Magnetic stack on the same histories that received Viral, rather than applying an averaged Magnetic bonus to every pool branch. The tracked joint event also de-duplicates Viral when it already appears through another history type; without that check, the exact vector failed its type-shape guard and silently used the fallback.
+
+The synthetic oracle uses two 74-Impact attacks against 1,000 Health / 150 Shields, with one guaranteed weighted roll per attack split evenly between Magnetic and Viral. After hit one, 76 Shields remain. On hit two, only histories with Magnetic active deal enough Shield damage to break the pool. Exact expectations are **149 direct Shield damage**, **1 Shield remaining**, **0.5 Magnetic-break Electricity applications**, **0.75 Magnetic applications**, and **1.25 Viral applications**. The break histories apply Viral after the Shield break; two Electricity ticks inside the two-second window are therefore amplified, for **1.5 expected Health damage**.
+
+The full-catalog exact one-mod neighborhoods use Corpus / 10,000 Health / 1,000 Shields / no Overguard or Armor / Realistic, four mod slots, up to one Forma, no Arcane or Exilus optimization, and status immunity to every type except Magnetic and Viral. All three optimizer winners include Viral-capable element builds, and no improving legal one-mod neighbor was found:
+
+| Profile | Selected build | Expected TTK | Legal one-mod neighbors |
+| --- | --- | ---: | ---: |
+| Gammacor / Normal Attack | Galvanized Shot R10, Pathogen Rounds R5, Frostbite R3, Lethal Torrent R5 | 0.9375s | 230 |
+| Battacor / Normal Attack | Primed Cryo Rounds R10, Malignant Force R3, Serration R10, Galvanized Chamber R10 | 0.7814s | 216 |
+| Arbucep / 4th Attack | Primed Deadly Efficiency R10, Primed Dual Rounds R10, Primed Venomous Clip R10, Primed Polar Magazine R10 | 0.6667s | 116 |
+
+These are bounded same-model checks on an artificial status-immunity control. They validate the shared branch on secondary, primary, and Arch-Gun profiles; they do not establish global optimality, native Underframe parity, or superiority. The remaining mixed-status, DoT, fractional, external/forced, and unsupported histories continue through their existing fallback paths. Weapon-specific mechanics remain paused.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubMixedMagneticViralGammacorFullPoolAudit20261211.json`
+- `scripts/fixtures/tennohubMixedMagneticViralBattacorFullPoolAudit20261211.json`
+- `scripts/fixtures/tennohubMixedMagneticViralArbucepFullPoolAudit20261211.json`
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Gammacor' --attack='Normal Attack' --faction=Corpus --state=realistic --health=10000 --shields=1000 --overguard=0 --armor=0 --slots=4 --forma=1 --immune=impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau > scripts/fixtures/tennohubMixedMagneticViralGammacorFullPoolAudit20261211.json
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Battacor' --attack='Normal Attack' --faction=Corpus --state=realistic --health=10000 --shields=1000 --overguard=0 --armor=0 --slots=4 --forma=1 --immune=impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau > scripts/fixtures/tennohubMixedMagneticViralBattacorFullPoolAudit20261211.json
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Arbucep' --attack='4th Attack' --faction=Corpus --state=realistic --health=10000 --shields=1000 --overguard=0 --armor=0 --slots=4 --forma=1 --immune=impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau > scripts/fixtures/tennohubMixedMagneticViralArbucepFullPoolAudit20261211.json
+```

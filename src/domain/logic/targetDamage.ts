@@ -1259,18 +1259,14 @@ export function simulateExpectedWeaponEncounter(
         input.dotSeedDamagePerApplicationByType,
         input.dotAccumulatorDamagePerApplicationByType,
     ].some(hasPositiveStatusValue);
-    // A sole-Magnetic, ordinary-proc profile can keep an exact bounded stack
-    // history even when no DoT or per-status damage bonus would otherwise
-    // activate the joint status path. Other proc mixtures keep the mean-field
-    // fallback because their proc exclusivity is not tracked by this history.
-    const exactMagneticBreakStackHistoryEnabled =
+    // Magnetic ordinary-proc stacks can keep an exact bounded history even
+    // when no DoT or per-status damage bonus would otherwise activate the joint
+    // status path. The base guard is combined with the supported Viral history
+    // below; other mixed proc timelines retain the mean-field fallback.
+    const exactMagneticBreakStackHistoryBaseEligible =
         input.statusProcWeightsByType !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) > 0 &&
         !statusImmuneTypes.has("magnetic") &&
-        STATUS_DAMAGE_TYPES.every((type) =>
-            type === "magnetic" || statusImmuneTypes.has(type) ||
-                finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9,
-        ) &&
         finiteNonNegative(input.statusRollsPerAttack ?? 0) > 0 &&
         finiteNonNegative(input.statusRollsPerAttack ?? 0) <= MAX_EXACT_DOT_PROCS_PER_TYPE &&
         (!Number.isFinite(input.statusStackCaps?.magnetic) ||
@@ -1314,6 +1310,12 @@ export function simulateExpectedWeaponEncounter(
         (!hasPerStatusDamageBonus || exactStatusCountDamageBonusHistoryEnabled) &&
         finiteNonNegative(input.intrinsicDamagePerStatusBonus ?? 0) <= 1e-9 &&
         (input.uniqueStatusProcsPerAttack?.length ?? 0) === 0;
+    const exactMagneticBreakStackHistoryEnabled = exactMagneticBreakStackHistoryBaseEligible &&
+        STATUS_DAMAGE_TYPES.every((type) =>
+            type === "magnetic" || statusImmuneTypes.has(type) ||
+                finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9 ||
+                (type === "viral" && exactViralStackHistoryEnabled),
+        );
     // Viral, armor, Cold, and Puncture histories share one bounded branch so
     // status rolls remain correlated with later direct-hit outcomes.
     let exactJointStatusHistoryEnabled =
@@ -1324,13 +1326,15 @@ export function simulateExpectedWeaponEncounter(
         (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9) &&
         (finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) <= 1e-9 ||
             exactViralStackHistoryEnabled) &&
-        (statusImmuneTypes.has("magnetic") || finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) <= 1e-9) &&
+        (statusImmuneTypes.has("magnetic") ||
+            finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) <= 1e-9 ||
+            exactMagneticBreakStackHistoryEnabled) &&
         ((["cold", "puncture", "corrosive", "heat"] as const).some((type) =>
             !statusImmuneTypes.has(type) &&
             finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) > 1e-9 &&
             (!Number.isFinite(input.statusStackCaps?.[type]) ||
                 finiteNonNegative(input.statusStackCaps?.[type] ?? 0) > 0),
-        ) || exactStatusCountDamageBonusHistoryEnabled) &&
+        ) || exactStatusCountDamageBonusHistoryEnabled || exactMagneticBreakStackHistoryEnabled) &&
         externalStatusTypes.length === 0 &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
         !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
@@ -4081,6 +4085,7 @@ export function simulateExpectedWeaponEncounter(
                     ]),
                 ];
                 const canAddViralToJointTypes = exactViralStackHistoryEnabled &&
+                    !jointHistoryTypes.includes("viral") &&
                     jointHistoryTypes.length < maxJointStatusTypesPerEvent &&
                         finiteNonNegative(ordinaryApplications.viral ?? 0) > 1e-9 &&
                         !immuneTypes.has("viral");
