@@ -1,3 +1,39 @@
+## D109-GRINEER-HIGH-ARMOR-EXPECTED-TTK-CROSS-CLASS-HOLDOUT-20261212
+
+This cross-class holdout exercises finite Expected TTK against Grineer armor and a durable Health pool: 2,000,000 Health, no Shields or Overguard, and 3,000 Armor under Realistic status uptime, with all modeled status types active. Each optimizer uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. All three optimized builds use three Forma.
+
+### Exact one-mod neighborhoods
+
+Full-catalog exact scans found no improving legal one-mod neighbor for Braton Prime (**30.000000s**, 227 neighbors), Lex Prime (**18.000000s**, 388), or Gram Prime (**28.000000s**, 355). These scans share the same target and capacity budget.
+
+### Seeded two-mod samples
+
+Seed **20261215** sampled 64 exact legal two-mod replacements for each profile (**192 total**). None improved the optimizer baseline; all best sampled builds were capacity legal.
+
+| Profile | Optimizer Expected TTK | Legal pairs sampled | Best sampled TTK | Improvements |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 30.000000s | 64 | 42.000000s | 0 |
+| Lex Prime / Normal Attack | 18.000000s | 64 | 30.000000s | 0 |
+| Gram Prime / Normal Attack | 28.000000s | 64 | 43.750000s | 0 |
+
+These are bounded within-model neighborhood checks, not exhaustive multi-mod optimality or objective-matched Underframe evidence. The target has no Shield or Overguard pool, so this does not validate pool-transition behavior. Desktop Node optimizer calls took 38–135 seconds; browser Worker latency was not measured. No production scoring code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFullPool20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorLexPrimeFullPool20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorGramPrimeFullPool20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorBratonPrimePairSample20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorLexPrimePairSample20261212.json`
+- `scripts/fixtures/tennohubGrineerHighArmorGramPrimePairSample20261212.json`
+
+Reproduce the Braton Prime exact scan and pair sample:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 > scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFullPool20261212.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=2 --seed=20261215 --output=scripts/fixtures/tennohubGrineerHighArmorBratonPrimePairSample20261212.json
+```
+
 ## D108-CROSS-CLASS-UNDERFRAME-CAPTURE-REPLAY-20261212
 
 This replay rescored three previously captured Underframe mod lists and the current Tenno-Hub optimizer candidates with one shared finite Expected TTK model and one target: Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with all modeled status types active. The candidate search uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. Every captured list and candidate is legal under this common capacity check.

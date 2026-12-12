@@ -1,0 +1,112 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261215,
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Heated Charge",
+      "rank": 10
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Primed Expel Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 17.999999999999993,
+  "optimizerDps": 111111.11111111111,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 38089.6,
+  "rawProposalUniverse": 52948,
+  "rawProposalsExamined": 108,
+  "rawProposalCoveragePercent": 0.204,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 59.259,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 29.999999999999996,
+  "bestSampledDps": 66666.66666666648,
+  "bestSampledRemovedMods": [
+    "Scorch",
+    "Primed Expel Grineer"
+  ],
+  "bestSampledAddedMods": [
+    "Primed Pistol Gambit",
+    "Primed Slip Magazine"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Pistol Gambit",
+        "rank": 10
+      },
+      {
+        "name": "Primed Slip Magazine",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

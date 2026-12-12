@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (high-armor Grineer Expected TTK neighborhoods)
+
+- **Target:** Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Realistic, with all modeled status types active. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Exact one-mod neighborhoods:** Braton Prime scored **30.000s** with no improving neighbor across **227** legal moves; Lex Prime scored **18.000s** across **388**; Gram Prime scored **28.000s** across **355**. All returned builds used three Forma.
+- **Seeded pair samples:** Seed **20261215** sampled **64** legal two-mod replacements per profile (**192 total**) and found no improvements. Best sampled TTKs were **42.000s**, **30.000s**, and **43.750s** respectively; sampled builds were capacity legal.
+- **Limit:** These are bounded same-model local-search results on a high-armor, Health-only target. They do not establish global optimality, objective-matched Underframe superiority, or browser Worker performance. Optimizer baseline calls took 38–135 seconds in desktop Node; exact-neighbor and pair totals are not browser timings.
+- **Reports:** Six fixtures and reproduction commands are in `BUILD_PLANNER_BENCHMARK.md`. No production scoring code changed in this checkpoint.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (cross-class captured Underframe replay and neighborhood checks)
 
 - **Target:** Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with all modeled status types active. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.

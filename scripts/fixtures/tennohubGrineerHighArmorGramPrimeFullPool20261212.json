@@ -1,0 +1,1287 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Condition Overload",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 27.999999999999986,
+    "damagePerSecond": 71428.57142857148
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 48292.7,
+  "exactLegalOneModNeighbors": 355,
+  "exactScoresComputed": 355,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Condition Overload",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 27.999999999999986,
+    "damagePerSecond": 71428.57142857148
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 29.253168551180977,
+        "damagePerSecond": 68368.66223571045
+      },
+      "arcane": null,
+      "proxyScore": 50498.10949476604,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Molten Impact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.00000000000003,
+        "damagePerSecond": 66666.66666666656
+      },
+      "arcane": null,
+      "proxyScore": 86106.6856906811,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.000000000000007,
+        "damagePerSecond": 66666.66666666664
+      },
+      "arcane": null,
+      "proxyScore": 40635.37286423932,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Molten Impact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.830836511374574,
+        "damagePerSecond": 64870.11791788808
+      },
+      "arcane": null,
+      "proxyScore": 82907.72924309943,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.984948322603188,
+        "damagePerSecond": 64547.46928014148
+      },
+      "arcane": null,
+      "proxyScore": 43205.868952085955,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Molten Impact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.999999999999986,
+        "damagePerSecond": 64516.129032258024
+      },
+      "arcane": null,
+      "proxyScore": 82113.18841003194,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 31.612532842976577,
+        "damagePerSecond": 63266.047359578915
+      },
+      "arcane": null,
+      "proxyScore": 49044.755844902254,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Melee Elementalist"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 32.25806451612901,
+        "damagePerSecond": 62000.00000000014
+      },
+      "arcane": null,
+      "proxyScore": 75774.1797792553,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Proton Snap",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 32.593353639158465,
+        "damagePerSecond": 61362.203538243775
+      },
+      "arcane": null,
+      "proxyScore": 47268.26352093684,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Proton Snap"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 32.72190096839196,
+        "damagePerSecond": 61121.14335691932
+      },
+      "arcane": null,
+      "proxyScore": 49792.06279427203,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Organ Shatter"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.00000000000003,
+        "damagePerSecond": 66666.66666666656
+      },
+      "arcane": null,
+      "proxyScore": 86106.6856906811,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.830836511374574,
+        "damagePerSecond": 64870.11791788808
+      },
+      "arcane": null,
+      "proxyScore": 82907.72924309943,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 30.999999999999986,
+        "damagePerSecond": 64516.129032258024
+      },
+      "arcane": null,
+      "proxyScore": 82113.18841003194,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Lasting Sting",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 32.25806451612901,
+        "damagePerSecond": 62000.00000000014
+      },
+      "arcane": null,
+      "proxyScore": 75774.1797792553,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Lasting Sting"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 29.253168551180977,
+        "damagePerSecond": 68368.66223571045
+      },
+      "arcane": null,
+      "proxyScore": 50498.10949476604,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Molten Impact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 32.72190096839196,
+        "damagePerSecond": 61121.14335691932
+      },
+      "arcane": null,
+      "proxyScore": 49792.06279427203,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Melee Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 31.612532842976577,
+        "damagePerSecond": 63266.047359578915
+      },
+      "arcane": null,
+      "proxyScore": 49044.755844902254,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Melee Elementalist"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Amalgam Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 33.058227716362175,
+        "damagePerSecond": 60499.31100843926
+      },
+      "arcane": null,
+      "proxyScore": 48829.78612730799,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 33.42101957695207,
+        "damagePerSecond": 59842.57887150896
+      },
+      "arcane": null,
+      "proxyScore": 47801.13639333962,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Primed Pressure Point"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 36.6774193548387,
+        "damagePerSecond": 54529.46350043975
+      },
+      "arcane": null,
+      "proxyScore": 47492.55710166431,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Carnis Mandible"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Proton Snap",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 32.593353639158465,
+        "damagePerSecond": 61362.203538243775
+      },
+      "arcane": null,
+      "proxyScore": 47268.26352093684,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Proton Snap"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 47.1612903225807,
+        "damagePerSecond": 42407.660738714105
+      },
+      "arcane": null,
+      "proxyScore": 46871.389501948506,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Carnis Mandible"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 33.999999999999986,
+        "damagePerSecond": 58823.52941176483
+      },
+      "arcane": null,
+      "proxyScore": 45305.13072681861,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Melee Prowess"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 33.00000000000003,
+        "damagePerSecond": 60606.06060606063
+      },
+      "arcane": null,
+      "proxyScore": 44965.67637903572,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Organ Shatter"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 33.74999999999999,
+        "damagePerSecond": 59259.25925925932
+      },
+      "arcane": null,
+      "proxyScore": 44847.02115791587,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Organ Shatter"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

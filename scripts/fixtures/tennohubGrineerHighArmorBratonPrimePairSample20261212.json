@@ -1,0 +1,112 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261215,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Hellfire",
+      "rank": 5
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Bane Of Grineer",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 30.00000000000002,
+  "optimizerDps": 66666.66666666558,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 133293.4,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 149,
+  "rawProposalCoveragePercent": 0.311,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 42.953,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 42.00000000000001,
+  "bestSampledDps": 47619.04761905249,
+  "bestSampledRemovedMods": [
+    "Vile Acceleration",
+    "Bane Of Grineer"
+  ],
+  "bestSampledAddedMods": [
+    "Continuous Misery",
+    "Vigilante Fervor"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Hellfire",
+        "rank": 5
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Continuous Misery",
+        "rank": 3
+      },
+      {
+        "name": "Vigilante Fervor",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}
