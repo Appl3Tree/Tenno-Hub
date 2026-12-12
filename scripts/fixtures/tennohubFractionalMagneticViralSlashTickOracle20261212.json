@@ -1,0 +1,49 @@
+{
+  "checkpoint": "D125-FRACTIONAL-MAGNETIC-VIRAL-SLASH-TICK-ORACLE-20261212",
+  "purpose": "Verify a fractional-multishot attack retains Magnetic, Viral, and Slash outcomes together through the first Slash tick.",
+  "input": {
+    "damageByType": { "impact": 25 },
+    "health": 1000,
+    "shields": 37.5,
+    "overguard": 0,
+    "expectedProjectiles": 1.5,
+    "expectedDamageMultiplier": 1.5,
+    "projectileCountOutcomes": [
+      { "count": 1, "probability": 0.5 },
+      { "count": 2, "probability": 0.5 }
+    ],
+    "statusProcWeightsByType": { "magnetic": 1, "viral": 1, "slash": 1 },
+    "statusRollsPerAttack": 1.5,
+    "dotDamagePerApplicationByType": { "slash": 12 },
+    "attackIntervalSeconds": 1,
+    "attackCountLimit": 1,
+    "maxDurationSeconds": 1.1,
+    "statusImmuneTypes": ["electricity"]
+  },
+  "closedForm": {
+    "floorBranch": {
+      "probability": 0.5,
+      "projectiles": 1,
+      "shieldsAfterDirectDamage": 12.5,
+      "statusRoll": { "magnetic": 1, "viral": 1, "slash": 1 },
+      "slashTickDamageToShields": 2,
+      "expectedSlashTickDamageToShields": 0.3333333333333333
+    },
+    "ceilingBranch": {
+      "probability": 0.5,
+      "projectiles": 2,
+      "shieldsAfterDirectDamage": 0,
+      "statusRolls": 2,
+      "eligibleStatusesPerRoll": ["viral", "slash"],
+      "expectedSlashTickDamageToHealth": 3,
+      "expectedSlashTickDamageToHealthAfterWeighting": 1.5
+    }
+  },
+  "expected": {
+    "directDamageByPool": { "overguard": 0, "shields": 31.25, "health": 0 },
+    "statusApplicationsByType": { "magnetic": 0.16666666666666666, "viral": 0.6666666666666666, "slash": 0.6666666666666666 },
+    "statusDamageByPool": { "overguard": 0, "shields": 0.3333333333333333, "health": 1.5 },
+    "remainingPools": { "overguard": 0, "shields": 5.916666666666667, "health": 998.5 }
+  },
+  "regressionTest": "keeps fractional Magnetic, Viral, and Slash histories joint through a Viral-amplified tick in src/domain/logic/__tests__/targetDamage.test.ts"
+}

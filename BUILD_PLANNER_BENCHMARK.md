@@ -1,3 +1,40 @@
+# D125-FRACTIONAL-MAGNETIC-VIRAL-SLASH-TICK-HISTORIES-20261212
+
+The bounded exact history now supports fractional multishot with Magnetic, Viral, and one explicit per-application non-Heat/Gas DoT together. Two order-sensitive checks were too strict: they compared status-type arrays position-by-position even though each outcome stores counts by status name. The floor, ceiling, and pool-conditioned distributions now match by status-type set, so equivalent vectors in different orders retain their joint history. When the DoT's joint branch already carries Viral stacks, the post-attack path preserves it instead of adding a separate marginal Viral estimate. Unsupported DoT seeds, accumulators, caps, status sources, and other out-of-bound inputs retain their prior fallbacks.
+
+## Exact one-attack oracle
+
+The synthetic input uses 1.5 expected 25-Impact projectiles, 1,000 Health / 37.5 Shields, 1.5 equally weighted Magnetic/Viral/Slash rolls, and 12 Slash damage per application. The one-projectile half leaves 12.5 Shields and may produce any of the three statuses. The two-projectile half breaks Shields and its two rolls choose between Viral and Slash. Expected totals are **1/6 Magnetic / 2/3 Viral / 2/3 Slash applications**, **31.25 direct Shield damage**, and through the first Slash tick **1/3 status damage to Shields / 1.5 to Health**, leaving **5.916667 Shields / 998.5 Health**. This checks that a Viral proc amplifies Slash ticks only on the same histories that received Viral. Regression: `keeps fractional Magnetic, Viral, and Slash histories joint through a Viral-amplified tick` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+## Cross-class Expected TTK neighborhood audit
+
+Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic; all catalog-supported statuses are eligible. Each full-catalog search uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization.
+
+| Profile | Expected TTK | Exact legal one-mod neighbors | Best neighbor TTK | Improving neighbors | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 0.763011s | 204 | 0.763011s | 0 | 40.99s |
+| Laetum / Normal Attack | 0.645426s | 412 | 0.645426s | 0 | 60.42s |
+| Gram Prime / Normal Attack | 2.919127s | 332 | 2.919127s | 0 | 15.32s |
+
+The Braton Prime and Laetum candidates include fractional Multishot with Magnetic, Viral, and Slash outcomes; the Gram Prime result is a melee-class control. These exact one-mod scans are bounded local-search evidence, not global optimality or a claim of Underframe superiority. Desktop Node timings are not browser Worker measurements. No fresh native Underframe comparison was made for this checkpoint.
+
+Validation: `targetDamage.test.ts` passes **235/235**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubFractionalMagneticViralSlashTickOracle20261212.json`
+- `scripts/fixtures/tennohubD125FractionalMagneticViralSlashBraton20261212.json`
+- `scripts/fixtures/tennohubD125FractionalMagneticViralSlashLaetum20261212.json`
+- `scripts/fixtures/tennohubD125FractionalMagneticViralSlashGram20261212.json`
+
+Reproduce one full-catalog exact one-mod audit with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --state=realistic --slots=8 --forma=3
+```
+
+Use `--weapon=Laetum` or `--weapon='Gram Prime'` for the other classes. The command prints the optimizer build, exact legal neighborhood, and best one-mod neighbor as JSON.
+
 ## D124-FRACTIONAL-MAGNETIC-SLASH-DOT-HISTORIES-20261212
 
 The shared finite-encounter scorer now accepts canonical fractional Multishot for the existing bounded Magnetic + one explicit per-application non-Heat/Gas DoT path. Shield DoT ticks use the Magnetic stack count on each retained history instead of applying the mean Magnetic bonus across every history. This keeps a Magnetic proc from amplifying Slash damage on a separate, mutually exclusive Slash branch. The existing bounds remain: canonical projectile-count outcomes, at most 12 projectiles, one supported DoT type, no configured seed/accumulator or DoT cap, and no unsupported status source or mixture. Fractional histories outside this shape retain their fallback.

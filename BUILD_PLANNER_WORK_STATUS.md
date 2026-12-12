@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (fractional Magnetic/Viral/Slash tick histories)
+
+- **Shared encounter math:** Canonical fractional-multishot outcomes now retain Magnetic, Viral, and one explicit non-Heat/Gas DoT in the same bounded history. Equivalent status vectors are compared by their status-type sets, so differences in property order no longer force a mean-field fallback. When the DoT branch already tracks Viral on each history, the scorer keeps that branch and does not replace it with a separate marginal Viral estimate.
+- **Exact oracle:** At 1.5 expected 25-Impact projectiles against 1,000 Health / 37.5 Shields, with 1.5 equally weighted Magnetic/Viral/Slash rolls and 12 Slash damage per application, the floor/ceiling branches produce **1/6 Magnetic / 2/3 Viral / 2/3 Slash applications**, **31.25 direct Shield damage**, and through the first Slash tick **1/3 status damage to Shields / 1.5 to Health**. Remaining pools are **5.916667 Shields / 998.5 Health**.
+- **Cross-class optimizer audit:** Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. Braton Prime scored **0.763011s**, Laetum **0.645426s**, and Gram Prime **2.919127s** Expected TTK. Exact one-mod neighborhoods had no improving moves across **204 / 412 / 332** legal neighbors. Braton Prime and Laetum builds include fractional Multishot plus Magnetic, Viral, and Slash; Gram Prime is a cross-class control.
+- **Validation:** `targetDamage.test.ts` passes **235/235**; the new exact oracle passes. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Limits:** These are bounded current-model checks, not exhaustive search, global optimality, live-game validation, or objective-matched Underframe superiority. Broader status/defense/kill histories remain bounded and may still collapse to mean-field state.
+- **Report/fixtures:** D125 and the exact oracle / three optimizer fixtures are in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (fractional Magnetic/Slash DoT histories)
 
 - **Shared encounter math:** The bounded Magnetic + one explicit non-Heat/Gas DoT history now accepts canonical fractional Multishot. Shield DoT ticks also replace the mean Magnetic bonus with each retained branch's actual active Magnetic stacks, preventing a Magnetic proc on one branch from amplifying Slash ticks on branches without it.

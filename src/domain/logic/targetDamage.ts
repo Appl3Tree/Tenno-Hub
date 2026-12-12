@@ -868,6 +868,15 @@ interface FractionalProjectilePoolConditionedStatusDistribution {
     withExtraProjectile: JointStatusProcCountDistribution;
 }
 
+function sameStatusTypeSet(
+    left: readonly StatusDamageType[],
+    right: readonly StatusDamageType[],
+): boolean {
+    return left.length === right.length &&
+        new Set(left).size === left.length &&
+        left.every((type) => right.includes(type));
+}
+
 interface EncounterPoolState {
     pools: Record<TargetDamagePool, number>;
     /** Absolute probability mass; dead branches are removed from this list. */
@@ -1271,8 +1280,6 @@ export function simulateExpectedWeaponEncounter(
             type !== "heat" && type !== "gas" &&
             STATUS_EFFECT_RULES[type].firstTickSeconds !== null &&
             finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) > 0 &&
-            (statusImmuneTypes.has("viral") ||
-                finiteNonNegative(input.statusProcWeightsByType?.viral ?? 0) <= 1e-9) &&
             finiteNonNegative(input.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
             finiteNonNegative(input.dotDamagePerApplicationByType?.[type] ?? 0) > 0 &&
             input.dotSeedDamagePerApplicationByType?.[type] === undefined &&
@@ -1280,10 +1287,10 @@ export function simulateExpectedWeaponEncounter(
             input.statusStackCaps?.[type] === undefined,
         );
     // Magnetic ordinary-proc stacks can share the joint branch with one
-    // explicitly per-application non-Heat/Gas DoT when that is the only
-    // companion status. Canonical fractional projectile counts are also
-    // enabled for that narrow DoT shape; seed, accumulator, capped, and
-    // multi-type inputs retain their fallback.
+    // explicitly per-application non-Heat/Gas DoT and exact Viral histories.
+    // Canonical fractional projectile counts are also enabled for that narrow
+    // DoT shape; seed, accumulator, capped, and multi-type DoT inputs retain
+    // their fallback.
     const exactMagneticBreakStackHistoryBaseEligible =
         input.statusProcWeightsByType !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) > 0 &&
@@ -4621,8 +4628,7 @@ export function simulateExpectedWeaponEncounter(
             if (
                 !floorDistribution ||
                 !ceilingDistribution ||
-                floorDistribution.types.length !== ceilingDistribution.types.length ||
-                !floorDistribution.types.every((type, index) => type === ceilingDistribution.types[index])
+                !sameStatusTypeSet(floorDistribution.types, ceilingDistribution.types)
             ) return undefined;
             return {
                 types: floorDistribution.types,
@@ -4648,8 +4654,7 @@ export function simulateExpectedWeaponEncounter(
             const ceilingDistribution = ceilingByAvailability.get(floorEntry.magneticAvailable);
             if (
                 !ceilingDistribution ||
-                floorEntry.distribution.types.length !== ceilingDistribution.types.length ||
-                !floorEntry.distribution.types.every((type, index) => type === ceilingDistribution.types[index])
+                !sameStatusTypeSet(floorEntry.distribution.types, ceilingDistribution.types)
             ) return undefined;
             poolConditionedDistributions.push({
                 magneticAvailable: floorEntry.magneticAvailable,
@@ -4661,9 +4666,7 @@ export function simulateExpectedWeaponEncounter(
         if (!firstPoolDistribution) return undefined;
         const types = firstPoolDistribution.withExtraProjectile.types;
         if (poolConditionedDistributions.some(({ withoutExtraProjectile: floor, withExtraProjectile: ceil }) =>
-            floor.types.length !== types.length ||
-            ceil.types.length !== types.length ||
-            !types.every((type, index) => floor.types[index] === type && ceil.types[index] === type),
+            !sameStatusTypeSet(floor.types, types) || !sameStatusTypeSet(ceil.types, types),
         )) return undefined;
         return {
             types,
@@ -5256,15 +5259,12 @@ export function simulateExpectedWeaponEncounter(
         ]);
         const jointTypesMatchTrackableDots = jointDistributionForBranching !== undefined &&
             (poolConditionedJointProcCountDistributions ?? []).every(({ distribution }) =>
-                distribution.types.length === jointDistributionForBranching.types.length &&
-                distribution.types.every((type, index) => type === jointDistributionForBranching.types[index]),
+                sameStatusTypeSet(distribution.types, jointDistributionForBranching.types),
             ) &&
             (fractionalProjectileJointProcCountDistribution?.poolConditionedDistributions ?? []).every(
                 ({ withoutExtraProjectile, withExtraProjectile }) =>
-                    withoutExtraProjectile.types.length === jointDistributionForBranching.types.length &&
-                    withExtraProjectile.types.length === jointDistributionForBranching.types.length &&
-                    withoutExtraProjectile.types.every((type, index) => type === jointDistributionForBranching.types[index]) &&
-                    withExtraProjectile.types.every((type, index) => type === jointDistributionForBranching.types[index]),
+                    sameStatusTypeSet(withoutExtraProjectile.types, jointDistributionForBranching.types) &&
+                    sameStatusTypeSet(withExtraProjectile.types, jointDistributionForBranching.types),
             ) &&
             jointDotTypes.every((type) => jointDistributionForBranching.types.includes(type)) &&
             armorStatusTypesForBranching.every((type) =>
@@ -5291,6 +5291,13 @@ export function simulateExpectedWeaponEncounter(
                 statusCountTypesForBranching,
             )
             : undefined;
+        if (jointStatusCountSlots !== undefined && jointHasViralHistory) {
+            // The per-attack outcome branch already attached Viral stacks to
+            // the same encounter histories as these DoT applications. Keep
+            // that exact history instead of adding a separate marginal Viral
+            // estimate after the ticks have been scheduled.
+            exactViralHistoryBranchedAtAttack = true;
+        }
         const hasExactArmorOrCriticalHistoryProcType =
             (["cold", "puncture", "corrosive", "heat"] as const).some((type) =>
                 !statusImmuneTypes.has(type) &&

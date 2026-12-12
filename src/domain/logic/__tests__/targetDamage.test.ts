@@ -5613,6 +5613,48 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(2, 10);
     });
 
+    it("keeps fractional Magnetic, Viral, and Slash histories joint through a Viral-amplified tick", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 1_000,
+            shields: 37.5,
+            overguard: 0,
+            maxShields: 37.5,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            statusProcWeightsByType: { magnetic: 1, viral: 1, slash: 1 },
+            statusRollsPerAttack: 1.5,
+            statusImmuneTypes: ["electricity"],
+            dotDamagePerAttackByType: { slash: 12 },
+            dotDamagePerApplicationByType: { slash: 12 },
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // The 1-projectile half retains Magnetic/Viral/Slash as equally likely
+        // outcomes while Shields remain; the 2-projectile half breaks Shields,
+        // disables Magnetic, and independently rolls Viral or Slash twice.
+        // Each Slash application contributes 2 damage on its first of six
+        // ticks. In the poolless branch, Viral and Slash outcomes are joint:
+        // mixed outcomes deal 4 tick damage (one Slash × 2 × 2 Viral bonus),
+        // while two Slash outcomes also deal 4 without Viral. This yields
+        // 1/3 Shield tick damage and 1.5 Health tick damage in expectation.
+        expect(result.directDamageByPool.shields).toBeCloseTo(31.25, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(37.5 - 31.25 - 1 / 3, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(1 / 6, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(2 / 3, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(2 / 3, 10);
+        expect(result.statusDamageByPool.shields).toBeCloseTo(1 / 3, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(1.5, 10);
+    });
+
     it("weights multi-projectile status sequences per retained pool history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },
