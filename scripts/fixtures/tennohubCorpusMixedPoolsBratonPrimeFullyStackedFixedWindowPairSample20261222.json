@@ -1,0 +1,123 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261222,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "fullyStacked",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 55,
+  "optimizerBuild": [
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 746852.1333832904,
+  "optimizerDamageInWindow": 3734260.666916452,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Spring-Loaded Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 746852.1333832904,
+    "damageInWindow": 3734260.666916452,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 512,
+  "optimizerElapsedMs": 24525.3,
+  "rawProposalUniverse": 41580,
+  "rawProposalsExamined": 198,
+  "rawProposalCoveragePercent": 0.476,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 32.323,
+  "scoringElapsedMs": 5452.9,
+  "improvementsFound": 0,
+  "bestSampledDps": 348407.6417110193,
+  "bestSampledDamageInWindow": 1742038.2085550968,
+  "bestSampledRemovedMods": [
+    "Primed Cryo Rounds",
+    "Spring-Loaded Chamber"
+  ],
+  "bestSampledAddedMods": [
+    "Proton Jet",
+    "Vile Acceleration"
+  ],
+  "topImprovements": []
+}

@@ -1,0 +1,123 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261223,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "fullyStacked",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Pressurized Magazine",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 60,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 931315.1585600808,
+  "optimizerDamageInWindow": 4656575.792800404,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Pressurized Magazine",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      }
+    ],
+    "damagePerSecond": 931315.1585600808,
+    "damageInWindow": 4656575.792800404,
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 1857,
+  "optimizerElapsedMs": 38453.7,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 137,
+  "rawProposalCoveragePercent": 0.296,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 46.715,
+  "scoringElapsedMs": 2856.7,
+  "improvementsFound": 0,
+  "bestSampledDps": 572424.7272090685,
+  "bestSampledDamageInWindow": 2862123.6360453423,
+  "bestSampledRemovedMods": [
+    "Jolt",
+    "Pressurized Magazine"
+  ],
+  "bestSampledAddedMods": [
+    "Hollow Point",
+    "Sharpened Bullets"
+  ],
+  "topImprovements": []
+}

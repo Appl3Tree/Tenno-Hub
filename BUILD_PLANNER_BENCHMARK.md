@@ -1,3 +1,29 @@
+## D116-CORPUS-MIXED-POOL-FIXED-WINDOW-PAIR-SAMPLES-20261212
+
+This follow-up samples coordinated two-mod replacements around the D115 winners under the same Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked** profile. It uses the strict **[0,5s)** objective, eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Seeds **20261222–20261224** sampled **64 exact legal two-mod replacements per profile (192 total)**.
+
+| Profile | Optimizer strict-window DPS | Legal pairs sampled | Best sampled DPS | Improvements | Raw proposals examined / universe | Optimizer time | Sample scoring time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 746,852.133 | 64 | 348,407.642 | 0 | 198 / 41,580 | 24.53s | 5.45s |
+| Lex Prime / Normal Attack | 931,315.159 | 64 | 572,424.727 | 0 | 137 / 46,284 | 38.45s | 2.86s |
+| Gram Prime / Normal Attack | 158,925.894 | 64 | 89,897.488 | 0 | 119 / 37,128 | 23.10s | 3.45s |
+
+The sampler examined **454 of 124,992** raw outgoing/incoming tuples (**0.363% aggregate coverage**) and found no improving legal pair. The exact-scorer filters unsupported, duplicate, incompatible, or capacity-illegal builds before accepting a sample. This is sparse local evidence, not exhaustive pair search, global optimality, or an Underframe comparison. The targets retain Health throughout the window, and the shared bounded status/pool encounter may fall back to mean-field state. Timings are desktop Node measurements, not browser Worker latency. No production code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeFullyStackedFixedWindowPairSample20261222.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeFullyStackedFixedWindowPairSample20261222.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeFullyStackedFixedWindowPairSample20261222.json`
+
+Reproduce the three per-profile pair samples:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=64 --swap-size=2 --seed=20261222 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeFullyStackedFixedWindowPairSample20261222.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Lex Prime' --attack='Normal Attack' --samples=64 --swap-size=2 --seed=20261223 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeFullyStackedFixedWindowPairSample20261222.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Gram Prime' --attack='Normal Attack' --samples=64 --swap-size=2 --seed=20261224 --state=fullyStacked --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeFullyStackedFixedWindowPairSample20261222.json -Encoding utf8NoBOM
+```
+
 ## D115-CORPUS-MIXED-POOL-FIXED-WINDOW-NEIGHBORHOODS-20261212
 
 This cross-class audit checks the strict **[0,5s)** fixed-window objective against a mixed Corpus defense profile: **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor**, with `Fully Stacked`, eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. The higher Health pool keeps targets alive through the full window, so the score is not clipped by target death. Each full-catalog optimizer result was followed by an exact legal one-mod neighborhood scan.

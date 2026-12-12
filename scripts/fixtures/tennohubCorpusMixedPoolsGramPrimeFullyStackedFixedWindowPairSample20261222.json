@@ -1,0 +1,123 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261224,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "fullyStacked",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 52,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Proton Snap",
+      "rank": 3
+    },
+    {
+      "name": "Condition Overload",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Berserker Fury",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 158925.89360619066,
+  "optimizerDamageInWindow": 794629.4680309533,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Proton Snap",
+        "rank": 3
+      },
+      {
+        "name": "Condition Overload",
+        "rank": 5
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Berserker Fury",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      }
+    ],
+    "damagePerSecond": 158925.89360619066,
+    "damageInWindow": 794629.4680309533,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 605,
+  "optimizerElapsedMs": 23102.6,
+  "rawProposalUniverse": 37128,
+  "rawProposalsExamined": 119,
+  "rawProposalCoveragePercent": 0.321,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 53.782,
+  "scoringElapsedMs": 3451.5,
+  "improvementsFound": 0,
+  "bestSampledDps": 89897.48833976034,
+  "bestSampledDamageInWindow": 449487.4416988017,
+  "bestSampledRemovedMods": [
+    "Primed Pressure Point",
+    "Galvanized Elementalist"
+  ],
+  "bestSampledAddedMods": [
+    "Amalgam Organ Shatter",
+    "Jugulus Barbs"
+  ],
+  "topImprovements": []
+}

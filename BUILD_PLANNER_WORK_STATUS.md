@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Corpus mixed-pool coordinated two-mod samples)
+
+- **Target/objective:** Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked, strict **[0,5s)**. Same eight-slot, Catalyst, MR30, up-to-three-Forma setup as D115; Exilus and Arcanes off.
+- **Coordinated replacements:** Seeds **20261222–20261224** sampled **64 exact legal two-mod replacements** each for Braton Prime, Lex Prime, and Gram Prime (**192 total**). No sample improved the D115 optimizer baselines of **746,852.133 / 931,315.159 / 158,925.894 DPS**. Best sampled scores were **348,407.642 / 572,424.727 / 89,897.488 DPS**.
+- **Search coverage and timing:** The sampler examined **454** raw proposals from **124,992** outgoing/incoming tuples (**0.363% aggregate coverage**). Desktop Node optimizer runs took **24.53s / 38.45s / 23.10s**; exact sample scoring took **5.45s / 2.86s / 3.45s**. These are not browser Worker timings.
+- **Limit:** Sparse same-model samples do not establish exhaustive multi-mod search, global optimality, or Underframe superiority. Shared pool/status histories remain bounded and may fall back to mean-field state. No production code changed.
+- **Reports:** Three pair-sample fixtures and reproduction commands are in `BUILD_PLANNER_BENCHMARK.md` under D116.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Corpus mixed-pool fixed-window neighborhoods)
 
 - **Target/objective:** Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked, strict **[0,5s)** damage events. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
