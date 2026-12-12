@@ -528,6 +528,38 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps fractional projectile count and DoT crit seeds in the same history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 25,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack: 3,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // The event fires one projectile half the time and two the other half.
+        // Their exact source-seed histories score 3.75 and 3.125 first-tick
+        // damage respectively, for 55/16 overall. The aggregate fallback scored
+        // 4.1015625 because it detached crit seeds from projectile presence.
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(1.5, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(1.5, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(55 / 16, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("reuses DoT history slots after an event's final tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

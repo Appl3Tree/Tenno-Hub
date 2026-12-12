@@ -855,6 +855,8 @@ interface FractionalProjectileJointStatusProcCountDistribution {
     types: readonly StatusDamageType[];
     withoutExtraProjectile: readonly StatusProcCountVectorOutcome[];
     withExtraProjectile: readonly StatusProcCountVectorOutcome[];
+    withoutExtraProjectileByProjectile?: readonly StatusProcCountVectorOutcome[];
+    withExtraProjectileByProjectile?: readonly StatusProcCountVectorOutcome[];
 }
 
 interface EncounterPoolState {
@@ -1652,6 +1654,12 @@ export function simulateExpectedWeaponEncounter(
         const withExtraProjectileDistribution = fractionalProjectileOutcomes
             ? normalizeOutcomes(fractionalProjectileOutcomes.withExtraProjectile)
             : undefined;
+        const withoutExtraProjectileByProjectileDistribution = fractionalProjectileOutcomes?.withoutExtraProjectileByProjectile
+            ? normalizeOutcomes(fractionalProjectileOutcomes.withoutExtraProjectileByProjectile)
+            : undefined;
+        const withExtraProjectileByProjectileDistribution = fractionalProjectileOutcomes?.withExtraProjectileByProjectile
+            ? normalizeOutcomes(fractionalProjectileOutcomes.withExtraProjectileByProjectile)
+            : undefined;
         const hasPendingProjectilePresence = encounterPoolStates.some(
             (state) => state.fractionalProjectilePresence !== undefined,
         );
@@ -1659,6 +1667,16 @@ export function simulateExpectedWeaponEncounter(
             ? normalizeOutcomes(projectileOutcomes)
             : undefined;
         const projectileDistributionForState = (state: EncounterPoolState) => {
+            if (fractionalProjectileOutcomes) {
+                if (hasConditionedDistributions) return undefined;
+                if (state.fractionalProjectilePresence === true) {
+                    return withExtraProjectileByProjectileDistribution;
+                }
+                if (state.fractionalProjectilePresence === false) {
+                    return withoutExtraProjectileByProjectileDistribution;
+                }
+                return undefined;
+            }
             if (!hasConditionedDistributions) return baseProjectileDistribution;
             const magneticAvailable = state.pools.overguard > Number.EPSILON ||
                 state.pools.shields > Number.EPSILON;
@@ -1667,7 +1685,7 @@ export function simulateExpectedWeaponEncounter(
         // When proc weights depend on the retained pool class, each class must
         // supply its own per-projectile outcome distribution before DoT seeds
         // can remain attached to the projectile that produced them.
-        const canTrackProjectileDotSeeds = !fractionalProjectileOutcomes &&
+        const canTrackProjectileDotSeeds =
             encounterPoolStates.every((state) => {
                 const projectileSeeds = state.pendingDotDamageMultipliersByProjectileByType;
                 const projectileStatusDistribution = projectileDistributionForState(state);
@@ -1682,12 +1700,23 @@ export function simulateExpectedWeaponEncounter(
         const projectileDistribution = canTrackProjectileDotSeeds && !hasConditionedDistributions
             ? baseProjectileDistribution
             : undefined;
+        const fractionalProjectileSourceDistributions = canTrackProjectileDotSeeds
+            ? [
+                ...(withoutExtraProjectileByProjectileDistribution
+                    ? [withoutExtraProjectileByProjectileDistribution]
+                    : []),
+                ...(withExtraProjectileByProjectileDistribution
+                    ? [withExtraProjectileByProjectileDistribution]
+                    : []),
+            ]
+            : [];
         const allDistributions = [
             baseDistribution,
             ...conditionedDistributions.values(),
             ...(withoutExtraProjectileDistribution ? [withoutExtraProjectileDistribution] : []),
             ...(withExtraProjectileDistribution ? [withExtraProjectileDistribution] : []),
             ...(projectileDistribution ? [projectileDistribution] : []),
+            ...fractionalProjectileSourceDistributions,
             ...(canTrackProjectileDotSeeds && hasConditionedDistributions
                 ? conditionedProjectileDistributions.values()
                 : []),
@@ -2409,9 +2438,9 @@ export function simulateExpectedWeaponEncounter(
         );
         const canTrackProjectileDotCritStatus =
             directInput.trackProjectileDotCritStatus === true &&
-            Number.isInteger(projectileCount) &&
             projectileCount > 0 &&
             projectileCount <= 12 &&
+            (Number.isInteger(projectileCount) || directInput.trackFractionalProjectilePresence === true) &&
             Math.abs(expectedDamageMultiplier - projectileCount) <= 1e-9 &&
             finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) <= 1e-9 &&
             hitDamageMultiplierOutcomes !== null &&
@@ -5220,6 +5249,12 @@ export function simulateExpectedWeaponEncounter(
                         types: withoutExtraProjectile.types,
                         withoutExtraProjectile: withoutExtraProjectile.outcomes,
                         withExtraProjectile: withExtraProjectile.outcomes,
+                        ...(withoutExtraProjectile.projectileOutcomes && withExtraProjectile.projectileOutcomes
+                            ? {
+                                withoutExtraProjectileByProjectile: withoutExtraProjectile.projectileOutcomes,
+                                withExtraProjectileByProjectile: withExtraProjectile.projectileOutcomes,
+                            }
+                            : {}),
                     };
                 }
             }
@@ -5355,9 +5390,12 @@ export function simulateExpectedWeaponEncounter(
             );
             const trackProjectileDotCritStatus = dotCritTrackableTypes.length > 0 && (
                 Math.abs(attackExpectedProjectiles - 1) <= 1e-9 || (
-                    Number.isInteger(attackExpectedProjectiles) &&
-                    attackExpectedProjectiles > 1 &&
+                    attackExpectedProjectiles > 1e-9 &&
                     attackExpectedProjectiles <= 12 &&
+                    (Number.isInteger(attackExpectedProjectiles) || (
+                        fractionalProjectileJointProcCountDistribution?.withoutExtraProjectileByProjectile !== undefined &&
+                        fractionalProjectileJointProcCountDistribution.withExtraProjectileByProjectile !== undefined
+                    )) &&
                     Math.abs(attackExpectedDamageMultiplier - attackExpectedProjectiles) <= 1e-9 &&
                     finiteNonNegative(attackInput.singleProjectileDamageBonus ?? input.singleProjectileDamageBonus ?? 0) <= 1e-9 &&
                     !attackInput.autoSpoolShotSequenceRule &&
