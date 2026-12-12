@@ -12,7 +12,9 @@ Reproduce the Laetum audit with:
 node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon=Laetum --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 > scripts/fixtures/tennohubCorrosiveVolleyLaetumMixedPoolFullPoolAudit20261211.json
 ```
 
-The D90-focused `targetDamage.test.ts` suite passes **201/201**, and the two refreshed optimizer regressions pass **2/2**. Test-project TypeScript, focused ESLint, and diff check pass. The repository-wide one-worker suite was attempted after D90 but interrupted during long optimizer tests without a final report; it remains incomplete.
+The D90-focused `targetDamage.test.ts` suite passes **201/201**, and the two refreshed optimizer regressions pass **2/2**. Test-project TypeScript, focused ESLint, and diff check pass. The repository-wide one-worker suite was attempted after D90 but interrupted during long optimizer tests without a final report; it remains incomplete. A second one-worker run after D91 emitted failure markers, then went silent during optimizer-heavy tests and was stopped without an aggregate report.
+
+The port-80 in-app browser loaded `http://localhost/Tenno-Hub/?version=2bf6faea`, matching the local checkout's HEAD. Braton Prime Expected TTK optimization completed from an empty build and selected three mods at 30/30 uncatalyzed capacity. This verifies a local runtime smoke only; it is not a controlled browser Worker latency benchmark.
 
 ## D90-SAME-VOLLEY-CORROSIVE-ARMOR-HISTORY-20261211
 
