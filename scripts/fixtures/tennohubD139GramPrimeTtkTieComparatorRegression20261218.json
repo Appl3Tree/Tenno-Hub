@@ -1,0 +1,114 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Heavy Slam Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0
+  },
+  "conditionalState": "realistic",
+  "seed": 1808719369,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 58,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Reflex",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Seismic Wave",
+      "rank": 3
+    }
+  ],
+  "optimizerTtkSeconds": 0,
+  "optimizerDps": 100000,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 10971.4,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 533,
+  "rawProposalCoveragePercent": 1.152,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "sampledLegalPairs": 256,
+  "legalAcceptanceRatePercent": 48.03,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 0,
+  "bestSampledDps": 80000.00000000001,
+  "maximumSampledDps": 177251.02314885953,
+  "maximumDpsSampleTtkSeconds": 0.7052145470270267,
+  "bestSampledRemovedMods": [
+    "Primed Pressure Point",
+    "Organ Shatter"
+  ],
+  "bestSampledAddedMods": [
+    "Jagged Edge",
+    "Spoiled Strike"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Reflex",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Seismic Wave",
+        "rank": 3
+      },
+      {
+        "name": "Jagged Edge",
+        "rank": 5
+      },
+      {
+        "name": "Spoiled Strike",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

@@ -1,0 +1,114 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0
+  },
+  "conditionalState": "realistic",
+  "seed": 3688601229,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Gunslinger",
+      "rank": 5
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 0.6454260381720343,
+  "optimizerDps": 193670.52552454008,
+  "optimizerFormaUsed": 2,
+  "optimizerElapsedMs": 63574.2,
+  "rawProposalUniverse": 52948,
+  "rawProposalsExamined": 193,
+  "rawProposalCoveragePercent": 0.365,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 66.321,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 0.9038156684799592,
+  "bestSampledDps": 138302.5370761997,
+  "maximumSampledDps": 138302.5370761997,
+  "maximumDpsSampleTtkSeconds": 0.9038156684799592,
+  "bestSampledRemovedMods": [
+    "Pistol Pestilence",
+    "Anemic Agility"
+  ],
+  "bestSampledAddedMods": [
+    "Pathogen Rounds",
+    "Razor Shot"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Pathogen Rounds",
+        "rank": 5
+      },
+      {
+        "name": "Gunslinger",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Razor Shot",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

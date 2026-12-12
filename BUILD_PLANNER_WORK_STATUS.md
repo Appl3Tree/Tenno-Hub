@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Expected TTK audit ranking alignment)
+
+- **Audit correctness:** the seeded two-mod Expected TTK sampler now uses the optimizer's ranking rule: a shorter finite kill time is the only improvement when both builds kill; DPS breaks ties only when neither build kills within the encounter cap. Its previous DPS tie-break incorrectly counted some equal-time candidates as TTK improvements.
+- **Cross-class pair sample:** seed `20261218` sampled 128 legal two-mod replacements each for Braton Prime / Normal Attack (**0.763011s baseline**), Laetum / Normal Attack (**0.645426s**), and Broken War / Normal Attack (**3.742508s**) on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. No sampled replacement improved TTK. Optimizer Node times were 42.69s / 63.57s / 51.16s. These are bounded samples, not global-optimality or Underframe-superiority evidence.
+- **Comparator control:** Gram Prime / Heavy Slam Attack starts at **0s TTK** on the same low-health target. Across 256 legal pairs, the corrected audit reports **zero TTK improvements** even though the maximum sampled DPS is 177,251 at a slower **0.705214s TTK**. The encounter is already killed at time zero, so that higher rate is not a faster kill.
+- **Limits and validation:** the production optimizer and damage math did not change. A 500,000-Health expansion was stopped after more than five minutes without a completed profile; no result is claimed. The sampler type-checks with `npx tsc -b --pretty false`, `git diff --check` is clean, and all four final JSON fixtures parse. The fixtures are in `scripts/fixtures/tennohubD139*20261218.json`. Detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (joint Magnetic/Viral fractional volleys)
 
 - **Shared encounter math:** the bounded exact within-trigger Magnetic path now accepts Viral alongside supported status types when exact Viral stack history is available. Floor/ceiling projectile branches carry their own Magnetic eligibility, Viral stacks, defense pools, and later-projectile damage; those Viral stacks remain attached to histories across later attacks.

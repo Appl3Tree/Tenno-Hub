@@ -115,12 +115,14 @@ function variantFamily(path: string): string {
 function better(candidate: ScoredBuild, incumbent: ScoredBuild): boolean {
     if (candidate.timeToKillSeconds !== null) {
         if (incumbent.timeToKillSeconds === null) return true;
-        return candidate.timeToKillSeconds < incumbent.timeToKillSeconds - 1e-9 ||
-            (Math.abs(candidate.timeToKillSeconds - incumbent.timeToKillSeconds) <= 1e-9 &&
-                candidate.damagePerSecond > incumbent.damagePerSecond + 1e-8);
+        // Match the Expected TTK optimizer: once both builds kill, only a
+        // shorter finite kill time is an improvement. DPS is a tie-breaker
+        // only when neither build kills within the encounter cap.
+        return candidate.timeToKillSeconds < incumbent.timeToKillSeconds - 1e-9;
     }
     return incumbent.timeToKillSeconds === null &&
-        candidate.damagePerSecond > incumbent.damagePerSecond + 1e-8;
+        candidate.damagePerSecond > incumbent.damagePerSecond +
+            Math.max(1e-9, Math.abs(incumbent.damagePerSecond) * 1e-12);
 }
 
 function formatBuild(mods: (ModEntry | null)[], ranks: number[]) {
@@ -400,6 +402,11 @@ function runFixture(): void {
     const best = [...scored].sort((left, right) =>
         better(left.score!, right.score!) ? -1 : better(right.score!, left.score!) ? 1 : 0,
     )[0]!;
+    const maximumDpsSample = scored.reduce((bestSoFar, candidate) =>
+        candidate.score!.damagePerSecond > bestSoFar.score!.damagePerSecond
+            ? candidate
+            : bestSoFar,
+    );
     const bestFormaUsed = countPolarityChanges(defaultPolarities, best.polarities);
     const bestCapacityLegal = fitsWithinCapacity(
         capacityConfig,
@@ -433,6 +440,8 @@ function runFixture(): void {
         improvementsFound: improvements.length,
         bestSampledTtkSeconds: best.score?.timeToKillSeconds ?? null,
         bestSampledDps: best.score?.damagePerSecond ?? null,
+        maximumSampledDps: maximumDpsSample.score!.damagePerSecond,
+        maximumDpsSampleTtkSeconds: maximumDpsSample.score!.timeToKillSeconds,
         bestSampledRemovedMods: best.removed,
         bestSampledAddedMods: best.added,
         bestSampledBuild: {

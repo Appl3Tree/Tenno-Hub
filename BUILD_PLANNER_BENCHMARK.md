@@ -1,3 +1,39 @@
+# D139-EXPECTED-TTK-AUDIT-RANKING-ALIGNMENT-20261212
+
+The seeded pair-sample audit previously counted a higher DPS value as an improvement when both builds had the same finite TTK. This did not match the planner: `isExpectedEncounterBetter` only prefers shorter TTK when both candidates kill, and uses DPS only when neither kills inside the encounter cap. The sampler now follows that rule. Production scoring/search code did not change.
+
+## Cross-class sampled pairs
+
+Seed `20261218` sampled **128 exact legal two-mod replacements per profile** under Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. Each proposal replaced two installed mods with two distinct eligible full-catalog mods, reassigned slots, and was checked against the same three-Forma capacity budget. All three profiles found zero sampled TTK improvements:
+
+| Profile | Baseline Expected TTK | Sampled legal pairs | Raw tuples examined | Best sampled TTK | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 0.763011s | 128 | 397 | 1.017348s | 42.69s |
+| Laetum / Normal Attack | 0.645426s | 128 | 193 | 0.903816s | 63.57s |
+| Broken War / Normal Attack | 3.742508s | 128 | 266 | 4.614799s | 51.16s |
+
+The Gram Prime / Heavy Slam Attack control starts at **0s TTK**. The same seeded 256-pair sample has no TTK improvements even though one sampled build reports **177,251 DPS** with a slower **0.705214s TTK**; DPS cannot improve a build that already kills at time zero. The earlier audit comparator incorrectly called equal-zero TTK rate increases improvements.
+
+These are seeded samples, not exhaustive pair neighborhoods or proof of global optimality, Underframe superiority, or in-game accuracy. A 500,000-Health expansion was stopped after more than five minutes without completing its first profile; no result is claimed for it. Desktop Node optimizer times are not browser Worker timings.
+
+Validation: `npx tsc -b --pretty false`, `git diff --check`, and parsing all four final fixture files pass. The production optimizer was not changed; the full repository suite and production build were not rerun for this audit-only correction.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD139BratonPrimeCorpus100kPairSample20261218.json`
+- `scripts/fixtures/tennohubD139LaetumCorpus100kPairSample20261218.json`
+- `scripts/fixtures/tennohubD139BrokenWarCorpus100kPairSample20261218.json`
+- `scripts/fixtures/tennohubD139GramPrimeTtkTieComparatorRegression20261218.json`
+
+Reproduce the cross-class sample and the zero-time tie control with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=128 --swap-size=2 --seed=2674696987 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubD139BratonPrimeCorpus100kPairSample20261218.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Laetum' --attack='Normal Attack' --samples=128 --swap-size=2 --seed=3688601229 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubD139LaetumCorpus100kPairSample20261218.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Broken War' --attack='Normal Attack' --samples=128 --swap-size=2 --seed=407538175 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubD139BrokenWarCorpus100kPairSample20261218.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Gram Prime' --attack='Heavy Slam Attack' --samples=256 --swap-size=2 --seed=1808719369 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --output=scripts/fixtures/tennohubD139GramPrimeTtkTieComparatorRegression20261218.json
+```
+
 # D138-JOINT-MAGNETIC-VIRAL-FRACTIONAL-VOLLEY-20261212
 
 The bounded exact within-trigger Magnetic path now admits ordinary Viral procs when the existing exact Viral-stack history is available. Each supported projectile history carries its own Magnetic eligibility, Viral stack count, defense pools, and later-hit damage through a floor/ceiling multishot volley. These Viral stacks then remain on the retained encounter histories for later attacks.
