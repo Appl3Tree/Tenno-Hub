@@ -25,6 +25,37 @@ Fixtures:
 
 Reproduce with `scripts/auditExpectedTtkPairSample.ts --worker --samples=256 --swap-size=4`, using the weapon, seed, and target values in each fixture.
 
+# D147-CROSS-CLASS-MIXED-POOL-WINDOW-PAIR-SAMPLE-20261212
+
+Seed `20261229` sampled **256** exact legal two-mod replacements for each of 12 cross-class fixed-window optimizer profiles. Every profile used Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. The objective scores direct, status, and attached-damage events resolved in `[0, 5s)`, clipped to the target pools, then divides by five seconds.
+
+The audit exact-scored **3,072** legal pairs, examining **5,967** proposals out of **467,292** raw tuples (**1.28%**). It found one sampled optimizer miss: Braton Prime improves from **215,702.282** to **220,461.055 DPS** (**+2.21%**) by replacing Thermite Rounds + Primed Bane Of Corpus with Rifle Elementalist + Vital Sense. All sampled builds were capacity-legal within three Forma.
+
+| Weapon / attack | Optimizer DPS | Best sampled DPS | Improving pairs |
+| --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 215,702.282 | 220,461.055 | 1 |
+| Cedo / Normal Attack | 248,932.330 | 232,297.803 | 0 |
+| Laetum / Normal Attack | 501,796.920 | 298,655.659 | 0 |
+| Soma Prime / Fully Spooled | 354,201.421 | 249,634.395 | 0 |
+| Broken War / Normal Attack | 30,247.150 | 23,949.794 | 0 |
+| Kuva Nukor / Normal Attack | 600,000.000 | 512,669.940 | 0 |
+| Nataruk / Perfect Shot | 299,256.260 | 236,615.838 | 0 |
+| Torid / Grenade Impact | 53,306.850 | 41,017.630 | 0 |
+| Acceltra Prime / Rocket Explosion | 593,246.550 | 341,973.995 | 0 |
+| Mausolon (Archwing) / Auto | 600,000.000 | 564,310.133 | 0 |
+| Helstrum / Explosion | 1,457.870 | 975.916 | 0 |
+| Gram Prime / Heavy Slam Attack | 270,618.150 | 204,715.512 | 0 |
+
+The Braton result is a bounded sampled two-mod improvement, not an exact one-mod closeout, exhaustive pair result, global-optimality claim, Underframe comparison, or live-game result. Some baseline fixed-window scores reach the 600,000 DPS damage cap. Optimizer runs totaled **370.07s** and sample scoring totaled **161.66s** of local Node time; neither is browser Worker latency.
+
+Reproduce with:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --samples=256 --swap-size=2 --seed=20261229 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD147FixedWindowMixedPoolsPairSample20261212.json
+```
+
+Fixture: `scripts/fixtures/tennohubD147FixedWindowMixedPoolsPairSample20261212.json`.
+
 # D146-KUVA-OGRIS-FIXED-WINDOW-CPU-PROFILE-20261212
 
 A single CPU-profiled Node run repeated the D145 Kuva Ogris / Rocket Explosion optimizer-only case: Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. The regular run took **69.47s**; the profiled run sampled **47,548** CPU frames over **73.01s** and evaluated **2,365** candidates.

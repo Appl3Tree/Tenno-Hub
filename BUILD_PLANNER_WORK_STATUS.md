@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (current-source cross-class mixed-pool window pair sample)
+
+- **Audit:** seed `20261229` sampled 256 exact legal two-mod replacements on each of 12 fixed-window profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. It exact-scored **3,072** legal builds and examined **5,967** proposals from **467,292** raw tuples.
+- **One optimizer miss:** Braton Prime / Normal Attack improved from **215,702.28** to **220,461.06 strict-window DPS** (**+2.21%**) by replacing Thermite Rounds + Primed Bane Of Corpus with Rifle Elementalist + Vital Sense. The resulting build remains within three Forma. This is a two-mod sampled improvement, not yet an exact one-mod closeout or global result.
+- **Other profiles:** no sampled pair improved Cedo (**248,932.33**), Laetum (**501,796.92**), Soma Prime / Fully Spooled (**354,201.42**), Broken War (**30,247.15**), Kuva Nukor (**600,000**), Nataruk (**299,256.26**), Torid / Grenade Impact (**53,306.85**), Acceltra Prime (**593,246.55**), Mausolon (Archwing) (**600,000**), Helstrum (**1,457.87**), or Gram Prime / Heavy Slam (**270,618.15**). Scores are capped at 600,000 where the fixed-window damage reaches the selected cap.
+- **Limits:** This is a seeded two-mod sample covering about **1.28%** of the combined raw proposal universe. It is bounded same-model evidence, not exhaustive pair optimality, Underframe superiority, or live-game validation. The Braton sample is the next optimizer-search follow-up.
+- **Fixture:** `scripts/fixtures/tennohubD147FixedWindowMixedPoolsPairSample20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (fixed-window optimizer CPU profile)
 
 - **Profiled case:** Kuva Ogris / Rocket Explosion on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, three-Forma budget, no Arcane or Exilus search. The unprofiled run took **69.47s**; the profiled run recorded **47,548 samples** over **73.01s** and evaluated **2,365** candidates.
