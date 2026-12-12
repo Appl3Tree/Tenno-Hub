@@ -1,3 +1,49 @@
+## D122-FRACTIONAL-MULTISHOT-MAGNETIC-VIRAL-POOL-HISTORIES-20261212
+
+The D121 joint Magnetic/Viral history path still fell back for fractional multishot even though the encounter already supports canonical floor/ceiling projectile outcomes. The eligibility gates now allow that bounded distribution when the attack supplies the canonical projectile-count outcomes and its damage multiplier matches the expected projectile count. Fractional Magnetic-plus-DoT, seed, accumulator, capped, and unsupported mixed-status configurations retain their prior fallback.
+
+### Exact one-attack oracle
+
+The synthetic attack has 1.5 expected 25-Impact projectiles, 1.5 equally weighted Magnetic/Viral status rolls, and a target with 37.5 Shields. The canonical projectile distribution is one projectile with probability 0.5 and two with probability 0.5. The one-projectile history leaves 12.5 Shields, so its roll can select Magnetic or Viral; the two-projectile history breaks Shields, so both rolls select Viral. The exact result is **0.25 Magnetic / 1.25 Viral applications**, **31.25 direct Shield damage**, and **6.25 expected Shields remaining**. The two-projectile branch's overflow is blocked by the modeled Shield Gate. The previous mean-pool path returned **0.75 applications of each status**. Regression: `conditions fractional multishot Magnetic/Viral outcomes on each retained pool history` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+### Cross-class Expected TTK audit
+
+The target is Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with all status types immune except Magnetic and Viral. Each full-catalog search uses eight standard slots, a Catalyst, MR30, up to three Forma, and no Arcane or Exilus optimization. Each selected build includes both Magnetic and Viral.
+
+| Profile | Optimizer build | Expected TTK | Exact legal one-mod neighbors | Improving neighbors |
+| --- | --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | Rime Rounds, Malignant Force, Speed Trigger, Magnetic Capacity, Serration, Galvanized Chamber, Vile Acceleration, Galvanized Aptitude | 1.252610s | 218 | 0 |
+| Laetum / Normal Attack | Lethal Torrent, Frostbite, Pistol Pestilence, Anemic Agility, Magnetic Might, Hornet Strike, Galvanized Diffusion, Galvanized Shot | 0.742841s | 385 | 0 |
+| Gram Prime / Normal Attack | Galvanized Steel, Primed Fury, Primed Fever Strike, Vicious Frost, Magnetic Rush, Primed Pressure Point, Organ Shatter, Primed Smite Corpus | 2.587907s | 323 | 0 |
+
+Seeded samples checked 64 legal two-mod replacements per profile, using seeds `20261231`–`20261233`. None improved the optimizer baseline; every accepted build was capacity legal.
+
+| Profile | Baseline Expected TTK | Legal pairs | Best sampled TTK | Improvements | Raw proposals examined / universe |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime | 1.252610s | 64 | 1.891962s | 0 | 237 / 47,908 |
+| Laetum | 0.742841s | 64 | 0.938973s | 0 | 105 / 52,948 |
+| Gram Prime | 2.587907s | 64 | 3.510864s | 0 | 118 / 46,284 |
+
+Together, the pair samples examined **460 / 147,140 raw proposals (0.313%)**. Optimizer calls took **30.86s / 43.61s / 28.45s** in local desktop Node. These are bounded same-model miss checks, not exhaustive search, global optimality, native Underframe parity, or browser Worker measurements.
+
+Validation: `targetDamage.test.ts` passes **233/233**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubFractionalMagneticViralBratonPrimeExpectedTtkFullPool20261212.json`
+- `scripts/fixtures/tennohubFractionalMagneticViralLaetumExpectedTtkFullPool20261212.json`
+- `scripts/fixtures/tennohubFractionalMagneticViralGramPrimeExpectedTtkFullPool20261212.json`
+- `scripts/fixtures/tennohubFractionalMagneticViralBratonPrimeExpectedTtkPairSample20261212.json`
+- `scripts/fixtures/tennohubFractionalMagneticViralLaetumExpectedTtkPairSample20261212.json`
+- `scripts/fixtures/tennohubFractionalMagneticViralGramPrimeExpectedTtkPairSample20261212.json`
+
+Reproduce the Braton Prime exact scan and seeded pair sample:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --slots=8 --forma=3 --immune='impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau'
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --samples=64 --swap-size=2 --seed=20261231 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --immune='impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau' --output=scripts/fixtures/tennohubFractionalMagneticViralBratonPrimeExpectedTtkPairSample20261212.json
+```
+
 ## D121-MULTISHOT-MAGNETIC-VIRAL-POOL-HISTORIES-20261212
 
 The finite encounter scorer previously restricted exact Viral stack histories to single-projectile attacks whenever Magnetic was also an eligible proc. For a multishot attack against mixed defense pools, that meant status selection could use the mean Shield/Overguard pool instead of the exact pool state left by the direct-hit outcomes. Magnetic can be ineligible in the already-broken histories while remaining eligible in the histories that retain a defense pool; the status outcome and later Viral multiplier must follow those distinct branches.

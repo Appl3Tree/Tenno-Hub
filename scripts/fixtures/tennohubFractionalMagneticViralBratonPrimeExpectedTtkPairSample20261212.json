@@ -1,0 +1,127 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261231,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Speed Trigger",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 1.2526096033402903,
+  "optimizerDps": 99791.66666666699,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 30582.9,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 237,
+  "rawProposalCoveragePercent": 0.495,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 27.004,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 1.8919624192243696,
+  "bestSampledDps": 66068.9656041081,
+  "bestSampledRemovedMods": [
+    "Vile Acceleration",
+    "Galvanized Aptitude"
+  ],
+  "bestSampledAddedMods": [
+    "Cryo Rounds",
+    "Vital Sense"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Cryo Rounds",
+        "rank": 5
+      },
+      {
+        "name": "Speed Trigger",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

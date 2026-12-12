@@ -5541,6 +5541,41 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(3.75, 10);
     });
 
+    it("conditions fractional multishot Magnetic/Viral outcomes on each retained pool history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 10_000,
+            shields: 37.5,
+            overguard: 0,
+            maxShields: 37.5,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            statusProcWeightsByType: { magnetic: 1, viral: 1 },
+            statusRollsPerAttack: 1.5,
+            statusImmuneTypes: ["electricity"],
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 0.25,
+        });
+
+        // The canonical 1/2-projectile split is 50/50. The one-projectile
+        // branch leaves Shields and can select either status; the two-projectile
+        // branch breaks Shields before proc weighting and produces Viral only.
+        expect(result.directDamageByPool.shields).toBeCloseTo(31.25, 10);
+        // The two-projectile branch breaks Shields and the encounter model's
+        // shield gate blocks the overflow from reaching Health.
+        expect(result.directDamageByPool.health).toBeCloseTo(0, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(6.25, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.25, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(1.25, 10);
+    });
+
     it("weights multi-projectile status sequences per retained pool history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },

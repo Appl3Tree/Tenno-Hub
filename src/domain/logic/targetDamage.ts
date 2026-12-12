@@ -1279,10 +1279,11 @@ export function simulateExpectedWeaponEncounter(
             input.dotAccumulatorDamagePerApplicationByType?.[type] === undefined &&
             input.statusStackCaps?.[type] === undefined,
         );
-    // Integer-projectile Magnetic ordinary-proc stacks can share the joint
-    // branch with one explicitly per-application non-Heat/Gas DoT when that is
-    // the only companion status. Viral, seed, accumulator, capped,
-    // fractional-projectile and multi-type DoT inputs retain their prior fallback.
+    // Magnetic ordinary-proc stacks can share the joint branch with one
+    // explicitly per-application non-Heat/Gas DoT when that is the only
+    // companion status. Canonical fractional projectile counts are enabled
+    // here only for the jointly tracked Magnetic/Viral path; fractional DoT,
+    // seed, accumulator, capped, and multi-type inputs retain their fallback.
     const exactMagneticBreakStackHistoryBaseEligible =
         input.statusProcWeightsByType !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) > 0 &&
@@ -1295,8 +1296,10 @@ export function simulateExpectedWeaponEncounter(
         exactJointProjectileCountDistributionSupported &&
         finiteNonNegative(input.expectedProjectiles ?? 1) > 0 &&
         finiteNonNegative(input.expectedProjectiles ?? 1) <= 12 &&
-        Math.abs(finiteNonNegative(input.expectedProjectiles ?? 1) -
-            Math.round(finiteNonNegative(input.expectedProjectiles ?? 1))) <= 1e-9 &&
+        (Math.abs(finiteNonNegative(input.expectedProjectiles ?? 1) -
+            Math.round(finiteNonNegative(input.expectedProjectiles ?? 1))) <= 1e-9 ||
+            (!statusImmuneTypes.has("viral") &&
+                finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) > 0)) &&
         Math.abs(finiteNonNegative(input.expectedDamageMultiplier ?? input.expectedProjectiles ?? 1) -
             finiteNonNegative(input.expectedProjectiles ?? 1)) <= 1e-9 &&
         externalStatusTypes.length === 0 &&
@@ -1324,8 +1327,7 @@ export function simulateExpectedWeaponEncounter(
         Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
         !input.autoSpoolShotSequenceRule &&
         (finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) <= 1e-9 ||
-            (exactJointProjectileCountDistributionSupported &&
-                Math.abs(exactViralProjectileCount - Math.round(exactViralProjectileCount)) <= 1e-9)) &&
+            exactJointProjectileCountDistributionSupported) &&
         !input.attachedAttackDamageSequence &&
         !input.nightwatchNapalm &&
         finiteNonNegative(input.initialHeatStatusPresenceProbability ?? 0) <= 1e-9 &&

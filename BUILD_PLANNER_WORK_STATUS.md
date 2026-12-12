@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (fractional multishot Magnetic/Viral histories)
+
+- **Shared encounter math:** Canonical fractional multishot now keeps exact Magnetic/Viral proc histories by pairing the floor/ceiling projectile outcomes with their retained post-hit Shield/Overguard states. This is limited to supported Magnetic/Viral inputs; fractional Magnetic-plus-DoT histories and unsupported state shapes retain the existing fallback. Proc rolls still resolve after the direct-hit sequence for a trigger.
+- **Exact one-attack oracle:** At 1.5 expected projectiles, 25 Impact per projectile, 37.5 Shields, and 1.5 equally weighted Magnetic/Viral rolls, the floor/ceiling outcomes produce **0.25 Magnetic / 1.25 Viral applications**, **31.25 direct Shield damage**, and **6.25 expected Shields remaining**. The old mean-pool path predicted 0.75 / 0.75. Shield-gated overflow does not reach Health in this oracle.
+- **Cross-class optimizer audit:** On Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor, Braton Prime, Laetum, and Gram Prime selected builds with both Magnetic and Viral. No improving legal one-mod neighbor was found across **218 / 385 / 323** moves; seeded 64-pair samples found no improvement across **192 total** capacity-legal builds. Laetum's optimizer score shifted from **0.743456s to 0.742841s** Expected TTK with the corrected fractional history.
+- **Validation:** `targetDamage.test.ts` passes **233/233**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Evidence limits:** The full-catalog and sparse-pair audits are bounded same-model checks, not exhaustive search, global optimality, or native Underframe superiority. Desktop Node optimizer timings are not browser Worker timings.
+- **Report/fixtures:** D122 and six reproducible optimizer fixtures are in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (multishot Magnetic/Viral pool-conditioned histories)
 
 - **Shared encounter math:** Exact Viral stack histories now remain enabled for supported integer multishot when Magnetic is also eligible. Proc outcomes are conditioned on each retained post-hit Shield/Overguard state, so Magnetic is excluded only on the histories where those pools are already gone. Fractional projectiles and unsupported state shapes retain the prior fallback.
