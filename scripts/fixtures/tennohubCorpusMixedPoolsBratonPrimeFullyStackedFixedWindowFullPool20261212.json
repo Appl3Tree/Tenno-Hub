@@ -1,0 +1,299 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Braton Prime",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "fullyStacked",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 59,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Spring-Loaded Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "vazarin",
+      "",
+      "",
+      "",
+      "",
+      "madurai",
+      "vazarin",
+      ""
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 746852.1333832904,
+      "damageInWindow": 3734260.666916452,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 84,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 493776.22163205064,
+          "shields": 0,
+          "health": 568145.9274980521
+        },
+        "statusDamageByPool": {
+          "overguard": 6223.7783679495715,
+          "shields": 500000.00000000006,
+          "health": 3701190.2598356134
+        },
+        "statusApplicationsByType": {
+          "impact": 3.29170182068018,
+          "puncture": 5,
+          "slash": 31.27116729646176,
+          "electricity": 51.27116729646161,
+          "magnetic": 10,
+          "viral": 10
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1995730663.8126624
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 5269336.187333666,
+        "damagePerAttack": 62730.19270635316,
+        "damagePerSecond": 1053867.2374667332
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 3734260.666916452,
+        "damagePerSecond": 746852.1333832904,
+        "directDamageByPool": {
+          "overguard": 493776.22163205064,
+          "shields": 0,
+          "health": 568145.9274980521
+        },
+        "statusDamageByPool": {
+          "overguard": 6223.7783679495715,
+          "shields": 500000.00000000006,
+          "health": 2166114.7394183995
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 24989.1,
+        "score": {
+          "damagePerSecond": 746852.1333832904,
+          "damageInWindow": 3734260.666916452,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 512,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 512
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 204,
+  "exactScoresComputed": 204,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 726183.602476666,
+    "damageInWindow": 3630918.0123833297,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Primed Cryo Rounds",
+      "incoming": "Cryo Rounds"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 726183.602476666,
+      "damageInWindow": 3630918.0123833297,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Cryo Rounds",
+        "incoming": "Cryo Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 721030.0850398456,
+      "damageInWindow": 3605150.425199228,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Cryo Rounds",
+        "incoming": "Rime Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 630617.9339189196,
+      "damageInWindow": 3153089.669594598,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "High Voltage",
+        "incoming": "Thermite Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 578497.673668677,
+      "damageInWindow": 2892488.368343385,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Bane Of Corpus"
+      }
+    },
+    {
+      "damagePerSecond": 568470.8184288407,
+      "damageInWindow": 2842354.0921442034,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "High Voltage",
+        "incoming": "Radiated Reload"
+      }
+    },
+    {
+      "damagePerSecond": 558215.0692141391,
+      "damageInWindow": 2791075.3460706957,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "High Voltage",
+        "incoming": "Proton Jet"
+      }
+    },
+    {
+      "damagePerSecond": 536565.9669460921,
+      "damageInWindow": 2682829.8347304603,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Cryo Rounds",
+        "incoming": "Primed Bane Of Corpus"
+      }
+    },
+    {
+      "damagePerSecond": 519484.29065805237,
+      "damageInWindow": 2597421.453290262,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Bladed Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 519484.29065805237,
+      "damageInWindow": 2597421.453290262,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Rifle Elementalist",
+        "incoming": "Vital Sense"
+      }
+    },
+    {
+      "damagePerSecond": 503607.564644114,
+      "damageInWindow": 2518037.82322057,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Spring-Loaded Chamber",
+        "incoming": "Proton Jet"
+      }
+    }
+  ]
+}

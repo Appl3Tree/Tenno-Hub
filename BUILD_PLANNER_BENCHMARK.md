@@ -1,3 +1,31 @@
+## D115-CORPUS-MIXED-POOL-FIXED-WINDOW-NEIGHBORHOODS-20261212
+
+This cross-class audit checks the strict **[0,5s)** fixed-window objective against a mixed Corpus defense profile: **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor**, with `Fully Stacked`, eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. The higher Health pool keeps targets alive through the full window, so the score is not clipped by target death. Each full-catalog optimizer result was followed by an exact legal one-mod neighborhood scan.
+
+| Profile | Optimizer strict-window DPS | Legal one-mod neighbors | Best neighbor | Improving neighbors | Optimizer candidates | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 746,852.133 | 204 | 726,183.602 | 0 | 512 | 24.99s |
+| Lex Prime / Normal Attack | 931,315.159 | 271 | 930,309.358 | 0 | 1,857 | 38.56s |
+| Gram Prime / Normal Attack | 158,925.894 | 301 | 150,326.991 | 0 | 605 | 23.22s |
+
+All three targets retained Health at five seconds. The best one-mod neighbors replace Primed Cryo Rounds with Cryo Rounds for Braton, Pressurized Magazine with Anemic Agility for Lex, and Condition Overload with Primed Fever Strike for Gram. A preliminary 2,000,000-Health attempt killed Braton and Lex inside the window and hit the 600,000-DPS cap; that pass was discarded and is not included in the table.
+
+This is a bounded, within-model local-optimum check, not exhaustive multi-mod search, global optimality, or an Underframe comparison. The encounter's status and pool histories remain bounded and may fall back to mean-field state. Node timings are local desktop timings, not browser Worker latency. No production code changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeFullyStackedFixedWindowFullPool20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeFullyStackedFixedWindowFullPool20261212.json`
+- `scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeFullyStackedFixedWindowFullPool20261212.json`
+
+Reproduce the exact one-mod scan for each weapon:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=fullyStacked --slots=8 --forma=3 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsBratonPrimeFullyStackedFixedWindowFullPool20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Lex Prime' --attack='Normal Attack' --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=fullyStacked --slots=8 --forma=3 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsLexPrimeFullyStackedFixedWindowFullPool20261212.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Gram Prime' --attack='Normal Attack' --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=fullyStacked --slots=8 --forma=3 --runs=1 | Set-Content -LiteralPath scripts/fixtures/tennohubCorpusMixedPoolsGramPrimeFullyStackedFixedWindowFullPool20261212.json -Encoding utf8NoBOM
+```
+
 ## D114-BRATON-HIGH-ARMOR-FULLY-STACKED-FOUR-MOD-SAMPLE-20261212
 
 This follow-up samples coordinated four-mod replacements around the D113 fully stacked Braton Prime winner on Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor. It scores deterministic damage and attached status events in **[0, 5s)**, with `Fully Stacked`, eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Seed **20261221** sampled **256 exact legal four-mod replacements**.

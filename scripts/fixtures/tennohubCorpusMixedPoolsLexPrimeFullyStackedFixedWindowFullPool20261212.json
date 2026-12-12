@@ -1,0 +1,298 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Lex Prime",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "fullyStacked",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 107,
+  "eligibleFullPoolCandidates": 62,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Pressurized Magazine",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "",
+      "naramon",
+      "",
+      "",
+      "madurai",
+      "vazarin"
+    ],
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 931315.1585600808,
+      "damageInWindow": 4656575.792800404,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 14,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 499649.16063689545,
+          "shields": 0,
+          "health": 202854.40183029717
+        },
+        "statusDamageByPool": {
+          "overguard": 350.8393631054065,
+          "shields": 500000.00000000035,
+          "health": 5430030.530149261
+        },
+        "statusApplicationsByType": {
+          "impact": 1.8751143292682921,
+          "puncture": 5,
+          "slash": 1.8751143292682921,
+          "magnetic": 10,
+          "electricity": 19.999999999999964
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1994367115.068018
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 6632884.931979558,
+        "damagePerAttack": 473777.49514139706,
+        "damagePerSecond": 1326576.9863959118
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 4656575.792800404,
+        "damagePerSecond": 931315.1585600808,
+        "directDamageByPool": {
+          "overguard": 499649.16063689545,
+          "shields": 0,
+          "health": 202854.40183029717
+        },
+        "statusDamageByPool": {
+          "overguard": 350.8393631054065,
+          "shields": 500000.00000000035,
+          "health": 3453721.390970106
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 38562.1,
+        "score": {
+          "damagePerSecond": 931315.1585600808,
+          "damageInWindow": 4656575.792800404,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 1857,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 1857
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 271,
+  "exactScoresComputed": 271,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 930309.3577323805,
+    "damageInWindow": 4651546.788661903,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Pressurized Magazine",
+      "incoming": "Anemic Agility"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 930309.3577323805,
+      "damageInWindow": 4651546.788661903,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Pressurized Magazine",
+        "incoming": "Anemic Agility"
+      }
+    },
+    {
+      "damagePerSecond": 924068.9541222785,
+      "damageInWindow": 4620344.770611392,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Pressurized Magazine",
+        "incoming": "Gunslinger"
+      }
+    },
+    {
+      "damagePerSecond": 812654.356361256,
+      "damageInWindow": 4063271.78180628,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Magnetic Might"
+      }
+    },
+    {
+      "damagePerSecond": 803586.3199600888,
+      "damageInWindow": 4017931.599800444,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Sharpened Bullets"
+      }
+    },
+    {
+      "damagePerSecond": 792060.2614221913,
+      "damageInWindow": 3960301.3071109564,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Augur Pact"
+      }
+    },
+    {
+      "damagePerSecond": 779255.4805646035,
+      "damageInWindow": 3896277.4028230174,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Razor Shot"
+      }
+    },
+    {
+      "damagePerSecond": 779040.4171002537,
+      "damageInWindow": 3895202.0855012685,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Concussion Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 764538.1367924861,
+      "damageInWindow": 3822690.6839624303,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Convulsion",
+        "incoming": "Convulsion"
+      }
+    },
+    {
+      "damagePerSecond": 761787.5461869815,
+      "damageInWindow": 3808937.7309349077,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Pressurized Magazine",
+        "incoming": "Scorch"
+      }
+    },
+    {
+      "damagePerSecond": 752871.7795084522,
+      "damageInWindow": 3764358.8975422606,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Jolt",
+        "incoming": "Accelerated Isotope"
+      }
+    }
+  ]
+}

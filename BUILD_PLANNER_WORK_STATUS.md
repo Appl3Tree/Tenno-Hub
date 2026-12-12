@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Corpus mixed-pool fixed-window neighborhoods)
+
+- **Target/objective:** Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Fully Stacked, strict **[0,5s)** damage events. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcanes off.
+- **Exact one-mod neighborhoods:** Braton Prime scored **746,852.133 DPS** with no improving neighbor across **204** legal moves; Lex Prime scored **931,315.159 DPS** across **271**; Gram Prime scored **158,925.894 DPS** across **301**. Best neighbors scored 726,183.602, 930,309.358, and 150,326.991 DPS respectively. Each target retained Health after the full five-second window.
+- **Optimizer timing:** Desktop Node runs evaluated 512 / 1,857 / 605 candidates and took **24.99s / 38.56s / 23.22s** for Braton / Lex / Gram. These are not browser Worker measurements.
+- **Limit:** A preliminary 2,000,000-Health run killed Braton and Lex during the window and hit the 600,000-DPS display cap; that capped pass was discarded. The reported 2B-Health rerun avoids target death truncating the window. This is a bounded same-model one-mod check, not global optimality or an Underframe comparison. Shared pool/status histories remain bounded and can fall back to mean-field state. No production code changed.
+- **Reports:** Three full-pool fixtures and reproduction commands are in `BUILD_PLANNER_BENCHMARK.md` under D115.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (fully stacked Braton coordinated four-mod sample)
 
 - **Target/objective:** Braton Prime / Normal Attack, Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Fully Stacked, strict **[0,5s)** damage events. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcane off.
