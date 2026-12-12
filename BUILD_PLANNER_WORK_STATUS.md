@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## D104-SHARED-MAGNETIC-DOT-MULTISHOT-20261212 — widening rejected pending exact direct-hit oracle
+
+- **Experiment:** Removing the single-projectile guard made 234 of 1,080 synthetic integer-multishot Magnetic/Slash-DoT comparisons differ from the D103 fallback by more than `1e-8`. This was a comparison sweep, not an optimizer audit.
+- **Concrete mismatch:** Four Impact projectiles at 25 damage each, 50% Critical Chance / 2× Critical Damage, 37.5 Shields, 1,000 Health, three attacks, and equal Magnetic/Slash status weights with 8 Slash damage per application produced **300 direct Health damage** under the D103 fallback and **150** under the widened path. Both produced 37.5 direct Shield damage and about 9.333 Slash damage to Health. The extra exact DoT path should not change direct Health damage after Shields are gone; the discrepancy is not understood.
+- **Decision:** The code widening was reverted. The verified single-projectile Magnetic/DoT boundary remains in place. The widened branch has no optimizer-quality or Underframe evidence and must stay blocked until an exact direct-hit/pool-transition oracle explains this change.
+- **Validation:** The widened candidate had passed `targetDamage.test.ts` (213/213), TypeScript, focused ESLint, diff check, and the 999-module production build, but those gates do not resolve the comparison mismatch. Keep the D103 validation record as the validation for current source.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (single-projectile Magnetic/DoT crit-seed histories)
 
 - **Shared encounter math:** Pool-conditioned ordinary-proc vectors now preserve every eligible non-Magnetic status when Magnetic is unavailable, while recording Magnetic as zero for that branch. This keeps Slash counts and their direct-hit critical seeds attached to the same pool histories instead of replacing the entire vector with a synthetic Magnetic-only outcome.
