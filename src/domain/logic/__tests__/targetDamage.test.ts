@@ -462,6 +462,39 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps multi-roll projectile crit seeds joint with mixed defense pools", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 100_000,
+            shields: 62.5,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack: 4,
+            dotDamagePerAttackByType: { slash: 48 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // Two normal pellets leave 12.5 Shields, while any critical pellet
+        // breaks them. Two Slash/Radiation rolls per pellet then preserve each
+        // proc's source seed: the first tick averages 4/3 Shield damage in the
+        // all-normal branch and 20/3 Health damage across shield-break branches.
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(2, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(2, 10);
+        expect(result.statusDamageByPool.shields).toBeCloseTo(4 / 3, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(20 / 3, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("reuses DoT history slots after an event's final tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},
