@@ -22,11 +22,22 @@ The current full-catalog Expected TTK optimizer was audited on Corpus / 100,000 
 
 All three selected builds and scores match D125. These are bounded one-mod local optima under the current model, not global or multi-mod optimality, native Underframe superiority, or live-game accuracy. The profiles do not directly exercise D130's Tau-conditioned fractional history path. Local Node timings are uncontrolled single runs and are not browser Worker latency.
 
+Seeded pair samples checked **64 legal two-mod replacements per profile**. No sampled build improved Expected TTK. The sampler accepts a uniform sample without replacement from legal proposals; the raw proposal counts and universes show that these are small samples of the available pair space.
+
+| Profile | Seed | Legal pairs sampled | Raw proposals examined / universe | Improving pairs | Best sampled TTK |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 20261213 | 64 | 179 / 47,908 | 0 | 1.318536s |
+| Laetum / Normal Attack | 20261214 | 64 | 94 / 52,948 | 0 | 0.799649s |
+| Gram Prime / Normal Attack | 20261215 | 64 | 125 / 46,284 | 0 | 3.479157s |
+
 Fixtures:
 
 - `scripts/fixtures/tennohubD130BratonExpectedTtkFullPoolNeighborhood20261212.json`
 - `scripts/fixtures/tennohubD130LaetumExpectedTtkFullPoolNeighborhood20261212.json`
 - `scripts/fixtures/tennohubD130GramPrimeExpectedTtkFullPoolNeighborhood20261212.json`
+- `scripts/fixtures/tennohubD130BratonExpectedTtkPairSample20261213.json`
+- `scripts/fixtures/tennohubD130LaetumExpectedTtkPairSample20261213.json`
+- `scripts/fixtures/tennohubD130GramPrimeExpectedTtkPairSample20261213.json`
 
 Reproduce Braton Prime with:
 

@@ -6,8 +6,9 @@ Last updated: 2026-12-12
 
 - **Audit:** Replayed the current full-catalog Expected TTK optimizer on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Exact-scored every legal one-mod add/remove/replace around each result.
 - **Results:** Braton Prime returned **0.763011s** with no improving move across **204** legal neighbors (41.49s optimizer); Laetum returned **0.645426s** with no improvement across **412** neighbors (61.20s); Gram Prime returned **2.919127s** with no improvement across **332** neighbors (15.45s). All selected builds and scores match D125.
+- **Pair samples:** Seeded **64 legal two-mod replacements per profile** found no improvements across **192** sampled builds. Raw proposal counts were 179 / 94 / 125 for Braton Prime / Laetum / Gram Prime; these are samples, not exhaustive pair neighborhoods.
 - **Limits:** These are bounded local one-mod checks, not global optimality, multi-mod optimality, Underframe superiority, or live-game evidence. The profiles do not directly exercise the new Tau-conditioned fractional path; D130's exact synthetic oracle remains the evidence for that correction. Node timings are not browser Worker measurements.
-- **Fixtures:** `scripts/fixtures/tennohubD130BratonExpectedTtkFullPoolNeighborhood20261212.json`, `scripts/fixtures/tennohubD130LaetumExpectedTtkFullPoolNeighborhood20261212.json`, and `scripts/fixtures/tennohubD130GramPrimeExpectedTtkFullPoolNeighborhood20261212.json`.
+- **Fixtures:** The three `tennohubD130*ExpectedTtkFullPoolNeighborhood20261212.json` files and three `tennohubD130*ExpectedTtkPairSample20261213.json` files under `scripts/fixtures/`.
 
 ## CURRENT CHECKPOINT — 2026-12-12 (Tau-conditioned fractional status histories across attacks)
 
