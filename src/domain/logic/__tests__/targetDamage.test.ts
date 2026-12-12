@@ -4389,6 +4389,99 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.corrosive).toBeCloseTo(2, 10);
     });
 
+    it("applies multiple Corrosive rolls from one pellet to the next pellet", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { corrosive: 1 },
+            statusRollsPerAttack: 4,
+        });
+
+        // Each pellet gets two guaranteed rolls. Both Corrosive stacks from
+        // pellet one apply after that hit and reduce armor before pellet two.
+        expect(result.directDamageByPool.health).toBeCloseTo(
+            100 * enemyArmorDamageMultiplier(100) + 100 * enemyArmorDamageMultiplier(68),
+            10,
+        );
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(4, 10);
+    });
+
+    it("retains Corrosive stack-count probabilities across same-volley status types", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { corrosive: 1, radiation: 1 },
+            statusRollsPerAttack: 4,
+        });
+        const armorWeightedDamageAfterFirstPellet =
+            0.25 * enemyArmorDamageMultiplier(100) +
+            0.5 * enemyArmorDamageMultiplier(74) +
+            0.25 * enemyArmorDamageMultiplier(68);
+
+        // Each of pellet one's two status rolls independently selects
+        // Corrosive or Radiation. Preserve the 0/1/2 Corrosive stack counts
+        // when scoring pellet two instead of using the mean strip.
+        expect(result.directDamageByPool.health).toBeCloseTo(
+            100 * enemyArmorDamageMultiplier(100) + 100 * armorWeightedDamageAfterFirstPellet,
+            10,
+        );
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(2, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(2, 10);
+    });
+
+    it("branches fractional multiple Corrosive rolls per pellet exactly", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { corrosive: 1 },
+            statusRollsPerAttack: 3,
+        });
+
+        // Each pellet has one guaranteed Corrosive roll and a 50% chance of
+        // a second. Pellet two therefore sees one stack half the time and two
+        // stacks half the time.
+        expect(result.directDamageByPool.health).toBeCloseTo(
+            100 * enemyArmorDamageMultiplier(100) +
+                50 * enemyArmorDamageMultiplier(74) +
+                50 * enemyArmorDamageMultiplier(68),
+            10,
+        );
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(3, 10);
+    });
+
     it("keeps critical and same-volley neutral-proc outcomes on one branch", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

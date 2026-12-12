@@ -2735,8 +2735,6 @@ export function simulateExpectedWeaponEncounter(
                 totalEligibleWeight += weight;
             }
             if (types.length === 0 || totalEligibleWeight <= 0) return false;
-            if (types.includes("corrosive") && statusRolls / projectileCount > 1 + 1e-9) return false;
-
             const typeProbabilities = Object.fromEntries(types.map((type) => [
                 type,
                 finiteNonNegative(statusWeights[type] ?? 0) / totalEligibleWeight,
@@ -2965,18 +2963,13 @@ export function simulateExpectedWeaponEncounter(
                                 if (statusOutcome.probability <= 0) continue;
                                 let nextStatusMask = branch.statusMask;
                                 nextStatusMask |= statusOutcome.statusMask;
-                                const corrosiveBit = typeBits.get("corrosive") ?? 0;
-                                const corrosiveProc = corrosiveBit > 0 &&
-                                    (statusOutcome.statusMask & corrosiveBit) !== 0
-                                    ? 1
-                                    : 0;
                                 addBranch(merged, {
                                     pools: nextPools,
                                     enemyShieldGateUntil: nextEnemyShieldGateUntil,
                                     statusMask: nextStatusMask,
                                     corrosiveStacksFromVolley: Math.min(
                                         maximumCorrosiveStacksFromVolley,
-                                        branch.corrosiveStacksFromVolley + corrosiveProc,
+                                        branch.corrosiveStacksFromVolley + statusOutcome.corrosiveCount,
                                     ),
                                     probability: hitBranchProbability *
                                         finiteNonNegative(statusOutcome.probability),
@@ -6832,10 +6825,11 @@ function weightedStatusProcCountVectorDistribution(
 
 interface StatusTypePresenceOutcome {
     statusMask: number;
+    corrosiveCount: number;
     probability: number;
 }
 
-/** Exact bounded status-type presence outcomes for the status rolls on one projectile. */
+/** Exact bounded status-type presence and Corrosive-count outcomes for one projectile. */
 function weightedStatusTypePresenceDistributionPerProjectile(
     statusRollCountRaw: number,
     typeProbabilitiesByType: Partial<Record<StatusDamageType, number>>,
@@ -6855,6 +6849,9 @@ function weightedStatusTypePresenceDistributionPerProjectile(
     if (selectedMass <= 0 || selectedMass > 1 + 1e-9) return null;
 
     const typeBits = new Map(uniqueTypes.map((type, index) => [type, 1 << index]));
+    const maskSpace = 1 << uniqueTypes.length;
+    const encodeOutcome = (statusMask: number, corrosiveCount: number) =>
+        corrosiveCount * maskSpace + statusMask;
     const applyStatusRoll = (
         outcomes: Map<number, number>,
         rollProbability: number,
@@ -6864,20 +6861,28 @@ function weightedStatusTypePresenceDistributionPerProjectile(
         if (selectedRollMass > 1 + 1e-9) return null;
 
         const next = new Map<number, number>();
-        const add = (mask: number, probability: number) => {
+        const add = (mask: number, corrosiveCount: number, probability: number) => {
             if (probability <= 0) return;
-            next.set(mask, (next.get(mask) ?? 0) + probability);
+            const key = encodeOutcome(mask, corrosiveCount);
+            next.set(key, (next.get(key) ?? 0) + probability);
         };
         const noProcProbability = Math.max(0, 1 - selectedRollMass);
-        for (const [mask, probability] of outcomes) {
-            add(mask, probability * noProcProbability);
+        for (const [key, probability] of outcomes) {
+            const mask = key % maskSpace;
+            const corrosiveCount = Math.floor(key / maskSpace);
+            add(mask, corrosiveCount, probability * noProcProbability);
             for (let typeIndex = 0; typeIndex < uniqueTypes.length; typeIndex++) {
                 const selectedProbability = selectedProbabilities[typeIndex] ?? 0;
                 if (selectedProbability <= 0) continue;
-                add(mask | (typeBits.get(uniqueTypes[typeIndex]!) ?? 0), probability * selectedProbability);
+                const type = uniqueTypes[typeIndex]!;
+                add(
+                    mask | (typeBits.get(type) ?? 0),
+                    corrosiveCount + (type === "corrosive" ? 1 : 0),
+                    probability * selectedProbability,
+                );
             }
         }
-        return next.size <= 2 ** uniqueTypes.length ? next : null;
+        return next.size <= maskSpace * 7 ? next : null;
     };
 
     const wholeRolls = Math.floor(statusRollCount);
@@ -6897,8 +6902,17 @@ function weightedStatusTypePresenceDistributionPerProjectile(
     const totalProbability = [...outcomes.values()].reduce((sum, probability) => sum + probability, 0);
     if (totalProbability <= 0) return null;
     return [...outcomes.entries()]
-        .sort(([leftMask], [rightMask]) => leftMask - rightMask)
-        .map(([statusMask, probability]) => ({ statusMask, probability: probability / totalProbability }));
+        .sort(([leftKey], [rightKey]) => {
+            const leftMask = leftKey % maskSpace;
+            const rightMask = rightKey % maskSpace;
+            return leftMask - rightMask ||
+                Math.floor(leftKey / maskSpace) - Math.floor(rightKey / maskSpace);
+        })
+        .map(([key, probability]) => ({
+            statusMask: key % maskSpace,
+            corrosiveCount: Math.floor(key / maskSpace),
+            probability: probability / totalProbability,
+        }));
 }
 
 /**

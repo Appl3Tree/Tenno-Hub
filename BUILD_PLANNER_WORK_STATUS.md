@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (multi-roll Corrosive same-volley history)
+
+- **Shared encounter math:** The bounded same-volley projectile transition now retains the exact number of Corrosive procs from each pellet, in addition to the distinct status-type mask. Multiple rolls from one pellet apply after that pellet and reduce armor for later pellets. Integer, mixed-type, and fractional-roll outcomes are carried through the bounded history.
+- **Exact oracles:** Two guaranteed Corrosive rolls per pellet score the second 100-Impact pellet against 68 Armor; two equally weighted Corrosive/Radiation rolls preserve the 0/1/2-stack probabilities; and 1.5 Corrosive rolls per pellet branch the second hit between 74 and 68 Armor. `targetDamage.test.ts` passes **204/204**.
+- **Validation:** Test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing large-chunk warning remains.
+- **Bounds:** Exact sequencing remains limited to at most six projectiles and six status rolls per projectile, the current transition/outcome bounds, supported neutral status types plus Corrosive, and the existing pool-history guards. DoT, Tau, Magnetic break streams, forced/external/unique status sources, unsupported attack sequences, and overflow retain fallback scoring. The recent full-pool optimizer trials did not select above-100% Corrosive builds, so they are not cited as coverage of this extension.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (Corrosive mixed-defense optimizer regression refresh)
 
 - **Optimizer impact:** The D90 same-volley Corrosive correction changes Laetum's mixed-defense Corpus Expected TTK winner from the previous Jolt list at **4.1053s** to **4.0000s** with Primed Expel Corpus, Frostbite, Primed Convulsion, Scorch, Anemic Agility, Galvanized Shot, Galvanized Diffusion, and Pistol Elementalist. A full exact one-mod scan found no improvement across **271** legal neighbors; the local Node audit took **127.7s**. Fixture: `scripts/fixtures/tennohubCorrosiveVolleyLaetumMixedPoolFullPoolAudit20261211.json`.

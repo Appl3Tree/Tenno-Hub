@@ -1,3 +1,17 @@
+## D93-CORROSIVE-MULTIROLL-SAME-VOLLEY-HISTORY-20261211
+
+The bounded same-volley status helper now keeps both distinct status presence and the exact Corrosive proc count for each projectile. A Corrosive proc is applied after its own pellet; multiple rolls on that pellet all contribute to the armor state seen by later pellets. Fractional status rolls retain their extra-roll probability, and mixed Corrosive/Radiation outcomes keep the stack count correlated with the distinct status mask. When branch/outcome bounds are exceeded, the existing fallback remains in force.
+
+Three closed-form regressions exercise the extension:
+
+- Two projectiles with two guaranteed Corrosive rolls each use 100 Armor for pellet one and 68 Armor for pellet two. Expected Health damage is `100 × armorMultiplier(100) + 100 × armorMultiplier(68)`.
+- Two rolls per pellet independently select Corrosive or Radiation at equal probability. Pellet two is scored across the exact 0/1/2 Corrosive stack branches: `100 × armorMultiplier(100) + 100 × (0.25 × armorMultiplier(100) + 0.5 × armorMultiplier(74) + 0.25 × armorMultiplier(68))`.
+- Three total rolls across two projectiles produce 1.5 rolls per pellet. Pellet two is scored with one Corrosive stack half the time and two stacks half the time, and the full attack averages three Corrosive applications.
+
+`targetDamage.test.ts` passes **204/204**. Test-project TypeScript, focused ESLint, and `git diff --check` pass; `npm run build` transforms **999 modules** and succeeds with the existing large-chunk warning. The full repository suite remains incomplete as recorded in D91. Full-pool Braton Prime, Kuva Kohm, and Gram Prime trials did not select builds with more than one Corrosive roll per pellet, so they are not presented as optimizer validation of this extension. The prior D90 rifle/pistol one-mod audits still cover the surrounding single-roll path, not this multi-roll addition.
+
+The extension does not broaden exact tracking to DoT, Tau, Magnetic break streams, forced/external/unique proc sources, blocked-area Shield Gate, or unsupported sequences. It does not add weapon-specific mechanics.
+
 ## D91-CORROSIVE-MIXED-DEFENSE-OPTIMIZER-REFRESH-20261211
 
 The D90 same-volley Corrosive transition changes the Laetum optimizer choice on Corpus / Realistic / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor. The previous regression expected a Jolt build at **4.105263s**. The current optimizer selects Primed Expel Corpus R10, Frostbite R3, Primed Convulsion R10, Scorch R3, Anemic Agility R5, Galvanized Shot R10, Galvanized Diffusion R10, and Pistol Elementalist R5 at **4.000000s**. The full exact legal one-mod neighborhood has **271** builds and no improvement; optimizer time was **127.7s** in one local Node run. This is a bounded same-model local-search result, not global optimality or Underframe superiority.
