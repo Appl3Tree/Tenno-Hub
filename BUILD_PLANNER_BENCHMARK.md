@@ -1,3 +1,19 @@
+# D128-TAU-CROSS-ATTACK-STACK-HISTORIES-20261212
+
+The scorer previously carried only the mean Tau count between attacks. Because Tau is capped and each stack expires independently, that can overstate both active stacks and the extra ordinary status rolls. Supported static integer-projectile attacks now keep Tau expiry times on the bounded encounter histories and project each later attack from its branch's discrete stack count. Tau counts share the event's status vector, so supported downstream DoT/viral histories remain correlated. Existing encounter-state and transition bounds still force the expected-stack fallback when exceeded.
+
+## Exact bounded stack-cap oracle
+
+With one projectile, three ordinary rolls per attack, equal Tau/Slash weights, a three-stack Tau cap, and three attacks 0.01 seconds apart, Tau stacks remain active throughout. Independent enumeration gives Tau as **min(Binomial(9, 0.5), 3)**, with **2.888671875** expected added stacks. The three Slash baselines contribute 4.5; Tau adds **0.15 × (E[min(Binomial(3, 0.5), 3)] + E[min(Binomial(6, 0.5), 3)])**, for **5.1046875** Slash applications. The prior mean-stack projection would return 3 Tau / 5.175 Slash in this profile.
+
+## Exact expiration-boundary oracle
+
+The same three-roll status profile attacks at 0s, 4s, and 8s. Each of the first two events draws K from Binomial(3, 0.5), and the second adds `min(K₂, 3 − K₁)`. At exactly 8s the first cohort expires; the second remains and constrains the third event. Enumerating all 64 Tau-proc histories gives **3.796875 Tau** and **4.8796875 Slash** total applications. The scalar mean-stack estimate would return 4.5 / 4.95 for this sequence.
+
+Both regressions are in `src/domain/logic/__tests__/targetDamage.test.ts`; their inputs and expected values are in `scripts/fixtures/tennohubTauCrossAttackStackHistories20261212.json`.
+
+Validation: `targetDamage.test.ts` passes **239/239**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun. No new optimizer or native Underframe result is claimed; D125 remains the latest cross-class optimizer neighborhood audit. These synthetic cases validate bounded simulator math and do not establish live-game parity.
+
 # D127-MULTIPLE-DOT-PROJECTILE-CRIT-SEEDS-AND-POOL-CAPS-20261212
 
 This regression audit checks that separate DoT types retain the critical seed of the projectile that applied each proc, even when direct hits and later ticks are capped by the target's remaining Health. No production scoring code changed.

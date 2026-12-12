@@ -850,6 +850,8 @@ interface TauSequencedStatusDistribution {
 
 interface PoolConditionedJointStatusProcCountDistribution {
     magneticAvailable: boolean;
+    /** Exact active Tau stack count when the attack was projected for a Tau history. */
+    tauStacks?: number;
     distribution: JointStatusProcCountDistribution;
 }
 
@@ -900,6 +902,8 @@ interface EncounterPoolState {
     fractionalProjectilePresence?: boolean;
     /** Per-stack Viral expiration times while its bounded attack history is exact. */
     viralStackExpiries?: number[];
+    /** Per-stack Tau expiration times while its bounded attack history is exact. */
+    tauStackExpiries?: number[];
     /** Exact Corrosive stack expiries and Heat ramp state while the bounded armor history is supported. */
     armorStatusHistory?: EncounterArmorStatusHistory;
     /** Exact Cold/Puncture stack history for critical outcomes on bounded direct-hit paths. */
@@ -1100,11 +1104,13 @@ interface HeatDotState {
  * attacks until a bounded state/transition limit is reached, then collapse to
  * conditional mean pools. It preserves event order and pool depletion,
  * and can accumulate expected Viral, Corrosive, Magnetic, Cold, Puncture, and
- * Tau stacks between attacks. Tau vulnerability boosts later ordinary rolls for
- * other status types, while forced applications stay independent. Fractional
- * expected stacks are a mean-field estimate, not random rolls; Viral, Magnetic,
- * and Corrosive use tracked status-presence probability for their first-stack
- * bonus. Heat armor strip uses its documented ramp/decay timeline; same-source Heat DoT refresh/stacking
+ * Tau stacks between attacks. Supported integer-projectile Tau histories retain
+ * discrete stack expirations across attacks; unsupported status shapes and
+ * state-budget collapses use the expected-stack estimate. Tau vulnerability
+ * boosts later ordinary rolls for other status types, while forced applications
+ * stay independent. Viral, Magnetic, and Corrosive use tracked status-presence
+ * probability for their first-stack bonus. Heat armor strip uses its documented
+ * ramp/decay timeline; same-source Heat DoT refresh/stacking
  * is one shared tick stream. Up to three active per-event DoT proc-count cohorts
  * remain exact; their packed history slots are reused after the final tick.
  * Simultaneous Electricity ticks share one pulse
@@ -1319,11 +1325,33 @@ export function simulateExpectedWeaponEncounter(
         !input.attachedAttackDamageSequence &&
         !input.nightwatchNapalm &&
         (input.uniqueStatusProcsPerAttack?.length ?? 0) === 0;
+    // Preserve discrete Tau stacks on bounded encounter histories. Unsupported
+    // event shapes fall back before their status branch is committed.
+    let exactTauStackHistoryEnabled =
+        input.statusProcWeightsByType !== undefined &&
+        input.statusRollsPerAttack !== undefined &&
+        finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) > 0 &&
+        !statusImmuneTypes.has("tau") &&
+        finiteNonNegative(input.statusRollsPerAttack) > 0 &&
+        Number.isInteger(exactViralProjectileCount) &&
+        exactViralProjectileCount > 0 && exactViralProjectileCount <= 12 &&
+        Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
+        externalStatusTypes.length === 0 &&
+        !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
+        !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
+        (!Number.isFinite(input.statusStackCaps?.tau) ||
+            finiteNonNegative(input.statusStackCaps?.tau ?? 0) > 0) &&
+        finiteNonNegative(input.statusDurationMultiplier ?? 1) > 0 &&
+        !input.autoSpoolShotSequenceRule &&
+        !input.attachedAttackDamageSequence &&
+        !input.nightwatchNapalm &&
+        (input.uniqueStatusProcsPerAttack?.length ?? 0) === 0;
     const exactViralStackHistoryEnabled =
         input.statusProcWeightsByType !== undefined &&
         input.statusRollsPerAttack !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) > 0 &&
-        (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9) &&
+        (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9 ||
+            exactTauStackHistoryEnabled) &&
         !statusImmuneTypes.has("viral") &&
         externalStatusTypes.length === 0 &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
@@ -1356,7 +1384,8 @@ export function simulateExpectedWeaponEncounter(
         input.statusRollsPerAttack !== undefined &&
         finiteNonNegative(input.statusRollsPerAttack) > 0 &&
         exactJointProjectileCountDistributionSupported &&
-        (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9) &&
+        (statusImmuneTypes.has("tau") || finiteNonNegative(input.statusProcWeightsByType.tau ?? 0) <= 1e-9 ||
+            exactTauStackHistoryEnabled) &&
         (finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) <= 1e-9 ||
             exactViralStackHistoryEnabled) &&
         (statusImmuneTypes.has("magnetic") ||
@@ -1486,6 +1515,7 @@ export function simulateExpectedWeaponEncounter(
             activeDotStatusDamageMultipliers: Array.from({ length: initialTrackedDotStatusCohorts }, () => 1),
             pendingDotDamageMultipliersByType: undefined,
             ...(exactViralStackHistoryEnabled ? { viralStackExpiries: [] } : {}),
+            ...(exactTauStackHistoryEnabled ? { tauStackExpiries: [] } : {}),
             ...(exactJointStatusHistoryEnabled ? {
                 armorStatusHistory: { corrosiveStackExpiries: [], heatArmorStripState: null },
                 criticalStatusHistory: {
@@ -1569,6 +1599,9 @@ export function simulateExpectedWeaponEncounter(
         state.viralStackExpiries === undefined
             ? "viral-untracked"
             : `viral:${state.viralStackExpiries.map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
+        state.tauStackExpiries === undefined
+            ? "tau-untracked"
+            : `tau:${state.tauStackExpiries.map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
     ].join("|");
     const mergeEncounterPoolStates = (
         states: EncounterPoolState[],
@@ -1602,10 +1635,17 @@ export function simulateExpectedWeaponEncounter(
             return meanFieldState;
         }));
     };
+    const dropExactTauStackHistory = () => {
+        if (!exactTauStackHistoryEnabled) return;
+        exactTauStackHistoryEnabled = false;
+        for (const state of encounterPoolStates) delete state.tauStackExpiries;
+        encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);
+    };
     const collapseEncounterPoolStates = (
         newlyActiveDotStatusSlots: readonly number[] = [],
         forcePoolCollapse = false,
     ) => {
+        if (exactTauStackHistoryEnabled) dropExactTauStackHistory();
         if (exactJointStatusHistoryEnabled) {
             disableExactJointStatusHistory();
             if (!forcePoolCollapse && encounterPoolStates.length <= maxEncounterPoolStates) {
@@ -1706,7 +1746,7 @@ export function simulateExpectedWeaponEncounter(
         projectileOutcomes?: readonly StatusProcCountVectorOutcome[],
         attackTime?: number,
         poolConditionedDistributions?: readonly PoolConditionedJointStatusProcCountDistribution[],
-        dotTypesToTrack: readonly StatusDamageType[] = types.filter((type) => type !== "viral"),
+        dotTypesToTrack: readonly StatusDamageType[] = types.filter((type) => type !== "viral" && type !== "tau"),
         armorStatusTypesToTrack: readonly StatusDamageType[] = [],
         criticalStatusTypesToTrack: readonly StatusDamageType[] = [],
         statusCountTypesToTrack: readonly StatusDamageType[] = [],
@@ -1717,7 +1757,8 @@ export function simulateExpectedWeaponEncounter(
         const trackedArmorStatusTypeSet = new Set(armorStatusTypesToTrack);
         const trackedCriticalStatusTypeSet = new Set(criticalStatusTypesToTrack);
         const trackedStatusCountTypeSet = new Set(statusCountTypesToTrack);
-        const branchesViralStacks = uniqueTypes.includes("viral");
+        const branchesViralStacks = exactViralStackHistoryEnabled && uniqueTypes.includes("viral");
+        const branchesTauStacks = exactTauStackHistoryEnabled && uniqueTypes.includes("tau");
         const normalizeOutcomes = (source: readonly StatusProcCountVectorOutcome[]) => {
             const normalized = source.filter((outcome) => outcome.probability > 0);
             return {
@@ -1726,22 +1767,24 @@ export function simulateExpectedWeaponEncounter(
             };
         };
         const baseDistribution = normalizeOutcomes(outcomes);
-        const conditionedDistributions = new Map<boolean, ReturnType<typeof normalizeOutcomes>>();
-        const conditionedProjectileDistributions = new Map<boolean, ReturnType<typeof normalizeOutcomes>>();
+        const conditionedDistributions = new Map<string, ReturnType<typeof normalizeOutcomes>>();
+        const conditionedProjectileDistributions = new Map<string, ReturnType<typeof normalizeOutcomes>>();
         const fractionalConditionedDistributions = new Map<boolean, {
             withoutExtraProjectile: ReturnType<typeof normalizeOutcomes>;
             withExtraProjectile: ReturnType<typeof normalizeOutcomes>;
             withoutExtraProjectileByProjectile?: ReturnType<typeof normalizeOutcomes>;
             withExtraProjectileByProjectile?: ReturnType<typeof normalizeOutcomes>;
         }>();
+        const statusConditionKey = (magneticAvailable: boolean, tauStacks: number | undefined) =>
+            `${Number(magneticAvailable)}:${tauStacks ?? "*"}`;
         for (const conditioned of poolConditionedDistributions ?? []) {
             conditionedDistributions.set(
-                conditioned.magneticAvailable,
+                statusConditionKey(conditioned.magneticAvailable, conditioned.tauStacks),
                 normalizeOutcomes(conditioned.distribution.outcomes),
             );
             if (conditioned.distribution.projectileOutcomes) {
                 conditionedProjectileDistributions.set(
-                    conditioned.magneticAvailable,
+                    statusConditionKey(conditioned.magneticAvailable, conditioned.tauStacks),
                     normalizeOutcomes(conditioned.distribution.projectileOutcomes),
                 );
             }
@@ -1789,6 +1832,18 @@ export function simulateExpectedWeaponEncounter(
             : undefined;
         const magneticAvailabilityForState = (state: EncounterPoolState) =>
             state.pools.overguard > Number.EPSILON || state.pools.shields > Number.EPSILON;
+        const tauStackCountForState = (state: EncounterPoolState) =>
+            branchesTauStacks && Number.isFinite(attackTime) && state.tauStackExpiries !== undefined
+                ? state.tauStackExpiries.filter((expiresAt) => expiresAt > attackTime! + 1e-9).length
+                : undefined;
+        const statusConditionKeyForState = (state: EncounterPoolState) =>
+            statusConditionKey(magneticAvailabilityForState(state), tauStackCountForState(state));
+        const conditionedDistributionForState = (state: EncounterPoolState) =>
+            conditionedDistributions.get(statusConditionKeyForState(state)) ??
+            conditionedDistributions.get(statusConditionKey(magneticAvailabilityForState(state), undefined));
+        const conditionedProjectileDistributionForState = (state: EncounterPoolState) =>
+            conditionedProjectileDistributions.get(statusConditionKeyForState(state)) ??
+            conditionedProjectileDistributions.get(statusConditionKey(magneticAvailabilityForState(state), undefined));
         const fractionalDistributionForState = (state: EncounterPoolState) => {
             if (state.fractionalProjectilePresence === undefined) return undefined;
             const conditioned = fractionalConditionedDistributions.get(magneticAvailabilityForState(state));
@@ -1820,7 +1875,7 @@ export function simulateExpectedWeaponEncounter(
                 return fractionalProjectileDistributionForState(state);
             }
             if (!hasConditionedDistributions) return baseProjectileDistribution;
-            return conditionedProjectileDistributions.get(magneticAvailabilityForState(state));
+            return conditionedProjectileDistributionForState(state);
         };
         // When proc weights depend on the retained pool class, each class must
         // supply its own per-projectile outcome distribution before DoT seeds
@@ -1886,7 +1941,10 @@ export function simulateExpectedWeaponEncounter(
             allDistributions.some((distribution) => distribution.outcomes.some((outcome) =>
                 uniqueTypes.some((type) => {
                     const count = outcome.counts[type] ?? 0;
-                    return !Number.isInteger(count) || count < 0 || count > MAX_EXACT_DOT_PROCS_PER_TYPE;
+                    const maximumCount = type === "tau"
+                        ? Math.min(10, finiteNonNegative(input.statusStackCaps?.tau ?? 10))
+                        : MAX_EXACT_DOT_PROCS_PER_TYPE;
+                    return !Number.isInteger(count) || count < 0 || count > maximumCount;
                 }),
             )) ||
             (hasPendingProjectilePresence && !fractionalProjectileOutcomes) ||
@@ -1897,28 +1955,33 @@ export function simulateExpectedWeaponEncounter(
             (hasConditionedDistributions && encounterPoolStates.some((state) =>
                 fractionalProjectileOutcomes
                     ? !fractionalConditionedDistributions.has(magneticAvailabilityForState(state))
-                    : !conditionedDistributions.has(magneticAvailabilityForState(state)),
+                    : !conditionedDistributionForState(state),
             )) ||
             (branchesViralStacks && (
                 !exactViralStackHistoryEnabled ||
                 !Number.isFinite(attackTime) ||
                 encounterPoolStates.some((state) => state.viralStackExpiries === undefined)
             )) ||
+            (branchesTauStacks && (
+                !Number.isFinite(attackTime) ||
+                encounterPoolStates.some((state) => state.tauStackExpiries === undefined)
+            )) ||
             (trackedArmorStatusTypeSet.size > 0 && !Number.isFinite(attackTime)) ||
             encounterPoolStates.length === 0
         ) return undefined;
         const maximumOutcomeCount = Math.max(...allDistributions.map((distribution) => distribution.outcomes.length));
-        const maxStatesForBranch = branchesViralStacks ? maxViralDotHistoryStates : maxEncounterPoolStates;
+        const maxStatesForBranch = branchesViralStacks || branchesTauStacks
+            ? maxViralDotHistoryStates
+            : maxEncounterPoolStates;
         const projectedStateCount = hasConditionedDistributions
             ? encounterPoolStates.reduce((sum, state) => {
-                const magneticAvailable = magneticAvailabilityForState(state);
                 const conditionalOutcomeCount = (fractionalProjectileOutcomes
                     ? fractionalDistributionForState(state)?.outcomes.length
-                    : conditionedDistributions.get(magneticAvailable)?.outcomes.length) ?? maximumOutcomeCount;
+                    : conditionedDistributionForState(state)?.outcomes.length) ?? maximumOutcomeCount;
                 const conditionalProjectileOutcomeCount = canTrackProjectileDotSeeds
                     ? (fractionalProjectileOutcomes
                         ? projectileDistributionForState(state)?.outcomes.length
-                        : conditionedProjectileDistributions.get(magneticAvailable)?.outcomes.length) ?? maximumOutcomeCount
+                        : conditionedProjectileDistributionForState(state)?.outcomes.length) ?? maximumOutcomeCount
                     : 0;
                 return sum + Math.max(conditionalOutcomeCount, conditionalProjectileOutcomeCount);
             }, 0)
@@ -1937,13 +2000,12 @@ export function simulateExpectedWeaponEncounter(
         })) as Partial<Record<StatusDamageType, StatusProcCountSlot>>;
         const nextStates: EncounterPoolState[] = [];
         for (const state of encounterPoolStates) {
-            const magneticAvailable = magneticAvailabilityForState(state);
             const selectedProjectileDistribution = canTrackProjectileDotSeeds
                 ? projectileDistributionForState(state)
                 : undefined;
             const selectedDistribution = selectedProjectileDistribution ??
                 (fractionalProjectileOutcomes ? fractionalDistributionForState(state) : undefined) ??
-                conditionedDistributions.get(magneticAvailable) ??
+                conditionedDistributionForState(state) ??
                 (state.fractionalProjectilePresence === true
                     ? withExtraProjectileDistribution ?? baseDistribution
                     : state.fractionalProjectilePresence === false
@@ -1955,6 +2017,7 @@ export function simulateExpectedWeaponEncounter(
                 const activeDotStatusDamageMultipliers = [...state.activeDotStatusDamageMultipliers];
                 const pendingDotDamageMultipliersByType = { ...state.pendingDotDamageMultipliersByType };
                 let viralStackExpiries = state.viralStackExpiries;
+                let tauStackExpiries = state.tauStackExpiries;
                 let armorStatusHistory = state.armorStatusHistory;
                 let criticalStatusHistory = state.criticalStatusHistory;
                 let statusCountStackExpiriesByType = state.statusCountStackExpiriesByType;
@@ -2061,6 +2124,31 @@ export function simulateExpectedWeaponEncounter(
                                 { length: addedStacks },
                                 () => attackTime! + durationSeconds,
                             )]
+                            : activeExpiries;
+                        continue;
+                    }
+                    if (type === "tau" && branchesTauStacks) {
+                        if (tauStackExpiries === undefined) return undefined;
+                        const activeExpiries = tauStackExpiries.filter(
+                            (expiresAt) => expiresAt > attackTime! + 1e-9,
+                        );
+                        const configuredCap = input.statusStackCaps?.tau;
+                        const stackCap = Number.isFinite(configuredCap)
+                            ? Math.max(0, Math.min(
+                                STATUS_EFFECT_RULES.tau.maxStacks ?? 10,
+                                Math.floor(configuredCap ?? 0),
+                            ))
+                            : STATUS_EFFECT_RULES.tau.maxStacks ?? 10;
+                        const addedStacks = Math.min(
+                            Math.max(0, Math.floor(outcome.counts.tau ?? 0)),
+                            Math.max(0, stackCap - activeExpiries.length),
+                        );
+                        const durationSeconds = STATUS_EFFECT_RULES.tau.durationSeconds * durationMultiplier;
+                        tauStackExpiries = addedStacks > 0 && durationSeconds > 0
+                            ? [
+                                ...activeExpiries,
+                                ...Array.from({ length: addedStacks }, () => attackTime! + durationSeconds),
+                            ]
                             : activeExpiries;
                         continue;
                     }
@@ -2224,6 +2312,7 @@ export function simulateExpectedWeaponEncounter(
                     pendingDotDamageMultipliersByProjectileByType: undefined,
                     fractionalProjectilePresence: undefined,
                     ...(branchesViralStacks ? { viralStackExpiries } : {}),
+                    ...(branchesTauStacks ? { tauStackExpiries } : {}),
                 });
             }
         }
@@ -3357,6 +3446,9 @@ export function simulateExpectedWeaponEncounter(
                                 viralStackExpiries: state.viralStackExpiries === undefined
                                     ? undefined
                                     : [...state.viralStackExpiries],
+                                tauStackExpiries: state.tauStackExpiries === undefined
+                                    ? undefined
+                                    : [...state.tauStackExpiries],
                                 pendingDotDamageMultipliersByType: canTrackSingleProjectileDotCritStatus
                                     ? normalizedDotSeedMultipliers(outcome.dotDamageMultiplierByType) ??
                                         state.pendingDotDamageMultipliersByType
@@ -3460,6 +3552,9 @@ export function simulateExpectedWeaponEncounter(
                         viralStackExpiries: state.viralStackExpiries === undefined
                             ? undefined
                             : [...state.viralStackExpiries],
+                        tauStackExpiries: state.tauStackExpiries === undefined
+                            ? undefined
+                            : [...state.tauStackExpiries],
                         pendingDotDamageMultipliersByType: expectedDotSeedMultipliers ??
                             state.pendingDotDamageMultipliersByType,
                         ...magneticBreakProcTimesAfterPoolTransition(
@@ -3663,6 +3758,9 @@ export function simulateExpectedWeaponEncounter(
                     viralStackExpiries: state.viralStackExpiries === undefined
                         ? undefined
                         : [...state.viralStackExpiries],
+                    tauStackExpiries: state.tauStackExpiries === undefined
+                        ? undefined
+                        : [...state.tauStackExpiries],
                     pendingDotDamageMultipliersByType: state.pendingDotDamageMultipliersByType,
                     ...magneticBreakProcState,
                 });
@@ -3976,6 +4074,7 @@ export function simulateExpectedWeaponEncounter(
         includeProjectilePresence = false,
         statusInput: ExpectedWeaponEncounterInput = input,
         poolsForProjection: Pick<Record<TargetDamagePool, number>, "overguard" | "shields"> = remainingPools,
+        tauStacksForProjection?: number,
     ) => {
         const ordinaryApplications: Partial<Record<StatusDamageType, number>> = {};
         const ordinaryPresenceProbabilities: Partial<Record<StatusDamageType, number>> = {};
@@ -4032,9 +4131,13 @@ export function simulateExpectedWeaponEncounter(
         const tauStackCap = Number.isFinite(tauTargetCap)
             ? Math.max(0, Math.min(STATUS_EFFECT_RULES.tau.maxStacks ?? 10, tauTargetCap ?? 0))
             : STATUS_EFFECT_RULES.tau.maxStacks ?? 10;
-        let expectedTauStacks = Math.min(tauStackCap, expectedTauStackCount());
-        // Exact intra-attack Tau branching needs a discrete starting stack.
-        // Fractional stacks from prior attacks remain on the mean-field path.
+        let expectedTauStacks = Math.min(
+            tauStackCap,
+            tauStacksForProjection ?? expectedTauStackCount(),
+        );
+        // Exact Tau sequencing needs a discrete starting stack. The bounded
+        // per-history path supplies one; unsupported histories retain the
+        // expected-stack projection below.
         const initialTauStacks = expectedTauStacks;
         const tauCanIncreaseBetweenProjectiles =
             !immuneTypes.has("tau") &&
@@ -4042,6 +4145,53 @@ export function simulateExpectedWeaponEncounter(
             statusChancePerProjectile > 0 &&
             (finiteNonNegative(statusInput.statusProcWeightsByType?.tau ?? 0) > 0 ||
                 forcedApplicationsPerProjectile.tau > 0);
+
+        if (
+            exactTauStackHistoryEnabled &&
+            tauStacksForProjection !== undefined &&
+            !includeProjectilePresence &&
+            Number.isInteger(currentProjectileCount) &&
+            currentProjectileCount > 0 && currentProjectileCount <= 12 &&
+            Math.abs(finiteNonNegative(
+                statusInput.expectedDamageMultiplier ?? statusInput.expectedProjectiles ?? 1,
+            ) - currentProjectileCount) <= 1e-9 &&
+            !statusInput.autoSpoolShotSequenceRule &&
+            !hasPositiveStatusValue(statusInput.forcedStatusApplicationsPerAttackByType) &&
+            !hasPositiveStatusValue(statusInput.expectedStatusApplicationsPerAttackByType)
+        ) {
+            const trackedTauTypes = STATUS_DAMAGE_TYPES.filter((type) => {
+                if (type === "tau" || immuneTypes.has(type)) return false;
+                const targetCap = statusInput.statusStackCaps?.[type];
+                return finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 &&
+                    (!Number.isFinite(targetCap) || finiteNonNegative(targetCap ?? 0) > 0);
+            });
+            const tauJoint = trackedTauTypes.length <= 3
+                ? weightedTauSequencedProjectileStatusDistribution(
+                    currentProjectileCount,
+                    rolls,
+                    Object.fromEntries(STATUS_DAMAGE_TYPES.map((type) => [
+                        type,
+                        finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) /
+                            totalWeight,
+                    ])) as Partial<Record<StatusDamageType, number>>,
+                    trackedTauTypes,
+                    expectedTauStacks,
+                    tauStackCap,
+                    MAX_EXACT_DOT_PROCS_PER_TYPE,
+                    512,
+                    true,
+                )
+                : null;
+            if (tauJoint) {
+                return {
+                    ordinaryApplications: tauJoint.ordinaryApplications,
+                    ordinaryPresenceProbabilities: tauJoint.ordinaryPresenceProbabilities,
+                    ordinaryCountDistributions: tauJoint.ordinaryCountDistributions,
+                    perProjectilePresence: tauJoint.perProjectilePresence,
+                    jointProcCountDistribution: tauJoint.jointProcCountDistribution,
+                };
+            }
+        }
 
         if (!tauCanIncreaseBetweenProjectiles) {
             const tauVulnerability = 1 + Math.min(1, Math.min(10, expectedTauStacks) * 0.1);
@@ -4229,8 +4379,8 @@ export function simulateExpectedWeaponEncounter(
 
         // The Wiki says Tau increases Status Chance on subsequent attacks,
         // while Galvanized notes treat multishot instances as sequential hits.
-        // Carry the expected Tau stack count from each projectile into the
-        // next one. This is a mean-field projection, not a sampled proc history.
+        // Carry the expected Tau stack count between projectiles when a bounded
+        // discrete Tau history is unavailable.
         for (let projectileIndex = 0; projectileIndex <= wholeProjectiles; projectileIndex++) {
             const projectileProbability = projectileIndex < wholeProjectiles ? 1 : fractionalProjectile;
             if (projectileProbability <= 0) continue;
@@ -4370,8 +4520,20 @@ export function simulateExpectedWeaponEncounter(
         };
     };
 
-    const expectedStatusApplicationsForCurrentPools = (currentProjectileCount: number, statusInput: ExpectedWeaponEncounterInput = input) => {
+    const expectedStatusApplicationsForCurrentPools = (
+        currentProjectileCount: number,
+        statusInput: ExpectedWeaponEncounterInput = input,
+        statusTime?: number,
+    ) => {
         const canReweight = statusInput.statusProcWeightsByType !== undefined && statusInput.statusRollsPerAttack !== undefined;
+        if (exactTauStackHistoryEnabled && (!Number.isFinite(statusTime) ||
+            !poolStateDistributionExact || encounterPoolStates.length === 0 ||
+            encounterPoolStates.some((state) => state.tauStackExpiries === undefined))) {
+            dropExactTauStackHistory();
+        }
+        const hasExactTauStateHistory = exactTauStackHistoryEnabled && Number.isFinite(statusTime) &&
+            poolStateDistributionExact && encounterPoolStates.length > 0 &&
+            encounterPoolStates.every((state) => state.tauStackExpiries !== undefined);
         const hasPoolDependentMagneticEligibility = canReweight &&
             (exactViralStackHistoryEnabled || exactJointStatusHistoryEnabled || hasConfiguredDotDamage ||
                 exactMagneticBreakStackHistoryEnabled) &&
@@ -4382,17 +4544,23 @@ export function simulateExpectedWeaponEncounter(
             !statusImmuneTypes.has("magnetic") &&
             encounterPoolStates.some((state) => state.pools.overguard > Number.EPSILON || state.pools.shields > Number.EPSILON) &&
             encounterPoolStates.some((state) => state.pools.overguard <= Number.EPSILON && state.pools.shields <= Number.EPSILON);
+        const hasStateDependentStatusProjection = hasPoolDependentMagneticEligibility || hasExactTauStateHistory;
         let projection = projectStatusSequence(currentProjectileCount, false, statusInput);
         let magneticAvailabilityProbability = 1;
         let poolConditionedJointProcCountDistributions:
             PoolConditionedJointStatusProcCountDistribution[] | undefined;
-        if (hasPoolDependentMagneticEligibility) {
+        if (hasStateDependentStatusProjection) {
             const alive = aliveProbability();
-            const requiredMagneticAvailability = new Set(encounterPoolStates.map((state) =>
-                state.pools.overguard > Number.EPSILON || state.pools.shields > Number.EPSILON,
-            ));
-            const jointProcCountDistributionsByMagneticAvailability = new Map<
-                boolean,
+            const requiredStatusConditionKeys = new Set(encounterPoolStates.map((state) => {
+                const magneticAvailable = state.pools.overguard > Number.EPSILON ||
+                    state.pools.shields > Number.EPSILON;
+                const activeTauStacks = hasExactTauStateHistory
+                    ? state.tauStackExpiries!.filter((expiresAt) => expiresAt > statusTime! + 1e-9).length
+                    : null;
+                return `${Number(magneticAvailable)}:${activeTauStacks ?? "*"}`;
+            }));
+            const jointProcCountDistributionsByStatusCondition = new Map<
+                string,
                 JointStatusProcCountDistribution
             >();
             let everyPoolStateHasJointDistribution = true;
@@ -4434,6 +4602,9 @@ export function simulateExpectedWeaponEncounter(
                         false,
                         stateStatusInput,
                         state.pools,
+                        hasExactTauStateHistory
+                            ? state.tauStackExpiries!.filter((expiresAt) => expiresAt > statusTime! + 1e-9).length
+                            : undefined,
                     );
                     const magneticAvailable = state.pools.overguard > Number.EPSILON ||
                         state.pools.shields > Number.EPSILON;
@@ -4466,10 +4637,18 @@ export function simulateExpectedWeaponEncounter(
                             };
                         }
                     }
+                    if (hasExactTauStateHistory &&
+                        !localJointProcCountDistribution?.types.includes("tau")) {
+                        everyPoolStateHasJointDistribution = false;
+                    }
                     if (localJointProcCountDistribution) {
-                        if (!jointProcCountDistributionsByMagneticAvailability.has(magneticAvailable)) {
-                            jointProcCountDistributionsByMagneticAvailability.set(
-                                magneticAvailable,
+                        const activeTauStacks = hasExactTauStateHistory
+                            ? state.tauStackExpiries!.filter((expiresAt) => expiresAt > statusTime! + 1e-9).length
+                            : null;
+                        const conditionKey = `${Number(magneticAvailable)}:${activeTauStacks ?? "*"}`;
+                        if (!jointProcCountDistributionsByStatusCondition.has(conditionKey)) {
+                            jointProcCountDistributionsByStatusCondition.set(
+                                conditionKey,
                                 localJointProcCountDistribution,
                             );
                         }
@@ -4498,14 +4677,25 @@ export function simulateExpectedWeaponEncounter(
             } else {
                 magneticAvailabilityProbability = 0;
             }
+            if (hasExactTauStateHistory && !everyPoolStateHasJointDistribution) {
+                dropExactTauStackHistory();
+                return expectedStatusApplicationsForCurrentPools(currentProjectileCount, statusInput, statusTime);
+            }
             if (
                 everyPoolStateHasJointDistribution &&
-                [...requiredMagneticAvailability].every((magneticAvailable) =>
-                    jointProcCountDistributionsByMagneticAvailability.has(magneticAvailable),
+                [...requiredStatusConditionKeys].every((conditionKey) =>
+                    jointProcCountDistributionsByStatusCondition.has(conditionKey),
                 )
             ) {
-                poolConditionedJointProcCountDistributions = [...jointProcCountDistributionsByMagneticAvailability]
-                    .map(([magneticAvailable, distribution]) => ({ magneticAvailable, distribution }));
+                poolConditionedJointProcCountDistributions = [...jointProcCountDistributionsByStatusCondition]
+                    .map(([conditionKey, distribution]) => {
+                        const [magneticRaw, tauRaw] = conditionKey.split(":");
+                        return {
+                            magneticAvailable: magneticRaw === "1",
+                            ...(tauRaw !== "*" ? { tauStacks: Number(tauRaw) } : {}),
+                            distribution,
+                        };
+                    });
             }
             // A mixture of pool-conditioned proc distributions is not a single
             // independent status distribution. Keep only the exact weighted
@@ -4592,6 +4782,7 @@ export function simulateExpectedWeaponEncounter(
     const fractionalJointProcCountDistributionForPools = (
         projectileCount: number,
         statusInput: ExpectedWeaponEncounterInput,
+        statusTime?: number,
     ): FractionalProjectileJointStatusProcCountDistribution | undefined => {
         const fractionalCount = projectileCount - Math.floor(projectileCount);
         const withoutExtraProjectileCount = Math.floor(projectileCount);
@@ -4615,10 +4806,12 @@ export function simulateExpectedWeaponEncounter(
         const withoutExtraProjectile = expectedStatusApplicationsForCurrentPools(
             withoutExtraProjectileCount,
             statusInputForProjectileCount(withoutExtraProjectileCount),
+            statusTime,
         );
         const withExtraProjectile = expectedStatusApplicationsForCurrentPools(
             withExtraProjectileCount,
             statusInputForProjectileCount(withExtraProjectileCount),
+            statusTime,
         );
         const withoutConditioned = withoutExtraProjectile.poolConditionedJointProcCountDistributions;
         const withConditioned = withExtraProjectile.poolConditionedJointProcCountDistributions;
@@ -5232,7 +5425,10 @@ export function simulateExpectedWeaponEncounter(
         const jointDistributionForBranching = jointProcCountDistribution ?? conditionedJointDistribution ?? (
             fractionalRepresentativeDistribution
         );
-        const jointHasViralHistory = jointDistributionForBranching?.types.includes("viral") ?? false;
+        const jointHasViralHistory = exactViralStackHistoryEnabled &&
+            (jointDistributionForBranching?.types.includes("viral") ?? false);
+        const jointHasTauHistory = exactTauStackHistoryEnabled &&
+            (jointDistributionForBranching?.types.includes("tau") ?? false);
         const armorStatusTypesForBranching = exactJointStatusHistoryEnabled
             ? (["corrosive", "heat"] as const).filter((type) =>
                 jointDistributionForBranching?.types.includes(type) ?? false,
@@ -5256,6 +5452,7 @@ export function simulateExpectedWeaponEncounter(
             ...criticalStatusTypesForBranching,
             ...statusCountProcTypesForBranching,
             ...(jointHasViralHistory ? ["viral" as const] : []),
+            ...(jointHasTauHistory ? ["tau" as const] : []),
         ]);
         const jointTypesMatchTrackableDots = jointDistributionForBranching !== undefined &&
             (poolConditionedJointProcCountDistributions ?? []).every(({ distribution }) =>
@@ -5270,8 +5467,7 @@ export function simulateExpectedWeaponEncounter(
             armorStatusTypesForBranching.every((type) =>
                 jointDistributionForBranching.types.includes(type),
             ) &&
-            jointDistributionForBranching.types.every((type) => expectedJointStatusTypes.has(type)) &&
-            jointDistributionForBranching.types.length === expectedJointStatusTypes.size;
+            [...expectedJointStatusTypes].every((type) => jointDistributionForBranching.types.includes(type));
         const jointStatusCountSlots = jointTypesMatchTrackableDots
             ? branchDotStatusCountVector(
                 jointDistributionForBranching!.outcomes,
@@ -5291,6 +5487,9 @@ export function simulateExpectedWeaponEncounter(
                 statusCountTypesForBranching,
             )
             : undefined;
+        if (exactTauStackHistoryEnabled && (!jointHasTauHistory || jointStatusCountSlots === undefined)) {
+            dropExactTauStackHistory();
+        }
         if (jointStatusCountSlots !== undefined && jointHasViralHistory) {
             // The per-attack outcome branch already attached Viral stacks to
             // the same encounter histories as these DoT applications. Keep
@@ -5830,11 +6029,16 @@ export function simulateExpectedWeaponEncounter(
             attacks++;
             attackIndex++;
             scheduleAttachedAttackDamageTicks(attackTime);
-            const attackStatusState = expectedStatusApplicationsForCurrentPools(attackExpectedProjectiles);
+            const attackStatusState = expectedStatusApplicationsForCurrentPools(
+                attackExpectedProjectiles,
+                input,
+                attackTime,
+            );
             const fractionalProjectileStatusDistribution = fractionalProjectileCount > 1e-9
                 ? fractionalJointProcCountDistributionForPools(
                     attackExpectedProjectiles,
                     { ...attackInput, ...statusModifiers },
+                    attackTime,
                 )
                 : undefined;
             exactViralHistoryBranchedAtAttack = exactViralHistoryBranchedByDirectAttack;
@@ -6115,6 +6319,7 @@ export function simulateExpectedWeaponEncounter(
                 const cloudStatusState = expectedStatusApplicationsForCurrentPools(
                     profile.expectedProjectiles,
                     cloudInput,
+                    now,
                 );
                 applyExpectedStatusApplications(
                     now,
@@ -7325,13 +7530,14 @@ function weightedTauSequencedProjectileStatusDistribution(
     tauStackCapRaw: number,
     maximumCount = MAX_EXACT_DOT_PROCS_PER_TYPE,
     maximumOutcomes = 512,
+    includeTauStackOutcome = false,
 ): TauSequencedStatusDistribution | null {
     const projectileCount = finiteNonNegative(projectileCountRaw);
     const trackedTypes = [...new Set(trackedTypesRaw)].filter((type) => type !== "tau");
     const startingTauStacks = finiteNonNegative(startingTauStacksRaw);
     const tauStackCap = Math.max(0, Math.min(10, finiteNonNegative(tauStackCapRaw)));
     if (
-        trackedTypes.length === 0 || trackedTypes.length > 3 ||
+        (trackedTypes.length === 0 && !includeTauStackOutcome) || trackedTypes.length > 3 ||
         !Number.isInteger(projectileCount) || projectileCount <= 0 || projectileCount > 12 ||
         Math.abs(startingTauStacks - Math.round(startingTauStacks)) > 1e-9 ||
         startingTauStacks > tauStackCap + 1e-9
@@ -7492,12 +7698,13 @@ function weightedTauSequencedProjectileStatusDistribution(
     const finalSequences = [...sequences.values()];
     const totalOutcomesByCounts = new Map<string, StatusProcCountVectorOutcome>();
     const projectileOutcomesByPattern = new Map<string, StatusProcCountVectorOutcome>();
+    const outputTypes = includeTauStackOutcome ? [...trackedTypes, "tau" as const] : trackedTypes;
     const countMassByType = new Map<StatusDamageType, Map<number, number>>(
-        trackedTypes.map((type) => [type, new Map<number, number>()]),
+        outputTypes.map((type) => [type, new Map<number, number>()]),
     );
-    const presenceByType = Object.fromEntries(trackedTypes.map((type) => [type, 0])) as
+    const presenceByType = Object.fromEntries(outputTypes.map((type) => [type, 0])) as
         Partial<Record<StatusDamageType, number>>;
-    const applicationsByType = Object.fromEntries(trackedTypes.map((type) => [type, 0])) as
+    const applicationsByType = Object.fromEntries(outputTypes.map((type) => [type, 0])) as
         Partial<Record<StatusDamageType, number>>;
     const perProjectilePresence = Array.from(
         { length: projectileCount },
@@ -7505,21 +7712,26 @@ function weightedTauSequencedProjectileStatusDistribution(
     );
     for (const sequence of finalSequences) {
         const probability = sequence.probability / totalProbability;
+        const addedTauStacks = sequence.tauStacks - startingTauStacks;
         const counts = Object.fromEntries(trackedTypes.map((type, index) => [
             type,
             sequence.counts[index] ?? 0,
         ])) as Partial<Record<StatusDamageType, number>>;
+        if (includeTauStackOutcome) counts.tau = addedTauStacks;
         const countsByProjectile = sequence.countsByProjectile.map((projectileCounts) =>
             Object.fromEntries(trackedTypes.map((type, index) => [
                 type,
                 projectileCounts[index] ?? 0,
             ])) as Partial<Record<StatusDamageType, number>>,
         );
-        const countKey = vectorKey(sequence.counts);
+        const countKey = vectorKey(includeTauStackOutcome
+            ? [...sequence.counts, addedTauStacks]
+            : sequence.counts);
         const countOutcome = totalOutcomesByCounts.get(countKey);
         if (countOutcome) countOutcome.probability += probability;
         else totalOutcomesByCounts.set(countKey, { counts, probability });
-        const patternKey = sequence.countsByProjectile.map(vectorKey).join(";");
+        const patternKey = sequence.countsByProjectile.map(vectorKey).join(";") +
+            (includeTauStackOutcome ? `|tau:${addedTauStacks}` : "");
         const projectileOutcome = projectileOutcomesByPattern.get(patternKey);
         if (projectileOutcome) projectileOutcome.probability += probability;
         else projectileOutcomesByPattern.set(patternKey, { counts, countsByProjectile, probability });
@@ -7537,13 +7749,21 @@ function weightedTauSequencedProjectileStatusDistribution(
                 }
             }
         }
+        if (includeTauStackOutcome) {
+            applicationsByType.tau = finiteNonNegative(applicationsByType.tau ?? 0) + addedTauStacks * probability;
+            if (addedTauStacks > 0) {
+                presenceByType.tau = finiteNonNegative(presenceByType.tau ?? 0) + probability;
+            }
+            const tauDistribution = countMassByType.get("tau")!;
+            tauDistribution.set(addedTauStacks, (tauDistribution.get(addedTauStacks) ?? 0) + probability);
+        }
     }
-    const types = [...trackedTypes];
+    const types = [...outputTypes];
     const toOutcome = (outcome: StatusProcCountVectorOutcome): StatusProcCountVectorOutcome => ({
         counts: outcome.counts,
         probability: outcome.probability,
     });
-    const ordinaryCountDistributions = Object.fromEntries(trackedTypes.map((type) => [
+    const ordinaryCountDistributions = Object.fromEntries(outputTypes.map((type) => [
         type,
         [...countMassByType.get(type)!.entries()]
             .sort(([left], [right]) => left - right)

@@ -1,0 +1,79 @@
+{
+  "checkpoint": "D128-TAU-CROSS-ATTACK-STACK-HISTORIES-20261212",
+  "purpose": "Exact synthetic oracles for bounded Tau stack count, expiration, cap, and downstream status chance across attacks.",
+  "simulator": "simulateExpectedWeaponEncounter",
+  "supportedShape": {
+    "projectiles": "integer and at most 12",
+    "statusSources": "static ordinary weighted rolls; no forced or expected-status overrides or external statuses",
+    "trackedNonTauTypes": "at most three active weighted types; count and transition budgets remain enforced",
+    "fallback": "unsupported event shapes and state-budget collapse discard exact Tau histories and use the existing expected-stack estimate"
+  },
+  "boundedStackCapOracle": {
+    "input": {
+      "damageByType": {},
+      "health": 1000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 0,
+      "faction": "",
+      "attackIntervalSeconds": 0.01,
+      "maxAttacks": 3,
+      "attackCountLimit": 3,
+      "maxDurationSeconds": 1,
+      "statusProcWeightsByType": {
+        "slash": 1,
+        "tau": 1
+      },
+      "statusRollsPerAttack": 3,
+      "statusStackCaps": {
+        "tau": 3
+      }
+    },
+    "independentExpectation": "Tau applications equal E[min(Binomial(9, 0.5), 3)]. Slash applications equal 4.5 + 0.15 * (E[min(Binomial(3, 0.5), 3)] + E[min(Binomial(6, 0.5), 3)]).",
+    "expected": {
+      "attacks": 3,
+      "statusApplicationsByType": {
+        "tau": 2.888671875,
+        "slash": 5.1046875
+      }
+    }
+  },
+  "expiryAndCapOracle": {
+    "input": {
+      "damageByType": {},
+      "health": 1000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 0,
+      "faction": "",
+      "attackIntervalSeconds": 4,
+      "maxAttacks": 3,
+      "attackCountLimit": 3,
+      "maxDurationSeconds": 10,
+      "statusProcWeightsByType": {
+        "slash": 1,
+        "tau": 1
+      },
+      "statusRollsPerAttack": 3,
+      "statusStackCaps": {
+        "tau": 3
+      }
+    },
+    "independentEnumeration": "Each attack has K~Binomial(3, 0.5). The second event adds min(K2, 3-K1). At t=8 the first event expires, so the third event adds min(K3, 3-secondAdded). Slash totals 4.5 + 0.15*E[K1+secondAdded].",
+    "expected": {
+      "attacks": 3,
+      "statusApplicationsByType": {
+        "tau": 3.796875,
+        "slash": 4.8796875
+      }
+    }
+  },
+  "validation": {
+    "targetDamageTest": "carries bounded Tau stack histories across attacks and respects the stack cap; expires Tau stacks per history before applying a later capped event"
+  },
+  "limitations": [
+    "This does not model joint Tau/defense/status/kill probabilities beyond the existing bounded encounter states.",
+    "Fractional projectile counts, external or forced Tau, status overrides, more than three non-Tau status types, and overflow use the prior mean-field fallback.",
+    "No Underframe-native comparison or optimizer superiority claim is made by these synthetic simulator oracles."
+  ]
+}

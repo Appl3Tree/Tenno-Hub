@@ -3814,6 +3814,93 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.impact).toBeCloseTo(4.575, 10);
     });
 
+    it("carries bounded Tau stack histories across attacks and respects the stack cap", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 0.01,
+            maxAttacks: 3,
+            attackCountLimit: 3,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { slash: 1, tau: 1 },
+            statusRollsPerAttack: 3,
+            statusStackCaps: { tau: 3 },
+        });
+
+        const expectedCappedStacksAfter = (attacks: number) => {
+            let expectedStacks = 0;
+            let combinationCount = 1;
+            for (let tauProcs = 0; tauProcs <= attacks; tauProcs++) {
+                if (tauProcs > 0) {
+                    combinationCount = combinationCount * (attacks - tauProcs + 1) / tauProcs;
+                }
+                expectedStacks += Math.min(tauProcs, 3) * combinationCount / 2 ** attacks;
+            }
+            return expectedStacks;
+        };
+        const expectedTauApplications = expectedCappedStacksAfter(9);
+        const expectedSlashApplications = 3 * 1.5 + 0.15 * (
+            expectedCappedStacksAfter(3) + expectedCappedStacksAfter(6)
+        );
+
+        // Each attack has three baseline rolls. With a three-stack cap,
+        // after nine rolls the exact stack count is min(Binomial(9, 0.5), 3).
+        // The later Slash rolls use the stack count retained by each history.
+        expect(result.statusApplicationsByType.tau).toBeCloseTo(expectedTauApplications, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(expectedSlashApplications, 10);
+        expect(result.statusApplicationsByType.tau).toBeLessThan(3);
+        expect(result.statusApplicationsByType.slash).toBeLessThan(5.175);
+    });
+
+    it("expires Tau stacks per history before applying a later capped event", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 4,
+            maxAttacks: 3,
+            attackCountLimit: 3,
+            maxDurationSeconds: 10,
+            statusProcWeightsByType: { slash: 1, tau: 1 },
+            statusRollsPerAttack: 3,
+            statusStackCaps: { tau: 3 },
+        });
+
+        const threeRollOutcomes = [0, 1, 2, 3].map((tauProcs) => ({
+            tauProcs,
+            probability: [1, 3, 3, 1][tauProcs]! / 8,
+        }));
+        let expectedTauApplications = 0;
+        let expectedSlashApplications = 4.5;
+        for (const first of threeRollOutcomes) {
+            for (const second of threeRollOutcomes) {
+                for (const third of threeRollOutcomes) {
+                    const probability = first.probability * second.probability * third.probability;
+                    const secondAdded = Math.min(second.tauProcs, 3 - first.tauProcs);
+                    // At t=8, the first event's stacks expire. The second
+                    // event's stacks remain and constrain the third event.
+                    const thirdAdded = Math.min(third.tauProcs, 3 - secondAdded);
+                    expectedTauApplications +=
+                        (first.tauProcs + secondAdded + thirdAdded) * probability;
+                    expectedSlashApplications +=
+                        0.15 * (first.tauProcs + secondAdded) * probability;
+                }
+            }
+        }
+
+        expect(result.statusApplicationsByType.tau).toBeCloseTo(expectedTauApplications, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(expectedSlashApplications, 10);
+        expect(result.statusApplicationsByType.tau).toBeCloseTo(3.796875, 10);
+        expect(result.statusApplicationsByType.tau).toBeLessThan(4.5);
+    });
+
     it("caps Tau vulnerability at ten stacks and expires it after eight seconds", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

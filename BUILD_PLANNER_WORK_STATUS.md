@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (bounded Tau histories across attacks)
+
+- **Shared encounter math:** Supported integer-projectile status events now carry each exact Tau stack's expiry on the same bounded encounter branch as the pool and tracked status outcomes. Later attacks project ordinary status rolls from each branch's active Tau count, cap new stacks per history, and expire stacks at the event boundary. Tau outcomes remain joint with supported Viral/DoT histories where the existing vector branch can retain them.
+- **Exact oracles:** Three attacks with three 50/50 Tau/Slash rolls and a three-stack cap yield **2.888671875 Tau** / **5.1046875 Slash** applications. With attacks at 0s, 4s, and 8s, the first stack cohort expires exactly before the third event; exact totals are **3.796875 Tau** / **4.8796875 Slash**.
+- **Bounds and fallback:** Exact branching requires static ordinary rolls, integer projectile counts up to 12, no external/forced/expected-status overrides, no unsupported attack sequence, and at most three other weighted status types. Existing status-vector, encounter-state, and transition budgets still apply. Unsupported shapes and overflow discard Tau histories and use the expected-stack estimate.
+- **Validation:** `targetDamage.test.ts` passes **239/239**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun. No new optimizer or native Underframe result is claimed; D125 remains the latest cross-class optimizer neighborhood audit.
+- **Report/fixture:** D128 and both exact oracles are in `BUILD_PLANNER_BENCHMARK.md` and `scripts/fixtures/tennohubTauCrossAttackStackHistories20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (multiple-DoT projectile crit seeds and pool caps)
 
 - **Shared encounter math audit:** Added an exact multi-projectile oracle for Slash and Toxin DoTs whose source projectiles can independently crit. It checks that each DoT keeps its source hit's normalized crit seed through per-history Health caps and that a target killed by the direct volley receives no later tick damage.
