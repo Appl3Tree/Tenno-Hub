@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (fixed-window optimizer CPU profile)
+
+- **Profiled case:** Kuva Ogris / Rocket Explosion on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, three-Forma budget, no Arcane or Exilus search. The unprofiled run took **69.47s**; the profiled run recorded **47,548 samples** over **73.01s** and evaluated **2,365** candidates.
+- **Hot path:** `simulateExpectedWeaponEncounter` accounts for **54.41%** inclusive samples, inside `refineBuildByExpectedEncounter` at **67.14%**. `beamSearch` accounts for **16.14%**, and `calculateBuild` accounts for **13.88%** inclusive. Garbage collection accounts for **12.66%** self samples. These are sampled call-stack shares from one profiled run, not controlled timing attribution.
+- **Limits:** the profile confirms exact encounter refinement and allocation pressure as the main targets for latency work. It does not measure a browser Worker, generalize across weapons, or support dropping exact candidates/status histories. No production code changed.
+- **Reproduce:** run the command recorded in `BUILD_PLANNER_BENCHMARK.md` with `node --cpu-prof` and `--optimizer-only --runs=1`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (mixed-pool fixed-window Ogris refresh)
 
 - **Optimizer result:** re-running Kuva Ogris / Rocket Explosion against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic now returns a legal build at **266,381.77 strict-window DPS**. The exact independent rescore reproduces **1,331,908.84 damage in [0, 5s)**. The build uses High Voltage R3, Stormbringer R5, Rime Rounds R3, Vigilante Armaments R5, Primed Bane Of Corpus R10, Semi-Rifle Cannonade R5, Rifle Elementalist R5, and Split Chamber R5.

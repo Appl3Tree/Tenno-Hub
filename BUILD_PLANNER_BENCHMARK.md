@@ -25,6 +25,20 @@ Fixtures:
 
 Reproduce with `scripts/auditExpectedTtkPairSample.ts --worker --samples=256 --swap-size=4`, using the weapon, seed, and target values in each fixture.
 
+# D146-KUVA-OGRIS-FIXED-WINDOW-CPU-PROFILE-20261212
+
+A single CPU-profiled Node run repeated the D145 Kuva Ogris / Rocket Explosion optimizer-only case: Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization. The regular run took **69.47s**; the profiled run sampled **47,548** CPU frames over **73.01s** and evaluated **2,365** candidates.
+
+Inclusive sampled stacks place `simulateExpectedWeaponEncounter` at **54.41%**, under `refineBuildByExpectedEncounter` at **67.14%**. `beamSearch` accounts for **16.14%**, and `calculateBuild` for **13.88%** inclusive. Garbage collection is **12.66%** of self samples. The largest cost is exact finite-encounter refinement, with allocation/garbage collection also material. These figures are one profiler-instrumented run, not controlled wall-time attribution. No production code changed; the profile does not justify reducing exact-candidate coverage or status-history bounds.
+
+Reproduce with:
+
+```sh
+node --cpu-prof --cpu-prof-dir=.tmp-d146-cpu-profile --cpu-prof-name=kuva-ogris-window.cpuprofile --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Kuva Ogris' --attack='Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --optimizer-only --runs=1
+```
+
+This is a local Node profile, not browser Worker latency or cross-class evidence.
+
 # D145-KUVA-OGRIS-MIXED-POOL-WINDOW-REFRESH-20261212
 
 The current-source full-pool fixed-window audit was rerun for Kuva Ogris / Rocket Explosion against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus optimization.
