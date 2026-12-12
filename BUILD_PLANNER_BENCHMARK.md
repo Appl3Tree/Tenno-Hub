@@ -1,3 +1,17 @@
+## D114-BRATON-HIGH-ARMOR-FULLY-STACKED-FOUR-MOD-SAMPLE-20261212
+
+This follow-up samples coordinated four-mod replacements around the D113 fully stacked Braton Prime winner on Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor. It scores deterministic damage and attached status events in **[0, 5s)**, with `Fully Stacked`, eight standard slots, Catalyst, MR30, up to three Forma, and no Arcane or Exilus search. Seed **20261221** sampled **256 exact legal four-mod replacements**.
+
+The optimizer reproduced the D113 build at **108,893.494 DPS**, legal at 59/60 capacity with three Forma. It evaluated 575 candidates in **24.3 seconds** in desktop Node. The sample found **zero improvements** across 256 legal replacements. The best sample scored **25,727.295 DPS**. Sampling examined 1,183 raw proposals from a **23,873,850**-tuple universe (**0.005%**); the zero-improvement result is bounded evidence, not exhaustive four-mod search or a global-optimality claim. No production code changed.
+
+Fixture: `scripts/fixtures/tennohubBratonPrimeHighArmorFullyStackedFixedWindowFourSwapSample20261212.json`.
+
+Reproduce:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=fullyStacked --samples=256 --swap-size=4 --seed=20261221 | Set-Content -LiteralPath scripts/fixtures/tennohubBratonPrimeHighArmorFullyStackedFixedWindowFourSwapSample20261212.json -Encoding utf8NoBOM
+```
+
 ## D113-UNDERFRAME-BRATON-NO-ARCANE-HIGH-ARMOR-REPLAY-20261212
 
 This current-source common-model replay uses the saved Underframe Braton Prime Auto Build capture from 2026-11-29. The captured page used Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard, five-second Luck Averaged Auto Build, and no Arcane, Accurate Ammo, or headshots. Underframe reported **113,089 Best DPS** from Auto Build and **112,085 DPS** on a separate Luck Averaged recalculation, with 5,389 raw and 723 DoT average damage per shot. Its visible conditionals were Galvanized Chamber **5/5** and Galvanized Aptitude **2/2**.

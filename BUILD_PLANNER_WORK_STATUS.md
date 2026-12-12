@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (fully stacked Braton coordinated four-mod sample)
+
+- **Target/objective:** Braton Prime / Normal Attack, Grineer / 2,000,000 Health / no Shields or Overguard / 3,000 Armor / Fully Stacked, strict **[0,5s)** damage events. Eight standard slots, Catalyst, MR30, up to three Forma; Exilus and Arcane off.
+- **Four-mod sample:** Seed **20261221** sampled **256 exact legal four-mod replacements** around the D113 winner. No candidate improved **108,893.494 DPS**; the best sample scored **25,727.295 DPS**. The optimizer reproduced its 59/60, three-Forma build and evaluated 575 candidates in **24.3s** in desktop Node.
+- **Limit:** The raw proposal universe has **23,873,850** tuples; 1,183 proposals were examined (**0.005%**). This is sparse local evidence, not exhaustive four-mod search, global optimality, or Underframe superiority. No production code changed.
+- **Report:** `scripts/fixtures/tennohubBratonPrimeHighArmorFullyStackedFixedWindowFourSwapSample20261212.json`; details and reproduction are in `BUILD_PLANNER_BENCHMARK.md` under D114.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Underframe Braton high-armor common-model replay)
 
 - **Capture:** Replayed the saved no-Arcane Underframe Braton Prime Auto Build list from `underframeBratonAutoBuild20261129NoArcane.json` against its captured Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard target. Underframe's native Auto Build reported **113,089 Best DPS**; a separate native Luck Averaged calculation reported **112,085 DPS** with 5,389 raw / 723 DoT average damage per shot. Its visible Galvanized snapshots were Chamber **5/5** and Aptitude **2/2**.

@@ -1,0 +1,126 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "swapSize": 4,
+  "selectionSeed": 20261221,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "fullyStacked",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 55,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Spectral Serration",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Bladed Rounds",
+      "rank": 5
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 108893.49414225799,
+  "optimizerDamageInWindow": 544467.4707112899,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Spectral Serration",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Bladed Rounds",
+        "rank": 5
+      },
+      {
+        "name": "Spring-Loaded Chamber",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 108893.49414225799,
+    "damageInWindow": 544467.4707112899,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 575,
+  "optimizerElapsedMs": 24301.7,
+  "rawProposalUniverse": 23873850,
+  "rawProposalsExamined": 1183,
+  "rawProposalCoveragePercent": 0.005,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "legalAcceptanceRatePercent": 21.64,
+  "scoringElapsedMs": 31172.4,
+  "improvementsFound": 0,
+  "bestSampledDps": 25727.2954086576,
+  "bestSampledDamageInWindow": 128636.477043288,
+  "bestSampledRemovedMods": [
+    "Rime Rounds",
+    "Thermite Rounds",
+    "Galvanized Aptitude",
+    "Bladed Rounds"
+  ],
+  "bestSampledAddedMods": [
+    "Argon Scope",
+    "Hammer Shot",
+    "High Voltage",
+    "Radiated Reload"
+  ],
+  "topImprovements": []
+}
