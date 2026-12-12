@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Magnetic/Slash DoT direct-damage fallback invariant)
+
+- **Regression coverage:** expanded the D105 direct-damage fallback regression with 17 deterministic cases spanning 2, 4, 8, and 12 integer projectiles and one, two, three, four, or six status rolls. Each compares direct Overguard, Shield, and Health totals with and without an explicit 8-damage Slash DoT application, using 25 Impact, 50% Critical Chance / 2× Critical Damage, 37.5 Shields, 1,000,000 Health, and three attacks 0.5 seconds apart.
+- **Result:** all 17 cases preserve identical direct-pool totals. The large Health pool keeps the Slash ticks from changing direct-hit caps; the property checks that adding the configured Slash history cannot silently drop or alter direct-hit damage when Magnetic/DoT transitions exceed the bounded event budget.
+- **Validation:** `targetDamage.test.ts` passes **231/231**; the 17-case regression passes **17/17**; `npx tsc -b --pretty false`, focused ESLint, and `git diff --check` pass.
+- **Scope:** test-only coverage. Production scoring did not change, and this adds no optimizer-quality or Underframe comparison result. The repository-wide run remains blocked by the separately reproduced `worldStateCache.test.ts` case: it awaits an intentionally stale, late response that the service rejects; the previous full-suite process disappeared before a final report.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (bounded integer-multishot Magnetic/DoT histories)
 
 - **Shared encounter math:** Integer-projectile Magnetic histories can now retain one explicit per-application non-Heat/Gas DoT alongside per-projectile critical seeds. When a direct-hit outcome expansion exceeds the 1,024-transition event budget, the scorer now collapses pool states before using its mean-field fallback. Previously, disabling the detailed status history could return early while leaving the exact pool distribution marked active; the following hit then recorded zero direct damage.

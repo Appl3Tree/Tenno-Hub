@@ -5228,6 +5228,64 @@ describe("finite expected-value weapon encounters", () => {
         expect(withConfiguredDot.statusDamageByPool.health).toBeCloseTo(28 / 3, 10);
     });
 
+    it.each([
+        [2, 1],
+        [2, 2],
+        [4, 1],
+        [4, 2],
+        [4, 3],
+        [4, 4],
+        [4, 6],
+        [8, 1],
+        [8, 2],
+        [8, 3],
+        [8, 4],
+        [8, 6],
+        [12, 1],
+        [12, 2],
+        [12, 3],
+        [12, 4],
+        [12, 6],
+    ])("keeps Magnetic/Slash DoT from changing direct pool damage (%i projectiles, %i rolls)", (
+        projectiles,
+        statusRolls,
+    ) => {
+        const input = {
+            damageByType: { impact: 25 },
+            health: 1_000_000,
+            shields: 37.5,
+            overguard: 0,
+            maxShields: 37.5,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: projectiles,
+            expectedDamageMultiplier: projectiles,
+            statusProcWeightsByType: { magnetic: 1, slash: 1 },
+            statusRollsPerAttack: statusRolls,
+            attackIntervalSeconds: 0.5,
+            maxAttacks: 3,
+            maxDurationSeconds: 3,
+        } as const;
+        const withoutConfiguredDot = simulateExpectedWeaponEncounter(input);
+        const withConfiguredDot = simulateExpectedWeaponEncounter({
+            ...input,
+            dotDamagePerAttackByType: { slash: 8 },
+            dotDamagePerApplicationByType: { slash: 8 },
+        });
+
+        // The large Health pool avoids hit caps. Slash ticks can reduce Health,
+        // but they cannot alter direct damage or the Shield pool's Magnetic
+        // history, so every direct pool total must match exactly by expectation.
+        for (const pool of ["overguard", "shields", "health"] as const) {
+            expect(withConfiguredDot.directDamageByPool[pool]).toBeCloseTo(
+                withoutConfiguredDot.directDamageByPool[pool],
+                10,
+            );
+        }
+    });
+
     it("keeps Magnetic break procs attached to the hit-history branch that breaks Shields", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
