@@ -214,7 +214,7 @@ const MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES = 64;
 const DOT_STATUS_COUNT_BITS = 3;
 // Twelve three-bit cohort slots span 36 bits, beyond JavaScript Number bitwise width.
 const DOT_STATUS_COUNT_MASK = (1n << BigInt(DOT_STATUS_COUNT_BITS)) - 1n;
-const MAX_EXACT_DOT_PROCS_PER_TYPE = 4;
+const MAX_EXACT_DOT_PROCS_PER_TYPE = 6;
 const MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT = 6;
 // These proc effects do not change later single-target hit damage in the same
 // trigger. Damage-changing, pool-changing, and immediate-DoT types stay out.
@@ -1694,9 +1694,9 @@ export function simulateExpectedWeaponEncounter(
         ];
         // Keep at most eight full three-type attacks' active status-count slots
         // attached to bounded pool histories. Completed events release their
-        // slots after the final tick. Each slot uses three bits for zero to
-        // four same-type procs. A vector outcome preserves mutually exclusive
-        // status types from the same weighted roll.
+        // slots after the final tick. Each slot uses three bits for zero to six
+        // same-type procs. A vector outcome preserves mutually exclusive status
+        // types from the same weighted roll.
         if (
             uniqueTypes.length === 0 ||
             uniqueTypes.length > maxJointStatusTypesPerEvent ||

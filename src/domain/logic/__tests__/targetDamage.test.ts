@@ -495,6 +495,39 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("retains six same-type DoT procs in a bounded mixed-crit history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 25,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack: 6,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // Two normal pellets leave 15 Health and average 6 first-tick damage.
+        // One normal plus one critical pellet leaves 5 Health; enumerating the
+        // three rolls on each pellet gives 303/64 capped damage. Two critical
+        // pellets kill before the tick. The exact weighted result is 495/128;
+        // the four-proc fallback previously scored 5.5.
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(3, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(3, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(495 / 128, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("reuses DoT history slots after an event's final tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},
