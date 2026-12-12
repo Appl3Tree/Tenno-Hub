@@ -1274,7 +1274,7 @@ export function simulateExpectedWeaponEncounter(
         input.dotSeedDamagePerApplicationByType,
         input.dotAccumulatorDamagePerApplicationByType,
     ].some((values) => finiteNonNegative(values?.[type] ?? 0) > 1e-9));
-    const exactMagneticConfiguredDotHistorySupported = configuredDotTypes.length === 1 &&
+    const exactMagneticConfiguredDotHistoriesSupported = configuredDotTypes.length > 0 &&
         configuredDotTypes.every((type) =>
             !statusImmuneTypes.has(type) &&
             type !== "heat" && type !== "gas" &&
@@ -1286,11 +1286,11 @@ export function simulateExpectedWeaponEncounter(
             input.dotAccumulatorDamagePerApplicationByType?.[type] === undefined &&
             input.statusStackCaps?.[type] === undefined,
         );
-    // Magnetic ordinary-proc stacks can share the joint branch with one
-    // explicitly per-application non-Heat/Gas DoT and exact Viral histories.
-    // Canonical fractional projectile counts are also enabled for that narrow
-    // DoT shape; seed, accumulator, capped, and multi-type DoT inputs retain
-    // their fallback.
+    // Magnetic ordinary-proc stacks can share the joint branch with explicit
+    // per-application non-Heat/Gas DoT histories and exact Viral histories.
+    // Canonical fractional projectile counts are also enabled for this bounded
+    // DoT shape; seed, accumulator, capped, and unsupported mixes retain their
+    // fallback.
     const exactMagneticBreakStackHistoryBaseEligible =
         input.statusProcWeightsByType !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) > 0 &&
@@ -1307,11 +1307,11 @@ export function simulateExpectedWeaponEncounter(
             Math.round(finiteNonNegative(input.expectedProjectiles ?? 1))) <= 1e-9 ||
             (!statusImmuneTypes.has("viral") &&
                 finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) > 0) ||
-            exactMagneticConfiguredDotHistorySupported) &&
+            exactMagneticConfiguredDotHistoriesSupported) &&
         Math.abs(finiteNonNegative(input.expectedDamageMultiplier ?? input.expectedProjectiles ?? 1) -
             finiteNonNegative(input.expectedProjectiles ?? 1)) <= 1e-9 &&
         externalStatusTypes.length === 0 &&
-        (!hasConfiguredDotDamage || exactMagneticConfiguredDotHistorySupported) &&
+        (!hasConfiguredDotDamage || exactMagneticConfiguredDotHistoriesSupported) &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
         !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
         finiteNonNegative(input.intrinsicDamagePerStatusBonus ?? 0) <= 1e-9 &&
@@ -1347,7 +1347,7 @@ export function simulateExpectedWeaponEncounter(
             type === "magnetic" || statusImmuneTypes.has(type) ||
                 finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9 ||
                 (type === "viral" && exactViralStackHistoryEnabled) ||
-                (exactMagneticConfiguredDotHistorySupported && configuredDotTypes.includes(type)),
+                (exactMagneticConfiguredDotHistoriesSupported && configuredDotTypes.includes(type)),
         );
     // Viral, armor, Cold, and Puncture histories share one bounded branch so
     // status rolls remain correlated with later direct-hit outcomes.

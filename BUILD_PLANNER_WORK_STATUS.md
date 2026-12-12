@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (fractional multiple-DoT histories)
+
+- **Shared encounter math:** The bounded fractional Magnetic/Viral history now accepts more than one explicitly per-application non-Heat/Gas DoT when each type has a supported tick timeline and no seed, accumulator, or stack cap. The existing joint status-vector and event budgets still bound the expanded branch; unsupported shapes retain their fallback.
+- **Exact oracle:** At 1.5 expected 25-Impact projectiles against 1,000 Health / 37.5 Shields, with equal Magnetic/Viral/Slash/Toxin weights and 12 Slash plus 12 Toxin damage per application, the floor/ceiling branches produce **1/8 Magnetic** and **11/24 each of Viral, Slash, and Toxin**. Direct damage is **31.25 Shields**; first DoT ticks deal **0.25 to Shields / 73/36 to Health**, leaving **6 Shields / 997.972222 Health**. Toxin bypasses Shields while Slash remains on the active pool; Viral amplification is kept on the same histories as both DoTs.
+- **Validation:** `targetDamage.test.ts` passes **236/236**; the exact multiple-DoT oracle passes. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Limits:** This extends only the existing bounded shared path. It does not model every DoT source, dynamic status seed, Heat/Gas timeline, unsupported status source, or a full status/defense/kill distribution. No new Underframe comparison is claimed.
+- **Report/fixture:** D126 and its exact oracle are recorded in `BUILD_PLANNER_BENCHMARK.md` and `scripts/fixtures/tennohubFractionalMagneticViralSlashToxinTickOracle20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (fractional Magnetic/Viral/Slash tick histories)
 
 - **Shared encounter math:** Canonical fractional-multishot outcomes now retain Magnetic, Viral, and one explicit non-Heat/Gas DoT in the same bounded history. Equivalent status vectors are compared by their status-type sets, so differences in property order no longer force a mean-field fallback. When the DoT branch already tracks Viral on each history, the scorer keeps that branch and does not replace it with a separate marginal Viral estimate.

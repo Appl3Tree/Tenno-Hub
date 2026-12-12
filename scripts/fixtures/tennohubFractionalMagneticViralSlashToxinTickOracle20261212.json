@@ -1,0 +1,50 @@
+{
+  "checkpoint": "D126-FRACTIONAL-MULTIPLE-DOT-HISTORY-ORACLE-20261212",
+  "purpose": "Verify two explicit per-application DoTs remain attached to fractional Magnetic/Viral status histories through their first ticks.",
+  "input": {
+    "damageByType": { "impact": 25 },
+    "health": 1000,
+    "shields": 37.5,
+    "overguard": 0,
+    "expectedProjectiles": 1.5,
+    "expectedDamageMultiplier": 1.5,
+    "projectileCountOutcomes": [
+      { "count": 1, "probability": 0.5 },
+      { "count": 2, "probability": 0.5 }
+    ],
+    "statusProcWeightsByType": { "magnetic": 1, "viral": 1, "slash": 1, "toxin": 1 },
+    "statusRollsPerAttack": 1.5,
+    "dotDamagePerAttackByType": { "slash": 12, "toxin": 12 },
+    "dotDamagePerApplicationByType": { "slash": 12, "toxin": 12 },
+    "attackIntervalSeconds": 1,
+    "attackCountLimit": 1,
+    "maxDurationSeconds": 1.1,
+    "statusImmuneTypes": ["electricity"]
+  },
+  "closedForm": {
+    "floorBranch": {
+      "probability": 0.5,
+      "projectiles": 1,
+      "shieldsAfterDirectDamage": 12.5,
+      "statusRoll": { "magnetic": 1, "viral": 1, "slash": 1, "toxin": 1 },
+      "weightedSlashTickDamageToShields": 0.25,
+      "weightedToxinTickDamageToHealth": 0.25
+    },
+    "ceilingBranch": {
+      "probability": 0.5,
+      "projectiles": 2,
+      "shieldsAfterDirectDamage": 0,
+      "statusRolls": 2,
+      "eligibleStatusesPerRoll": ["viral", "slash", "toxin"],
+      "expectedCombinedSlashAndToxinTickDamageToHealth": 3.5555555555555554,
+      "expectedTickDamageToHealthAfterWeighting": 1.7777777777777777
+    }
+  },
+  "expected": {
+    "directDamageByPool": { "overguard": 0, "shields": 31.25, "health": 0 },
+    "statusApplicationsByType": { "magnetic": 0.125, "viral": 0.4583333333333333, "slash": 0.4583333333333333, "toxin": 0.4583333333333333 },
+    "statusDamageByPool": { "overguard": 0, "shields": 0.25, "health": 2.0277777777777777 },
+    "remainingPools": { "overguard": 0, "shields": 6, "health": 997.9722222222222 }
+  },
+  "regressionTest": "keeps multiple fractional DoT types attached to Magnetic and Viral histories in src/domain/logic/__tests__/targetDamage.test.ts"
+}

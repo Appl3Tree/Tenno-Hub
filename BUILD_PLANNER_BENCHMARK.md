@@ -1,4 +1,16 @@
-# D125-FRACTIONAL-MAGNETIC-VIRAL-SLASH-TICK-HISTORIES-20261212
+# D126-FRACTIONAL-MULTIPLE-DOT-HISTORIES-20261212
+
+The bounded exact fractional Magnetic/Viral path now accepts multiple explicitly per-application non-Heat/Gas DoTs. Every configured DoT type must have a supported status tick timeline, explicit per-application damage, and no configured seed, accumulator, or stack cap. DoT counts, pool state, Magnetic stacks, and Viral stacks remain attached to one outcome branch; existing status-vector, cohort, transition, and state budgets still apply. Unsupported sources and shapes keep their prior fallback.
+
+## Exact one-attack oracle
+
+The synthetic input uses 1.5 expected 25-Impact projectiles, 1,000 Health / 37.5 Shields, equal Magnetic/Viral/Slash/Toxin weights, and 12 Slash plus 12 Toxin damage per application. The one-projectile half leaves 12.5 Shields and can select any of the four statuses. The two-projectile half breaks Shields, so its two rolls choose from Viral/Slash/Toxin. Toxin ticks bypass Shields; Slash ticks hit the active pool; both use Viral only on histories that applied Viral. Expected totals are **1/8 Magnetic** and **11/24 each of Viral, Slash, and Toxin applications**, **31.25 direct Shield damage**, and through the first ticks **0.25 status damage to Shields / 73/36 to Health**, leaving **6 Shields / 997.972222 Health**. Regression: `keeps multiple fractional DoT types attached to Magnetic and Viral histories` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+Fixture: `scripts/fixtures/tennohubFractionalMagneticViralSlashToxinTickOracle20261212.json`.
+
+Validation: `targetDamage.test.ts` passes **236/236**; the exact oracle passes. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun. D125's cross-class optimizer audit remains the latest multi-class neighborhood check; this is a shared simulator extension and adds no Underframe comparison.
+
+## D125-FRACTIONAL-MAGNETIC-VIRAL-SLASH-TICK-HISTORIES-20261212
 
 The bounded exact history now supports fractional multishot with Magnetic, Viral, and one explicit per-application non-Heat/Gas DoT together. Two order-sensitive checks were too strict: they compared status-type arrays position-by-position even though each outcome stores counts by status name. The floor, ceiling, and pool-conditioned distributions now match by status-type set, so equivalent vectors in different orders retain their joint history. When the DoT's joint branch already carries Viral stacks, the post-attack path preserves it instead of adding a separate marginal Viral estimate. Unsupported DoT seeds, accumulators, caps, status sources, and other out-of-bound inputs retain their prior fallbacks.
 

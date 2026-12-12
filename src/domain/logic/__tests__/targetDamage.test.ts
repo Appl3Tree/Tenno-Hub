@@ -5655,6 +5655,46 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(1.5, 10);
     });
 
+    it("keeps multiple fractional DoT types attached to Magnetic and Viral histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 25 },
+            health: 1_000,
+            shields: 37.5,
+            overguard: 0,
+            maxShields: 37.5,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            statusProcWeightsByType: { magnetic: 1, viral: 1, slash: 1, toxin: 1 },
+            statusRollsPerAttack: 1.5,
+            statusImmuneTypes: ["electricity"],
+            dotDamagePerAttackByType: { slash: 12, toxin: 12 },
+            dotDamagePerApplicationByType: { slash: 12, toxin: 12 },
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // With one projectile, each of Magnetic/Viral/Slash/Toxin has 1/4
+        // weight. With two projectiles, Shields are gone and each roll can
+        // select Viral/Slash/Toxin. Toxin DoT bypasses Shields; Viral boosts
+        // the Health ticks only on histories that also received Viral.
+        expect(result.directDamageByPool.shields).toBeCloseTo(31.25, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(1 / 8, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(11 / 24, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(11 / 24, 10);
+        expect(result.statusApplicationsByType.toxin).toBeCloseTo(11 / 24, 10);
+        expect(result.statusDamageByPool.shields).toBeCloseTo(1 / 4, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(73 / 36, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(6, 10);
+        expect(result.remainingPools.health).toBeCloseTo(1_000 - 73 / 36, 10);
+    });
+
     it("weights multi-projectile status sequences per retained pool history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },
