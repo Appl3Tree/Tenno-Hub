@@ -560,6 +560,57 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("matches exact floor and ceiling pool-conditioned projectile histories", () => {
+        const evaluate = (expectedProjectiles: number, statusRollsPerAttack: number) =>
+            simulateExpectedWeaponEncounter({
+                damageByType: { impact: 100 },
+                health: 10_000,
+                shields: 125,
+                overguard: 0,
+                armor: 0,
+                faction: "",
+                critChance: 0.5,
+                critMultiplier: 3,
+                expectedProjectiles,
+                expectedDamageMultiplier: expectedProjectiles,
+                statusProcWeightsByType: { slash: 1, magnetic: 1 },
+                statusRollsPerAttack,
+                dotDamagePerAttackByType: { slash: 100 },
+                dotDamagePerApplicationByType: { slash: 100 },
+                attackIntervalSeconds: 10,
+                attackCountLimit: 1,
+                maxAttacks: 1,
+                maxDurationSeconds: 1.1,
+            });
+        const fractional = evaluate(1.5, 1.5);
+        const floor = evaluate(1, 1);
+        const ceiling = evaluate(2, 2);
+        const expectedFromIntegerBranches = (floorValue: number, ceilingValue: number) =>
+            (floorValue + ceilingValue) / 2;
+
+        // The one-projectile case averages 0.75 Slash applications and 12.5
+        // first-tick Health damage; the two-projectile case averages 2 and
+        // 100/3. A true 1.5-projectile event is their equal-probability mix.
+        expect(floor.statusApplicationsByType.slash).toBeCloseTo(0.75, 10);
+        expect(ceiling.statusApplicationsByType.slash).toBeCloseTo(2, 10);
+        expect(floor.statusDamageByPool.health).toBeCloseTo(12.5, 10);
+        expect(ceiling.statusDamageByPool.health).toBeCloseTo(100 / 3, 10);
+        expect(fractional.statusApplicationsByType.slash).toBeCloseTo(1.375, 10);
+        expect(fractional.statusDamageByPool.health).toBeCloseTo(275 / 12, 10);
+        expect(fractional.statusApplicationsByType.slash).toBeCloseTo(
+            expectedFromIntegerBranches(floor.statusApplicationsByType.slash ?? 0, ceiling.statusApplicationsByType.slash ?? 0),
+            10,
+        );
+        expect(fractional.statusDamageByPool.health).toBeCloseTo(
+            expectedFromIntegerBranches(floor.statusDamageByPool.health, ceiling.statusDamageByPool.health),
+            10,
+        );
+        expect(fractional.directDamageByPool.shields).toBeCloseTo(
+            expectedFromIntegerBranches(floor.directDamageByPool.shields, ceiling.directDamageByPool.shields),
+            10,
+        );
+    });
+
     it("reuses DoT history slots after an event's final tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

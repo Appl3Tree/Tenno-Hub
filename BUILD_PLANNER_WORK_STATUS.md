@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-11
 
+## CURRENT CHECKPOINT — 2026-12-11 (fractional projectiles with pool-conditioned DoT histories)
+
+- **Shared encounter math:** Fractional projectile presence, per-projectile critical seeds, and the status-count distribution now remain coupled when the retained encounter branches contain both Magnetic-eligible pools and Health-only states. The count projection uses each retained floor/ceiling projectile branch rather than projecting 1.5 projectiles independently inside every state.
+- **Exact oracle:** At 1.5 expected projectiles, 50% crit / 3× crit damage, 100 Impact per projectile, 125 Shields, and one Slash/Magnetic roll per projectile, the exact one-projectile case averages **0.75 Slash applications / 12.5 first-tick Health damage**; the two-projectile case averages **2 / 100⁄3**. Fractional scoring returns **1.375 / 275⁄12**, exactly their equal-probability mixture. The regression also compares direct Shield damage to the same branch mixture.
+- **Model boundary:** Status distributions are selected at the encounter model's existing post-direct status phase and conditioned on retained pool class; this does not add within-trigger per-projectile pool/status timing. If floor/ceiling distributions or conditioned pool classes cannot be represented within the current bounds, the scorer retains its fallback.
+- **Cross-class replay:** Braton Prime was rescored on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor. The saved Underframe list scored **36.564s** Expected TTK; the current Tenno-Hub candidate scored **3.912s** (**89.30% lower** in this same model), evaluating 497 optimizer candidates in **148.2s**. The capture includes a Grineer bane mod and came from a different build context, so this is a bounded replay signal, not objective-matched superiority or proof that this correction caused the difference. Fixture: `scripts/fixtures/tennohubFractionalPoolBratonPrimeUnderframeReplay20261211.json`.
+- **Validation:** `targetDamage.test.ts` passes **210/210**; test-project TypeScript, focused ESLint, diff check, and the **999-module** production build pass with the existing large-chunk warning. A separate exhaustive Braton one-mod audit was stopped after more than 214s without producing a result and is not counted as evidence. The full repository suite was not rerun.
+
 ## CURRENT CHECKPOINT — 2026-12-11 (fractional projectile DoT seed histories)
 
 - **Shared encounter math:** Fractional multishot floor/ceiling branches now retain the per-projectile status-count outcomes that belong to each projectile-presence branch. This keeps the floor or ceiling projectile count, its critical seeds, and its DoT application counts in the same encounter history instead of pairing aggregate status counts with detached crit seeds.
