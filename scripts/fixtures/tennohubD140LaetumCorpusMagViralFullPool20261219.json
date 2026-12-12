@@ -1,0 +1,1317 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "slash",
+    "cold",
+    "electricity",
+    "toxin",
+    "heat",
+    "corrosive",
+    "radiation",
+    "gas",
+    "blast",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Deep Freeze",
+      "rank": 5
+    },
+    {
+      "name": "Primed Target Cracker",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Creeping Bullseye",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 0.860240190891412,
+    "damagePerSecond": 145308.25381510076
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 46199.8,
+  "exactLegalOneModNeighbors": 287,
+  "exactScoresComputed": 287,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Deep Freeze",
+      "rank": 5
+    },
+    {
+      "name": "Primed Target Cracker",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Creeping Bullseye",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 0.860240190891412,
+    "damagePerSecond": 145308.25381510076
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.860240190891412,
+        "damagePerSecond": 145308.25381510076
+      },
+      "arcane": null,
+      "proxyScore": 225893.0429182591,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8816953225258212,
+        "damagePerSecond": 141772.32974527802
+      },
+      "arcane": null,
+      "proxyScore": 209249.0791079775,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8823745635162258,
+        "damagePerSecond": 141663.19516496517
+      },
+      "arcane": null,
+      "proxyScore": 203133.1535624071,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Convulsion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8823745635162258,
+        "damagePerSecond": 141663.19516496517
+      },
+      "arcane": null,
+      "proxyScore": 203133.1535624071,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9023691983314944,
+        "damagePerSecond": 138524.23180127208
+      },
+      "arcane": null,
+      "proxyScore": 217601.55855738174,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Frostbite"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.915705932633271,
+        "damagePerSecond": 136506.70542293074
+      },
+      "arcane": null,
+      "proxyScore": 219290.64811853092,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Primed Convulsion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.915705932633271,
+        "damagePerSecond": 136506.70542293074
+      },
+      "arcane": null,
+      "proxyScore": 219290.64811853092,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Pummel",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9270498535156236,
+        "damagePerSecond": 134836.33002687636
+      },
+      "arcane": null,
+      "proxyScore": 204305.27482555583,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Pummel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.939501525755967,
+        "damagePerSecond": 133049.27833876497
+      },
+      "arcane": null,
+      "proxyScore": 204728.2529016488,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Ice Storm"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Maim",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9406583475343384,
+        "damagePerSecond": 132885.65431609793
+      },
+      "arcane": null,
+      "proxyScore": 188886.0267982969,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Maim"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9615845167900067,
+        "damagePerSecond": 129993.77362821854
+      },
+      "arcane": null,
+      "proxyScore": 245756.87181057857,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Galvanized Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.0185774999852433,
+        "damagePerSecond": 122720.1661157947
+      },
+      "arcane": null,
+      "proxyScore": 227649.32663034298,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Galvanized Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.860240190891412,
+        "damagePerSecond": 145308.25381510076
+      },
+      "arcane": null,
+      "proxyScore": 225893.0429182591,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.915705932633271,
+        "damagePerSecond": 136506.70542293074
+      },
+      "arcane": null,
+      "proxyScore": 219290.64811853092,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Primed Convulsion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.915705932633271,
+        "damagePerSecond": 136506.70542293074
+      },
+      "arcane": null,
+      "proxyScore": 219290.64811853092,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9023691983314944,
+        "damagePerSecond": 138524.23180127208
+      },
+      "arcane": null,
+      "proxyScore": 217601.55855738174,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Frostbite"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8816953225258212,
+        "damagePerSecond": 141772.32974527802
+      },
+      "arcane": null,
+      "proxyScore": 209249.0791079775,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.939501525755967,
+        "damagePerSecond": 133049.27833876497
+      },
+      "arcane": null,
+      "proxyScore": 204728.2529016488,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Ice Storm"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Pummel",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9270498535156236,
+        "damagePerSecond": 134836.33002687636
+      },
+      "arcane": null,
+      "proxyScore": 204305.27482555583,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Pummel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Maim",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9425141835152713,
+        "damagePerSecond": 132623.998859933
+      },
+      "arcane": null,
+      "proxyScore": 203910.2850062694,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Maim"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8823745635162258,
+        "damagePerSecond": 141663.19516496517
+      },
+      "arcane": null,
+      "proxyScore": 203133.1535624071,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Convulsion"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.8823745635162258,
+        "damagePerSecond": 141663.19516496517
+      },
+      "arcane": null,
+      "proxyScore": 203133.1535624071,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Expel Corpus",
+          "rank": 5
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9425141835152713,
+        "damagePerSecond": 132623.998859933
+      },
+      "arcane": null,
+      "proxyScore": 189458.68115724952,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Expel Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Pummel",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9420069166805306,
+        "damagePerSecond": 132695.41633566597
+      },
+      "arcane": null,
+      "proxyScore": 189251.91348021923,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Pummel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Deep Freeze",
+          "rank": 5
+        },
+        {
+          "name": "Maim",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 0.9406583475343384,
+        "damagePerSecond": 132885.65431609793
+      },
+      "arcane": null,
+      "proxyScore": 188886.0267982969,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Maim"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

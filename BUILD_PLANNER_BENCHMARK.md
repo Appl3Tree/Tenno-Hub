@@ -1,3 +1,54 @@
+# D141-EXPECTED-TTK-COORDINATED-CANDIDATE-COVERAGE-20261212
+
+The mixed-defense Expected TTK rescue previously built its high-order candidate pool from `sortedProposals`, which contains only proxy-shortlisted one-mod moves. This excluded candidates whose individual proxy ranking was weak even when they formed a better multi-mod package. The rescue now reuses the complete family-ranked candidate set already built for pair search, preserving the bounded family-diverse package scan. It runs after the one- and two-mod searches stall when the target has at least two non-empty pools and the current simulation takes at least two attacks; it exact-scores at most 48 four-mod proposals from a pool of six candidate mods, then performs the existing exact one-mod closeout.
+
+## Laetum recovery oracle
+
+Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with status immunity for Impact, Puncture, Slash, Cold, Electricity, Toxin, Heat, Corrosive, Radiation, Gas, Blast, Void, and Tau (leaving Magnetic and Viral available). The pre-fix optimizer scored **0.860240s** and had no improving legal one-mod move. A saved build, independently rescored under the current encounter model, scored **0.742841s**. Its complete build differs in five mod slots. Direct subsets of up to four of those five replacements, using the corresponding saved mods, do not beat the pre-fix winner. The updated package search returns the saved build exactly:
+
+| Mod | Rank |
+| --- | ---: |
+| Galvanized Diffusion | 10 |
+| Pistol Pestilence | 3 |
+| Frostbite | 3 |
+| Lethal Torrent | 5 |
+| Magnetic Might | 3 |
+| Anemic Agility | 5 |
+| Hornet Strike | 10 |
+| Galvanized Shot | 10 |
+
+The final build uses three Forma. Its exact one-mod audit checked **385** legal neighbors and found no improvement. A seeded sample of **64** legal two-mod replacements found zero improvements from **113** raw tuples. This is a local quality result for one target profile, not a global optimum.
+
+## Cross-class mixed Magnetic/Viral samples
+
+Seeded uniform samples of 64 legal two-mod replacements used the same Corpus target and status-immunity controls. All three optimized builds remained within three Forma; none of the sampled pairs improved Expected TTK.
+
+| Profile | Baseline Expected TTK | Sampled legal pairs | Raw tuples examined | Best sampled TTK | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 1.252610s | 64 | 239 | 1.428414s | 41.14s |
+| Laetum / Normal Attack | 0.742841s | 64 | 113 | 1.113092s | 86.47s |
+| Gram Prime / Normal Attack | 2.539282s | 64 | 132 | 3.408291s | 31.85s |
+
+This verifies the shared optimizer path on three weapon classes. These bounded samples do not establish global optimality, Underframe superiority, or in-game accuracy. Desktop Node time does not measure browser Worker latency; the Laetum run also shows that the improved coordinated search can take over a minute.
+
+Validation: `npx tsc -b --pretty false`, `git diff --check`, the exact Laetum one-mod audit, and all four D141 JSON fixture parses pass. The full repository suite and production build were not rerun for this search change.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD140LaetumCorpusMagViralFullPool20261219.json` (pre-fix Laetum build)
+- `scripts/fixtures/tennohubD141LaetumCorpusMagViralFullPool20261219.json` (post-fix exact one-mod audit)
+- `scripts/fixtures/tennohubD141BratonPrimeCorpusMagViralPairSample20261219.json`
+- `scripts/fixtures/tennohubD141LaetumCorpusMagViralPairSample20261219.json`
+- `scripts/fixtures/tennohubD141GramPrimeCorpusMagViralPairSample20261219.json`
+
+Reproduce the pair samples with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --seed=2674696988 --samples=64 --swap-size=2 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --immune='impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau'
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon=Laetum --attack='Normal Attack' --seed=3688601230 --samples=64 --swap-size=2 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --immune='impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau'
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Gram Prime' --attack='Normal Attack' --seed=20261219 --samples=64 --swap-size=2 --state=realistic --faction=Corpus --health=100000 --shields=25000 --overguard=0 --armor=0 --immune='impact,puncture,slash,cold,electricity,toxin,heat,corrosive,radiation,gas,blast,void,tau'
+```
+
 # D139-EXPECTED-TTK-AUDIT-RANKING-ALIGNMENT-20261212
 
 The seeded pair-sample audit previously counted a higher DPS value as an improvement when both builds had the same finite TTK. This did not match the planner: `isExpectedEncounterBetter` only prefers shorter TTK when both candidates kill, and uses DPS only when neither kills inside the encounter cap. The sampler now follows that rule. Production scoring/search code did not change.

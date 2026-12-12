@@ -1,0 +1,129 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 100000 Health / 25000 Shields / 0 Overguard / 0 Armor",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 3688601230,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 62,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Hornet Strike",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 0.7428410794591898,
+  "optimizerDps": 168272.8694689362,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 86469.9,
+  "rawProposalUniverse": 52948,
+  "rawProposalsExamined": 113,
+  "rawProposalCoveragePercent": 0.213,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 56.637,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 1.113092198357966,
+  "bestSampledDps": 112299.7719186246,
+  "maximumSampledDps": 112299.7719186246,
+  "maximumDpsSampleTtkSeconds": 1.113092198357966,
+  "bestSampledRemovedMods": [
+    "Lethal Torrent",
+    "Galvanized Shot"
+  ],
+  "bestSampledAddedMods": [
+    "Pressurized Magazine",
+    "Primed Target Cracker"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Anemic Agility",
+        "rank": 5
+      },
+      {
+        "name": "Hornet Strike",
+        "rank": 10
+      },
+      {
+        "name": "Pressurized Magazine",
+        "rank": 5
+      },
+      {
+        "name": "Primed Target Cracker",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

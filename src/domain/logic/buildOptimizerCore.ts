@@ -3464,12 +3464,12 @@ const WINDOW_DPS_EXACT_NEIGHBOR_PASSES = 4;
 const ENCOUNTER_PAIR_ELEMENTAL_STATUS_TEMPO_RESERVE = 1;
 const ENCOUNTER_PAIR_TTK_ELEMENTAL_STATUS_CRITICAL_RESERVE = 8;
 const ENCOUNTER_TTK_FACTION_BASE_TRANSITION_RESERVE = 2;
-// Long mixed-pool TTK encounters can have valleys that require replacing four
+// Mixed-pool TTK encounters can have valleys that require replacing several
 // mod families at once. Keep this rescue bounded to a small family-diverse pool.
 const ENCOUNTER_TTK_MULTI_SWAP_SIZE = 4;
-const ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT = 9;
+const ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT = 6;
 const ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT = 48;
-const ENCOUNTER_TTK_MULTI_SWAP_MIN_SECONDS = 5;
+const ENCOUNTER_TTK_MULTI_SWAP_MIN_ATTACKS = 2;
 const ENCOUNTER_TTK_MULTI_SWAP_STATUS_DURATION_ELEMENT_RESERVE_LIMIT = 24;
 const ENCOUNTER_TTK_MULTI_SWAP_STATUS_DURATION_ELEMENT_TAIL_RESERVE_LIMIT = 36;
 // Close every Expected TTK build against its exact legal one-mod neighborhood.
@@ -4115,7 +4115,11 @@ function refineBuildByExpectedEncounter(
         ...extraEffects,
         ...(scoringArcaneEffect ? [normalizeArcaneEffect(scoringArcaneEffect)] : []),
     ];
-    const exactCache = new Map<string, { score: number; timeToKillSeconds: number | null }>();
+    const exactCache = new Map<string, {
+        score: number;
+        timeToKillSeconds: number | null;
+        encounter: ExpectedWeaponEncounterResult | null;
+    }>();
     const exactScore = (
         mods: (ModEntry | null)[],
         modRanks: number[],
@@ -5140,6 +5144,7 @@ function refineBuildByExpectedEncounter(
         let best = current;
         let bestProposal: typeof shortlist[number] | null = null;
         let bestProposalArcaneEffect = currentArcaneEffect;
+        let rankedCandidateMovesForHighOrder: Array<{ candidate: Candidate; proxyScore: number }> | null = null;
         const passArcaneEffect = currentArcaneEffect;
         let jointArcaneImprovementFound = false;
         const scoreProposal = (proposal: EncounterReplacementProposal) => {
@@ -5243,6 +5248,7 @@ function refineBuildByExpectedEncounter(
             }
             const rankedCandidateMoves = [...candidateMoves.values()]
                 .sort((left, right) => right.proxyScore - left.proxyScore);
+            rankedCandidateMovesForHighOrder = rankedCandidateMoves;
             const pairCandidatePool: Candidate[] = [];
             const pairCandidateKeys = new Set<string>();
             const hasMagneticDefenseTargetPool = hasMagneticDefensePool(targetFaction, opts.targetProfileOverride);
@@ -6009,27 +6015,17 @@ function refineBuildByExpectedEncounter(
             const mutableSlotIndexes = slots.flatMap((mod, index) => mod && !lockedSlots[index] ? [index] : []);
             if (
                 current.timeToKillSeconds !== null &&
-                current.timeToKillSeconds >= ENCOUNTER_TTK_MULTI_SWAP_MIN_SECONDS &&
+                (current.encounter?.attacks ?? 0) >= ENCOUNTER_TTK_MULTI_SWAP_MIN_ATTACKS &&
                 nonEmptyPoolCount >= 2 &&
                 mutableSlotIndexes.length >= ENCOUNTER_TTK_MULTI_SWAP_SIZE
             ) {
                 highOrderTtkSearchUsed = true;
                 // A one- or two-mod local optimum can still hide a strong finite
-                // encounter package. Use proxy-ranked candidates from the actual
-                // legal one-mod neighborhood, preserve useful incoming families,
-                // then exact-score a small four-slot neighborhood.
-                const candidateMoves = new Map<string, { candidate: Candidate; proxyScore: number }>();
-                for (const proposal of sortedProposals) {
-                    const candidate = proposal.candidates[0];
-                    if (!candidate || !proposal.replacedModUniqueName ||
-                        slots.some((mod) => mod?.uniqueName === candidate.mod.uniqueName)) continue;
-                    const previous = candidateMoves.get(candidate.mod.uniqueName);
-                    if (!previous || proposal.proxyScore > previous.proxyScore) {
-                        candidateMoves.set(candidate.mod.uniqueName, { candidate, proxyScore: proposal.proxyScore });
-                    }
-                }
-                const rankedCandidateMoves = [...candidateMoves.values()]
-                    .sort((left, right) => right.proxyScore - left.proxyScore);
+                // encounter package. Reuse the wider candidate pool built for
+                // pair search: a candidate can be important in a package even
+                // when proxy ranking omitted its one-mod proposal. Preserve
+                // useful incoming families, then exact-score a small neighborhood.
+                const rankedCandidateMoves = rankedCandidateMovesForHighOrder ?? [];
                 const highOrderCandidates: Candidate[] = [];
                 const highOrderCandidateNames = new Set<string>();
                 const addHighOrderCandidate = (entry: { candidate: Candidate }) => {
@@ -6041,20 +6037,20 @@ function refineBuildByExpectedEncounter(
                 // Keep the finite-search families that most often complement one
                 // another available together before filling by proxy rank.
                 const familyPriority = [
-                    "status-duration", "status-damage", "critical", "faction-damage",
-                    "elemental-electricity-status", "elemental-heat-status",
-                    "elemental-cold-status", "elemental-toxin-status",
-                    "elemental-electricity", "elemental-heat",
-                    "elemental-cold", "elemental-toxin",
-                    "base-damage", "multishot", "fire-rate", "weapon-tempo",
-                    "status", "elemental",
+                    "multishot", "tempo-damage-tradeoff", "base-damage", "status-damage",
+                    "status", "elemental-cold-status", "faction-damage", "critical",
+                    "elemental-toxin-status", "elemental-heat-status", "elemental-electricity-status",
+                    "status-duration", "elemental-electricity",
+                    "elemental-heat", "elemental-cold", "elemental-toxin", "weapon-tempo", "elemental",
                 ];
                 for (const family of familyPriority) {
-                    const candidate = rankedCandidateMoves.find((entry) =>
-                        expectedEncounterCandidateFamilies(entry.candidate).includes(family) &&
-                        !highOrderCandidateNames.has(entry.candidate.mod.uniqueName),
-                    );
-                    if (candidate) addHighOrderCandidate(candidate);
+                    for (const candidate of rankedCandidateMoves) {
+                        if (!expectedEncounterCandidateFamilies(candidate.candidate).includes(family) ||
+                            highOrderCandidateNames.has(candidate.candidate.mod.uniqueName)) continue;
+                        addHighOrderCandidate(candidate);
+                        break;
+                    }
+                    if (highOrderCandidates.length >= ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT) break;
                 }
                 for (const entry of rankedCandidateMoves) {
                     if (highOrderCandidates.length >= ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT) break;
@@ -6336,7 +6332,7 @@ function refineBuildByExpectedEncounter(
             slots: (ModEntry | null)[];
             ranks: number[];
             polarities: string[];
-            score: { score: number; timeToKillSeconds: number | null };
+            score: typeof current;
             arcaneEffect: Partial<ModEffect> | null;
         } | null = null;
         let bestDefenseScore = current;
@@ -8527,7 +8523,7 @@ export function explainBuild(
             : goal === "vileDischargeDps"
                 ? "The optimizer compares a four-cycle Embolist Normal Attack timeline with Vile Discharge required. Expected primary hits and timed DoT ticks fill the selected rank cap; each release applies a modded 10 Impact contact hit without crit, status, or Multishot, then a separate centered Toxin explosion. Configured same-profile targets in the 0–3m and 3–6m bands receive the explosion; their average falloff is area-uniform and linearly interpolated from full damage at center to 20% at 6m because the Wiki gives only an approximate edge value. Reloads, the 1/2.5s Alt-Fire action lock, target pool defenses, status immunity, and repeated identical targets are represented. The model assumes release at the cap; overkill uses a raw-pool cap before defenses, status rolls use deterministic expected counts, and attack/cycle timing is a discrete event estimate. Dynamic armor/status history is excluded. For pools over 24 candidates, a one-cycle score keeps up to 24 mod families and representative ranks, then the leading ten beam builds are rescored on four cycles before bounded local refinement. This bounded score is not finite TTK, five-second DPS, a random-proc sample, or proof of a global optimum."
             : goal === "timeToKill"
-            ? `Beam search and per-mod rows use a fast sustained-damage proxy; the finite-encounter pass first scores up to 12 effect-diverse legal beam finalists, then tests up to ${ENCOUNTER_TTK_REFINE_PASSES} passes of ${ENCOUNTER_REFINE_CANDIDATE_LIMIT} legal one-mod additions or replacements plus up to ${ENCOUNTER_REFINE_REMOVAL_LIMIT} legal single-mod removals. Each pass reserves ${ENCOUNTER_REFINE_PROXY_SHORTLIST} places for proxy leaders, then covers distinct element transitions, output families, and mod-effect families. When that shortlist stalls on a Shield/Overguard target, it first exact-scores up to ${ENCOUNTER_TTK_PURE_ELEMENT_TRANSITION_LIMIT} directed pure-element transitions and ${ENCOUNTER_TTK_CRITICAL_STATUS_TRANSITION_LIMIT} critical/status alternatives; after that—or when an Arcane-dependent move improves the exact score—the optimizer screens legal two-mod replacements from a ${ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT}-mod family-diverse pool and finite-scores up to ${ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT} candidates. If those moves stall, it exact-scores up to ${ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST} additional legal combinations that remove one mod and rank up another retained mod. Long mixed-pool encounters of at least ${ENCOUNTER_TTK_MULTI_SWAP_MIN_SECONDS}s that still stall receive one family-diverse four-mod replacement scan from up to ${ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT} candidates, with up to ${ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT} combinations checked by the finite scorer. Every Expected TTK search then closes with up to ${ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES} exact legal one-mod neighborhood passes, stopping when the neighborhood stalls. When Arcane optimization is enabled, every supplied candidate Arcane rank up to its owned-rank cap is exact-scored against the current mod list. For up to ${ARCANE_MOD_JOINT_PROXY_SHORTLIST_LIMIT} varied legal mod changes per pass, a fast Arcane estimate chooses a candidate effect and the complete finite-encounter score evaluates the combined move; small mod/Arcane pools are scored exactly. The Arcane is rechecked as the build changes, for up to ${ARCANE_MOD_JOINT_REFINE_PASSES} passes.${encounterSearchNote} A kill within 600 seconds outranks a capped encounter; shorter TTK wins between kills, and damage per second ranks builds when neither kills within the cap. Fractional status rolls remain mean-field estimates; this bounded search does not prove global optimality or random TTK.`
+            ? `Beam search and per-mod rows use a fast sustained-damage proxy; the finite-encounter pass first scores up to 12 effect-diverse legal beam finalists, then tests up to ${ENCOUNTER_TTK_REFINE_PASSES} passes of ${ENCOUNTER_REFINE_CANDIDATE_LIMIT} legal one-mod additions or replacements plus up to ${ENCOUNTER_REFINE_REMOVAL_LIMIT} legal single-mod removals. Each pass reserves ${ENCOUNTER_REFINE_PROXY_SHORTLIST} places for proxy leaders, then covers distinct element transitions, output families, and mod-effect families. When that shortlist stalls on a Shield/Overguard target, it first exact-scores up to ${ENCOUNTER_TTK_PURE_ELEMENT_TRANSITION_LIMIT} directed pure-element transitions and ${ENCOUNTER_TTK_CRITICAL_STATUS_TRANSITION_LIMIT} critical/status alternatives; after that—or when an Arcane-dependent move improves the exact score—the optimizer screens legal two-mod replacements from a ${ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT}-mod family-diverse pool and finite-scores up to ${ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT} candidates. If those moves stall, it exact-scores up to ${ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST} additional legal combinations that remove one mod and rank up another retained mod. Mixed-pool encounters requiring at least ${ENCOUNTER_TTK_MULTI_SWAP_MIN_ATTACKS} attacks that still stall receive one family-diverse four-mod replacement scan from up to ${ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT} candidates, with up to ${ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT} combinations checked by the finite scorer. Every Expected TTK search then closes with up to ${ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES} exact legal one-mod neighborhood passes, stopping when the neighborhood stalls. When Arcane optimization is enabled, every supplied candidate Arcane rank up to its owned-rank cap is exact-scored against the current mod list. For up to ${ARCANE_MOD_JOINT_PROXY_SHORTLIST_LIMIT} varied legal mod changes per pass, a fast Arcane estimate chooses a candidate effect and the complete finite-encounter score evaluates the combined move; small mod/Arcane pools are scored exactly. The Arcane is rechecked as the build changes, for up to ${ARCANE_MOD_JOINT_REFINE_PASSES} passes.${encounterSearchNote} A kill within 600 seconds outranks a capped encounter; shorter TTK wins between kills, and damage per second ranks builds when neither kills within the cap. Fractional status rolls remain mean-field estimates; this bounded search does not prove global optimality or random TTK.`
             : goal === "windowDps"
                 ? `The optimizer screens builds with a fast sustained-damage proxy, then exact-scores legal effect-diverse finalists and bounded one-/two-mod additions, replacements, and single-mod removals. Its final fixed-window passes exact-scan the full legal one-mod neighborhood and keep improving until it stalls or reaches the pass cap. If earlier moves stall, it also exact-scores up to ${ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST} additional legal combinations that remove one mod and rank up another retained mod. When the target has Shields or Overguard, it exact-checks up to ${ENCOUNTER_MAGNETIC_DEFENSE_FACTION_CANDIDATE_LIMIT} faction-damage candidates against installed elemental slots, keeping only exact-score improvements. Attacks fire in the half-open [0, ${FIXED_WINDOW_DPS_SECONDS}s) interval; direct, status, and attached-damage events count only when they occur before the endpoint. Later status/attached events, attacks at the endpoint, and overkill are excluded, and damage stops when the target dies. Realistic on-kill stacks start at zero because this objective does not reset targets; configured non-kill conditionals remain in effect. Damage/status outcomes are deterministic mean-field estimates, not Underframe's seeded sample mean. This bounded search does not prove global optimality or simulator/gameplay parity.`
             : `Each row re-scores the complete build with one mod removed. These effects overlap when mods interact; scores use the current optimizer model. When Arcane optimization is enabled, the optimizer checks a small, varied set of legal mod changes together with their Arcane effects, then rechecks the Arcane on the returned list. Small Arcane pools receive exact finite-encounter scoring. This bounded search and its leave-one-out rows do not prove a global optimum.`,

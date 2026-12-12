@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Expected TTK multi-mod candidate coverage)
+
+- **Optimizer correction:** the bounded mixed-defense Expected TTK rescue now draws its family-diverse candidates from the complete candidate ranking already built for pair search, rather than the proxy-shortlisted one-mod rows. This lets a mod whose solo proxy is weak participate in a stronger coordinated package. The four-mod rescue is considered when at least two target pools are present and the current encounter needs at least two attacks; it exact-scores at most 48 proposals from a pool of six candidate mods, then the existing exact one-mod closeout runs.
+- **Recovered Laetum package:** on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic, with only Magnetic and Viral status types enabled, the prior optimizer returned **0.860240s**. A previously saved legal build rescored at **0.742841s** but had no improving one-mod neighbor from the returned build. The updated search returns that **0.742841s** package; an exact full-pool scan found no improving move among **385** legal one-mod neighbors.
+- **Cross-class check:** on the same target, seeded 64-pair samples found no improving pair for Braton Prime (**1.252610s**, 239 raw tuples), Laetum (**0.742841s**, 113), or Gram Prime (**2.539282s**, 132). All sampled builds stayed within three Forma. Local optimizer times were **41.14s / 86.47s / 31.85s**.
+- **Validation and limits:** `npx tsc -b --pretty false` and `git diff --check` pass. This is bounded local-search evidence, not global-optimality or Underframe-superiority evidence. Optimizer time is desktop Node timing; browser Worker latency and the full repository suite remain open. Detailed weapon mechanics remain paused.
+- **Fixtures:** `tennohubD140LaetumCorpusMagViralFullPool20261219.json`, `tennohubD141LaetumCorpusMagViralFullPool20261219.json`, and the three `tennohubD141*CorpusMagViralPairSample20261219.json` files in `scripts/fixtures/`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Expected TTK audit ranking alignment)
 
 - **Audit correctness:** the seeded two-mod Expected TTK sampler now uses the optimizer's ranking rule: a shorter finite kill time is the only improvement when both builds kill; DPS breaks ties only when neither build kills within the encounter cap. Its previous DPS tie-break incorrectly counted some equal-time candidates as TTK improvements.
