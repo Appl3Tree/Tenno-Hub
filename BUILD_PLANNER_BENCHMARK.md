@@ -1,3 +1,29 @@
+# D137-FRACTIONAL-MAGNETIC-VOLLEY-HISTORIES-20261212
+
+The bounded within-trigger Magnetic sequence now accepts supported canonical fractional projectile counts instead of collapsing those attacks to one mean-field event. It also retains Magnetic applications that occurred while Shields or Overguard were still available, even when later projectiles in the same volley remove the final defense pool.
+
+## Exact hand-enumerated oracle
+
+The attack has 2.5 expected projectiles, represented by two and three 50-Impact projectiles with probability 1/2 each. The target has 100 Shields and 75 Health. There is no Critical Chance; each actual projectile has a 1/2 chance to roll one status, split evenly between Magnetic and Radiation while Shields remain. Once Shields are depleted, Magnetic is ineligible and any status roll selects Radiation.
+
+The two-projectile branch deals **100 Shield / 0 Health** damage. The three-projectile branch deals **100 Shield / 50 Health** damage. Their equal weighting gives **100 expected Shield damage**, **25 expected Health damage**, **50 expected Health remaining**, and no kill. The first projectile has a 1/4 chance to apply Magnetic while Shields remain. Later projectiles cannot apply Magnetic after the pool break, so the expected total is **0.25 Magnetic**. Radiation contributes 0.25 on the first projectile and an expected 0.5 per later projectile after Shields are gone; averaging the two and three projectile branches gives **1 Radiation**. The pre-change whole-event fallback returned zero direct Health damage, and the post-event pool check omitted the early Magnetic proc from reported totals.
+
+Regression: `retains fractional Magnetic projectile histories through a pool break` in `src/domain/logic/__tests__/targetDamage.test.ts`. Independent enumeration: `scripts/fixtures/tennohubFractionalMagneticVolleyOracle20261212.json`.
+
+## Current-source cross-class optimizer controls
+
+The full-catalog Expected TTK optimizer and every legal one-mod add/remove/replacement were rescored on Corpus / 100,000 Health / 25,000 Shields / no Overguard or Armor / Realistic. Each run used eight standard slots, Catalyst, up to three Forma, and no Arcane or Exilus optimization.
+
+| Profile | Optimizer TTK | Exact legal one-mod neighbors | Improving neighbors | Optimizer time |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 0.763011s | 204 | 0 | 42.14s |
+| Laetum / Normal Attack | 0.645426s | 412 | 0 | 63.56s |
+| Gram Prime / Normal Attack | 2.919127s | 332 | 0 | 16.05s |
+
+The selected scores match the D130 controls. These audits confirm no current one-mod miss in these three profiles; they are not global optimality or Underframe-superiority evidence. Times are single desktop Node runs, not browser Worker latency. Fixture: `scripts/fixtures/tennohubD137FractionalMagneticOptimizerHoldout20261212.json`.
+
+Validation: `targetDamage.test.ts` passes **244/244**; test-project TypeScript, focused ESLint, both fixture JSON parses, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun. This change stays within shared encounter math; unsupported status/DoT shapes, Viral damage sequencing, transition-budget overflow, and projectile/tick sub-timing keep their existing paths and fallbacks.
+
 # D136-LETHAL-MULTISHOT-HISTORIES-20261212
 
 The bounded exact mixed-pool multishot transition now retains branches that defeat the target before the final projectile. Those histories contribute their actual direct damage and kill event, then skip later projectile/status rolls. Only surviving branches feed the post-volley status projection. Before this correction, any mid-volley lethal branch caused the entire event to revert to a mean-field volley calculation, which lost within-trigger Health damage after a Shield break.

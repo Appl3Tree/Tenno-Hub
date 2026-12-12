@@ -1312,11 +1312,6 @@ export function simulateExpectedWeaponEncounter(
         exactJointProjectileCountDistributionSupported &&
         finiteNonNegative(input.expectedProjectiles ?? 1) > 0 &&
         finiteNonNegative(input.expectedProjectiles ?? 1) <= 12 &&
-        (Math.abs(finiteNonNegative(input.expectedProjectiles ?? 1) -
-            Math.round(finiteNonNegative(input.expectedProjectiles ?? 1))) <= 1e-9 ||
-            (!statusImmuneTypes.has("viral") &&
-                finiteNonNegative(input.statusProcWeightsByType.viral ?? 0) > 0) ||
-            exactMagneticConfiguredDotHistoriesSupported) &&
         Math.abs(finiteNonNegative(input.expectedDamageMultiplier ?? input.expectedProjectiles ?? 1) -
             finiteNonNegative(input.expectedProjectiles ?? 1)) <= 1e-9 &&
         externalStatusTypes.length === 0 &&
@@ -5088,6 +5083,7 @@ export function simulateExpectedWeaponEncounter(
         heatStatusOverride?: HeatStatusApplicationOverride,
         statusInput: ExpectedWeaponEncounterInput = input,
         directDamagePerStatusMultiplierAtApplication = 1,
+        retainMagneticApplicationsAfterPoolBreak = false,
     ) => {
         for (const [type, rawApplications] of Object.entries(applicationsByType) as Array<[StatusDamageType, number]>) {
             const applications = finiteNonNegative(rawApplications);
@@ -5099,7 +5095,8 @@ export function simulateExpectedWeaponEncounter(
                 : STATUS_EFFECT_RULES[type].durationSeconds * durationMultiplier;
             if (applications <= 0 || (type !== "blast" && duration <= 0) || statusImmuneTypes.has(type)) continue;
             if (type === "cold" && coldFreezeUntil !== null && attackTime < coldFreezeUntil - 1e-9) continue;
-            if (type === "magnetic" && remainingPools.overguard <= 0 && remainingPools.shields <= 0) continue;
+            if (type === "magnetic" && !retainMagneticApplicationsAfterPoolBreak &&
+                remainingPools.overguard <= 0 && remainingPools.shields <= 0) continue;
 
             let cap = STATUS_EFFECT_RULES[type].maxStacks ?? Number.POSITIVE_INFINITY;
             const targetCap = statusInput.statusStackCaps?.[type];
@@ -6289,6 +6286,7 @@ export function simulateExpectedWeaponEncounter(
                 undefined,
                 input,
                 directDamagePerStatusMultiplier,
+                exactSameVolleyStatusProjectionForDirectAttack !== undefined,
             );
             for (const state of encounterPoolStates) {
                 delete state.pendingDotDamageMultipliersByType;

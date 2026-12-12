@@ -1,0 +1,39 @@
+{
+  "id": "D137-FRACTIONAL-MAGNETIC-VOLLEY-ORACLE-20261212",
+  "scope": "Shared exact finite-encounter math; no weapon-specific behavior",
+  "attack": {
+    "baseDamage": "50 Impact per projectile",
+    "expectedProjectileCount": 2.5,
+    "projectileCountOutcomes": [
+      { "count": 2, "probability": 0.5 },
+      { "count": 3, "probability": 0.5 }
+    ],
+    "statusRollsPerAttack": 1.25,
+    "statusWeights": {
+      "Magnetic": 1,
+      "Radiation": 1
+    },
+    "electricityImmune": true,
+    "shieldGateMode": "weakspot"
+  },
+  "target": {
+    "health": 75,
+    "shields": 100,
+    "overguard": 0,
+    "armor": 0
+  },
+  "independentEnumeration": {
+    "expectedShieldDamage": 100,
+    "expectedHealthDamage": 25,
+    "expectedRemainingShields": 0,
+    "expectedRemainingHealth": 50,
+    "expectedMagneticApplications": 0.25,
+    "expectedRadiationApplications": 1,
+    "timeToKillSeconds": null
+  },
+  "notes": [
+    "Each actual projectile has a 0.5 probability of one status roll. While Shields remain, its equal Magnetic/Radiation weights split that probability in half; after Shields break only Radiation remains eligible.",
+    "The two-projectile half of the volley deals 100 Shield damage and no Health damage. The three-projectile half deals the same Shield damage plus 50 Health damage, yielding 25 expected Health damage.",
+    "The expected 0.25 Magnetic applications occur before the final projectile exhausts Shields. They remain counted even though the target has no Shields when the volley ends. Electricity immunity removes Magnetic-break tick damage; weakspot gate mode isolates direct pool transitions."
+  ]
+}

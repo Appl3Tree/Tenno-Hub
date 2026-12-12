@@ -5344,6 +5344,45 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(0, 10);
     });
 
+    it("retains fractional Magnetic projectile histories through a pool break", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 50 },
+            health: 75,
+            shields: 100,
+            overguard: 0,
+            maxShields: 100,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 2.5,
+            expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(2.5),
+            statusProcWeightsByType: { magnetic: 1, radiation: 1 },
+            statusRollsPerAttack: 1.25,
+            statusImmuneTypes: ["electricity"],
+            enemyShieldGateHitMode: "weakspot",
+            attackIntervalSeconds: 1,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 0.1,
+        });
+
+        // The floor/ceiling volley contains two or three 50-damage projectiles
+        // with equal probability. Both two-projectile histories consume the
+        // 100 Shields; the three-projectile histories deal one further hit to
+        // Health, for 25 expected Health damage. Across the conditioned status
+        // histories, an early Magnetic proc has 1/4 expected applications even
+        // though the target has no Shields after the volley.
+        expect(result.directDamageByPool.shields).toBeCloseTo(100, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(25, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(0, 10);
+        expect(result.remainingPools.health).toBeCloseTo(50, 10);
+        expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.25, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(1, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("keeps mixed Magnetic and Viral roll outcomes exclusive across Shield breaks", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 74 },

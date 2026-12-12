@@ -1,0 +1,54 @@
+{
+  "id": "D137-FRACTIONAL-MAGNETIC-OPTIMIZER-HOLDOUT-20261212",
+  "scope": "Current-source cross-class optimizer regression controls after shared fractional Magnetic history change",
+  "target": {
+    "faction": "Corpus",
+    "health": 100000,
+    "shields": 25000,
+    "overguard": 0,
+    "armor": 0,
+    "conditionalState": "realistic"
+  },
+  "optimizerSetup": {
+    "standardSlots": 8,
+    "catalyst": true,
+    "maximumForma": 3,
+    "arcaneOptimization": false,
+    "exilusOptimization": false,
+    "neighborhood": "Every legal full-catalog one-mod add, remove, or replacement"
+  },
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "expectedTtkSeconds": 0.7630109258925643,
+      "damagePerSecond": 163824.65277777764,
+      "exactLegalOneModNeighbors": 204,
+      "improvingNeighbors": 0,
+      "optimizerElapsedMs": 42142.9
+    },
+    {
+      "weapon": "Laetum",
+      "attack": "Normal Attack",
+      "expectedTtkSeconds": 0.6454260381720343,
+      "damagePerSecond": 193670.52552454008,
+      "exactLegalOneModNeighbors": 412,
+      "improvingNeighbors": 0,
+      "optimizerElapsedMs": 63557.7
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "expectedTtkSeconds": 2.9191273182472544,
+      "damagePerSecond": 41572.98102904433,
+      "exactLegalOneModNeighbors": 332,
+      "improvingNeighbors": 0,
+      "optimizerElapsedMs": 16050.1
+    }
+  ],
+  "limits": [
+    "These are current-source exact one-mod neighborhood checks, not exhaustive multi-mod/global optimization or Underframe-superiority evidence.",
+    "The results reproduce the earlier D130 optimizer scores; the synthetic D137 oracle specifically exercises the newly enabled fractional Magnetic sequence.",
+    "Desktop Node times are single local runs and do not measure browser Worker latency."
+  ]
+}
