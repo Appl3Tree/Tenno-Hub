@@ -1274,8 +1274,6 @@ export function simulateExpectedWeaponEncounter(
             finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) > 0 &&
             (statusImmuneTypes.has("viral") ||
                 finiteNonNegative(input.statusProcWeightsByType?.viral ?? 0) <= 1e-9) &&
-            finiteNonNegative(input.critChance ?? 0) <= 1e-9 &&
-            finiteNonNegative(input.critTierEnhancementChance ?? 0) <= 1e-9 &&
             finiteNonNegative(input.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
             finiteNonNegative(input.dotDamagePerApplicationByType?.[type] ?? 0) > 0 &&
             input.dotSeedDamagePerApplicationByType?.[type] === undefined &&
@@ -1284,10 +1282,8 @@ export function simulateExpectedWeaponEncounter(
         );
     // Single-projectile Magnetic ordinary-proc stacks can share the joint
     // branch with one explicitly per-application non-Heat/Gas DoT when that is
-    // the only companion status and direct hits are noncritical. Viral,
-    // critical-seed, seed, accumulator, capped, multi-projectile, and multi-type
-    // DoT inputs retain their prior fallback until those histories can be
-    // joined without losing correlation.
+    // the only companion status. Viral, seed, accumulator, capped,
+    // multi-projectile, and multi-type DoT inputs retain their prior fallback.
     const exactMagneticBreakStackHistoryBaseEligible =
         input.statusProcWeightsByType !== undefined &&
         finiteNonNegative(input.statusProcWeightsByType.magnetic ?? 0) > 0 &&
@@ -4415,10 +4411,32 @@ export function simulateExpectedWeaponEncounter(
                         state.pools.shields > Number.EPSILON;
                     let localJointProcCountDistribution = localProjection.jointProcCountDistribution;
                     if (!magneticAvailable && exactMagneticBreakStackHistoryEnabled) {
-                        localJointProcCountDistribution = {
-                            types: ["magnetic"],
-                            outcomes: [{ counts: { magnetic: 0 }, probability: 1 }],
-                        };
+                        if (localJointProcCountDistribution) {
+                            const types: readonly StatusDamageType[] = localJointProcCountDistribution.types.includes("magnetic")
+                                ? localJointProcCountDistribution.types
+                                : [...localJointProcCountDistribution.types, "magnetic"];
+                            localJointProcCountDistribution = {
+                                ...localJointProcCountDistribution,
+                                types,
+                                outcomes: localJointProcCountDistribution.outcomes.map((outcome) => ({
+                                    ...outcome,
+                                    counts: { ...outcome.counts, magnetic: 0 },
+                                    ...(outcome.countsByProjectile
+                                        ? {
+                                            countsByProjectile: outcome.countsByProjectile.map((counts) => ({
+                                                ...counts,
+                                                magnetic: 0,
+                                            })),
+                                        }
+                                        : {}),
+                                })),
+                            };
+                        } else {
+                            localJointProcCountDistribution = {
+                                types: ["magnetic"],
+                                outcomes: [{ counts: { magnetic: 0 }, probability: 1 }],
+                            };
+                        }
                     }
                     if (localJointProcCountDistribution) {
                         if (!jointProcCountDistributionsByMagneticAvailability.has(magneticAvailable)) {

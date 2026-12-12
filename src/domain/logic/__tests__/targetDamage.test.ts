@@ -5173,16 +5173,16 @@ describe("finite expected-value weapon encounters", () => {
         // The first weighted roll selects Magnetic or Slash with equal
         // probability. Only the Magnetic half doubles the next hit against
         // Shields and breaks the remaining 76; in the Slash half, the next
-        // hit leaves two Shields and can still select either status. Slash
-        // ticks stay attached to those source histories and consume the final
-        // expected Shield point before their remaining damage reaches Health.
+        // hit leaves two Shields and can still select either status. A later
+        // Slash tick can break those final two Shields in the branch that also
+        // gained Magnetic, creating a second correctly timed Electricity stream.
         expect(result.directDamageByPool.shields).toBeCloseTo(149, 10);
         expect(result.remainingPools.shields).toBeCloseTo(0, 10);
         expect(result.statusApplicationsByType.magnetic).toBeCloseTo(0.75, 10);
         expect(result.statusApplicationsByType.slash).toBeCloseTo(1.25, 10);
-        expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.5, 10);
+        expect(result.statusApplicationsByType.electricity).toBeCloseTo(0.75, 10);
         expect(result.statusDamageByPool.shields).toBeCloseTo(1, 10);
-        expect(result.statusDamageByPool.health).toBeCloseTo(2.25, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.4375, 10);
     });
 
     it("keeps Magnetic break procs attached to the hit-history branch that breaks Shields", () => {
