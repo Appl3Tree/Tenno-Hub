@@ -105821,6 +105821,92 @@
       "type": "Skins"
     }
   },
+  "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint": {
+    "name": "Brysko Blueprint",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Powersuits/Brysko/Brysko",
+      "type": "Warframes"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent": {
+    "name": "Brysko Chassis",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Suits",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate": {
+    "name": "Chimeric Distillate",
+    "path": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Suits",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent": {
+    "name": "Brysko Neuroptics",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Suits",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent": {
+    "name": "Brysko Systems",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Suits",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint": {
+    "name": "Brysko Quarryhunter Helmet Blueprint",
+    "path": "/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Upgrades/Skins/Brysko/BryskoAltHelmet",
+      "type": "Skins"
+    }
+  },
   "/Lotus/Types/Recipes/Weapons/Skins/BurstonSolsticeSkinBlueprint": {
     "name": "Burston Solstice Skin Blueprint",
     "path": "/Lotus/Types/Recipes/Weapons/Skins/BurstonSolsticeSkinBlueprint",
@@ -106648,6 +106734,79 @@
       "ProductCategory": "Recipes",
       "resultItemType": "/Lotus/Upgrades/Skins/Frumentarius/FrumentariusAltHelmet",
       "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade": {
+    "name": "Dabormu Blade",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Melee",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBladeBlueprint": {
+    "name": "Dabormu Blade Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBladeBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBladeBlueprint",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade",
+      "type": "Melee"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint": {
+    "name": "Dabormu Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon",
+      "type": "Melee"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle": {
+    "name": "Dabormu Handle",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Melee",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandleBlueprint": {
+    "name": "Dabormu Handle Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandleBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandleBlueprint",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle",
+      "type": "Melee"
     }
   },
   "/Lotus/Types/Recipes/ArmourAttachments/DaedelusChestPlateBlueprint": {
@@ -107584,7 +107743,7 @@
     }
   },
   "/Lotus/Types/Recipes/Helmets/V2AnimaAltHelmetBlueprint": {
-    "name": "Equinox Clisthert Helm Blueprint",
+    "name": "Equinox Clisthert Helmet Blueprint",
     "path": "/Lotus/Types/Recipes/Helmets/V2AnimaAltHelmetBlueprint",
     "categories": [
       "blueprint"
@@ -109617,6 +109776,63 @@
       "type": "Skins"
     }
   },
+  "/Lotus/Types/Recipes/Signas/KigahSignaBlueprint": {
+    "name": "Kigah Signa Blueprint",
+    "path": "/Lotus/Types/Recipes/Signas/KigahSignaBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Signas/KigahSignaBlueprint",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Upgrades/Skins/Crowns/SumpKigahCrown",
+      "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon": {
+    "name": "Distilled Lashali",
+    "path": "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "MiscItems",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore": {
+    "name": "Hive-Drowned Core",
+    "path": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "MiscItems",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet": {
+    "name": "Lastbloom Signet",
+    "path": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "MiscItems",
+      "type": "Component"
+    }
+  },
   "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIIReloadIClipPartBlueprint": {
     "name": "Killstream Blueprint",
     "path": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularCritIIReloadIClipPartBlueprint",
@@ -109839,6 +110055,108 @@
       "ProductCategory": "Recipes",
       "resultItemType": "/Lotus/Upgrades/Skins/Operator/Sleeves/SleevesO",
       "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeBlueprint": {
+    "name": "Kullervo Prime Blueprint",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeBlueprint",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Powersuits/PaxDuviricus/KullervoPrime",
+      "type": "Warframes"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent": {
+    "name": "Kullervo Prime Chassis",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Suits",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisBlueprint": {
+    "name": "Kullervo Prime Chassis Blueprint",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisBlueprint",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent",
+      "type": "Warframes"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent": {
+    "name": "Kullervo Prime Neuroptics",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Suits",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetBlueprint": {
+    "name": "Kullervo Prime Neuroptics Blueprint",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetBlueprint",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent",
+      "type": "Warframes"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent": {
+    "name": "Kullervo Prime Systems",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Suits",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsBlueprint": {
+    "name": "Kullervo Prime Systems Blueprint",
+    "path": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsBlueprint",
+    "category": "Warframes",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent",
+      "type": "Warframes"
     }
   },
   "/Lotus/Types/Recipes/Helmets/KullervoAltHelmetBlueprint": {
@@ -111485,6 +111803,21 @@
       "type": "Warframes"
     }
   },
+  "/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint": {
+    "name": "Narin Baridegi Helmet Blueprint",
+    "path": "/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Upgrades/Skins/Duelist/DuelistAltHelmet",
+      "type": "Skins"
+    }
+  },
   "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBDeckBlueprint": {
     "name": "Needlenose Blueprint",
     "path": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBDeckBlueprint",
@@ -112876,6 +113209,79 @@
       "type": "Pets"
     }
   },
+  "/Lotus/Types/Recipes/Weapons/SentEntBryskoFistBlueprint": {
+    "name": "Rain & Shine Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/SentEntBryskoFistBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/SentEntBryskoFistBlueprint",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer",
+      "type": "Melee"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet": {
+    "name": "Left Gauntlet",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Melee",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntletBlueprint": {
+    "name": "Rain & Shine Left Gauntlet Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntletBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntletBlueprint",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet",
+      "type": "Melee"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet": {
+    "name": "Right Gauntlet",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Melee",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntletBlueprint": {
+    "name": "Rain & Shine Right Gauntlet Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntletBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntletBlueprint",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet",
+      "type": "Melee"
+    }
+  },
   "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleAPartBlueprint": {
     "name": "Ramble Blueprint",
     "path": "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Handle/SUModularSecondaryHandleAPartBlueprint",
@@ -112934,6 +113340,63 @@
       "ProductCategory": "Recipes",
       "resultItemType": "/Lotus/Upgrades/Skins/Effects/VoidAngelEphemeraA",
       "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeBarrel": {
+    "name": "Rauta Prime Barrel",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeBarrel",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeBarrel",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "LongGuns",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/RautaPrimeBlueprint": {
+    "name": "Rauta Prime Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/RautaPrimeBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/RautaPrimeBlueprint",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta",
+      "type": "Primary"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeReceiver": {
+    "name": "Rauta Prime Receiver",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeReceiver",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeReceiver",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "LongGuns",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeStock": {
+    "name": "Rauta Prime Stock",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeStock",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeStock",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "LongGuns",
+      "type": "Component"
     }
   },
   "/Lotus/Types/StoreItems/Consumables/Restoratives/RazorbackCipherBlueprint": {
@@ -113423,6 +113886,35 @@
       "type": "Skins"
     }
   },
+  "/Lotus/Types/Recipes/ScleraTinterBlueprint": {
+    "name": "Sclera Tint Eyedrops Blueprint",
+    "path": "/Lotus/Types/Recipes/ScleraTinterBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/ScleraTinterBlueprint",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/StoreItems/SuitCustomizations/OperatorScleraTinter",
+      "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer": {
+    "name": "Sentient Vitalizer",
+    "path": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "MiscItems",
+      "type": "Component"
+    }
+  },
   "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisBothCommonFishATrophyBlueprint": {
     "name": "Scrubber Trophy Blueprint",
     "path": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisBothCommonFishATrophyBlueprint",
@@ -113791,6 +114283,49 @@
       "ProductCategory": "Recipes",
       "resultItemType": "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsComponent",
       "type": "Warframes"
+    }
+  },
+  "/Lotus/Types/Recipes/LandingCraftRecipes/GrineerShip/SkautPrimeBlueprint": {
+    "name": "Skaut Prime Skin Blueprint",
+    "path": "/Lotus/Types/Recipes/LandingCraftRecipes/GrineerShip/SkautPrimeBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/LandingCraftRecipes/GrineerShip/SkautPrimeBlueprint",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipPrimeSkin",
+      "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid": {
+    "name": "Hydraulystic Fluid",
+    "path": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "MiscItems",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika": {
+    "name": "Universal Amniotika",
+    "path": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "MiscItems",
+      "type": "Component"
     }
   },
   "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularReloadIClipPartBlueprint": {
@@ -114459,6 +114994,65 @@
     "data": {
       "ProductCategory": "Recipes",
       "resultItemType": "/Lotus/Upgrades/Skins/Hoplite/HopliteAltBHelmet",
+      "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Recipes/ArmourAttachments/SumpShawlBlueprint": {
+    "name": "Sump Shawl Syandana Blueprint",
+    "path": "/Lotus/Types/Recipes/ArmourAttachments/SumpShawlBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/ArmourAttachments/SumpShawlBlueprint",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Upgrades/Skins/Armor/SumpDaxSet/SumpDaxShawlArmourC",
+      "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips": {
+    "name": "Chips",
+    "path": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "MiscItems",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Signas/SumpDaxSignaBlueprint": {
+    "name": "Sump Signa Blueprint",
+    "path": "/Lotus/Types/Recipes/Signas/SumpDaxSignaBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Signas/SumpDaxSignaBlueprint",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Upgrades/Skins/Crowns/SumpDaxCrown",
+      "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Recipes/Syandanas/SumpDoubleWarbannerSyandanaBlueprint": {
+    "name": "Sump Warbanner Syandana Blueprint",
+    "path": "/Lotus/Types/Recipes/Syandanas/SumpDoubleWarbannerSyandanaBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Syandanas/SumpDoubleWarbannerSyandanaBlueprint",
+    "category": "Skins",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Upgrades/Skins/Scarves/SumpDaxDoubleWarbanner",
       "type": "Skins"
     }
   },
@@ -116069,6 +116663,49 @@
       "type": "Skins"
     }
   },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade": {
+    "name": "Vitrica Prime Blade",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Melee",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/VitricaPrimeBlueprint": {
+    "name": "Vitrica Prime Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/VitricaPrimeBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/VitricaPrimeBlueprint",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica",
+      "type": "Melee"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle": {
+    "name": "Vitrica Prime Handle",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle",
+    "category": "Melee",
+    "data": {
+      "ProductCategory": "Melee",
+      "type": "Component"
+    }
+  },
   "/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint": {
     "name": "Vitus Illumina Blueprint",
     "path": "/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint",
@@ -116140,6 +116777,108 @@
       "ProductCategory": "Recipes",
       "resultItemType": "/Lotus/Upgrades/Skins/Volt/VoltHelmetAltStatless",
       "type": "Skins"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel": {
+    "name": "Vondar Barrel",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "LongGuns",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint": {
+    "name": "Vondar Barrel Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel",
+      "type": "Primary"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/SentBryskoShotgunBlueprint": {
+    "name": "Vondar Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/SentBryskoShotgunBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/SentBryskoShotgunBlueprint",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer",
+      "type": "Primary"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver": {
+    "name": "Vondar Receiver",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "LongGuns",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint": {
+    "name": "Vondar Receiver Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver",
+      "type": "Primary"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock": {
+    "name": "Vondar Stock",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock",
+    "categories": [
+      "component"
+    ],
+    "parent": "/Lotus/Types/Items/MiscItems/MiscItemBase",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "LongGuns",
+      "type": "Component"
+    }
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint": {
+    "name": "Vondar Stock Blueprint",
+    "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint",
+    "categories": [
+      "blueprint"
+    ],
+    "parent": "/Lotus/Types/Game/RecipeItem",
+    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint",
+    "category": "Primary",
+    "data": {
+      "ProductCategory": "Recipes",
+      "resultItemType": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock",
+      "type": "Primary"
     }
   },
   "/Lotus/Types/Recipes/Helmets/VorunaAltHelmetBlueprint": {

@@ -47,7 +47,7 @@
   "/Lotus/Types/Items/Titles/ShockwaveTitle": {
     "name": "90's Kid Honoria"
   },
-  "/Lotus/Types/Items/SongItems/NightwaveFablesSongItem": {
+  "/Lotus/Types/Items/SongItems/NightwaveFablesSongByteSizeItem": {
     "name": "A Byte-Sized Adventure"
   },
   "/Lotus/Types/Restoratives/Consumable/BaseSpearFishingSpear": {
@@ -174,6 +174,18 @@
   "/Lotus/Powersuits/Khora/KhoraCrackAugmentCard": {
     "name": "Accumulating Whipclaw"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceBloom": {
+    "name": "Ace Of Blooms Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceCore": {
+    "name": "Ace Of Cores Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceMoon": {
+    "name": "Ace Of Moons Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceSun": {
+    "name": "Ace Of Suns Decoration"
+  },
   "SolNode4": {
     "name": "Acheron"
   },
@@ -262,6 +274,9 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageAdikDarkCero": {
     "name": "Adikdarkcero Glyph"
+  },
+  "/Lotus/Types/Items/ShipDecos/Plushies/PlushyAdis": {
+    "name": "Adis Floof Bloom"
   },
   "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartBodyA": {
     "name": "Adlet Core",
@@ -1009,6 +1024,12 @@
   "/Lotus/Types/StoreItems/AvatarImages/KalymosGrimoireGlyph": {
     "name": "Albrecht's Treasures Glyph"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/AlbrechtsDesk": {
+    "name": "Albrecht's Workbench Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/AlbrechtsChair": {
+    "name": "Albrecht's Workstool Decoration"
+  },
   "/Lotus/Types/Game/CatbrowPet/Colors/CatbrowPetColorTertiaryEntrati": {
     "name": "Alchemy Black"
   },
@@ -1063,6 +1084,9 @@
   },
   "/Lotus/Upgrades/Skins/Sigils/AllianceSigilBasic": {
     "name": "Alliance Sigil"
+  },
+  "/Lotus/Upgrades/Mods/Sets/Alliance/AllianceSetMod": {
+    "name": "Alliancesetmod"
   },
   "/Lotus/Types/Items/ShipDecos/ContainerDecoItemAlloyDrum": {
     "name": "Alloy Drum Decoration"
@@ -1360,14 +1384,29 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelAmir": {
     "name": "Amir Pixel Glyph"
   },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirCollapsedUnderground": {
+    "name": "Amir's Collapsed Underground Date"
+  },
   "/Lotus/Upgrades/Skins/Operator/Hair/Hair1999Volt": {
     "name": "Amir's Hairstyle"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirOrbitArcade": {
+    "name": "Amir's Orbit Arcade Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirLavoPlayplace": {
+    "name": "Amir's Playplace Date"
   },
   "/Lotus/Upgrades/Skins/Volt/WF1999VoltAuxHat": {
     "name": "Amir's Shades"
   },
   "/Lotus/Types/Items/MiscItems/NoraIntermissionSixteenCreds": {
     "name": "Amir's Shockwave Cred"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirSummerTenements": {
+    "name": "Amir's Summer Terrace Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirTechTitans": {
+    "name": "Amir's Tech Titans Store Date"
   },
   "/Lotus/Types/Sentinels/SentinelPrecepts/ItemVacum": {
     "name": "Ammo Case"
@@ -1389,6 +1428,9 @@
   },
   "/Lotus/Upgrades/Mods/Shotgun/WeaponClipMaxMod": {
     "name": "Ammo Stock"
+  },
+  "/Lotus/Types/Items/Titles/RustgardenTitle": {
+    "name": "Amn-Orlin Honoria"
   },
   "/Lotus/Types/Items/Fish/Deimos/InfestedCommonDFishItem": {
     "name": "Amniophysi"
@@ -1464,6 +1506,9 @@
   },
   "/Lotus/Types/Items/ShipDecos/Tau/LisetPropSTMxGrnTankTrapA": {
     "name": "Anarch Anti-Tank Trap"
+  },
+  "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceRare": {
+    "name": "Anarch Inductor"
   },
   "/Lotus/Types/Items/ShipDecos/Tau/LisetPropSTMxGrnStorageCrateC": {
     "name": "Anarch Storage Crate"
@@ -1733,14 +1778,32 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelAoi": {
     "name": "Aoi Pixel Glyph"
   },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiFallOldTown": {
+    "name": "Aoi's Fall Date"
+  },
   "/Lotus/Upgrades/Skins/Operator/Hair/Hair1999Mag": {
     "name": "Aoi's Hairstyle"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiOrbitArcade": {
+    "name": "Aoi's Orbit Arcade Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiWinterSolsticeSquare": {
+    "name": "Aoi's Solstice Square Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiSummerTerrace": {
+    "name": "Aoi's Summer Terrace Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiWinterHollvanianIntersection": {
+    "name": "Aoi's Winter Date"
   },
   "/Lotus/Upgrades/Skins/Scarves/IvaraPrimeCape": {
     "name": "Apavada Prime Syandana"
   },
   "/Lotus/Upgrades/Mods/PvPMods/Rifle/MarkTargetRifleMod": {
     "name": "Apex Predator"
+  },
+  "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionE": {
+    "name": "Apexis Gouger"
   },
   "SolNode2": {
     "name": "Aphrodite"
@@ -2005,6 +2068,9 @@
       "/Lotus/Types/Items/MiscItems/Salvage"
     ]
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageReductionWhileExalted": {
+    "name": "Arcane Barricade"
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage": {
     "name": "Arcane Barrier"
   },
@@ -2112,6 +2178,9 @@
       "/Lotus/Types/Items/MiscItems/Salvage"
     ]
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash": {
+    "name": "Arcane Excision"
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldMaxForAbilityStrength": {
     "name": "Arcane Expertise"
   },
@@ -2137,6 +2206,9 @@
       "/Lotus/Types/Items/MiscItems/OrokinCell",
       "/Lotus/Types/Items/MiscItems/Salvage"
     ]
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage": {
+    "name": "Arcane Glacier"
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage": {
     "name": "Arcane Grace"
@@ -2171,6 +2243,9 @@
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Utility/HealthWhileUsingChanneledAbilities": {
     "name": "Arcane Intention"
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyPickupIncreaseMaxEnergy": {
+    "name": "Arcane Investment"
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GasProcResist": {
     "name": "Arcane Liquid"
@@ -2278,6 +2353,9 @@
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot": {
     "name": "Arcane Rage"
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast": {
+    "name": "Arcane Rapport"
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthRegenAndArmorOnMeleeKill": {
     "name": "Arcane Reaper"
   },
@@ -2373,6 +2451,9 @@
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit": {
     "name": "Arcane Tempo"
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PickupOrbDmgBuff": {
+    "name": "Arcane Thermodynamic"
+  },
   "/Lotus/Upgrades/Skins/Rhino/RhinoHelmetAlt": {
     "name": "Arcane Thrak Helmet",
     "components": [
@@ -2382,6 +2463,12 @@
       "/Lotus/Types/Items/MiscItems/OrokinCell",
       "/Lotus/Types/Items/MiscItems/Salvage"
     ]
+  },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomBookK": {
+    "name": "Arcane Tome"
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvertHealthIntoEnergy": {
+    "name": "Arcane Transposition"
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher": {
     "name": "Arcane Trickery"
@@ -2764,6 +2851,21 @@
   "/Lotus/Types/Items/ShipDecos/ArthurPagerShipDeco": {
     "name": "Arthur's Kinepage"
   },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurOrbitArcade": {
+    "name": "Arthur's Orbit Arcade Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurRoundtable": {
+    "name": "Arthur's Roundtable Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurHollvanianTenements": {
+    "name": "Arthur's Summer Tenements Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurHollvanianTerrace": {
+    "name": "Arthur's Summer Terrace Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurHollvanianIntersection": {
+    "name": "Arthur's Winter Date"
+  },
   "/Lotus/Upgrades/Skins/Scarves/PrimeArtifexSyandana": {
     "name": "Artifex Prime Syandana"
   },
@@ -3038,6 +3140,9 @@
   },
   "SolNode856": {
     "name": "Assassinate: H-09 Tank"
+  },
+  "TauNode102": {
+    "name": "Assassination"
   },
   "/Lotus/Types/Sentinels/SentinelPrecepts/SentinelAttack": {
     "name": "Assault Mode"
@@ -3878,6 +3983,54 @@
     "name": "Axi A23 Radiant",
     "vaulted": true
   },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeCSilver": {
+    "name": "Axi A24 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeCGold": {
+    "name": "Axi A24 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeCBronze": {
+    "name": "Axi A24 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeCPlatinum": {
+    "name": "Axi A24 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeDSilver": {
+    "name": "Axi A25 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeDGold": {
+    "name": "Axi A25 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeDBronze": {
+    "name": "Axi A25 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeDPlatinum": {
+    "name": "Axi A25 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionAkjagaraPrimeASilver": {
+    "name": "Axi A27 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionAkjagaraPrimeAGold": {
+    "name": "Axi A27 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionAkjagaraPrimeABronze": {
+    "name": "Axi A27 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionAkjagaraPrimeAPlatinum": {
+    "name": "Axi A27 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T4VoidProjectionMiragePrimeBSilver": {
     "name": "Axi A3 Exceptional",
     "vaulted": true
@@ -4020,6 +4173,22 @@
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionSevagothHydroidVaultAPlatinum": {
     "name": "Axi B10 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionBoarPrimeASilver": {
+    "name": "Axi B13 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionBoarPrimeAGold": {
+    "name": "Axi B13 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionBoarPrimeABronze": {
+    "name": "Axi B13 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionBoarPrimeAPlatinum": {
+    "name": "Axi B13 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionXSilver": {
@@ -4221,6 +4390,22 @@
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeCPlatinum": {
     "name": "Axi C13 Radiant"
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeBSilver": {
+    "name": "Axi C14 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeBGold": {
+    "name": "Axi C14 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeBBronze": {
+    "name": "Axi C14 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeBPlatinum": {
+    "name": "Axi C14 Radiant",
+    "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionUSilver": {
     "name": "Axi C2 Exceptional",
@@ -4520,6 +4705,22 @@
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionLavosPrimeBPlatinum": {
     "name": "Axi F3 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeASilver": {
+    "name": "Axi F6 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeAGold": {
+    "name": "Axi F6 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeABronze": {
+    "name": "Axi F6 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeAPlatinum": {
+    "name": "Axi F6 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionKSilver": {
@@ -5002,6 +5203,38 @@
     "name": "Axi K12 Radiant",
     "vaulted": true
   },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeASilver": {
+    "name": "Axi K13 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeAGold": {
+    "name": "Axi K13 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeABronze": {
+    "name": "Axi K13 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeAPlatinum": {
+    "name": "Axi K13 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeESilver": {
+    "name": "Axi K14 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeEGold": {
+    "name": "Axi K14 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeEBronze": {
+    "name": "Axi K14 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeEPlatinum": {
+    "name": "Axi K14 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T4VoidProjectionZephyrPrimeASilver": {
     "name": "Axi K2 Exceptional",
     "vaulted": true
@@ -5432,6 +5665,22 @@
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionGPlatinum": {
     "name": "Axi N2 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionNyxPrimeASilver": {
+    "name": "Axi N26 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionNyxPrimeAGold": {
+    "name": "Axi N26 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionNyxPrimeABronze": {
+    "name": "Axi N26 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionNyxPrimeAPlatinum": {
+    "name": "Axi N26 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionISilver": {
@@ -6084,6 +6333,22 @@
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeAPlatinum": {
     "name": "Axi S21 Radiant"
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionScindoPrimeASilver": {
+    "name": "Axi S22 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionScindoPrimeAGold": {
+    "name": "Axi S22 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionScindoPrimeABronze": {
+    "name": "Axi S22 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T4VoidProjectionScindoPrimeAPlatinum": {
+    "name": "Axi S22 Radiant",
+    "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T4VoidProjectionRhinoNyxVaultASilver": {
     "name": "Axi S3 Exceptional",
@@ -7441,6 +7706,9 @@
   "/Lotus/Types/Recipes/Weapons/WeaponParts/PyranaPrimeBarrel": {
     "name": "Barrel"
   },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeBarrel": {
+    "name": "Barrel"
+  },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/RubicoPrimeBarrel": {
     "name": "Barrel"
   },
@@ -7451,6 +7719,9 @@
     "name": "Barrel"
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/ScyotidBarrel": {
+    "name": "Barrel"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel": {
     "name": "Barrel"
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/SheduHeavyWeaponBarrel": {
@@ -7703,6 +7974,9 @@
   },
   "/Lotus/Upgrades/Skins/Pacifist/SWBaruukZamariuSkin": {
     "name": "Baruuk Zamariu Skin"
+  },
+  "TauNode156": {
+    "name": "Basalt"
   },
   "/Lotus/Upgrades/Skins/Operator/AnimationSets/BaseOperatorAnims": {
     "name": "Baseoperatoranims"
@@ -8201,6 +8475,9 @@
   "/Lotus/Types/Recipes/Weapons/WeaponParts/ScourgePrimeBlade": {
     "name": "Blade"
   },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade": {
+    "name": "Blade"
+  },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/SilvaAegisPrimeBlade": {
     "name": "Blade"
   },
@@ -8226,6 +8503,9 @@
     "name": "Blade"
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusBlade": {
+    "name": "Blade"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade": {
     "name": "Blade"
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/WolfFrameAxeWeaponBlade": {
@@ -8276,6 +8556,9 @@
   "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetPrecept/MoaChargePrecept": {
     "name": "Blast Shield"
   },
+  "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionC": {
+    "name": "Blattodea Skitter"
+  },
   "/Lotus/Upgrades/Mods/Shotgun/DualStat/BlazeMod": {
     "name": "Blaze"
   },
@@ -8284,6 +8567,9 @@
   },
   "/Lotus/Upgrades/Focus/Attack/Active/DashFireFocusUpgrade": {
     "name": "Blazing Dash"
+  },
+  "/Lotus/Powersuits/Choir/ChoirEruptAugmentCard": {
+    "name": "Blazing Glory"
   },
   "/Lotus/Powersuits/IronFrame/IronFrameStripAugmentCard": {
     "name": "Blazing Pillage"
@@ -8350,6 +8636,9 @@
   "/Lotus/Types/Items/MushroomJournal/HeatMushroomJournalItem": {
     "name": "Blister Stalk"
   },
+  "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFive": {
+    "name": "Blockbuster Sigil"
+  },
   "/Lotus/Upgrades/Skins/IronFrame/HildrynDeluxeAxeSkin": {
     "name": "Blodgard Heavy Blade Skin"
   },
@@ -8397,6 +8686,9 @@
   },
   "/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklyBloodthirsty": {
     "name": "Bloodthirsty"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugCrate": {
+    "name": "Bloom Consignment Crate Decoration"
   },
   "/Lotus/Upgrades/Skins/Sigils/SyndicateSigilNewLokaG": {
     "name": "Bloom Sigil"
@@ -8681,6 +8973,9 @@
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/ArmourAttachments/EosLeftShoulderBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/ArmourAttachments/SumpShawlBlueprint": {
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/Components/AmberStarBlueprint": {
@@ -9031,6 +9326,9 @@
   "/Lotus/Types/Recipes/Helmets/BrawlerAltTwoHelmetBlueprint": {
     "name": "Blueprint"
   },
+  "/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint": {
+    "name": "Blueprint"
+  },
   "/Lotus/Types/Recipes/Helmets/CalibanAltHelmetBlueprint": {
     "name": "Blueprint"
   },
@@ -9131,6 +9429,9 @@
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/Helmets/DragonAltHelmetBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint": {
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/Helmets/EmberAltHelmetBlueprint": {
@@ -9413,6 +9714,9 @@
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/LandingCraftRecipes/GrineerShip/SkautPrimeBlueprint": {
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeBlueprint": {
@@ -9721,6 +10025,9 @@
   "/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint": {
     "name": "Blueprint"
   },
+  "/Lotus/Types/Recipes/ScleraTinterBlueprint": {
+    "name": "Blueprint"
+  },
   "/Lotus/Types/Recipes/SentinelRecipes/ArcTrapSentinelBlueprint": {
     "name": "Blueprint"
   },
@@ -9761,6 +10068,12 @@
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/SentinelRecipes/WyrmSentinelBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/Signas/KigahSignaBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/Signas/SumpDaxSignaBlueprint": {
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/SolarisRecipes/Arcanes/BulletToBatteryBlueprint": {
@@ -9832,6 +10145,9 @@
   "/Lotus/Types/Recipes/Syandanas/SiriusOrionBothSyandanaBlueprint": {
     "name": "Blueprint"
   },
+  "/Lotus/Types/Recipes/Syandanas/SumpDoubleWarbannerSyandanaBlueprint": {
+    "name": "Blueprint"
+  },
   "/Lotus/Types/Recipes/Syandanas/UruSyandanaBlueprint": {
     "name": "Blueprint"
   },
@@ -9872,6 +10188,9 @@
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint": {
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeBlueprint": {
@@ -9992,6 +10311,9 @@
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/KoumeiBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeBlueprint": {
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint": {
@@ -11230,6 +11552,9 @@
   "/Lotus/Types/Recipes/Weapons/RailjackRifleGunBlueprint": {
     "name": "Blueprint"
   },
+  "/Lotus/Types/Recipes/Weapons/RautaPrimeBlueprint": {
+    "name": "Blueprint"
+  },
   "/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint": {
     "name": "Blueprint"
   },
@@ -11261,6 +11586,15 @@
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/Weapons/ScyotidBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/Weapons/SentBryskoShotgunBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/Weapons/SentEntBryskoFistBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint": {
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/Weapons/SentinelCryoxionWeaponBlueprint": {
@@ -11681,6 +12015,9 @@
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/Weapons/VerituxBlueprint": {
+    "name": "Blueprint"
+  },
+  "/Lotus/Types/Recipes/Weapons/VitricaPrimeBlueprint": {
     "name": "Blueprint"
   },
   "/Lotus/Types/Recipes/Weapons/VolnusPrimeBlueprint": {
@@ -12776,6 +13113,9 @@
   "/Lotus/Upgrades/Mods/Sets/Boreal/BorealSetMod": {
     "name": "Borealsetmod"
   },
+  "/Lotus/Types/Items/ShipDecos/OSTFruitCNew": {
+    "name": "Borgon Tuber"
+  },
   "/Lotus/Types/Items/MushroomJournal/CorrosiveMushroomJournalItem": {
     "name": "Borica"
   },
@@ -13090,6 +13430,9 @@
   "/Lotus/Powersuits/Oraxia/BroodAugmentCard": {
     "name": "Brood's Oversurge"
   },
+  "/Lotus/Types/Items/ShipDecos/CommunityKullervoPrimeStyanaxPrimeDisplay": {
+    "name": "Brothers In Arms Prime Display"
+  },
   "/Lotus/Upgrades/Skins/Operator/EyeBrows/EyeBrowDC": {
     "name": "Brow 61-T"
   },
@@ -13164,6 +13507,74 @@
   },
   "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastBruteConditioningMod": {
     "name": "Brute Conditioning"
+  },
+  "/Lotus/Powersuits/Brysko/Brysko": {
+    "name": "Brysko",
+    "components": [
+      "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
+      "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+      "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent",
+      "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent"
+    ]
+  },
+  "/Lotus/Upgrades/Skins/Brysko/BryskoAgileAnims": {
+    "name": "Brysko Agile Animation Set"
+  },
+  "/Lotus/Upgrades/Skins/Brysko/UnlockBryskoAgile": {
+    "name": "Brysko Agile Animation Set"
+  },
+  "/Lotus/Types/Items/ShipDecos/Tau/CommunityTauPremiumPortrait": {
+    "name": "Brysko And Laika Community Display"
+  },
+  "/Lotus/Types/Items/Emotes/LegendaryBryskoEmote": {
+    "name": "Brysko Chimera Emote"
+  },
+  "/Lotus/Upgrades/Skins/Brysko/BryskoChimeraHelmet": {
+    "name": "Brysko Chimera Helmet"
+  },
+  "/Lotus/Upgrades/Skins/Brysko/BryskoChimeraSkin": {
+    "name": "Brysko Chimera Skin"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageBryskoBright": {
+    "name": "Brysko Glyph - Bright"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageBryskoDark": {
+    "name": "Brysko Glyph - Dark"
+  },
+  "/Lotus/Upgrades/Skins/Brysko/BryskoHelmet": {
+    "name": "Brysko Helmet"
+  },
+  "/Lotus/Upgrades/Skins/Brysko/BryskoNobleAnims": {
+    "name": "Brysko Noble Animation Set"
+  },
+  "/Lotus/Upgrades/Skins/Brysko/UnlockBryskoNoble": {
+    "name": "Brysko Noble Animation Set"
+  },
+  "/Lotus/Types/Items/ShipDecos/TarotCardBrysko": {
+    "name": "Brysko Prex"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageBryskoAltBright": {
+    "name": "Brysko Quarryhunter Glyph - Bright"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageBryskoAltDark": {
+    "name": "Brysko Quarryhunter Glyph - Dark"
+  },
+  "/Lotus/Upgrades/Skins/Brysko/BryskoAltHelmet": {
+    "name": "Brysko Quarryhunter Helmet",
+    "components": [
+      "/Lotus/Types/Items/MiscItems/AlloyPlate",
+      "/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint",
+      "/Lotus/Types/Items/MiscItems/Neurode",
+      "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+      "/Lotus/Types/Items/MiscItems/Tellurium"
+    ]
+  },
+  "/Lotus/Upgrades/Skins/Brysko/BryskoSkin": {
+    "name": "Brysko Skin"
+  },
+  "/Lotus/Types/Items/ShipDecos/Tau/LisetPropBryskoHat": {
+    "name": "Brysko's Hat Decoration"
   },
   "/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon": {
     "name": "Bubonico",
@@ -13321,6 +13732,9 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageBwana": {
     "name": "Bwana Glyph"
+  },
+  "/Lotus/Types/Items/Titles/TennoGenTitle": {
+    "name": "By Tenno, For Tenno Honoria"
   },
   "/Lotus/Upgrades/Mods/Immortal/AntivirusOneMod": {
     "name": "Byteryte"
@@ -13912,6 +14326,12 @@
   "/Lotus/Upgrades/Skins/Arrows/AlternateArrowA": {
     "name": "Cattaril Arrow Skin"
   },
+  "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtAdultOperatorCatulast": {
+    "name": "Catulast Drifter Sylket"
+  },
+  "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtOperatorCatulast": {
+    "name": "Catulast Operator Sylket"
+  },
   "/Lotus/Upgrades/Skins/Deluxe/AshDeluxeIIBowSkin": {
     "name": "Causta Bow Skin"
   },
@@ -13925,11 +14345,32 @@
       "/Lotus/Types/Items/MiscItems/Plastids"
     ]
   },
+  "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingEventCorrosiveAmmoMaxRifleMod": {
+    "name": "Caustic Barillet"
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod": {
+    "name": "Caustic Bloodlust"
+  },
   "/Lotus/Types/Items/ShipDecos/Plushies/Deimos/PlushyInfestedMaggotRare": {
     "name": "Caustic Cryptilex Floof"
   },
   "/Lotus/Types/Items/Deimos/AnimalTagInfestedMaggotRare": {
     "name": "Caustic Cryptilex Tag"
+  },
+  "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod": {
+    "name": "Caustic Fortuity"
+  },
+  "/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod": {
+    "name": "Caustic Induction"
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod": {
+    "name": "Caustic Ruinate"
+  },
+  "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingEventCorrosiveMeleeDamageMeleeMod": {
+    "name": "Caustic Severity"
+  },
+  "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod": {
+    "name": "Caustic Span"
   },
   "/Lotus/Upgrades/Focus/Ward/Active/SunderingDissipationUpgrade": {
     "name": "Caustic Strike"
@@ -14013,6 +14454,9 @@
       "/Lotus/Types/Gameplay/Venus/Resources/ArachnoidWraithItem",
       "/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreAAlloyItem"
     ]
+  },
+  "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFour": {
+    "name": "Celebrity Sigil"
   },
   "/Lotus/Upgrades/Skins/Scarves/ConclaveCape": {
     "name": "Celestia Syandana"
@@ -14492,6 +14936,9 @@
   "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisComponent": {
     "name": "Chassis"
   },
+  "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent": {
+    "name": "Chassis"
+  },
   "/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeChassisComponent": {
     "name": "Chassis"
   },
@@ -14607,6 +15054,9 @@
     "name": "Chassis"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisComponent": {
+    "name": "Chassis"
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent": {
     "name": "Chassis"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisComponent": {
@@ -14884,6 +15334,12 @@
   },
   "/Lotus/Types/Keys/ChimeraQuest/ChimeraKeyChain": {
     "name": "Chimera Prologue"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate": {
+    "name": "Chimeric Distillate"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips": {
+    "name": "Chips"
   },
   "/Lotus/Types/Friendly/Pets/CreaturePets/CreaturePetParts/Deimos/InfestedPredatorMutagenB": {
     "name": "Chiten Mutagen",
@@ -15380,6 +15836,9 @@
       "/Lotus/Types/Items/Fish/Eidolon/FishParts/BothRareFishAPartItem"
     ]
   },
+  "/Lotus/Types/Items/Titles/RoatheTitles/NezhaTitle": {
+    "name": "Clarion Of Hope Honoria"
+  },
   "/Lotus/Upgrades/Skins/Sigils/SyndicateSigilNewLokaF": {
     "name": "Clarity Sigil"
   },
@@ -15458,6 +15917,21 @@
   "/Lotus/Types/Game/CatbrowPet/Colors/CatbrowPetColorAccentsXmas": {
     "name": "Cleaver Green"
   },
+  "/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterC": {
+    "name": "Cleaving Glaive Blazon Stencil"
+  },
+  "/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterA": {
+    "name": "Cleaving Glaive Scrawl Stencil"
+  },
+  "/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxSquareCape": {
+    "name": "Cleaving Glaive Square Syandana"
+  },
+  "/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterB": {
+    "name": "Cleaving Glaive The Old Ways Stencil"
+  },
+  "/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxTwoTailsCape": {
+    "name": "Cleaving Glaive Two Tails Syandana"
+  },
   "/Lotus/Weapons/Tenno/Melee/MeleeTrees/AxeCmbTwoMeleeTree": {
     "name": "Cleaving Whirlwind"
   },
@@ -15482,8 +15956,14 @@
   "/Lotus/Upgrades/Mods/Nightwave/SobekNightwaveMod": {
     "name": "Clip Delegation"
   },
+  "/Lotus/Types/Items/Titles/HaulersTitle": {
+    "name": "Clocked In Honoria"
+  },
   "/Lotus/Types/Items/ShipDecos/JS2MAshPoster": {
     "name": "Cloning 101 Poster"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrn": {
+    "name": "Closed Flora Planter Decoration"
   },
   "/Lotus/Types/Restoratives/Consumable/NpcBuffs/ReviveBuff": {
     "name": "Clotra Stim",
@@ -15638,6 +16118,12 @@
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageColdTiger": {
     "name": "Coldtiger Glyph"
   },
+  "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA": {
+    "name": "Coleoptera Lashalus"
+  },
+  "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase": {
+    "name": "Coleoptera Lashalus"
+  },
   "/Lotus/Upgrades/Skins/Operator/Tattoos/TattooCorpusC": {
     "name": "Collateral Ink"
   },
@@ -15673,9 +16159,6 @@
   },
   "/Lotus/Upgrades/Mods/Aura/WarframeAuraBloodLetterMod": {
     "name": "Combat Discipline"
-  },
-  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod": {
-    "name": "Combat Reload"
   },
   "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveOnKillBuffSecondary": {
     "name": "Combo Fury"
@@ -15956,14 +16439,26 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumAdisGlyph": {
     "name": "Community Tennobaum Adis On A Shelf Glyph"
   },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumAlbrechtGlyph": {
+    "name": "Community Tennobaum Albrecht Glyph"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumAoi": {
     "name": "Community Tennobaum Aoi Glyph"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumBryskoGlyph": {
+    "name": "Community Tennobaum Brysko Glyph"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumCozyStalker": {
     "name": "Community Tennobaum Cozy Stalker Glyph"
   },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumFormaGlyph": {
+    "name": "Community Tennobaum Forma Cookie Glyph"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageCommunityTennobaumFrost": {
     "name": "Community Tennobaum Frost Glyph"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumGiftGlyph": {
+    "name": "Community Tennobaum Gift Glyph"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageCommunityTennobaumGrimoire": {
     "name": "Community Tennobaum Grimoire Glyph"
@@ -15973,6 +16468,9 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageCommunityTennobaumKubrow": {
     "name": "Community Tennobaum Kubrow Glyph"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumLaryndeGlyph": {
+    "name": "Community Tennobaum Larynde Glyph"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumLyonGlyph": {
     "name": "Community Tennobaum Lyon Glyph"
@@ -16549,6 +17047,12 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageGlyphCookieVoidKey": {
     "name": "Cookie Void Key Glyph"
   },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxPot": {
+    "name": "Cooking Pot"
+  },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxPotLid": {
+    "name": "Cooking Pot Lid"
+  },
   "/Lotus/Types/StoreItems/SuitCustomizations/OperatorSkinTones/ExtraTonesItem": {
     "name": "Cool Tones"
   },
@@ -16579,6 +17083,9 @@
       "/Lotus/Types/Items/MiscItems/Rubedo"
     ]
   },
+  "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionB": {
+    "name": "Coprophage Feaster"
+  },
   "/Lotus/Types/Items/Gems/Eidolon/CommonOreBItem": {
     "name": "Coprun"
   },
@@ -16590,6 +17097,9 @@
   },
   "/Lotus/Upgrades/Skins/Operator/Accessories/SWCorailDiademFacialAcc": {
     "name": "Corail Diadem"
+  },
+  "TauNode155": {
+    "name": "Coral"
   },
   "/Lotus/Upgrades/Skins/Scarves/CitrineDeluxeSyandana": {
     "name": "Corazon Syandana"
@@ -16608,6 +17118,9 @@
   },
   "/Lotus/Types/Items/SongItems/OnlyneCoreContainmentSongItem": {
     "name": "Core Containment"
+  },
+  "/Lotus/Powersuits/Brysko/BryskoRevolver": {
+    "name": "Corecracker"
   },
   "/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun": {
     "name": "Corinth",
@@ -16979,6 +17492,9 @@
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageCptKim": {
     "name": "Cpt_kim Glyph"
   },
+  "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod": {
+    "name": "Crack Shot"
+  },
   "/Lotus/Types/Items/ShipDecos/LisetPropCetusJug": {
     "name": "Cracked Jug"
   },
@@ -17308,6 +17824,9 @@
   "/Lotus/Types/Items/ShipDecos/Props/LisetPropDUVxLootCrateB": {
     "name": "Curax Dole Decoration"
   },
+  "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankOne": {
+    "name": "Curiosity Sigil"
+  },
   "/Lotus/Upgrades/Skins/Operator/Hair/HairVThree": {
     "name": "Curls Full"
   },
@@ -17443,6 +17962,9 @@
   "/Lotus/Characters/Tenno/Accessory/Scarves/PrimeScarfD/Cloth/PrimeScarfDItem": {
     "name": "Cycuta Prime Syandana"
   },
+  "/Lotus/Upgrades/Skins/Crowns/SWCykronoxCrown": {
+    "name": "Cykronox Signa"
+  },
   "/Lotus/Weapons/Tenno/Archwing/Primary/ArchBurstGun/ArchBurstGun": {
     "name": "Cyngas",
     "components": [
@@ -17526,6 +18048,14 @@
   },
   "/Lotus/Types/Items/ShipDecos/TennoPlanterA": {
     "name": "Daaru Planter"
+  },
+  "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon": {
+    "name": "Dabormu",
+    "components": [
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade",
+      "/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint",
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle"
+    ]
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageDadefuye": {
     "name": "Dadefuye Glyph"
@@ -17768,6 +18298,9 @@
   },
   "/Lotus/Upgrades/Skins/Scarves/NovaDeluxeScarf": {
     "name": "Danavi Syandana"
+  },
+  "/Lotus/Types/Items/Emotes/LNY2027RamEmote": {
+    "name": "Dancing Ram Emote"
   },
   "/Lotus/Types/Items/DangerRoom/DangerRoomTile": {
     "name": "Dangerroomtile"
@@ -18068,6 +18601,39 @@
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageDayJoBo": {
     "name": "Dayjobo Glyph"
   },
+  "/Lotus/Upgrades/Skins/Dax/SumpDaxArchgunSkin": {
+    "name": "Dazannah Archgun Skin"
+  },
+  "/Lotus/Upgrades/Skins/Dax/SumpDaxBowSkin": {
+    "name": "Dazannah Bow Skin"
+  },
+  "/Lotus/Upgrades/Skins/Horse/SumpDaxHorseHelmet": {
+    "name": "Dazannah Chamfron"
+  },
+  "/Lotus/Upgrades/Skins/Dax/SumpDaxTeshinGlaiveSkin": {
+    "name": "Dazannah Glaive Skin"
+  },
+  "/Lotus/Upgrades/Skins/Dax/SumpDaxHammerSkin": {
+    "name": "Dazannah Hammer Skin"
+  },
+  "/Lotus/Upgrades/Skins/Dax/SumpDaxKunaiSkin": {
+    "name": "Dazannah Kunai Skin"
+  },
+  "/Lotus/Upgrades/Skins/Dax/SumpDaxLeverRifleSkin": {
+    "name": "Dazannah Lever Rifle Skin"
+  },
+  "/Lotus/Upgrades/Skins/Dax/SumpDaxKatanaSkin": {
+    "name": "Dazannah Nikana Skin"
+  },
+  "/Lotus/Upgrades/Skins/Horse/SumpDaxHorseSaddle": {
+    "name": "Dazannah Saddle"
+  },
+  "/Lotus/Upgrades/Skins/Dax/SumpDaxMageStaffSkin": {
+    "name": "Dazannah Staff Skin"
+  },
+  "/Lotus/Upgrades/Skins/Horse/SumpDaxHorseTail": {
+    "name": "Dazannah Tail"
+  },
   "/Lotus/Upgrades/Skins/VoidTrader/AshLeverianLiosPistol": {
     "name": "De Nas Pistol Skin"
   },
@@ -18097,6 +18663,9 @@
   },
   "/Lotus/Types/Items/Titles/FromOnHighTitle": {
     "name": "Death From Above Honoria"
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointMercyKillShotgunMod": {
+    "name": "Death Sender"
   },
   "/Lotus/Upgrades/Focus/Defense/Ultimate/DefenseUltimateHealUpgrade": {
     "name": "Deathless Currents"
@@ -18486,6 +19055,15 @@
   "/Lotus/Powersuits/Pacifist/PacifistFistPrime": {
     "name": "Desert Wind Prime"
   },
+  "/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourC": {
+    "name": "Desert-Camo Tireg Chest Plate"
+  },
+  "/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourL": {
+    "name": "Desert-Camo Tireg Leg Plates"
+  },
+  "/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourA": {
+    "name": "Desert-Camo Tireg Shoulder Plates"
+  },
   "/Lotus/Powersuits/Sandman/SandmanBlastAugmentCard": {
     "name": "Desiccation's Curse"
   },
@@ -18593,6 +19171,9 @@
   "/Lotus/Types/Sentinels/SentinelPrecepts/WeaknessScanPrecept": {
     "name": "Detect Vulnerability"
   },
+  "/Lotus/Types/Items/Titles/DetectiveModeAllTitle": {
+    "name": "Detective Honoria"
+  },
   "/Lotus/Types/Sentinels/SentinelWeapons/DethMachineRifle": {
     "name": "Deth Machine Rifle"
   },
@@ -18636,6 +19217,9 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/Seasonal/AvatarImageHalloween2021Dethcube": {
     "name": "Dethgloop Glyph"
+  },
+  "/Lotus/Upgrades/Mods/DataSpike/Assassin/ExplodeOnExecutionMod": {
+    "name": "Detonation Injector"
   },
   "/Lotus/Types/Challenges/Seasons/Daily/SeasonDailyKillEnemiesWithBlast": {
     "name": "Detonator"
@@ -18733,6 +19317,9 @@
   "/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Dex2023Nikana/Dex2023Nikana": {
     "name": "Dex Nikana"
   },
+  "/Lotus/Upgrades/Skins/WinterSolstice/Tennobaum2026DexNouchali": {
+    "name": "Dex Nouchali Solstice Syandana"
+  },
   "/Lotus/Upgrades/Skins/Scarves/DexScarf": {
     "name": "Dex Nouchali Syandana"
   },
@@ -18808,6 +19395,9 @@
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageDimitriVTwo": {
     "name": "Dimitriv2 Glyph"
   },
+  "/Lotus/Types/StoreItems/AvatarImages/LNY2027RamGlyph": {
+    "name": "Dingwei Glyph"
+  },
   "/Lotus/Types/Items/ShipDecos/Hollvania/LASxDiningTableA": {
     "name": "Dining Table"
   },
@@ -18820,6 +19410,9 @@
       "/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishExaBrainItem",
       "/Lotus/Types/Items/Gems/Solaris/SolarisRareGemACutItem"
     ]
+  },
+  "/Lotus/Types/Items/ShipDecos/JadeShadows/JadeShadowsDinnerSetting": {
+    "name": "Dinner Setting Mat"
   },
   "/Lotus/Upgrades/Skins/Volt/VoltDeluxeMaceSkin": {
     "name": "Diode Hammer Skin"
@@ -19046,6 +19639,9 @@
   "/Lotus/Upgrades/Focus/Attack/Active/GhostlyTouchUpgrade": {
     "name": "Distilled Contamination"
   },
+  "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon": {
+    "name": "Distilled Lashali"
+  },
   "/Lotus/Types/Ship/BasicUcResourceDrone": {
     "name": "Distilling Extractor",
     "components": [
@@ -19189,6 +19785,9 @@
   },
   "/Lotus/Upgrades/Skins/Sentinels/Wings/DomeWingsRight": {
     "name": "Dome Sentinel Wings"
+  },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabNecracoil": {
+    "name": "Domestic Necracoil"
   },
   "/Lotus/Types/Items/ShipDecos/LisetPropCleaningDroneColorThree": {
     "name": "Domestik Badboi Drone"
@@ -20610,6 +21209,9 @@
       "/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishAPartItem"
     ]
   },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubJunkyard": {
+    "name": "Elder Rustgarden Scene"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageEleanorAccoladeGlyph": {
     "name": "Eleanor Accolade Glyph"
   },
@@ -20625,8 +21227,23 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelEleanor": {
     "name": "Eleanor Pixel Glyph"
   },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorFallOldTown": {
+    "name": "Eleanor's Fall Date"
+  },
   "/Lotus/Upgrades/Skins/Operator/Hair/Hair1999Nyx": {
     "name": "Eleanor's Hairstyle"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorLavoPlayplace": {
+    "name": "Eleanor's Playplace Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorRoundtable": {
+    "name": "Eleanor's Roundtable Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorSummerTerrace": {
+    "name": "Eleanor's Summer Terrace Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorPLZG": {
+    "name": "Eleanor's Zoological Gardens Date"
   },
   "/Lotus/Types/Enemies/Infested/AiWeek/Crawlers/LightningAvatar": {
     "name": "Electric Crawler"
@@ -20645,6 +21262,9 @@
   },
   "/Lotus/Upgrades/Mods/Melee/Event/ProjectNightwatch/AckBruntNightwatchMod": {
     "name": "Electromagnetic Shielding"
+  },
+  "/Lotus/Upgrades/Mods/Aura/PlayerStatusChanceAuraMod": {
+    "name": "Elemental Focus"
   },
   "/Lotus/Powersuits/Sandman/SandmanStormAugmentCard": {
     "name": "Elemental Sandstorm"
@@ -21083,6 +21703,9 @@
   "/Lotus/Powersuits/Ranger/RangerQuiverAugmentCard": {
     "name": "Empowered Quiver"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrnEmpty": {
+    "name": "Empty Flora Planter Decoration"
+  },
   "/Lotus/Types/Items/SongItems/EmpyreanSongItem": {
     "name": "Empyrean Login Music"
   },
@@ -21468,7 +22091,7 @@
     "name": "Equinox Background"
   },
   "/Lotus/Upgrades/Skins/Anima/AnimaAltHelmetTwo": {
-    "name": "Equinox Clisthert Helm",
+    "name": "Equinox Clisthert Helmet",
     "components": [
       "/Lotus/Types/Recipes/Helmets/V2AnimaAltHelmetBlueprint",
       "/Lotus/Types/Items/MiscItems/Cryotic",
@@ -21592,17 +22215,17 @@
   "/Lotus/Types/Items/MiscItems/PhotoboothTileSyndicatePerrin": {
     "name": "Ergo's Boardroom Scene"
   },
-  "/Lotus/Types/Game/KubrowPet/Colors/KubrowPetColorMidI": {
-    "name": "Eris Black"
-  },
   "/Lotus/Types/Keys/TauPrologue/TauPrologueKeyChainC": {
     "name": "Eris Mortem"
   },
+  "/Lotus/Types/Game/KubrowPet/Colors/KubrowPetColorMidI": {
+    "name": "Eris Mortem Black"
+  },
   "/Lotus/Types/Items/ShipFeatureItems/ErisNavigationFeatureItem": {
-    "name": "Eris Nav Segment"
+    "name": "Eris Mortem Nav Segment"
   },
   "/Lotus/Upgrades/Skins/TextureOverrides/LeatherPackMap": {
-    "name": "Eris Surface"
+    "name": "Eris Mortem Surface"
   },
   "/Lotus/Upgrades/Skins/Operator/Accessories/PrimeAccessoriesAFacial": {
     "name": "Erlang Prime Oculus"
@@ -21646,9 +22269,6 @@
   "/Lotus/Powersuits/AntiMatter/WormHoleAugmentCard": {
     "name": "Escape Velocity"
   },
-  "/Lotus/Upgrades/Skins/Necramech/EvilBaroNecramechHelmet": {
-    "name": "Eschatos Necramech Helmet"
-  },
   "/Lotus/Types/Items/Gems/Eidolon/CommonGemBCutAItem": {
     "name": "Esher Devar",
     "components": [
@@ -21686,6 +22306,9 @@
   "/Lotus/Upgrades/Skins/Sigils/EvilBaroNecraloidSigil": {
     "name": "Eskhatos Necraloid Sigil"
   },
+  "/Lotus/Upgrades/Skins/Necramech/EvilBaroNecramechHelmet": {
+    "name": "Eskhatos Necramech Helmet"
+  },
   "/Lotus/Upgrades/Skins/Necramech/EvilBaroNecramechSkin": {
     "name": "Eskhatos Necramech Skin"
   },
@@ -21703,6 +22326,9 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageEsp4him": {
     "name": "Esp4him Glyph"
+  },
+  "/Lotus/Upgrades/Mods/DataSpike/Assassin/ElementalAmmoOnEximusExecutionMod": {
+    "name": "Essence Siphon"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageModPackBlast": {
     "name": "Essential Blast Glyph"
@@ -21846,6 +22472,9 @@
   },
   "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetPrecepts/ZanukaPetEvasionPrecept": {
     "name": "Evasive Denial"
+  },
+  "/Lotus/Upgrades/Mods/Warframe/AvatarParkourArmorRegenMod": {
+    "name": "Evasive Recovery"
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageEveCaptura": {
     "name": "Evecaptura Glyph"
@@ -22063,6 +22692,9 @@
       "/Lotus/Types/Items/MiscItems/Morphic",
       "/Lotus/Types/Items/MiscItems/OrokinCell"
     ]
+  },
+  "/Lotus/Types/Items/ShipDecos/GlaiveExcaliburMuralPoster": {
+    "name": "Excalibur Mural"
   },
   "/Lotus/Upgrades/Skins/Excalibur/ExcaliburNobleAnims": {
     "name": "Excalibur Noble Animation Set"
@@ -22388,9 +23020,6 @@
   "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerEximus": {
     "name": "Eximus"
   },
-  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod": {
-    "name": "Eximus Advantage"
-  },
   "/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklyPermanentKillEximus": {
     "name": "Eximus Eliminator"
   },
@@ -22534,6 +23163,9 @@
   },
   "/Lotus/Types/Items/ShipDecos/Props/LisetPropLASxArcRelayStand": {
     "name": "Experimental Arc-Relay Reserve Decoration"
+  },
+  "/Lotus/Upgrades/Mods/Rifle/WeaponWeakpointMercyKillRifleMod": {
+    "name": "Exploitation"
   },
   "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTerraAvatar": {
     "name": "Exploiter Orb"
@@ -22839,6 +23471,9 @@
   "/Lotus/Upgrades/Mods/PvPMods/Rifle/HigherVelocityLessDamageBowMod": {
     "name": "Feathered Arrows"
   },
+  "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankTwo": {
+    "name": "Feature Sigil"
+  },
   "/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklyFeedHelminth": {
     "name": "Feed The Beast"
   },
@@ -22979,11 +23614,20 @@
   "/Lotus/Types/Items/ShipChristmasifier": {
     "name": "Festive Interior Decorations"
   },
+  "/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoPokerChip": {
+    "name": "Festive Lastbloom Chip Ornament"
+  },
+  "/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoAceCard": {
+    "name": "Festive Portau Card Ornament"
+  },
   "/Lotus/Types/Items/ShipDecos/Props/Seasonal/OrnamentRelic": {
     "name": "Festive Relic Ornament"
   },
   "/Lotus/Upgrades/Skins/Sigils/HolidaySigilSnowflake": {
     "name": "Festive Sigil"
+  },
+  "/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoFlower": {
+    "name": "Festive Xenoflora Globe Ornament"
   },
   "/Lotus/Types/Sentinels/SentinelPrecepts/BeastUniversalVacuum": {
     "name": "Fetch"
@@ -23082,6 +23726,9 @@
   },
   "/Lotus/Weapons/Tenno/Melee/MeleeTrees/RegorSwordShieldMeleeTree": {
     "name": "Final Harbinger"
+  },
+  "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointMercyKillPistolMod": {
+    "name": "Final Mercy"
   },
   "/Lotus/Upgrades/Mods/PvPMods/Rifle/HindDamageonFifthHit": {
     "name": "Final Tap"
@@ -23352,6 +23999,9 @@
   "/Lotus/Upgrades/Mods/Melee/DualStat/FocusEnergyMod": {
     "name": "Focus Energy"
   },
+  "/Lotus/Upgrades/Mods/Rifle/WeaponRifleWeakpointDamageMod": {
+    "name": "Focus Fire"
+  },
   "/Lotus/Upgrades/Mods/Melee/DualStat/RadiationEfficiencyMeleeMod": {
     "name": "Focus Radon"
   },
@@ -23494,6 +24144,9 @@
   "/Lotus/Types/Game/SpectreArmies/GoldSpectreArmy": {
     "name": "Force Specter Regiment"
   },
+  "/Lotus/Upgrades/Skins/Operator/Hair/RaverHairA": {
+    "name": "Forelock Kaithetails"
+  },
   "/Lotus/Types/Game/KubrowPet/Colors/KubrowPetColorMundaneJ": {
     "name": "Forest Grey"
   },
@@ -23524,6 +24177,36 @@
   },
   "SolNode710": {
     "name": "Formido"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagAce": {
+    "name": "Fornax Alliance Ace Card"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagJack": {
+    "name": "Fornax Alliance Jack Card"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagJoker": {
+    "name": "Fornax Alliance Joker Card"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagKing": {
+    "name": "Fornax Alliance King Card"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagQueen": {
+    "name": "Fornax Alliance Queen Card"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommon": {
+    "name": "Fornax Bit Decoration"
+  },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultFiltration": {
+    "name": "Fornax Filtration Vault Scene"
+  },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultIncubation": {
+    "name": "Fornax Incubation Vault Scene"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/SecurityBypass": {
+    "name": "Fornax Security Bypass Decoration"
+  },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultNostalgia": {
+    "name": "Fornax Trophy Vault Scene"
   },
   "/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceQuestFortTennadis": {
     "name": "Fort Tennadis Scene"
@@ -24131,6 +24814,9 @@
   "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/FuraxIncarnonUnlocker": {
     "name": "Furax Incarnon Genesis"
   },
+  "/Lotus/Upgrades/Skins/WinterSolstice/Tennobaum2026Furax": {
+    "name": "Furax Solstice Skin"
+  },
   "/Lotus/Weapons/Tenno/Melee/Fist/FuraxWraith": {
     "name": "Furax Wraith",
     "components": [
@@ -24215,6 +24901,15 @@
   },
   "/Lotus/Types/Enemies/Corpus/BipedRobot/AIWeek/SuperMoaBipedAvatarLeader": {
     "name": "Fusion Moa"
+  },
+  "/Lotus/Upgrades/Skins/Armor/KoumeiDeluxeArmour/KoumeiDeluxeArmourA": {
+    "name": "Fussami Arm Tassel"
+  },
+  "/Lotus/Upgrades/Skins/Armor/KoumeiDeluxeArmour/KoumeiDeluxeArmourC": {
+    "name": "Fussami Chest Pendant"
+  },
+  "/Lotus/Upgrades/Skins/Armor/KoumeiDeluxeArmour/KoumeiDeluxeArmourL": {
+    "name": "Fussami Leg Tassel"
   },
   "/Lotus/Upgrades/Skins/Operator/Tattoos/TattooCorpusD": {
     "name": "Futures Ink"
@@ -24609,6 +25304,9 @@
       "/Lotus/Types/Items/MiscItems/Rubedo",
       "/Lotus/Types/Items/MiscItems/SpecterParticleResidue"
     ]
+  },
+  "TauNode153": {
+    "name": "Garnet"
   },
   "/Lotus/Powersuits/Garuda/Garuda": {
     "name": "Garuda",
@@ -26452,6 +27150,9 @@
   "SettlementNode11": {
     "name": "Gulliver"
   },
+  "/Lotus/Types/Items/Titles/DetectiveModeJunkyardTitle": {
+    "name": "Gumshoe Honoria"
+  },
   "/Lotus/Upgrades/Mods/PvPMods/Rifle/MoreAccuracyLessRecoilSlidingMod": {
     "name": "Gun Glide"
   },
@@ -26690,6 +27391,18 @@
   "/Lotus/Upgrades/Skins/Crowns/NovaDeluxeAoandonCrown": {
     "name": "Hana Ikada Signa"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileA": {
+    "name": "Handful Of Bits Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileA": {
+    "name": "Handful Of Chips Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileA": {
+    "name": "Handful Of Stolen Bits Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileA": {
+    "name": "Handful Of Stolen Chips Decoration"
+  },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/AfentisPrimeHandle": {
     "name": "Handle"
   },
@@ -26819,6 +27532,9 @@
   "/Lotus/Types/Recipes/Weapons/WeaponParts/ScourgePrimeHandle": {
     "name": "Handle"
   },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle": {
+    "name": "Handle"
+  },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/SheduHeavyWeaponHandle": {
     "name": "Handle"
   },
@@ -26841,6 +27557,9 @@
     "name": "Handle"
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/VentoPrimeHandle": {
+    "name": "Handle"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle": {
     "name": "Handle"
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/VolnusPrimeHandle": {
@@ -27202,6 +27921,9 @@
   "/Lotus/Types/Items/MiscItems/PhotoboothTileMuseHub": {
     "name": "Haunted Vesper Relay Scene"
   },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomPictureB": {
+    "name": "Haunting Portrait"
+  },
   "/Lotus/Upgrades/Skins/Operator/Armour/Teshin/TeshinArmourBody": {
     "name": "Hawk Bishamo Cuirass",
     "components": [
@@ -27265,6 +27987,9 @@
   },
   "/Lotus/Upgrades/Mods/Sets/Hawk/HawkSetMod": {
     "name": "Hawksetmod"
+  },
+  "/Lotus/Types/Items/Titles/DetectiveModeDocksTitle": {
+    "name": "Hawkshaw Honoria"
   },
   "/Lotus/Upgrades/Skins/Fairy/TitaniaDeluxeIIArchwingSwordSkin": {
     "name": "Hawth Diwata Skin"
@@ -27367,6 +28092,9 @@
   },
   "/Lotus/Types/Items/Titles/RoatheTitles/FrumentariusTitle": {
     "name": "Head Cracker Honoria"
+  },
+  "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankThree": {
+    "name": "Headliner Sigil"
   },
   "/Lotus/Types/Items/ShipDecos/Venus/SolarisPosterC": {
     "name": "Heads High, Solaris Poster"
@@ -27498,6 +28226,9 @@
   },
   "/Lotus/Upgrades/Skins/Weapons/GreatSword/SWGrimstoneCleaver": {
     "name": "Heavy Blade Grimstone Cleaver Skin"
+  },
+  "/Lotus/Upgrades/Skins/SteamWorkshop/Melee/HeavyWeapon/SWIgnakkHeavyBladeSkin": {
+    "name": "Heavy Blade Ignakk Skin"
   },
   "/Lotus/Upgrades/Skins/SteamWorkshop/Melee/GreatSwords/SWIonGreatswordSkin": {
     "name": "Heavy Blade Ion Skin"
@@ -27961,6 +28692,9 @@
       "/Lotus/Types/Items/MiscItems/Rubedo"
     ]
   },
+  "/Lotus/Types/Items/Titles/CompleteTauQuestTitle": {
+    "name": "Hey Kiddo Honoria"
+  },
   "/Lotus/Types/Keys/MirageQuest/MirageQuestKeyChain": {
     "name": "Hidden Messages",
     "components": [
@@ -28193,6 +28927,9 @@
   "/Lotus/Upgrades/Mods/DataSpike/Assassin/OnExecutionParkourSpeedMod": {
     "name": "Hit And Run"
   },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore": {
+    "name": "Hive-Drowned Core"
+  },
   "/Lotus/Types/Items/Titles/RoatheTitles/TitleAscarisPrime": {
     "name": "Hive-Kin Honoria"
   },
@@ -28325,6 +29062,9 @@
   "/Lotus/Types/Items/Titles/CitrinePrimeTitle": {
     "name": "Honoria"
   },
+  "/Lotus/Types/Items/Titles/CleavingGlaiveRank5Title": {
+    "name": "Honoria"
+  },
   "/Lotus/Types/Items/Titles/ClemTitle": {
     "name": "Honoria"
   },
@@ -28350,6 +29090,12 @@
     "name": "Honoria"
   },
   "/Lotus/Types/Items/Titles/CompleteETAMaxTitle": {
+    "name": "Honoria"
+  },
+  "/Lotus/Types/Items/Titles/CompleteJeldrinZoffFornaxAssassinateTitle": {
+    "name": "Honoria"
+  },
+  "/Lotus/Types/Items/Titles/CompletePeritaThumperAssassinateTitle": {
     "name": "Honoria"
   },
   "/Lotus/Types/Items/Titles/DanteDescendiaTitle": {
@@ -28412,16 +29158,25 @@
   "/Lotus/Types/Items/Titles/FollieHuntTenTitle": {
     "name": "Honoria"
   },
+  "/Lotus/Types/Items/Titles/FornaxRank5Title": {
+    "name": "Honoria"
+  },
   "/Lotus/Types/Items/Titles/HardFragmentedTitle": {
     "name": "Honoria"
   },
   "/Lotus/Types/Items/Titles/HardTankTitle": {
     "name": "Honoria"
   },
+  "/Lotus/Types/Items/Titles/Help100RacketTitle": {
+    "name": "Honoria"
+  },
   "/Lotus/Types/Items/Titles/HotwiredTitle": {
     "name": "Honoria"
   },
   "/Lotus/Types/Items/Titles/HunhullsKillerTitle": {
+    "name": "Honoria"
+  },
+  "/Lotus/Types/Items/Titles/HunraEnforcersKillerTitle": {
     "name": "Honoria"
   },
   "/Lotus/Types/Items/Titles/IncarnonMasteryTitle": {
@@ -28445,6 +29200,12 @@
   "/Lotus/Types/Items/Titles/LichKillerTitle": {
     "name": "Honoria"
   },
+  "/Lotus/Types/Items/Titles/LoseMillionChipsPortauTitle": {
+    "name": "Honoria"
+  },
+  "/Lotus/Types/Items/Titles/LoseMillionChipsRouletteTitle": {
+    "name": "Honoria"
+  },
   "/Lotus/Types/Items/Titles/LotusEatersTitle": {
     "name": "Honoria"
   },
@@ -28455,6 +29216,9 @@
     "name": "Honoria"
   },
   "/Lotus/Types/Items/Titles/MaxedRailjackTitle": {
+    "name": "Honoria"
+  },
+  "/Lotus/Types/Items/Titles/MayhemMillionDamageTitle": {
     "name": "Honoria"
   },
   "/Lotus/Types/Items/Titles/MinesweeperTitle": {
@@ -28529,6 +29293,9 @@
   "/Lotus/Types/Items/Titles/RememberTogetherTitle": {
     "name": "Honoria"
   },
+  "/Lotus/Types/Items/Titles/RomanceLaryndeTitle": {
+    "name": "Honoria"
+  },
   "/Lotus/Types/Items/Titles/SecondDreamTitle": {
     "name": "Honoria"
   },
@@ -28574,6 +29341,12 @@
   "/Lotus/Types/Items/Titles/VorHardModeTitle": {
     "name": "Honoria"
   },
+  "/Lotus/Types/Items/Titles/WinMillionChipsPortauTitle": {
+    "name": "Honoria"
+  },
+  "/Lotus/Types/Items/Titles/WinMillionChipsRouletteTitle": {
+    "name": "Honoria"
+  },
   "/Lotus/Types/Items/Titles/ZenurikGrimoireTitle": {
     "name": "Honoria"
   },
@@ -28588,6 +29361,18 @@
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipHook": {
     "name": "Hook"
+  },
+  "/Lotus/Types/Items/ShipDecos/OSTxMeatChunkD": {
+    "name": "Hooked Horrasque Rib"
+  },
+  "/Lotus/Types/Items/ShipDecos/OSTxMeatChunkC": {
+    "name": "Hooked Horrasque Shank"
+  },
+  "/Lotus/Types/Items/ShipDecos/OSTxMeatChunkA": {
+    "name": "Hooked Horrasque Steak"
+  },
+  "/Lotus/Types/Items/ShipDecos/OSTxFishChunkB": {
+    "name": "Hooked Tralok Filet"
   },
   "/Lotus/Types/Items/Titles/TitleStyanaxPrime": {
     "name": "Hoplite Honoria"
@@ -28721,6 +29506,9 @@
   "/Lotus/Upgrades/Skins/Effects/TennoCon2026Ephemera": {
     "name": "Hunhullus Ephemera"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/SentientFinalSafeClosed": {
+    "name": "Hunra's Safe Decoration"
+  },
   "/Lotus/Types/Friendly/Pets/KubrowPetPrecepts/KubrowChargePrecept": {
     "name": "Hunt"
   },
@@ -28801,6 +29589,9 @@
   },
   "/Lotus/Upgrades/Mods/PvPMods/Rifle/LessRecoilSmallerMagRifleMod": {
     "name": "Hydraulic Gauge"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid": {
+    "name": "Hydraulystic Fluid"
   },
   "/Lotus/Powersuits/Pirate/Pirate": {
     "name": "Hydroid",
@@ -29576,6 +30367,9 @@
   "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageResistanceIceExpert": {
     "name": "Insulation"
   },
+  "/Lotus/Types/Items/ShipDecos/Venus/OroMoonIntact": {
+    "name": "Intact Lua Decoration"
+  },
   "/Lotus/Types/Gameplay/Eidolon/Resources/QuillsDogTag": {
     "name": "Intact Sentient Core"
   },
@@ -30016,6 +30810,18 @@
   "/Lotus/Types/Items/ShipDecos/JackONaughtBobbleHead": {
     "name": "Jack O'Naut Statue"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackBloom": {
+    "name": "Jack Of Blooms Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackCore": {
+    "name": "Jack Of Cores Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackMoon": {
+    "name": "Jack Of Moons Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackSun": {
+    "name": "Jack Of Suns Decoration"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/Seasonal/AvatarImageHalloween2021Lotus": {
     "name": "Jack-O-Lotus Glyph"
   },
@@ -30379,6 +31185,9 @@
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageJoeyZero": {
     "name": "Joeyzero Glyph"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJoker": {
+    "name": "Joker Decoration"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageGlyphJollyGrendel": {
     "name": "Jolly Grendel Glyph"
   },
@@ -30718,6 +31527,9 @@
   "/Lotus/Upgrades/Skins/Catbrows/Armor/RevenantKavatArmor": {
     "name": "Kasha Kavat Armor"
   },
+  "/Lotus/Types/Items/ShipDecos/LisetPropMafiaBloomDrone": {
+    "name": "Kastellan Domestik Drone"
+  },
   "/Lotus/Weapons/Tenno/Archwing/Melee/ArchScythe/ArchScythe": {
     "name": "Kaszas",
     "components": [
@@ -30833,6 +31645,9 @@
   },
   "/Lotus/Types/Items/Titles/HunhowHonoria/TitleDanteDeluxe": {
     "name": "Keeper Of Secrets Honoria"
+  },
+  "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaHub": {
+    "name": "Keepers Of The Old Ways Scene"
   },
   "/Lotus/Types/Enemies/Grineer/Vip/KelaDeThaym/KelaDeThaymAvatar": {
     "name": "Kela De Thaym"
@@ -31247,6 +32062,16 @@
   "/Lotus/Upgrades/Skins/Sigils/GaussDeluxeIISigil": {
     "name": "Kickback Sigil"
   },
+  "/Lotus/Upgrades/Skins/Crowns/SumpKigahCrown": {
+    "name": "Kigah Signa",
+    "components": [
+      "/Lotus/Types/Recipes/Signas/KigahSignaBlueprint",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+      "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet"
+    ]
+  },
   "SolNode101": {
     "name": "Kiliken"
   },
@@ -31286,6 +32111,12 @@
       "/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishLatheCoogulantItem",
       "/Lotus/Types/Items/Fish/Solaris/FishParts/GenericFishScrapItem"
     ]
+  },
+  "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB": {
+    "name": "Kinbound Gunslinger"
+  },
+  "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA": {
+    "name": "Kinbound Hornet Strike"
   },
   "/Lotus/Types/Gameplay/1999Wf/Gifts/Sign": {
     "name": "Kinebasik Assorted Roadsigns"
@@ -31403,6 +32234,18 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/ImageInarosMarsGlyph": {
     "name": "King Inaros Glyph"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingBloom": {
+    "name": "King Of Blooms Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingCore": {
+    "name": "King Of Cores Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingMoon": {
+    "name": "King Of Moons Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingSun": {
+    "name": "King Of Suns Decoration"
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageKingGothalion": {
     "name": "Kinggothalion Glyph"
@@ -31600,6 +32443,9 @@
       "/Lotus/Types/Recipes/Weapons/WeaponParts/KompressaPrimeReceiver"
     ]
   },
+  "/Lotus/Upgrades/Skins/Promo/Seasonal/Tennobaum2026KompressaSkin": {
+    "name": "Kompressa Solstice Skin"
+  },
   "/Lotus/Upgrades/Skins/Operator/Accessories/SWKonvalystEyeAcc": {
     "name": "Konvalyst Oculus"
   },
@@ -31675,6 +32521,15 @@
       "/Lotus/Types/Items/MiscItems/Rubedo"
     ]
   },
+  "/Lotus/Upgrades/Skins/Armor/PrimeKullervoArmor/PrimeKullervoArmorC": {
+    "name": "Kotinos Prime Chest Armor"
+  },
+  "/Lotus/Upgrades/Skins/Armor/PrimeKullervoArmor/PrimeKullervoArmorL": {
+    "name": "Kotinos Prime Leg Armor"
+  },
+  "/Lotus/Upgrades/Skins/Armor/PrimeKullervoArmor/PrimeKullervoArmorA": {
+    "name": "Kotinos Prime Pauldron"
+  },
   "/Lotus/Powersuits/Koumei/Koumei": {
     "name": "Koumei",
     "components": [
@@ -31696,6 +32551,18 @@
   },
   "/Lotus/Types/Items/ShipDecos/KoumeiShrineDeco": {
     "name": "Koumei Engimono"
+  },
+  "/Lotus/Upgrades/Skins/Koumei/KoumeiDeluxeAux": {
+    "name": "Koumei Enshoujo Fringes"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageKoumeiDeluxe": {
+    "name": "Koumei Enshoujo Glyph"
+  },
+  "/Lotus/Upgrades/Skins/Koumei/KoumeiDeluxeHelmet": {
+    "name": "Koumei Enshoujo Helmet"
+  },
+  "/Lotus/Upgrades/Skins/Koumei/KoumeiDeluxeSkin": {
+    "name": "Koumei Enshoujo Skin"
   },
   "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageKoumeiBright": {
     "name": "Koumei Glyph - Bright"
@@ -32082,6 +32949,38 @@
   },
   "/Lotus/Upgrades/Skins/PaxDuviricus/UnlockPaxDuviricusNoble": {
     "name": "Kullervo Noble Animation Set"
+  },
+  "/Lotus/Powersuits/PaxDuviricus/KullervoPrime": {
+    "name": "Kullervo Prime",
+    "isPrime": true,
+    "components": [
+      "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeBlueprint",
+      "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent",
+      "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent",
+      "/Lotus/Types/Items/MiscItems/OrokinCell",
+      "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent"
+    ]
+  },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/KullervoPrimeArmArmor": {
+    "name": "Kullervo Prime Armor"
+  },
+  "/Lotus/Upgrades/Skins/PaxDuviricus/KullervoPrimeBodyBlades": {
+    "name": "Kullervo Prime Baneful Blades"
+  },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/KullervoPrimeShoulderWristArmor": {
+    "name": "Kullervo Prime Combined Armor"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/Primes/ImageKullervoPrimeBright": {
+    "name": "Kullervo Prime Glyph - Bright"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/Primes/ImageKullervoPrimeDark": {
+    "name": "Kullervo Prime Glyph - Dark"
+  },
+  "/Lotus/Upgrades/Skins/PaxDuviricus/KullervoPrimeHelmet": {
+    "name": "Kullervo Prime Helmet"
+  },
+  "/Lotus/Upgrades/Skins/PaxDuviricus/KullervoPrimeSkin": {
+    "name": "Kullervo Prime Skin"
   },
   "/Lotus/Upgrades/Skins/PaxDuviricus/PaxDuviricusSkin": {
     "name": "Kullervo Skin"
@@ -32542,6 +33441,9 @@
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageLadyTheLaddy": {
     "name": "Ladytheladdy Glyph"
   },
+  "/Lotus/Upgrades/Skins/Scarves/KullervoPrimeSyandana": {
+    "name": "Laenta Prime Syandana"
+  },
   "/Lotus/Weapons/Tenno/Zariman/Pistols/HeavyPistol/ZarimanHeavyPistol": {
     "name": "Laetum",
     "components": [
@@ -32551,6 +33453,15 @@
       "/Lotus/Types/Gameplay/Zariman/Resources/VoidAngelItem",
       "/Lotus/Types/Gameplay/Zariman/Resources/ZarimanDogTagBounty"
     ]
+  },
+  "/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit": {
+    "name": "Laika"
+  },
+  "/Lotus/Types/Game/MoaPets/BryskoHoundSkin": {
+    "name": "Laika Hound Skin"
+  },
+  "/Lotus/Types/Items/ShipDecos/LaikaStatue": {
+    "name": "Laika Statue"
   },
   "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgun": {
     "name": "Laith"
@@ -32680,6 +33591,21 @@
   "/Lotus/Types/Items/ShipDecos/Hollvania/LASxCouchLrgA": {
     "name": "Large Couch"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/SentientCageLarge": {
+    "name": "Large Fornax Strongbox Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileC": {
+    "name": "Large Pile Of Bits Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileC": {
+    "name": "Large Pile Of Chips Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileC": {
+    "name": "Large Pile Of Stolen Bits Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileC": {
+    "name": "Large Pile Of Stolen Chips Decoration"
+  },
   "SolNode49": {
     "name": "Larissa"
   },
@@ -32738,6 +33664,9 @@
   "/Lotus/Powersuits/Infestation/InfestTendrilsAugmentCard": {
     "name": "Larva Burst"
   },
+  "/Lotus/Types/Items/Titles/LoungeTitle": {
+    "name": "Larynde's Front Row Honoria"
+  },
   "ClanNode6": {
     "name": "Larzac"
   },
@@ -32770,6 +33699,45 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageEvilBaroIcon": {
     "name": "Last Laugh Ki'Teer Glyph"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoBarA": {
+    "name": "Lastbloom Bartop Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChip": {
+    "name": "Lastbloom Chip Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkPalmA": {
+    "name": "Lastbloom Dendric Topiaroid Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkPalmB": {
+    "name": "Lastbloom Dendric Tower Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkFernA": {
+    "name": "Lastbloom Frondulyte Decoration"
+  },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubCasino": {
+    "name": "Lastbloom Lounge Scene"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoBedA": {
+    "name": "Lastbloom Lounger Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantE": {
+    "name": "Lastbloom Nikean Foliax"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantD": {
+    "name": "Lastbloom Nikean Sapling Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantC": {
+    "name": "Lastbloom Nikean Sprout Decoration"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet": {
+    "name": "Lastbloom Signet"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantA": {
+    "name": "Lastbloom Sprathic Bud Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantB": {
+    "name": "Lastbloom Sprathic Shrub Decoration"
   },
   "/Lotus/Powersuits/Priest/PriestPactAugmentCard": {
     "name": "Lasting Covenant"
@@ -33205,6 +34173,9 @@
   "/Lotus/Types/Recipes/Weapons/WeaponParts/FuraxWraithLeftGauntlet": {
     "name": "Left Gauntlet"
   },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet": {
+    "name": "Left Gauntlet"
+  },
   "/Lotus/Types/Items/Emotes/LeftHeartEmote": {
     "name": "Left Hand Of Eros"
   },
@@ -33265,6 +34236,12 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageLegendaryElof": {
     "name": "Legendary Elof Glyph"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLegendaryGlyphElof": {
+    "name": "Legendary Elof Glyph Ii"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLegendaryGlyphJqmac": {
+    "name": "Legendary Jqmac Glyph"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageGlyphKiradien": {
     "name": "Legendary Kiradien Glyph"
@@ -33385,8 +34362,23 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImagePixelLettie": {
     "name": "Lettie Pixel Glyph"
   },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieCollapsedUnderground": {
+    "name": "Lettie's Collapsed Underground Date"
+  },
   "/Lotus/Upgrades/Skins/Operator/Hair/Hair1999Trinity": {
     "name": "Lettie's Hairstyle"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieSolsticeSquare": {
+    "name": "Lettie's Solstice Square Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieSubwayJunction": {
+    "name": "Lettie's Subway Junction Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieTenementsinSummer": {
+    "name": "Lettie's Summer Tenements Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieHollvaniaZoo": {
+    "name": "Lettie's Zoological Gardens Date"
   },
   "/Lotus/Types/Items/ShipDecos/StJudePoster": {
     "name": "Level Up For St. Jude"
@@ -33866,6 +34858,22 @@
   },
   "/Lotus/Types/Game/Projections/T1VoidProjectionCitrinePrimeAPlatinum": {
     "name": "Lith A13 Radiant"
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeASilver": {
+    "name": "Lith A14 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeAGold": {
+    "name": "Lith A14 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeABronze": {
+    "name": "Lith A14 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeAPlatinum": {
+    "name": "Lith A14 Radiant",
+    "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T1VoidProjectionXSilver": {
     "name": "Lith A2 Exceptional",
@@ -34719,6 +35727,38 @@
   "/Lotus/Types/Game/Projections/T1VoidProjectionGyrePrimeDPlatinum": {
     "name": "Lith G14 Radiant"
   },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeCSilver": {
+    "name": "Lith G15 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeCGold": {
+    "name": "Lith G15 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeCBronze": {
+    "name": "Lith G15 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeCPlatinum": {
+    "name": "Lith G15 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionGlaivePrimeASilver": {
+    "name": "Lith G16 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionGlaivePrimeAGold": {
+    "name": "Lith G16 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionGlaivePrimeABronze": {
+    "name": "Lith G16 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionGlaivePrimeAPlatinum": {
+    "name": "Lith G16 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T1VoidProjectionELFVaultASilver": {
     "name": "Lith G2 Exceptional",
     "vaulted": true
@@ -35371,6 +36411,38 @@
     "name": "Lith M10 Radiant",
     "vaulted": true
   },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionMagPrimeASilver": {
+    "name": "Lith M11 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionMagPrimeAGold": {
+    "name": "Lith M11 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionMagPrimeABronze": {
+    "name": "Lith M11 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionMagPrimeAPlatinum": {
+    "name": "Lith M11 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionMesaPrimeESilver": {
+    "name": "Lith M12 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionMesaPrimeEGold": {
+    "name": "Lith M12 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionMesaPrimeEBronze": {
+    "name": "Lith M12 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionMesaPrimeEPlatinum": {
+    "name": "Lith M12 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T1VoidProjectionMagNovaVaultASilver": {
     "name": "Lith M2 Exceptional",
     "vaulted": true
@@ -35691,6 +36763,22 @@
     "name": "Lith N2 Radiant",
     "vaulted": true
   },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionNovaPrimeASilver": {
+    "name": "Lith N27 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionNovaPrimeAGold": {
+    "name": "Lith N27 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionNovaPrimeABronze": {
+    "name": "Lith N27 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionNovaPrimeAPlatinum": {
+    "name": "Lith N27 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T1VoidProjectionUSilver": {
     "name": "Lith N3 Exceptional",
     "vaulted": true
@@ -35867,6 +36955,22 @@
     "name": "Lith O4 Radiant",
     "vaulted": true
   },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionOdonataPrimeASilver": {
+    "name": "Lith O8 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionOdonataPrimeAGold": {
+    "name": "Lith O8 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionOdonataPrimeABronze": {
+    "name": "Lith O8 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionOdonataPrimeAPlatinum": {
+    "name": "Lith O8 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T1VoidProjectionLimboPrimeDSilver": {
     "name": "Lith P1 Exceptional",
     "vaulted": true
@@ -35881,6 +36985,22 @@
   },
   "/Lotus/Types/Game/Projections/T1VoidProjectionLimboPrimeDPlatinum": {
     "name": "Lith P1 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeBSilver": {
+    "name": "Lith P10 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeBGold": {
+    "name": "Lith P10 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeBBronze": {
+    "name": "Lith P10 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeBPlatinum": {
+    "name": "Lith P10 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T1VoidProjectionEquinoxPrimeCSilver": {
@@ -36137,6 +37257,22 @@
   },
   "/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeCPlatinum": {
     "name": "Lith R5 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeESilver": {
+    "name": "Lith R6 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeEGold": {
+    "name": "Lith R6 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeEBronze": {
+    "name": "Lith R6 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeEPlatinum": {
+    "name": "Lith R6 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T1VoidProjection": {
@@ -36722,6 +37858,22 @@
   "/Lotus/Types/Game/Projections/T1VoidProjectionStyanaxPrimeCPlatinum": {
     "name": "Lith V11 Radiant"
   },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeDSilver": {
+    "name": "Lith V12 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeDGold": {
+    "name": "Lith V12 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeDBronze": {
+    "name": "Lith V12 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeDPlatinum": {
+    "name": "Lith V12 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T1VoidProjectionMSilver": {
     "name": "Lith V2 Exceptional",
     "vaulted": true
@@ -36736,6 +37888,22 @@
   },
   "/Lotus/Types/Game/Projections/T1VoidProjectionMPlatinum": {
     "name": "Lith V2 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionVectisPrimeASilver": {
+    "name": "Lith V20 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionVectisPrimeAGold": {
+    "name": "Lith V20 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionVectisPrimeABronze": {
+    "name": "Lith V20 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T1VoidProjectionVectisPrimeAPlatinum": {
+    "name": "Lith V20 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T1VoidProjectionSSilver": {
@@ -37085,6 +38253,9 @@
   },
   "/Lotus/Types/Enemies/CorpusChampions/TeamA/CCTeamAZanukaAvatar": {
     "name": "Lockjaw & Sol"
+  },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkJunkyard": {
+    "name": "Locorda Scene"
   },
   "/Lotus/Types/Enemies/SpaceBattles/Corpus/Drones/SwarmDroneAvatar": {
     "name": "Locust Drone"
@@ -37828,6 +38999,12 @@
   "/Lotus/Types/Items/Emotes/LNY2023Emote": {
     "name": "Lunar Renewal Rabbit Flourish"
   },
+  "/Lotus/Upgrades/Skins/Clan/CNY2027RamEmblem": {
+    "name": "Lunar Renewal Ram Emblem"
+  },
+  "/Lotus/Upgrades/Skins/Sigils/WeGameNewYearRamSigil": {
+    "name": "Lunar Renewal Ram Sigil"
+  },
   "/Lotus/Upgrades/Skins/Clan/CNY2025SnakeEmblem": {
     "name": "Lunar Renewal Snake Emblem"
   },
@@ -38471,6 +39648,9 @@
   "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/RobotStunOnBlast": {
     "name": "Magus Overload"
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/VoidSlingDamageImpact": {
+    "name": "Magus Phase"
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidMode": {
     "name": "Magus Repair"
   },
@@ -38518,6 +39698,9 @@
   },
   "/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceIntMakvossCannon": {
     "name": "Makvos Cannon Scene"
+  },
+  "/Lotus/Upgrades/Skins/Scarves/KoumeiDeluxeSyandana": {
+    "name": "Malabou Syandana"
   },
   "/Lotus/Upgrades/Skins/Effects/LNYKaitheDagathEphemera": {
     "name": "Malaen Ephemera"
@@ -38668,6 +39851,9 @@
   "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/ManicRocketBombardAvatarLeader": {
     "name": "Manic Bombard"
   },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubDocks": {
+    "name": "Manifold 90-Bf Scene"
+  },
   "/Lotus/Types/Sentinels/SentinelPrecepts/VoidBond/CompoundingLaceration": {
     "name": "Manifold Bond"
   },
@@ -38725,6 +39911,9 @@
   },
   "/Lotus/Upgrades/Skins/Armor/GuideOfTheLotus/GuideOfTheLotusArmArmor": {
     "name": "Mantle Of The Lotus"
+  },
+  "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionD": {
+    "name": "Mantodea Imperatrix"
   },
   "/Lotus/Upgrades/Skins/Liset/MITWHoodOrnamentA": {
     "name": "Manus Sumdali"
@@ -39064,6 +40253,9 @@
   "/Lotus/Upgrades/Mods/PvPMods/Rifle/LargerMagLongerReloadRifleMod": {
     "name": "Maximum Capacity"
   },
+  "TauNode112": {
+    "name": "Mayhem"
+  },
   "/Lotus/Types/Items/Titles/RoatheTitles/TitleHexenon": {
     "name": "Mayor Of Corpus City Honoria"
   },
@@ -39195,6 +40387,9 @@
   },
   "/Lotus/Upgrades/Mods/Randomized/RawMeleeRandomMod": {
     "name": "Melee Riven Mod"
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo": {
+    "name": "Melee Scourge"
   },
   "/Lotus/Types/Items/ShipFeatureItems/ArsenalMeleeFeatureItem": {
     "name": "Melee Upgrade Segment"
@@ -39731,6 +40926,22 @@
     "name": "Meso B10 Radiant",
     "vaulted": true
   },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionBoltorPrimeASilver": {
+    "name": "Meso B14 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionBoltorPrimeAGold": {
+    "name": "Meso B14 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionBoltorPrimeABronze": {
+    "name": "Meso B14 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionBoltorPrimeAPlatinum": {
+    "name": "Meso B14 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T2VoidProjectionLimboPrimeCSilver": {
     "name": "Meso B2 Exceptional",
     "vaulted": true
@@ -39903,6 +41114,22 @@
   "/Lotus/Types/Game/Projections/T2VoidProjectionCitrinePrimeAPlatinum": {
     "name": "Meso C11 Radiant"
   },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionCarrierPrimeASilver": {
+    "name": "Meso C16 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionCarrierPrimeAGold": {
+    "name": "Meso C16 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionCarrierPrimeABronze": {
+    "name": "Meso C16 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionCarrierPrimeAPlatinum": {
+    "name": "Meso C16 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T2VoidProjectionMSilver": {
     "name": "Meso C2 Exceptional",
     "vaulted": true
@@ -40045,6 +41272,22 @@
   },
   "/Lotus/Types/Game/Projections/T2VoidProjectionAPlatinum": {
     "name": "Meso D1 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeCSilver": {
+    "name": "Meso D10 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeCGold": {
+    "name": "Meso D10 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeCBronze": {
+    "name": "Meso D10 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeCPlatinum": {
+    "name": "Meso D10 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T2VoidProjectionLimboPrimeASilver": {
@@ -40293,6 +41536,22 @@
   },
   "/Lotus/Types/Game/Projections/T2VoidProjectionSevagothHydroidVaultAPlatinum": {
     "name": "Meso E8 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionEmberPrimeASilver": {
+    "name": "Meso E9 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionEmberPrimeAGold": {
+    "name": "Meso E9 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionEmberPrimeABronze": {
+    "name": "Meso E9 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionEmberPrimeAPlatinum": {
+    "name": "Meso E9 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T2VoidProjectionKSilver": {
@@ -41858,6 +43117,22 @@
     "name": "Meso S15 Radiant",
     "vaulted": true
   },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeBSilver": {
+    "name": "Meso S16 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeBGold": {
+    "name": "Meso S16 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeBBronze": {
+    "name": "Meso S16 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeBPlatinum": {
+    "name": "Meso S16 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T2VoidProjectionJSilver": {
     "name": "Meso S2 Exceptional",
     "vaulted": true
@@ -41872,6 +43147,38 @@
   },
   "/Lotus/Types/Game/Projections/T2VoidProjectionJPlatinum": {
     "name": "Meso S2 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionSomaPrimeASilver": {
+    "name": "Meso S23 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionSomaPrimeAGold": {
+    "name": "Meso S23 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionSomaPrimeABronze": {
+    "name": "Meso S23 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionSomaPrimeAPlatinum": {
+    "name": "Meso S23 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionSicarusPrimeASilver": {
+    "name": "Meso S24 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionSicarusPrimeAGold": {
+    "name": "Meso S24 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionSicarusPrimeABronze": {
+    "name": "Meso S24 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionSicarusPrimeAPlatinum": {
+    "name": "Meso S24 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T2VoidProjectionOSilver": {
@@ -42250,6 +43557,38 @@
   "/Lotus/Types/Game/Projections/T2VoidProjectionCitrinePrimeBPlatinum": {
     "name": "Meso V17 Radiant"
   },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeDSilver": {
+    "name": "Meso V18 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeDGold": {
+    "name": "Meso V18 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeDBronze": {
+    "name": "Meso V18 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeDPlatinum": {
+    "name": "Meso V18 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionVoltPrimeASilver": {
+    "name": "Meso V19 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionVoltPrimeAGold": {
+    "name": "Meso V19 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionVoltPrimeABronze": {
+    "name": "Meso V19 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionVoltPrimeAPlatinum": {
+    "name": "Meso V19 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T2VoidProjectionDSilver": {
     "name": "Meso V2 Exceptional",
     "vaulted": true
@@ -42264,6 +43603,38 @@
   },
   "/Lotus/Types/Game/Projections/T2VoidProjectionDPlatinum": {
     "name": "Meso V2 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeASilver": {
+    "name": "Meso V20 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeAGold": {
+    "name": "Meso V20 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeABronze": {
+    "name": "Meso V20 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeAPlatinum": {
+    "name": "Meso V20 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeESilver": {
+    "name": "Meso V21 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeEGold": {
+    "name": "Meso V21 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeEBronze": {
+    "name": "Meso V21 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeEPlatinum": {
+    "name": "Meso V21 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T2VoidProjectionNSilver": {
@@ -42609,9 +43980,6 @@
   },
   "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod": {
     "name": "Metal Fiber"
-  },
-  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod": {
-    "name": "Metamorphic Magazine"
   },
   "/Lotus/Upgrades/Mods/Antiques/SuperSpeedSchools": {
     "name": "Metem-Erun"
@@ -43060,6 +44428,9 @@
   },
   "/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklyPermanentCompleteMissions25": {
     "name": "Mission Complete Xxv"
+  },
+  "/Lotus/Upgrades/Skins/Crowns/XmasMistletoeSignaCrown": {
+    "name": "Mistelsprigg Signa"
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageTennoForever": {
     "name": "Mistergamer Glyph"
@@ -43581,6 +44952,9 @@
   "/Lotus/Upgrades/Mods/FusionBundles/MPVDualPackFusionBundle": {
     "name": "Mpvdualpackfusionbundle"
   },
+  "/Lotus/Upgrades/Mods/FusionBundles/MPVLegendsSplitPackFusionBundle": {
+    "name": "Mpvlegendssplitpackfusionbundle"
+  },
   "/Lotus/Upgrades/Mods/FusionBundles/MPVSinglePackFusionBundle": {
     "name": "Mpvsinglepackfusionbundle"
   },
@@ -44033,7 +45407,14 @@
     "name": "Narin Baridegi Glyph - Dark"
   },
   "/Lotus/Upgrades/Skins/Duelist/DuelistAltHelmet": {
-    "name": "Narin Baridegi Helmet"
+    "name": "Narin Baridegi Helmet",
+    "components": [
+      "/Lotus/Types/Items/MiscItems/AlloyPlate",
+      "/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint",
+      "/Lotus/Types/Items/MiscItems/Neurode",
+      "/Lotus/Types/Items/MiscItems/OxiumAlloy",
+      "/Lotus/Types/Items/MiscItems/Tellurium"
+    ]
   },
   "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageNarinBright": {
     "name": "Narin Glyph - Bright"
@@ -44055,6 +45436,9 @@
   },
   "/Lotus/Upgrades/Skins/Duelist/DuelistSkin": {
     "name": "Narin Skin"
+  },
+  "/Lotus/Upgrades/Skins/Deluxe/KoumeiDeluxeNaginata": {
+    "name": "Narissen Polearm Skin"
   },
   "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerNarmer": {
     "name": "Narmer"
@@ -44698,6 +46082,22 @@
   "/Lotus/Types/Game/Projections/T3VoidProjectionStyanaxPrimeBPlatinum": {
     "name": "Neo A16 Radiant"
   },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeCSilver": {
+    "name": "Neo A17 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeCGold": {
+    "name": "Neo A17 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeCBronze": {
+    "name": "Neo A17 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeCPlatinum": {
+    "name": "Neo A17 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T3VoidProjectionChromaPrimeCSilver": {
     "name": "Neo A2 Exceptional",
     "vaulted": true
@@ -44712,6 +46112,22 @@
   },
   "/Lotus/Types/Game/Projections/T3VoidProjectionChromaPrimeCPlatinum": {
     "name": "Neo A2 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionAshPrimeASilver": {
+    "name": "Neo A26 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionAshPrimeAGold": {
+    "name": "Neo A26 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionAshPrimeABronze": {
+    "name": "Neo A26 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionAshPrimeAPlatinum": {
+    "name": "Neo A26 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T3VoidProjectionAtlasPrimeCSilver": {
@@ -45010,6 +46426,22 @@
   "/Lotus/Types/Game/Projections/T3VoidProjectionCitrinePrimeDPlatinum": {
     "name": "Neo C11 Radiant"
   },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeASilver": {
+    "name": "Neo C12 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeAGold": {
+    "name": "Neo C12 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeABronze": {
+    "name": "Neo C12 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeAPlatinum": {
+    "name": "Neo C12 Radiant",
+    "vaulted": true
+  },
   "/Lotus/Types/Game/Projections/T3VoidProjectionGarudaPrimeBSilver": {
     "name": "Neo C2 Exceptional",
     "vaulted": true
@@ -45164,6 +46596,22 @@
   },
   "/Lotus/Types/Game/Projections/T3VoidProjectionYareliPrimeBPlatinum": {
     "name": "Neo D10 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionDakraPrimeASilver": {
+    "name": "Neo D11 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionDakraPrimeAGold": {
+    "name": "Neo D11 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionDakraPrimeABronze": {
+    "name": "Neo D11 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionDakraPrimeAPlatinum": {
+    "name": "Neo D11 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T3VoidProjectionNezhaPrimeASilver": {
@@ -45912,6 +47360,22 @@
   },
   "/Lotus/Types/Game/Projections/T3VoidProjectionXakuPrimeAPlatinum": {
     "name": "Neo L4 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionLokiPrimeASilver": {
+    "name": "Neo L9 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionLokiPrimeAGold": {
+    "name": "Neo L9 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionLokiPrimeABronze": {
+    "name": "Neo L9 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionLokiPrimeAPlatinum": {
+    "name": "Neo L9 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T3VoidProjectionMiragePrimeASilver": {
@@ -46744,6 +48208,54 @@
   },
   "/Lotus/Types/Game/Projections/T3VoidProjectionMesaLimboVaultBPlatinum": {
     "name": "Neo R5 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeBSilver": {
+    "name": "Neo R6 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeBGold": {
+    "name": "Neo R6 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeBBronze": {
+    "name": "Neo R6 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeBPlatinum": {
+    "name": "Neo R6 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionRedeemerPrimeASilver": {
+    "name": "Neo R7 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionRedeemerPrimeAGold": {
+    "name": "Neo R7 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionRedeemerPrimeABronze": {
+    "name": "Neo R7 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionRedeemerPrimeAPlatinum": {
+    "name": "Neo R7 Radiant",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionRhinoPrimeASilver": {
+    "name": "Neo R8 Exceptional",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionRhinoPrimeAGold": {
+    "name": "Neo R8 Flawless",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionRhinoPrimeABronze": {
+    "name": "Neo R8 Intact",
+    "vaulted": true
+  },
+  "/Lotus/Types/Game/Projections/T3VoidProjectionRhinoPrimeAPlatinum": {
+    "name": "Neo R8 Radiant",
     "vaulted": true
   },
   "/Lotus/Types/Game/Projections/T3VoidProjection": {
@@ -47811,6 +49323,9 @@
   "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetComponent": {
     "name": "Neuroptics"
   },
+  "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent": {
+    "name": "Neuroptics"
+  },
   "/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeHelmetComponent": {
     "name": "Neuroptics"
   },
@@ -47926,6 +49441,9 @@
     "name": "Neuroptics"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetComponent": {
+    "name": "Neuroptics"
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent": {
     "name": "Neuroptics"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetComponent": {
@@ -48152,6 +49670,9 @@
   },
   "/Lotus/Upgrades/Skins/Effects/BaruukDeluxeIIEphemera": {
     "name": "Neviti Ephemera"
+  },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkCasino": {
+    "name": "New Caradosi Scene"
   },
   "/Lotus/Types/Items/Emotes/Syndicate/NLCombatEmote": {
     "name": "New Loka Combat Emote"
@@ -48719,6 +50240,9 @@
   "/Lotus/Upgrades/Skins/SteamWorkshop/Melee/Claws/SWNinurtaClawsSkin": {
     "name": "Ninurta Claw Skin"
   },
+  "/Lotus/Upgrades/Skins/Scarves/SWShinwaSyandana": {
+    "name": "Niou Syandana"
+  },
   "/Lotus/Upgrades/Mods/Sets/Nira/NiraExilusMod": {
     "name": "Nira's Anguish"
   },
@@ -48837,6 +50361,9 @@
   "/Lotus/Types/Items/ShipDecos/AladVBobbleHead": {
     "name": "Noggle Statue - Alad V"
   },
+  "/Lotus/Types/Items/ShipDecos/TauAlbrechtBobbleHead": {
+    "name": "Noggle Statue - Albrecht Entrati"
+  },
   "/Lotus/Types/Items/ShipDecos/AmbulasBobbleHead": {
     "name": "Noggle Statue - Ambulas"
   },
@@ -48915,6 +50442,9 @@
   "/Lotus/Types/Items/ShipDecos/GrineerExcavationBossBobbleHead": {
     "name": "Noggle Statue - Boril"
   },
+  "/Lotus/Types/Items/ShipDecos/BryskoBobbleHead": {
+    "name": "Noggle Statue - Brysko"
+  },
   "/Lotus/Types/Items/ShipDecos/CalibanBobbleHead": {
     "name": "Noggle Statue - Caliban"
   },
@@ -48926,6 +50456,9 @@
   },
   "/Lotus/Types/Items/ShipDecos/ChromaPrimeBobbleHead": {
     "name": "Noggle Statue - Chroma Prime"
+  },
+  "/Lotus/Types/Items/ShipDecos/CitrinePrimeBobbleHead": {
+    "name": "Noggle Statue - Citrine Prime"
   },
   "/Lotus/Types/Items/ShipDecos/ClemBobbleHead": {
     "name": "Noggle Statue - Clem"
@@ -49095,6 +50628,9 @@
   "/Lotus/Types/Items/ShipDecos/GrendelPrimeBobbleHead": {
     "name": "Noggle Statue - Grendel Prime"
   },
+  "/Lotus/Types/Items/ShipDecos/GyrePrimeBobbleHead": {
+    "name": "Noggle Statue - Gyre Prime"
+  },
   "/Lotus/Types/Items/ShipDecos/OstHaiLukBobbleHead": {
     "name": "Noggle Statue - Hai Luk"
   },
@@ -49172,6 +50708,9 @@
   },
   "/Lotus/Types/Items/ShipDecos/KullervoBobbleHead": {
     "name": "Noggle Statue - Kullervo"
+  },
+  "/Lotus/Types/Items/ShipDecos/KullervoPrimeBobbleHead": {
+    "name": "Noggle Statue - Kullervo Prime"
   },
   "/Lotus/Types/Items/ShipDecos/GrineerMarineBobbleHead": {
     "name": "Noggle Statue - Lancer"
@@ -49356,6 +50895,9 @@
   "/Lotus/Types/Items/ShipDecos/StalkerBobbleHead": {
     "name": "Noggle Statue - Stalker"
   },
+  "/Lotus/Types/Items/ShipDecos/StyanaxPrimeBobbleHead": {
+    "name": "Noggle Statue - Styanax Prime"
+  },
   "/Lotus/Types/Items/ShipDecos/MirageTennobaumBobbleHead": {
     "name": "Noggle Statue - Tennobaum Mirage"
   },
@@ -49424,6 +50966,9 @@
   },
   "/Lotus/Types/Items/ShipDecos/VorBobbleHead": {
     "name": "Noggle Statue - Vor"
+  },
+  "/Lotus/Types/Items/ShipDecos/VorunaPrimeBobbleHead": {
+    "name": "Noggle Statue - Voruna Prime"
   },
   "/Lotus/Types/Items/ShipDecos/WispPrimeBobbleHead": {
     "name": "Noggle Statue - Wisp Prime"
@@ -49498,6 +51043,9 @@
       "/Lotus/Types/Items/MiscItems/Alertium",
       "/Lotus/Types/Items/MiscItems/Salvage"
     ]
+  },
+  "/Lotus/Upgrades/Skins/Nokko/SWNokkoMycosecHelmet": {
+    "name": "Nokko Mycosec Helmet"
   },
   "/Lotus/Upgrades/Skins/Nokko/NokkoNobleAnims": {
     "name": "Nokko Noble Animation Set"
@@ -50242,6 +51790,9 @@
   "/Lotus/Types/Items/VideoWallSoundscapes/ZarimanApartment/VideoWallSoundscapeD": {
     "name": "Oasis"
   },
+  "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothPeritaHMFlora": {
+    "name": "Oasis Of Hope Scene"
+  },
   "/Lotus/Powersuits/Paladin/Paladin": {
     "name": "Oberon",
     "components": [
@@ -50792,6 +52343,9 @@
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageOldDirtyDaz": {
     "name": "Olddirtydaz Glyph"
   },
+  "TauNode151": {
+    "name": "Olivine"
+  },
   "/Lotus/Types/Items/ShipDecos/Plushies/PlushyOllie": {
     "name": "Ollie Floof"
   },
@@ -50919,6 +52473,9 @@
   "/Lotus/Types/Keys/InfestedIntroQuest/InfestedIntroQuestKeyChain": {
     "name": "Once Awake"
   },
+  "/Lotus/Types/TauFornax/Quest/OneMillionChipsItem": {
+    "name": "One Million Chips Stake"
+  },
   "/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerNokkoB": {
     "name": "Onemind"
   },
@@ -50959,6 +52516,9 @@
   "/Lotus/Upgrades/Mods/Railjack/Gunnery/VidarOffensiveMatrix": {
     "name": "Onslaught Matrix"
   },
+  "TauNode152": {
+    "name": "Ooid"
+  },
   "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipTwo": {
     "name": "Ooltha"
   },
@@ -50983,6 +52543,12 @@
   },
   "/Lotus/Upgrades/Skins/MeleeDangles/SugatraNintendo": {
     "name": "Opal Marteddu Sugatra"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrnOpen": {
+    "name": "Open Flora Planter Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomBookF": {
+    "name": "Opened Ancient Tome"
   },
   "/Lotus/Upgrades/Focus/Tactic/Active/SlamComboFocusUpgrade": {
     "name": "Opening Slam"
@@ -51463,6 +53029,9 @@
   "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/CameraDroneAvatarOrokinLeader": {
     "name": "Orokin Spectator"
   },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxNapkin": {
+    "name": "Orokin Table Linen"
+  },
   "/Lotus/Types/Items/ShipDecos/TeaSet": {
     "name": "Orokin Tea Set"
   },
@@ -51746,6 +53315,9 @@
   },
   "/Lotus/Upgrades/Mods/Warframe/DualStat/CorruptedRangePowerWarframe": {
     "name": "Overextended"
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod": {
+    "name": "Overkill"
   },
   "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanMaxOrdnanceMunitions": {
     "name": "Overloader"
@@ -52439,6 +54011,9 @@
   "/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceObjLiminalBossArena": {
     "name": "Perita Manifestation Scene"
   },
+  "/Lotus/Types/Items/Titles/GlaiveBugsTitle": {
+    "name": "Perita's Entomologist Honoria"
+  },
   "/Lotus/Upgrades/Skins/Cowgirl/MesaDeluxeDualPistolSkin": {
     "name": "Perla Dual Pistol Skin"
   },
@@ -52974,6 +54549,9 @@
   "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerSentientWomb": {
     "name": "Plantux Color Palette"
   },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkDocks": {
+    "name": "Plantux Scene"
+  },
   "/Lotus/Weapons/Tenno/Melee/Swords/PlasmaSword/PlasmaLongSword": {
     "name": "Plasma Sword",
     "components": [
@@ -52992,6 +54570,9 @@
   },
   "/Lotus/Types/Items/ShipDecos/ResourceDecoItemPlastids": {
     "name": "Plastids Decoration"
+  },
+  "/Lotus/Types/Items/Emotes/PlatFlipEmote": {
+    "name": "Plat Flip Emote"
   },
   "/Lotus/Types/Items/ShipDecos/MasteryTrophies/Rank35Trophy": {
     "name": "Platinum Legendary Mastery Slate"
@@ -53036,6 +54617,9 @@
   },
   "/Lotus/Types/Restoratives/Conservation/RarityBoosts/SnowRodentRarityBoost": {
     "name": "Pobbers Pheromone Synthesizer"
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointVoidStatusShotgunMod": {
+    "name": "Point Attraction"
   },
   "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponDamageAmountModBeginner": {
     "name": "Point Blank"
@@ -53180,6 +54764,9 @@
   },
   "/Lotus/Upgrades/Skins/Armor/CrpCircleArmour/CrpCircA": {
     "name": "Porta Shoulder Plate"
+  },
+  "/Lotus/Types/Items/ShipDecos/Tau/LisetPropTauPortauTable": {
+    "name": "Portau Table Decoration"
   },
   "/Lotus/Upgrades/Skins/Scarves/TnConcreteSyandana": {
     "name": "Portcull Syandana"
@@ -53413,6 +55000,9 @@
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusAndAmmoEfficiencyOnWeakpointHit": {
     "name": "Primary Crux"
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit": {
+    "name": "Primary Darkshot"
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee": {
     "name": "Primary Deadhead"
@@ -54711,6 +56301,18 @@
       "/Lotus/Types/Items/MiscItems/Salvage"
     ]
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenBloom": {
+    "name": "Queen Of Blooms Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenCore": {
+    "name": "Queen Of Cores Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenMoon": {
+    "name": "Queen Of Moons Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenSun": {
+    "name": "Queen Of Suns Decoration"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageQueenMisrule": {
     "name": "Queenmisrule Glyph"
   },
@@ -54793,8 +56395,23 @@
   "/Lotus/Upgrades/Skins/Frumentarius/WF1999FrumentariusAuxHat": {
     "name": "Quincy's Beret"
   },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyCentralMallSubway": {
+    "name": "Quincy's Central Subway Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyHistoricFallQuarter": {
+    "name": "Quincy's Fall Date"
+  },
   "/Lotus/Upgrades/Skins/Operator/Hair/Hair1999Quincy": {
     "name": "Quincy's Hairstyle"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyRoundtable": {
+    "name": "Quincy's Roundtable Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyHistoricSpringQuarter": {
+    "name": "Quincy's Spring Date"
+  },
+  "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincySummerTerrace": {
+    "name": "Quincy's Summer Terrace Date"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageCreatorQuiteShallow": {
     "name": "Quiteshallow Glyph"
@@ -54820,6 +56437,9 @@
       "/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishScalesItem",
       "/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem"
     ]
+  },
+  "TauNode120": {
+    "name": "Racket"
   },
   "/Lotus/Upgrades/Skins/Scarves/NovaIIDeluxeSyandana": {
     "name": "Radia Syandana"
@@ -54963,11 +56583,28 @@
   "/Lotus/Types/Items/Titles/RailmakerTitle": {
     "name": "Railmaker Honoria"
   },
+  "/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer": {
+    "name": "Rain & Shine",
+    "components": [
+      "/Lotus/Types/Recipes/Weapons/SentEntBryskoFistBlueprint",
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet",
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet"
+    ]
+  },
   "/Lotus/Upgrades/Focus/Attack/Ultimate/AttackUltimateCooldownUpgrade": {
     "name": "Rain Of Arrows"
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageRainbowWaffles": {
     "name": "Rainbowwaffles Glyph"
+  },
+  "/Lotus/Upgrades/Skins/Armor/SentBryskoShoulderCape/SentBryskoShoulderCapeAArmor": {
+    "name": "Rainwalker Shoulderpads"
+  },
+  "/Lotus/Upgrades/Skins/Scarves/SentBryskoShoulderCape": {
+    "name": "Rainwalker Syandana"
+  },
+  "/Lotus/Powersuits/Dagath/DagathHorseAugmentCard": {
+    "name": "Rakhali's Charge"
   },
   "/Lotus/Types/Game/KubrowPet/GuardKubrowPetPowerSuit": {
     "name": "Raksa Kubrow"
@@ -55015,9 +56652,6 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageRandomSurge": {
     "name": "Random Surge Glyph"
-  },
-  "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod": {
-    "name": "Range Advantage"
   },
   "/Lotus/Types/Enemies/SpaceBattles/Corpus/CrewMan/JetpackMarineAvatar": {
     "name": "Ranger"
@@ -55163,6 +56797,17 @@
       "/Lotus/Types/Gameplay/Duviri/Resource/DuviriDragonDropItem",
       "/Lotus/Types/Recipes/Weapons/WeaponParts/PaxDuviricusShotgunReceiver",
       "/Lotus/Types/Recipes/Weapons/WeaponParts/PaxDuviricusShotgunStock"
+    ]
+  },
+  "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta": {
+    "name": "Rauta Prime",
+    "isPrime": true,
+    "components": [
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeBarrel",
+      "/Lotus/Types/Recipes/Weapons/RautaPrimeBlueprint",
+      "/Lotus/Types/Items/MiscItems/OrokinCell",
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeReceiver",
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeStock"
     ]
   },
   "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponCritDamageModBeginner": {
@@ -55534,10 +57179,16 @@
   "/Lotus/Types/Recipes/Weapons/WeaponParts/PyranaPrimeReceiver": {
     "name": "Receiver"
   },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeReceiver": {
+    "name": "Receiver"
+  },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/RubicoPrimeReceiver": {
     "name": "Receiver"
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeReceiver": {
+    "name": "Receiver"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver": {
     "name": "Receiver"
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/SheduHeavyWeaponReceiver": {
@@ -55758,6 +57409,9 @@
   "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarShieldMaxModIntermediate": {
     "name": "Redirection"
   },
+  "/Lotus/Powersuits/Runner/RunnerRedlineAugmentCard": {
+    "name": "Redline Barrage"
+  },
   "/Lotus/Types/Items/Emotes/GaussGonnaGetchaEmote": {
     "name": "Redliner Emote"
   },
@@ -55815,6 +57469,9 @@
   },
   "/Lotus/Types/Sentinels/SentinelPrecepts/Regen": {
     "name": "Regen"
+  },
+  "/Lotus/Upgrades/Mods/Warframe/AvatarHealthRegenMaxMod": {
+    "name": "Regenerating Vitality"
   },
   "/Lotus/Powersuits/Saryn/ShedAugmentCard": {
     "name": "Regenerative Molt"
@@ -56648,6 +58305,9 @@
   "/Lotus/Types/Recipes/Weapons/WeaponParts/FuraxWraithRightGauntlet": {
     "name": "Right Gauntlet"
   },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet": {
+    "name": "Right Gauntlet"
+  },
   "/Lotus/Types/Items/Emotes/RightHeartEmote": {
     "name": "Right Hand Of Eros"
   },
@@ -57324,6 +58984,9 @@
   "/Lotus/Types/Items/ShipDecos/LoidPortrait": {
     "name": "Sanctum Loid Display"
   },
+  "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileQuestAlbrechtsHideaway": {
+    "name": "Sanctum Novum Scene"
+  },
   "/Lotus/Types/Game/CatbrowPet/Colors/CatbrowPetColorSecondaryEntrati": {
     "name": "Sanctum Red"
   },
@@ -57467,6 +59130,9 @@
   },
   "/Lotus/Upgrades/Skins/Scarves/SWSarvaHarnessScarf": {
     "name": "Sarva Harness Syandana"
+  },
+  "/Lotus/Types/Items/ShipDecos/MasteryTrophies/Rank37Trophy": {
+    "name": "Sarvandium Legendary Mastery Slate"
   },
   "/Lotus/Powersuits/Saryn/Saryn": {
     "name": "Saryn",
@@ -57765,6 +59431,9 @@
   "/Lotus/Types/Sentinels/SentinelPrecepts/LocateResources": {
     "name": "Scan Matter"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperClue5Poster": {
+    "name": "Scandal At The Lastbloom Newspaper Display"
+  },
   "/Lotus/Upgrades/Skins/Scarves/SWScapulisScarf": {
     "name": "Scapulis Syandana"
   },
@@ -57983,6 +59652,16 @@
   "/Lotus/Upgrades/Skins/Operator/Accessories/SWScleraOculusEyeAcc": {
     "name": "Sclera Oculus"
   },
+  "/Lotus/Types/StoreItems/SuitCustomizations/OperatorScleraTinter": {
+    "name": "Sclera Tint Eyedrops",
+    "components": [
+      "/Lotus/Types/Recipes/ScleraTinterBlueprint",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+      "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer"
+    ]
+  },
   "/Lotus/Weapons/Infested/Melee/Whip/InfestedWhip/InfestedWhipWeapon": {
     "name": "Scoliac",
     "components": [
@@ -58154,6 +59833,9 @@
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryColdOnPuncture": {
     "name": "Secondary Cryogenic"
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage": {
+    "name": "Secondary Dauntless"
+  },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnNoMelee": {
     "name": "Secondary Deadhead"
   },
@@ -58186,6 +59868,9 @@
   },
   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy": {
     "name": "Secondary Surge"
+  },
+  "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills": {
+    "name": "Secondary Targe"
   },
   "/Lotus/Upgrades/Mods/PvPMods/Pistol/HealthRegenonKillPistolMod": {
     "name": "Secondary Wind"
@@ -58341,6 +60026,27 @@
   "/Lotus/Types/StoreItems/AvatarImages/Seasonal/Halloween2019GhoulGrave": {
     "name": "Send More Dax Glyph"
   },
+  "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingWeaponTauDamageMod": {
+    "name": "Sensate Barrel"
+  },
+  "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod": {
+    "name": "Sensate Claws"
+  },
+  "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingWeaponTauDamageMod": {
+    "name": "Sensate Edge"
+  },
+  "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod": {
+    "name": "Sensate Rounds"
+  },
+  "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod": {
+    "name": "Sensate Shell"
+  },
+  "/Lotus/Upgrades/Mods/Pistol/WeaponTauDamageMod": {
+    "name": "Sensate Shot"
+  },
+  "/Lotus/Upgrades/Mods/Melee/WeaponTauDamageMod": {
+    "name": "Sensate Strike"
+  },
   "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/CameraDroneAvatar": {
     "name": "Sensor Regulator"
   },
@@ -58388,6 +60094,12 @@
   },
   "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveOcucorAugmentMod": {
     "name": "Sentient Surge"
+  },
+  "/Lotus/Upgrades/Mods/Aura/PlayerOvershieldMaxAuraMod": {
+    "name": "Sentient Training"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer": {
+    "name": "Sentient Vitalizer"
   },
   "/Lotus/Types/Items/Titles/RoatheTitles/TitleCitrine": {
     "name": "Sentinel Of Passion Honoria"
@@ -59098,6 +60810,9 @@
   "/Lotus/Upgrades/Mods/Shotgun/WeaponFireRateMod": {
     "name": "Shotgun Barrage"
   },
+  "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff": {
+    "name": "Shotgun Chipflip"
+  },
   "/Lotus/Upgrades/Mods/Shotgun/ShotgunStatusDamageDuoMod": {
     "name": "Shotgun Elementalist"
   },
@@ -59312,6 +61027,15 @@
   "/Lotus/Upgrades/Skins/Armor/RailjackArmor/RailjackAArmor": {
     "name": "Sigma Series Shoulder Plate"
   },
+  "/Lotus/Upgrades/Skins/Armor/RailjackArmor/Tennobaum2026RailjackCArmor": {
+    "name": "Sigma Series Solstice Chest Plate"
+  },
+  "/Lotus/Upgrades/Skins/Armor/RailjackArmor/Tennobaum2026RailjackLArmor": {
+    "name": "Sigma Series Solstice Leg Plate"
+  },
+  "/Lotus/Upgrades/Skins/Armor/RailjackArmor/Tennobaum2026RailjackAArmor": {
+    "name": "Sigma Series Solstice Shoulder Plate"
+  },
   "/Lotus/Upgrades/Skins/MeleeDangles/TnRailJackSugatra": {
     "name": "Sigma Series Sugatra"
   },
@@ -59356,6 +61080,9 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageSilentMashiko": {
     "name": "Silentmashiko Glyph"
+  },
+  "TauNode154": {
+    "name": "Silica"
   },
   "/Lotus/Upgrades/Skins/SteamWorkshop/Melee/Fists/SWSilicaiFistsSkin": {
     "name": "Silicai Fist Skin"
@@ -59478,6 +61205,9 @@
   },
   "/Lotus/Upgrades/Skins/Promo/ChangYou/CYSingleStaffSkin": {
     "name": "Single Staff Skin"
+  },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksC": {
+    "name": "Single Tome"
   },
   "/Lotus/Powersuits/Jade/SelfBulletAttractorPvPAugmentCard": {
     "name": "Singularity"
@@ -59608,6 +61338,16 @@
   },
   "/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipDOTD": {
     "name": "Skaut Day Of The Dead Skin"
+  },
+  "/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipPrimeSkin": {
+    "name": "Skaut Prime Skin",
+    "components": [
+      "/Lotus/Types/Recipes/LandingCraftRecipes/GrineerShip/SkautPrimeBlueprint",
+      "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika"
+    ]
   },
   "/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipDefault": {
     "name": "Skaut Skin"
@@ -59744,6 +61484,21 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageSlycker": {
     "name": "Slycker Glyph"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/SentientCageSmall": {
+    "name": "Small Fornax Strongbox Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileB": {
+    "name": "Small Pile Of Bits Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileB": {
+    "name": "Small Pile Of Chips Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileB": {
+    "name": "Small Pile Of Stolen Bits Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileB": {
+    "name": "Small Pile Of Stolen Chips Decoration"
   },
   "/Lotus/Types/Challenges/Seasons/Daily/SeasonDailyKillEnemiesWithSecondary": {
     "name": "Smaller Is Bigger"
@@ -60703,6 +62458,9 @@
   "/Lotus/Upgrades/Mods/PvPMods/Pistol/FasterMovementWhileAimingPistolMod": {
     "name": "Spry Sights"
   },
+  "TauNode122": {
+    "name": "Spy"
+  },
   "/Lotus/Types/Restoratives/SyndicateTeamAmmoTotem": {
     "name": "Squad Ammo Restore (Large)",
     "components": [
@@ -60831,6 +62589,18 @@
   "/Lotus/Types/Restoratives/Consumable/StableCorruptor": {
     "name": "Stable Corruptor"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileD": {
+    "name": "Stack Of Bits Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileD": {
+    "name": "Stack Of Chips Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileD": {
+    "name": "Stack Of Stolen Bits Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileD": {
+    "name": "Stack Of Stolen Chips Decoration"
+  },
   "/Lotus/Upgrades/Skins/HolsterCustomizations/StaffLowerBack": {
     "name": "Staff Lower Back Holster"
   },
@@ -60956,6 +62726,9 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageArthurValentine": {
     "name": "Star Days Arthur Glyph"
   },
+  "/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027BlackRainPictureFrame": {
+    "name": "Star Days Black Rain Frame Display"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysCervulitePat": {
     "name": "Star Days Cervulite Pat Glyph"
   },
@@ -60967,6 +62740,9 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageEleanorValentine": {
     "name": "Star Days Eleanor Glyph"
+  },
+  "/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027EyePictureFrame": {
+    "name": "Star Days Eye Frame Display"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageValentine2021Gauss": {
     "name": "Star Days Gauss Glyph"
@@ -60983,8 +62759,14 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageValentine2021Helminth": {
     "name": "Star Days Helminth Glyph"
   },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysJeldrinGlyph": {
+    "name": "Star Days Jeldrin Glyph"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageValentine2023Kavat": {
     "name": "Star Days Kavat Glyph"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysLaryndeGlyph": {
+    "name": "Star Days Larynde Glyph"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageValentine2021Lavos": {
     "name": "Star Days Lavos Glyph"
@@ -61013,6 +62795,9 @@
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysRoatheGlyph": {
     "name": "Star Days Roathe Glyph"
   },
+  "/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027CirclePictureFrame": {
+    "name": "Star Days Sentient Circle Frame Display"
+  },
   "/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2026SquarePictureFrame": {
     "name": "Star Days Square Frame Display"
   },
@@ -61021,6 +62806,9 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageValentine2022Yareli": {
     "name": "Star Days Yareli Glyph"
+  },
+  "/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysZoffGlyph": {
+    "name": "Star Days Zoff Glyph"
   },
   "/Lotus/Upgrades/Mods/PvPMods/Stances/PvPTonfaStanceOne": {
     "name": "Star Divide"
@@ -61391,7 +63179,13 @@
   "/Lotus/Types/Recipes/Weapons/WeaponParts/PrimeTigrisStock": {
     "name": "Stock"
   },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeStock": {
+    "name": "Stock"
+  },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/RubicoPrimeStock": {
+    "name": "Stock"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock": {
     "name": "Stock"
   },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronVandalStock": {
@@ -61462,6 +63256,12 @@
   },
   "/Lotus/Types/Keys/SpyQuestKeyChain/SpyQuestKeyChain": {
     "name": "Stolen Dreams"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolen": {
+    "name": "Stolen Lastbloom Bit Decoration"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolen": {
+    "name": "Stolen Lastbloom Chip Decoration"
   },
   "/Lotus/Upgrades/Focus/Ward/Residual/ArmourBuffFocusUpgrade": {
     "name": "Stone Skin"
@@ -61996,6 +63796,51 @@
   "/Lotus/Upgrades/Skins/Sentinels/Wings/OrokinWingsRight": {
     "name": "Summus Prime Sentinel Wings"
   },
+  "/Lotus/Upgrades/Skins/Horse/SumpOrokinHorseBodySkin": {
+    "name": "Sump Kaithe Skin"
+  },
+  "/Lotus/Types/Items/ShipDecos/SumpScrawlPosterA": {
+    "name": "Sump Kigah Stencil"
+  },
+  "/Lotus/Upgrades/Skins/Armor/SumpDaxBruteArmour/SumpDaxBruteArmourA": {
+    "name": "Sump Pauldrons"
+  },
+  "/Lotus/Types/Items/ShipDecos/SumpScrawlPosterC": {
+    "name": "Sump Raid Stencil"
+  },
+  "/Lotus/Upgrades/Skins/Armor/SumpDaxSet/SumpDaxShawlArmourC": {
+    "name": "Sump Shawl Syandana",
+    "components": [
+      "/Lotus/Types/Recipes/ArmourAttachments/SumpShawlBlueprint",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips",
+      "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore"
+    ]
+  },
+  "/Lotus/Upgrades/Skins/Crowns/SumpDaxCrown": {
+    "name": "Sump Signa",
+    "components": [
+      "/Lotus/Types/Recipes/Signas/SumpDaxSignaBlueprint",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips",
+      "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore"
+    ]
+  },
+  "/Lotus/Types/Items/ShipDecos/SumpScrawlPosterB": {
+    "name": "Sump War Scrawl Stencil"
+  },
+  "/Lotus/Upgrades/Skins/Scarves/SumpDaxDoubleWarbanner": {
+    "name": "Sump Warbanner Syandana",
+    "components": [
+      "/Lotus/Types/Recipes/Syandanas/SumpDoubleWarbannerSyandanaBlueprint",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+      "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+      "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer"
+    ]
+  },
   "/Lotus/Types/Friendly/PlayerControllable/Weapons/DuviriDualSwordsWeapon": {
     "name": "Sun & Moon",
     "components": [
@@ -62203,6 +64048,9 @@
     "name": "Surprise Ivara Glyph"
   },
   "/Lotus/Types/Challenges/Seasons/WeeklyHard/SeasonWeeklyHardFriendsSurvival": {
+    "name": "Survival"
+  },
+  "TauNode124": {
     "name": "Survival"
   },
   "/Lotus/Upgrades/Skins/Clan/SurvivalEventBadgeItem": {
@@ -62531,6 +64379,9 @@
   "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsComponent": {
     "name": "Systems"
   },
+  "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent": {
+    "name": "Systems"
+  },
   "/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeSystemsComponent": {
     "name": "Systems"
   },
@@ -62646,6 +64497,9 @@
     "name": "Systems"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsComponent": {
+    "name": "Systems"
+  },
+  "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent": {
     "name": "Systems"
   },
   "/Lotus/Types/Recipes/WarframeRecipes/LavosPrimeSystemsComponent": {
@@ -63116,6 +64970,9 @@
       "/Lotus/Types/Items/MiscItems/Salvage"
     ]
   },
+  "/Lotus/Types/Keys/TauFornaxQuest/TauFornaxQuestKeyChain": {
+    "name": "Tau"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/OldPeaceTeaserGlyph": {
     "name": "Tau Bloom Glyph"
   },
@@ -63140,6 +64997,12 @@
   "/Lotus/Upgrades/Skins/Dax/DaxKunaiSkin": {
     "name": "Tau Dax Thrown Weapon Skin"
   },
+  "/Lotus/Upgrades/Skins/Clan/TauEmblemItem": {
+    "name": "Tau Emblem"
+  },
+  "/Lotus/Types/Items/Titles/DetectiveModeCasinoTitle": {
+    "name": "Tau's Constable Honoria"
+  },
   "/Lotus/Types/Items/Titles/RoadToTauTitle": {
     "name": "Taubound Honoria"
   },
@@ -63163,6 +65026,9 @@
   },
   "/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalVioletMythic": {
     "name": "Tauforged Violet Archon Shard"
+  },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagBase": {
+    "name": "Taufornaxdogtagbase"
   },
   "/Lotus/Upgrades/Skins/Clan/Halloween2023RamBadgeItem": {
     "name": "Taunting Tamm Emblem"
@@ -64583,8 +66449,29 @@
   "/Lotus/Types/Items/Titles/GolemTrialsTitle": {
     "name": "The Final Verdict Honoria"
   },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperClue7Poster": {
+    "name": "The First Block Newspaper Display"
+  },
   "/Lotus/Types/Items/ShipDecos/Community10YearRoyalPratDisplay": {
     "name": "The First Five Community Display"
+  },
+  "/Lotus/Types/Items/ShipDecos/Tau/CommunityFornaxDrownersPoster": {
+    "name": "The Fornax Drowners Community Display"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandCasinoA": {
+    "name": "The Fornax Informer Lastbloom Newsstand"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandDocksA": {
+    "name": "The Fornax Informer Manifold Newsstand"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperSingleA": {
+    "name": "The Fornax Informer Newspaper"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperStackA": {
+    "name": "The Fornax Informer Newspaper Stack"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandJunkyardA": {
+    "name": "The Fornax Informer Rustgarden Newsstand"
   },
   "/Lotus/Types/Items/ShipDecos/Venus/SolarisPosterG": {
     "name": "The Future In Your Hands Poster"
@@ -64612,6 +66499,9 @@
   },
   "SolNode257": {
     "name": "The Guilty"
+  },
+  "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperClue2Poster": {
+    "name": "The Haulers' Debt Newspaper Display"
   },
   "/Lotus/Types/Items/Titles/EvilBaroTitle": {
     "name": "The Haunted Honoria"
@@ -64660,6 +66550,9 @@
       "/Lotus/Types/Items/MiscItems/NeuralSensor",
       "/Lotus/Types/Items/MiscItems/OrokinCell"
     ]
+  },
+  "/Lotus/Types/Items/Titles/BryskoTitle": {
+    "name": "The Last 'Frame Of Fornax Honoria"
   },
   "/Lotus/Types/Items/ShipDecos/Community10YearDasterDisplay": {
     "name": "The Last Five Community Display"
@@ -64802,6 +66695,9 @@
   "/Lotus/Types/Enemies/Corpus/Spaceman/Vip/SniperBossAvatar": {
     "name": "The Sergeant"
   },
+  "/Lotus/Types/Items/Titles/KullervoPrimeTitle": {
+    "name": "The Seven Crimes Of Honoria"
+  },
   "/Lotus/Types/Items/SongItems/DuviriKullervoLoginSongItem": {
     "name": "The Seven Crimes Of Kullervo Login Music"
   },
@@ -64843,7 +66739,7 @@
     "name": "The Steel Path - Earth"
   },
   "/Lotus/Types/Items/ShipDecos/PlanetTrophies/PlanetTrophyErisBronze": {
-    "name": "The Steel Path - Eris"
+    "name": "The Steel Path - Eris Mortem"
   },
   "/Lotus/Types/Items/ShipDecos/PlanetTrophies/PlanetTrophyEuropaBronze": {
     "name": "The Steel Path - Europa"
@@ -64915,7 +66811,7 @@
     "name": "The Steel Path: Earth"
   },
   "/Lotus/Types/Items/Emotes/HardmodeErisEmote": {
-    "name": "The Steel Path: Eris"
+    "name": "The Steel Path: Eris Mortem"
   },
   "/Lotus/Types/Items/Emotes/HardmodeEuropaEmote": {
     "name": "The Steel Path: Europa"
@@ -65113,6 +67009,9 @@
       "/Lotus/Types/Items/MiscItems/PolymerBundle"
     ]
   },
+  "/Lotus/Upgrades/Skins/Promo/Seasonal/Tennobaum2026ThornbakSkin": {
+    "name": "Thornbak Solstice Skin"
+  },
   "/Lotus/Types/NeutralCreatures/Conservation/SnowArmadillo/RareSnowArmadilloAvatar": {
     "name": "Thorny Bolarola"
   },
@@ -65149,6 +67048,9 @@
   "/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilD": {
     "name": "Threat Sigil"
   },
+  "/Lotus/Types/Items/ShipDecos/Tau/LisetPropTauSlotMachine": {
+    "name": "Three-Eyed Jester Decoration"
+  },
   "/Lotus/Upgrades/Skins/TextureOverrides/ScalesUniform": {
     "name": "Threshcone Fresh"
   },
@@ -65170,6 +67072,9 @@
   },
   "/Lotus/Types/Sentinels/SentinelPrecepts/Thumper": {
     "name": "Thumper"
+  },
+  "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaBoss": {
+    "name": "Thumper Graveyard Scene"
   },
   "/Lotus/Types/Items/MushroomJournal/ElectricMushroomJournalItem": {
     "name": "Thunder-Button"
@@ -65625,6 +67530,12 @@
       "/Lotus/Types/Gameplay/Venus/Resources/CoolantItem",
       "/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishDissipatorCoilItem"
     ]
+  },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksA": {
+    "name": "Tome Stack (Horizontal)"
+  },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksB": {
+    "name": "Tome Stack (Vertical)"
   },
   "/Lotus/Upgrades/Skins/Crowns/VoltDeluxeRaijinCrown": {
     "name": "Tomoe Signa"
@@ -66801,6 +68712,9 @@
   "/Lotus/Types/StoreItems/SuitCustomizations/Nemesis/ColourPickerKuvaLichBase": {
     "name": "Undying"
   },
+  "/Lotus/Powersuits/Sandman/SandmanPassiveAugmentCard": {
+    "name": "Undying Rampage"
+  },
   "/Lotus/Upgrades/Mods/Warframe/AvatarBleedoutDelayMod": {
     "name": "Undying Will"
   },
@@ -66945,6 +68859,9 @@
   "/Lotus/Upgrades/Skins/Sigils/SyndicateSigilConclaveQ": {
     "name": "Unity Sigil"
   },
+  "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika": {
+    "name": "Universal Amniotika"
+  },
   "/Lotus/Types/Items/SyndicateDogTags/UniversalSyndicateDogTag": {
     "name": "Universal Medallion"
   },
@@ -67067,6 +68984,9 @@
   },
   "/Lotus/Upgrades/Skins/DemonFrame/DemonFrameHelmet": {
     "name": "Uriel Helmet"
+  },
+  "/Lotus/Types/Items/ShipDecos/GlaiveUrielMuralPoster": {
+    "name": "Uriel Mural"
   },
   "/Lotus/Upgrades/Skins/DemonFrame/DemonFrameNobleAnims": {
     "name": "Uriel Noble Animation Set"
@@ -68601,6 +70521,9 @@
   "/Lotus/Upgrades/Skins/Sentinels/Wings/GardenerWingsStaticRight": {
     "name": "Verd-Ie Sentinel Wings"
   },
+  "/Lotus/Upgrades/Skins/Effects/LushEphemera": {
+    "name": "Verdant Ephemera"
+  },
   "/Lotus/Weapons/Archon/Melee/Whip/ArchonWhipPlayerWep": {
     "name": "Verdilac",
     "components": [
@@ -68755,6 +70678,9 @@
   },
   "SolNode239": {
     "name": "Vesper Relay"
+  },
+  "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionF": {
+    "name": "Vespidae Lashalus"
   },
   "/Lotus/Types/Keys/TauPrologue/TauPrologueKeyChainB": {
     "name": "Vessel"
@@ -69333,6 +71259,9 @@
       "/Lotus/Types/Items/Fish/Deimos/HybridUncommonBFishItemLarge"
     ]
   },
+  "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxGoblet": {
+    "name": "Vitreous Drinking Goblet"
+  },
   "/Lotus/Types/Game/CatbrowPet/Colors/CatbrowPetColorAccentsEntrati": {
     "name": "Vitreum Brown"
   },
@@ -69347,6 +71276,16 @@
       "/Lotus/Types/Items/MiscItems/OxiumAlloy",
       "/Lotus/Types/Items/Gems/Deimos/DeimosUncommonGemACutItem",
       "/Lotus/Types/Items/Gems/Deimos/DeimosCommonOreBAlloyItem"
+    ]
+  },
+  "/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica": {
+    "name": "Vitrica Prime",
+    "isPrime": true,
+    "components": [
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade",
+      "/Lotus/Types/Recipes/Weapons/VitricaPrimeBlueprint",
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle",
+      "/Lotus/Types/Items/MiscItems/OrokinCell"
     ]
   },
   "/Lotus/Types/Items/ShipDecos/Props/LisetPropOrbStone": {
@@ -69412,6 +71351,9 @@
   },
   "/Lotus/Types/Game/KubrowPet/Colors/KubrowPetColorMidE": {
     "name": "Void Black"
+  },
+  "TauNode104": {
+    "name": "Void Cascade"
   },
   "/Lotus/Upgrades/Focus/Ward/Active/CloakReduceDamageFocusUpgrade": {
     "name": "Void Chrysalis"
@@ -69901,6 +71843,15 @@
   "/Lotus/Types/Items/MushroomJournal/TauMushroomJournalItem": {
     "name": "Vomval Trumpet"
   },
+  "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer": {
+    "name": "Vondar",
+    "components": [
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel",
+      "/Lotus/Types/Recipes/Weapons/SentBryskoShotgunBlueprint",
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver",
+      "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock"
+    ]
+  },
   "/Lotus/Types/StoreItems/AvatarImages/TenYearAnniversaryWeek1Glyph": {
     "name": "Vor Recall Glyph"
   },
@@ -69969,6 +71920,9 @@
   "/Lotus/Upgrades/Skins/Werewolf/VorunaDemionnaHelmet": {
     "name": "Voruna Demionna Helmet"
   },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/SWVorunaDemionnaLegAux": {
+    "name": "Voruna Demionna Leg Armor"
+  },
   "/Lotus/Upgrades/Skins/Werewolf/VorunaDemionnaSkin": {
     "name": "Voruna Demionna Skin"
   },
@@ -69993,8 +71947,14 @@
   "/Lotus/Upgrades/Skins/Werewolf/SWVorunaKuvaelDrahkaanisHelmet": {
     "name": "Voruna Kuvael Drahkaanis Helmet"
   },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/SWVorunaKuvaelLegAux": {
+    "name": "Voruna Kuvael Drahkaanis Leg Armor"
+  },
   "/Lotus/Upgrades/Skins/Werewolf/SWVorunaKuvaelDrahkaanislSkin": {
     "name": "Voruna Kuvael Drahkaanis Skin"
+  },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/WerewolfLegAux": {
+    "name": "Voruna Leg Armor"
   },
   "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/VorunaDeluxeArmArmor": {
     "name": "Voruna Medeina Armor"
@@ -70005,8 +71965,23 @@
   "/Lotus/Upgrades/Skins/Werewolf/VorunaDeluxeHelmet": {
     "name": "Voruna Medeina Helmet"
   },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/VorunaDeluxeLegAux": {
+    "name": "Voruna Medeina Leg Armor"
+  },
   "/Lotus/Upgrades/Skins/Werewolf/VorunaDeluxeSkin": {
     "name": "Voruna Medeina Skin"
+  },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/SWShinwaVorunaArmArmor": {
+    "name": "Voruna Niou Armor"
+  },
+  "/Lotus/Upgrades/Skins/Werewolf/SWShinwaVorunaHelmet": {
+    "name": "Voruna Niou Helmet"
+  },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/SWShinwasVorunaLegAux": {
+    "name": "Voruna Niou Leg Armor"
+  },
+  "/Lotus/Upgrades/Skins/Werewolf/SWShinwaVorunaSkin": {
+    "name": "Voruna Niou Skin"
   },
   "/Lotus/Upgrades/Skins/Werewolf/UnlockWerewolfNoble": {
     "name": "Voruna Noble Animation Set"
@@ -70040,6 +72015,9 @@
   "/Lotus/Upgrades/Skins/Werewolf/VorunaPrimeHelmet": {
     "name": "Voruna Prime Helmet"
   },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/VorunaPrimeLegAux": {
+    "name": "Voruna Prime Leg Armor"
+  },
   "/Lotus/Types/StoreItems/AvatarImages/Seasonal/AvatarImageHalloween2026VorunaGlyph": {
     "name": "Voruna Prime Massacre Glyph"
   },
@@ -70054,6 +72032,9 @@
   },
   "/Lotus/Upgrades/Skins/Werewolf/VorunaVoidShellHelmet": {
     "name": "Voruna Voidshell Helmet"
+  },
+  "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/VorunaVoidshellLegAux": {
+    "name": "Voruna Voidshell Leg Armor"
   },
   "/Lotus/Upgrades/Skins/Werewolf/VorunaVoidShellSkin": {
     "name": "Voruna Voidshell Skin"
@@ -70252,6 +72233,9 @@
   "/Lotus/Powersuits/Excalibur/ExcaliburUmbraPassiveAugmentCard": {
     "name": "Warrior's Rest"
   },
+  "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaCannon": {
+    "name": "Wartorn Perita Scene"
+  },
   "/Lotus/Types/Items/Titles/TheCameraAdds100Title": {
     "name": "Was Never Here Honoria"
   },
@@ -70308,6 +72292,9 @@
   },
   "/Lotus/Types/StoreItems/AvatarImages/Seasonal/Halloween2019Werefested": {
     "name": "Werefested Glyph"
+  },
+  "/Lotus/Types/Items/SongItems/NightwaveFablesSongItem": {
+    "name": "What Fables Are Made Of"
   },
   "/Lotus/Types/Items/SongItems/WhatIsMyFateSongItem": {
     "name": "What Is My Fate"
@@ -70734,6 +72721,9 @@
   "/Lotus/Types/Items/Eidolon/AnimalTagMergooUncommon": {
     "name": "Woodland Mergoo Tag"
   },
+  "/Lotus/Upgrades/Skins/Effects/CGlaiveDaxDroneEphemera": {
+    "name": "World Seeder Ephemera"
+  },
   "/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceIntTerraformerEgg": {
     "name": "World-Seeder Scene"
   },
@@ -71123,6 +73113,9 @@
   },
   "/Lotus/Types/Items/ShipDecos/Tau/LisetPropMetalLotus2mPatch": {
     "name": "Xenoflora Patch (2m)"
+  },
+  "/Lotus/Types/Items/ShipDecos/Tau/LisetPropBaroKiTeerXenofloraPedestal": {
+    "name": "Xenoflora Pedestal Decoration"
   },
   "/Lotus/Types/StoreItems/AvatarImages/AvatarImageCreatorXenogelion": {
     "name": "Xenogelion Glyph"

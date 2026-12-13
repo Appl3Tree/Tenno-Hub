@@ -3193,6 +3193,24 @@
     ],
     "note": "WFCD recipe (Melee.json)"
   },
+  "items:/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon": {
+    "outputCatalogId": "items:/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade",
+        "count": 2
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle",
+        "count": 2
+      }
+    ],
+    "note": "WFCD recipe (Melee.json)"
+  },
   "items:/Lotus/Weapons/Tenno/Melee/CronusSword/PrimeCronusLongSword": {
     "outputCatalogId": "items:/Lotus/Weapons/Tenno/Melee/CronusSword/PrimeCronusLongSword",
     "components": [
@@ -6581,6 +6599,24 @@
     ],
     "note": "WFCD recipe (Melee.json)"
   },
+  "items:/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer": {
+    "outputCatalogId": "items:/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/SentEntBryskoFistBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet",
+        "count": 1
+      }
+    ],
+    "note": "WFCD recipe (Melee.json)"
+  },
   "items:/Lotus/Weapons/Tenno/Melee/Scythe/ReaperWeapon": {
     "outputCatalogId": "items:/Lotus/Weapons/Tenno/Melee/Scythe/ReaperWeapon",
     "components": [
@@ -7997,6 +8033,28 @@
       {
         "catalogId": "items:/Lotus/Types/Items/Gems/Deimos/DeimosCommonOreBAlloyItem",
         "count": 60
+      }
+    ],
+    "note": "WFCD recipe (Melee.json)"
+  },
+  "items:/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica": {
+    "outputCatalogId": "items:/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/VitricaPrimeBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "count": 15
       }
     ],
     "note": "WFCD recipe (Melee.json)"
@@ -15843,6 +15901,32 @@
     ],
     "note": "WFCD recipe (Primary.json)"
   },
+  "items:/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta": {
+    "outputCatalogId": "items:/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeBarrel",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/RautaPrimeBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeReceiver",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeStock",
+        "count": 1
+      }
+    ],
+    "note": "WFCD recipe (Primary.json)"
+  },
   "items:/Lotus/Weapons/Tenno/LongGuns/TnBeltFedRifle/TnBeltFedRifleWeapon": {
     "outputCatalogId": "items:/Lotus/Weapons/Tenno/LongGuns/TnBeltFedRifle/TnBeltFedRifleWeapon",
     "components": [
@@ -16958,6 +17042,28 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusStock",
+        "count": 1
+      }
+    ],
+    "note": "WFCD recipe (Primary.json)"
+  },
+  "items:/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer": {
+    "outputCatalogId": "items:/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/SentBryskoShotgunBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock",
         "count": 1
       }
     ],
@@ -22901,6 +23007,32 @@
     ],
     "note": "WFCD recipe (Skins.json)"
   },
+  "items:/Lotus/Upgrades/Skins/Brysko/BryskoAltHelmet": {
+    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Brysko/BryskoAltHelmet",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "count": 600
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+        "count": 300
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Tellurium",
+        "count": 2
+      }
+    ],
+    "note": "WFCD recipe (Skins.json)"
+  },
   "items:/Lotus/Upgrades/Skins/Weapons/LongGuns/SolsticeBurston": {
     "outputCatalogId": "items:/Lotus/Upgrades/Skins/Weapons/LongGuns/SolsticeBurston",
     "components": [
@@ -25399,6 +25531,32 @@
     ],
     "note": "WFCD recipe (Skins.json)"
   },
+  "items:/Lotus/Upgrades/Skins/Crowns/SumpKigahCrown": {
+    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Crowns/SumpKigahCrown",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Signas/KigahSignaBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+        "count": 15
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+        "count": 400
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet",
+        "count": 100
+      }
+    ],
+    "note": "WFCD recipe (Skins.json)"
+  },
   "items:/Lotus/Upgrades/Skins/Koumei/KoumeiAltHelmet": {
     "outputCatalogId": "items:/Lotus/Upgrades/Skins/Koumei/KoumeiAltHelmet",
     "components": [
@@ -26271,6 +26429,32 @@
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Kuva",
         "count": 1000
+      }
+    ],
+    "note": "WFCD recipe (Skins.json)"
+  },
+  "items:/Lotus/Upgrades/Skins/Duelist/DuelistAltHelmet": {
+    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Duelist/DuelistAltHelmet",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "count": 600
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+        "count": 300
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Tellurium",
+        "count": 2
       }
     ],
     "note": "WFCD recipe (Skins.json)"
@@ -27357,6 +27541,32 @@
     ],
     "note": "WFCD recipe (Skins.json)"
   },
+  "items:/Lotus/Types/StoreItems/SuitCustomizations/OperatorScleraTinter": {
+    "outputCatalogId": "items:/Lotus/Types/StoreItems/SuitCustomizations/OperatorScleraTinter",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/ScleraTinterBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+        "count": 20
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+        "count": 500
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer",
+        "count": 500
+      }
+    ],
+    "note": "WFCD recipe (Skins.json)"
+  },
   "items:/Lotus/Types/Items/ShipDecos/Venus/SolarisBothCommonFishATrophy": {
     "outputCatalogId": "items:/Lotus/Types/Items/ShipDecos/Venus/SolarisBothCommonFishATrophy",
     "components": [
@@ -27501,6 +27711,32 @@
       {
         "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsComponent",
         "count": 1
+      }
+    ],
+    "note": "WFCD recipe (Skins.json)"
+  },
+  "items:/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipPrimeSkin": {
+    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipPrimeSkin",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/LandingCraftRecipes/GrineerShip/SkautPrimeBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika",
+        "count": 100
       }
     ],
     "note": "WFCD recipe (Skins.json)"
@@ -27756,6 +27992,84 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
+      }
+    ],
+    "note": "WFCD recipe (Skins.json)"
+  },
+  "items:/Lotus/Upgrades/Skins/Armor/SumpDaxSet/SumpDaxShawlArmourC": {
+    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Armor/SumpDaxSet/SumpDaxShawlArmourC",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/ArmourAttachments/SumpShawlBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+        "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips",
+        "count": 5000
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+        "count": 250
+      }
+    ],
+    "note": "WFCD recipe (Skins.json)"
+  },
+  "items:/Lotus/Upgrades/Skins/Crowns/SumpDaxCrown": {
+    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Crowns/SumpDaxCrown",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Signas/SumpDaxSignaBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+        "count": 30
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips",
+        "count": 1000
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+        "count": 300
+      }
+    ],
+    "note": "WFCD recipe (Skins.json)"
+  },
+  "items:/Lotus/Upgrades/Skins/Scarves/SumpDaxDoubleWarbanner": {
+    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Scarves/SumpDaxDoubleWarbanner",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Syandanas/SumpDoubleWarbannerSyandanaBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+        "count": 50
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+        "count": 150
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+        "count": 1000
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer",
         "count": 500
       }
     ],
@@ -29333,6 +29647,32 @@
     ],
     "note": "WFCD recipe (Warframes.json)"
   },
+  "items:/Lotus/Powersuits/Brysko/Brysko": {
+    "outputCatalogId": "items:/Lotus/Powersuits/Brysko/Brysko",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+        "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent",
+        "count": 1
+      }
+    ],
+    "note": "WFCD recipe (Warframes.json)"
+  },
   "items:/Lotus/Powersuits/Sentient/Sentient": {
     "outputCatalogId": "items:/Lotus/Powersuits/Sentient/Sentient",
     "components": [
@@ -30442,6 +30782,32 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsComponent",
+        "count": 1
+      }
+    ],
+    "note": "WFCD recipe (Warframes.json)"
+  },
+  "items:/Lotus/Powersuits/PaxDuviricus/KullervoPrime": {
+    "outputCatalogId": "items:/Lotus/Powersuits/PaxDuviricus/KullervoPrime",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeBlueprint",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "count": 5
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent",
         "count": 1
       }
     ],
