@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D164 independent mixed-pool pair holdout)
+
+- **Independent-seed result:** seed `20261249` found **zero improving legal two-mod replacements across 3,072 samples** from **6,057 raw proposals** in 12 mixed-defense profiles covering Primary, Secondary, Shotgun, Melee, Archwing, companion, bow, and explosive classes. Each profile contributed 256 exact-scored legal pairs.
+- **Cross-check:** the Torid / Grenade Impact profile retained the D163 optimizer build at **39,365.2964 DPS** and no sampled pair improved it. Its best sampled alternative scored **33,050.8025 DPS**. This is an independent seed from D163's regression-discovery and first holdout runs.
+- **Runtime and scope:** the 12 optimizer calls totaled **437.4s** in desktop Node; this is not a browser Worker benchmark. The sample checks the fixed Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic `[0,5s)` setup and does not establish exhaustive pair quality, global optimality, Underframe superiority, or gameplay accuracy. No production code changed.
+- **Fixture:** `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSampleSeed20261249D163.json`.
+- **Sync:** pending the D164 documentation/fixture push and port-80 checkout update.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D163 mixed-pool fixed-window faction/status pair reserve)
 
 - **Finding and correction:** a seeded mixed-defense pair sample found a Torid / Grenade Impact build that the strict `[0,5s)` score improved from **37,946.6553** to **39,365.2964 DPS** by replacing Hammer Shot + Caustic Induction with Primed Bane of Corpus + Rifle Aptitude. The generic fixed-window exact shortlist had dropped this faction-damage + Status Chance transition because its sustained proxy ranked the pair below other effect families. The shared optimizer now preserves one such pair for mixed-pool fixed-window searches, preferring the family-diverse critical + elemental + fire-rate outgoing shape when present.

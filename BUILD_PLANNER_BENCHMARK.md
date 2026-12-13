@@ -1,3 +1,17 @@
+# D164-INDEPENDENT-FIXED-WINDOW-MIXED-POOL-PAIR-HOLDOUT-20261213
+
+As an independent-seed check of D163's generic faction-damage + Status Chance pair reserve, seed `20261249` sampled **256 legal two-mod replacements in each of 12 profiles** against Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The profiles span Primary, Secondary, Shotgun, Melee, Archwing, companion, bow, and explosive classes. The sampler found **zero improving pairs across 3,072 legal builds** from **6,057 raw proposals**.
+
+Torid / Grenade Impact retained the D163 optimizer build at **39,365.2964 DPS**. Its best sampled pair scored **33,050.8025 DPS**. The 12 optimizer calls totaled **437.4s** in desktop Node; this is not browser Worker latency or a controlled comparison with the prior seed.
+
+Fixture: `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSampleSeed20261249D163.json`. Reproduce with:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261249 --samples=256 --swap-size=2 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 > scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSampleSeed20261249D163.json
+```
+
+This is one independent seed and 12 bounded profile samples. It does not prove exhaustive pair quality, global optimality, Underframe superiority, or live-game accuracy. No production scoring or search code changed.
+
 # D163-FIXED-WINDOW-MIXED-POOL-FACTION-STATUS-PAIR-RESERVE-20261213
 
 Seed `20261248` exposed a bounded mixed-defense fixed-window search miss on Torid / Grenade Impact / Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The previous optimizer returned **37,946.6553 DPS**. Replacing Hammer Shot + Caustic Induction with Primed Bane of Corpus + Rifle Aptitude scores **39,365.2964 DPS** (**+3.74%**) under the exact deterministic strict `[0,5s)` objective. This faction-damage + Status Chance pair was present in the generated proposals but was omitted from the exact shortlist because the sustained proxy favored other outgoing effect families.
