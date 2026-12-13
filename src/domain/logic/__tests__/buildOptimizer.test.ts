@@ -2129,6 +2129,20 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
+    it("retains a sampled faction and Status Chance pair for mixed-pool windows", { timeout: 180_000 }, () => {
+        const target = { health: 2_000_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
+        const { result, weapon } = optimizeCatalogWindowFixture(
+            "Torid",
+            "Grenade Impact",
+            "Corpus",
+            target,
+        );
+
+        expect(result.capacityValid).toBe(true);
+        expect(result.windowDpsScore).toBeGreaterThanOrEqual(39_365.29640165876 - 1e-7);
+        expectStrictWindowRescore(result, weapon, "Corpus", target);
+    });
+
     it("returns a legal strict-window build for shielded Kuva Nukor", { timeout: 45000 }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(

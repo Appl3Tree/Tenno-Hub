@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D163 mixed-pool fixed-window faction/status pair reserve)
+
+- **Finding and correction:** a seeded mixed-defense pair sample found a Torid / Grenade Impact build that the strict `[0,5s)` score improved from **37,946.6553** to **39,365.2964 DPS** by replacing Hammer Shot + Caustic Induction with Primed Bane of Corpus + Rifle Aptitude. The generic fixed-window exact shortlist had dropped this faction-damage + Status Chance transition because its sustained proxy ranked the pair below other effect families. The shared optimizer now preserves one such pair for mixed-pool fixed-window searches, preferring the family-diverse critical + elemental + fire-rate outgoing shape when present.
+- **Cross-class holdout:** after the change, seed `20261248` found **zero improvements across 3,072 legal sampled pairs** from **6,030 raw proposals** in 12 profiles. The Torid optimizer now selects the recovered **39,365.2964 DPS** build. A separate full-pool audit found no improving move among **237** legal one-mod additions, removals, and replacements; the best neighbor is Serration → Amalgam Serration at **37,791.3984 DPS**.
+- **Runtime signal:** the 12 optimizer calls totaled **465.8s**, compared with **434.7s** in the preceding single run (**+7.1%**). This is an uncontrolled one-run comparison, not a stable performance estimate; browser Worker latency remains unmeasured.
+- **Validation:** the focused Torid strict-window regression passes **1/1**; test-project TypeScript, focused ESLint, diff check, and production build pass. The broader fixed-window test block completed with **28/35 passing**, six tests over their existing 30–60s limits, and one unrelated owned-rank fixture assertion expecting a candidate not returned by the current catalog filter. Repeating the Nataruk timeout against the pre-change optimizer also exceeded its 30s limit (30.55s); the other timeout cases were not separately baseline-tested. Treat the aggregate block as failing/inconclusive, not a pass.
+- **Limits:** these are bounded sampled two-mod and exact one-mod checks for the deterministic shared scorer. They do not establish global optimality, Underframe superiority, native parity, browser latency, or live-game accuracy. Detailed weapon-specific mechanics remain paused.
+- **Local/remote sync:** pending the D163 push and port-80 checkout sync.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (Braton fixed-window optimizer regression refresh)
 
 - **Finding:** the Braton Prime / Grineer / 2,000,000 Health / 3,000 Armor / Realistic fixed-window test still asserted the older **31,729.1534 DPS** Vigilante Armaments build. The current optimizer independently rescored the old saved build at that value, but now selects a different legal eight-mod build at **72,455.8688 DPS**.

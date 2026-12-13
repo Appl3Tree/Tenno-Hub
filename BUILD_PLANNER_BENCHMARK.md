@@ -1,3 +1,28 @@
+# D163-FIXED-WINDOW-MIXED-POOL-FACTION-STATUS-PAIR-RESERVE-20261213
+
+Seed `20261248` exposed a bounded mixed-defense fixed-window search miss on Torid / Grenade Impact / Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The previous optimizer returned **37,946.6553 DPS**. Replacing Hammer Shot + Caustic Induction with Primed Bane of Corpus + Rifle Aptitude scores **39,365.2964 DPS** (**+3.74%**) under the exact deterministic strict `[0,5s)` objective. This faction-damage + Status Chance pair was present in the generated proposals but was omitted from the exact shortlist because the sustained proxy favored other outgoing effect families.
+
+The shared fixed-window search now reserves one generic faction-damage + pure Status Chance pair in mixed-pool encounters. It prefers a family-diverse outgoing pair spanning critical, elemental, and fire-rate effects; if that shape is absent, it keeps the proxy-leading qualifying pair. The exact-pair shortlist budget grows by one. This does not add a weapon-specific rule or modify the damage formula.
+
+On the final implementation, the same seed sampled **256 legal two-mod replacements in each of 12 profiles** across Primary, Secondary, Shotgun, Melee, Archwing, companion, and other supported classes. It found **zero improving pairs across 3,072 legal builds** from **6,030 raw proposals**. The final optimizer calls totaled **465.8s**, versus **434.7s** in the prior single run; this **+7.1%** is uncontrolled timing evidence and does not isolate the reserve's cost. It is not browser Worker latency.
+
+The Torid full-pool audit returns Malignant Force R3, Primed Bane of Corpus R10, Vile Acceleration R5, Rifle Aptitude R3, Magnetic Capacity R3, Serration R10, Split Chamber R5, and Vigilante Armaments R5 at **39,365.2964 DPS**, legal at **59/60** with three Forma. An independent exact one-mod scan found no improvement among **237** legal additions, removals, and replacements; the best is Serration → Amalgam Serration at **37,791.3984 DPS**. Fixture files:
+
+- `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSamplePostFactionStatusReserve20261213.json`
+- `scripts/fixtures/tennohubToridCorpusMixedPoolsFixedWindowFullPool20261213.json`
+
+Reproduce the pair holdout and Torid neighborhood with:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --seed=20261248 --samples=256 --swap-size=2 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 > scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSamplePostFactionStatusReserve20261213.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Torid" --attack="Grenade Impact" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubToridCorpusMixedPoolsFixedWindowFullPool20261213.json
+npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts --pool=forks --maxWorkers=1 --reporter=verbose --testNamePattern="retains a sampled faction and Status Chance pair for mixed-pool windows"
+```
+
+The focused Torid regression passes **1/1**. Test-project TypeScript, focused ESLint, diff check, and the production build pass. A broader fixed-window block completed **28/35** tests: six cases exceeded their existing 30–60s per-test limits, and one older owned-rank oracle expected a catalog candidate absent from the current filtered pool. The Nataruk timeout reproduced with the pre-change optimizer at **30.55s** against a **30s** limit, confirming that case's threshold issue predates this reserve; the remaining five timeouts were not baseline-tested. This block is not a pass.
+
+These are bounded checks of Tenno-Hub's deterministic shared model. They do not establish global optimality, Underframe superiority, objective-matched native parity, browser Worker performance, or live-game accuracy. Continue investigating the local/native ranking gap separately. Detailed weapon-specific mechanics remain paused.
+
 # D162-BRATON-PRIME-FIXED-WINDOW-REGRESSION-REFRESH-20261213
 
 The Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic fixed-window regression still asserted the build and **31,729.15340086156 DPS** captured on 2026-12-12. That build still independently scores at the saved value, but it is no longer the current optimizer result.

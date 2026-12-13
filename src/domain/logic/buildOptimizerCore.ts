@@ -3484,8 +3484,8 @@ const ENCOUNTER_TTK_MULTI_SWAP_STATUS_DURATION_ELEMENT_TAIL_RESERVE_LIMIT = 36;
 // Repeat after improvements so the final returned list is locally stable.
 const ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES = 8;
 const ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT = 14;
-// Window-DPS shield/Overguard searches keep the existing 15-family first pass,
-// preserve a complementary fire-rate/critical pair, then fill a bounded tail.
+// Pool-target fixed-window searches keep a 19-candidate family sweep and one
+// extra candidate for a complementary multishot option.
 const ENCOUNTER_WINDOW_DPS_PAIR_FIRST_ROUND_LIMIT = ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT + 5;
 const ENCOUNTER_WINDOW_DPS_PAIR_CANDIDATE_POOL_LIMIT = ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT + 6;
 const ENCOUNTER_PAIR_CANDIDATES_PER_FAMILY = 2;
@@ -3493,6 +3493,7 @@ const ENCOUNTER_PAIR_INCOMING_VARIANT_GROUP_LIMIT = 16;
 const ENCOUNTER_PAIR_STATUS_TAIL_RESERVE = 4;
 const WINDOW_DPS_SAME_FAMILY_PAIR_RESERVE = 3;
 const ENCOUNTER_PAIR_FACTION_CRITICAL_BASE_RESERVE = 1;
+const ENCOUNTER_PAIR_FACTION_STATUS_CHANCE_RESERVE = 1;
 const ENCOUNTER_PAIR_FACTION_ELEMENTAL_STATUS_RESERVE = 1;
 const ENCOUNTER_PAIR_MAGNETIC_HEAT_STATUS_RESERVE = 1;
 const ENCOUNTER_PAIR_STATUS_CRITICAL_ELEMENTAL_RESERVE = 12;
@@ -3504,6 +3505,7 @@ const ENCOUNTER_PAIR_BASE_REFINE_CANDIDATE_LIMIT = 33;
 const ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT = ENCOUNTER_PAIR_BASE_REFINE_CANDIDATE_LIMIT +
     ENCOUNTER_PAIR_STATUS_TAIL_RESERVE + ENCOUNTER_PAIR_FACTION_CRITICAL_BASE_RESERVE;
 const ENCOUNTER_WINDOW_DPS_PAIR_REFINE_CANDIDATE_LIMIT = ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT +
+    ENCOUNTER_PAIR_FACTION_STATUS_CHANCE_RESERVE +
     ENCOUNTER_PAIR_FACTION_ELEMENTAL_STATUS_RESERVE + ENCOUNTER_PAIR_MAGNETIC_HEAT_STATUS_RESERVE +
     ENCOUNTER_PAIR_STATUS_CRITICAL_ELEMENTAL_RESERVE +
     ENCOUNTER_PAIR_ELEMENTAL_STATUS_BASE_CRITICAL_RESERVE +
@@ -3725,6 +3727,17 @@ function hasExpectedEncounterCriticalDamage(candidate: Candidate): boolean {
     const effects: Array<Partial<ModEffect>> = [effect, ...(effect.conditionalEffects ?? []).map((entry) => entry.stats)];
     return effects.some((entry) =>
         Number(entry.critMultBonus ?? 0) > 0 || Number(entry.finalCritMultiplierBonus ?? 0) > 0,
+    );
+}
+
+function hasExpectedEncounterStatusChance(candidate: Candidate): boolean {
+    const effect = candidate.mod.effectsByRank[candidate.rank] ?? candidate.mod.effect;
+    const effects: Array<Partial<ModEffect>> = [effect, ...(effect.conditionalEffects ?? []).map((entry) => entry.stats)];
+    return effects.some((entry) =>
+        Number(entry.statusChanceBonus ?? 0) > 0 ||
+        Number(entry.areaDamageStatusChanceBonus ?? 0) > 0 ||
+        Number(entry.comboStatusChanceBonus ?? 0) > 0 ||
+        Number(entry.finalStatusChanceBonus ?? 0) > 0,
     );
 }
 
@@ -5340,9 +5353,9 @@ function refineBuildByExpectedEncounter(
             // Taking two candidates from each early elemental family filled the
             // small pool before status duration, status damage, and critical
             // candidates could participate. Round-robin one per family first,
-            // then use remaining slots for second choices. The magnetic-defense
-            // window path reserves its last two slots after its full 15-family
-            // pass so a pair can also use two candidates from one family.
+            // then use remaining slots for second choices. The pool-target
+            // window path keeps one extra candidate for complementary
+            // multishot interactions.
             const firstRoundLimit = preserveFactionElementalPair
                 ? ENCOUNTER_WINDOW_DPS_PAIR_FIRST_ROUND_LIMIT
                 : pairCandidatePoolLimit;
@@ -5790,6 +5803,43 @@ function refineBuildByExpectedEncounter(
                     if (factionCriticalBasePair && !pairShortlist.includes(factionCriticalBasePair) &&
                         pairShortlist.length < pairRefineCandidateLimit) {
                         pairShortlist.push(factionCriticalBasePair);
+                    }
+
+                    if (preserveFactionElementalPair) {
+                        // Preserve a separate faction-damage + Status Chance
+                        // transition for finite pool scoring. The sustained
+                        // proxy can rank this below elemental/status pairs even
+                        // when its exact five-second status pressure is better.
+                        // Prefer the family-diverse outgoing shape that trades
+                        // critical, elemental, and fire-rate effects together;
+                        // otherwise fall back to the proxy-leading status pair.
+                        const isFactionStatusChancePair = (proposal: EncounterReplacementProposal) => {
+                            const hasFactionCandidate = proposal.candidates.some((candidate) =>
+                                expectedEncounterCandidateFamilies(candidate).includes("faction-damage"),
+                            );
+                            const hasDistinctStatusChanceCandidate = proposal.candidates.some((candidate) =>
+                                !expectedEncounterCandidateFamilies(candidate).some((family) =>
+                                    family === "faction-damage" || family === "elemental",
+                                ) && hasExpectedEncounterStatusChance(candidate),
+                            );
+                            return hasFactionCandidate && hasDistinctStatusChanceCandidate;
+                        };
+                        const factionStatusCriticalElementTempoPair = sortedPairProposals.find((proposal) => {
+                            if (!isFactionStatusChancePair(proposal)) return false;
+                            const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                            const outgoingFamilies = slots.flatMap((mod, index) => mod && !retainedNames.has(mod.uniqueName)
+                                ? expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })
+                                : [],
+                            );
+                            return outgoingFamilies.includes("critical") &&
+                                outgoingFamilies.includes("elemental") && outgoingFamilies.includes("fire-rate");
+                        });
+                        const factionStatusChancePair = factionStatusCriticalElementTempoPair ??
+                            sortedPairProposals.find(isFactionStatusChancePair);
+                        if (factionStatusChancePair && !pairShortlist.includes(factionStatusChancePair) &&
+                            pairShortlist.length < pairRefineCandidateLimit) {
+                            pairShortlist.push(factionStatusChancePair);
+                        }
                     }
 
                     if (preserveFactionElementalPair) {
