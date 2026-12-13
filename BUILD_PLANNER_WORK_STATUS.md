@@ -9,7 +9,7 @@ Last updated: 2026-12-13
 - **Runtime:** Braton 117.85s (CPU-profiled), Gram 47.32s, Laetum 92.64s, Kuva Nukor 78.42s, and Nataruk 75.49s. D165 baseline single-run times were 133.31s, 48.57s, 110.69s, 88.39s, and 78.91s respectively; run conditions are not controlled, so only the paired CPU profile in D166 is described as a latency signal.
 - **Fixtures:** `scripts/fixtures/tennohubD167CrossClassExpectedTtkCacheParity20261213.json`, plus the individual replay outputs named inside it.
 - **Scope:** no production source changed in this checkpoint. This confirms exact winner/score stability across five profiles only; it does not establish global optimality, Underframe superiority, or browser Worker latency. Detailed weapon-specific mechanics remain paused.
-- **Sync:** pending final commit, push to remote `main`, and scoped fixture/docs sync to the port-80 checkout.
+- **Sync:** the D167 documentation and four fixtures were pushed to remote `main` in **`2ad698db`**. The scoped patch was applied to the port-80 checkout after a clean `git apply --check`; all four local JSON fixtures match semantically, and existing local edits were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D166 shared hit-outcome cache)
 
