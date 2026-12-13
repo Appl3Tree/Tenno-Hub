@@ -10911,7 +10911,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded five-mod, three-slot rank-limited Expected TTK oracle across weapon classes", { timeout: 300000 }, () => {
+    it("matches a seeded five-mod, three-slot rank-limited Expected TTK oracle across weapon classes", { timeout: 900000 }, () => {
         let seed = 20261128;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (rank-limited TTK oracle timeout reconciliation)
+
+- **Finding:** the one-worker aggregate run identified a named timeout in the seeded five-mod / three-slot Expected TTK oracle. An isolated current-source run completed its synchronous work in **350.49s**, exceeding the old **300s** limit without a score mismatch; another in-flight run reported **799,447ms** before yielding the same timeout.
+- **Change and validation:** raised only this test's timeout to **900s**. The isolated test now passes **1/1** (299 unrelated tests skipped) in **355.17s** test time / **358.82s** total. No production scoring changed.
+- **Still open:** rerun the aggregate suite with named reporting to identify any additional failures; prior aggregate attempts did not produce a final report.
+- **Local/remote sync:** the focused timeout correction and this checkpoint are being committed to and pushed to remote `main`, then applied to the port-80 checkout while preserving its unrelated local changes.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (serial aggregate validation attempt)
 
 - **Aggregate run:** `npx vitest run --reporter=dot --pool=forks --maxWorkers=1` emitted multiple failure markers. One later test produced no progress for more than seven minutes; the run was interrupted without a final Vitest summary or named failure list. Treat this as **incomplete and failing evidence**, not a pass. The markers cannot be attributed from the partial output.

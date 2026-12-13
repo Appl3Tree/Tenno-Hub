@@ -1,3 +1,17 @@
+# D161-RANKED-TTK-ORACLE-TIMEOUT-RECONCILIATION-20261213
+
+The one-worker aggregate attempt reported this seeded five-mod, three-slot Expected TTK oracle as timed out at its **300 s** test limit; one run reported **799,447 ms** before yielding the failure. An isolated current-source run completed its synchronous oracle work in **350.49 s**, then failed only because of that old limit. No score assertion failed.
+
+The test limit is now **900 s**. The same isolated test passes **1/1** (299 unrelated tests skipped), with **355.17 s** of test time and **358.82 s** total process time. The higher limit reflects the observed 350–799 s range and keeps this four-weapon exact oracle in aggregate validation; no scoring code changed.
+
+Reproduce the isolated check with:
+
+```sh
+npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts --pool=forks --maxWorkers=1 --reporter=verbose --testNamePattern="matches a seeded five-mod, three-slot rank-limited Expected TTK oracle across weapon classes"
+```
+
+The aggregate repository suite still needs a named-reporting rerun. The 799 s observation came from a run without a final Vitest summary, so it does not establish that other tests pass or fail.
+
 # D160-SERIAL-AGGREGATE-VALIDATION-20261213
 
 The aggregate repository suite was started with one worker to reduce optimizer-test contention:
