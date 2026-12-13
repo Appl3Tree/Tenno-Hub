@@ -1,3 +1,20 @@
+# D183-STATUS-TRANSITION-BUDGET-BOUNDARY-20261213
+
+This diagnostic checks both sides of the shared within-volley Corrosive history bound using 100-Impact pellets, 100 starting Armor, and a 50% independent Corrosive proc chance per pellet.
+
+| Pellets | Independent histories | Transition bound | Independent exact Health damage | Simulator result | Outcome |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 9 | 512 | 1,022 / 1,024 | 768.158656 | 768.158656 | Exact branch |
+| 12 | 4,096 | Full tree ≤8,190 / 1,024 budget | 1,031.593640 | 992.153903 | Existing fallback |
+
+For nine pellets, all proc histories fit just under the cap and the simulator matches independent enumeration. For twelve, different proc orders leave different remaining Health, so their histories do not merge solely by Corrosive stack count. The event exceeds the budget, and the established fallback returns its result without retaining partial exact damage. That bounded result is **39.439737** lower than exhaustive enumeration for this synthetic single-volley case; the limitation remains explicit.
+
+Both regressions and the full `targetDamage.test.ts` file pass (**257/257**). Test-project TypeScript, focused ESLint, and `git diff --check` pass. No production source changed in this boundary follow-up.
+
+Fixture: `scripts/fixtures/tennohubD183CorrosiveTransitionBudgetBoundary20261213.json`.
+
+Regressions: `keeps nine-pellet Corrosive histories exact at the transition-budget boundary` and `falls back cleanly when twelve-pellet Corrosive histories exceed the transition budget` in `targetDamage.test.ts`.
+
 # D182-STOCHASTIC-HIGH-PELLET-STATUS-ORACLE-20261213
 
 The eight-pellet D181 Corrosive sequence was extended to include independent 50% proc outcomes. Each of eight 100-Impact pellets hits a target with 100 Armor. Its one Corrosive roll is successful with probability 0.5, so a separate enumerator checks all **256** proc/no-proc masks and applies each successful proc only after its pellet's damage.

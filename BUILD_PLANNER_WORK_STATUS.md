@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D183 status transition-budget boundary)
+
+- **Exact boundary:** nine stochastic Corrosive pellets produce 512 independent proc histories and **1,022 transitions**, just within the 1,024 cap. The simulator matches all-history enumeration at **768.158656 Health damage**.
+- **Over-budget guard:** the same profile at 12 pellets has 4,096 proc masks and falls back cleanly rather than retaining partial exact branches. Its bounded result is 992.153903 versus 1,031.593640 from the independent exact enumeration (−39.439737). This is a documented accuracy boundary, not an exactness claim.
+- **Validation:** `targetDamage.test.ts` passes **257/257**; the nine-pellet exact-boundary and twelve-pellet fallback regressions pass. Test-project TypeScript, focused ESLint, and `git diff --check` pass. No production source changed.
+- **Fixture:** `scripts/fixtures/tennohubD183CorrosiveTransitionBudgetBoundary20261213.json`.
+- **Local sync:** the D183 tests, fixture, and docs are applied to the port-80 checkout; its encounter suite passes **257/257**. Production source is unchanged.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D182 stochastic high-pellet status oracle)
 
 - **Independent branch oracle:** extended D181's eight-pellet case to 50% independent Corrosive proc probability per pellet. Independent enumeration of **256** proc masks matches the exact merged status/armor path: **72** cumulative transitions (under the 1,024 budget), 4 expected Corrosive applications, and **681.089308 Health damage**.

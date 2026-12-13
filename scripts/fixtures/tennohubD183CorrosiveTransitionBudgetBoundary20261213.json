@@ -1,0 +1,39 @@
+{
+  "change": "Cross-checked the exact/fallback boundary for stochastic within-volley Corrosive armor histories.",
+  "sharedScenario": {
+    "damageByType": { "impact": 100 },
+    "rawDamageByType": { "impact": 100 },
+    "baseDamageTotal": 100,
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100,
+    "corrosiveProcProbabilityPerPellet": 0.5
+  },
+  "exactNinePelletCase": {
+    "projectiles": 9,
+    "procHistories": 512,
+    "cumulativeTransitions": 1022,
+    "transitionBudget": 1024,
+    "expectedCorrosiveApplications": 4.5,
+    "independentExactHealthDamage": 768.1586564553853,
+    "simulatorHealthDamage": 768.1586564553853,
+    "exact": true
+  },
+  "boundedTwelvePelletCase": {
+    "projectiles": 12,
+    "procHistories": 4096,
+    "fullBinaryTreeTransitionUpperBound": 8190,
+    "transitionBudget": 1024,
+    "independentExactHealthDamage": 1031.5936399490697,
+    "simulatorFallbackHealthDamage": 992.1539030917348,
+    "fallbackDifference": -39.43973685733488,
+    "exact": false,
+    "note": "Over-budget input cleanly uses the existing fallback; no partial exact branch damage is retained."
+  },
+  "limits": [
+    "The nine-pellet history exactly consumes 1,022 of 1,024 cumulative transition slots.",
+    "The twelve-pellet exact enumeration is a diagnostic oracle; production scoring intentionally falls back when its history exceeds the event budget.",
+    "This does not establish exact status, tick, pool, and kill histories across a full encounter."
+  ]
+}
