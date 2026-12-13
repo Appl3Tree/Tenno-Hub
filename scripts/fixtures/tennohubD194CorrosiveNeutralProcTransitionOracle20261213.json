@@ -1,0 +1,41 @@
+{
+  "id": "D194-CORROSIVE-NEUTRAL-PROC-TRANSITION-ORACLE-20261213",
+  "scope": "bounded same-volley direct damage",
+  "target": {
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100
+  },
+  "attack": {
+    "projectiles": 4,
+    "damageByType": {
+      "impact": 100
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusRolls": 2,
+    "statusWeights": {
+      "corrosive": 1,
+      "impact": 1
+    }
+  },
+  "oracle": {
+    "criticalHistories": 16,
+    "perProjectileStatusOutcomes": 3,
+    "statusHistories": 81,
+    "cumulativeTransitions": 1554,
+    "generalTransitionBudget": 1024,
+    "extendedTransitionBudget": 8192,
+    "expectedDirectHealthDamage": 500.8902714700804,
+    "expectedCorrosiveApplications": 1
+  },
+  "method": "Independent enumeration of every critical mask and per-pellet no-proc, Corrosive, or Impact outcome; each pellet's hit uses the armor remaining after earlier Corrosive procs.",
+  "limitations": [
+    "one target health pool only",
+    "no Shields or Overguard",
+    "deterministic projectile count",
+    "Corrosive plus neutral same-volley status types only",
+    "no per-status damage bonus or DoT timeline"
+  ]
+}

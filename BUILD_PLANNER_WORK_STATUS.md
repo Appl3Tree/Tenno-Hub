@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D194 bounded neutral-proc competition in Corrosive volleys)
+
+- **Shared-model correction:** the scoped 8,192-transition exact history now also covers Corrosive armor strips when Impact, Radiation, or Void compete for the same status rolls. The complete hit × status tree must fit the cap; eligibility remains limited to deterministic projectile counts, one health pool, no Shields/Overguard, no per-status damage bonus, and Corrosive plus neutral same-volley status types. Other histories retain the established budget and fallback.
+- **Exact oracle:** four pellets, independent 50% 2× critical hits, and two status rolls split evenly between Corrosive and Impact were independently enumerated across 16 critical masks × 81 status histories. The 1,554 transitions match **500.890271 Health damage** and **1 expected Corrosive application**.
+- **Validation:** `targetDamage.test.ts` passes **260/260** including the independent mixed-proc oracle. TypeScript, focused ESLint, `git diff --check`, and the 999-module production build pass.
+- **Port-80 sync:** source, regression, fixture, and notes are synced to the local checkout; its full `targetDamage.test.ts` file passes **260/260**. This is scorer-only, with no UI control changes.
+- **Limits:** this widens only the bounded same-volley Corrosive armor path. Mixed pool transitions, viral/other damage-changing status combinations, DoT tick and kill histories remain outside this exact branch.
+- **Fixture:** `scripts/fixtures/tennohubD194CorrosiveNeutralProcTransitionOracle20261213.json`.
+- **Next:** continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D193 bounded critical × Corrosive volley histories)
 
 - **Shared-model correction:** the scoped 8,192-transition Corrosive-only health-pool path now derives its bound from the actual per-pellet hit-outcome × status-outcome branch count. It can preserve small critical/status combinations alongside the D192 deterministic-hit 12-pellet case; projectile count must still be deterministic and the target must have no Shields or Overguard.

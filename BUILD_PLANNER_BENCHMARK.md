@@ -10606,4 +10606,14 @@ Reproduce with:
 node --import tsx/esm scripts/compareUnderframeGramAutoBuild.ts
 ```
 
+# D194-CORROSIVE-NEUTRAL-PROC-TRANSITION-ORACLE-20261213
+
+Extended the bounded same-volley Corrosive armor-history allowance to small histories where neutral Impact, Radiation, or Void statuses compete for the same proc rolls. The complete per-pellet hit-outcome × status-outcome tree is counted before widening the 1,024-transition budget; only eligible trees at or below 8,192 transitions are retained exactly. The path remains limited to a deterministic projectile count, one health pool, no Shields or Overguard, no per-status damage bonus, and Corrosive plus neutral same-volley types.
+
+The independent four-pellet oracle uses 50% 2× critical hits, two status rolls, and equal Corrosive/Impact status weights. It enumerates all **16 critical masks × 81 status histories**; the exact branch tree uses **1,554 cumulative transitions**. The expected direct Health damage is **500.890271**, with **1 expected Corrosive application**. The full `targetDamage.test.ts` file passes **260/260** after this change.
+
+Fixture: `scripts/fixtures/tennohubD194CorrosiveNeutralProcTransitionOracle20261213.json`.
+
+This is an exactness extension for one bounded attack shape, not a full mixed-pool or encounter-history solution. Viral and other damage-changing status combinations, DoT tick timing, and status-conditioned kill histories remain open.
+
 # D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213

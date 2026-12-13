@@ -5019,6 +5019,63 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.corrosive).toBeCloseTo(projectileCount / 2, 10);
     });
 
+    it("keeps bounded critical Corrosive histories exact when a neutral status competes for procs", () => {
+        const projectileCount = 4;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1, impact: 1 },
+            statusRollsPerAttack: projectileCount / 2,
+        });
+
+        let independentlyEnumeratedDamage = 0;
+        const criticalOutcomeCount = 2 ** projectileCount;
+        const statusOutcomeCount = 3 ** projectileCount;
+        for (let criticalMask = 0; criticalMask < criticalOutcomeCount; criticalMask++) {
+            for (let statusCode = 0; statusCode < statusOutcomeCount; statusCode++) {
+                let remainingStatusCode = statusCode;
+                let corrosiveStacks = 0;
+                let damage = 0;
+                for (let pellet = 0; pellet < projectileCount; pellet++) {
+                    const statusOutcome = remainingStatusCode % 3;
+                    remainingStatusCode = Math.floor(remainingStatusCode / 3);
+                    const armorStrip = corrosiveStacks <= 0
+                        ? 0
+                        : Math.min(0.8, 0.26 + 0.06 * (corrosiveStacks - 1));
+                    const criticalMultiplier = (criticalMask & (1 << pellet)) !== 0 ? 2 : 1;
+                    damage += 100 * criticalMultiplier * enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+                    if (statusOutcome === 1) corrosiveStacks++;
+                }
+                const statusHistoryProbability = statusCode
+                    .toString(3)
+                    .padStart(projectileCount, "0")
+                    .split("")
+                    .reduce((probability, digit) => probability * (digit === "0" ? 0.5 : 0.25), 1);
+                independentlyEnumeratedDamage += damage * statusHistoryProbability / criticalOutcomeCount;
+            }
+        }
+
+        // Two critical outcomes × three proc outcomes across four pellets
+        // require 1,554 cumulative transitions, above the general 1,024 cap.
+        expect(independentlyEnumeratedDamage).toBeCloseTo(500.8902714700804, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(independentlyEnumeratedDamage, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(1, 10);
+    });
+
     it("keeps twelve-pellet single-target Corrosive histories exact within the extended budget", () => {
         const projectileCount = 12;
         const result = simulateExpectedWeaponEncounter({

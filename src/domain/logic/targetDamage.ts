@@ -3160,12 +3160,15 @@ export function simulateExpectedWeaponEncounter(
                         perProjectileMagneticUnavailableOutcomes === null))
             ) return false;
 
-            // Some single-pool Corrosive-only volleys have a small enough
+            // Some single-pool Corrosive armor histories have a small enough
             // complete hit × status tree for exact same-volley scoring even
-            // when it exceeds the general event budget. Bound the full tree
-            // from the actual per-projectile outcome counts, and widen only
-            // the simple, deterministic-projectile case with no Shields or
-            // Overguard. Mixed status and defense histories keep the default.
+            // when it exceeds the general event budget. Neutral status types
+            // may compete for the same proc rolls, but do not change later
+            // single-target damage outside their same-volley presence. Bound
+            // the full tree from actual per-projectile outcomes, and widen
+            // only the simple, deterministic-projectile case with no Shields
+            // or Overguard. Other mixed status and defense histories keep the
+            // default.
             const singlePoolState = encounterPoolStates.length === 1
                 ? encounterPoolStates[0]
                 : undefined;
@@ -3189,8 +3192,9 @@ export function simulateExpectedWeaponEncounter(
                 }
             }
             const useExtendedCorrosiveTransitionBudget =
-                types.length === 1 &&
-                types[0] === "corrosive" &&
+                types.includes("corrosive") &&
+                types.every((type) => type === "corrosive" ||
+                    NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type)) &&
                 corrosiveArmorPathEnabled &&
                 !statusCountDamagePathEnabled &&
                 !magneticWithinVolleyPathEnabled &&
