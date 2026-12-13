@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D215 current-source cross-class Underframe replay)
+
+- **Shared-model comparison:** rescored four captured Underframe Auto Build lists and current Tenno-Hub candidates with Realistic finite Expected TTK, identical target and scoring model per profile, eight standard slots, Catalyst, max-rank search, and up to three Forma.
+- **Results:** captured list → candidate TTK was Lex Prime **1.923 → 1.346s (30.00% lower)**, Braton Prime **43.000 → 11.172s (74.02%)**, Gram Prime **46.204 → 27.000s (41.56%)**, and Acceltra Prime **6.100 → 3.474s (43.05%)**. All eight lists are capacity-legal within three Forma.
+- **Runtime:** the four optimizer calls totaled **671.709s** in local Node; Braton took **441.050s**. The earlier D170 run totaled 402.317s, but both are uncontrolled single runs; this is not a stable regression estimate or browser Worker timing.
+- **Fixture:** `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD21520261213.json`.
+- **Limits:** this is one shared-model build-choice comparison; it does not reproduce Underframe's native objective, establish native parity or broad superiority, or validate live gameplay. No production scoring code changed.
+- **Next:** investigate the shared Expected TTK search runtime while preserving candidate scores, and continue bounded cross-class quality checks; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D214 Viral/Slash histories across attacks)
 
 - **Two-event stochastic oracle:** one Viral-or-Slash proc is applied on each of two attacks against a 3-Health target; attack two coincides with the first possible Slash tick.

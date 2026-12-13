@@ -10698,6 +10698,23 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D215-CURRENT-SOURCE-CROSS-CLASS-UNDERFRAME-EXPECTED-TTK-REPLAY-20261213
+
+Replayed four captured Underframe Auto Build lists against current Tenno-Hub optimizer candidates, rescoring both sides with the same local Realistic finite Expected TTK model, target, eight-slot Catalyst capacity, and three-Forma ceiling. Underframe-list → Tenno-Hub-candidate TTK:
+
+- Lex Prime, Grineer / 100,000 Health / 3,000 Armor: **1.923 → 1.346s (30.00% lower)**.
+- Braton Prime, Grineer / 2,000,000 Health / 3,000 Armor: **43.000 → 11.172s (74.02% lower)**.
+- Gram Prime, Grineer / 2,000,000 Health / 2,700 Armor: **46.204 → 27.000s (41.56% lower)**.
+- Acceltra Prime Rocket Explosion, Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor: **6.100 → 3.474s (43.05% lower)**.
+
+All eight lists are legal within three Forma. This is a shared-model build-choice signal; it does not compare native tool objectives or establish native parity, broad superiority, or live-game accuracy. Optimizer calls totaled **671.709s** in local Node (Braton **441.050s**); D170's prior 402.317s total is an uncontrolled single-run comparison, not a stable regression or browser Worker measurement. No production scoring code changed.
+
+Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD21520261213.json`. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD21520261213.json
+```
+
 # D214-MULTI-ATTACK-VIRAL-SLASH-KILL-HISTORY-ORACLE-20261213
 
 Added a two-attack stochastic Viral/Slash oracle against 3 Health. Each attack applies one equally weighted status; attack two lands at the first Slash tick time. Enumerating VV / VS / SV / SS at 25% each: VV and VS die to the second direct hit, amplified by the first Viral proc; SV and SS take that hit, then die to the first Slash tick at t=1. In SV, the same-time second Viral proc doubles the tick before it is capped to the remaining Health.
