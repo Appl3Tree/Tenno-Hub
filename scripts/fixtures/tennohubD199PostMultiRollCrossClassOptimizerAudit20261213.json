@@ -1,0 +1,97 @@
+{
+  "id": "D199-POST-MULTI-ROLL-CROSS-CLASS-OPTIMIZER-AUDIT-20261213",
+  "sourceCommit": "e09afe3a",
+  "assumptions": {
+    "faction": "Grineer",
+    "health": 100000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000,
+    "state": "realistic",
+    "slots": 8,
+    "formaLimit": 3,
+    "objective": "Expected TTK"
+  },
+  "sampling": {
+    "twoModSamplePerProfile": 256,
+    "threeModSamplePerProfile": 128,
+    "seedByProfileAndSwapSize": {
+      "Braton Prime": { "twoMod": 20261233, "threeMod": 20261236 },
+      "Cedo": { "twoMod": 20261234, "threeMod": 20261237 },
+      "Broken War": { "twoMod": 20261235, "threeMod": 20261238 }
+    },
+    "sampledPairImprovements": 0,
+    "sampledTripleImprovements": 0,
+    "allSampledBuildsCapacityLegal": true
+  },
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "optimizerTtkSeconds": 0.9984569301987838,
+      "legalOneModNeighbors": 224,
+      "improvingOneModNeighbors": 0,
+      "optimizerElapsedMs": 31553.7,
+      "bestTwoModTtkSeconds": 1.0892257420350373,
+      "twoModImprovements": 0,
+      "twoModRawProposalCoveragePercent": 1.513,
+      "bestTwoModRemoved": ["Primed Bane Of Grineer", "Hammer Shot"],
+      "bestTwoModAdded": ["High Voltage", "Vigilante Armaments"],
+      "bestThreeModTtkSeconds": 1.640322099612289,
+      "threeModImprovements": 0,
+      "threeModRawProposalCoveragePercent": 0.024,
+      "bestThreeModRemoved": ["Vile Acceleration", "Primed Bane Of Grineer", "Hammer Shot"],
+      "bestThreeModAdded": ["Critical Delay", "Shred", "Speed Trigger"]
+    },
+    {
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "optimizerTtkSeconds": 2.8907124207385304,
+      "legalOneModNeighbors": 403,
+      "improvingOneModNeighbors": 0,
+      "optimizerElapsedMs": 20288.9,
+      "bestTwoModTtkSeconds": 3.5946323395470277,
+      "twoModImprovements": 0,
+      "twoModRawProposalCoveragePercent": 0.734,
+      "bestTwoModRemoved": ["Shotgun Barrage", "Galvanized Savvy"],
+      "bestTwoModAdded": ["Repeater Clip", "Vigilante Armaments"],
+      "bestThreeModTtkSeconds": 4.2339990120668975,
+      "threeModImprovements": 0,
+      "threeModRawProposalCoveragePercent": 0.012,
+      "bestThreeModRemoved": ["Frail Momentum", "Galvanized Hell", "Shotgun Barrage"],
+      "bestThreeModAdded": ["Amalgam Shotgun Barrage", "Hell's Chamber", "Primed Blunderbuss"]
+    },
+    {
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "optimizerTtkSeconds": 8.80238712975427,
+      "legalOneModNeighbors": 322,
+      "improvingOneModNeighbors": 0,
+      "optimizerElapsedMs": 40007.9,
+      "bestTwoModTtkSeconds": 10.20366130707235,
+      "twoModImprovements": 0,
+      "twoModRawProposalCoveragePercent": 1.021,
+      "bestTwoModRemoved": ["Virulent Scourge", "Vicious Frost"],
+      "bestTwoModAdded": ["Magnetic Rush", "Organ Shatter"],
+      "bestThreeModTtkSeconds": 12.953413378839194,
+      "threeModImprovements": 0,
+      "threeModRawProposalCoveragePercent": 0.016,
+      "bestThreeModRemoved": ["Virulent Scourge", "Vicious Frost", "Primed Fury"],
+      "bestThreeModAdded": ["Gladiator Might", "Killing Blow", "Volcanic Edge"]
+    }
+  ],
+  "summary": {
+    "exactOneModNeighbors": 949,
+    "sampledTwoModBuilds": 768,
+    "sampledThreeModBuilds": 384,
+    "totalSampledMultiModBuilds": 1152,
+    "improvementsFound": 0
+  },
+  "limitations": [
+    "all scoring uses Tenno-Hub's shared Expected TTK model",
+    "the pair/triple searches are bounded seeded samples, not exhaustive neighborhoods",
+    "one-mod local stability is not global optimality",
+    "not an objective-matched native Underframe comparison or live-game validation",
+    "optimizer timing is local Node timing, not browser Worker latency"
+  ]
+}

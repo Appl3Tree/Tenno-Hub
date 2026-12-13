@@ -10661,4 +10661,21 @@ Fixture: `scripts/fixtures/tennohubD198MultiRollViralCorrosiveTransitionOracle20
 
 This remains a bounded same-volley single-Health-pool correction. Shields, Overguard, DoT timing, and general status/pool/kill history combinations remain outside this exact branch.
 
+# D199-POST-MULTI-ROLL-CROSS-CLASS-OPTIMIZER-AUDIT-20261213
+
+After the D198 scorer change, repeated full-catalog Expected TTK optimization and exact legal one-mod scans for Braton Prime, Cedo, and Broken War under Grineer / 100,000 Health / 3,000 Armor / Realistic, with eight slots and up to three Forma. The optimizer selected the same candidates and exact one-mod neighborhoods found no improvement across **949 legal neighbors**.
+
+Seeded pair and triple samples then scored **256 legal two-mod replacements** and **128 legal three-mod replacements** per profile. They found no improvements across **768 sampled pairs** or **384 sampled triples**; all generated builds passed capacity and Forma validation.
+
+| Profile | Expected TTK | Exact one-mod checks | Sampled pairs | Best pair TTK | Sampled triples | Best triple TTK |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 0.998457s | 224 | 256 | 1.089226s | 128 | 1.640322s |
+| Cedo / Normal Attack | 2.890712s | 403 | 256 | 3.594632s | 128 | 4.233999s |
+| Broken War / Normal Attack | 8.802387s | 322 | 256 | 10.203661s | 128 | 12.953413s |
+| **Total** | — | **949** | **768** | — | **384** | — |
+
+This is bounded same-model local-search evidence only. It does not establish global optimality, a native Underframe comparison, or live-game accuracy. Pair/triple samples cover a small fraction of raw proposals, and local Node runtimes do not represent browser Worker latency.
+
+Fixture: `scripts/fixtures/tennohubD199PostMultiRollCrossClassOptimizerAudit20261213.json`.
+
 # D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213

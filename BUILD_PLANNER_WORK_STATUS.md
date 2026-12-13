@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D199 post-D198 cross-class optimizer audit)
+
+- **Post-change search check:** Braton Prime, Cedo, and Broken War were rerun with the D198 scorer on Grineer / 100,000 Health / 3,000 Armor / Realistic. Their optimizer scores match the prior candidates; exact one-mod scans found **0 improvements across 949 legal neighbors**.
+- **Higher-order samples:** seeded 256-pair and 128-triple samples per profile found **0 improvements across 768 legal pairs and 384 legal triples**. Every sampled build passed capacity and Forma checks.
+- **Scores:** Braton Prime **0.998457s**, Cedo **2.890712s**, and Broken War **8.802387s** Expected TTK. Best sampled pair/triple scores were slower in all profiles.
+- **Fixture:** `scripts/fixtures/tennohubD199PostMultiRollCrossClassOptimizerAudit20261213.json`.
+- **Limits:** this is bounded local search under Tenno-Hub's model, not global-optimality, native Underframe, or live-game evidence. Pair/triple samples cover a small fraction of raw proposals; the broader 12-profile 2M-Health full audit exceeded the practical runtime window.
+- **Next:** continue broader optimizer search and full joint status/pool/tick/kill histories; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D198 bounded multi-roll Viral × Corrosive volley histories)
 
 - **Shared-model correction:** bounded Corrosive volley histories now retain the exact number of Viral procs when each projectile can produce multiple ordinary status rolls. The branch count is based on the per-projectile count outcomes and remains subject to the existing 8,192-transition ceiling; unsupported mixes and oversized trees keep their fallback.
