@@ -3087,7 +3087,6 @@ export function simulateExpectedWeaponEncounter(
                 supportedProjectileCounts === null ||
                 supportedProjectileCounts.length === 0 ||
                 supportedProjectileCounts.length > 2 ||
-                maximumProjectiles > 6 ||
                 finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 1e-9 ||
                 statusRolls <= 0 ||
                 statusRolls / projectileCount > 6 + 1e-9 ||
@@ -3318,6 +3317,9 @@ export function simulateExpectedWeaponEncounter(
                 branch: SequentialStatusBranch,
             ) => {
                 if (branch.probability <= 0) return;
+                // Bound the combined status, critical, and pool history work
+                // by transitions so deterministic high-multishot volleys can
+                // remain exact without admitting oversized branch trees.
                 totalTransitions++;
                 if (totalTransitions > maxPoolTransitionsPerEvent) {
                     overflowed = true;

@@ -1,0 +1,44 @@
+{
+  "change": "Within-volley status/armor histories use the bounded transition count instead of a fixed six-projectile cutoff.",
+  "scenario": {
+    "damageByType": { "impact": 100 },
+    "rawDamageByType": { "impact": 100 },
+    "baseDamageTotal": 100,
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100,
+    "expectedProjectiles": 8,
+    "expectedDamageMultiplier": 8,
+    "statusProcWeightsByType": { "corrosive": 1 },
+    "statusRollsPerAttack": 8,
+    "attackIntervalSeconds": 1,
+    "maxAttacks": 1,
+    "maxDurationSeconds": 1
+  },
+  "independentEnumeration": {
+    "projectiles": 8,
+    "transitions": 8,
+    "transitionBudget": 1024,
+    "armorBeforeEachPellet": [100, 74, 68, 62, 56, 50, 44, 38],
+    "directDamageByPool": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 692.4836552886494
+    },
+    "corrosiveApplications": 8
+  },
+  "previousSixProjectileCutoffFallback": {
+    "armorUsedForEachPellet": 100,
+    "directDamageByPool": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 661.4359353944899
+    }
+  },
+  "limits": [
+    "Only the shared within-volley status/armor path was widened; its other status and input eligibility checks remain.",
+    "The existing 1,024-transition cap still returns over-budget branch histories to the bounded fallback.",
+    "This does not claim exactness for unsupported projectiles or status/tick histories across the full encounter."
+  ]
+}

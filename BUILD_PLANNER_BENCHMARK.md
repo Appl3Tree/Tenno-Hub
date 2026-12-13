@@ -1,3 +1,21 @@
+# D181-HIGH-PELLET-STATUS-ARMOR-HISTORIES-20261213
+
+The exact within-volley status/armor path previously had a fixed six-projectile ceiling even though it already enforced a cumulative **1,024-transition** budget. The fixed ceiling is removed; other eligibility limits remain, and the transition budget still sends oversized stochastic histories through the established fallback.
+
+The regression uses eight 100-Impact pellets against a target with 100 Armor. Each pellet is guaranteed to apply one Corrosive proc after its own hit. Independent sequencing gives the armor values before the hits as **100 / 74 / 68 / 62 / 56 / 50 / 44 / 38**, with **692.483655 Health damage** and eight Corrosive applications. The deterministic path emits eight transitions. Under the old cutoff the bounded fallback used the initial 100 Armor on each pellet and returned **661.435935 Health damage**, understating the sequence by **31.047720**.
+
+The new regression and full `targetDamage.test.ts` file pass (**254/254**). Test-project TypeScript, focused ESLint, `git diff --check`, and the 999-module production build pass. The regression is `keeps eight-pellet deterministic Corrosive armor histories within the transition budget`.
+
+This improves exactness for supported within-volley status/armor inputs that fit the transition budget. It does not change the status/tick/kill history model across the full encounter, and over-budget inputs keep the existing bounded fallback. This is a shared math correction, not a claim of exact native sequencing for every weapon profile.
+
+Fixture: `scripts/fixtures/tennohubD181EightPelletCorrosiveArmorOracle20261213.json`.
+
+Reproduce with:
+
+```powershell
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts -t "keeps eight-pellet deterministic Corrosive armor histories"
+```
+
 # D180-STATUS-ACTIVE-MIXED-DEFENSE-EXACT-NEIGHBORHOODS-20261213
 
 The full legal one-mod neighborhood around each current Expected TTK optimizer baseline was independently exact-scored with supported status effects active. All profiles used Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, Realistic state, eight mod slots, Catalyst, MR30, up to three Forma, and no Exilus or Arcane search.

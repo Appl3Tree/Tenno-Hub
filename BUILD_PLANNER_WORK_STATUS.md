@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D181 high-pellet status/armor histories)
+
+- **Shared model correction:** the exact within-volley status/armor path no longer declines a supported attack solely because it has more than six projectiles. The existing 1,024-transition budget now bounds this branch as it already does its hit, status, and pool history work.
+- **Exact oracle:** eight projectiles each apply one guaranteed Corrosive proc after their own 100-Impact hit against 100 Armor. Later pellets see 100 / 74 / 68 / 62 / 56 / 50 / 44 / 38 Armor, for **692.483655 Health damage** and eight Corrosive applications. The old cutoff used the initial 100 Armor for every pellet and scored 661.435935.
+- **Validation:** the focused encounter suite passes **254/254**; the new regression passes independently. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the 999-module production build pass.
+- **Scope:** remaining input/status limits are unchanged; stochastic larger branches can still exceed the transition budget and use the established fallback. No weapon-specific mechanics were added, and this does not make all status/pool/tick histories jointly exact across a full encounter.
+- **Fixture:** `scripts/fixtures/tennohubD181EightPelletCorrosiveArmorOracle20261213.json`.
+- **Local sync:** the scoped source, test, fixture, and docs are applied to the port-80 checkout; its encounter suite passes **254/254**, and the planner page renders in IAB. No other browser was used.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D180 status-active mixed-defense exact neighborhoods)
 
 - **Exact cross-class audit:** rescored every legal one-mod add/remove/replace neighbor for Braton Prime / Normal Attack, Cedo / Normal Attack, and Gram Prime / Heavy Slam Attack using the finite Expected TTK objective. With status types active, no improving neighbor was found across **798 exact legal builds** (224 / 278 / 296 per profile); each optimizer baseline remained the best score in its one-mod neighborhood.

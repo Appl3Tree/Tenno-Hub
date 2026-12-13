@@ -4858,6 +4858,38 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.corrosive).toBeCloseTo(2, 10);
     });
 
+    it("keeps eight-pellet deterministic Corrosive armor histories within the transition budget", () => {
+        const projectileCount = 8;
+        const armorBeforeEachPellet = [100, 74, 68, 62, 56, 50, 44, 38];
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1 },
+            statusRollsPerAttack: projectileCount,
+        });
+        const independentlyEnumeratedDamage = armorBeforeEachPellet.reduce(
+            (sum, armor) => sum + 100 * enemyArmorDamageMultiplier(armor),
+            0,
+        );
+
+        // Each pellet guarantees one Corrosive proc after its own hit. The
+        // resulting one-state sequence is well below the 1,024-transition cap.
+        expect(result.directDamageByPool.health).toBeCloseTo(independentlyEnumeratedDamage, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(projectileCount, 10);
+    });
+
     it("applies multiple Corrosive rolls from one pellet to the next pellet", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
