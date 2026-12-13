@@ -10698,6 +10698,20 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D208-ACTIVE-STATUS-POOL-BREAK-EXPECTED-TTK-ORACLE-20261213
+
+Added an independent finite expected-TTK oracle over status, critical, Shield, and Health histories. The target has **100 Health / 400 Shields / 100 Armor** and receives two three-projectile attacks at t=0 and t=1s. Each projectile deals 100 Impact damage, has 50% 2× critical chance, and selects Corrosive or Impact equally for an expected 0.5 status rolls per projectile. Corrosive's one-stack armor strip applies only after its proc and affects later Health hits.
+
+The independent first-volley enumeration covers **8 critical masks × 27 status histories**. It finds a **0.125** kill probability at t=0. Every surviving branch is killed by the second attack at t=1s, so expected TTK is **0.125 × 0 + 0.875 × 1 = 0.875s**. `simulateExpectedWeaponEncounter` matches **0.875s**. This checks kill-time weighting across the shared direct-status/pool branch, not DoT or arbitrary event histories.
+
+The full `targetDamage.test.ts` file passes **271/271** with this regression. Fixture: `scripts/fixtures/tennohubD208ActiveStatusPoolBreakExpectedTtkOracle20261213.json`. Reproduce with:
+
+```powershell
+npx vitest run --maxWorkers=1 src/domain/logic/__tests__/targetDamage.test.ts
+```
+
+No production code changed. The result is single-target and uses deterministic projectile counts and weakspot Shield-Gate bypass; DoT and general tick/kill-history branching remain outside this oracle.
+
 # D207-MULTI-ATTACK-ACTIVE-STATUS-STARTING-POOL-HISTORY-ORACLE-20261213
 
 Added an independent exact oracle for a second attack that begins while prior Corrosive and Impact statuses remain active. The first three-projectile attack at t=0 creates **20 distinct Shield/Health and active-status states** at t=1s. The second three-projectile volley has two critical outcomes and three status outcomes per projectile, giving a per-state tree of **6 + 36 + 216 = 258 transitions** and a full upper bound of **20 × 258 = 5,160**. That is above the general 1,024 limit and below the extended 8,192 ceiling.

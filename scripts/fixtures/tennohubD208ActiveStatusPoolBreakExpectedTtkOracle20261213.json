@@ -1,0 +1,44 @@
+{
+  "id": "D208-ACTIVE-STATUS-POOL-BREAK-EXPECTED-TTK-ORACLE-20261213",
+  "scope": "finite expected TTK across direct critical, Corrosive, and pool-depletion histories",
+  "target": {
+    "health": 100,
+    "shields": 400,
+    "overguard": 0,
+    "armor": 100,
+    "shieldGateHitMode": "weakspot"
+  },
+  "attacks": {
+    "count": 2,
+    "intervalSeconds": 1,
+    "projectilesPerAttack": 3,
+    "damageByType": {
+      "impact": 100
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusRollsPerAttack": 1.5,
+    "statusWeights": {
+      "corrosive": 1,
+      "impact": 1
+    },
+    "statusCaps": {
+      "corrosive": 1,
+      "impact": 1
+    }
+  },
+  "oracle": {
+    "firstAttackCriticalHistories": 8,
+    "firstAttackStatusHistories": 27,
+    "firstAttackKillProbability": 0.125,
+    "secondAttackKillProbabilityGivenSurvival": 1,
+    "expectedTtkSeconds": 0.875
+  },
+  "method": "Independent enumeration of the first volley across all eight critical masks and 27 per-projectile Corrosive/Impact outcomes. Corrosive is applied after its projectile hits and reduces armor only for later Health hits. The first-attack kill probability is 1/8; all surviving branches die during attack two at t=1s. Thus the finite expected kill time is 0.125×0 + 0.875×1 = 0.875 seconds.",
+  "limitations": [
+    "single target and deterministic three-projectile attacks",
+    "weakspot Shield-Gate bypass",
+    "no DoT timeline or Condition Overload damage bonus",
+    "bounded finite-TTK history validation, not general status/pool/tick/kill exactness"
+  ]
+}

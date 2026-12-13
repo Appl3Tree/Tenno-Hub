@@ -5676,6 +5676,75 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.shields).toBeCloseTo(independentlyEnumeratedShieldDamage, 10);
     });
 
+    it("weights finite TTK from exact status and pool kill histories", () => {
+        const projectileCount = 3;
+        const perProjectileStatusOutcomes = [
+            { corrosive: false, probability: 0.5 },
+            { corrosive: true, probability: 0.25 },
+            { corrosive: false, probability: 0.25 },
+        ];
+        let independentlyEnumeratedFirstAttackKillProbability = 0;
+        for (let criticalMask = 0; criticalMask < 2 ** projectileCount; criticalMask++) {
+            for (let statusCode = 0; statusCode < perProjectileStatusOutcomes.length ** projectileCount; statusCode++) {
+                let remainingStatusCode = statusCode;
+                let shields = 400;
+                let health = 100;
+                let corrosiveStacks = 0;
+                let probability = 1 / (2 ** projectileCount);
+                let killed = false;
+                for (let projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++) {
+                    const statusOutcome = perProjectileStatusOutcomes[
+                        remainingStatusCode % perProjectileStatusOutcomes.length
+                    ]!;
+                    remainingStatusCode = Math.floor(
+                        remainingStatusCode / perProjectileStatusOutcomes.length,
+                    );
+                    probability *= statusOutcome.probability;
+                    if (killed) continue;
+
+                    const rawDamage = 100 * ((criticalMask & (1 << projectileIndex)) !== 0 ? 2 : 1);
+                    if (shields > 0) {
+                        shields = Math.max(0, shields - rawDamage);
+                    } else {
+                        const armorStrip = corrosiveStacks > 0 ? 0.26 : 0;
+                        health -= rawDamage * enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+                        killed = health <= 0;
+                    }
+                    if (!killed && statusOutcome.corrosive) corrosiveStacks = 1;
+                }
+                if (killed) independentlyEnumeratedFirstAttackKillProbability += probability;
+            }
+        }
+
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 100,
+            shields: 400,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            enemyShieldGateHitMode: "weakspot",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 2,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1, impact: 1 },
+            statusStackCaps: { corrosive: 1, impact: 1 },
+            statusRollsPerAttack: projectileCount * 0.5,
+        });
+
+        const independentlyEnumeratedExpectedTtk = 1 - independentlyEnumeratedFirstAttackKillProbability;
+        expect(independentlyEnumeratedFirstAttackKillProbability).toBeCloseTo(0.125, 10);
+        expect(independentlyEnumeratedExpectedTtk).toBeCloseTo(0.875, 10);
+        expect(result.timeToKillSeconds).toBeCloseTo(independentlyEnumeratedExpectedTtk, 9);
+    });
+
     it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
         const projectileCount = 3;
         const result = simulateExpectedWeaponEncounter({

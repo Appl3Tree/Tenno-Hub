@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D208 finite TTK across status and pool kill histories)
+
+- **Finite encounter oracle:** tested two three-projectile attacks one second apart against 100 Health / 400 Shields / 100 Armor, with weakspot Shield-Gate bypass, 50% 2× critical chance, and equal Corrosive/Impact proc weights.
+- **Exact result:** independent enumeration of **8 first-attack critical histories × 27 status histories** gives a **0.125** first-attack kill probability; every surviving branch dies on the second attack. The expected kill time is **0.875s**, matching `simulateExpectedWeaponEncounter`.
+- **Validation:** `targetDamage.test.ts` passes **271/271**. Fixture: `scripts/fixtures/tennohubD208ActiveStatusPoolBreakExpectedTtkOracle20261213.json`.
+- **Limits:** one target, deterministic three-projectile attacks, no DoT, and weakspot Shield-Gate bypass. This checks finite kill-time weighting across direct status/pool histories; it does not prove exact DoT or general multi-event kill histories.
+- **Next:** extend shared finite-history validation to status-tick/death transitions and keep optimizer quality audits cross-class; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D207 active status tree across multiple starting pool histories)
 
 - **Exact encounter oracle:** added a second multi-attack oracle where Corrosive and Impact remain active at the next attack instead of expiring. Three-projectile attacks at t=0 and t=1s create **20 distinct Shield/Health plus active-status states** at attack two.
