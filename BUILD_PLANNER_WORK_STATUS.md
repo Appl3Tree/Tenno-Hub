@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D198 bounded multi-roll Viral × Corrosive volley histories)
+
+- **Shared-model correction:** bounded Corrosive volley histories now retain the exact number of Viral procs when each projectile can produce multiple ordinary status rolls. The branch count is based on the per-projectile count outcomes and remains subject to the existing 8,192-transition ceiling; unsupported mixes and oversized trees keep their fallback.
+- **Exact oracle:** four projectiles, two equally weighted Corrosive/Viral rolls per projectile, and independent 50% 2× critical hits were enumerated across 16 critical masks × 81 status histories. The **1,554-transition** tree matches **957.968431 Health damage** and **4 expected applications of each status**.
+- **Validation:** `targetDamage.test.ts` passes **263/263**; the multi-roll exact oracle, test-project TypeScript, focused ESLint, `git diff --check`, and 999-module production build pass.
+- **Fixture:** `scripts/fixtures/tennohubD198MultiRollViralCorrosiveTransitionOracle20261213.json`.
+- **Limits:** this retains exact cumulative projectile order for a bounded single-Health-pool volley without Shields or Overguard, per-status damage bonuses, or DoT. It does not make all encounter status, pool, tick, and kill histories jointly exact.
+- **Next:** continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D197 representative cross-class Expected TTK audit)
 
 - **Optimizer audit:** Braton Prime, Cedo, and Broken War Normal Attack profiles were optimized and checked across **949 legal one-mod neighbors** on Grineer / 100,000 Health / 3,000 Armor / Realistic, with eight slots and up to three Forma. No profile had a lower-TTK legal one-mod neighbor.

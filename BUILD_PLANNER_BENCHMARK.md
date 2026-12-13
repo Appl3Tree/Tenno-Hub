@@ -10651,4 +10651,14 @@ A 12-profile version at 2,000,000 Health was stopped after more than seven minut
 
 Fixture: `scripts/fixtures/tennohubD197RepresentativeCrossClassExpectedTtkAudit20261213.json`.
 
+# D198-MULTI-ROLL-VIRAL-CORROSIVE-TRANSITION-ORACLE-20261213
+
+Extended bounded same-volley Corrosive histories to retain the exact Viral proc count when each projectile has multiple ordinary status rolls. The full critical × per-projectile status-count tree is measured before choosing the existing 1,024-transition budget or the narrowly scoped 8,192-transition Corrosive budget; unsupported mixes and over-budget events keep the established fallback.
+
+The independent four-projectile oracle uses two equally weighted Corrosive/Viral rolls per projectile and 50% 2× critical chance. It enumerates **16 critical masks × 81 per-projectile status-count histories**; the exact tree uses **1,554 cumulative transitions** and yields **957.968431 expected direct Health damage**, **4 expected Corrosive applications**, and **4 expected Viral applications**. The `targetDamage.test.ts` file passes **263/263** after the change.
+
+Fixture: `scripts/fixtures/tennohubD198MultiRollViralCorrosiveTransitionOracle20261213.json`.
+
+This remains a bounded same-volley single-Health-pool correction. Shields, Overguard, DoT timing, and general status/pool/kill history combinations remain outside this exact branch.
+
 # D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213

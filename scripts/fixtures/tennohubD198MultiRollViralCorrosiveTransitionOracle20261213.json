@@ -1,0 +1,44 @@
+{
+  "id": "D198-MULTI-ROLL-VIRAL-CORROSIVE-TRANSITION-ORACLE-20261213",
+  "scope": "bounded same-volley repeated Viral and Corrosive proc counts with critical outcomes",
+  "target": {
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100
+  },
+  "attack": {
+    "projectiles": 4,
+    "damageByType": {
+      "impact": 100
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusRolls": 8,
+    "rollsPerProjectile": 2,
+    "statusWeights": {
+      "corrosive": 1,
+      "viral": 1
+    }
+  },
+  "oracle": {
+    "criticalHistories": 16,
+    "perProjectileStatusCountOutcomes": 3,
+    "statusHistories": 81,
+    "cumulativeTransitions": 1554,
+    "generalTransitionBudget": 1024,
+    "extendedTransitionBudget": 8192,
+    "expectedDirectHealthDamage": 957.9684312965013,
+    "expectedCorrosiveApplications": 4,
+    "expectedViralApplications": 4
+  },
+  "method": "Independent enumeration of every critical mask and per-projectile pair of status rolls (Corrosive/Corrosive, mixed, or Viral/Viral). Each later projectile uses the cumulative prior Corrosive strip and Viral stack count.",
+  "limitations": [
+    "one target health pool only",
+    "no Shields or Overguard",
+    "deterministic projectile count",
+    "two status rolls per projectile",
+    "no per-status damage bonus or DoT timeline",
+    "other status mixes and transition trees above the configured bounds retain existing fallbacks"
+  ]
+}
