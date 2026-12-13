@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D168 independent mixed-defense Expected TTK pair holdout)
+
+- **Independent-seed result:** seed `20261267` sampled **64 legal two-mod replacements in each of 12 profiles** under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. It found **zero improving pairs across 768 legal builds** from **1,594 raw proposals**. The profiles cover rifle, hybrid shotgun, Incarnon secondary, spooling rifle, melee, beam secondary, bow, Incarnon explosive, explosive primary, Archgun, companion weapon, and heavy melee.
+- **Runtime:** optimizer calls totaled **1,202.85s (20m 3s)** in desktop Node; Soma Prime / Fully Spooled alone took **440.88s (7m 21s)**. D165 totaled 1,329.3s, but these are uncontrolled single runs with seed-dependent starting builds, so this is not a demonstrated speedup. The Soma result reinforces that browser Worker responsiveness remains an open shared-search issue.
+- **Fixture:** `scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261267D168.json`.
+- **Limits and scope:** the sample found no miss among the sampled legal pairs; it does not establish full-pool optimality, global optimality, Underframe superiority, or native parity. No production source changed, no browser Worker timing or Underframe replay was collected, and detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D167 cross-class Expected TTK cache parity)
 
 - **Math-preservation replay:** after D166, replayed the exact D165 mixed Corpus setup for Braton Prime, Gram Prime, Laetum, Kuva Nukor, and Nataruk. All five returned the same selected builds, Expected TTKs, and encounter DPS as D165. The profiles cover rifle, melee, Incarnon secondary, beam secondary, and bow scoring.

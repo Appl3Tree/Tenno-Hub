@@ -1,3 +1,28 @@
+# D168-INDEPENDENT-MIXED-DEFENSE-EXPECTED-TTK-PAIR-HOLDOUT-20261213
+
+Seed `20261267` independently sampled 64 legal two-mod replacements in each of 12 profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with eight slots and up to three Forma. Each candidate replaced exactly two installed mods with distinct eligible full-catalog mods, reassigned slots, and was scored by exact finite Expected TTK. The run found zero sampled improvements across 768 legal builds from 1,594 raw proposals. Full machine-readable results: `scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261267D168.json`.
+
+| Profile | Optimizer Expected TTK | Optimizer elapsed | Legal pairs | Improving pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 3.9118s | 112.93s | 64 | 0 |
+| Cedo / Normal Attack | 10.4900s | 35.99s | 64 | 0 |
+| Laetum / Normal Attack | 4.0000s | 93.94s | 64 | 0 |
+| Soma Prime / Fully Spooled | 5.9647s | 440.88s | 64 | 0 |
+| Broken War / Normal Attack | 38.9845s | 68.69s | 64 | 0 |
+| Kuva Nukor / Normal Attack | 3.5625s | 79.88s | 64 | 0 |
+| Nataruk / Perfect Shot | 5.8618s | 76.35s | 64 | 0 |
+| Torid / Grenade Impact | 7.5000s | 75.32s | 64 | 0 |
+| Tenet Envoy / Rocket Explosion | 6.1667s | 62.03s | 64 | 0 |
+| Mausolon (Archwing) / Auto | 4.3600s | 24.18s | 64 | 0 |
+| Verglas Prime / Normal Attack | 5.1250s | 83.91s | 64 | 0 |
+| Gram Prime / Heavy Slam Attack | 7.7125s | 48.76s | 64 | 0 |
+
+Total optimizer elapsed was **1,202.85s (20m 3s)**; Soma Prime alone accounted for **440.88s (7m 21s)**. D165's corresponding total was 1,329.3s, but both are uncontrolled single runs and use seed-dependent starting builds, so the difference is not a speedup claim. The long Soma call keeps browser Worker latency and shared-search runtime investigation open.
+
+This is bounded candidate-quality evidence for the sampled mixed-defense profiles only. It does not establish full-pool/global optimality, Underframe superiority, or native parity; no native Underframe replay or browser Worker measurement was taken. No production source changed in this audit, and weapon-specific mechanics remain paused.
+
+Reproduce the full sample with `node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261267 --samples=64 --swap-size=2 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261267D168.json`.
+
 # D167-CROSS-CLASS-EXPECTED-TTK-CACHE-PARITY-20261213
 
 After the D166 per-simulation critical-hit outcome cache change, the exact D165 optimizer profile was replayed for five representative weapon categories under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, and up to three Forma. Each current-source run used the same profile target, candidate pool, and objective as D165. The D165 baseline fixture is `scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261266D165.json`; current outputs and equality flags are summarized in `scripts/fixtures/tennohubD167CrossClassExpectedTtkCacheParity20261213.json`.
