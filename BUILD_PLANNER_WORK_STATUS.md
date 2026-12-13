@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (post-D157 cross-class saved-build replay)
+
+- **Replay:** Re-scored four saved Underframe Auto Build lists and fresh Tenno-Hub Expected TTK candidates on the same current finite model, Realistic conditionals, eight standard slots, Catalyst, and up to three Forma. The reports were run one profile at a time after the combined run produced no interim output.
+- **Results:** Lex Prime **1.9231→1.3462s** (**30.00% lower**); Braton Prime **43.0000→11.1718s** (**74.02% lower**); Gram Prime **46.2042→27.0000s** (**41.56% lower**); Acceltra Prime / Rocket Explosion **6.1000→3.4737s** (**43.05% lower**). All four Tenno-Hub candidates are capacity-legal within **2–3 Forma**. Search evaluated **679 / 510 / 510 / 1,227** candidates in **44.47 / 339.63 / 52.11 / 62.81s** respectively.
+- **Limits:** These are same-model build-choice signals from saved captures, not objective-matched native Underframe results, global-optimality proof, or live-game validation. Some captured lists were made for different original targets. They do not show that D157 caused the score differences. No production code changed.
+- **Fixtures:** `tennohubUnderframeLexPrimeExpectedTtkPostD15720261213.json`, `tennohubUnderframeBratonPrimeExpectedTtkPostD15720261213.json`, `tennohubUnderframeGramPrimeExpectedTtkPostD15720261213.json`, and `tennohubUnderframeAcceltraPrimeExpectedTtkPostD15720261213.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (fractional magazine cadence consistency)
 
 - **Shared math correction:** finite encounter scoring previously floored fractional attacks-per-magazine while the damage calculator retained the fraction. This misaligned reload timing, ramp resets, and first/last-shot bonuses. Fractional counts now use a balanced floor/ceiling cycle (7.5 becomes 7, 8, 7, 8, ...); direct TTK, expected encounters, burst/Auto-Spool clocks, and ramp averages use the same magazine positions. Integer magazine behavior keeps its fast path and existing results.

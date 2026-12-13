@@ -1,3 +1,25 @@
+# D158-POST-D157-CROSS-CLASS-SAVED-BUILD-REPLAY-20261213
+
+Four saved Underframe Auto Build lists were rescored alongside fresh Tenno-Hub finite Expected TTK candidates on each profile's same current target, using Realistic conditionals, eight standard slots, Catalyst, max-rank search, and up to three Forma. The replays use the current source after D157; this is a refreshed build-choice comparison, not a claim that D157 caused a particular result.
+
+| Profile | Saved Underframe list | Tenno-Hub candidate | Same-model TTK reduction | Search |
+| --- | ---: | ---: | ---: | --- |
+| Lex Prime | 1.923077s | 1.346154s | 30.00% | 679 candidates, 44.47s, legal at 2 Forma |
+| Braton Prime | 43.000000s | 11.171772s | 74.02% | 510 candidates, 339.63s, legal at 3 Forma |
+| Gram Prime | 46.204201s | 27.000000s | 41.56% | 510 candidates, 52.11s, legal at 3 Forma |
+| Acceltra Prime / Rocket Explosion | 6.100000s | 3.473684s | 43.05% | 1,227 candidates, 62.81s, legal at 2 Forma |
+
+The candidates and captured lists are rescored by the same Tenno-Hub model, so the percentages compare build choices under that model. Underframe's native Auto Build objective and mechanics are not assumed to match. Several captures were created for a different target than the finite target used here. This does not establish native parity, broad superiority, global optimality, or live-game accuracy. All four per-profile reports are under `scripts/fixtures/tennohubUnderframe*ExpectedTtkPostD15720261213.json`.
+
+Reproduce one profile at a time with:
+
+```sh
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts '--weapon=Lex Prime' --output=scripts/fixtures/tennohubUnderframeLexPrimeExpectedTtkPostD15720261213.json
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts '--weapon=Braton Prime' --output=scripts/fixtures/tennohubUnderframeBratonPrimeExpectedTtkPostD15720261213.json
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts '--weapon=Gram Prime' --output=scripts/fixtures/tennohubUnderframeGramPrimeExpectedTtkPostD15720261213.json
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts '--weapon=Acceltra Prime' --output=scripts/fixtures/tennohubUnderframeAcceltraPrimeExpectedTtkPostD15720261213.json
+```
+
 # D157-FRACTIONAL-MAGAZINE-CADENCE-20261213
 
 Finite encounter scoring previously floored fractional attacks per magazine, while calculator averages and magazine duty cycle retained the fractional count. For 7.5 effective attacks per magazine, finite scoring therefore reloaded every 7 attacks, while the Burst/Sustained calculation used 7.5 when averaging first/last-shot bonuses and damage ramps.
