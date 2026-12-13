@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D165 mixed-defense Expected TTK pair holdout and runtime)
+
+- **Independent-seed result:** seed `20261266` sampled **64 legal two-mod replacements in each of 12 profiles** on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. It found **zero improving pairs across 768 legal builds** from **1,651 raw proposals** out of **573,132** possible tuples (**0.288%** sampled coverage). Profiles span Primary, Secondary, Shotgun, Melee, Archgun, Companion, Bow, Incarnon, and explosive classes.
+- **Runtime finding:** optimizer calls totaled **1,329.3s (22m 9s)** in desktop Node; Soma Prime / Fully Spooled alone took **558.6s**. This is a serious search-latency signal, not browser Worker timing. It establishes a priority for the next shared-search investigation; no code changed in this audit.
+- **Selected TTKs:** Braton Prime **3.9118s**, Cedo **10.49s**, Laetum **4.0000s**, Soma Prime **5.9647s**, Broken War **38.9845s**, Kuva Nukor **3.5600s**, Nataruk **5.8600s**, Torid **7.5000s**, Acceltra Prime **3.4737s**, Mausolon (Archwing) **4.3600s**, Helstrum **206.0000s**, and Gram Prime **7.7100s**.
+- **Fixture:** `scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261266D165.json`.
+- **Limits and next:** this is a bounded pair sample, not exhaustive optimizer quality, global optimality, Underframe superiority, or gameplay validation. Next investigate optimizer runtime by identifying the general hot path and reducing redundant search work while preserving exact objective ranking. Detailed weapon-specific mechanics remain paused.
+- **Sync:** pending the D165 fixture/documentation push and local checkout update.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D164 independent mixed-pool pair holdout)
 
 - **Independent-seed result:** seed `20261249` found **zero improving legal two-mod replacements across 3,072 samples** from **6,057 raw proposals** in 12 mixed-defense profiles covering Primary, Secondary, Shotgun, Melee, Archwing, companion, bow, and explosive classes. Each profile contributed 256 exact-scored legal pairs.

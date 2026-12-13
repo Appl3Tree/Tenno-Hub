@@ -1,3 +1,32 @@
+# D165-MIXED-DEFENSE-EXPECTED-TTK-PAIR-HOLDOUT-AND-RUNTIME-20261213
+
+Seed `20261266` sampled **64 legal two-mod replacements in each of 12 profiles** against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each sample exact-scores accepted legal builds for finite Expected TTK using eight slots, a Catalyst, MR30, at most three Forma, and no Arcane or Exilus search. The sampler accepted **768 legal pairs** from **1,651 examined proposals** out of a combined **573,132** raw tuples (**0.288%** coverage). It found **zero improving pairs**.
+
+| Profile | Optimizer Expected TTK | Optimizer elapsed | Sampled legal pairs | Improving pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 3.9118s | 133.31s | 64 | 0 |
+| Cedo / Normal Attack | 10.4900s | 38.62s | 64 | 0 |
+| Laetum / Normal Attack | 4.0000s | 110.69s | 64 | 0 |
+| Soma Prime / Fully Spooled | 5.9647s | 558.60s | 64 | 0 |
+| Broken War / Normal Attack | 38.9845s | 71.62s | 64 | 0 |
+| Kuva Nukor / Normal Attack | 3.5600s | 88.39s | 64 | 0 |
+| Nataruk / Perfect Shot | 5.8600s | 78.91s | 64 | 0 |
+| Torid / Grenade Impact | 7.5000s | 82.57s | 64 | 0 |
+| Acceltra Prime / Rocket Explosion | 3.4737s | 63.41s | 64 | 0 |
+| Mausolon (Archwing) / Auto | 4.3600s | 25.28s | 64 | 0 |
+| Helstrum / Explosion | 206.0000s | 29.36s | 64 | 0 |
+| Gram Prime / Heavy Slam Attack | 7.7100s | 48.57s | 64 | 0 |
+
+The 12 optimizer calls totaled **1,329.3s (22m 9s)** in desktop Node. Soma Prime / Fully Spooled took **558.6s**, the longest call. This is a major runtime signal but not a browser Worker benchmark; it motivates profiling the shared search path before further broad TTK sampling. No production code changed in this audit.
+
+Fixture: `scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261266D165.json`. Reproduce with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261266 --samples=64 --swap-size=2 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 > scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261266D165.json
+```
+
+The sample covers **0.288%** of the raw pair proposal space and does not establish exhaustive pair quality, global optimality, Underframe superiority, native parity, or live-game behavior. The high runtime is the next shared-search task; do not use these timings as user-facing browser latency estimates.
+
 # D164-INDEPENDENT-FIXED-WINDOW-MIXED-POOL-PAIR-HOLDOUT-20261213
 
 As an independent-seed check of D163's generic faction-damage + Status Chance pair reserve, seed `20261249` sampled **256 legal two-mod replacements in each of 12 profiles** against Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The profiles span Primary, Secondary, Shotgun, Melee, Archwing, companion, bow, and explosive classes. The sampler found **zero improving pairs across 3,072 legal builds** from **6,057 raw proposals**.
