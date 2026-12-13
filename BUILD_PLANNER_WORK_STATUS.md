@@ -9,7 +9,7 @@ Last updated: 2026-12-13
 - **Selected TTKs:** Braton Prime **3.9118s**, Cedo **10.49s**, Laetum **4.0000s**, Soma Prime **5.9647s**, Broken War **38.9845s**, Kuva Nukor **3.5600s**, Nataruk **5.8600s**, Torid **7.5000s**, Acceltra Prime **3.4737s**, Mausolon (Archwing) **4.3600s**, Helstrum **206.0000s**, and Gram Prime **7.7100s**.
 - **Fixture:** `scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261266D165.json`.
 - **Limits and next:** this is a bounded pair sample, not exhaustive optimizer quality, global optimality, Underframe superiority, or gameplay validation. Next investigate optimizer runtime by identifying the general hot path and reducing redundant search work while preserving exact objective ranking. Detailed weapon-specific mechanics remain paused.
-- **Sync:** pending the D165 fixture/documentation push and local checkout update.
+- **Sync:** commit `36fb7696` is pushed to remote `main`. The D165 documentation and fixture are applied to the port-80 checkout; the JSON parses and matches the committed fixture semantically. Existing local edits were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D164 independent mixed-pool pair holdout)
 
