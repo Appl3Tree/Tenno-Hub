@@ -153,6 +153,49 @@ describe("shared optimizer score proxy", () => {
             expect(boostedScore).toBeCloseTo(baseScore * boostedStats.magazineAverageDamageMultiplier, 10);
         }
     });
+
+    it("preserves per-shot interaction between magazine bonuses and weapon damage ramp", () => {
+        const weapon = makeWeapon({
+            fireRate: 10,
+            magazineSize: 10,
+            reloadTime: 1.2,
+            selectedAttackDamageRamp: {
+                minimumDamageMultiplier: 0.5,
+                rampToFullSeconds: 1,
+                idleBeforeDecaySeconds: 0,
+                decayToMinimumSeconds: 1,
+            },
+        });
+        const firstShotBonus = { ...emptyEffect(), firstShotMagazineDamageBonus: 1 };
+        const target = { health: 1_000_000, shields: 0, overguard: 0, armor: 0 };
+        const baseMetrics = calculateBuild(weapon, []);
+        const boostedMetrics = calculateBuild(weapon, [firstShotBonus]);
+        const baseStats = baseMetrics.modded;
+        const boostedStats = boostedMetrics.modded;
+        const freshRampAverage = 0.725;
+        const freshCombinedAverage = 0.775;
+        const sustainedRampAverage = 0.775;
+        const sustainedCombinedAverage = 0.83;
+
+        expect(baseStats.freshMagazineDamageMultiplier).toBeCloseTo(freshRampAverage, 12);
+        expect(baseStats.sustainedDamageMultiplier).toBeCloseTo(sustainedRampAverage, 12);
+        expect(boostedStats.magazineAverageDamageMultiplier).toBeCloseTo(1.1, 12);
+        expect(boostedStats.freshMagazineCombinedDamageMultiplier).toBeCloseTo(freshCombinedAverage, 12);
+        expect(boostedStats.sustainedCombinedDamageMultiplier).toBeCloseTo(sustainedCombinedAverage, 12);
+        expect(boostedMetrics.burstDPS / baseMetrics.burstDPS)
+            .toBeCloseTo(freshCombinedAverage / freshRampAverage, 10);
+        expect(boostedMetrics.sustainedDPS / baseMetrics.sustainedDPS)
+            .toBeCloseTo(sustainedCombinedAverage / sustainedRampAverage, 10);
+
+        for (const goal of ["burst", "scaling", "timeToKill", "windowDps"] as const) {
+            const baseScore = debugScoreBuild(weapon, [], goal, "", null, target);
+            const boostedScore = debugScoreBuild(weapon, [firstShotBonus], goal, "", null, target);
+            const expectedRatio = goal === "burst"
+                ? freshCombinedAverage / freshRampAverage
+                : sustainedCombinedAverage / sustainedRampAverage;
+            expect(boostedScore / baseScore).toBeCloseTo(expectedRatio, 10);
+        }
+    });
 });
 
 describe("Beast Claw Conditioning optimizer legality", () => {

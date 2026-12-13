@@ -446,6 +446,9 @@ export interface ModdedWeaponStats {
     firstAttackDamageMultiplier: number;
     freshMagazineDamageMultiplier: number;
     sustainedDamageMultiplier: number;
+    /** Combined per-shot average, preserving interaction between damage ramp and first/last-shot bonuses. */
+    freshMagazineCombinedDamageMultiplier: number;
+    sustainedCombinedDamageMultiplier: number;
     /** Magazine firing-time share of a repeating fire/reload cycle. */
     magazineDutyCycle: number;
     /** Additive ammo efficiency after the ordinary 75% upper cap. Transformed Incarnons ignore it. */
@@ -3172,6 +3175,8 @@ export function calculateBuild(
         fireRate,
         reloadTime,
         ignoresReloadAndMagazine || infiniteAmmoActive,
+        activeFirstShotMagazineDamageBonus,
+        activeLastShotMagazineDamageBonus / Math.max(1, damageWeightedMultishot),
     );
     const magazineDuration = infiniteAmmoActive ? 0 : shotsPerMag / Math.max(0.0001, fireRate);
     const magazineDutyCycle = shotsPerMag <= 0
@@ -4004,6 +4009,10 @@ export function calculateBuild(
         firstAttackDamageMultiplier: damageRampMultipliers.firstAttack,
         freshMagazineDamageMultiplier: damageRampMultipliers.freshMagazineAverage,
         sustainedDamageMultiplier: damageRampMultipliers.sustainedAverage,
+        freshMagazineCombinedDamageMultiplier:
+            damageRampMultipliers.freshMagazineAverageWithMagazineBonuses,
+        sustainedCombinedDamageMultiplier:
+            damageRampMultipliers.sustainedAverageWithMagazineBonuses,
         magazineDutyCycle,
         ammoEfficiencyBonus,
         infiniteAmmoActive,
@@ -4193,7 +4202,7 @@ export function calculateBuild(
     }
 
     const burstDPS = ammoGateSatisfied
-        ? averageShotDamage * burstFireRate * damageRampMultipliers.freshMagazineAverage * magazineAverageDamageMultiplier
+        ? averageShotDamage * burstFireRate * damageRampMultipliers.freshMagazineAverageWithMagazineBonuses
         : 0;
     const hasActiveBurstOnlyDamageSnapshot = modded.strainInfectionCritDamageBonus > 0 ||
         modded.strainFeverDamageBonus > 0 ||
@@ -4213,7 +4222,8 @@ export function calculateBuild(
         : undefined;
     const sustainedDPS = ammoGateSatisfied
         ? sustainedSnapshotFreeDps ??
-            averageShotDamageWithoutDeadlyManeuvers * fireRate * magazineDutyCycle * damageRampMultipliers.sustainedAverage * magazineAverageDamageMultiplier
+            averageShotDamageWithoutDeadlyManeuvers * fireRate * magazineDutyCycle *
+                damageRampMultipliers.sustainedAverageWithMagazineBonuses
         : 0;
 
     return { modded, burstDPS, sustainedDPS };

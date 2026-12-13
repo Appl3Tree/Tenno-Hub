@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (per-shot magazine bonus and damage-ramp interaction)
+
+- **Shared math correction:** first/last-shot magazine bonuses and a weapon's per-shot damage ramp are now averaged together on the same magazine positions. Previously, the average ramp and average magazine bonus were multiplied as if independent, even though both vary with shot position. `calculateBuild`'s Burst/Sustained DPS and the shared optimizer proxies now use the combined average. Already-averaged DoT is scaled by the combined factor divided by its magazine average, preserving the same correlation without applying the magazine bonus twice. Finite encounter scoring already applies both factors to each timed event and is unchanged.
+- **Exact oracle:** over ten attacks, a fresh ramp from 0.5 to 0.95 averages **0.725**. A +100% first-shot bonus makes the exact per-shot average **0.775**; multiplying separate averages gives **0.7975**. In the sustained synthetic cycle, the ramp average is **0.775** and the combined first-shot factor is **0.83**, versus **0.8525** from separate averages. Tests also cover simultaneous first/last-shot bonuses and a fractional 7.5-shot magazine average.
+- **Validation:** six focused tests across `weaponDamageRamp.test.ts`, `buildOptimizer.test.ts`, and the relevant `damageCalc.test.ts` ramp cases pass. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. A broader `damageCalc.test.ts` invocation was interrupted without a final report after its known catalog-fixture failure markers; aggregate validation remains open.
+- **Scope:** this is a shared calculation correction; no weapon-specific mechanic was added. Underframe comparison and live browser Worker timing remain separate open checks.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (shared DoT magazine-scaling correction)
 
 - **Optimizer math correction:** `calculateBuild`'s `dotDpsByType` already includes `magazineAverageDamageMultiplier`, but the shared score path multiplied those DoTs by a damage-ramp factor that included the same magazine average again. This overstated status damage in Burst and Scaling scores and could skew Expected TTK / fixed-window candidate shortlists. The score path now applies the appropriate fresh/sustained damage ramp to already-averaged DoT, while direct damage still receives the magazine average once. The same correction covers linked steady-state DoT values, which are built from `dotDpsByType`.

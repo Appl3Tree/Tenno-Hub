@@ -1184,20 +1184,19 @@ function scoreEffectsCore(
     // Ramp-adjusted Burst and Sustained DPS have different damage multipliers;
     // use the independent magazine duty cycle instead of dividing those values.
     const sustainedDutyCycle = modded.fireRate > 0 ? modded.magazineDutyCycle : 0;
-    const damageRampMultiplier = (goal === "burst"
-        ? modded.freshMagazineDamageMultiplier
-        : modded.sustainedDamageMultiplier) * modded.magazineAverageDamageMultiplier;
+    const damageRampMultiplier = goal === "burst"
+        ? modded.freshMagazineCombinedDamageMultiplier
+        : modded.sustainedCombinedDamageMultiplier;
     // dotDpsByType already includes the first/last-shot magazine average in
-    // calculateBuild. Keep the separate damage-ramp factor here, but do not
-    // apply magazineAverageDamageMultiplier to the same DoT seed a second time.
-    const statusDamageRampMultiplier = goal === "burst"
-        ? modded.freshMagazineDamageMultiplier
-        : modded.sustainedDamageMultiplier;
-    const sustainedStatusDamageRampMultiplier = modded.sustainedDamageMultiplier;
+    // calculateBuild. Convert the combined per-shot ramp/bonus average to a
+    // factor on that pre-averaged DoT so their correlation is retained once.
+    const magazineAverageDamageMultiplier = Math.max(1e-12, modded.magazineAverageDamageMultiplier);
+    const statusDamageRampMultiplier = damageRampMultiplier / magazineAverageDamageMultiplier;
+    const sustainedStatusDamageRampMultiplier =
+        modded.sustainedCombinedDamageMultiplier / magazineAverageDamageMultiplier;
     const attackRate = goal === "burst" ? burstAttackRate : burstAttackRate * sustainedDutyCycle;
     const killCadenceAttackRate = burstAttackRate * sustainedDutyCycle;
-    const killCadenceDamageRampMultiplier =
-        modded.sustainedDamageMultiplier * modded.magazineAverageDamageMultiplier;
+    const killCadenceDamageRampMultiplier = modded.sustainedCombinedDamageMultiplier;
     const dotDutyCycle = goal === "burst"
         ? (modded.fireRate > 0 ? modded.burstFireRate / modded.fireRate : 0)
         : sustainedDutyCycle;

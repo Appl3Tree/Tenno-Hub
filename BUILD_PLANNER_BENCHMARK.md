@@ -1,3 +1,19 @@
+# D156-PER-SHOT-MAGAZINE-BONUS-RAMP-AVERAGING-20261213
+
+First/last-shot magazine bonuses and a weapon's damage ramp both vary by attack position inside the magazine. Multiplying their separate averages assumes independence and is wrong when both effects are present. For a fresh ten-shot sequence ramping from 0.5 by 0.05 per attack, the ramp average is **0.725**. With +100% damage on the first shot, the exact average of the ten per-shot products is **0.775**. The previous product of separate averages was `0.725 × 1.1 = 0.7975`.
+
+The sustained oracle uses the same ramp with a reload cycle that stabilizes at 0.55 for the first attack and reaches 1.0 by the last. Its pure ramp average is **0.775**; the +100% first-shot bonus produces **0.83**, while separate averages produce **0.8525**. A two-ended test also covers simultaneous first- and last-shot bonuses. A 7.5-shot case confirms the combined factor uses the same fractional magazine count as the existing magazine-average calculation.
+
+`calculateDamageRampMultipliers` now returns the fresh and sustained averages with magazine-position bonuses folded in at the corresponding first/last attack ramp values. The ordinary ramp-only fields remain available. `calculateBuild` uses the combined factors for Burst and Sustained DPS. The shared optimizer uses the combined factor for direct damage and converts it back to a ramp-only factor for `dotDpsByType`, which already contains the magazine average. Finite encounter scoring remains event-timed and unchanged.
+
+Focused validation passed six tests across `weaponDamageRamp.test.ts`, `buildOptimizer.test.ts`, and the matching damage-ramp cases in `damageCalc.test.ts`. TypeScript, focused ESLint, `git diff --check`, and the 999-module production build pass. The broader `damageCalc.test.ts` invocation was interrupted without a final report; its known unrelated catalog-fixture failures remain open. This is a general math correction, not a weapon-specific mechanic or an Underframe comparison.
+
+## Reproduce
+
+```sh
+npx vitest run src/domain/logic/__tests__/weaponDamageRamp.test.ts src/domain/logic/__tests__/buildOptimizer.test.ts src/domain/logic/__tests__/damageCalc.test.ts -t "averages magazine-position bonuses|uses the same fractional magazine count|applies the magazine-average damage bonus once|preserves per-shot interaction|applies the verified fresh-magazine and sustained damage ramp|applies sourced non-Phantasma ramps" --reporter=dot
+```
+
 # D155-SHARED-DOT-MAGAZINE-SCALING-CORRECTION-20261213
 
 `calculateBuild` stores `dotDpsByType` with the first/last-shot magazine-average damage multiplier already applied. The shared optimizer score path then multiplied those status values by `damageRampMultiplier`, which also contained `magazineAverageDamageMultiplier`. That applied the magazine-average bonus twice to ordinary steady-state status DoT. It inflated Burst and Scaling scores and could mis-rank Expected TTK and strict fixed-window search shortlists. Direct damage was correctly multiplied once.
