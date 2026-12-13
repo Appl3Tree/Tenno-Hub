@@ -10485,3 +10485,18 @@ node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="C
 ```
 
 # D184-CEDO-CORPUS-STATUS-ACTIVE-PAIR-SAMPLE-20261214
+# D186-LEX-PRIME-CORPUS-STATUS-ACTIVE-PAIR-SAMPLE-20261216
+
+Seed `20261216` sampled **256 exact legal two-mod replacements** around the Lex Prime / Normal Attack Expected TTK optimizer baseline under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No sampled build improved on the optimizer's **4.686813s** TTK. The best sampled candidate was slower at **7.051988s**. All candidates were rescored with the shared status-active finite encounter model and fit within the three-Forma budget.
+
+The sample examined **502 raw proposals** from a universe of 54,684 (0.918%); 256 legal pairs were accepted. The optimizer baseline run took 50.3s in this uncontrolled local run. This extends the status-active mixed-Corpus pair checks from shotgun, rifle, and melee profiles to a secondary profile; it remains bounded same-model evidence, not exhaustive optimization, global optimality, native Underframe parity, or superiority.
+
+Fixture: `scripts/fixtures/tennohubD186LexPrimeCorpusExpectedTtkPairSample20261216.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --samples=256 --swap-size=2 --seed=20261216 --output=scripts/fixtures/tennohubD186LexPrimeCorpusExpectedTtkPairSample20261216.json
+```
+
+# D185-CEDO-CORPUS-STATUS-ACTIVE-1024-PAIR-SAMPLE-20261215

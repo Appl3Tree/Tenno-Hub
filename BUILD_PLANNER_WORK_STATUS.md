@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D186 Lex Prime status-active pair sample)
+
+- **Cross-class sample:** seed `20261216` scored 256 exact legal two-mod replacements around the Lex Prime / Normal Attack Expected TTK winner on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No sampled pair improved the **4.686813s** baseline; the best sampled build was 7.051988s.
+- **Coverage and legality:** 256 legal builds were sampled from 502 raw proposals, or 0.918% of 54,684. Each candidate fit within the three-Forma budget. This adds a secondary profile to the current status-active mixed-defense sample set, but remains bounded local evidence rather than global optimality or Underframe superiority.
+- **Fixture:** `scripts/fixtures/tennohubD186LexPrimeCorpusExpectedTtkPairSample20261216.json`.
+- **Next:** continue exact cross-class neighborhood and shared encounter validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D185 expanded Cedo status-active pair sample)
 
 - **Expanded optimizer-quality sample:** seed `20261215` scored 1,024 exact legal two-mod replacements around the Cedo / Normal Attack Expected TTK winner on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No sampled pair improved the **10.486979s** baseline; the best sampled build was 13.438507s.

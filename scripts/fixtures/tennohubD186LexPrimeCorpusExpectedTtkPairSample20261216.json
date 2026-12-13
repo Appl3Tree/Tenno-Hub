@@ -1,0 +1,114 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261216,
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 63,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Accelerated Isotope",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 4.6868131868131835,
+  "optimizerDps": 640093.7866354048,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 50313.1,
+  "rawProposalUniverse": 54684,
+  "rawProposalsExamined": 502,
+  "rawProposalCoveragePercent": 0.918,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "sampledLegalPairs": 256,
+  "legalAcceptanceRatePercent": 50.996,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 7.051987595364519,
+  "bestSampledDps": 425411.9791662692,
+  "maximumSampledDps": 425411.9791662692,
+  "maximumDpsSampleTtkSeconds": 7.051987595364519,
+  "bestSampledRemovedMods": [
+    "Jolt",
+    "Accelerated Isotope"
+  ],
+  "bestSampledAddedMods": [
+    "No Return",
+    "Pressurized Magazine"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "No Return",
+        "rank": 5
+      },
+      {
+        "name": "Pressurized Magazine",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}
