@@ -8067,8 +8067,9 @@ function weightedStatusTypePresenceDistributionPerProjectile(
 
     const typeBits = new Map(uniqueTypes.map((type, index) => [type, 1 << index]));
     const maskSpace = 1 << uniqueTypes.length;
+    const countRadix = Math.ceil(statusRollCount) + 1;
     const encodeOutcome = (statusMask: number, corrosiveCount: number, viralCount: number) =>
-        viralCount * 7 * maskSpace + corrosiveCount * maskSpace + statusMask;
+        viralCount * countRadix * maskSpace + corrosiveCount * maskSpace + statusMask;
     const applyStatusRoll = (
         outcomes: Map<number, number>,
         rollProbability: number,
@@ -8086,8 +8087,8 @@ function weightedStatusTypePresenceDistributionPerProjectile(
         const noProcProbability = Math.max(0, 1 - selectedRollMass);
         for (const [key, probability] of outcomes) {
             const mask = key % maskSpace;
-            const corrosiveCount = Math.floor(key / maskSpace) % 7;
-            const viralCount = Math.floor(key / (7 * maskSpace));
+            const corrosiveCount = Math.floor(key / maskSpace) % countRadix;
+            const viralCount = Math.floor(key / (countRadix * maskSpace));
             add(mask, corrosiveCount, viralCount, probability * noProcProbability);
             for (let typeIndex = 0; typeIndex < uniqueTypes.length; typeIndex++) {
                 const selectedProbability = selectedProbabilities[typeIndex] ?? 0;
@@ -8101,7 +8102,7 @@ function weightedStatusTypePresenceDistributionPerProjectile(
                 );
             }
         }
-        return next.size <= maskSpace * 7 * 7 ? next : null;
+        return next.size <= maskSpace * countRadix * countRadix ? next : null;
     };
 
     const wholeRolls = Math.floor(statusRollCount);
@@ -8125,13 +8126,15 @@ function weightedStatusTypePresenceDistributionPerProjectile(
             const leftMask = leftKey % maskSpace;
             const rightMask = rightKey % maskSpace;
             return leftMask - rightMask ||
-                Math.floor(leftKey / maskSpace) % 7 - Math.floor(rightKey / maskSpace) % 7 ||
-                Math.floor(leftKey / (7 * maskSpace)) - Math.floor(rightKey / (7 * maskSpace));
+                Math.floor(leftKey / maskSpace) % countRadix -
+                    Math.floor(rightKey / maskSpace) % countRadix ||
+                Math.floor(leftKey / (countRadix * maskSpace)) -
+                    Math.floor(rightKey / (countRadix * maskSpace));
         })
         .map(([key, probability]) => ({
             statusMask: key % maskSpace,
-            corrosiveCount: Math.floor(key / maskSpace) % 7,
-            viralCount: Math.floor(key / (7 * maskSpace)),
+            corrosiveCount: Math.floor(key / maskSpace) % countRadix,
+            viralCount: Math.floor(key / (countRadix * maskSpace)),
             probability: probability / totalProbability,
         }));
 }

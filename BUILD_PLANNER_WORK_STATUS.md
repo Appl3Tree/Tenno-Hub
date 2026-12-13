@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D201 fractional status-count radix boundary)
+
+- **Shared-model correction:** per-projectile Viral/Corrosive counts now use a radix sized for the largest permitted roll count instead of a fixed base seven. This prevents a seventh fractional proc in the helper's numeric tolerance from being decoded as a different status count.
+- **Boundary oracle:** two projectiles with 6.0000000005 status rolls each independently produce **297.26588180359545 Health damage**. The old encoding returned **297.26588180389246**, an absolute error of **2.97e-10**. The exact branch retains the 240-transition tree and expected **6.0000000005 applications of each status**.
+- **Validation:** `targetDamage.test.ts` passes **265/265**; test-project TypeScript, focused ESLint, `git diff --check`, and the 999-module production build pass.
+- **Fixture:** `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary20261213.json`.
+- **Limits:** this closes a narrow numerical boundary in the bounded single-Health-pool volley helper; it does not expand the supported pools, DoT timeline, or joint encounter histories.
+- **Next:** continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D200 multi-roll status-bonus joint oracle)
 
 - **Shared-math regression:** added an independent oracle that exercises the D198 multi-roll branch with Viral stack scaling, Corrosive armor reduction, a competing neutral Impact proc, critical outcomes, and +80% direct damage per distinct active status.

@@ -1,0 +1,40 @@
+{
+  "id": "D201-FRACTIONAL-STATUS-COUNT-RADIX-BOUNDARY-20261213",
+  "scope": "fractional status count just above the six-roll per-projectile bound",
+  "target": {
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100
+  },
+  "attack": {
+    "projectiles": 2,
+    "damageByType": {
+      "impact": 100
+    },
+    "criticalChance": 0,
+    "statusRolls": 12.000000001,
+    "rollsPerProjectile": 6.0000000005,
+    "statusWeights": {
+      "corrosive": 1,
+      "viral": 1
+    }
+  },
+  "oracle": {
+    "perProjectileStatusCountOutcomes": 15,
+    "cumulativeTransitions": 240,
+    "expectedDirectHealthDamage": 297.26588180359545,
+    "expectedCorrosiveApplications": 6.0000000005,
+    "expectedViralApplications": 6.0000000005,
+    "preFixDamage": 297.26588180389246,
+    "preFixAbsoluteError": 2.970068635477219e-10
+  },
+  "method": "The first projectile has six full independent Corrosive/Viral rolls, producing a binomial stack-count distribution, plus a 5e-10 chance of one additional roll. The second hit is independently scored from each resulting Corrosive/Viral count state.",
+  "limitations": [
+    "one target Health pool only",
+    "no Shields or Overguard",
+    "deterministic projectile count",
+    "no critical branches, per-status damage bonus, or DoT timeline",
+    "boundary oracle for count-state encoding, not a general encounter audit"
+  ]
+}

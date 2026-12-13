@@ -10688,4 +10688,14 @@ Fixture: `scripts/fixtures/tennohubD200MultiRollStatusBonusTransitionOracle20261
 
 This oracle is limited to one Health pool with deterministic projectile count and no Shields, Overguard, or DoT timeline. It does not establish exactness for all status combinations or encounter histories.
 
+# D201-FRACTIONAL-STATUS-COUNT-RADIX-BOUNDARY-20261213
+
+Changed the per-projectile Viral/Corrosive outcome encoding to choose its count radix from the maximum permitted roll count. The exact-history helper accepts up to six rolls with a small floating-point tolerance; with 6.0000000005 rolls, the old fixed base seven aliased the seventh Corrosive stack into one Viral stack.
+
+The two-projectile boundary case has six full status rolls and a 5e-10 chance of one additional roll per projectile. Independent binomial enumeration gives **297.26588180359545 expected direct Health damage** and **6.0000000005 expected applications of each status** across a **240-transition** tree. The prior encoding returned **297.26588180389246**, an absolute difference of **2.97e-10**. The new regression, test-project TypeScript, focused ESLint, diff check, and 999-module build pass; `targetDamage.test.ts` is **265/265**.
+
+Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary20261213.json`.
+
+This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
+
 # D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213
