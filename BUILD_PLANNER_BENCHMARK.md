@@ -1,3 +1,30 @@
+# D149-POST-REFRESH-FIXED-WINDOW-OPTIMIZER-AUDIT-20261212
+
+After the latest remote catalog refresh was merged, Braton Prime's mod candidate pool grew from 106 to 110 mods. Re-running the same Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic fixed-window setup produced a stronger build: Rime Rounds R3, High Voltage R3, Caustic Induction R3, Serration R10, Magnetic Capacity R3, Primed Bane Of Corpus R10, Split Chamber R5, and Vile Acceleration R5. It scores **235,143.748 DPS** (**1,175,718.739 damage in `[0,5s)`**) at **59/60** capacity with three Forma.
+
+The refreshed full-pool one-mod scan found no improvement across **223** legal neighbors. The best scored **234,237.459 DPS** (Serration → Amalgam Serration). This is a bounded local optimum under the current deterministic model, not a global optimum.
+
+Seed `20261229` then sampled 64 exact legal two-mod replacements for each of 12 cross-class profiles under the same mixed-pool target, with eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. It found **zero improving pairs across 768 legal builds**, examining **1,547** proposals out of **485,016** raw tuples (**0.319%**). The profiles cover Braton Prime, Cedo, Laetum, Soma Prime, Broken War, Kuva Nukor, Nataruk, Torid, Acceltra Prime, Mausolon (Archwing), Helstrum, and Gram Prime. Some scores reach the fixed-window 600,000-DPS cap.
+
+The 12 optimizer runs totaled **385.64s** and exact pair scoring totaled **43.88s** in local desktop Node. This is not browser Worker latency. The focused Braton regression passes after replacing its obsolete exact mod-list assertion with a score floor and exact-rescore check. These are bounded same-model checks, not exhaustive pair search, Underframe superiority, or live-game validation; the full repository suite remains open.
+
+Reproduce the current Braton neighborhood with:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3 --state=realistic --runs=1
+```
+
+Reproduce the cross-class pair sample with:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --samples=64 --swap-size=2 --seed=20261229 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD149PostD148FixedWindowMixedPoolsPairSample20261212.json
+```
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD149BratonPrimeCorpusMixedPoolsFixedWindowNeighborhood20261212.json`
+- `scripts/fixtures/tennohubD149PostD148FixedWindowMixedPoolsPairSample20261212.json`
+
 # D148-MIXED-POOL-FIXED-WINDOW-PAIR-RESERVE-20261212
 
 The D147 sample found a Braton Prime pair that improved its Corpus mixed-pool fixed-window score. The shared optimizer now reserves up to 12 status-damage + critical two-mod candidates, prioritizing distinct outgoing element-to-faction and element-to-base-damage families before filling the remaining slots with other direct-damage or two-element transitions. This general search change applies to fixed-window goals against Shield or Overguard pools; no weapon-specific damage mechanics changed.

@@ -2043,7 +2043,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("preserves the mixed-family status and critical pair for shielded fixed windows", { timeout: 120_000 }, () => {
+    it("retains the mixed-family pair improvement for shielded fixed windows", { timeout: 120_000 }, () => {
         const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Braton Prime",
@@ -2051,14 +2051,8 @@ describe("fixed-window DPS objective", () => {
             "Corpus",
             target,
         );
-        const selectedNames = new Set(result.mods.map((mod) => mod.name));
-
         expect(result.capacityValid).toBe(true);
         expect(result.windowDpsScore).toBeGreaterThanOrEqual(220_461.055 - 1e-3);
-        expect(selectedNames).toContain("Rifle Elementalist");
-        expect(selectedNames).toContain("Vital Sense");
-        expect(selectedNames).not.toContain("Thermite Rounds");
-        expect(selectedNames).not.toContain("Primed Bane Of Corpus");
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 

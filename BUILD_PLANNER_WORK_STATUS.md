@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (post-refresh fixed-window optimizer audit)
+
+- **Refreshed-catalog result:** the merged catalog refresh expanded Braton Prime's candidate pool from 106 to 110 mods. On Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, the current optimizer now selects Caustic Induction R3 and Primed Bane Of Corpus R10 in a legal 59/60, three-Forma build scoring **235,143.748 DPS** (**1,175,718.739 damage in [0,5s)**), above the earlier 220,461.055 result.
+- **Exact neighborhood:** a current-data full-pool check found no improving one-mod change across **223** legal neighbors; the best scored **234,237.459 DPS** (Serration → Amalgam Serration).
+- **Cross-class pair check:** seed `20261229` sampled 64 legal two-mod replacements in each of 12 profiles spanning rifles, shotguns, secondaries, melee, beams, bows, explosives, Arch-Guns, and companions. It found **0 improvements in 768 legal pairs**, from 1,547 proposals out of 485,016 raw tuples. This is a narrow same-model sample, not global optimality or an Underframe comparison.
+- **Regression and limits:** the focused Braton fixed-window test now checks the discovered score floor and exact independent rescore instead of requiring an obsolete exact mod list; it passes 1/1. The full repository suite remains open. The optimizer runs totaled **385.64s** in desktop Node; this is not browser Worker latency.
+- **Fixtures:** `scripts/fixtures/tennohubD149BratonPrimeCorpusMixedPoolsFixedWindowNeighborhood20261212.json` and `scripts/fixtures/tennohubD149PostD148FixedWindowMixedPoolsPairSample20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (mixed-pool fixed-window pair-search correction)
 
 - **Shared search correction:** mixed-pool fixed-window refinement now reserves up to 12 exact two-mod candidates for status-damage + critical packages across distinct outgoing elemental/faction/base-damage families. This closes a shortlist gap where proxy-best outgoing slots hid a better strict-window package. The reserve is shared math and applies only to fixed-window builds against Shield or Overguard pools; it adds no weapon-specific scoring rules.
