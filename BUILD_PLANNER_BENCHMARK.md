@@ -1,3 +1,15 @@
+# D173-NATIVE-UNDERFRAME-ACCELTRA-AUTO-BUILD-REPLAY-20261213
+
+This in-app-browser replay put the D170 Tenno-Hub Acceltra Prime / Rocket Explosion candidate into Underframe, used Underframe's native simulator on its current build page, and then generated a fresh Underframe Auto Build on the same target. The target remained Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, Single Target, no headshots, at 0m. Simulation time was five seconds and Accurate Ammo was enabled.
+
+The Tenno-Hub candidate contained Vile Acceleration R5, Serration R10, Rime Rounds R3, Malignant Force R3, Primed Bane Of Corpus R10, Magnetic Capacity R3, Rifle Elementalist R5, and Galvanized Chamber R10. It was capacity-legal at 57/60 with two Forma in Tenno-Hub's model. Underframe displayed **566,153 standard Average DPS** with **>5s TTK**. After choosing Luck Averaged DPS, Underframe displayed **557,638 DPS**, with **19,904 raw and 21,593 DoT average damage per shot**; its luck-averaged result does not produce a TTK value or combat log.
+
+Underframe's default Auto Build settings were five-second simulation, Luck Averaged enabled, final refinement enabled, sample-size multiplier 3, and maximum three Forma. The finished winner contained Infected Clip R5, Primed Cryo Rounds R10, Galvanized Chamber R10, Magnetic Capacity R3, Vital Sense R5, Vile Acceleration R5, Point Strike R5, and Spectral Serration R10. Its progress panel reported **2,984,661 best DPS**. After Auto Polarize, the list fit at 60/60 with three Forma. Recalculating in the same Underframe simulator displayed **3,040,456 Luck-Averaged DPS**, **1.00s TTK**, and **152,779 raw / 74 DoT average damage per shot**.
+
+This is a one-profile native build-choice comparison on the same Underframe page, target, simulation duration, and Luck-Averaged objective. It shows that the Tenno-Hub D170 build did not match Underframe's native Auto Build choice on this setup. It is **not** evidence that the shared encounter formulas alone explain the gap: the mod lists differ, the Underframe winner includes Spectral Serration, and its list uses one more Forma. The result does not establish broad optimizer superiority, live-game accuracy, or overall parity. No weapon-specific scoring changes were made, and no build was saved or shared.
+
+Fixture: `scripts/fixtures/tennohubUnderframeNativeAcceltraAutoBuildReplayD17320261213.json`.
+
 # D172-CROSS-CATEGORY-CORPUS-MIXED-DEFENSE-EXPECTED-TTK-PAIR-HOLDOUT-20261213
 
 Two independent seeded samples scored **256 legal two-mod replacements each** around the current optimizer baseline under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Braton Prime / Normal Attack represents a rifle hit sequence; Gram Prime / Heavy Slam Attack represents a melee event sequence. Both use eight slots and up to three Forma. Neither sample found an improving pair.

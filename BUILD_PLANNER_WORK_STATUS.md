@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D173 native Underframe Acceltra replay)
+
+- **Native same-target replay:** using Underframe's in-app build page, rescored the D170 Tenno-Hub Acceltra Prime / Rocket Explosion candidate with Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, Single Target, no headshots, 5-second simulation, and Accurate Ammo enabled. Underframe displayed **557,638 Luck-Averaged DPS** (19,904 raw + 21,593 DoT average damage per shot); its standard calculation displayed **566,153 DPS** and **>5s TTK**. The candidate is 57/60 capacity with two Forma in Tenno-Hub's model.
+- **Underframe Auto Build:** with its default settings (5s, Luck Averaged, final refinement, maximum three Forma), a fresh build finished with Infected Clip R5, Primed Cryo R10, Galvanized Chamber R10, Magnetic Capacity R3, Vital Sense R5, Vile Acceleration R5, Point Strike R5, and Spectral Serration R10. After Auto Polarize it fit at 60/60 with three Forma. Underframe then displayed **3,040,456 Luck-Averaged DPS** and **1.00s TTK**; the run's progress panel reported 2,984,661 best DPS.
+- **Interpretation:** this is a one-profile native build-choice result, not a comparison of the two applications' score formulas. Underframe's list differs from the Tenno-Hub candidate and includes Spectral Serration, so the score gap cannot be attributed to shared encounter math alone. It does show that the D170 candidate did not match Underframe's native Auto Build choice on this setup. No weapon-specific mechanics were added.
+- **Fixture and limits:** full UI settings, mod ranks, capacity, and displayed outputs are recorded in `scripts/fixtures/tennohubUnderframeNativeAcceltraAutoBuildReplayD17320261213.json`. One temporary Underframe scratch build was changed; no build was saved or shared. This is not broad optimizer superiority evidence or live-game validation.
+- **Next:** continue shared encounter and optimizer-search work, with objective-matched cross-class native comparisons as a validation stream. Detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D172 cross-category mixed-defense pair holdout)
 
 - **Independent quality sample:** added 256 legal two-mod replacements for Braton Prime / Normal Attack and Gram Prime / Heavy Slam Attack, each under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The rifle and melee samples found **zero improving pairs across 512 legal builds**.

@@ -1,0 +1,105 @@
+{
+  "method": {
+    "source": "Underframe native build page viewed through the in-app browser",
+    "url": "https://www.underframe.site/Codex-D170-Acceltra-Native-Check",
+    "weapon": "Acceltra Prime",
+    "attack": "Rocket Explosion",
+    "target": {
+      "faction": "Corpus",
+      "mode": "Single Target",
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300,
+      "headshotsEnabled": false,
+      "distanceMeters": 0
+    },
+    "underframeSimulation": {
+      "durationSeconds": 5,
+      "accurateAmmo": true,
+      "autoBuildSettings": {
+        "luckAveraged": true,
+        "finalRefinementPass": true,
+        "sampleSizeMultiplier": 3,
+        "maximumForma": 3
+      }
+    },
+    "comparisonBoundary": "Both builds were evaluated on the same Underframe page, target, duration, and Luck-Averaged objective. The mod lists differ; the result does not isolate the effect of shared encounter formulas. No build was saved or shared."
+  },
+  "tennoHubCandidate": {
+    "origin": "D170 current-source Expected TTK candidate",
+    "mods": [
+      { "name": "Vile Acceleration", "rank": 5 },
+      { "name": "Serration", "rank": 10 },
+      { "name": "Rime Rounds", "rank": 3 },
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Primed Bane Of Corpus", "rank": 10 },
+      { "name": "Magnetic Capacity", "rank": 3 },
+      { "name": "Rifle Elementalist", "rank": 5 },
+      { "name": "Galvanized Chamber", "rank": 10 }
+    ],
+    "tennoHubCapacity": {
+      "used": 57,
+      "maximum": 60,
+      "formaCount": 2
+    },
+    "tennoHubExpectedTtk": {
+      "seconds": 3.473684210526312,
+      "encounterDps": 863636.3636363643
+    },
+    "underframeDisplayed": {
+      "standardAverageDps": 566153,
+      "standardTtk": ">5s",
+      "standardAverageDamagePerShot": {
+        "raw": 20591,
+        "dot": 21800
+      },
+      "luckAveragedDps": 557638,
+      "luckAveragedDamagePerShot": {
+        "raw": 19904,
+        "dot": 21593
+      },
+      "luckAveragedTtk": null,
+      "luckAveragedCombatLog": false
+    }
+  },
+  "underframeAutoBuild": {
+    "buildSettings": {
+      "simulationSeconds": 5,
+      "luckAveraged": true,
+      "finalRefinementPass": true,
+      "sampleSizeMultiplier": 3,
+      "maximumForma": 3
+    },
+    "mods": [
+      { "name": "Infected Clip", "rank": 5 },
+      { "name": "Primed Cryo Rounds", "rank": 10 },
+      { "name": "Galvanized Chamber", "rank": 10 },
+      { "name": "Magnetic Capacity", "rank": 3 },
+      { "name": "Vital Sense", "rank": 5 },
+      { "name": "Vile Acceleration", "rank": 5 },
+      { "name": "Point Strike", "rank": 5 },
+      { "name": "Spectral Serration", "rank": 10 }
+    ],
+    "capacityAfterAutoPolarize": {
+      "used": 60,
+      "maximum": 60,
+      "formaCount": 3
+    },
+    "autoBuildProgressReportedBestDps": 2984661,
+    "underframeDisplayed": {
+      "luckAveragedDps": 3040456,
+      "ttkSeconds": 1,
+      "averageDamagePerShot": {
+        "raw": 152779,
+        "dot": 74
+      }
+    }
+  },
+  "limits": [
+    "One native profile only.",
+    "The builds use different mod lists and Forma counts.",
+    "The Underframe Auto Build list contains Spectral Serration; no claim is made that shared math alone explains the score gap.",
+    "This is not broad optimizer superiority or live-game validation."
+  ]
+}
