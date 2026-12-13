@@ -1,3 +1,9 @@
+# D154-MAUSOLON-STRICT-WINDOW-ORACLE-ALIGNMENT-20261213
+
+The six-candidate Mausolon profile-window test previously compared two different objectives. Its exhaustive candidate scorer used `debugEvaluateFixedWindowDps`'s default full-tail diagnostic, which includes all periodic damage from shots started during the five-second attack window. `optimizeBuild(..., "windowDps")` instead reports strict damage whose event time lands in `[0,5s)`. On the Archwing result, those values were **29,238.546 full-tail DPS** and **23,387.240 strict-window DPS** respectively; the difference did not show a missed legal optimizer build.
+
+The oracle now requests `strictWindowBreakdown`, ranks every legal candidate set by that same strict metric, and compares the returned `windowDpsScore`. Both Mausolon Archwing (zero Forma) and Atmosphere (one-Forma budget) match their exhaustive four-slot strict-window optima. The focused test passes **1/1** in **132.60s**. No production scoring or candidate-search behavior changed. This confirms only this bounded six-candidate sample and is not a general optimizer or Underframe comparison.
+
 # D153-HIT-OUTCOME-DOT-MAP-REUSE-20261212
 
 `normalizeHitDamageMultiplierOutcomes` no longer clones each `dotDamageMultiplierByType` map when inserting the first normalized row. Its hit-outcome callers construct a fresh map per row, and normalization changes only the outcome probability, so retaining that owned map preserves merge behavior while avoiding a second object allocation. The canonical key precision, status-type order, probabilities, merge limits, and scoring behavior are unchanged.

@@ -88,10 +88,15 @@ describe("Mausolon selectable-profile fixed-window oracle", () => {
                     target,
                     conditionalState,
                     null,
+                    { includeStrictWindowBreakdown: true },
                 );
+            const strictWindowScore = (result: ReturnType<typeof score>) =>
+                result.strictWindowBreakdown!.damagePerSecond;
+            const strictWindowDamage = (result: ReturnType<typeof score>) =>
+                result.strictWindowBreakdown!.damageInWindow;
 
             let exhaustiveBest = score([]);
-            let bestDps = exhaustiveBest.damagePerSecond;
+            let bestDps = strictWindowScore(exhaustiveBest);
             let legalLoadoutCount = 0;
             let maximumLegalSlotCount = 0;
             const scoreLoadout = (ordered: ModEntry[]) => {
@@ -120,9 +125,9 @@ describe("Mausolon selectable-profile fixed-window oracle", () => {
                     return mod.effectsByRank[rank] ?? mod.effect;
                 });
                 const candidate = score(effects);
-                if (candidate.damagePerSecond > bestDps) {
+                if (strictWindowScore(candidate) > bestDps) {
                     exhaustiveBest = candidate;
-                    bestDps = candidate.damagePerSecond;
+                    bestDps = strictWindowScore(candidate);
                 }
             };
             const enumerate = (remaining: ModEntry[], ordered: ModEntry[]) => {
@@ -144,7 +149,7 @@ describe("Mausolon selectable-profile fixed-window oracle", () => {
 
             expect(legalLoadoutCount, `Mausolon (${scenario.variantLabel}) legal loadouts`).toBeGreaterThan(0);
             expect(maximumLegalSlotCount, `Mausolon (${scenario.variantLabel}) four-mod loadout`).toBe(slotCount);
-            expect(exhaustiveBest.damageInWindow, `Mausolon (${scenario.variantLabel}) uncapped window`)
+            expect(strictWindowDamage(exhaustiveBest), `Mausolon (${scenario.variantLabel}) uncapped strict window`)
                 .toBeLessThan(target.health + target.shields);
 
             const result = optimizeBuild(weapon, candidates, "windowDps", slotCount, {
@@ -177,11 +182,13 @@ describe("Mausolon selectable-profile fixed-window oracle", () => {
                 expect(result.slotRanks[slotIndex], `Mausolon (${scenario.variantLabel}) max rank`)
                     .toBe(mod.fusionLimit);
             }
-            expect(optimizedScore.damagePerSecond, `Mausolon (${scenario.variantLabel}) exact 5s Avg DPS`)
+            expect(optimizedScore.strictWindowBreakdown!.damagePerSecond, `Mausolon (${scenario.variantLabel}) exact strict 5s Avg DPS`)
                 .toBeCloseTo(bestDps, 8);
-            expect(optimizedScore.damageInWindow, `Mausolon (${scenario.variantLabel}) 5s damage`)
-                .toBeCloseTo(exhaustiveBest.damageInWindow, 8);
-            optimizedDpsByProfile.set(scenario.variantLabel, optimizedScore.damagePerSecond);
+            expect(optimizedScore.strictWindowBreakdown!.damageInWindow, `Mausolon (${scenario.variantLabel}) strict 5s damage`)
+                .toBeCloseTo(strictWindowDamage(exhaustiveBest), 8);
+            expect(result.windowDpsScore, `Mausolon (${scenario.variantLabel}) reported objective`)
+                .toBeCloseTo(bestDps, 8);
+            optimizedDpsByProfile.set(scenario.variantLabel, optimizedScore.strictWindowBreakdown!.damagePerSecond);
         }
 
         expect(optimizedDpsByProfile.get("Atmosphere"), "Atmosphere Auto retains its own damage profile")

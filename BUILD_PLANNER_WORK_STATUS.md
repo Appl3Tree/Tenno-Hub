@@ -1,8 +1,16 @@
 # Build Planner Work Status
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-12 (post-D153 focused validation and sync)
+## CURRENT CHECKPOINT — 2026-12-13 (strict fixed-window oracle alignment)
+
+- **Mausolon oracle correction:** the earlier exhaustive oracle ranked the full DoT tail from attacks begun during the first five seconds, while the optimizer's `5s Avg DPS` objective only counts damage events that land in `[0,5s)`. The optimizer result was therefore compared against a different objective. The debug check measured **29,238.546 full-tail DPS** for the Archwing candidate while the optimizer reported **23,387.240 strict-window DPS**.
+- **Corrected exact check:** the six-mod exhaustive legal-loadout oracle now ranks `strictWindowBreakdown` and also verifies the returned `windowDpsScore`. Both Mausolon Archwing and Atmosphere profiles match their exhaustive four-slot strict-window optima. This is a test-oracle correction; no production scoring or search formula changed. The focused file passes **1/1** in **132.60s**.
+- **Repository suite:** the two-worker full suite still has no final Vitest summary and remains incomplete. The previously captured Mausolon failure is resolved by using the optimizer's stated strict-window objective; the separate world-state cache race, four missing catalog fixture lookups, and optimizer test timeouts are still outside this shared-math change.
+- **Sync:** this checkpoint and corrected oracle are being applied to the user's port-80 checkout and pushed as a fast-forward to remote `main`; the resulting hashes are recorded below after verification.
+- **Next:** continue with a new cross-class shared-math correctness or optimizer-quality finding. Detailed weapon-specific mechanics remain paused.
+
+## PREVIOUS CHECKPOINT — 2026-12-12 (post-D153 focused validation and sync)
 
 - **Shared encounter validation:** the full `targetDamage.test.ts` file passes **246/246** tests, including the seven-attack, three-type DoT cohort oracle that appeared among the failure markers in the silent aggregate run. The isolated oracle also passes.
 - **Recent change checks:** the D152 saturated-Galvanized Expected TTK regression and D153 hit-outcome map-reuse regression pass **1/1** each; `npx tsc -b --pretty false` passes. These focused checks do not replace the repository suite.
