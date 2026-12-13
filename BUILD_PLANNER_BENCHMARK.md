@@ -10678,4 +10678,14 @@ This is bounded same-model local-search evidence only. It does not establish glo
 
 Fixture: `scripts/fixtures/tennohubD199PostMultiRollCrossClassOptimizerAudit20261213.json`.
 
+# D200-MULTI-ROLL-STATUS-BONUS-TRANSITION-ORACLE-20261213
+
+Added a closed-form oracle for the D198 multi-roll branch when the volley also has a competing neutral Impact status and a direct bonus per distinct active status. This checks that exact Viral stack progression, Corrosive armor reduction, neutral-status presence, critical outcomes, and the additive status bonus remain correlated across projectiles.
+
+The three-projectile case has two equal-weight status rolls per projectile and 50% 2× critical chance. It enumerates **8 critical masks × 216 status histories**, for **1,884 cumulative transitions**. The independent result is **1,324.087830 expected direct Health damage**, with **2 expected applications each of Corrosive, Impact, and Viral**. The full `targetDamage.test.ts` file passes **264/264**.
+
+Fixture: `scripts/fixtures/tennohubD200MultiRollStatusBonusTransitionOracle20261213.json`.
+
+This oracle is limited to one Health pool with deterministic projectile count and no Shields, Overguard, or DoT timeline. It does not establish exactness for all status combinations or encounter histories.
+
 # D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213

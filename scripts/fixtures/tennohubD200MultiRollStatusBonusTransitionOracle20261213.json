@@ -1,0 +1,47 @@
+{
+  "id": "D200-MULTI-ROLL-STATUS-BONUS-TRANSITION-ORACLE-20261213",
+  "scope": "bounded same-volley Viral, Corrosive, neutral status, and per-status direct bonuses",
+  "target": {
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100
+  },
+  "attack": {
+    "projectiles": 3,
+    "damageByType": {
+      "impact": 100
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusRolls": 6,
+    "rollsPerProjectile": 2,
+    "statusWeights": {
+      "corrosive": 1,
+      "impact": 1,
+      "viral": 1
+    },
+    "directDamagePerDistinctStatusBonus": 0.8
+  },
+  "oracle": {
+    "criticalHistories": 8,
+    "perProjectileStatusCountOutcomes": 6,
+    "statusHistories": 216,
+    "cumulativeTransitions": 1884,
+    "generalTransitionBudget": 1024,
+    "extendedTransitionBudget": 8192,
+    "expectedDirectHealthDamage": 1324.0878303380414,
+    "expectedCorrosiveApplications": 2,
+    "expectedImpactApplications": 2,
+    "expectedViralApplications": 2
+  },
+  "method": "Independent enumeration of all critical masks and the per-projectile counts of Corrosive, Viral, and Impact across two rolls. Each pellet uses prior Corrosive armor reduction, Viral stacks, and the number of distinct active statuses before applying its damage.",
+  "limitations": [
+    "one target health pool only",
+    "no Shields or Overguard",
+    "deterministic projectile count",
+    "two status rolls per projectile",
+    "no DoT timeline",
+    "other status mixes and transition trees above configured bounds retain existing fallbacks"
+  ]
+}

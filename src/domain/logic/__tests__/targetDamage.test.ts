@@ -5268,6 +5268,86 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(4, 10);
     });
 
+    it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
+        const projectileCount = 3;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1, impact: 1, viral: 1 },
+            statusRollsPerAttack: projectileCount * 2,
+            directDamagePerStatusBonus: 0.8,
+        });
+
+        const perProjectileStatusOutcomes = [
+            { corrosive: 2, viral: 0, impact: 0, probability: 1 / 9 },
+            { corrosive: 1, viral: 1, impact: 0, probability: 2 / 9 },
+            { corrosive: 1, viral: 0, impact: 1, probability: 2 / 9 },
+            { corrosive: 0, viral: 2, impact: 0, probability: 1 / 9 },
+            { corrosive: 0, viral: 1, impact: 1, probability: 2 / 9 },
+            { corrosive: 0, viral: 0, impact: 2, probability: 1 / 9 },
+        ];
+        let independentlyEnumeratedDamage = 0;
+        for (let criticalMask = 0; criticalMask < 2 ** projectileCount; criticalMask++) {
+            for (let statusCode = 0; statusCode < perProjectileStatusOutcomes.length ** projectileCount; statusCode++) {
+                let remainingStatusCode = statusCode;
+                let corrosiveStacks = 0;
+                let viralStacks = 0;
+                let statusMask = 0;
+                let damage = 0;
+                let probability = 1 / (2 ** projectileCount);
+                for (let projectile = 0; projectile < projectileCount; projectile++) {
+                    const statusOutcome = perProjectileStatusOutcomes[
+                        remainingStatusCode % perProjectileStatusOutcomes.length
+                    ]!;
+                    remainingStatusCode = Math.floor(
+                        remainingStatusCode / perProjectileStatusOutcomes.length,
+                    );
+                    probability *= statusOutcome.probability;
+                    const armorStrip = corrosiveStacks <= 0
+                        ? 0
+                        : Math.min(0.8, 0.26 + 0.06 * (corrosiveStacks - 1));
+                    const viralDamageMultiplier = viralStacks <= 0
+                        ? 1
+                        : 2 + 0.25 * (Math.min(10, viralStacks) - 1);
+                    const distinctActiveStatuses = Number((statusMask & 1) !== 0) +
+                        Number((statusMask & 2) !== 0) + Number((statusMask & 4) !== 0);
+                    const statusDamageMultiplier = 1 + 0.8 * distinctActiveStatuses;
+                    const criticalMultiplier = (criticalMask & (1 << projectile)) !== 0 ? 2 : 1;
+                    damage += 100 * criticalMultiplier * statusDamageMultiplier * viralDamageMultiplier *
+                        enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+                    corrosiveStacks = Math.min(10, corrosiveStacks + statusOutcome.corrosive);
+                    viralStacks = Math.min(10, viralStacks + statusOutcome.viral);
+                    if (statusOutcome.corrosive > 0) statusMask |= 1;
+                    if (statusOutcome.viral > 0) statusMask |= 2;
+                    if (statusOutcome.impact > 0) statusMask |= 4;
+                }
+                independentlyEnumeratedDamage += damage * probability;
+            }
+        }
+
+        // Each pellet has 2 crit outcomes × 6 status-count outcomes. The
+        // complete tree is 12 + 144 + 1,728 = 1,884 transitions.
+        expect(independentlyEnumeratedDamage).toBeCloseTo(1324.0878303380414, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(independentlyEnumeratedDamage, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(2, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(2, 10);
+        expect(result.statusApplicationsByType.impact).toBeCloseTo(2, 10);
+    });
+
     it("keeps twelve-pellet single-target Corrosive histories exact within the extended budget", () => {
         const projectileCount = 12;
         const result = simulateExpectedWeaponEncounter({

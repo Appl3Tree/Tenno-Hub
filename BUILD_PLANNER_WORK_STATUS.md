@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D200 multi-roll status-bonus joint oracle)
+
+- **Shared-math regression:** added an independent oracle that exercises the D198 multi-roll branch with Viral stack scaling, Corrosive armor reduction, a competing neutral Impact proc, critical outcomes, and +80% direct damage per distinct active status.
+- **Exact oracle:** three projectiles with two equal-weight status rolls each require **8 critical masks × 216 status histories** and **1,884 cumulative transitions**. The independently enumerated result is **1,324.087830 Health damage** and **2 expected applications of each status**.
+- **Validation:** `targetDamage.test.ts` passes **264/264**; the test-project TypeScript, focused ESLint, `git diff --check`, and 999-module production build pass.
+- **Fixture:** `scripts/fixtures/tennohubD200MultiRollStatusBonusTransitionOracle20261213.json`.
+- **Limits:** this validates one bounded same-volley, single-Health-pool combination without Shields, Overguard, or DoT. It is not a general encounter timeline.
+- **Next:** continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D199 post-D198 cross-class optimizer audit)
 
 - **Post-change search check:** Braton Prime, Cedo, and Broken War were rerun with the D198 scorer on Grineer / 100,000 Health / 3,000 Armor / Realistic. Their optimizer scores match the prior candidates; exact one-mod scans found **0 improvements across 949 legal neighbors**.
