@@ -8,6 +8,7 @@ Last updated: 2026-12-13
 - **Results:** Lex Prime **1.9231→1.3462s** (**30.00% lower**); Braton Prime **43.0000→11.1718s** (**74.02% lower**); Gram Prime **46.2042→27.0000s** (**41.56% lower**); Acceltra Prime / Rocket Explosion **6.1000→3.4737s** (**43.05% lower**). All four Tenno-Hub candidates are capacity-legal within **2–3 Forma**. Search evaluated **679 / 510 / 510 / 1,227** candidates in **44.47 / 339.63 / 52.11 / 62.81s** respectively.
 - **Limits:** These are same-model build-choice signals from saved captures, not objective-matched native Underframe results, global-optimality proof, or live-game validation. Some captured lists were made for different original targets. They do not show that D157 caused the score differences. No production code changed.
 - **Fixtures:** `tennohubUnderframeLexPrimeExpectedTtkPostD15720261213.json`, `tennohubUnderframeBratonPrimeExpectedTtkPostD15720261213.json`, `tennohubUnderframeGramPrimeExpectedTtkPostD15720261213.json`, and `tennohubUnderframeAcceltraPrimeExpectedTtkPostD15720261213.json`.
+- **Local/remote sync:** replay documentation and all four fixtures are pushed to `main` in `ea883cc3` and applied to the port-80 checkout; existing local changes were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (fractional magazine cadence consistency)
 
