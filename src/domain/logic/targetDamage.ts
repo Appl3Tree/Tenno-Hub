@@ -3160,16 +3160,16 @@ export function simulateExpectedWeaponEncounter(
                         perProjectileMagneticUnavailableOutcomes === null))
             ) return false;
 
-            // Some single-pool Corrosive armor histories have a small enough
-            // complete hit × status tree for exact same-volley scoring even
-            // when it exceeds the general event budget. Neutral types may
-            // compete for proc rolls or feed exact same-volley per-status
-            // bonuses; Viral may also alter later health hits when its stack
-            // history is exact. Bound the full tree from actual per-projectile
-            // outcomes, and widen only for supported histories, deterministic
-            // projectile counts, and targets with no Shields or Overguard.
-            // Other mixed status and defense histories keep the default.
-            const singlePoolState = encounterPoolStates.length === 1
+            // Some bounded Corrosive histories have a small enough complete
+            // hit × status tree for exact same-volley scoring even when it
+            // exceeds the general event budget. The tree bound includes every
+            // hit/status outcome for each projectile from one starting state,
+            // so it remains conservative as branches cross defense pools.
+            // Neutral types may compete for proc rolls or feed exact same-volley
+            // per-status bonuses; Viral may also alter later Health hits when
+            // its stack history is exact. Other unsupported histories retain
+            // the default budget and fallback.
+            const singleInitialState = encounterPoolStates.length === 1
                 ? encounterPoolStates[0]
                 : undefined;
             const singleProjectileCount = supportedProjectileCounts.length === 1
@@ -3199,9 +3199,7 @@ export function simulateExpectedWeaponEncounter(
                 corrosiveArmorPathEnabled &&
                 (!statusCountDamagePathEnabled || exactStatusCountDamageBonusHistoryEnabled) &&
                 !magneticWithinVolleyPathEnabled &&
-                singlePoolState !== undefined &&
-                singlePoolState.pools.overguard <= Number.EPSILON &&
-                singlePoolState.pools.shields <= Number.EPSILON &&
+                singleInitialState !== undefined &&
                 singleProjectileCount !== undefined &&
                 singleProjectileCount.count <= 12 &&
                 Math.abs(singleProjectileCount.count - Math.round(singleProjectileCount.count)) <= 1e-9 &&

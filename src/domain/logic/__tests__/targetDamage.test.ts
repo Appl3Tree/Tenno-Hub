@@ -5268,6 +5268,157 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(4, 10);
     });
 
+    it("retains multi-roll Viral and Corrosive histories across a Shield break", () => {
+        const projectileCount = 4;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 10_000,
+            shields: 50,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            enemyShieldGateHitMode: "weakspot",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1, viral: 1 },
+            statusRollsPerAttack: projectileCount * 2,
+        });
+
+        const perProjectileStatusOutcomes = [
+            { corrosive: 2, viral: 0, probability: 0.25 },
+            { corrosive: 1, viral: 1, probability: 0.5 },
+            { corrosive: 0, viral: 2, probability: 0.25 },
+        ];
+        let independentlyEnumeratedHealthDamage = 0;
+        let independentlyEnumeratedShieldDamage = 0;
+        for (let criticalMask = 0; criticalMask < 2 ** projectileCount; criticalMask++) {
+            for (let statusCode = 0; statusCode < 3 ** projectileCount; statusCode++) {
+                let remainingStatusCode = statusCode;
+                let corrosiveStacks = 0;
+                let viralStacks = 0;
+                let shields = 50;
+                let healthDamage = 0;
+                let shieldDamage = 0;
+                let probability = 1 / (2 ** projectileCount);
+                for (let projectile = 0; projectile < projectileCount; projectile++) {
+                    const statusOutcome = perProjectileStatusOutcomes[remainingStatusCode % 3]!;
+                    remainingStatusCode = Math.floor(remainingStatusCode / 3);
+                    probability *= statusOutcome.probability;
+                    const rawDamage = 100 * ((criticalMask & (1 << projectile)) !== 0 ? 2 : 1);
+                    if (shields > 0) {
+                        const appliedShieldDamage = Math.min(shields, rawDamage);
+                        shields -= appliedShieldDamage;
+                        shieldDamage += appliedShieldDamage;
+                    } else {
+                        const armorStrip = corrosiveStacks <= 0
+                            ? 0
+                            : Math.min(0.8, 0.26 + 0.06 * (corrosiveStacks - 1));
+                        const viralDamageMultiplier = viralStacks <= 0
+                            ? 1
+                            : 2 + 0.25 * (Math.min(10, viralStacks) - 1);
+                        healthDamage += rawDamage * viralDamageMultiplier *
+                            enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+                    }
+                    corrosiveStacks = Math.min(10, corrosiveStacks + statusOutcome.corrosive);
+                    viralStacks = Math.min(10, viralStacks + statusOutcome.viral);
+                }
+                independentlyEnumeratedHealthDamage += healthDamage * probability;
+                independentlyEnumeratedShieldDamage += shieldDamage * probability;
+            }
+        }
+
+        expect(independentlyEnumeratedHealthDamage).toBeCloseTo(833.9491934100354, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(independentlyEnumeratedHealthDamage, 10);
+        expect(result.directDamageByPool.shields).toBeCloseTo(independentlyEnumeratedShieldDamage, 10);
+        expect(result.directDamageByPool.shields).toBeCloseTo(50, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(4, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(4, 10);
+    });
+
+    it("keeps an extended multi-roll Viral and Corrosive history exact through a Shield break", () => {
+        const projectileCount = 4;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 10_000,
+            shields: 50,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            enemyShieldGateHitMode: "weakspot",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1, viral: 1 },
+            statusRollsPerAttack: projectileCount * 3,
+        });
+
+        const perProjectileStatusOutcomes = [
+            { corrosive: 3, viral: 0, probability: 1 / 8 },
+            { corrosive: 2, viral: 1, probability: 3 / 8 },
+            { corrosive: 1, viral: 2, probability: 3 / 8 },
+            { corrosive: 0, viral: 3, probability: 1 / 8 },
+        ];
+        let independentlyEnumeratedHealthDamage = 0;
+        for (let criticalMask = 0; criticalMask < 2 ** projectileCount; criticalMask++) {
+            for (let statusCode = 0; statusCode < perProjectileStatusOutcomes.length ** projectileCount; statusCode++) {
+                let remainingStatusCode = statusCode;
+                let corrosiveStacks = 0;
+                let viralStacks = 0;
+                let shields = 50;
+                let healthDamage = 0;
+                let probability = 1 / (2 ** projectileCount);
+                for (let projectile = 0; projectile < projectileCount; projectile++) {
+                    const statusOutcome = perProjectileStatusOutcomes[
+                        remainingStatusCode % perProjectileStatusOutcomes.length
+                    ]!;
+                    remainingStatusCode = Math.floor(
+                        remainingStatusCode / perProjectileStatusOutcomes.length,
+                    );
+                    probability *= statusOutcome.probability;
+                    const rawDamage = 100 * ((criticalMask & (1 << projectile)) !== 0 ? 2 : 1);
+                    if (shields > 0) {
+                        shields -= Math.min(shields, rawDamage);
+                    } else {
+                        const armorStrip = corrosiveStacks <= 0
+                            ? 0
+                            : Math.min(0.8, 0.26 + 0.06 * (corrosiveStacks - 1));
+                        const viralDamageMultiplier = viralStacks <= 0
+                            ? 1
+                            : 2 + 0.25 * (Math.min(10, viralStacks) - 1);
+                        healthDamage += rawDamage * viralDamageMultiplier *
+                            enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+                    }
+                    corrosiveStacks = Math.min(10, corrosiveStacks + statusOutcome.corrosive);
+                    viralStacks = Math.min(10, viralStacks + statusOutcome.viral);
+                }
+                independentlyEnumeratedHealthDamage += healthDamage * probability;
+            }
+        }
+
+        // The conservative bound is 8 + 64 + 512 + 4,096 = 4,680
+        // transitions, within the scoped 8,192-transition ceiling.
+        expect(independentlyEnumeratedHealthDamage).toBeCloseTo(957.2076847725326, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(independentlyEnumeratedHealthDamage, 10);
+        expect(result.directDamageByPool.shields).toBeCloseTo(50, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(6, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(6, 10);
+    });
+
     it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
         const projectileCount = 3;
         const result = simulateExpectedWeaponEncounter({

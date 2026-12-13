@@ -1,0 +1,45 @@
+{
+  "id": "D202-SHIELD-BREAK-MULTI-ROLL-VIRAL-CORROSIVE-ORACLE-20261213",
+  "scope": "bounded multi-roll Viral and Corrosive projectile histories across a Shield break",
+  "target": {
+    "health": 10000,
+    "shields": 50,
+    "overguard": 0,
+    "armor": 100,
+    "shieldGateHitMode": "weakspot"
+  },
+  "attack": {
+    "projectiles": 4,
+    "damageByType": {
+      "impact": 100
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusRolls": 12,
+    "rollsPerProjectile": 3,
+    "statusWeights": {
+      "corrosive": 1,
+      "viral": 1
+    }
+  },
+  "oracle": {
+    "criticalHistories": 16,
+    "perProjectileStatusCountOutcomes": 4,
+    "statusHistories": 256,
+    "conservativeTransitionUpperBound": 4680,
+    "generalTransitionBudget": 1024,
+    "extendedTransitionBudget": 8192,
+    "expectedDirectShieldDamage": 50,
+    "expectedDirectHealthDamage": 957.2076847725326,
+    "expectedCorrosiveApplications": 6,
+    "expectedViralApplications": 6
+  },
+  "method": "Independent enumeration of all 16 critical masks and 256 per-projectile Corrosive/Viral count histories. Each hit is routed through the current Shields or Health pool; later Health hits use the Corrosive strip and Viral stacks from earlier projectiles. The Shield Gate is bypassed in both model and oracle to isolate the pool transition.",
+  "limitations": [
+    "one starting encounter pool state",
+    "Shield-to-Health transition only; no Overguard",
+    "deterministic four-projectile attack",
+    "no per-status direct bonus or DoT timeline",
+    "not a full multi-attack encounter-history oracle"
+  ]
+}

@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D202 bounded multi-roll histories across a Shield break)
+
+- **Shared-model correction:** the scoped 8,192-transition Corrosive history now also applies to a single starting encounter state with Shields or Overguard. Its conservative tree bound already counts every eligible critical/hit × status outcome across a deterministic projectile sequence, and the runtime cap still rejects overflow without committing partial branches.
+- **Exact oracle:** four projectiles with three equally weighted Corrosive/Viral rolls each and 50% 2× critical chance were independently enumerated across **16 critical masks × 256 status histories**. The **4,680-transition upper bound** fits the 8,192 ceiling; the oracle matches **50 Shield damage**, **957.207685 Health damage**, and **6 expected applications of each status**.
+- **Validation:** `targetDamage.test.ts` passes **267/267**; the pool-crossing oracle, test-project TypeScript, focused ESLint, `git diff --check`, and 999-module production build pass.
+- **Fixture:** `scripts/fixtures/tennohubD202ShieldBreakMultiRollViralCorrosiveTransitionOracle20261213.json`.
+- **Limits:** the extension requires one initial encounter state, deterministic projectiles, and the supported Corrosive/neutral/Viral status mix. This oracle uses the weakspot Shield-Gate bypass to isolate Shield-to-Health routing. Over-time DoT and multi-attack joint histories remain outside this path.
+- **Next:** continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D201 fractional status-count radix boundary)
 
 - **Shared-model correction:** per-projectile Viral/Corrosive counts now use a radix sized for the largest permitted roll count instead of a fixed base seven. This prevents a seventh fractional proc in the helper's numeric tolerance from being decoded as a different status count.
