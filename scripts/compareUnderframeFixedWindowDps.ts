@@ -546,9 +546,10 @@ function runFixture(fixture: Fixture) {
 
 console.log(JSON.stringify({
     method: {
-        objective: `production optimizer score: deterministic single-target damage events resolved before ${FIXED_WINDOW_DPS_SECONDS}s, divided by ${FIXED_WINDOW_DPS_SECONDS}s`,
-        attackWindow: `[0, ${FIXED_WINDOW_DPS_SECONDS}s); status and attached-damage events at or after the cutoff are excluded`,
-        capturedBuildAudit: "The capturedUnderframeBuild score retains its full-tail audit result; strictWindowBreakdown reports the production optimizer's hard-window score when requested.",
+        objective: `diagnostic full-tail rate: attacks scheduled during [0, ${FIXED_WINDOW_DPS_SECONDS}s), divided by ${FIXED_WINDOW_DPS_SECONDS}s`,
+        attackWindow: `Attacks are scheduled during [0, ${FIXED_WINDOW_DPS_SECONDS}s); their status and attached-damage tails after the window are included in score.damagePerSecond.`,
+        strictOptimizerObjective: `Production fixed-window scoring counts only damage events before ${FIXED_WINDOW_DPS_SECONDS}s. Enable --diagnostic-hard-window-stop to include this strict score in strictWindowBreakdown.`,
+        capturedBuildAudit: "capturedUnderframeBuild.score.damagePerSecond and damageInWindow include full damage tails from attacks fired during the window; strictWindowBreakdown contains the production optimizer's strict event-time score when requested.",
         targetFaction: TARGET_FACTION,
         target: { ...TARGET, statusImmuneTypes: requestedTargetImmuneStatusTypes },
         diagnosticTargetStatusImmuneTypes: requestedTargetImmuneStatusTypes,

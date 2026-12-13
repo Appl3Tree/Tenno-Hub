@@ -1,0 +1,132 @@
+{
+  "id": "D175-STRICT-WINDOW-FULL-TAIL-UNDERFRAME-AUDIT-20261213",
+  "method": {
+    "underframeReadoutSource": "Saved in-app-browser capture fixtures; not recalculated during this current-source Tenno-Hub replay.",
+    "tennoHubFullTail": "debugEvaluateFixedWindowDps score.damagePerSecond; attacks scheduled during [0,5s), with all resulting status and attached-damage tails included.",
+    "tennoHubStrict": "debugEvaluateFixedWindowDps strictWindowBreakdown.damagePerSecond; damage events at or after 5s are excluded.",
+    "underframeObjective": "Historical 5-second Luck-Averaged DPS; the native readout does not expose a timed status-event log.",
+    "optimizerObjective": "Expected TTK or strict fixed-window scoring; no optimizer search was run in this audit."
+  },
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "target": {
+        "faction": "Grineer",
+        "health": 2000000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "conditionalState": "realistic",
+      "accurateAmmo": false,
+      "headshots": false,
+      "externalStatuses": [],
+      "underframeCaptureDate": "2026-12-01",
+      "underframeBuild": [
+        { "name": "Malignant Force", "rank": 3 },
+        { "name": "Rime Rounds", "rank": 3 },
+        { "name": "Thermite Rounds", "rank": 3 },
+        { "name": "Heavy Caliber", "rank": 10 },
+        { "name": "Magnetic Capacity", "rank": 3 },
+        { "name": "Primed Bane of Grineer", "rank": 10 },
+        { "name": "Split Chamber", "rank": 5 },
+        { "name": "Vile Acceleration", "rank": 5 }
+      ],
+      "underframeNative": {
+        "objective": "Luck-Averaged DPS over 5 seconds",
+        "dps": 29780,
+        "rawAverageDamagePerShot": 1247,
+        "dotAverageDamagePerShot": 377
+      },
+      "tennoHubCurrent": {
+        "fullTail": {
+          "damagePerSecond": 38909.87157948779,
+          "damageInWindow": 194549.35789743898,
+          "attacks": 92,
+          "directDamage": 120574.236365732,
+          "statusDamage": 73975.12153170699
+        },
+        "strictWindow": {
+          "damagePerSecond": 30700.013425714085,
+          "damageInWindow": 153500.06712857043,
+          "directDamage": 120574.236365732,
+          "statusDamage": 32925.83076283844
+        },
+        "priorStrictWindowCapture": 30707.940468114255,
+        "priorCaptureDifferencePercent": 0.0258
+      },
+      "command": "node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeBratonOptimizerCandidate20261201.json --skip-optimizer --state=realistic --faction=Grineer --health=2000000000 --armor=3000 --runs=1 --diagnostic-hard-window-stop"
+    },
+    {
+      "weapon": "Lex Prime",
+      "attack": "Normal Attack",
+      "target": {
+        "faction": "Grineer",
+        "health": 2100000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 2700
+      },
+      "conditionalState": "fullyStacked",
+      "galvanizedStacks": {
+        "Galvanized Diffusion": "4/4",
+        "Galvanized Shot": "3/3"
+      },
+      "accurateAmmo": true,
+      "headshots": false,
+      "externalStatuses": [],
+      "underframeCaptureDate": "2026-11-29",
+      "underframeBuild": [
+        { "name": "Galvanized Diffusion", "rank": 10 },
+        { "name": "Pistol Pestilence", "rank": 3 },
+        { "name": "Ice Storm", "rank": 3 },
+        { "name": "Primed Heated Charge", "rank": 10 },
+        { "name": "Scorch", "rank": 3 },
+        { "name": "Semi-Pistol Cannonade", "rank": 5 },
+        { "name": "Galvanized Shot", "rank": 10 },
+        { "name": "Primed Expel Grineer", "rank": 10 }
+      ],
+      "underframeNative": {
+        "objective": "Luck-Averaged DPS",
+        "dps": 134786,
+        "rawAverageDamagePerShot": 33126,
+        "dotAverageDamagePerShot": 28344
+      },
+      "tennoHubCurrent": {
+        "statPassAverageDotDamagePerAttack": 27886.53711938297,
+        "fullTail": {
+          "damagePerSecond": 154801.5295999407,
+          "damageInWindow": 774007.6479997034,
+          "attacks": 11,
+          "directDamage": 362198.25988735375,
+          "statusDamage": 411809.38811234967
+        },
+        "strictWindow": {
+          "damagePerSecond": 94209.8500927971,
+          "damageInWindow": 471049.25046398555,
+          "directDamage": 362198.25988735375,
+          "statusDamage": 108850.99057663181
+        }
+      },
+      "command": "node --import tsx/esm scripts/compareUnderframeFixedWindowDps.ts --fixture-file=scripts/fixtures/underframeLexPrimeTennoHubBuildNativeReplay20261129.json --skip-optimizer --state=fullyStacked --faction=Grineer --health=2100000000 --armor=2700 --runs=1 --diagnostic-hard-window-stop"
+    }
+  ],
+  "wikiRule": {
+    "url": "https://wiki.warframe.com/w/Damage/Viral_Damage",
+    "summary": "Viral amplification of DoT damage depends on Viral being active when each tick occurs."
+  },
+  "validation": {
+    "viralFocusedTargetDamageTests": { "passed": 27, "total": 27 },
+    "typeScriptBuildMode": "passed",
+    "focusedEslint": "passed",
+    "currentSourceReplayProfiles": 2,
+    "optimizerSearchRun": false
+  },
+  "limits": [
+    "The Underframe captures are historical saved readouts, not fresh native calculations in this audit.",
+    "Luck-Averaged, strict-window, and full-tail DPS use different event and averaging rules.",
+    "The native readout does not expose the status tick timeline, so the source of DoT deltas is not isolated.",
+    "This is not objective-matched optimizer superiority or live-game validation."
+  ]
+}

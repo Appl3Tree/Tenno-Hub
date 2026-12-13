@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D175 strict-window and full-tail comparison clarified)
+
+- **Benchmark label correction:** `compareUnderframeFixedWindowDps.ts` now identifies `score.damagePerSecond` as the full-tail rate for attacks fired during `[0,5s)`. Its optional `strictWindowBreakdown` field reports the production optimizer's strict event-time cutoff. This removes a misleading label that called the full-tail field the strict optimizer objective.
+- **Braton Prime same-build replay:** on Grineer / 2,000,000,000 Health / 3,000 Armor / Realistic, current Tenno-Hub scored **30,700.01 strict-window DPS** and **38,909.87 full-tail DPS**. The saved Underframe Luck-Averaged capture is **29,780 DPS**. The older 30,707.94 Tenno-Hub result was a strict-window score, so it was not stale; the rerun differs by 0.03%.
+- **Lex Prime same-build replay:** on Grineer / 2,100,000,000 Health / 2,700 Armor / Fully Stacked with Galvanized Diffusion 4/4 and Galvanized Shot 3/3, current Tenno-Hub scored **94,209.85 strict-window DPS** and **154,801.53 full-tail DPS**. Its saved Underframe Luck-Averaged capture is **134,786 DPS**.
+- **Interpretation:** these are historical Underframe Luck-Averaged readouts compared with current Tenno-Hub strict and full-tail scores; they do not share one objective. In both profiles, modeled direct damage is close to the captured raw-damage readout. The larger differences occur in status damage and window treatment. The Warframe Wiki describes Viral amplification on DoT ticks while Viral is active; the local encounter carries status stacks through tick time. These results show why tick history and window labels matter, and do not establish Underframe's internal formula or live-game superiority.
+- **Validation and record:** 27 Viral-focused encounter tests pass; `npx tsc -b --pretty false`, focused ESLint, and both current-source CLI replays pass. The fixture, historical native values, current local breakdowns, commands, and limitations are in `scripts/fixtures/tennohubD175StrictWindowFullTailUnderframeAudit20261213.json` and the D175 benchmark section. No production scoring formula changed.
+- **Next:** continue shared status/defense math and cross-class optimizer validation. Detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D174 shared pool aggregation trial discarded)
 
 - **Profile target:** Braton Prime / Normal Attack, Realistic, Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, seed `20261270`, one legal two-mod sample. The baseline optimizer result was **3.91176794s Expected TTK / 766,916.66 DPS**.

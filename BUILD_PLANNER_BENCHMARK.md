@@ -1,3 +1,22 @@
+# D175-STRICT-WINDOW-FULL-TAIL-UNDERFRAME-AUDIT-20261213
+
+The Underframe comparison harness had described its default score as the production strict-window objective. The helper actually reports a **full-tail rate for attacks scheduled during `[0,5s)`**: DoT and attached-damage ticks from those attacks continue past five seconds. The production optimizer uses a strict event-time cutoff. The harness now labels `score.damagePerSecond` as full-tail and identifies the optional `strictWindowBreakdown` as the strict score.
+
+| Profile | Historical Underframe Luck-Averaged DPS | Current Tenno-Hub strict `[0,5s)` DPS | Current Tenno-Hub full-tail DPS |
+| --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 29,780 | 30,700.01 | 38,909.87 |
+| Lex Prime / Normal Attack | 134,786 | 94,209.85 | 154,801.53 |
+
+The Braton replay uses Grineer / 2B Health / 3,000 Armor / Realistic. Its strict result is within 3.1% of the captured Luck-Averaged readout; the prior 30,707.94 value was also strict-window scoring and differs from the current replay by 0.03%. Its full-tail total includes status ticks after the five-second attack window.
+
+The Lex replay uses Grineer / 2.1B Health / 2,700 Armor / Fully Stacked, with Galvanized Diffusion 4/4 and Galvanized Shot 3/3. The saved Underframe capture records 134,786 Luck-Averaged DPS with 33,126 raw and 28,344 DoT damage per shot. Current Tenno-Hub reports 362,198 direct and 411,809 status damage in its full-tail score; the strict result retains the same 362,198 direct damage and 108,851 status damage before the cutoff. The Tenno-Hub stat-pass DoT estimate is 27,886.54 per attack, close to Underframe's captured 28,344 per shot before timed Viral amplification.
+
+The [Warframe Wiki's Viral damage page](https://wiki.warframe.com/w/Damage/Viral_Damage) says DoT damage is determined by whether Viral is active when each tick occurs. Tenno-Hub's finite encounter tracks Viral stack histories through tick times. Underframe's saved Luck-Averaged readout does not expose that tick history, so the observed difference is a model diagnostic, not proof that Underframe omits the rule. The native captures predate this replay, and Luck-Averaged, full-tail, and strict-window scores have different event and averaging rules. This audit does not claim objective-matched parity, global accuracy, or live-game superiority.
+
+The comparison command was run with `--diagnostic-hard-window-stop` for both fixtures, alongside a separate 27-test Viral-focused run. The metadata correction passed focused ESLint and `npx tsc -b --pretty false`. No production scoring formula changed.
+
+Fixture: `scripts/fixtures/tennohubD175StrictWindowFullTailUnderframeAudit20261213.json`.
+
 # D174-SHARED-POOL-AGGREGATION-TRIAL-DISCARDED-20261213
 
 A Braton Prime / Normal Attack V8 profile showed repeated conditional remaining-pool aggregation inside the shared encounter path. The original helper sums alive probability once, then independently reduces retained histories for Overguard, Shields, and Health. I tested a one-pass equivalent, first with a scratch accumulator object and then with three scalar accumulators. Each version preserves the input order for every sum.
