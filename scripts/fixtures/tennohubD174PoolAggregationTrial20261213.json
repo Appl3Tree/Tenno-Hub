@@ -1,0 +1,69 @@
+{
+  "id": "D174-SHARED-POOL-AGGREGATION-TRIAL-DISCARDED-20261213",
+  "profile": {
+    "weapon": "Braton Prime",
+    "attack": "Normal Attack",
+    "conditionalState": "realistic",
+    "faction": "Corpus",
+    "target": {
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "seed": 20261270,
+    "swapSize": 2,
+    "requestedSamples": 1
+  },
+  "baseline": {
+    "optimizerBuild": [
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Rime Rounds", "rank": 3 },
+      { "name": "Rifle Elementalist", "rank": 5 },
+      { "name": "Galvanized Aptitude", "rank": 10 },
+      { "name": "Magnetic Capacity", "rank": 3 },
+      { "name": "Primed Bane Of Corpus", "rank": 10 },
+      { "name": "Galvanized Chamber", "rank": 10 },
+      { "name": "Vile Acceleration", "rank": 5 }
+    ],
+    "optimizerTtkSeconds": 3.9117679375892713,
+    "optimizerDps": 766916.6596443945,
+    "bestSampledTtkSeconds": 6.8893528183716075,
+    "bestSampledDps": 435454.545454546
+  },
+  "runs": [
+    {
+      "implementation": "original separate reductions",
+      "cpuProfilerEnabled": false,
+      "optimizerElapsedMs": 107517.3
+    },
+    {
+      "implementation": "one-pass pool object",
+      "cpuProfilerEnabled": false,
+      "optimizerElapsedMs": 107828.5
+    },
+    {
+      "implementation": "one-pass scalar accumulators",
+      "cpuProfilerEnabled": false,
+      "optimizerElapsedMs": 107532.1
+    },
+    {
+      "implementation": "original separate reductions",
+      "cpuProfilerEnabled": true,
+      "optimizerElapsedMs": 109378.3,
+      "note": "Excluded from comparison because profiling was enabled."
+    }
+  ],
+  "decision": "Discard both one-pass implementations: they preserved exact build and score outputs but showed no measurable end-to-end runtime gain. The production source is restored to the original implementation.",
+  "validation": {
+    "testFile": "src/domain/logic/__tests__/targetDamage.test.ts",
+    "passed": 249,
+    "total": 249,
+    "testedSource": "Restored original implementation"
+  },
+  "limits": [
+    "Single local Node runs; timings are uncontrolled.",
+    "One optimizer smoke profile and one sampled legal pair; not search-quality evidence.",
+    "No browser Worker timing or visual test was performed."
+  ]
+}

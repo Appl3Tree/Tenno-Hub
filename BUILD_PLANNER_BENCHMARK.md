@@ -1,3 +1,20 @@
+# D174-SHARED-POOL-AGGREGATION-TRIAL-DISCARDED-20261213
+
+A Braton Prime / Normal Attack V8 profile showed repeated conditional remaining-pool aggregation inside the shared encounter path. The original helper sums alive probability once, then independently reduces retained histories for Overguard, Shields, and Health. I tested a one-pass equivalent, first with a scratch accumulator object and then with three scalar accumulators. Each version preserves the input order for every sum.
+
+The same seeded optimizer smoke used Realistic conditional state and Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor. The optimizer returned the identical build and **3.9117679375892713s Expected TTK / 766,916.6596443945 DPS** in all runs. The sampled pair score also matched exactly.
+
+| Implementation | Optimizer elapsed | Result |
+| --- | ---: | --- |
+| Original separate reductions | 107.517s | Exact baseline |
+| One-pass pool object | 107.829s | Exact parity; no measured gain |
+| One-pass scalar accumulators | 107.532s | Exact parity; no measured gain |
+| Original with CPU profiler enabled | 109.378s | Excluded from timing comparison |
+
+The timings are single local Node runs, not controlled benchmarks or browser Worker timings. Since neither one-pass version produced a measurable end-to-end gain, both were discarded; no source change is retained. The restored `targetDamage.test.ts` passes **249/249**.
+
+Fixture: `scripts/fixtures/tennohubD174PoolAggregationTrial20261213.json`.
+
 # D173-NATIVE-UNDERFRAME-ACCELTRA-AUTO-BUILD-REPLAY-20261213
 
 This in-app-browser replay put the D170 Tenno-Hub Acceltra Prime / Rocket Explosion candidate into Underframe, used Underframe's native simulator on its current build page, and then generated a fresh Underframe Auto Build on the same target. The target remained Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, Single Target, no headshots, at 0m. Simulation time was five seconds and Accurate Ammo was enabled.

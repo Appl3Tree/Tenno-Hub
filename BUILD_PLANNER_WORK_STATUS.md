@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D174 shared pool aggregation trial discarded)
+
+- **Profile target:** Braton Prime / Normal Attack, Realistic, Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, seed `20261270`, one legal two-mod sample. The baseline optimizer result was **3.91176794s Expected TTK / 766,916.66 DPS**.
+- **Trial:** a CPU profile pointed to repeated conditional pool aggregation. I temporarily replaced four traversals of retained pool states with one pass, first using a pool object and then scalar accumulators. Both versions preserved the optimizer build, score, DPS, and sampled candidate score exactly.
+- **Result:** unprofiled optimizer times were **107.517s** for the original implementation, **107.829s** for the pool-object pass, and **107.532s** for the scalar pass. The differences are negligible and show no end-to-end speed gain, so both code trials were discarded and the calculator source was restored unchanged. The profiled 109.378s run is excluded from comparison.
+- **Validation and record:** `targetDamage.test.ts` passes **249/249** on the restored source. The exact profile, run timings, baseline build, and parity values are in `scripts/fixtures/tennohubD174PoolAggregationTrial20261213.json` and the D174 benchmark section. This was a local runtime diagnostic only, not a browser Worker measurement.
+- **Next:** keep work on shared damage/encounter math and cross-class model validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D173 native Underframe Acceltra replay)
 
 - **Native same-target replay:** using Underframe's in-app build page, rescored the D170 Tenno-Hub Acceltra Prime / Rocket Explosion candidate with Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, Single Target, no headshots, 5-second simulation, and Accurate Ammo enabled. Underframe displayed **557,638 Luck-Averaged DPS** (19,904 raw + 21,593 DoT average damage per shot); its standard calculation displayed **566,153 DPS** and **>5s TTK**. The candidate is 57/60 capacity with two Forma in Tenno-Hub's model.
