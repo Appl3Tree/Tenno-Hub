@@ -1,0 +1,123 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Heavy Slam Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261232,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 52,
+  "optimizerBuild": [
+    {
+      "name": "True Steel",
+      "rank": 5
+    },
+    {
+      "name": "Killing Blow",
+      "rank": 5
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Seismic Wave",
+      "rank": 3
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 58,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 270618.1535622258,
+  "optimizerDamageInWindow": 1353090.767811129,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "True Steel",
+        "rank": 5
+      },
+      {
+        "name": "Killing Blow",
+        "rank": 5
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Seismic Wave",
+        "rank": 3
+      }
+    ],
+    "damagePerSecond": 270618.1535622258,
+    "damageInWindow": 1353090.767811129,
+    "capacity": {
+      "used": 58,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 788,
+  "optimizerElapsedMs": 31750.4,
+  "rawProposalUniverse": 37128,
+  "rawProposalsExamined": 98,
+  "rawProposalCoveragePercent": 0.264,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 65.306,
+  "scoringElapsedMs": 5354.7,
+  "improvementsFound": 0,
+  "bestSampledDps": 196623.71529948784,
+  "bestSampledDamageInWindow": 983118.5764974392,
+  "bestSampledRemovedMods": [
+    "Primed Fever Strike",
+    "Organ Shatter"
+  ],
+  "bestSampledAddedMods": [
+    "North Wind",
+    "Voltaic Strike"
+  ],
+  "topImprovements": []
+}

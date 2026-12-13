@@ -1,3 +1,35 @@
+# D148-MIXED-POOL-FIXED-WINDOW-PAIR-RESERVE-20261212
+
+The D147 sample found a Braton Prime pair that improved its Corpus mixed-pool fixed-window score. The shared optimizer now reserves up to 12 status-damage + critical two-mod candidates, prioritizing distinct outgoing element-to-faction and element-to-base-damage families before filling the remaining slots with other direct-damage or two-element transitions. This general search change applies to fixed-window goals against Shield or Overguard pools; no weapon-specific damage mechanics changed.
+
+The Braton Prime / Normal Attack optimizer now returns the sampled Rifle Elementalist + Vital Sense package at **220,461.055 DPS** (**1,102,305.277 damage in `[0,5s)`**). A fresh full-pool one-mod scan found no improving move across **254** legal neighbors. The best neighbor scored **209,490.753 DPS** (Rifle Elementalist → Bane Of Corpus). The returned build is legal within three Forma.
+
+Three additional cross-class seeded pair samples exact-scored 64 legal pairs each on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, using eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search.
+
+| Weapon / attack | Optimizer DPS | Best sampled DPS | Legal pairs | Proposals examined | Improving pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Laetum / Normal Attack | 501,796.918 | 281,887.345 | 64 | 125 | 0 |
+| Cedo / Normal Attack | 248,932.334 | 208,741.875 | 64 | 102 | 0 |
+| Gram Prime / Heavy Slam Attack | 270,618.154 | 196,623.715 | 64 | 98 | 0 |
+| **Total** | — | — | **192** | **325** | **0** |
+
+The samples examined 325 proposals from 119,112 raw tuples (about **0.27%**); all sampled builds were capacity-legal. They are bounded local checks, not exhaustive pair search, global-optimality evidence, Underframe superiority, or live-game validation. The Braton full-pool run took **47.57s** and scored **1,006** optimizer candidates. The cross-class runs took **20.99–31.75s** each, with pair scoring taking **0.58–5.35s**. These are single desktop Node runs, not browser Worker latency. The existing Kuva Ogris fixed-window regression also passes unchanged.
+
+Reproduce the Braton neighborhood with:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3 --state=realistic --runs=1
+```
+
+Run a cross-class pair sample with `scripts/auditFixedWindowDpsPairSample.ts --worker --samples=64 --swap-size=2 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300`, using each weapon, attack, and seed from its fixture.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD148BratonPrimeCorpusMixedPoolsFixedWindowNeighborhood20261212.json`
+- `scripts/fixtures/tennohubD148LaetumCorpusMixedPoolsFixedWindowPairSample20261212.json`
+- `scripts/fixtures/tennohubD148CedoCorpusMixedPoolsFixedWindowPairSample20261212.json`
+- `scripts/fixtures/tennohubD148GramPrimeCorpusMixedPoolsFixedWindowPairSample20261212.json`
+
 # D144-LOCAL-IAB-OPTIMIZER-RESPONSIVENESS-20261212
 
 The local port-80 Build Planner was opened in the Codex in-app browser. A Braton Prime / Normal Attack / Expected TTK / Optimize run started from an empty build and completed in approximately 4–5 seconds, selecting Infected Clip R5, Rime Rounds R3, and Galvanized Aptitude R10 at 30/30 capacity. A second run from that build completed in approximately 23–24 seconds and returned the same three mods. The UI displayed its baseline-evaluation status while the second run was active.

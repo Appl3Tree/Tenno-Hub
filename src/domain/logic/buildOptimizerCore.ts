@@ -3487,7 +3487,7 @@ const WINDOW_DPS_SAME_FAMILY_PAIR_RESERVE = 3;
 const ENCOUNTER_PAIR_FACTION_CRITICAL_BASE_RESERVE = 1;
 const ENCOUNTER_PAIR_FACTION_ELEMENTAL_STATUS_RESERVE = 1;
 const ENCOUNTER_PAIR_MAGNETIC_HEAT_STATUS_RESERVE = 1;
-const ENCOUNTER_PAIR_STATUS_CRITICAL_ELEMENTAL_RESERVE = 1;
+const ENCOUNTER_PAIR_STATUS_CRITICAL_ELEMENTAL_RESERVE = 12;
 const ENCOUNTER_PAIR_ELEMENTAL_STATUS_BASE_CRITICAL_RESERVE = 1;
 const ENCOUNTER_PAIR_CRITICAL_FIRE_RATE_FACTION_RESERVE = 4;
 const ENCOUNTER_PAIR_CRITICAL_MULTISHOT_ELEMENTAL_STATUS_RESERVE = 4;
@@ -5588,9 +5588,40 @@ function refineBuildByExpectedEncounter(
                     if (preserveFactionElementalPair) {
                         // A strict window can reward status-damage and critical
                         // chance together even when the sustained proxy prefers
-                        // keeping elemental slots. Reserve the interaction only
-                        // when the target has Shields or Overguard.
-                        const statusCriticalElementalPair = sortedPairProposals.find((proposal) => {
+                        // keeping elemental slots. Preserve outgoing element ×
+                        // faction/base-damage transitions separately: a single
+                        // proxy-best pair can otherwise hide a better outgoing
+                        // slot choice from the strict-window scorer.
+                        const statusCriticalElementalPairs: EncounterReplacementProposal[] = [];
+                        const statusCriticalPairMatchesOutgoing = (
+                            proposal: EncounterReplacementProposal,
+                            elementalFamily?: string,
+                            complementaryFamily?: string,
+                        ) => {
+                            const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
+                            if (!incomingFamilies.some((families) => families.includes("status-damage")) ||
+                                !incomingFamilies.some((families) => families.includes("critical"))) return false;
+                            const retainedNames = new Set(proposal.slots.flatMap((mod) => mod ? [mod.uniqueName] : []));
+                            const outgoingFamilies = slots.flatMap((mod, index) => mod &&
+                                !retainedNames.has(mod.uniqueName)
+                                ? [expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit })]
+                                : [],
+                            );
+                            const outgoingElementalIndex = outgoingFamilies.findIndex((families) =>
+                                elementalFamily
+                                    ? families.includes(elementalFamily)
+                                    : families.includes("elemental"),
+                            );
+                            if (outgoingElementalIndex < 0) return false;
+                            return outgoingFamilies.some((families, index) => index !== outgoingElementalIndex &&
+                                (complementaryFamily
+                                    ? families.includes(complementaryFamily)
+                                    : families.some((family) => [
+                                        "base-damage", "faction-damage", "critical", "multishot",
+                                    ].includes(family))),
+                            );
+                        };
+                        const statusCriticalPairReplacesTwoElementals = (proposal: EncounterReplacementProposal) => {
                             const incomingFamilies = proposal.candidates.map(expectedEncounterCandidateFamilies);
                             if (!incomingFamilies.some((families) => families.includes("status-damage")) ||
                                 !incomingFamilies.some((families) => families.includes("critical"))) return false;
@@ -5601,10 +5632,36 @@ function refineBuildByExpectedEncounter(
                                     .includes("elemental"),
                             ).length;
                             return outgoingElementalCount >= 2;
-                        });
-                        if (statusCriticalElementalPair && !pairShortlist.includes(statusCriticalElementalPair) &&
-                            pairShortlist.length < pairRefineCandidateLimit) {
-                            pairShortlist.push(statusCriticalElementalPair);
+                        };
+                        const addStatusCriticalElementalPair = (proposal: EncounterReplacementProposal | undefined) => {
+                            if (!proposal || statusCriticalElementalPairs.includes(proposal) ||
+                                pairShortlist.includes(proposal) ||
+                                statusCriticalElementalPairs.length >= ENCOUNTER_PAIR_STATUS_CRITICAL_ELEMENTAL_RESERVE) return;
+                            statusCriticalElementalPairs.push(proposal);
+                        };
+                        for (const elementalFamily of [
+                            "elemental-heat", "elemental-cold", "elemental-electricity",
+                            "elemental-toxin", "elemental-magnetic",
+                        ]) {
+                            for (const complementaryFamily of ["faction-damage", "base-damage"]) {
+                                addStatusCriticalElementalPair(sortedPairProposals.find((proposal) =>
+                                    statusCriticalPairMatchesOutgoing(proposal, elementalFamily, complementaryFamily),
+                                ));
+                            }
+                        }
+                        // Retain the earlier two-element transition and other
+                        // direct-damage pair shapes in the remaining bounded
+                        // reserve after the higher-priority faction/base cases.
+                        for (const proposal of sortedPairProposals) {
+                            if (statusCriticalElementalPairs.length >= ENCOUNTER_PAIR_STATUS_CRITICAL_ELEMENTAL_RESERVE) break;
+                            if (statusCriticalPairMatchesOutgoing(proposal) ||
+                                statusCriticalPairReplacesTwoElementals(proposal)) {
+                                addStatusCriticalElementalPair(proposal);
+                            }
+                        }
+                        for (const proposal of statusCriticalElementalPairs) {
+                            if (pairShortlist.length >= pairRefineCandidateLimit) break;
+                            pairShortlist.push(proposal);
                         }
 
                         // Elemental status chance plus base damage can beat an

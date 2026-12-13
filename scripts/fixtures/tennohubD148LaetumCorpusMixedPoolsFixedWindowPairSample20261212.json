@@ -1,0 +1,123 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261230,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 106,
+  "eligibleFullPoolCandidates": 58,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Barrel Diffusion",
+      "rank": 5
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 501796.91790222644,
+  "optimizerDamageInWindow": 2508984.5895111323,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 501796.91790222644,
+    "damageInWindow": 2508984.5895111323,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 845,
+  "optimizerElapsedMs": 27830.9,
+  "rawProposalUniverse": 46284,
+  "rawProposalsExamined": 125,
+  "rawProposalCoveragePercent": 0.27,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 51.2,
+  "scoringElapsedMs": 1709,
+  "improvementsFound": 0,
+  "bestSampledDps": 281887.344716584,
+  "bestSampledDamageInWindow": 1409436.7235829202,
+  "bestSampledRemovedMods": [
+    "Jolt",
+    "Pistol Elementalist"
+  ],
+  "bestSampledAddedMods": [
+    "Scorch",
+    "Sure Shot"
+  ],
+  "topImprovements": []
+}

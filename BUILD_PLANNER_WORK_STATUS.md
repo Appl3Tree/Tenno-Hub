@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (mixed-pool fixed-window pair-search correction)
+
+- **Shared search correction:** mixed-pool fixed-window refinement now reserves up to 12 exact two-mod candidates for status-damage + critical packages across distinct outgoing elemental/faction/base-damage families. This closes a shortlist gap where proxy-best outgoing slots hid a better strict-window package. The reserve is shared math and applies only to fixed-window builds against Shield or Overguard pools; it adds no weapon-specific scoring rules.
+- **Braton exact result:** the optimizer now returns the sampled package at **220,461.055 strict-window DPS** (**1,102,305.277 damage in [0, 5s)**) on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. An independent full-pool scan found no improving one-mod move across **254** legal neighbors; the best scored **209,490.753 DPS**. The build is capacity-legal within three Forma.
+- **Cross-class check:** seeded samples of **64 legal pairs each** found zero improving pair in Laetum (**501,796.918 DPS** baseline), Cedo (**248,932.334**), and Gram Prime Heavy Slam (**270,618.154**) on the same Corpus mixed-pool target. Combined, these samples exact-scored 192 pairs from 325 examined proposals; they are narrow same-model checks, not global search proof.
+- **Regression checks:** the new Braton fixed-window regression and the existing Kuva Ogris mixed-pool fixed-window regression pass. The Braton full-pool optimizer run took **47.57s** and scored **1,006** candidates in local Node. The three pair samples took **20.99–31.75s** each. The added search coverage has a measurable latency cost; these are desktop Node runs, not browser Worker timings.
+- **Evidence limits:** this is one targeted optimizer correction, not Underframe superiority or live-game validation. The complete repository suite, wider seeded audits, and current-source browser Worker timing remain open.
+- **Fixtures:** the four `scripts/fixtures/tennohubD148*20261212.json` files.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (current-source cross-class mixed-pool window pair sample)
 
 - **Audit:** seed `20261229` sampled 256 exact legal two-mod replacements on each of 12 fixed-window profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with eight slots, Catalyst, up to three Forma, and no Arcane or Exilus search. It exact-scored **3,072** legal builds and examined **5,967** proposals from **467,292** raw tuples.

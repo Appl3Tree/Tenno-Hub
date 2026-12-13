@@ -1,0 +1,123 @@
+{
+  "weapon": "Cedo",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261231,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 104,
+  "eligibleFullPoolCandidates": 51,
+  "optimizerBuild": [
+    {
+      "name": "Frail Momentum",
+      "rank": 5
+    },
+    {
+      "name": "Primed Point Blank",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Shell Shock",
+      "rank": 3
+    },
+    {
+      "name": "Shotgun Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Primed Cleanse Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Hell's Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 60,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 248932.3337048803,
+  "optimizerDamageInWindow": 1244661.6685244015,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Frail Momentum",
+        "rank": 5
+      },
+      {
+        "name": "Primed Point Blank",
+        "rank": 10
+      },
+      {
+        "name": "Primed Chilling Grasp",
+        "rank": 10
+      },
+      {
+        "name": "Shell Shock",
+        "rank": 3
+      },
+      {
+        "name": "Shotgun Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Cleanse Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Hell's Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Shotgun Barrage",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 248932.3337048803,
+    "damageInWindow": 1244661.6685244015,
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 722,
+  "optimizerElapsedMs": 20987,
+  "rawProposalUniverse": 35700,
+  "rawProposalsExamined": 102,
+  "rawProposalCoveragePercent": 0.286,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 62.745,
+  "scoringElapsedMs": 583.5,
+  "improvementsFound": 0,
+  "bestSampledDps": 208741.87493462217,
+  "bestSampledDamageInWindow": 1043709.3746731109,
+  "bestSampledRemovedMods": [
+    "Shotgun Elementalist",
+    "Shotgun Barrage"
+  ],
+  "bestSampledAddedMods": [
+    "Chilling Reload",
+    "Shotgun Savvy"
+  ],
+  "topImprovements": []
+}
