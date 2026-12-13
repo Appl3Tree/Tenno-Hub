@@ -7,6 +7,7 @@ Last updated: 2026-12-13
 - **Aggregate run:** `npx vitest run --reporter=dot --pool=forks --maxWorkers=1` emitted multiple failure markers. One later test produced no progress for more than seven minutes; the run was interrupted without a final Vitest summary or named failure list. Treat this as **incomplete and failing evidence**, not a pass. The markers cannot be attributed from the partial output.
 - **Focused shared-math validation:** `targetDamage.test.ts` plus `weaponDamageRamp.test.ts` pass **254/254**, and the D155/D156 optimizer regressions pass **2/2**. D157's TypeScript, focused ESLint, diff check, and production build had passed in its implementation validation.
 - **Scope:** no production code changed in this validation checkpoint. Aggregate repository validation remains open; targeted math and cross-class checks remain the available evidence.
+- **Local/remote sync:** this validation record is pushed to `main` in `74e01a01` and is being applied to the port-80 checkout; no source files changed.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (post-D157 high-armor Expected TTK neighborhoods)
 
