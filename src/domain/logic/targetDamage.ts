@@ -1564,18 +1564,38 @@ export function simulateExpectedWeaponEncounter(
                 : 0;
         }
     };
+    const encounterStateNumberFormats11 = new Map<number, string>();
+    const encounterStateNumberFormats12 = new Map<number, string>();
+    const encounterStateNumberFormatCacheLimit = 4096;
+    const encounterStateNumberToPrecision = (value: number, precision: 11 | 12): string => {
+        if (!Number.isFinite(value) || Object.is(value, -0)) return value.toPrecision(precision);
+        const cache = precision === 11 ? encounterStateNumberFormats11 : encounterStateNumberFormats12;
+        const cached = cache.get(value);
+        if (cached !== undefined) return cached;
+        if (cache.size >= encounterStateNumberFormatCacheLimit) cache.clear();
+        const formatted = value.toPrecision(precision);
+        cache.set(value, formatted);
+        return formatted;
+    };
+    const optionalEncounterStateNumberToPrecision = (
+        value: number | null | undefined,
+        precision: 11 | 12,
+        fallback: string,
+    ): string => value === null || value === undefined
+        ? fallback
+        : encounterStateNumberToPrecision(value, precision);
     const encounterPoolStateKey = (
         state: EncounterPoolState,
         activeDotStatusSlotIndexes: readonly number[],
     ): string => [
-        state.pools.overguard.toPrecision(11),
-        state.pools.shields.toPrecision(11),
-        state.pools.health.toPrecision(11),
+        encounterStateNumberToPrecision(state.pools.overguard, 11),
+        encounterStateNumberToPrecision(state.pools.shields, 11),
+        encounterStateNumberToPrecision(state.pools.health, 11),
         Number.isFinite(state.enemyShieldGateUntil)
-            ? state.enemyShieldGateUntil.toPrecision(12)
+            ? encounterStateNumberToPrecision(state.enemyShieldGateUntil, 12)
             : String(state.enemyShieldGateUntil),
-        state.magneticBreakProcTimes.overguard?.toPrecision(12) ?? "none",
-        state.magneticBreakProcTimes.shields?.toPrecision(12) ?? "none",
+        optionalEncounterStateNumberToPrecision(state.magneticBreakProcTimes.overguard, 12, "none"),
+        optionalEncounterStateNumberToPrecision(state.magneticBreakProcTimes.shields, 12, "none"),
         state.magneticBreakProcEventIds.overguard ?? "none",
         state.magneticBreakProcEventIds.shields ?? "none",
         state.magneticBreakProcStackCounts.overguard ?? "none",
@@ -1585,21 +1605,25 @@ export function simulateExpectedWeaponEncounter(
             ? "armor-untracked"
             : [
                 `corrosive:${state.armorStatusHistory.corrosiveStackExpiries
-                    .map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
+                    .map((expiresAt) => encounterStateNumberToPrecision(expiresAt, 12)).join(",")}`,
                 state.armorStatusHistory.heatArmorStripState === null
                     ? "heat:none"
-                    : `heat:${state.armorStatusHistory.heatArmorStripState.firstAppliedAt.toPrecision(12)},` +
-                        `${state.armorStatusHistory.heatArmorStripState.lastAppliedAt.toPrecision(12)},` +
-                        `${state.armorStatusHistory.heatArmorStripState.durationSeconds.toPrecision(12)}`,
+                    : `heat:${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.firstAppliedAt, 12)},` +
+                        `${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.lastAppliedAt, 12)},` +
+                        `${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.durationSeconds, 12)}`,
             ].join("|"),
         state.criticalStatusHistory === undefined
             ? "critical-status-untracked"
             : [
                 `cold:${state.criticalStatusHistory.coldStackExpiries
-                    .map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
-                `freeze:${state.criticalStatusHistory.coldFreezeUntil?.toPrecision(12) ?? "none"}`,
+                        .map((expiresAt) => encounterStateNumberToPrecision(expiresAt, 12)).join(",")}`,
+                    `freeze:${optionalEncounterStateNumberToPrecision(
+                        state.criticalStatusHistory.coldFreezeUntil,
+                        12,
+                        "none",
+                    )}`,
                 `puncture:${state.criticalStatusHistory.punctureStackExpiries
-                    .map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
+                        .map((expiresAt) => encounterStateNumberToPrecision(expiresAt, 12)).join(",")}`,
             ].join("|"),
         state.statusCountStackExpiriesByType === undefined
             ? "status-count-untracked"
@@ -1607,14 +1631,19 @@ export function simulateExpectedWeaponEncounter(
                 .filter(([, expiries]) => (expiries?.length ?? 0) > 0)
                 .sort(([left], [right]) => left.localeCompare(right))
                 .map(([type, expiries]) => `${type}:${expiries!
-                    .map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`)
+                    .map((expiresAt) => encounterStateNumberToPrecision(expiresAt, 12)).join(",")}`)
                 .join("|"),
         activeDotStatusSlotIndexes
-            .map((index) => `${index}:${state.activeDotStatusDamageMultipliers[index]?.toPrecision(11) ?? "1"}`)
+            .map((index) => `${index}:${optionalEncounterStateNumberToPrecision(
+                state.activeDotStatusDamageMultipliers[index],
+                11,
+                "1",
+            )}`)
             .join(","),
         Object.entries(state.pendingDotDamageMultipliersByType ?? {})
             .sort(([left], [right]) => left.localeCompare(right))
-            .map(([type, multiplier]) => `${type}:${finiteNonNegative(multiplier).toPrecision(11)}`)
+            .map(([type, multiplier]) =>
+                `${type}:${encounterStateNumberToPrecision(finiteNonNegative(multiplier), 11)}`)
             .join(","),
         (state.pendingDotDamageMultipliersByProjectileByType ?? [])
             .map(projectileDotSeedRowKey)
@@ -1624,10 +1653,12 @@ export function simulateExpectedWeaponEncounter(
             : state.fractionalProjectilePresence ? "present" : "absent",
         state.viralStackExpiries === undefined
             ? "viral-untracked"
-            : `viral:${state.viralStackExpiries.map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
+            : `viral:${state.viralStackExpiries
+                .map((expiresAt) => encounterStateNumberToPrecision(expiresAt, 12)).join(",")}`,
         state.tauStackExpiries === undefined
             ? "tau-untracked"
-            : `tau:${state.tauStackExpiries.map((expiresAt) => expiresAt.toPrecision(12)).join(",")}`,
+            : `tau:${state.tauStackExpiries
+                .map((expiresAt) => encounterStateNumberToPrecision(expiresAt, 12)).join(",")}`,
     ].join("|");
     const mergeEncounterPoolStates = (
         states: EncounterPoolState[],

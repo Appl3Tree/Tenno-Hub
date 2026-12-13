@@ -1,0 +1,389 @@
+{
+  "change": "bounded per-encounter cache for exact numeric formatting in history-state keys",
+  "baselineFixture": "scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261267D168.json",
+  "measurement": "One unprofiled current-source optimizer run per profile; identical profile seed, target, candidate pool, and objective; exact build/TTK/DPS compared with D168",
+  "target": {
+    "faction": "Corpus",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300,
+    "conditionalState": "realistic"
+  },
+  "summary": {
+    "profiles": 7,
+    "exactBuildMatches": 7,
+    "exactTtkMatches": 7,
+    "exactDpsMatches": 7,
+    "baselineOptimizerElapsedMs": 863469.6,
+    "currentOptimizerElapsedMs": 813840.1,
+    "elapsedDeltaPercent": -5.75
+  },
+  "profiles": [
+    {
+      "category": "spooling rifle",
+      "weapon": "Soma Prime",
+      "attack": "Fully Spooled",
+      "seed": 2048069751,
+      "optimizerBuild": [
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Hata-Satya",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 5.964724645839197,
+      "optimizerDps": 502956.9977036068,
+      "optimizerElapsedMs": 423562,
+      "sampledLegalMoves": 1,
+      "improvementsFound": 0,
+      "buildMatches": true,
+      "ttkMatches": true,
+      "dpsMatches": true,
+      "baselineOptimizerElapsedMs": 440882.4,
+      "baselineOptimizerTtkSeconds": 5.964724645839197,
+      "baselineOptimizerDps": 502956.9977036068,
+      "elapsedDeltaPercent": -3.93
+    },
+    {
+      "category": "rifle",
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "seed": 2674697036,
+      "buildMatches": true,
+      "ttkMatches": true,
+      "dpsMatches": true,
+      "optimizerTtkSeconds": 3.9117679375892713,
+      "optimizerDps": 766916.6596443945,
+      "optimizerElapsedMs": 109852.9,
+      "sampledLegalMoves": 1,
+      "improvementsFound": 0,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "baselineOptimizerElapsedMs": 112928.6,
+      "baselineOptimizerTtkSeconds": 3.9117679375892713,
+      "baselineOptimizerDps": 766916.6596443945,
+      "elapsedDeltaPercent": -2.72
+    },
+    {
+      "category": "hybrid shotgun",
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "seed": 1034165509,
+      "buildMatches": true,
+      "ttkMatches": true,
+      "dpsMatches": true,
+      "optimizerTtkSeconds": 10.486979225791803,
+      "optimizerDps": 286069.03240751766,
+      "optimizerElapsedMs": 36960.5,
+      "sampledLegalMoves": 1,
+      "improvementsFound": 0,
+      "optimizerBuild": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "baselineOptimizerElapsedMs": 35986.8,
+      "baselineOptimizerTtkSeconds": 10.486979225791803,
+      "baselineOptimizerDps": 286069.03240751766,
+      "elapsedDeltaPercent": 2.71
+    },
+    {
+      "category": "melee",
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "seed": 407538224,
+      "buildMatches": true,
+      "ttkMatches": true,
+      "dpsMatches": true,
+      "optimizerTtkSeconds": 38.98445341767925,
+      "optimizerDps": 76953.75302195504,
+      "optimizerElapsedMs": 56415.2,
+      "sampledLegalMoves": 1,
+      "improvementsFound": 0,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        }
+      ],
+      "baselineOptimizerElapsedMs": 68687.6,
+      "baselineOptimizerTtkSeconds": 38.98445341767925,
+      "baselineOptimizerDps": 76953.75302195504,
+      "elapsedDeltaPercent": -17.87
+    },
+    {
+      "category": "beam secondary",
+      "weapon": "Kuva Nukor",
+      "attack": "Normal Attack",
+      "seed": 3061973993,
+      "buildMatches": true,
+      "ttkMatches": true,
+      "dpsMatches": true,
+      "optimizerTtkSeconds": 3.5624999999999973,
+      "optimizerDps": 842105.2631578982,
+      "optimizerElapsedMs": 77807,
+      "sampledLegalMoves": 1,
+      "improvementsFound": 0,
+      "optimizerBuild": [
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "baselineOptimizerElapsedMs": 79877.1,
+      "baselineOptimizerTtkSeconds": 3.5624999999999973,
+      "baselineOptimizerDps": 842105.2631578982,
+      "elapsedDeltaPercent": -2.59
+    },
+    {
+      "category": "bow",
+      "weapon": "Nataruk",
+      "attack": "Perfect Shot",
+      "seed": 1421442466,
+      "buildMatches": true,
+      "ttkMatches": true,
+      "dpsMatches": true,
+      "optimizerTtkSeconds": 5.861845175224222,
+      "optimizerDps": 511784.2437531197,
+      "optimizerElapsedMs": 70789.2,
+      "sampledLegalMoves": 1,
+      "improvementsFound": 0,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "baselineOptimizerElapsedMs": 76346.5,
+      "baselineOptimizerTtkSeconds": 5.861845175224222,
+      "baselineOptimizerDps": 511784.2437531197,
+      "elapsedDeltaPercent": -7.28
+    },
+    {
+      "category": "heavy melee",
+      "weapon": "Gram Prime",
+      "attack": "Heavy Slam Attack",
+      "seed": 1808719423,
+      "buildMatches": true,
+      "ttkMatches": true,
+      "dpsMatches": true,
+      "optimizerTtkSeconds": 7.712507152502127,
+      "optimizerDps": 388978.56957276544,
+      "optimizerElapsedMs": 38453.3,
+      "sampledLegalMoves": 1,
+      "improvementsFound": 0,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "baselineOptimizerElapsedMs": 48760.6,
+      "baselineOptimizerTtkSeconds": 7.712507152502127,
+      "baselineOptimizerDps": 388978.56957276544,
+      "elapsedDeltaPercent": -21.14
+    }
+  ],
+  "limitations": "Single-run timing is uncontrolled and is a local Node signal only; it is not browser Worker latency or a stable performance guarantee."
+}

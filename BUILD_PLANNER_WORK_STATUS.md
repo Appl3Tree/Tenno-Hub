@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D169 bounded encounter-state key formatting cache)
+
+- **Shared runtime change:** encounter-history state keys now reuse the exact `toPrecision(11)` / `toPrecision(12)` strings for repeated numeric values within one simulation. Each precision cache is capped at 4,096 entries and clears at the cap; negative zero and non-finite values bypass caching. State-key strings, merge precision, probabilities, and damage formulas are unchanged.
+- **Profile and focused replay:** the Soma Prime / Fully Spooled exact replay returned the same eight-mod build, **5.96472465s Expected TTK**, and **502,956.998 DPS**. Its one-run optimizer time changed from D168's **440.88s** to **423.56s** (**−3.93%**). The CPU profile showed substantial time in `simulateExpectedWeaponEncounter` and its history-state key/merge work.
+- **Cross-class parity:** Braton Prime, Cedo, Broken War, Kuva Nukor, Nataruk, and Gram Prime also matched D168's optimizer builds, TTKs, and DPS exactly. Across all seven profiles, one-run optimizer totals were **863.47s before / 813.84s after (−5.75%)**. Cedo was 2.71% slower; timings are single-run and uncontrolled, so the aggregate is only a local performance signal, not a stable speedup claim or browser Worker measurement.
+- **Validation:** `targetDamage.test.ts` passes **249/249**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and `npm run build` pass (999 modules). The full repository suite was not rerun. Fixture: `scripts/fixtures/tennohubD169EncounterStateFormatCacheCrossClassParity20261213.json`.
+- **Limits:** this preserves existing scores and reduces repeated formatting work; it does not reduce optimizer search breadth or establish optimality/Underframe superiority. Browser Worker latency and objective-matched Underframe comparisons remain open; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D168 independent mixed-defense Expected TTK pair holdout)
 
 - **Independent-seed result:** seed `20261267` sampled **64 legal two-mod replacements in each of 12 profiles** under Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. It found **zero improving pairs across 768 legal builds** from **1,594 raw proposals**. The profiles cover rifle, hybrid shotgun, Incarnon secondary, spooling rifle, melee, beam secondary, bow, Incarnon explosive, explosive primary, Archgun, companion weapon, and heavy melee.

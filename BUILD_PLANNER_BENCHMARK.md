@@ -1,3 +1,24 @@
+# D169-BOUNDED-ENCOUNTER-STATE-KEY-FORMATTING-CACHE-20261213
+
+The D168 CPU profile for Soma Prime / Fully Spooled showed substantial time inside `simulateExpectedWeaponEncounter`, including repeated formatting while merging encounter-history states. The simulator now caches exact `Number.toPrecision(11)` and `Number.toPrecision(12)` strings per numeric value for the lifetime of one simulation. Each precision cache is capped at 4,096 entries; it clears at the cap, and negative zero/non-finite values bypass the cache. This does not change any state-key text, branch probability, merge precision, or damage formula.
+
+The same D168 profile seed, target, candidate pool, and objective were rerun once after the change. The selected build, TTK, and DPS were compared exactly with D168. Six additional cross-class profiles received one seeded legal-pair replay each. All seven exact optimizer builds and scores match the D168 baselines.
+
+| Profile | D168 optimizer time | Cached version | Change |
+| --- | ---: | ---: | ---: |
+| Soma Prime / Fully Spooled | 440.882s | 423.562s | −3.93% |
+| Braton Prime / Normal Attack | 112.929s | 109.853s | −2.72% |
+| Cedo / Normal Attack | 35.987s | 36.961s | +2.71% |
+| Broken War / Normal Attack | 68.688s | 56.415s | −17.87% |
+| Kuva Nukor / Normal Attack | 79.877s | 77.807s | −2.59% |
+| Nataruk / Perfect Shot | 76.347s | 70.789s | −7.28% |
+| Gram Prime / Heavy Slam Attack | 48.761s | 38.453s | −21.14% |
+| **Total** | **863.470s** | **813.840s** | **−5.75%** |
+
+The timings are one local Node run per profile without controlled host load; Cedo was slower and the larger gains vary by profile. Treat the total only as a performance signal. It is not a stable speedup guarantee or browser Worker timing. The exact results and timings are in `scripts/fixtures/tennohubD169EncounterStateFormatCacheCrossClassParity20261213.json`.
+
+Validation after the final code edit: `targetDamage.test.ts` passes 249/249, `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the 999-module production build pass. The full repository suite was not rerun. No browser visual test or native Underframe replay was taken. This changes runtime only; it does not improve search breadth or establish optimality/superiority.
+
 # D168-INDEPENDENT-MIXED-DEFENSE-EXPECTED-TTK-PAIR-HOLDOUT-20261213
 
 Seed `20261267` independently sampled 64 legal two-mod replacements in each of 12 profiles under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with eight slots and up to three Forma. Each candidate replaced exactly two installed mods with distinct eligible full-catalog mods, reassigned slots, and was scored by exact finite Expected TTK. The run found zero sampled improvements across 768 legal builds from 1,594 raw proposals. Full machine-readable results: `scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261267D168.json`.
