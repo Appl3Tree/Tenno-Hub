@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D209 Slash ticks across exact pool kill histories)
+
+- **DoT/kill oracle:** a single forced Slash proc follows one direct Impact hit against 1 Health / 2 Shields / 3,000 Armor. The two critical histories retain separate Shield states into the tick schedule.
+- **Exact result:** Impact's 1.5× Shield modifier leaves 0.5 Shield after a normal hit and zero after a critical hit. Slash kills those branches at **2s / 1s**, respectively; independent 50/50 enumeration gives **1.5s expected TTK**, **1.75 direct Shield damage**, **0.25 Slash Shield damage**, and **1 Slash Health damage**. The simulator matches each.
+- **Validation:** `targetDamage.test.ts` passes **272/272**. Fixture: `scripts/fixtures/tennohubD209SlashTickPoolHistoryExpectedTtkOracle20261213.json`.
+- **Limits:** one target, one direct attack, one forced Slash proc, no Overguard or Shield-Gate delay. This checks DoT tick kill-time weighting across bounded critical/pool histories, not general multi-status event timelines.
+- **Next:** continue broadening shared tick/pool/kill history coverage and cross-class optimizer quality; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D208 finite TTK across status and pool kill histories)
 
 - **Finite encounter oracle:** tested two three-projectile attacks one second apart against 100 Health / 400 Shields / 100 Armor, with weakspot Shield-Gate bypass, 50% 2× critical chance, and equal Corrosive/Impact proc weights.

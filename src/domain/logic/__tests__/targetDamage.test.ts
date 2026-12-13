@@ -5745,6 +5745,33 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeCloseTo(independentlyEnumeratedExpectedTtk, 9);
     });
 
+    it("weights Slash tick kill times across exact critical-hit pool histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 1,
+            shields: 2,
+            overguard: 0,
+            armor: 3_000,
+            faction: "Grineer",
+            critChance: 0.5,
+            critMultiplier: 10,
+            attackIntervalSeconds: 10,
+            maxAttacks: 1,
+            maxDurationSeconds: 4,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            dotDamagePerAttackByType: { slash: 6 },
+            dotDamagePerApplicationByType: { slash: 6 },
+        });
+
+        // Impact deals 1.5 against Shields before the critical multiplier. The
+        // normal hit leaves 0.5 Shield, so Bleed kills at t=2; the critical hit
+        // removes both Shields without same-hit spill and kills at t=1.
+        expect(result.directDamageByPool.shields).toBeCloseTo(1.75, 10);
+        expect(result.statusDamageByPool.shields).toBeCloseTo(0.25, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(1, 10);
+        expect(result.timeToKillSeconds).toBeCloseTo(1.5, 10);
+    });
+
     it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
         const projectileCount = 3;
         const result = simulateExpectedWeaponEncounter({

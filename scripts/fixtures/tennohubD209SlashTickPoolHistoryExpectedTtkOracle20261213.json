@@ -1,0 +1,54 @@
+{
+  "id": "D209-SLASH-TICK-POOL-HISTORY-EXPECTED-TTK-ORACLE-20261213",
+  "scope": "Slash tick kill-time weighting across exact direct-hit critical/pool histories",
+  "target": {
+    "health": 1,
+    "shields": 2,
+    "overguard": 0,
+    "armor": 3000,
+    "faction": "Grineer"
+  },
+  "attack": {
+    "count": 1,
+    "projectiles": 1,
+    "damageByType": {
+      "impact": 1
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 10,
+    "forcedSlashApplications": 1,
+    "slashDamagePerApplication": 6,
+    "slashTickCount": 6,
+    "firstSlashTickSeconds": 1,
+    "slashTickIntervalSeconds": 1
+  },
+  "oracle": {
+    "criticalHistories": 2,
+    "normalBranch": {
+      "probability": 0.5,
+      "impactShieldDamage": 1.5,
+      "shieldAfterDirectHit": 0.5,
+      "slashShieldDamageAtT1": 0.5,
+      "slashHealthDamageAtT2": 1,
+      "killTimeSeconds": 2
+    },
+    "criticalBranch": {
+      "probability": 0.5,
+      "impactShieldDamage": 2,
+      "shieldAfterDirectHit": 0,
+      "slashHealthDamageAtT1": 1,
+      "killTimeSeconds": 1
+    },
+    "expectedDirectShieldDamage": 1.75,
+    "expectedSlashShieldDamage": 0.25,
+    "expectedSlashHealthDamage": 1,
+    "expectedTtkSeconds": 1.5
+  },
+  "method": "Enumerate the two critical outcomes. Impact's 1.5× Shield modifier makes the normal hit deal 1.5 damage and leave 0.5 Shield; the critical hit exceeds the two-point Shield pool but does not spill into Health. Slash ticks deal one point per second, bypass armor, and do not spill excess damage between pools. The normal history kills at t=2; the critical history kills at t=1; both have probability 0.5.",
+  "limitations": [
+    "single target and one deterministic direct attack",
+    "forced one-stack Slash status",
+    "no Shield-Gate delay or Overguard",
+    "bounded DoT/pool/kill correlation check, not general multi-status event branching"
+  ]
+}

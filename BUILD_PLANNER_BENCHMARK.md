@@ -10698,6 +10698,20 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D209-SLASH-TICK-POOL-HISTORY-EXPECTED-TTK-ORACLE-20261213
+
+Added an exact DoT/kill-time oracle across retained direct-hit pool histories. One attack deals 1 Impact damage with 50% ×10 critical chance to a Grineer target with **1 Health / 2 Shields / 3,000 Armor**, then applies one forced Slash proc dealing **6 total damage in six 1-damage ticks** at t=1–6s.
+
+The normal Impact hit is 1.5 damage against Shields, leaving 0.5 Shield; the critical hit clears both Shields with no same-hit Health spill. Slash damage bypasses Armor and does not spill across pools within one tick. The normal branch kills at t=2, while the critical branch kills at t=1. With equal branch probabilities, the independent expectation is **1.5s TTK**. The simulator matches **1.75 direct Shield damage**, **0.25 Slash Shield damage**, **1 Slash Health damage**, and **1.5s TTK**.
+
+`targetDamage.test.ts` passes **272/272**. Fixture: `scripts/fixtures/tennohubD209SlashTickPoolHistoryExpectedTtkOracle20261213.json`. Reproduce with:
+
+```powershell
+npx vitest run --maxWorkers=1 src/domain/logic/__tests__/targetDamage.test.ts
+```
+
+This is a bounded, single-target, one-status timeline with no Overguard or Shield-Gate delay. It validates tick kill-time weighting across two critical/pool histories, not general multi-status event branching. No production scoring code changed.
+
 # D208-ACTIVE-STATUS-POOL-BREAK-EXPECTED-TTK-ORACLE-20261213
 
 Added an independent finite expected-TTK oracle over status, critical, Shield, and Health histories. The target has **100 Health / 400 Shields / 100 Armor** and receives two three-projectile attacks at t=0 and t=1s. Each projectile deals 100 Impact damage, has 50% 2× critical chance, and selects Corrosive or Impact equally for an expected 0.5 status rolls per projectile. Corrosive's one-stack armor strip applies only after its proc and affects later Health hits.
