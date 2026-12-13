@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (fractional magazine cadence consistency)
+
+- **Shared math correction:** finite encounter scoring previously floored fractional attacks-per-magazine while the damage calculator retained the fraction. This misaligned reload timing, ramp resets, and first/last-shot bonuses. Fractional counts now use a balanced floor/ceiling cycle (7.5 becomes 7, 8, 7, 8, ...); direct TTK, expected encounters, burst/Auto-Spool clocks, and ramp averages use the same magazine positions. Integer magazine behavior keeps its fast path and existing results.
+- **Exact oracles:** with 7.5 attacks per magazine, 100 damage per hit, +100% on the first shot, and +50% on the last, both finite scorers take 15 attacks / 16 seconds to deplete 1,750 Health. Burst grouping returns 5.2 seconds for the 15th hit, and the Auto-Spool cycle returns 50/3 seconds. The ramp oracle checks a fresh 7-shot magazine (0.65 ramp / 5.45÷7 combined) and a sustained 7/8 cycle (0.9 ramp / 16÷15 combined).
+- **Validation:** `targetDamage.test.ts` and `weaponDamageRamp.test.ts` pass **254/254**; the D155/D156 optimizer score regressions pass **2/2**. TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+- **Model boundary:** fractional magazine lengths use a deterministic balanced cycle that preserves the mean count; random ammo-use histories are not simulated. No weapon-specific mechanic was added.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (per-shot magazine bonus and damage-ramp interaction)
 
 - **Shared math correction:** first/last-shot magazine bonuses and a weapon's per-shot damage ramp are now averaged together on the same magazine positions. Previously, the average ramp and average magazine bonus were multiplied as if independent, even though both vary with shot position. `calculateBuild`'s Burst/Sustained DPS and the shared optimizer proxies now use the combined average. Already-averaged DoT is scaled by the combined factor divided by its magazine average, preserving the same correlation without applying the magazine bonus twice. Finite encounter scoring already applies both factors to each timed event and is unchanged.

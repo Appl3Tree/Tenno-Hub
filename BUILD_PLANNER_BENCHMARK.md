@@ -1,3 +1,22 @@
+# D157-FRACTIONAL-MAGAZINE-CADENCE-20261213
+
+Finite encounter scoring previously floored fractional attacks per magazine, while calculator averages and magazine duty cycle retained the fractional count. For 7.5 effective attacks per magazine, finite scoring therefore reloaded every 7 attacks, while the Burst/Sustained calculation used 7.5 when averaging first/last-shot bonuses and damage ramps.
+
+The shared cadence now maps the effective count to balanced whole-magazine lengths: 7.5 becomes 7, 8, 7, 8, and so on. Direct attack sequence and expected-encounter paths use the same positions for first/last-shot bonuses, ramp resets, reload timing, burst trigger counts, and Auto-Spool interval prefixes. The calculator uses the first integer magazine length for the fresh Burst average, and the balanced cycle for Sustained ramp/bonus averages. Integer-magazine inputs retain their fast path and existing values.
+
+The direct-hit oracle uses 100 Impact per attack, 1,750 Health, +100% first-shot damage, +50% last-shot damage, 7.5 attacks per magazine, and a 2-second reload. Both finite scorers kill in **15 attacks / 16 seconds**, applying the first/last bonuses at the same positions. A seven-shot burst-grouping oracle returns **5.2 seconds** for the 15th hit; a ramped Auto-Spool oracle returns **50/3 seconds**. The ramp average oracle returns **0.65** fresh ramp and **5.45/7** combined factor, then **0.9** sustained ramp and **16/15** combined factor over the 7/8 cycle.
+
+`targetDamage.test.ts` and `weaponDamageRamp.test.ts` pass **254/254**; the D155/D156 optimizer regressions pass **2/2**. TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The full repository suite was not rerun.
+
+This uses a deterministic balanced floor/ceiling schedule to preserve the fractional mean; it does not represent random per-shot ammo-use histories. It adds no weapon-specific mechanic and makes no Underframe superiority claim.
+
+## Reproduce
+
+```sh
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts src/domain/logic/__tests__/weaponDamageRamp.test.ts --reporter=dot
+npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts -t "applies the magazine-average damage bonus once|preserves per-shot interaction between magazine bonuses and weapon damage ramp" --reporter=dot
+```
+
 # D156-PER-SHOT-MAGAZINE-BONUS-RAMP-AVERAGING-20261213
 
 First/last-shot magazine bonuses and a weapon's damage ramp both vary by attack position inside the magazine. Multiplying their separate averages assumes independence and is wrong when both effects are present. For a fresh ten-shot sequence ramping from 0.5 by 0.05 per attack, the ramp average is **0.725**. With +100% damage on the first shot, the exact average of the ten per-shot products is **0.775**. The previous product of separate averages was `0.725 × 1.1 = 0.7975`.

@@ -29,7 +29,11 @@ import {
     getHeavyAttackRetainedComboPoints,
     INITIAL_COMBO_REGEN_POINTS_PER_SECOND,
 } from "../catalog/weaponRules";
-import { advanceDamageRampMultiplier, getInitialDamageRampMultiplier } from "./weaponDamageRamp";
+import {
+    advanceDamageRampMultiplier,
+    getInitialDamageRampMultiplier,
+    getMagazineAttackPosition,
+} from "./weaponDamageRamp";
 import { getAutoSpoolShotSequenceState } from "./weaponAutoSpool";
 import { avgHitDamageMultiplier, getHitDamageMultiplierOutcomes } from "./damageCalc";
 import type {
@@ -1199,7 +1203,7 @@ export function simulateExpectedWeaponEncounter(
     const shotsPerMagazine = input.infiniteAmmoActive
         ? Number.MAX_SAFE_INTEGER
         : Number.isFinite(input.shotsPerMagazine)
-            ? Math.max(1, Math.floor(input.shotsPerMagazine ?? 1))
+            ? Math.max(1, input.shotsPerMagazine ?? 1)
             : Number.MAX_SAFE_INTEGER;
     const maxDurationSeconds = Number.isFinite(input.maxDurationSeconds)
         ? Math.max(0, input.maxDurationSeconds ?? 0)
@@ -5610,8 +5614,8 @@ export function simulateExpectedWeaponEncounter(
         }
 
         const gap = Math.max(0, attackTime - previousRampAttackTime);
-        const magazineShots = Math.max(1, Math.floor(shotsPerMagazine + 1e-9));
-        if (index > 0 && index % magazineShots === 0) {
+        const magazinePosition = getMagazineAttackPosition(index, shotsPerMagazine);
+        if (index > 0 && magazinePosition.attackIndexInMagazine === 0) {
             activeDamageRampMultiplier = advanceDamageRampMultiplier(
                 rule,
                 activeDamageRampMultiplier,
@@ -5999,10 +6003,11 @@ export function simulateExpectedWeaponEncounter(
             expireStatusStacks(now);
             const statusDamageMultiplierAtAttackStart = activeStatusDamageMultiplier();
             const attackDamageRampMultiplier = rampMultiplierForAttack(attackTime, attackIndex);
+            const magazinePosition = getMagazineAttackPosition(attackIndex, shotsPerMagazine);
             const shotSequenceState = input.autoSpoolShotSequenceRule
                 ? getAutoSpoolShotSequenceState(
                     input.autoSpoolShotSequenceRule,
-                    attackIndex % shotsPerMagazine,
+                    magazinePosition.attackIndexInMagazine,
                 )
                 : null;
             const projectileRatio = shotSequenceState?.projectileRatio ?? 1;
@@ -6022,11 +6027,12 @@ export function simulateExpectedWeaponEncounter(
                     expectedDamageMultiplier: attackExpectedDamageMultiplier,
                 }
                 : input;
-            const firstShotMagazineDamageMultiplier = !input.infiniteAmmoActive && attackIndex % shotsPerMagazine === 0
+            const firstShotMagazineDamageMultiplier = !input.infiniteAmmoActive &&
+                magazinePosition.attackIndexInMagazine === 0
                 ? 1 + finiteNonNegative(input.firstShotMagazineDamageBonus ?? 0)
                 : 1;
             const lastShotMagazineDamageMultiplier = !input.infiniteAmmoActive &&
-                attackIndex % shotsPerMagazine === shotsPerMagazine - 1
+                magazinePosition.attackIndexInMagazine === magazinePosition.attacksInMagazine - 1
                 ? 1 + finiteNonNegative(input.lastShotMagazineDamageBonus ?? 0) /
                     Math.max(1, attackExpectedDamageMultiplier)
                 : 1;
@@ -6817,7 +6823,7 @@ export function simulateDirectAttackSequence(
     const shotsPerMagazine = input.infiniteAmmoActive
         ? Number.MAX_SAFE_INTEGER
         : Number.isFinite(input.shotsPerMagazine)
-            ? Math.max(1, Math.floor(input.shotsPerMagazine ?? 1))
+            ? Math.max(1, input.shotsPerMagazine ?? 1)
             : Number.MAX_SAFE_INTEGER;
     const maxRampAttacks = 100_000;
     const attackCountLimit = Number.isFinite(input.attackCountLimit)
@@ -6876,7 +6882,8 @@ export function simulateDirectAttackSequence(
                     );
                 }
                 if (input.damageRampRule) {
-                    if (index % shotsPerMagazine === 0) {
+                    const magazinePosition = getMagazineAttackPosition(index, shotsPerMagazine);
+                    if (magazinePosition.attackIndexInMagazine === 0) {
                         rampMultiplier = advanceDamageRampMultiplier(
                             input.damageRampRule,
                             rampMultiplier,
@@ -6895,10 +6902,11 @@ export function simulateDirectAttackSequence(
                 }
             }
             previousAttackTime = attackTime;
+            const magazinePosition = getMagazineAttackPosition(index, shotsPerMagazine);
             const shotSequenceState = input.autoSpoolShotSequenceRule
                 ? getAutoSpoolShotSequenceState(
                     input.autoSpoolShotSequenceRule,
-                    index % shotsPerMagazine,
+                    magazinePosition.attackIndexInMagazine,
                 )
                 : null;
             const projectileRatio = shotSequenceState?.projectileRatio ?? 1;
@@ -6948,8 +6956,8 @@ export function simulateDirectAttackSequence(
                 expectedDamageMultiplier: attackExpectedDamageMultiplier,
                 expectedHitDamageMultiplier,
                 damageRampMultiplier: rampMultiplier *
-                    (index % shotsPerMagazine === 0 ? 1 + firstShotMagazineDamageBonus : 1) *
-                    (index % shotsPerMagazine === shotsPerMagazine - 1
+                    (magazinePosition.attackIndexInMagazine === 0 ? 1 + firstShotMagazineDamageBonus : 1) *
+                    (magazinePosition.attackIndexInMagazine === magazinePosition.attacksInMagazine - 1
                         ? 1 + lastShotMagazineDamageBonus / Math.max(1, attackExpectedDamageMultiplier)
                         : 1),
                 health: remainingPools.health,
@@ -7282,6 +7290,27 @@ function sumAutoSpoolIntervals(
     return baseIntervalSeconds * (prefixes[rampIntervals] + fullRateIntervals);
 }
 
+function getPreviousMagazineLengthCounts(
+    magazineIndex: number,
+    attacksPerMagazine: number,
+): { shorterMagazineCount: number; longerMagazineCount: number; shorterMagazineAttacks: number } {
+    const average = Number.isFinite(attacksPerMagazine) && attacksPerMagazine > 0
+        ? Math.max(1, attacksPerMagazine)
+        : 1;
+    const completedMagazines = Math.max(0, Math.floor(magazineIndex));
+    const shorterMagazineAttacks = Math.max(1, Math.floor(average + 1e-9));
+    const totalCompletedAttacks = Math.floor(completedMagazines * average + 1e-9);
+    const longerMagazineCount = Math.max(
+        0,
+        Math.min(completedMagazines, totalCompletedAttacks - completedMagazines * shorterMagazineAttacks),
+    );
+    return {
+        shorterMagazineCount: completedMagazines - longerMagazineCount,
+        longerMagazineCount,
+        shorterMagazineAttacks,
+    };
+}
+
 /** Time from encounter start to an indexed event, including initial charge, burst gaps, and reloads. */
 function attackEventTime(index: number, timing: AttackEventTiming): number {
     const initialAttackDelay = finiteNonNegative(timing.initialAttackDelaySeconds ?? 0);
@@ -7294,24 +7323,34 @@ function attackEventTime(index: number, timing: AttackEventTiming): number {
     if (burstCount <= 1 || burstCycleRate <= 0) {
         const spoolRule = timing.autoSpoolCadenceRule;
         if (spoolRule) {
-            const shotsPerMagazine = Math.max(1, Math.floor(timing.shotsPerMagazine));
-            const magazineIndex = Math.floor(index / shotsPerMagazine);
-            const shotInMagazine = index % shotsPerMagazine;
-            const magazineIntervalSeconds = sumAutoSpoolIntervals(
-                shotsPerMagazine,
-                timing.attackIntervalSeconds,
-                spoolRule,
+            const position = getMagazineAttackPosition(index, timing.shotsPerMagazine);
+            const previousMagazines = getPreviousMagazineLengthCounts(
+                position.magazineIndex,
+                timing.shotsPerMagazine,
             );
+            const priorMagazineIntervalSeconds =
+                previousMagazines.shorterMagazineCount * sumAutoSpoolIntervals(
+                    previousMagazines.shorterMagazineAttacks,
+                    timing.attackIntervalSeconds,
+                    spoolRule,
+                ) +
+                previousMagazines.longerMagazineCount * sumAutoSpoolIntervals(
+                    previousMagazines.shorterMagazineAttacks + 1,
+                    timing.attackIntervalSeconds,
+                    spoolRule,
+                );
             const currentMagazineIntervalSeconds = sumAutoSpoolIntervals(
-                shotInMagazine,
+                position.attackIndexInMagazine,
                 timing.attackIntervalSeconds,
                 spoolRule,
             );
-            return initialAttackDelay + magazineIndex * (magazineIntervalSeconds + timing.reloadDurationSeconds) +
+            return initialAttackDelay + priorMagazineIntervalSeconds +
+                position.magazineIndex * timing.reloadDurationSeconds +
                 currentMagazineIntervalSeconds;
         }
+        const position = getMagazineAttackPosition(index, timing.shotsPerMagazine);
         return initialAttackDelay + index * timing.attackIntervalSeconds +
-            Math.floor(index / timing.shotsPerMagazine) * timing.reloadDurationSeconds;
+            position.magazineIndex * timing.reloadDurationSeconds;
     }
 
     // `shotsPerMagazine` is the effective number of fired attacks before the
@@ -7321,14 +7360,20 @@ function attackEventTime(index: number, timing: AttackEventTiming): number {
     // magazine by four before inserting a reload. This also keeps a partial
     // final burst in the same magazine when its size is not divisible by the
     // burst count.
-    const shotsPerMagazine = Math.max(1, Math.floor(timing.shotsPerMagazine));
-    const magazineIndex = Math.floor(index / shotsPerMagazine);
-    const shotInMagazine = index % shotsPerMagazine;
-    const triggersPerMagazine = Math.ceil(shotsPerMagazine / burstCount);
-    const triggerInMagazine = Math.floor(shotInMagazine / burstCount);
-    const shotInBurst = shotInMagazine % burstCount;
+    const position = getMagazineAttackPosition(index, timing.shotsPerMagazine);
+    const previousMagazines = getPreviousMagazineLengthCounts(
+        position.magazineIndex,
+        timing.shotsPerMagazine,
+    );
+    const priorTriggers = previousMagazines.shorterMagazineCount *
+        Math.ceil(previousMagazines.shorterMagazineAttacks / burstCount) +
+        previousMagazines.longerMagazineCount *
+        Math.ceil((previousMagazines.shorterMagazineAttacks + 1) / burstCount);
+    const triggerInMagazine = Math.floor(position.attackIndexInMagazine / burstCount);
+    const shotInBurst = position.attackIndexInMagazine % burstCount;
     const burstCycleSeconds = 1 / burstCycleRate + (burstCount - 1) * burstDelay;
-    return initialAttackDelay + magazineIndex * (triggersPerMagazine * burstCycleSeconds + timing.reloadDurationSeconds) +
+    return initialAttackDelay + priorTriggers * burstCycleSeconds +
+        position.magazineIndex * timing.reloadDurationSeconds +
         triggerInMagazine * burstCycleSeconds +
         shotInBurst * burstDelay;
 }
@@ -7358,7 +7403,6 @@ function createAttackEventTimeResolver(
         (burstCount > 1 && finiteNonNegative(timing.burstCycleRate ?? 0) > 0)
     ) return (index) => attackEventTime(index, timing);
 
-    const shotsPerMagazine = Math.max(1, Math.floor(timing.shotsPerMagazine));
     const attackTimes = [attackEventTime(0, timing)];
     const buffExpiresAt = [attackTimes[0] + durationSeconds];
     return (requestedIndex) => {
@@ -7368,7 +7412,8 @@ function createAttackEventTimeResolver(
             const previousAttackTime = attackTimes[previousIndex];
             const reloadStartTime = previousAttackTime + timing.attackIntervalSeconds;
             let nextAttackTime = reloadStartTime;
-            if ((previousIndex + 1) % shotsPerMagazine === 0) {
+            const previousPosition = getMagazineAttackPosition(previousIndex, timing.shotsPerMagazine);
+            if (previousPosition.attackIndexInMagazine === previousPosition.attacksInMagazine - 1) {
                 const buffActiveAtReloadStart = buffExpiresAt[previousIndex] > reloadStartTime + 1e-9;
                 nextAttackTime += buffActiveAtReloadStart
                     ? buffedReloadDurationSeconds

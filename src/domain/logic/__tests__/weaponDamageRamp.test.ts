@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { advanceDamageRampMultiplier, calculateDamageRampMultipliers } from "../weaponDamageRamp";
+import {
+    advanceDamageRampMultiplier,
+    calculateDamageRampMultipliers,
+    getMagazineAttackPosition,
+} from "../weaponDamageRamp";
 import type { WeaponDamageRampRule } from "../../catalog/weaponCatalog";
 
 const phantasmaRamp: WeaponDamageRampRule = {
@@ -51,10 +55,32 @@ describe("weapon damage ramp", () => {
             .not.toBeCloseTo(multipliers.sustainedAverage * 1.15, 8);
     });
 
-    it("uses the same fractional magazine count as the damage calculator", () => {
+    it("balances fractional magazine lengths across whole attack sequences", () => {
+        const positions = Array.from({ length: 30 }, (_, index) => getMagazineAttackPosition(index, 7.5));
+        expect(positions[6]).toMatchObject({ magazineIndex: 0, attackIndexInMagazine: 6, attacksInMagazine: 7 });
+        expect(positions[7]).toMatchObject({ magazineIndex: 1, attackIndexInMagazine: 0, attacksInMagazine: 8 });
+        expect(positions[14]).toMatchObject({ magazineIndex: 1, attackIndexInMagazine: 7, attacksInMagazine: 8 });
+        expect(positions[15]).toMatchObject({ magazineIndex: 2, attackIndexInMagazine: 0, attacksInMagazine: 7 });
+        expect(positions[29].magazineIndex).toBe(3);
+
         const multipliers = calculateDamageRampMultipliers(undefined, 7.5, 6, 2, false, 1, 0.5);
 
-        expect(multipliers.freshMagazineAverageWithMagazineBonuses).toBeCloseTo(1.2, 12);
+        expect(multipliers.freshMagazineAverageWithMagazineBonuses).toBeCloseTo(1 + 1.5 / 7, 12);
         expect(multipliers.sustainedAverageWithMagazineBonuses).toBeCloseTo(1.2, 12);
+    });
+
+    it("averages fractional ramp bonuses over the same 7/8-shot magazine cycle", () => {
+        const rule: WeaponDamageRampRule = {
+            minimumDamageMultiplier: 0.5,
+            rampToFullSeconds: 1,
+            idleBeforeDecaySeconds: 0,
+            decayToMinimumSeconds: 2,
+        };
+        const multipliers = calculateDamageRampMultipliers(rule, 7.5, 10, 1.2, false, 1, 0.5);
+
+        expect(multipliers.freshMagazineAverage).toBeCloseTo(0.65, 12);
+        expect(multipliers.freshMagazineAverageWithMagazineBonuses).toBeCloseTo(5.45 / 7, 12);
+        expect(multipliers.sustainedAverage).toBeCloseTo(0.9, 12);
+        expect(multipliers.sustainedAverageWithMagazineBonuses).toBeCloseTo(16 / 15, 12);
     });
 });

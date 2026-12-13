@@ -6273,3 +6273,82 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 });
+
+describe("fractional magazine cadence", () => {
+    it("keeps reloads and first/last-shot bonuses aligned across 7- and 8-attack magazines", () => {
+        const input = {
+            damageByType: { impact: 100 },
+            health: 1_750,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            expectedHitDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            shotsPerMagazine: 7.5,
+            reloadDurationSeconds: 2,
+            firstShotMagazineDamageBonus: 1,
+            lastShotMagazineDamageBonus: 0.5,
+        };
+
+        const sequence = simulateDirectAttackSequence(input);
+        const encounter = simulateExpectedWeaponEncounter({
+            ...input,
+            maxAttacks: 15,
+            maxDurationSeconds: 20,
+        });
+
+        expect(sequence.attacksToKill).toBe(15);
+        expect(sequence.timeToKillSeconds).toBe(16);
+        expect(sequence.damageByPool.health).toBe(1_750);
+        expect(encounter.attacks).toBe(15);
+        expect(encounter.timeToKillSeconds).toBe(16);
+        expect(encounter.directDamageByPool.health).toBe(1_750);
+    });
+
+    it("sums the correct burst-trigger count across fractional magazines", () => {
+        const sequence = simulateDirectAttackSequence({
+            damageByType: { impact: 1 },
+            health: 15,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            expectedHitDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            shotsPerMagazine: 7.5,
+            reloadDurationSeconds: 2,
+            burstCount: 7,
+            burstDelaySeconds: 0.1,
+            burstCycleRate: 1,
+        });
+
+        expect(sequence.attacksToKill).toBe(15);
+        expect(sequence.timeToKillSeconds).toBeCloseTo(5.2, 10);
+    });
+
+    it("sums Auto-Spool intervals over the actual prior magazine lengths", () => {
+        const sequence = simulateDirectAttackSequence({
+            damageByType: { impact: 1 },
+            health: 15,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            expectedHitDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            shotsPerMagazine: 7.5,
+            reloadDurationSeconds: 2,
+            autoSpoolCadenceRule: testAutoSpoolCadence,
+        });
+
+        expect(sequence.attacksToKill).toBe(15);
+        expect(sequence.timeToKillSeconds).toBeCloseTo(50 / 3, 10);
+    });
+});
