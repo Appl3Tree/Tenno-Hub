@@ -1,0 +1,42 @@
+{
+  "id": "D196-VIRAL-CORROSIVE-TRANSITION-ORACLE-20261213",
+  "scope": "bounded same-volley Viral and Corrosive stacks with critical outcomes",
+  "target": {
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100
+  },
+  "attack": {
+    "projectiles": 4,
+    "damageByType": {
+      "impact": 100
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusRolls": 2,
+    "statusWeights": {
+      "corrosive": 1,
+      "viral": 1
+    }
+  },
+  "oracle": {
+    "criticalHistories": 16,
+    "perProjectileStatusOutcomes": 3,
+    "statusHistories": 81,
+    "cumulativeTransitions": 1554,
+    "generalTransitionBudget": 1024,
+    "extendedTransitionBudget": 8192,
+    "expectedDirectHealthDamage": 666.679996413686,
+    "expectedCorrosiveApplications": 1,
+    "expectedViralApplications": 1
+  },
+  "method": "Independent enumeration of every critical mask and per-pellet no-proc, Corrosive, or Viral outcome. Each hit uses the armor strip and Viral stack count produced by earlier pellets.",
+  "limitations": [
+    "one target health pool only",
+    "no Shields or Overguard",
+    "deterministic projectile count",
+    "at most one status roll per projectile",
+    "no per-status damage bonus or DoT timeline"
+  ]
+}

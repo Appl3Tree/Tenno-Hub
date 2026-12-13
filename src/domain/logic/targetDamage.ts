@@ -3090,6 +3090,9 @@ export function simulateExpectedWeaponEncounter(
                 finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 1e-9 ||
                 statusRolls <= 0 ||
                 statusRolls / projectileCount > 6 + 1e-9 ||
+                (exactViralStackHistoryEnabled &&
+                    finiteNonNegative(statusWeights?.viral ?? 0) > 1e-9 &&
+                    statusRolls / Math.max(projectileCount, 1) > 1 + 1e-9) ||
                 expectedTauStackCount() > 1e-9 ||
                 statusWeights === undefined ||
                 !hitDamageMultiplierOutcomes ||
@@ -3162,13 +3165,13 @@ export function simulateExpectedWeaponEncounter(
 
             // Some single-pool Corrosive armor histories have a small enough
             // complete hit × status tree for exact same-volley scoring even
-            // when it exceeds the general event budget. Neutral status types
-            // may compete for the same proc rolls and feed exact same-volley
-            // per-status bonuses. Bound the full tree from actual
-            // per-projectile outcomes, and widen only when that bonus history
-            // is supported, the projectile count is deterministic, and the
-            // target has no Shields or Overguard. Other mixed status and
-            // defense histories keep the default.
+            // when it exceeds the general event budget. Neutral types may
+            // compete for proc rolls or feed exact same-volley per-status
+            // bonuses; Viral may also alter later health hits when its stack
+            // history is exact. Bound the full tree from actual per-projectile
+            // outcomes, and widen only for supported histories, deterministic
+            // projectile counts, and targets with no Shields or Overguard.
+            // Other mixed status and defense histories keep the default.
             const singlePoolState = encounterPoolStates.length === 1
                 ? encounterPoolStates[0]
                 : undefined;
@@ -3194,7 +3197,8 @@ export function simulateExpectedWeaponEncounter(
             const useExtendedCorrosiveTransitionBudget =
                 types.includes("corrosive") &&
                 types.every((type) => type === "corrosive" ||
-                    NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type)) &&
+                    NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type) ||
+                    type === "viral" && exactViralStackHistoryEnabled) &&
                 corrosiveArmorPathEnabled &&
                 (!statusCountDamagePathEnabled || exactStatusCountDamageBonusHistoryEnabled) &&
                 !magneticWithinVolleyPathEnabled &&
@@ -3563,7 +3567,9 @@ export function simulateExpectedWeaponEncounter(
                                 let nextStatusMask = branch.statusMask;
                                 nextStatusMask |= statusOutcome.statusMask;
                                 const nextStatusProcCountsFromVolley = [...branch.statusProcCountsFromVolley];
-                                if (magneticWithinVolleyPathEnabled) {
+                                if (magneticWithinVolleyPathEnabled ||
+                                    (viralTypeIndex >= 0 && exactViralStackHistoryEnabled &&
+                                        statusRolls / projectileCount <= 1 + 1e-9)) {
                                     for (let typeIndex = 0; typeIndex < types.length; typeIndex++) {
                                         if ((statusOutcome.statusMask & (1 << typeIndex)) !== 0) {
                                             nextStatusProcCountsFromVolley[typeIndex] =

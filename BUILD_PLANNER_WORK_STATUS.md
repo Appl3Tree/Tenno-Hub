@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D196 bounded Viral × Corrosive volley histories)
+
+- **Shared-model correction:** the extended bounded Corrosive volley branch now includes Viral when the existing exact Viral history is enabled and each projectile has at most one status roll. Viral procs are counted per projectile so later hits in the same volley use the exact active stack count; other status mixes and larger trees retain the fallback.
+- **Exact oracle:** four pellets, 50% 2× critical chance, two equally weighted Corrosive/Viral rolls, and 100 armor were independently enumerated across 16 critical masks × 81 status histories. The **1,554-transition** tree matches **666.679996 Health damage** and **1 expected application of each status**.
+- **Validation:** `targetDamage.test.ts` passes **263/263**; the exact one-roll-per-projectile Viral/Corrosive oracle and the multi-roll fallback boundary pass. Test-project TypeScript, focused ESLint, `git diff --check`, and the 999-module production build pass.
+- **Port-80 sync:** source, regression, fixture, and notes are synced to the local checkout; its full `targetDamage.test.ts` file passes **263/263**.
+- **Fixture:** `scripts/fixtures/tennohubD196ViralCorrosiveTransitionOracle20261213.json`.
+- **Limits:** this retains exact Viral/Corrosive order only within a small single-health-pool volley with deterministic projectile count and no more than one status roll per projectile. It does not make mixed defense pools, DoT ticks, or encounter kill histories jointly exact.
+- **Next:** continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D195 bounded per-status bonus × Corrosive volley histories)
 
 - **Shared-model correction:** the same ≤8,192-transition Corrosive-plus-neutral branch can now retain sequential direct per-status bonuses when the existing exact status-count history gate is satisfied. Unsupported bonus configurations, stochastic projectile counts, multiple defense pools, and other status mixes keep the prior bound/fallback.

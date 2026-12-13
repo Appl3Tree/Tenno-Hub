@@ -10626,4 +10626,14 @@ Fixture: `scripts/fixtures/tennohubD195StatusBonusCorrosiveTransitionOracle20261
 
 This validates one small same-volley profile only. It does not establish exactness for general pool distributions, mixed damage-changing statuses, DoT timing, or encounter kill histories.
 
+# D196-VIRAL-CORROSIVE-TRANSITION-ORACLE-20261213
+
+Included exact Viral stack progression in the bounded Corrosive-plus-neutral branch when every projectile has at most one status roll and the existing exact Viral-history gate is enabled. A Viral proc is now counted at its projectile so later pellets use the correct stack-dependent Health multiplier alongside Corrosive's armor strip. Trees still must fit the 8,192-transition budget, with deterministic projectiles and a single Health pool without Shields or Overguard.
+
+The independent four-pellet oracle uses 50% 2× critical hits, two status rolls, equal Corrosive/Viral weights, and 100 armor. It enumerates **16 critical masks × 81 status histories**; the complete tree uses **1,554 cumulative transitions** and yields **666.679996 expected direct Health damage**, **1 expected Corrosive application**, and **1 expected Viral application**. The focused exact-history regression passes.
+
+Fixture: `scripts/fixtures/tennohubD196ViralCorrosiveTransitionOracle20261213.json`.
+
+This covers one bounded attack only. A separate two-pellet regression confirms that more than one status roll per projectile stays on the established fallback because the presence mask cannot preserve the exact Viral proc count. Multiple defense pools, DoT tick timing, and kill histories remain outside the exact branch.
+
 # D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213
