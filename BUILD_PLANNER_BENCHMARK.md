@@ -4,7 +4,9 @@ The D183 twelve-pellet Corrosive diagnostic exposed a 39.439737 Health-damage sh
 
 An independent enumerator checks all **4,096** twelve-pellet proc masks. Both it and the simulator produce **1,031.593640 Health damage** and **6 expected Corrosive applications**. Thirteen binary proc rolls require **16,382** cumulative transitions, exceed the scoped budget, and continue through the existing clean fallback. The fallback regression confirms no partial exact damage is retained.
 
-`targetDamage.test.ts` passes **258/258**. Test-project TypeScript, focused ESLint, fixture JSON parsing, `git diff --check`, and the **999-module** production build pass. The current-source browser replay remains open. This closes the synthetic D183 12-pellet discrepancy for its constrained single-pool Corrosive-only shape; it does not establish joint exactness for mixed status, pool, tick, and kill histories over full encounters.
+`targetDamage.test.ts` passes **258/258**. Test-project TypeScript, focused ESLint, fixture JSON parsing, `git diff --check`, and the **999-module** production build pass. The port-80 planner shell loads in IAB; no scored weapon replay was run. This closes the synthetic D183 12-pellet discrepancy for its constrained single-pool Corrosive-only shape; it does not establish joint exactness for mixed status, pool, tick, and kill histories over full encounters.
+
+Port-80 sync: the full `targetDamage.test.ts` file passes **258/258** in the local checkout.
 
 Fixture: `scripts/fixtures/tennohubD192CorrosiveTransitionBudgetExtension20261213.json`.
 
