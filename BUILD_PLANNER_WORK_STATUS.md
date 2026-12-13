@@ -8,6 +8,7 @@ Last updated: 2026-12-13
 - **Runtime:** optimizer calls totaled **1,202.85s (20m 3s)** in desktop Node; Soma Prime / Fully Spooled alone took **440.88s (7m 21s)**. D165 totaled 1,329.3s, but these are uncontrolled single runs with seed-dependent starting builds, so this is not a demonstrated speedup. The Soma result reinforces that browser Worker responsiveness remains an open shared-search issue.
 - **Fixture:** `scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261267D168.json`.
 - **Limits and scope:** the sample found no miss among the sampled legal pairs; it does not establish full-pool optimality, global optimality, Underframe superiority, or native parity. No production source changed, no browser Worker timing or Underframe replay was collected, and detailed weapon-specific mechanics remain paused.
+- **Sync:** the D168 documentation and fixture were pushed to remote `main` in **`924f2a04`** and applied to the port-80 checkout after a clean `git apply --check`. The local fixture parses and matches the worktree fixture semantically; existing local changes were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D167 cross-class Expected TTK cache parity)
 
