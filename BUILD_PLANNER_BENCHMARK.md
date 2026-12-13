@@ -1,3 +1,27 @@
+# D166-SHARED-CRITICAL-OUTCOME-CACHE-20261213
+
+The encounter simulator already cached critical-hit outcome distributions while branching pool states, but its per-event damage-modifier path rebuilt the same distribution for repeated status/pool histories. That path now uses the existing per-simulation cache keyed by critical chance, critical multiplier, noncritical-proc list, hit-location profile, and crit-tier enhancement chance. Those inputs determine the complete distribution; no probabilities or score formulas changed.
+
+## Matched Braton profile
+
+One profiled run before and after the change used Braton Prime / Normal Attack against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, with eight slots, up to three Forma, and no Arcane or Exilus optimization. Both runs used seed `20261266`, a single seeded legal pair sample, Node `v22.16.0` on Windows x64, and the same CPU-profiler command. The baseline code was `f474c44b`.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Optimizer elapsed | 135.730 s | 117.853 s |
+| CPU samples in `normalizeHitDamageMultiplierOutcomes` | 9,435 / 90,883 (10.38%) | 151 / 79,282 (0.19%) |
+| Selected Expected TTK | 3.91176794 s | 3.91176794 s |
+| Encounter DPS | 766,916.6596 | 766,916.6596 |
+| Seeded sampled-pair TTK | 13.08513315 s | 13.08513315 s |
+
+Elapsed time fell 13.17% in this one profiled run, and the critical-outcome normalizer's sample share fell by 10.19 percentage points. This is a promising hot-path result, not a controlled multi-run estimate or browser Worker measurement. The selected build was identical: Malignant Force R3, Rime Rounds R3, Rifle Elementalist R5, Galvanized Aptitude R10, Magnetic Capacity R3, Primed Bane Of Corpus R10, Galvanized Chamber R10, and Vile Acceleration R5.
+
+The independent D165 Gram Prime / Heavy Slam replay also preserved the exact selected build, TTK, and DPS. Its single-run optimizer time was 47.319 s after versus 48.574 s in the D165 fixture. Full output: `scripts/fixtures/tennohubD166GramPrimeMixedPoolsOnePair20261213.json`. The compact profile measurements are preserved in `scripts/fixtures/tennohubD166ExpectedTtkCriticalOutcomeCacheProfile20261213.json`.
+
+Reproduce the Braton profile before/after by running the D165 worker command with `node --cpu-prof --cpu-prof-dir=<separate-output-directory> --import tsx/esm`, followed by `scripts/auditExpectedTtkPairSample.ts --worker --weapon="Braton Prime" --attack="Normal Attack" --samples=1 --swap-size=2 --seed=20261266 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300`. The CPU-profile artifacts are intentionally local; the fixture records the summary needed to reproduce and compare it.
+
+The encounter scorer still dominates Expected TTK runtime, and this cache does not reduce search breadth. No conclusion about Underframe superiority, native parity, or live-game behavior follows. Aggregate suite, current-source browser Worker latency, and a fresh native Underframe comparison remain open.
+
 # D165-MIXED-DEFENSE-EXPECTED-TTK-PAIR-HOLDOUT-AND-RUNTIME-20261213
 
 Seed `20261266` sampled **64 legal two-mod replacements in each of 12 profiles** against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each sample exact-scores accepted legal builds for finite Expected TTK using eight slots, a Catalyst, MR30, at most three Forma, and no Arcane or Exilus search. The sampler accepted **768 legal pairs** from **1,651 examined proposals** out of a combined **573,132** raw tuples (**0.288%** coverage). It found **zero improving pairs**.

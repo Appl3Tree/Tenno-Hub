@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D166 shared hit-outcome cache)
+
+- **Shared runtime change:** the Expected TTK encounter loop now reuses its existing per-simulation cache for critical-hit outcome distributions. Repeated status/pool histories often request the same crit chance, crit multiplier, hit-location profile, and noncritical-proc list; those outcomes were being rebuilt and normalized for every history event. The cache key covers those exact inputs, and score formulas and branch probabilities are unchanged.
+- **Profile evidence:** one CPU-profiled Braton Prime / Normal Attack / Corpus mixed-pool run fell from **135.73s to 117.85s** (**13.17% faster**). The same selected eight mods, **3.91176794s Expected TTK**, **766,916.66 DPS**, and seeded sampled-pair score were returned. CPU samples attributed to `normalizeHitDamageMultiplierOutcomes` fell from **9,435 / 90,883 (10.38%)** to **151 / 79,282 (0.19%)**. This is a one-run local Node signal, not a stable performance guarantee or browser Worker timing.
+- **Cross-class replay:** Gram Prime / Heavy Slam returned the same eight mods, **7.71250715s TTK**, and **388,978.57 DPS** as the D165 baseline; the one-run elapsed time was **47.32s** versus **48.57s** previously. Fixture: `scripts/fixtures/tennohubD166GramPrimeMixedPoolsOnePair20261213.json`.
+- **Validation:** `targetDamage.test.ts` passes **249/249**; `npx tsc -b --pretty false`, focused ESLint, and `git diff --check` pass. Aggregate suite, browser Worker latency, and native Underframe comparison remain separate validation items.
+- **Limits and next:** this avoids repeated outcome-distribution construction but does not reduce exact search breadth. Finite encounter refinement remains the dominant search cost. Detailed weapon-specific mechanics remain paused.
+- **Sync:** pending completion of final production build and commit, then fast-forward push to remote `main` and apply the scoped source/docs/fixture patch to the port-80 checkout without disturbing its existing edits.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D165 mixed-defense Expected TTK pair holdout and runtime)
 
 - **Independent-seed result:** seed `20261266` sampled **64 legal two-mod replacements in each of 12 profiles** on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. It found **zero improving pairs across 768 legal builds** from **1,651 raw proposals** out of **573,132** possible tuples (**0.288%** sampled coverage). Profiles span Primary, Secondary, Shotgun, Melee, Archgun, Companion, Bow, Incarnon, and explosive classes.

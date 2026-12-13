@@ -5572,7 +5572,7 @@ export function simulateExpectedWeaponEncounter(
             )
             : finiteNonNegative(input.expectedHitDamageMultiplier ?? 1);
         const hitDamageMultiplierOutcomes = input.critChance !== undefined && input.critMultiplier !== undefined
-            ? getHitDamageMultiplierOutcomes(
+            ? getCachedHitDamageMultiplierOutcomes(
                 input.critChance + punctureCritBonus,
                 input.critMultiplier + coldCritBonus,
                 input.nonCriticalHitDamageProcs,

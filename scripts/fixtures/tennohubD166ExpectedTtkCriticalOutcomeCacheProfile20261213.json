@@ -1,0 +1,65 @@
+{
+  "change": "Reuse the existing per-simulation critical-hit outcome cache in the repeated event damage-modifier path.",
+  "baselineCommit": "f474c44b",
+  "runtime": {
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "v22.16.0",
+    "cpuProfiler": "Node --cpu-prof",
+    "repeatCount": 1
+  },
+  "scenario": {
+    "weapon": "Braton Prime",
+    "attack": "Normal Attack",
+    "faction": "Corpus",
+    "target": {
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "seed": 20261266,
+    "mainSlots": 8,
+    "maxForma": 3,
+    "arcaneOptimization": false,
+    "exilusOptimization": false,
+    "sampledLegalPairs": 1
+  },
+  "before": {
+    "optimizerElapsedMs": 135730.4,
+    "cpuSamples": 90883,
+    "sampledCpuMs": 139793.808,
+    "normalizeHitDamageMultiplierOutcomesSamples": 9435,
+    "normalizeHitDamageMultiplierOutcomesSamplePercent": 10.3815
+  },
+  "after": {
+    "optimizerElapsedMs": 117853,
+    "cpuSamples": 79282,
+    "sampledCpuMs": 121846.167,
+    "normalizeHitDamageMultiplierOutcomesSamples": 151,
+    "normalizeHitDamageMultiplierOutcomesSamplePercent": 0.1905
+  },
+  "optimizerResult": {
+    "expectedTtkSeconds": 3.9117679375892713,
+    "encounterDps": 766916.6596443945,
+    "sampledPairTtkSeconds": 13.085133145788028,
+    "selectedBuild": [
+      "Malignant Force R3",
+      "Rime Rounds R3",
+      "Rifle Elementalist R5",
+      "Galvanized Aptitude R10",
+      "Magnetic Capacity R3",
+      "Primed Bane Of Corpus R10",
+      "Galvanized Chamber R10",
+      "Vile Acceleration R5"
+    ],
+    "beforeAndAfterScoresExactlyEqual": true
+  },
+  "elapsedReductionPercent": 13.17,
+  "limitations": [
+    "Single profiled run before and after; timing is not a stable performance estimate.",
+    "No browser Worker or native Underframe timing was measured.",
+    "The optimization reuses unchanged outcome distributions and does not reduce search breadth."
+  ]
+}

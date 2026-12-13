@@ -1,0 +1,114 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Heavy Slam Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261266,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Reflex",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Seismic Wave",
+      "rank": 3
+    }
+  ],
+  "optimizerTtkSeconds": 7.712507152502127,
+  "optimizerDps": 388978.56957276544,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 47319.4,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 2,
+  "rawProposalCoveragePercent": 0.004,
+  "requestedSample": 1,
+  "sampledLegalMoves": 1,
+  "sampledLegalPairs": 1,
+  "legalAcceptanceRatePercent": 50,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 22.475673662591948,
+  "bestSampledDps": 133477.64543285474,
+  "maximumSampledDps": 133477.64543285474,
+  "maximumDpsSampleTtkSeconds": 22.475673662591948,
+  "bestSampledRemovedMods": [
+    "Galvanized Reflex",
+    "Primed Fever Strike"
+  ],
+  "bestSampledAddedMods": [
+    "Focus Radon",
+    "Reflex Coil"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Seismic Wave",
+        "rank": 3
+      },
+      {
+        "name": "Focus Radon",
+        "rank": 3
+      },
+      {
+        "name": "Reflex Coil",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}
