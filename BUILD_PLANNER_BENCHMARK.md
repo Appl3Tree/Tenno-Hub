@@ -1,3 +1,20 @@
+# D170-SAME-MODEL-CROSS-CLASS-UNDERFRAME-BUILD-CHOICE-HOLDOUT-20261213
+
+This current-source replay compares four previously captured Underframe Auto Build lists with four Tenno-Hub Expected TTK optimizer candidates. Both lists in each pair are scored by the same finite Expected TTK encounter model on the same target shown below. The search uses Realistic conditional state, eight standard slots, Catalyst, max-rank mods, up to three Forma, and no Exilus or Arcane optimization. All captured and optimized builds fit within capacity and the Forma budget.
+
+| Weapon / attack | Common finite target | Captured Underframe TTK | Current Tenno-Hub TTK | Modeled TTK reduction | Candidate optimizer time |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | Grineer, 100,000 Health / 3,000 Armor | 1.9231s | 1.3462s | 30.00% | 40.915s |
+| Braton Prime / Normal Attack | Grineer, 2,000,000 Health / 3,000 Armor | 43.0000s | 11.1718s | 74.02% | 264.636s |
+| Gram Prime / Normal Attack | Grineer, 2,000,000 Health / 2,700 Armor | 46.2042s | 27.0000s | 41.56% | 46.430s |
+| Acceltra Prime / Rocket Explosion | Corpus, 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor | 6.1000s | 3.4737s | 43.05% | 50.336s |
+
+The Underframe list captures for Braton Prime, Gram Prime, and Acceltra Prime were originally generated against higher Health values than the common finite targets shown here; both lists were rescored on the listed target. Underframe Auto Build may rank builds by a different objective. These four results are same-model build-choice signals only; they do not show native parity, live-game accuracy, broad superiority, or global optimality. No production scoring or search code changed.
+
+Optimizer calls totaled **402.317s** in one local Node run, with Braton Prime taking **264.636s**. Timing was uncontrolled and is not a stable runtime estimate. Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD17020261213.json`.
+
+Reproduce with `node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD17020261213.json`.
+
 # D169-BOUNDED-ENCOUNTER-STATE-KEY-FORMATTING-CACHE-20261213
 
 The D168 CPU profile for Soma Prime / Fully Spooled showed substantial time inside `simulateExpectedWeaponEncounter`, including repeated formatting while merging encounter-history states. The simulator now caches exact `Number.toPrecision(11)` and `Number.toPrecision(12)` strings per numeric value for the lifetime of one simulation. Each precision cache is capped at 4,096 entries; it clears at the cap, and negative zero/non-finite values bypass the cache. This does not change any state-key text, branch probability, merge precision, or damage formula.

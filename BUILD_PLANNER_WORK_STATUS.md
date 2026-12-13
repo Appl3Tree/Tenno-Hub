@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D170 same-model cross-class Underframe build-choice holdout)
+
+- **Current-source comparison:** rescored four captured Underframe mod lists and four current Tenno-Hub Expected TTK optimizer candidates through the same finite encounter model and target per profile. The Tenno-Hub candidates had lower modeled TTK in all four profiles: Lex Prime **1.9231s → 1.3462s (30.00% lower)**; Braton Prime **43.0000s → 11.1718s (74.02% lower)**; Gram Prime **46.2042s → 27.0000s (41.56% lower)**; Acceltra Prime **6.1000s → 3.4737s (43.05% lower)**. All eight compared lists were capacity-legal within three Forma.
+- **Runtime:** optimizer calls totaled **402.317s** in local Node; Braton Prime took **264.636s**. These are single uncontrolled calls, not browser timing or a stable runtime estimate.
+- **Fixture and method:** `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD17020261213.json`, produced by `scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts`.
+- **Limits:** this is a shared-model build-choice signal, not an objective-matched native replay: Underframe Auto Build may use a different ranking objective, and the Braton, Gram, and Acceltra captured lists were originally generated against higher Health values than the common finite targets used here. It does not establish live-game accuracy, native parity, broad Underframe superiority, or global optimality. No production source changed; detailed weapon-specific mechanics remain paused.
+- **Sync:** the browser UI responsiveness follow-up is recorded in commit **`a933dd8f`** and its scoped documentation patch is applied to the port-80 checkout. The D170 docs and fixture are pushed to remote `main` and applied to the port-80 checkout after a clean patch preflight; unrelated local edits remain preserved.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D169 bounded encounter-state key formatting cache)
 
 - **Shared runtime change:** encounter-history state keys now reuse the exact `toPrecision(11)` / `toPrecision(12)` strings for repeated numeric values within one simulation. Each precision cache is capped at 4,096 entries and clears at the cap; negative zero and non-finite values bypass caching. State-key strings, merge precision, probabilities, and damage formulas are unchanged.
@@ -10,7 +18,7 @@ Last updated: 2026-12-13
 - **Validation:** `targetDamage.test.ts` passes **249/249**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and `npm run build` pass (999 modules). The full repository suite was not rerun. Fixture: `scripts/fixtures/tennohubD169EncounterStateFormatCacheCrossClassParity20261213.json`.
 - **Browser UI responsiveness check:** on the port-80 app, a fresh Soma Prime Expected TTK optimization started from the uncatalyzed 0/8-slot configuration and returned a four-mod build at 29/30 capacity. The UI still showed evaluation after 15 seconds and had completed by the next 30-second check, so completion was under 45 seconds. This is one default, simple profile; it is not a controlled timing run or a mixed-defense/catalyzed worst-case measurement.
 - **Limits:** the cache preserves exact scores and reduces repeated formatting work; it does not reduce optimizer search breadth or establish global optimality or Underframe superiority. Current-source native Underframe comparison remains open, and the UI timing is not a general Worker latency guarantee. Detailed weapon-specific mechanics remain paused.
-- **Sync:** D169 implementation was pushed to remote `main` in **`89291aa2`** and applied to the port-80 checkout after a clean `git apply --check`. This follow-up UI result is being recorded and synced separately; existing local edits were preserved.
+- **Sync:** D169 implementation was pushed to remote `main` in **`89291aa2`** and applied to the port-80 checkout after a clean `git apply --check`. The follow-up browser UI note was committed in **`a933dd8f`** and its scoped docs patch is also applied to the port-80 checkout; existing local edits were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D168 independent mixed-defense Expected TTK pair holdout)
 
