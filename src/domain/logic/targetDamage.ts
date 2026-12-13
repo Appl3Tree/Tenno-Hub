@@ -1557,12 +1557,20 @@ export function simulateExpectedWeaponEncounter(
         }];
     const aliveProbability = () => encounterPoolStates.reduce((sum, state) => sum + state.probability, 0);
     const updateConditionalRemainingPools = () => {
-        const alive = aliveProbability();
-        for (const pool of TARGET_POOLS) {
-            remainingPools[pool] = alive > 0
-                ? encounterPoolStates.reduce((sum, state) => sum + state.probability * state.pools[pool], 0) / alive
-                : 0;
+        let alive = 0;
+        let overguard = 0;
+        let shields = 0;
+        let health = 0;
+        for (const state of encounterPoolStates) {
+            const probability = state.probability;
+            alive += probability;
+            overguard += probability * state.pools.overguard;
+            shields += probability * state.pools.shields;
+            health += probability * state.pools.health;
         }
+        remainingPools.overguard = alive > 0 ? overguard / alive : 0;
+        remainingPools.shields = alive > 0 ? shields / alive : 0;
+        remainingPools.health = alive > 0 ? health / alive : 0;
     };
     const encounterStateNumberFormats11 = new Map<number, string>();
     const encounterStateNumberFormats12 = new Map<number, string>();

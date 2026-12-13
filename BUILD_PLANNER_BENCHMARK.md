@@ -10698,6 +10698,20 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D216-SINGLE-PASS-CONDITIONAL-POOL-AGGREGATION-20261213
+
+The Expected TTK simulator recalculates conditional remaining Health, Shields, and Overguard after encounter-state transitions. CPU profile samples attributed a large share of the Braton optimizer run to this aggregation. `updateConditionalRemainingPools` now accumulates alive probability and all three pool numerators during one state traversal instead of four. Each pool's terms are summed in the original state order.
+
+The same four-profile Realistic Expected TTK replay produced identical candidate mod sets and exactly identical TTK values. Total local optimizer time changed from **671.709s** to **571.161s**, a **14.97% decrease** in this single uncontrolled run. Lex Prime: 67.356→56.229s; Braton Prime: 441.050→382.276s; Gram Prime: 76.708→62.218s; Acceltra Prime: 86.595→70.438s.
+
+`targetDamage.test.ts` passes **277/277**; `npx tsc -b`, focused ESLint, and `git diff --check` pass. This is one desktop Node before/after comparison, not stable timing or browser Worker latency. It changes computation cost only and does not widen the bounded status/defense/kill histories.
+
+Fixture: `scripts/fixtures/tennohubD216SinglePassConditionalPoolAggregation20261213.json`. Reproduce the after run with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=.tmp-D216-crossclass-after.json
+```
+
 # D215-CURRENT-SOURCE-CROSS-CLASS-UNDERFRAME-EXPECTED-TTK-REPLAY-20261213
 
 Replayed four captured Underframe Auto Build lists against current Tenno-Hub optimizer candidates, rescoring both sides with the same local Realistic finite Expected TTK model, target, eight-slot Catalyst capacity, and three-Forma ceiling. Underframe-list → Tenno-Hub-candidate TTK:

@@ -11,6 +11,15 @@ Last updated: 2026-12-13
 - **Limits:** this is one shared-model build-choice comparison; it does not reproduce Underframe's native objective, establish native parity or broad superiority, or validate live gameplay. No production scoring code changed.
 - **Next:** investigate the shared Expected TTK search runtime while preserving candidate scores, and continue bounded cross-class quality checks; weapon-specific mechanics remain paused.
 
+## CURRENT CHECKPOINT — 2026-12-13 (D216 single-pass conditional pool aggregation)
+
+- **Shared runtime change:** `updateConditionalRemainingPools` now sums alive probability and the Health, Shields, and Overguard numerators in one retained-state pass, rather than four separate passes.
+- **Cross-class replay:** the same Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Expected TTK optimization selected identical mod sets and exactly identical scores. Aggregate optimizer time changed from **671.709s to 571.161s (14.97% lower)**; per-profile timings also decreased.
+- **Validation:** `targetDamage.test.ts` passes **277/277**; `npx tsc -b`, focused ESLint, and `git diff --check` pass.
+- **Fixture:** `scripts/fixtures/tennohubD216SinglePassConditionalPoolAggregation20261213.json`.
+- **Limits:** timings are one uncontrolled desktop Node before/after replay, not browser Worker measurements or stable benchmark estimates. The edit changes evaluation cost only; it does not expand the encounter histories modeled.
+- **Next:** continue cross-class exact optimizer audits and shared status/pool/tick math validation; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D214 Viral/Slash histories across attacks)
 
 - **Two-event stochastic oracle:** one Viral-or-Slash proc is applied on each of two attacks against a 3-Health target; attack two coincides with the first possible Slash tick.

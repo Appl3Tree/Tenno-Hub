@@ -1,0 +1,323 @@
+{
+  "id": "D216-SINGLE-PASS-CONDITIONAL-POOL-AGGREGATION-20261213",
+  "changeUnderAudit": "Aggregate alive probability and all conditional remaining pool numerators in one encounter-state pass instead of four passes.",
+  "baselineFixture": "scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD21520261213.json",
+  "runtime": {
+    "platform": "win32",
+    "architecture": "x64",
+    "node": "v22.16.0",
+    "repeatCount": 1,
+    "timing": "Local desktop Node optimizerElapsedMs; uncontrolled single before/after runs."
+  },
+  "method": "Replay the same four-profile Realistic finite Expected TTK optimization with identical catalogs, target profiles, search settings, and code except for the one-pass conditional-pool aggregation.",
+  "totals": {
+    "beforeOptimizerMs": 671709,
+    "afterOptimizerMs": 571161,
+    "elapsedReductionPercent": 14.97,
+    "allCandidateBuildsIdentical": true,
+    "allExpectedTtkExactlyEqual": true
+  },
+  "profiles": [
+    {
+      "weapon": "Lex Prime",
+      "attack": "Normal Attack",
+      "target": {
+        "description": "Grineer custom target: 100,000 Health / 3,000 Armor",
+        "health": 100000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000,
+        "toxinBypassesShields": true
+      },
+      "candidateMods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Fortuity",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "capacity": {
+        "legal": true,
+        "usedCapacity": 56,
+        "formaCount": 2,
+        "polarities": [
+          "madurai",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "vazarin",
+          "madurai"
+        ]
+      },
+      "candidateEvaluations": 679,
+      "before": {
+        "optimizerElapsedMs": 67356,
+        "expectedTtkSeconds": 1.3461538461538458,
+        "encounterDps": 74285.71428571428
+      },
+      "after": {
+        "optimizerElapsedMs": 56229,
+        "expectedTtkSeconds": 1.3461538461538458,
+        "encounterDps": 74285.71428571428
+      },
+      "sameCandidateMods": true,
+      "sameExpectedTtk": true
+    },
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "target": {
+        "description": "Grineer common finite target: 2,000,000 Health / 3,000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000,
+        "toxinBypassesShields": true
+      },
+      "candidateMods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "capacity": {
+        "legal": true,
+        "usedCapacity": 58,
+        "formaCount": 3,
+        "polarities": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "madurai",
+          "madurai",
+          "vazarin"
+        ]
+      },
+      "candidateEvaluations": 510,
+      "before": {
+        "optimizerElapsedMs": 441050,
+        "expectedTtkSeconds": 11.171771647867578,
+        "encounterDps": 179022.63517727217
+      },
+      "after": {
+        "optimizerElapsedMs": 382276,
+        "expectedTtkSeconds": 11.171771647867578,
+        "encounterDps": 179022.63517727217
+      },
+      "sameCandidateMods": true,
+      "sameExpectedTtk": true
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "target": {
+        "description": "Grineer common finite target: 2,000,000 Health / 2,700 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 2700,
+        "toxinBypassesShields": true
+      },
+      "candidateMods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "capacity": {
+        "legal": true,
+        "usedCapacity": 55,
+        "formaCount": 3,
+        "polarities": [
+          "madurai",
+          "madurai",
+          "",
+          "",
+          "",
+          "vazarin",
+          "madurai",
+          "madurai"
+        ]
+      },
+      "candidateEvaluations": 510,
+      "before": {
+        "optimizerElapsedMs": 76708,
+        "expectedTtkSeconds": 26.99999999999999,
+        "encounterDps": 74074.07407407413
+      },
+      "after": {
+        "optimizerElapsedMs": 62218,
+        "expectedTtkSeconds": 26.99999999999999,
+        "encounterDps": 74074.07407407413
+      },
+      "sameCandidateMods": true,
+      "sameExpectedTtk": true
+    },
+    {
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "target": {
+        "description": "Corpus mixed-defense target: 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300,
+        "toxinBypassesShields": true
+      },
+      "candidateMods": [
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "capacity": {
+        "legal": true,
+        "usedCapacity": 57,
+        "formaCount": 2,
+        "polarities": [
+          "naramon",
+          "madurai",
+          "",
+          "",
+          "madurai",
+          "",
+          "",
+          "madurai"
+        ]
+      },
+      "candidateEvaluations": 1227,
+      "before": {
+        "optimizerElapsedMs": 86595,
+        "expectedTtkSeconds": 3.473684210526312,
+        "encounterDps": 863636.3636363643
+      },
+      "after": {
+        "optimizerElapsedMs": 70438,
+        "expectedTtkSeconds": 3.473684210526312,
+        "encounterDps": 863636.3636363643
+      },
+      "sameCandidateMods": true,
+      "sameExpectedTtk": true
+    }
+  ],
+  "limitations": [
+    "One uncontrolled desktop Node before/after replay; timing is a performance signal, not a stable benchmark.",
+    "No browser Worker latency, native Underframe timing, or live-game validation was measured.",
+    "Candidate builds and exact Expected TTK values are unchanged across all four profiles."
+  ]
+}
