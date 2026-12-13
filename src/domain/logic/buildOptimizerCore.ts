@@ -1187,6 +1187,13 @@ function scoreEffectsCore(
     const damageRampMultiplier = (goal === "burst"
         ? modded.freshMagazineDamageMultiplier
         : modded.sustainedDamageMultiplier) * modded.magazineAverageDamageMultiplier;
+    // dotDpsByType already includes the first/last-shot magazine average in
+    // calculateBuild. Keep the separate damage-ramp factor here, but do not
+    // apply magazineAverageDamageMultiplier to the same DoT seed a second time.
+    const statusDamageRampMultiplier = goal === "burst"
+        ? modded.freshMagazineDamageMultiplier
+        : modded.sustainedDamageMultiplier;
+    const sustainedStatusDamageRampMultiplier = modded.sustainedDamageMultiplier;
     const attackRate = goal === "burst" ? burstAttackRate : burstAttackRate * sustainedDutyCycle;
     const killCadenceAttackRate = burstAttackRate * sustainedDutyCycle;
     const killCadenceDamageRampMultiplier =
@@ -1234,7 +1241,8 @@ function scoreEffectsCore(
         if (cadenceDirectDamageRate > 0) {
             killCadenceScore += cadenceDirectDamageRate * getPoolProgress(type, false, true);
         }
-        const dotDamageRate = (modded.dotDpsByType[type as StatusDamageType] ?? 0) * dotDutyCycle * damageRampMultiplier;
+        const dotDamageRate = (modded.dotDpsByType[type as StatusDamageType] ?? 0) *
+            dotDutyCycle * statusDamageRampMultiplier;
         if (dotDamageRate > 0) {
             const primaryDotScore = dotDamageRate * getPoolProgress(type, type === "slash", false);
             const areaTargetCount = type === "electricity"
@@ -1247,7 +1255,7 @@ function scoreEffectsCore(
             primaryScore += primaryDotScore;
         }
         const cadenceDotDamageRate = (modded.dotDpsByType[type as StatusDamageType] ?? 0) *
-            sustainedDutyCycle * killCadenceDamageRampMultiplier;
+            sustainedDutyCycle * sustainedStatusDamageRampMultiplier;
         if (cadenceDotDamageRate > 0) {
             killCadenceScore += cadenceDotDamageRate * getPoolProgress(type, type === "slash", false);
         }
@@ -1299,14 +1307,14 @@ function scoreEffectsCore(
             }
             const linkedDotRate = nonNegative(
                 profile.steadyStateDotDamageByTypePerTick?.[type as StatusDamageType],
-            ) * linkedTickCount * modded.fireRate * dotDutyCycle * damageRampMultiplier;
+            ) * linkedTickCount * modded.fireRate * dotDutyCycle * statusDamageRampMultiplier;
             if (linkedDotRate > 0 && !statusImmuneTypes.has(type as StatusDamageType)) {
                 const dotScore = linkedDotRate * getPoolProgress(type, type === "slash", false);
                 score += dotScore;
                 primaryScore += dotScore;
                 const linkedCadenceDotRate = nonNegative(
                     profile.steadyStateDotDamageByTypePerTick?.[type as StatusDamageType],
-                ) * linkedTickCount * modded.fireRate * sustainedDutyCycle * killCadenceDamageRampMultiplier;
+                ) * linkedTickCount * modded.fireRate * sustainedDutyCycle * sustainedStatusDamageRampMultiplier;
                 if (linkedCadenceDotRate > 0) {
                     killCadenceScore += linkedCadenceDotRate * getPoolProgress(type, type === "slash", false);
                 }

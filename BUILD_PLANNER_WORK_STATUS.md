@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (strict fixed-window oracle alignment)
+## CURRENT CHECKPOINT — 2026-12-13 (shared DoT magazine-scaling correction)
+
+- **Optimizer math correction:** `calculateBuild`'s `dotDpsByType` already includes `magazineAverageDamageMultiplier`, but the shared score path multiplied those DoTs by a damage-ramp factor that included the same magazine average again. This overstated status damage in Burst and Scaling scores and could skew Expected TTK / fixed-window candidate shortlists. The score path now applies the appropriate fresh/sustained damage ramp to already-averaged DoT, while direct damage still receives the magazine average once. The same correction covers linked steady-state DoT values, which are built from `dotDpsByType`.
+- **Reproduction:** a synthetic rifle with a +100% first-shot bonus over ten magazine attacks has a 1.1 magazine-average multiplier. Before the correction, its Scaling proxy scored **636.1069589124637** versus the linearly scaled **610.8682633062426** (**4.13% too high**). The regression now checks Burst, Scaling, Expected TTK's proxy, and the fixed-window proxy.
+- **Validation:** the new targeted regression passes **1/1** (298 unrelated optimizer tests skipped in that invocation). `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and `npm run build` pass; Vite transformed **999 modules**. The full repository suite remains open.
+- **Comparison limits:** a fresh full-catalog Braton same-model Underframe replay did not return a report after more than seven minutes and was interrupted. It provides no new build-choice comparison; the prior saved replay remains the latest evidence. No visual UI changed. The in-app browser's local port-80 page refused the connection, so live Worker timing is still open.
+- **Sync:** pending commit and push to remote `main`, then a focused sync into the user's port-80 checkout while preserving its existing changes.
+
+## PREVIOUS CHECKPOINT — 2026-12-13 (strict fixed-window oracle alignment)
 
 - **Mausolon oracle correction:** the earlier exhaustive oracle ranked the full DoT tail from attacks begun during the first five seconds, while the optimizer's `5s Avg DPS` objective only counts damage events that land in `[0,5s)`. The optimizer result was therefore compared against a different objective. The debug check measured **29,238.546 full-tail DPS** for the Archwing candidate while the optimizer reported **23,387.240 strict-window DPS**.
 - **Corrected exact check:** the six-mod exhaustive legal-loadout oracle now ranks `strictWindowBreakdown` and also verifies the returned `windowDpsScore`. Both Mausolon Archwing and Atmosphere profiles match their exhaustive four-slot strict-window optima. This is a test-oracle correction; no production scoring or search formula changed. The focused file passes **1/1** in **132.60s**.

@@ -133,6 +133,28 @@ function keepsCanonicalElementOrder(
     return true;
 }
 
+describe("shared optimizer score proxy", () => {
+    it("applies the magazine-average damage bonus once to direct and status damage", () => {
+        const weapon = makeWeapon({ magazineSize: 10 });
+        const firstShotBonus = {
+            ...emptyEffect(),
+            firstShotMagazineDamageBonus: 1,
+        };
+        const target = { health: 1_000_000, shields: 0, overguard: 0, armor: 0 };
+        const boostedStats = calculateBuild(weapon, [firstShotBonus], "", {
+            conditionalState: { mode: "initial" },
+        }).modded;
+
+        expect(boostedStats.magazineAverageDamageMultiplier).toBeCloseTo(1.1, 12);
+        expect(boostedStats.dotDps).toBeGreaterThan(0);
+        for (const goal of ["burst", "scaling", "timeToKill", "windowDps"] as const) {
+            const baseScore = debugScoreBuild(weapon, [], goal, "", null, target);
+            const boostedScore = debugScoreBuild(weapon, [firstShotBonus], goal, "", null, target);
+            expect(boostedScore).toBeCloseTo(baseScore * boostedStats.magazineAverageDamageMultiplier, 10);
+        }
+    });
+});
+
 describe("Beast Claw Conditioning optimizer legality", () => {
     it("never selects more than one of the mutually exclusive Conditioning mods", () => {
         const claw = getWeaponCatalog().find((weapon) => weapon.uniqueName.includes("/BeastWeapons/"));
