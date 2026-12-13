@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (hit-outcome DoT map reuse)
+
+- **Shared calculation path:** hit-outcome normalization now retains the fresh DoT multiplier map already owned by each input row instead of cloning it again. The maps are created inside the outcome builder and are not mutated after normalization; merge keys and probability normalization are unchanged.
+- **Exact Braton control:** the Corpus mixed-pool full-catalog audit matches the D150 saved fixture across all **29** non-timing fields: same eight-mod build, **3.9117679375892713s TTK**, **766,916.6596443945 DPS**, **224** exact legal one-mod neighbors, and no improvement.
+- **Latency limit:** this run took **135,142.3ms**, close to D152's **134,723.9ms**. The measurement does not show an incremental timing gain; this checkpoint is recorded as an allocation reduction only.
+- **Validation:** the weighted critical/hit-location/DoT outcome regression passes **1/1**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. Full-repository suite validation remains open.
+- **Details:** D153 in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (Expected TTK saturated Galvanized feedback short-circuit)
 
 - **Shared scoring path:** the Realistic Expected TTK feedback loop now stops when every eligible Galvanized per-status on-kill condition has the same individual stack estimate at the current and next kill rates. It only takes this shortcut when no headshot/weak-point kill effects also depend on cadence and the Galvanized condition carries no other nonzero stats. Other builds retain the existing feedback iterations. The comparison calls the same stack estimator used by damage math.

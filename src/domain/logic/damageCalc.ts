@@ -1119,8 +1119,10 @@ function normalizeHitDamageMultiplierOutcomes(
         else merged.set(key, {
             multiplier,
             probability,
+            // The normalizer's callers build fresh DoT maps for these rows;
+            // retain the owned map instead of cloning it a second time.
             ...(dotDamageMultipliers
-                ? { dotDamageMultiplierByType: { ...dotDamageMultipliers } }
+                ? { dotDamageMultiplierByType: dotDamageMultipliers }
                 : {}),
         });
     }

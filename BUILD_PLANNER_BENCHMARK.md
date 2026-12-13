@@ -1,3 +1,11 @@
+# D153-HIT-OUTCOME-DOT-MAP-REUSE-20261212
+
+`normalizeHitDamageMultiplierOutcomes` no longer clones each `dotDamageMultiplierByType` map when inserting the first normalized row. Its hit-outcome callers construct a fresh map per row, and normalization changes only the outcome probability, so retaining that owned map preserves merge behavior while avoiding a second object allocation. The canonical key precision, status-type order, probabilities, merge limits, and scoring behavior are unchanged.
+
+The focused `preserves the shared mean hit multiplier across discrete critical and hit-location outcomes` regression passed **1/1**. The Braton Prime / Normal Attack / Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic full-catalog audit matches the D150 fixture across all **29** non-timing fields: same build, **3.9117679375892713s Expected TTK**, **766,916.6596443945 DPS**, **224** exact legal one-mod neighbors, and no improvement. The audit took **135,142.3ms**, close to D152's **134,723.9ms**; no incremental timing gain is claimed.
+
+Validation: `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build passed. The full repository suite remains open. This is an allocation-only change and does not add weapon-specific behavior.
+
 # D152-EXPECTED-TTK-SATURATED-GALVANIZED-FEEDBACK-SHORT-CIRCUIT-20261212
 
 Realistic Expected TTK estimates repeated-target kill cadence through a feedback loop because Galvanized per-status direct-hit bonuses depend on active on-kill stacks. The loop now exits after a scored rate when every such conditional has the same individual stack estimate at that rate and the next rate. This is safe only when no `onHeadshotKill` or `onWeakPointKill` effects also depend on cadence and each relevant Galvanized condition contains no other nonzero stat. The comparison uses `estimateDeterministicKillStackCount`, the same helper used by damage calculation. All other builds keep the existing iteration path; the iteration limit, encounter math, and optimizer candidate coverage are unchanged.
