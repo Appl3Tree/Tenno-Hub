@@ -1,3 +1,15 @@
+# D160-SERIAL-AGGREGATE-VALIDATION-20261213
+
+The aggregate repository suite was started with one worker to reduce optimizer-test contention:
+
+```sh
+npx vitest run --reporter=dot --pool=forks --maxWorkers=1
+```
+
+It emitted multiple failure markers. A later test then produced no progress for more than seven minutes, so the run was interrupted without Vitest's final summary or named failing tests. This result is **incomplete**, not a full-suite pass; the partial markers are not attributed to the shared math change.
+
+Focused current-source validation is clean: `targetDamage.test.ts` and `weaponDamageRamp.test.ts` pass **254/254**, and the D155/D156 optimizer regressions pass **2/2**. D157's TypeScript, focused ESLint, `git diff --check`, and production build passed when the change was implemented. No code changed for this aggregate-validation checkpoint.
+
 # D159-POST-D157-HIGH-ARMOR-EXPECTED-TTK-NEIGHBORHOODS-20261213
 
 The current Expected TTK optimizer was run and then independently checked against every legal one-mod add, remove, and replacement in the script's supported damage-effect candidate pool, using eight slots, a Catalyst, and at most three Forma.
