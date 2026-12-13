@@ -5834,6 +5834,37 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools).toEqual({ overguard: 0, shields: 0, health: 0 });
     });
 
+    it("applies same-time Shield break routing before a Viral-amplified Slash tick", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 2,
+            shields: 2,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 3,
+            statusStackCaps: { viral: 1 },
+            forcedStatusApplicationsPerAttackByType: { viral: 1, slash: 1 },
+            dotDamagePerAttackByType: { slash: 6 },
+            dotDamagePerApplicationByType: { slash: 6 },
+        });
+
+        // Attack one leaves 0.5 Shield and applies Viral plus Slash. At t=1,
+        // attack two removes the remaining Shield before the queued Slash tick.
+        // Viral is still active, so that tick routes to Health and deals two
+        // damage, killing the target. The single-stack cap prevents refresh
+        // from increasing Viral's multiplier before the tick.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.shields).toBe(2);
+        expect(result.directDamageByPool.health).toBe(0);
+        expect(result.statusDamageByPool.shields).toBe(0);
+        expect(result.statusDamageByPool.health).toBe(2);
+        expect(result.timeToKillSeconds).toBe(1);
+        expect(result.remainingPools).toEqual({ overguard: 0, shields: 0, health: 0 });
+    });
+
     it("applies an active Viral stack to a later Slash tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },

@@ -1,0 +1,94 @@
+{
+  "id": "D217-VIRAL-SHIELD-BREAK-SLASH-TICK-ORACLE-20261213",
+  "objective": "Independent deterministic event-order oracle for the shared Expected TTK encounter simulator.",
+  "input": {
+    "damageByType": {
+      "impact": 1
+    },
+    "initialPools": {
+      "health": 2,
+      "shields": 2,
+      "overguard": 0,
+      "armor": 0
+    },
+    "attackIntervalSeconds": 1,
+    "maxAttacks": 2,
+    "statusStackCaps": {
+      "viral": 1
+    },
+    "forcedStatusApplicationsPerAttackByType": {
+      "slash": 1,
+      "viral": 1
+    },
+    "dotDamagePerAttackByType": {
+      "slash": 6
+    },
+    "dotDamagePerApplicationByType": {
+      "slash": 6
+    }
+  },
+  "enumeratedEvents": [
+    {
+      "timeSeconds": 0,
+      "event": "Attack 1",
+      "directDamage": {
+        "shields": 1.5,
+        "health": 0
+      },
+      "remainingPools": {
+        "shields": 0.5,
+        "health": 2
+      },
+      "statuses": "Apply one Viral stack (cap 1) and one Slash proc."
+    },
+    {
+      "timeSeconds": 1,
+      "event": "Attack 2 direct hit",
+      "directDamage": {
+        "shields": 0.5,
+        "health": 0
+      },
+      "remainingPools": {
+        "shields": 0,
+        "health": 2
+      },
+      "statuses": "Viral remains at one stack; the new Slash proc ticks later."
+    },
+    {
+      "timeSeconds": 1,
+      "event": "First Slash tick from attack 1",
+      "slashTickDamage": 1,
+      "activeViralStacks": 1,
+      "viralDamageMultiplier": 2,
+      "damageAfterViral": 2,
+      "targetPool": "health",
+      "remainingHealth": 0,
+      "targetDefeated": true
+    }
+  ],
+  "expected": {
+    "attacks": 2,
+    "directDamageByPool": {
+      "overguard": 0,
+      "shields": 2,
+      "health": 0
+    },
+    "statusDamageByPool": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 2
+    },
+    "remainingPools": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 0
+    },
+    "timeToKillSeconds": 1
+  },
+  "scope": "One target, deterministic single-projectile hits, forced Viral and Slash, one-stack Viral cap, no Armor, no Overguard, and two attacks. Validates same-time direct Shield depletion before the status tick and Viral amplification after pool routing.",
+  "validation": {
+    "test": "src/domain/logic/__tests__/targetDamage.test.ts",
+    "passed": 278,
+    "total": 278
+  }
+}

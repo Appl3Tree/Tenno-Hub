@@ -10698,6 +10698,12 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D217-VIRAL-SHIELD-BREAK-SLASH-TICK-ORACLE-20261213
+
+Added a deterministic two-attack encounter oracle that combines direct Shield depletion, a capped active Viral stack, and a queued Slash tick. Start with 2 Health / 2 Shields and deal 1 Impact damage per attack one second apart; each attack applies Viral and Slash, with Viral capped at one stack. Attack one deals 1.5 to Shields and leaves 0.5. At t=1, attack two clears the remaining Shield before the first Slash tick. The active Viral stack doubles the tick to 2 Health damage, defeating the target at **1s**. Expected totals are **2 direct Shield damage**, **2 Slash Health damage**, and **0 remaining pools**; the simulator matches.
+
+`targetDamage.test.ts` passes **278/278**. Fixture: `scripts/fixtures/tennohubD217ViralShieldBreakSlashTickOracle20261213.json`. This is one deterministic target with no Armor or Overguard; it verifies the ordering of three shared event rules without establishing exactness for larger status/defense histories.
+
 # D216-SINGLE-PASS-CONDITIONAL-POOL-AGGREGATION-20261213
 
 The Expected TTK simulator recalculates conditional remaining Health, Shields, and Overguard after encounter-state transitions. CPU profile samples attributed a large share of the Braton optimizer run to this aggregation. `updateConditionalRemainingPools` now accumulates alive probability and all three pool numerators during one state traversal instead of four. Each pool's terms are summed in the original state order.

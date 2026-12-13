@@ -2,14 +2,13 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D215 current-source cross-class Underframe replay)
+## CURRENT CHECKPOINT — 2026-12-13 (D217 combined Shield-break and Viral/Slash event oracle)
 
-- **Shared-model comparison:** rescored four captured Underframe Auto Build lists and current Tenno-Hub candidates with Realistic finite Expected TTK, identical target and scoring model per profile, eight standard slots, Catalyst, max-rank search, and up to three Forma.
-- **Results:** captured list → candidate TTK was Lex Prime **1.923 → 1.346s (30.00% lower)**, Braton Prime **43.000 → 11.172s (74.02%)**, Gram Prime **46.204 → 27.000s (41.56%)**, and Acceltra Prime **6.100 → 3.474s (43.05%)**. All eight lists are capacity-legal within three Forma.
-- **Runtime:** the four optimizer calls totaled **671.709s** in local Node; Braton took **441.050s**. The earlier D170 run totaled 402.317s, but both are uncontrolled single runs; this is not a stable regression estimate or browser Worker timing.
-- **Fixture:** `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD21520261213.json`.
-- **Limits:** this is one shared-model build-choice comparison; it does not reproduce Underframe's native objective, establish native parity or broad superiority, or validate live gameplay. No production scoring code changed.
-- **Next:** investigate the shared Expected TTK search runtime while preserving candidate scores, and continue bounded cross-class quality checks; weapon-specific mechanics remain paused.
+- **Combined encounter trace:** two Impact attacks hit a 2-Health / 2-Shield target one second apart. Each applies Viral and Slash; Viral is capped at one stack.
+- **Exact result:** attack one leaves 0.5 Shield. At t=1, attack two removes the remainder before the first Slash tick; the active Viral stack doubles that tick to 2 Health damage and kills the target. The simulator matches **2 direct Shield damage**, **2 Slash Health damage**, and **1s TTK**.
+- **Validation:** `targetDamage.test.ts` passes **278/278**. Fixture: `scripts/fixtures/tennohubD217ViralShieldBreakSlashTickOracle20261213.json`.
+- **Limits:** one deterministic two-attack target with no Armor or Overguard. This combines three shared event rules in one bounded trace; it does not establish general exactness for larger status/defense histories.
+- **Next:** continue shared finite-encounter math validation and cross-class optimizer quality checks; weapon-specific mechanics remain paused.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D216 single-pass conditional pool aggregation)
 
@@ -19,6 +18,15 @@ Last updated: 2026-12-13
 - **Fixture:** `scripts/fixtures/tennohubD216SinglePassConditionalPoolAggregation20261213.json`.
 - **Limits:** timings are one uncontrolled desktop Node before/after replay, not browser Worker measurements or stable benchmark estimates. The edit changes evaluation cost only; it does not expand the encounter histories modeled.
 - **Next:** continue cross-class exact optimizer audits and shared status/pool/tick math validation; weapon-specific mechanics remain paused.
+
+## CURRENT CHECKPOINT — 2026-12-13 (D215 current-source cross-class Underframe replay)
+
+- **Shared-model comparison:** rescored four captured Underframe Auto Build lists and current Tenno-Hub candidates with Realistic finite Expected TTK, identical target and scoring model per profile, eight standard slots, Catalyst, max-rank search, and up to three Forma.
+- **Results:** captured list → candidate TTK was Lex Prime **1.923 → 1.346s (30.00% lower)**, Braton Prime **43.000 → 11.172s (74.02%)**, Gram Prime **46.204 → 27.000s (41.56%)**, and Acceltra Prime **6.100 → 3.474s (43.05%)**. All eight lists are capacity-legal within three Forma.
+- **Runtime:** the four optimizer calls totaled **671.709s** in local Node; Braton took **441.050s**. The earlier D170 run totaled 402.317s, but both are uncontrolled single runs; this is not a stable regression estimate or browser Worker timing.
+- **Fixture:** `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD21520261213.json`.
+- **Limits:** this is one shared-model build-choice comparison; it does not reproduce Underframe's native objective, establish native parity or broad superiority, or validate live gameplay. No production scoring code changed.
+- **Next:** investigate the shared Expected TTK search runtime while preserving candidate scores, and continue bounded cross-class quality checks; weapon-specific mechanics remain paused.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D214 Viral/Slash histories across attacks)
 
