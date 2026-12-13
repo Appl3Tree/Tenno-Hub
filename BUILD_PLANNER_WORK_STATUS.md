@@ -9,7 +9,7 @@ Last updated: 2026-12-13
 - **Runtime signal:** the 12 optimizer calls totaled **465.8s**, compared with **434.7s** in the preceding single run (**+7.1%**). This is an uncontrolled one-run comparison, not a stable performance estimate; browser Worker latency remains unmeasured.
 - **Validation:** the focused Torid strict-window regression passes **1/1**; test-project TypeScript, focused ESLint, diff check, and production build pass. The broader fixed-window test block completed with **28/35 passing**, six tests over their existing 30–60s limits, and one unrelated owned-rank fixture assertion expecting a candidate not returned by the current catalog filter. Repeating the Nataruk timeout against the pre-change optimizer also exceeded its 30s limit (30.55s); the other timeout cases were not separately baseline-tested. Treat the aggregate block as failing/inconclusive, not a pass.
 - **Limits:** these are bounded sampled two-mod and exact one-mod checks for the deterministic shared scorer. They do not establish global optimality, Underframe superiority, native parity, browser latency, or live-game accuracy. Detailed weapon-specific mechanics remain paused.
-- **Local/remote sync:** pending the D163 push and port-80 checkout sync.
+- **Local/remote sync:** implementation commit `26151b9e` is pushed to remote `main`. The scoped source, regression, fixture, and documentation patch is applied to the port-80 checkout; its focused regression passes **1/1**. Existing local edits were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (Braton fixed-window optimizer regression refresh)
 
