@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (shared hit-outcome normalization allocation reduction)
+
+- **Shared math path:** damage-hit outcomes and projectile DoT seed rows now build canonical merge keys in fixed type order without sorting/allocating temporary entry arrays. Normalization updates only fresh internal outcome objects instead of cloning each normalized row. Per-hit probability precision, merge keys, event branching, and candidate coverage are unchanged.
+- **Exact Braton control:** on the D150 Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic setup, the refreshed full-pool result is byte-for-byte identical across the saved optimizer build, score, top exact/proxy neighbors, and neighborhood summary. It remains **3.911768s Expected TTK**, **766,916.660 DPS**, with no improvement across **224** exact legal one-mod neighbors.
+- **Latency signal:** the same one-run desktop audit fell from **155,306.9ms** to **142,716.3ms** optimizer time (**8.11% lower**). The separate optimizer-only run was **145,202ms**. These are small, uncontrolled desktop samples, not a stable speedup estimate or browser Worker measurement. The before-change CPU profile recorded 163,637 samples, including 11,498 self samples in `normalizeHitDamageMultiplierOutcomes` and 12,966 in garbage collection; profiler timing is diagnostic only.
+- **Validation:** `targetDamage.test.ts` passes **246/246**; the focused hit-outcome expectation test passes **1/1**; test-project TypeScript, focused ESLint, diff check, and the **999-module** production build pass. The broader `damageCalc.test.ts` run has **4 catalog lookup failures** in unchanged Eximus Advantage, Combat Reload, and Range Advantage fixtures; their expected mod entries are absent before the changed math path is reached (202/206 tests pass). The full repository suite remains open.
+- **Details:** D151 in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (refreshed-catalog Expected TTK holdout)
 
 - **Cross-class pair sample:** seed `20261230` sampled 32 legal two-mod replacements in each of 12 mixed-defense Corpus profiles using 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. It found **0 improvements across 384 legal pairs**, from 776 proposals out of 573,132 raw tuples. The profiles cover Braton Prime, Cedo, Laetum, Soma Prime, Broken War, Kuva Nukor, Nataruk, Torid, Acceltra Prime, Corvas Prime, Helstrum, and Arca Titron.

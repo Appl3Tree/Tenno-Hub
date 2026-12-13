@@ -224,14 +224,26 @@ const NEUTRAL_SAME_VOLLEY_STATUS_TYPES = new Set<StatusDamageType>([
     "void",
 ]);
 
-const projectileDotSeedRowKey = (row: Partial<Record<StatusDamageType, number>>) => Object.entries(row)
-    .sort(([left], [right]) => left.localeCompare(right))
-    .map(([type, value]) => `${type}:${finiteNonNegative(value).toPrecision(11)}`)
-    .join(",");
+const PROJECTILE_DOT_DAMAGE_KEY_ORDER: readonly StatusDamageType[] = [
+    "blast", "electricity", "gas", "heat", "slash", "toxin",
+];
+
+const projectileDotSeedRowKey = (row: Partial<Record<StatusDamageType, number>>) => {
+    let key = "";
+    for (const type of PROJECTILE_DOT_DAMAGE_KEY_ORDER) {
+        if (!Object.prototype.propertyIsEnumerable.call(row, type)) continue;
+        if (key) key += ",";
+        key += `${type}:${finiteNonNegative(row[type] ?? 0).toPrecision(11)}`;
+    }
+    return key;
+};
 
 const canonicalizeProjectileDotSeeds = (
     rows: readonly Partial<Record<StatusDamageType, number>>[],
-) => [...rows].sort((left, right) => projectileDotSeedRowKey(left).localeCompare(projectileDotSeedRowKey(right)));
+) => rows
+    .map((row) => ({ row, key: projectileDotSeedRowKey(row) }))
+    .sort((left, right) => left.key.localeCompare(right.key))
+    .map(({ row }) => row);
 
 function mergeAttackDamageMultiplierOutcomes(
     outcomes: readonly AttackDamageMultiplierOutcome[],
@@ -244,13 +256,19 @@ function mergeAttackDamageMultiplierOutcomes(
         const presenceKey = outcome.fractionalProjectilePresence === undefined
             ? "untracked"
             : outcome.fractionalProjectilePresence ? "present" : "absent";
-        const dotDamageKey = Object.entries(outcome.dotDamageMultiplierByType ?? {})
-            .sort(([left], [right]) => left.localeCompare(right))
-            .map(([type, value]) => `${type}:${finiteNonNegative(value).toPrecision(11)}`)
-            .join(",");
-        const projectileDotDamageKey = (outcome.projectileDotDamageMultipliersByType ?? [])
-            .map(projectileDotSeedRowKey)
-            .join(";");
+        const dotDamageKey = outcome.dotDamageMultiplierByType
+            ? projectileDotSeedRowKey(outcome.dotDamageMultiplierByType)
+            : "";
+        let projectileDotDamageKey = "";
+        const projectileDotRows = outcome.projectileDotDamageMultipliersByType;
+        if (projectileDotRows) {
+            let firstProjectileDotRow = true;
+            for (const row of projectileDotRows) {
+                if (!firstProjectileDotRow) projectileDotDamageKey += ";";
+                projectileDotDamageKey += projectileDotSeedRowKey(row);
+                firstProjectileDotRow = false;
+            }
+        }
         const key = `${multiplier.toPrecision(11)}|${presenceKey}|${dotDamageKey}|${projectileDotDamageKey}`;
         const current = merged.get(key);
         if (current) current.probability += outcome.probability;
@@ -270,10 +288,11 @@ function mergeAttackDamageMultiplierOutcomes(
         if (merged.size > maxOutcomes) return null;
     }
     const result = [...merged.values()];
-    const totalProbability = result.reduce((sum, outcome) => sum + outcome.probability, 0);
-    return totalProbability > 0
-        ? result.map((outcome) => ({ ...outcome, probability: outcome.probability / totalProbability }))
-        : [{ multiplier: 0, probability: 1 }];
+    let totalProbability = 0;
+    for (const outcome of result) totalProbability += outcome.probability;
+    if (totalProbability <= 0) return [{ multiplier: 0, probability: 1 }];
+    for (const outcome of result) outcome.probability /= totalProbability;
+    return result;
 }
 
 function getAttackDamageMultiplierOutcomes(

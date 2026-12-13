@@ -1091,8 +1091,8 @@ type HitDamageMultiplierOutcomeWithDotCrit = HitDamageMultiplierOutcome & {
     dotCriticalDamageMultiplier: number;
 };
 
-const DOT_STATUS_DAMAGE_TYPES: readonly StatusDamageType[] = [
-    "slash", "heat", "electricity", "toxin", "gas", "blast",
+const DOT_STATUS_DAMAGE_KEY_ORDER: readonly StatusDamageType[] = [
+    "blast", "electricity", "gas", "heat", "slash", "toxin",
 ];
 
 function normalizeHitDamageMultiplierOutcomes(
@@ -1103,26 +1103,33 @@ function normalizeHitDamageMultiplierOutcomes(
         const multiplier = Math.max(0, Number.isFinite(outcome.multiplier) ? outcome.multiplier : 0);
         const probability = Math.max(0, Number.isFinite(outcome.probability) ? outcome.probability : 0);
         if (probability <= 0) continue;
-        const dotDamageKey = Object.entries(outcome.dotDamageMultiplierByType ?? {})
-            .sort(([left], [right]) => left.localeCompare(right))
-            .map(([type, value]) => `${type}:${Number.isFinite(value) ? value!.toPrecision(12) : "0"}`)
-            .join(",");
+        const dotDamageMultipliers = outcome.dotDamageMultiplierByType;
+        let dotDamageKey = "";
+        if (dotDamageMultipliers) {
+            for (const type of DOT_STATUS_DAMAGE_KEY_ORDER) {
+                if (!Object.prototype.propertyIsEnumerable.call(dotDamageMultipliers, type)) continue;
+                if (dotDamageKey) dotDamageKey += ",";
+                const value = dotDamageMultipliers[type];
+                dotDamageKey += `${type}:${Number.isFinite(value) ? value!.toPrecision(12) : "0"}`;
+            }
+        }
         const key = `${multiplier.toPrecision(12)}|${dotDamageKey}`;
         const existing = merged.get(key);
         if (existing) existing.probability += probability;
         else merged.set(key, {
             multiplier,
             probability,
-            ...(outcome.dotDamageMultiplierByType
-                ? { dotDamageMultiplierByType: { ...outcome.dotDamageMultiplierByType } }
+            ...(dotDamageMultipliers
+                ? { dotDamageMultiplierByType: { ...dotDamageMultipliers } }
                 : {}),
         });
     }
     const normalized = [...merged.values()];
-    const totalProbability = normalized.reduce((sum, outcome) => sum + outcome.probability, 0);
-    return totalProbability > 0
-        ? normalized.map((outcome) => ({ ...outcome, probability: outcome.probability / totalProbability }))
-        : [{ multiplier: 1, probability: 1 }];
+    let totalProbability = 0;
+    for (const outcome of normalized) totalProbability += outcome.probability;
+    if (totalProbability <= 0) return [{ multiplier: 1, probability: 1 }];
+    for (const outcome of normalized) outcome.probability /= totalProbability;
+    return normalized;
 }
 
 function getCriticalTierOutcomes(critChance: number, enhancementChance: number): Array<{ tier: number; probability: number }> {
@@ -1230,10 +1237,14 @@ export function getHitDamageMultiplierOutcomes(
         const { dotCriticalDamageMultiplier, ...hitOutcome } = outcome;
         return {
             ...hitOutcome,
-            dotDamageMultiplierByType: Object.fromEntries(DOT_STATUS_DAMAGE_TYPES.map((type) => [
-                type,
-                dotCriticalDamageMultiplier * hitLocationMultiplierForType(type),
-            ])),
+            dotDamageMultiplierByType: {
+                slash: dotCriticalDamageMultiplier * hitLocationMultiplierForType("slash"),
+                heat: dotCriticalDamageMultiplier * hitLocationMultiplierForType("heat"),
+                electricity: dotCriticalDamageMultiplier * hitLocationMultiplierForType("electricity"),
+                toxin: dotCriticalDamageMultiplier * hitLocationMultiplierForType("toxin"),
+                gas: dotCriticalDamageMultiplier * hitLocationMultiplierForType("gas"),
+                blast: dotCriticalDamageMultiplier * hitLocationMultiplierForType("blast"),
+            },
         };
     };
     if (!hitLocation) {

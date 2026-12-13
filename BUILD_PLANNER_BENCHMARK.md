@@ -1,3 +1,23 @@
+# D151-SHARED-HIT-OUTCOME-NORMALIZATION-ALLOCATION-REDUCTION-20261212
+
+The D150 Braton mixed-pool Expected TTK profile showed substantial time and garbage collection in repeated hit-outcome and projectile DoT seed normalization. The shared implementation now uses fixed status-type key order instead of per-row `Object.entries` / sort / map / join pipelines. Hit-outcome normalization also sums and normalizes probabilities in place on rows created by that call, avoiding a second full set of clones. Canonical key precision remains 12 digits for hit outcomes and 11 digits for attack projectile outcomes; score math, branch bounds, and search coverage are unchanged.
+
+## Exact-output and timing check
+
+The refreshed Braton Prime / Normal Attack / Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic audit was compared with the saved D150 result. Both runs selected the same eight mods at the same ranks, scored **3.9117679375892713s Expected TTK** and **766,916.6596443945 DPS**, considered **224** exact legal one-mod neighbors, reported no improving neighbor, and produced identical exact/proxy neighbor summaries.
+
+The saved D150 optimizer time was **155,306.9ms**; the post-change run took **142,716.3ms** (**8.11% lower**). A separate optimizer-only rerun took **145,202ms**. This is a single before/after desktop comparison, so it is a promising latency signal rather than a controlled or general speedup claim. It does not measure browser Worker time.
+
+One CPU profile of the before-change audit captured **163,637** samples. `normalizeHitDamageMultiplierOutcomes` accounted for **11,498** self samples across its inlined/compiled frames, `calculateBuild` for **5,286**, and garbage collection for **12,966**. The profiled optimizer portion itself took **160,566.9ms**; profiler overhead means these data are diagnostic, not a baseline timing comparison.
+
+Validation: `targetDamage.test.ts` passed **246/246**; the focused `getHitDamageMultiplierOutcomes` expectation test passed **1/1**; test-project TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build passed. The broader `damageCalc.test.ts` file had four catalog lookup failures in untouched Eximus Advantage, Combat Reload, and Range Advantage assertions because their expected mod entries were absent; those failures occur before the changed normalization path. The full repository suite was not run. No UI or weapon-specific scoring behavior changed.
+
+Reproduce the full-pool exact-neighborhood check with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+```
+
 # D150-POST-REFRESH-EXPECTED-TTK-MIXED-POOL-HOLDOUT-20261212
 
 Using the refreshed catalog, seed `20261230` sampled **32** exact legal two-mod replacements for each of 12 cross-class Expected TTK profiles on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each profile used eight mod slots, a Catalyst, up to three Forma, and no Arcane or Exilus search.
