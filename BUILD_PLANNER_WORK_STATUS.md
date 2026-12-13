@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D204 mixed-defense cross-class optimizer audit)
+
+- **Optimizer check:** reran the full legal one-mod Expected TTK neighborhood plus seeded legal two- and three-mod replacements for a rifle, shotgun, and melee build against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic.
+- **Results:** zero improving exact one-mod neighbors across **862** moves, zero improving pairs across **384** sampled legal builds, and zero improving triples across **192** sampled legal builds. Each sample used the matching Auto Optimize baseline and legal capacity placements.
+- **Baselines:** Braton Prime **3.911768s** (224 exact neighbors), Cedo **10.486979s** (278), and Broken War **38.984453s** (360).
+- **Fixture:** `scripts/fixtures/tennohubD204MixedDefenseCrossClassOptimizerAudit20261213.json`; source model commit **245b6e53**.
+- **Limits:** this is bounded local-search evidence in Tenno-Hub's own Expected TTK evaluator. Pair/triple samples cover a small fraction of raw proposals; it is not a global-optimality or objective-matched native Underframe comparison. Timings are local Node measurements, not browser Worker latency.
+- **Next:** continue improving the shared optimizer and validate any scoring changes against representative mixed-defense profiles; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D203 bounded multi-roll histories across Overguard and Shields)
 
 - **Cross-pool oracle:** added an independent four-projectile oracle for the full Overguard → Shields → Health sequence, with three equally weighted Corrosive/Viral rolls per projectile and 50% 2× critical chance.

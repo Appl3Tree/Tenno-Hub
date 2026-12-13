@@ -10698,6 +10698,31 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D204-MIXED-DEFENSE-CROSS-CLASS-OPTIMIZER-AUDIT-20261213
+
+Replayed the current full-pool Expected TTK optimizer and exact legal one-mod neighborhood on three representative classes, then sampled legal two- and three-mod replacements around each matching baseline. Profiles used Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, and up to three Forma.
+
+| Profile | Optimizer TTK | Exact one-mod neighbors | Pair sample | Triple sample | Improving moves |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 3.911768s | 224 | 128 | 64 | 0 |
+| Cedo / Normal Attack | 10.486979s | 278 | 128 | 64 | 0 |
+| Broken War / Normal Attack | 38.984453s | 360 | 128 | 64 | 0 |
+| **Total** | — | **862** | **384** | **192** | **0** |
+
+All sampled pair/triple builds passed capacity legality; each uses the same optimizer baseline as its exact one-mod scan. Seeds: pair **20261232/31/33** and triple **20261234/35/36** for Braton Prime / Cedo / Broken War respectively. All three baselines fit within three Forma. One-mod optimizer elapsed time was **106.1s / 36.0s / 54.8s** on local Node; this is not browser Worker latency.
+
+Reproduction commands (repeat for each listed profile and seed):
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --samples=128 --swap-size=2 --seed=20261232
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --samples=64 --swap-size=3 --seed=20261234
+```
+
+Substitute Cedo / Normal Attack with seeds **20261231** (pairs) and **20261235** (triples), or Broken War / Normal Attack with **20261233** and **20261236**. Fixture: `scripts/fixtures/tennohubD204MixedDefenseCrossClassOptimizerAudit20261213.json`.
+
+This is bounded same-model local-search evidence only. The pair/triple samples cover a small fraction of raw proposals, one-mod stability is not global optimality, and no native Underframe score was compared.
+
 # D203-OVERGUARD-SHIELD-BREAK-MULTI-ROLL-VIRAL-CORROSIVE-ORACLE-20261213
 
 Added an independent exact oracle for the D202 extended transition branch across the full Overguard → Shields → Health sequence. The conservative 8,192-transition Corrosive history bound now has a direct regression for both defense pools being present at the same initial state.
