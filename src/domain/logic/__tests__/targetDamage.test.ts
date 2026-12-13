@@ -5834,6 +5834,33 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools).toEqual({ overguard: 0, shields: 0, health: 0 });
     });
 
+    it("applies an active Viral stack to a later Slash tick", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 3,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 2,
+            forcedStatusApplicationsPerAttackByType: { viral: 1, slash: 1 },
+            dotDamagePerAttackByType: { slash: 6 },
+            dotDamagePerApplicationByType: { slash: 6 },
+        });
+
+        // Direct Impact leaves 2 Health. The same event applies Viral and
+        // Slash; one active Viral stack doubles the first one-point Slash tick,
+        // which kills at t=1. Viral does not retroactively amplify the direct hit.
+        expect(result.directDamageByPool.health).toBe(1);
+        expect(result.statusDamageByPool.health).toBe(2);
+        expect(result.statusApplicationsByType.viral).toBe(1);
+        expect(result.statusApplicationsByType.slash).toBe(1);
+        expect(result.timeToKillSeconds).toBe(1);
+        expect(result.remainingPools.health).toBe(0);
+    });
+
     it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
         const projectileCount = 3;
         const result = simulateExpectedWeaponEncounter({

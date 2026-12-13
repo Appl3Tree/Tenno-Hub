@@ -1,0 +1,44 @@
+{
+  "id": "D212-VIRAL-AMPLIFIES-SLASH-TICK-ORACLE-20261213",
+  "scope": "Viral health modifier applied to a later Slash status tick",
+  "target": {
+    "health": 3,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0,
+    "faction": ""
+  },
+  "attack": {
+    "count": 1,
+    "projectilesPerAttack": 1,
+    "damageByType": {
+      "impact": 1
+    },
+    "forcedStatusApplications": {
+      "viral": 1,
+      "slash": 1
+    },
+    "slashDamagePerApplication": 6,
+    "slashTickCount": 6,
+    "firstSlashTickSeconds": 1,
+    "slashTickIntervalSeconds": 1
+  },
+  "oracle": {
+    "directHealthDamageAtT0": 1,
+    "healthAfterDirectHit": 2,
+    "activeViralStacksAtT1": 1,
+    "viralHealthDamageMultiplier": 2,
+    "unmodifiedFirstSlashTick": 1,
+    "firstSlashTickHealthDamage": 2,
+    "killTimeSeconds": 1,
+    "expectedDirectHealthDamage": 1,
+    "expectedSlashHealthDamage": 2,
+    "remainingHealth": 0
+  },
+  "method": "The direct Impact event removes 1 of 3 Health at t=0. It then applies one Viral stack and one Slash stack. One Viral stack contributes +100% Health damage, so the first one-point Slash tick at t=1 is doubled to 2 and defeats the target. The Viral proc does not amplify the direct hit that applied it. Independent totals are 1 direct and 2 Slash Health damage, with a 1-second kill time.",
+  "limitations": [
+    "one target, one deterministic direct event, and forced one-stack Viral and Slash statuses",
+    "no Shields, Overguard, armor, critical variance, or competing proc outcomes",
+    "bounded status-synergy oracle; it does not establish all multi-status history distributions"
+  ]
+}

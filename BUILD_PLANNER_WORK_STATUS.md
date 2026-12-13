@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D212 Viral amplification of Slash ticks)
+
+- **Status-interaction oracle:** one direct Impact event deals 1 damage to a 3-Health target and applies one Viral and one Slash stack.
+- **Exact result:** the active Viral stack doubles the first one-point Slash tick at t=1 to 2 damage, killing the target. The proc does not amplify the direct hit that applied it. The simulator matches **1 direct Health damage**, **2 Slash Health damage**, and **1s TTK**.
+- **Validation:** `targetDamage.test.ts` passes **275/275**. Fixture: `scripts/fixtures/tennohubD212ViralAmplifiesSlashTickOracle20261213.json`.
+- **Limits:** one target, one deterministic event, forced statuses, and no defense pools or critical outcomes. This validates a shared Viral/DoT interaction, not general multi-status branch exactness.
+- **Next:** continue cross-class optimizer quality and shared encounter math; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D211 status tick routing after a same-time Shield break)
 
 - **Pool/event-order oracle:** two deterministic Impact attacks strike a 2-Health / 2-Shield target one second apart; each attack applies one forced Slash stack.
