@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D211 status tick routing after a same-time Shield break)
+
+- **Pool/event-order oracle:** two deterministic Impact attacks strike a 2-Health / 2-Shield target one second apart; each attack applies one forced Slash stack.
+- **Exact result:** the first hit leaves 0.5 Shield. At t=1 the next direct hit clears it before the coincident Slash tick, so direct damage stays in Shields and Slash damage moves to Health. One tick leaves 1 Health; overlapping ticks at t=2 kill it. The simulator matches **2 direct Shield damage**, **2 Slash Health damage**, and **2s TTK**.
+- **Validation:** `targetDamage.test.ts` passes **274/274**. Fixture: `scripts/fixtures/tennohubD211SlashTickAfterDirectShieldBreakOracle20261213.json`.
+- **Limits:** one target, two deterministic attacks, forced Slash, no Overguard, armor, critical variance, reload, or Shield Gate. This checks shared pool transition and event ordering, not full multi-status exactness.
+- **Next:** continue cross-class optimizer quality and shared encounter math; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D210 probabilistic Slash and critical finite TTK)
 
 - **Finite encounter oracle:** added two Impact attacks two seconds apart against a 10-Health target, with 50% ×2 critical chance and a 50% Slash proc chance.

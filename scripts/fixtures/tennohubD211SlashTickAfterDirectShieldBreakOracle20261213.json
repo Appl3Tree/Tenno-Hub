@@ -1,0 +1,51 @@
+{
+  "id": "D211-SLASH-TICK-AFTER-DIRECT-SHIELD-BREAK-ORACLE-20261213",
+  "scope": "Status tick pool routing after a same-time direct-hit Shield break",
+  "target": {
+    "health": 2,
+    "shields": 2,
+    "overguard": 0,
+    "armor": 0,
+    "faction": ""
+  },
+  "attack": {
+    "count": 2,
+    "projectilesPerAttack": 1,
+    "damageByType": {
+      "impact": 1
+    },
+    "attackIntervalSeconds": 1,
+    "forcedSlashApplicationsPerAttack": 1,
+    "slashDamagePerApplication": 6,
+    "slashTickCount": 6,
+    "firstSlashTickSeconds": 1,
+    "slashTickIntervalSeconds": 1
+  },
+  "oracle": {
+    "firstImpactShieldDamage": 1.5,
+    "shieldsAfterFirstAttack": 0.5,
+    "secondImpactShieldDamage": 0.5,
+    "secondImpactHealthDamage": 0,
+    "shieldsAfterSecondAttack": 0,
+    "firstSlashTickTimeSeconds": 1,
+    "firstSlashTickPool": "health",
+    "firstSlashTickHealthDamage": 1,
+    "healthAfterFirstSlashTick": 1,
+    "overlappingSlashTickTimeSeconds": 2,
+    "firstOverlappingSlashTickHealthDamage": 1,
+    "expectedDirectShieldDamage": 2,
+    "expectedStatusHealthDamage": 2,
+    "expectedTtkSeconds": 2,
+    "expectedRemainingPools": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 0
+    }
+  },
+  "method": "At t=0, the first 1-point Impact hit receives the global +50% Shield modifier and leaves 0.5 Shield. It applies one forced Slash stack. At t=1, attack two runs before the coincident Slash tick, deals 0.5 damage to the remaining Shield, and does not spill into Health. The first Slash tick then sees the broken Shield pool and deals 1 Health damage. Attack two applies a second Slash stack. At t=2 the two scheduled ticks are ordered; the first deals the final 1 Health and kills the target, so the other same-time tick causes no extra damage. Direct damage is 2 Shield; status damage is 2 Health; TTK is 2s.",
+  "limitations": [
+    "one target, two deterministic attacks, and two forced Slash applications",
+    "no critical variance, Overguard, armor, reload, or Shield Gate",
+    "bounded pool-transition and event-order oracle, not broad optimizer-quality or full multi-status evidence"
+  ]
+}

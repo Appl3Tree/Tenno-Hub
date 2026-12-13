@@ -10698,6 +10698,20 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D211-SLASH-TICK-AFTER-DIRECT-SHIELD-BREAK-ORACLE-20261213
+
+Added a two-attack pool-routing oracle against 2 Health / 2 Shields. Each 1-point Impact hit gains the global 1.5× Shield modifier; attack one leaves 0.5 Shield, and attack two at t=1 clears it before the first Slash tick at that same time. The direct hit's excess does not spill, while Slash now damages Health. Two Slash stacks have overlapping ticks at t=2; the first kills the final Health and the other tick adds no damage.
+
+Independent event enumeration gives **2 direct Shield damage**, **2 Slash Health damage**, and **2s TTK**. The simulator matches all three. This validates current-pool routing and direct-before-tick ordering.
+
+`targetDamage.test.ts` passes **274/274**. Fixture: `scripts/fixtures/tennohubD211SlashTickAfterDirectShieldBreakOracle20261213.json`. Reproduce with:
+
+```powershell
+npx vitest run --maxWorkers=1 src/domain/logic/__tests__/targetDamage.test.ts
+```
+
+This is a bounded single-target test with two deterministic attacks and forced Slash; it has no Overguard, armor, critical variance, reload, or Shield Gate. No production scoring code changed.
+
 # D210-PROBABILISTIC-SLASH-CRITICAL-FINITE-TTK-ORACLE-20261213
 
 Added a two-attack finite encounter oracle with a 50% ×2 critical chance and 50% Slash proc chance against a 10-Health target. Half of the first attacks kill immediately. In the remaining normal-hit histories, direct Impact leaves 1 Health. The supplied Slash seed is normalized to the 1.5 average critical multiplier, so a normal-hit proc has 4 total Slash damage and its first tick deals **2/3**, leaving 1/3 Health until the second direct hit at t=2.

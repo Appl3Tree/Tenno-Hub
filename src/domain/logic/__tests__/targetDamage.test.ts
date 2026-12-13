@@ -5805,6 +5805,35 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBe(0);
     });
 
+    it("routes Slash ticks through the current pool after a same-time direct Shield break", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 2,
+            shields: 2,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 3,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            dotDamagePerAttackByType: { slash: 6 },
+            dotDamagePerApplicationByType: { slash: 6 },
+        });
+
+        // The first Impact hit leaves 0.5 Shield. At t=1 the next direct hit
+        // breaks that pool before the first Slash tick is resolved, so the
+        // tick damages Health. Both direct hits happen before any same-time
+        // status tick; the target is killed by the t=2 Slash tick.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.shields).toBe(2);
+        expect(result.directDamageByPool.health).toBe(0);
+        expect(result.statusDamageByPool.shields).toBe(0);
+        expect(result.statusDamageByPool.health).toBe(2);
+        expect(result.timeToKillSeconds).toBe(2);
+        expect(result.remainingPools).toEqual({ overguard: 0, shields: 0, health: 0 });
+    });
+
     it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
         const projectileCount = 3;
         const result = simulateExpectedWeaponEncounter({
