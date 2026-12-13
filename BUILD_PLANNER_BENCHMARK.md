@@ -10698,6 +10698,20 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D210-PROBABILISTIC-SLASH-CRITICAL-FINITE-TTK-ORACLE-20261213
+
+Added a two-attack finite encounter oracle with a 50% ×2 critical chance and 50% Slash proc chance against a 10-Health target. Half of the first attacks kill immediately. In the remaining normal-hit histories, direct Impact leaves 1 Health. The supplied Slash seed is normalized to the 1.5 average critical multiplier, so a normal-hit proc has 4 total Slash damage and its first tick deals **2/3**, leaving 1/3 Health until the second direct hit at t=2.
+
+Independent enumeration gives **1.0s expected TTK**, **59/6 direct Health damage**, and **1/6 Slash Health damage**. The simulator matches all three. The second direct hit wins the t=2 tie with the next scheduled Slash tick and kills both surviving normal-hit branches.
+
+`targetDamage.test.ts` passes **273/273**. Fixture: `scripts/fixtures/tennohubD210ProbabilisticSlashCriticalFiniteTtkOracle20261213.json`. Reproduce with:
+
+```powershell
+npx vitest run --maxWorkers=1 src/domain/logic/__tests__/targetDamage.test.ts
+```
+
+This is a bounded, one-target, two-attack oracle with one damage type and one probabilistic Slash type. It has no Shield/Overguard/armor pools, reload, or Shield Gate, and does not establish exactness for every multi-status history. No production scoring code changed.
+
 # D209-SLASH-TICK-POOL-HISTORY-EXPECTED-TTK-ORACLE-20261213
 
 Added an exact DoT/kill-time oracle across retained direct-hit pool histories. One attack deals 1 Impact damage with 50% ×10 critical chance to a Grineer target with **1 Health / 2 Shields / 3,000 Armor**, then applies one forced Slash proc dealing **6 total damage in six 1-damage ticks** at t=1–6s.

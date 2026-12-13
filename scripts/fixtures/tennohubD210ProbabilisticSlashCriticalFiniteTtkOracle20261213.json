@@ -1,0 +1,55 @@
+{
+  "id": "D210-PROBABILISTIC-SLASH-CRITICAL-FINITE-TTK-ORACLE-20261213",
+  "scope": "Probability-weighted finite TTK across critical, Slash-proc, and direct-kill histories",
+  "target": {
+    "health": 10,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0,
+    "faction": ""
+  },
+  "attack": {
+    "countLimit": 2,
+    "projectilesPerAttack": 1,
+    "damageByType": {
+      "impact": 9
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "attackIntervalSeconds": 2,
+    "slashProcChancePerAttack": 0.5,
+    "slashDamagePerApplication": 6,
+    "slashTickCount": 6,
+    "firstSlashTickSeconds": 1,
+    "slashTickIntervalSeconds": 1
+  },
+  "oracle": {
+    "criticalBranch": {
+      "probability": 0.5,
+      "directHealthDamageAtT0": 10,
+      "killTimeSeconds": 0
+    },
+    "normalBranches": {
+      "probability": 0.5,
+      "firstDirectHealthDamage": 9,
+      "healthAfterFirstHit": 1,
+      "slashProcProbabilityWithinBranch": 0.5,
+      "averageCriticalDamageMultiplier": 1.5,
+      "normalSlashTotalDamage": 4,
+      "firstSlashTickDamage": 0.6666666666666666,
+      "healthAfterFirstSlashTick": 0.33333333333333337,
+      "killTimeSeconds": 2
+    },
+    "expectedDirectHealthDamage": 9.833333333333334,
+    "expectedSlashHealthDamage": 0.16666666666666666,
+    "expectedTtkSeconds": 1,
+    "expectedRemainingHealth": 0
+  },
+  "method": "Enumerate the first attack's two critical outcomes and, conditional on a surviving normal hit, its 50% Slash proc outcome. Critical hits kill half the target histories at t=0. A normal hit leaves 1 Health. The supplied 6-damage Slash seed is normalized to the average 1.5 critical multiplier, so a normal-hit proc deals 4 total Slash damage and 2/3 on its first of six ticks; the proc branch survives that tick. At t=2 the second direct hit kills every remaining normal-hit history before its next Slash tick. Thus TTK is 0.5×0 + 0.5×2 = 1s. The first Slash tick contributes 0.25×2/3 = 1/6 expected Health damage; the two direct attacks contribute 59/6.",
+  "limitations": [
+    "one target, one direct damage type, and two attack events",
+    "one tracked Slash type with a static 50% chance and critical-normalized damage seed",
+    "no Shields, Overguard, armor, reload, or Shield Gate",
+    "bounded critical/status/finite-kill transition oracle; it does not establish exactness for every multi-status encounter"
+  ]
+}

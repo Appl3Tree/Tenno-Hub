@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D210 probabilistic Slash and critical finite TTK)
+
+- **Finite encounter oracle:** added two Impact attacks two seconds apart against a 10-Health target, with 50% ×2 critical chance and a 50% Slash proc chance.
+- **Exact result:** half the first hits kill at t=0. In each surviving normal-hit history, the supplied Slash seed is normalized to the 1.5 average critical multiplier, so its first tick deals **2/3 damage** and does not kill; the second direct hit kills all remaining histories at t=2. Independent enumeration gives **1.0s expected TTK**, **59/6 direct Health damage**, and **1/6 Slash Health damage**. The simulator matches.
+- **Validation:** `targetDamage.test.ts` passes **273/273**. Fixture: `scripts/fixtures/tennohubD210ProbabilisticSlashCriticalFiniteTtkOracle20261213.json`.
+- **Limits:** one target, two attacks, one damage type, one probabilistic Slash type, and no defense pools or reload. This checks critical/status/finite-kill interaction in a small bounded case; it does not establish exactness for every multi-status history.
+- **Next:** continue cross-class optimizer quality and shared status/defense transition validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D209 Slash ticks across exact pool kill histories)
 
 - **DoT/kill oracle:** a single forced Slash proc follows one direct Impact hit against 1 Health / 2 Shields / 3,000 Armor. The two critical histories retain separate Shield states into the tick schedule.

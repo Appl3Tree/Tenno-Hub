@@ -5772,6 +5772,39 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeCloseTo(1.5, 10);
     });
 
+    it("keeps probabilistic Slash procs joint with critical and finite kill histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 9 },
+            health: 10,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 4,
+            statusProcWeightsByType: { slash: 1 },
+            statusRollsPerAttack: 0.5,
+            dotDamagePerAttackByType: { slash: 6 },
+            dotDamagePerApplicationByType: { slash: 6 },
+        });
+
+        // Half the first hits are critical and kill at t=0. A noncritical hit
+        // leaves 1 Health. The supplied Slash seed is normalized to the 1.5
+        // average critical multiplier, so its first tick is 2/3 damage; the
+        // second direct hit at t=2 kills both proc and no-proc histories.
+        // Expected TTK = 0.5×0 + 0.5×2 = 1s. The first Slash tick lands only
+        // in one quarter of histories, for 1/6 expected damage.
+        expect(result.directDamageByPool.health).toBeCloseTo(59 / 6, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(1 / 6, 10);
+        expect(result.timeToKillSeconds).toBeCloseTo(1, 10);
+        expect(result.remainingPools.health).toBe(0);
+    });
+
     it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
         const projectileCount = 3;
         const result = simulateExpectedWeaponEncounter({
