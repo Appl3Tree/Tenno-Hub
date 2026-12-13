@@ -2,6 +2,21 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D185 expanded Cedo status-active pair sample)
+
+- **Expanded optimizer-quality sample:** seed `20261215` scored 1,024 exact legal two-mod replacements around the Cedo / Normal Attack Expected TTK winner on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No sampled pair improved the **10.486979s** baseline; the best sampled build was 13.438507s.
+- **Coverage and legality:** 1,024 legal builds were sampled from 2,285 raw proposals, or 4.611% of the 49,560-pair proposal universe. Combined with D184, 1,280 legal pairs were checked with no sampled improvement. Every sampled build fit within the three-Forma budget. This remains bounded local evidence, not global optimality or Underframe superiority.
+- **Fixture:** `scripts/fixtures/tennohubD185CedoCorpusExpectedTtk1024PairSample20261215.json`.
+- **Next:** continue shared encounter validation and cross-class optimizer-quality checks; detailed weapon-specific mechanics remain paused.
+
+## CURRENT CHECKPOINT — 2026-12-13 (D184 Cedo status-active pair sample)
+
+- **Optimizer-quality sample:** seed `20261214` scored 256 exact legal two-mod replacements around the Cedo / Normal Attack Expected TTK winner on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No sampled pair improved the **10.486979s** baseline; the best sampled build was 14.179255s.
+- **Coverage and legality:** 256 legal builds were sampled from 501 raw proposals, or 1.011% of the 49,560-pair proposal universe. The baseline and all sampled candidates fit within the three-Forma budget. This is a bounded local sample, not global optimality or Underframe superiority.
+- **Validation:** the command completed and wrote the JSON fixture. No production code changed in D184; focused calculator validation remains at D183's **257/257** encounter tests.
+- **Fixture:** `scripts/fixtures/tennohubD184CedoCorpusExpectedTtkPairSample20261214.json`.
+- **Next:** continue cross-class status-active optimizer-quality sampling and shared encounter validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D183 status transition-budget boundary)
 
 - **Exact boundary:** nine stochastic Corrosive pellets produce 512 independent proc histories and **1,022 transitions**, just within the 1,024 cap. The simulator matches all-history enumeration at **768.158656 Health damage**.

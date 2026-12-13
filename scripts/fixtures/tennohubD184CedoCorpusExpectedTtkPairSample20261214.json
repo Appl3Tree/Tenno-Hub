@@ -1,0 +1,114 @@
+{
+  "weapon": "Cedo",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261214,
+  "candidatePool": 109,
+  "eligibleFullPoolCandidates": 60,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Blunderbuss",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Hell",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Toxic Barrage",
+      "rank": 3
+    },
+    {
+      "name": "Primed Ravage",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Strafe",
+      "rank": 3
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Savvy",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 10.486979225791803,
+  "optimizerDps": 286069.03240751766,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 36161.6,
+  "rawProposalUniverse": 49560,
+  "rawProposalsExamined": 501,
+  "rawProposalCoveragePercent": 1.011,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "sampledLegalPairs": 256,
+  "legalAcceptanceRatePercent": 51.098,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 14.179254687870875,
+  "bestSampledDps": 211576.7059721581,
+  "maximumSampledDps": 211576.7059721581,
+  "maximumDpsSampleTtkSeconds": 14.179254687870875,
+  "bestSampledRemovedMods": [
+    "Primed Blunderbuss",
+    "Primed Chilling Grasp"
+  ],
+  "bestSampledAddedMods": [
+    "Frigid Blast",
+    "Vigilante Fervor"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Hell",
+        "rank": 10
+      },
+      {
+        "name": "Primed Ravage",
+        "rank": 10
+      },
+      {
+        "name": "Toxic Barrage",
+        "rank": 3
+      },
+      {
+        "name": "Frigid Blast",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Strafe",
+        "rank": 3
+      },
+      {
+        "name": "Shotgun Barrage",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Savvy",
+        "rank": 10
+      },
+      {
+        "name": "Vigilante Fervor",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

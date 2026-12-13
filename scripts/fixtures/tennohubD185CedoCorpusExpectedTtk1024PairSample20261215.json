@@ -1,0 +1,114 @@
+{
+  "weapon": "Cedo",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261215,
+  "candidatePool": 109,
+  "eligibleFullPoolCandidates": 60,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Blunderbuss",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Hell",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Toxic Barrage",
+      "rank": 3
+    },
+    {
+      "name": "Primed Ravage",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Strafe",
+      "rank": 3
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Savvy",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 10.486979225791803,
+  "optimizerDps": 286069.03240751766,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 35945.3,
+  "rawProposalUniverse": 49560,
+  "rawProposalsExamined": 2285,
+  "rawProposalCoveragePercent": 4.611,
+  "requestedSample": 1024,
+  "sampledLegalMoves": 1024,
+  "sampledLegalPairs": 1024,
+  "legalAcceptanceRatePercent": 44.814,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 13.43850607333409,
+  "bestSampledDps": 223239.0999140057,
+  "maximumSampledDps": 223239.0999140057,
+  "maximumDpsSampleTtkSeconds": 13.43850607333409,
+  "bestSampledRemovedMods": [
+    "Primed Blunderbuss",
+    "Primed Ravage"
+  ],
+  "bestSampledAddedMods": [
+    "Primed Ammo Stock",
+    "Scattering Inferno"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Hell",
+        "rank": 10
+      },
+      {
+        "name": "Shotgun Barrage",
+        "rank": 5
+      },
+      {
+        "name": "Primed Chilling Grasp",
+        "rank": 10
+      },
+      {
+        "name": "Toxic Barrage",
+        "rank": 3
+      },
+      {
+        "name": "Scattering Inferno",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Strafe",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Savvy",
+        "rank": 10
+      },
+      {
+        "name": "Primed Ammo Stock",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

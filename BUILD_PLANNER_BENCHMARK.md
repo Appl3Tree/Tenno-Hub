@@ -1,3 +1,17 @@
+# D184-CEDO-CORPUS-STATUS-ACTIVE-PAIR-SAMPLE-20261214
+
+Seed `20261214` sampled **256 exact legal two-mod replacements** around the Cedo / Normal Attack Expected TTK optimizer baseline under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No sampled build improved on the optimizer's **10.486979s** TTK. Each candidate was rescored with the shared status-active finite encounter model; the best sampled candidate was slower at **14.179255s**. The baseline used three Forma and all 256 sampled builds remained capacity-legal within the same three-Forma limit.
+
+The sample examined **501 raw proposals** from a universe of 49,560 (1.011%); 256 legal pairs were accepted. The optimizer baseline run took 36.2s in this uncontrolled local run. This extends the earlier 64-pair Cedo sample and the exact 278-neighbor one-mod scan, but remains bounded same-model evidence: it does not establish multi-mod/global optimality, native Underframe parity, or superiority.
+
+Fixture: `scripts/fixtures/tennohubD184CedoCorpusExpectedTtkPairSample20261214.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Cedo" --attack="Normal Attack" --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --samples=256 --swap-size=2 --seed=20261214 --output=scripts/fixtures/tennohubD184CedoCorpusExpectedTtkPairSample20261214.json
+```
+
 # D183-STATUS-TRANSITION-BUDGET-BOUNDARY-20261213
 
 This diagnostic checks both sides of the shared within-volley Corrosive history bound using 100-Impact pellets, 100 starting Armor, and a 50% independent Corrosive proc chance per pellet.
@@ -10456,3 +10470,18 @@ The cause was a per-event transition overflow. `collapseEncounterPoolStates` dis
 The direct-hit scorer now forces its bounded pool histories to collapse when the per-event transition budget is exceeded, even if the number of retained histories is below the larger global state cap. It then applies the existing mean-field fallback to that direct hit. This keeps the budget fallback from silently omitting an attack after detailed status history has been disabled.
 
 The regression compares three 4-projectile volleys at 25 Impact per projectile, 50% Critical Chance / 2× Critical Damage, against 1,000 Health / 37.5 Shields. With equal Magnetic/Slash status weights, the first volley consumes the Shield pool and the next two produce **300 direct Health damage** (4 × 25 × 1.5 × 2). Adding a configured 8-damage Slash application must leave the direct result at **37.5 Shield / 300 Health damage**; its separate tick history contributes **3 Slash applications / 28/3 Health damage**. The previous widened transition path dropped the third direct hit. Regression: `preserves direct damage when mixed Magnetic/DoT histories exceed the transition budget` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+# D185-CEDO-CORPUS-STATUS-ACTIVE-1024-PAIR-SAMPLE-20261215
+
+Seed `20261215` sampled **1,024 exact legal two-mod replacements** around the same Cedo / Normal Attack Expected TTK optimizer baseline as D184, under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No sampled build improved on the **10.486979s** baseline. The best sampled candidate was slower at **13.438507s**. All candidates were rescored with the shared status-active finite encounter model, and all sampled builds fit within the three-Forma budget.
+
+The sample examined **2,285 raw proposals** from a universe of 49,560 (4.611%); 1,024 legal pairs were accepted. The optimizer baseline run took 35.9s in this uncontrolled local run. Combined with D184's independent 256-pair sample, this is 1,280 legal pairs without a sampled improvement. It remains bounded same-model evidence, not exhaustive optimization, global optimality, native Underframe parity, or superiority.
+
+Fixture: `scripts/fixtures/tennohubD185CedoCorpusExpectedTtk1024PairSample20261215.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Cedo" --attack="Normal Attack" --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --samples=1024 --swap-size=2 --seed=20261215 --output=scripts/fixtures/tennohubD185CedoCorpusExpectedTtk1024PairSample20261215.json
+```
+
+# D184-CEDO-CORPUS-STATUS-ACTIVE-PAIR-SAMPLE-20261214
