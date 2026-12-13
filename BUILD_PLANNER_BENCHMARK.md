@@ -17,7 +17,7 @@ The same D168 profile seed, target, candidate pool, and objective were rerun onc
 
 The timings are one local Node run per profile without controlled host load; Cedo was slower and the larger gains vary by profile. Treat the total only as a performance signal. It is not a stable speedup guarantee or browser Worker timing. The exact results and timings are in `scripts/fixtures/tennohubD169EncounterStateFormatCacheCrossClassParity20261213.json`.
 
-Validation after the final code edit: `targetDamage.test.ts` passes 249/249, `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the 999-module production build pass. The full repository suite was not rerun. No browser visual test or native Underframe replay was taken. This changes runtime only; it does not improve search breadth or establish optimality/superiority.
+Validation after the final code edit: `targetDamage.test.ts` passes 249/249, `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the 999-module production build pass. The full repository suite was not rerun. A follow-up visual check in the port-80 in-app browser loaded Build Planner and completed a fresh Soma Prime Expected TTK Optimize run in under 45 seconds: the page was still evaluating at 15 seconds and showed the completed four-mod, 29/30-capacity build by the next 30-second check. No target controls were changed. This single uncatalyzed default run is only a coarse interactive responsiveness observation, not a controlled browser Worker benchmark or mixed-defense worst case. A current-source native Underframe replay remains open. This change affects runtime only; it does not improve search breadth or establish optimality/superiority.
 
 # D168-INDEPENDENT-MIXED-DEFENSE-EXPECTED-TTK-PAIR-HOLDOUT-20261213
 
