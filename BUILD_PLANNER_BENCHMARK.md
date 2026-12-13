@@ -1,3 +1,27 @@
+# D180-STATUS-ACTIVE-MIXED-DEFENSE-EXACT-NEIGHBORHOODS-20261213
+
+The full legal one-mod neighborhood around each current Expected TTK optimizer baseline was independently exact-scored with supported status effects active. All profiles used Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, Realistic state, eight mod slots, Catalyst, MR30, up to three Forma, and no Exilus or Arcane search.
+
+| Profile | Baseline Expected TTK | Encounter DPS | Exact legal one-mod neighbors | Best neighbor | Improvement |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Braton Prime / Normal Attack | 3.911768s | 766,916.66 | 224 | 3.911768s | No |
+| Cedo / Normal Attack | 10.486979s | 286,069.03 | 278 | 10.486979s | No |
+| Gram Prime / Heavy Slam Attack | 7.712507s | 388,978.57 | 296 | 7.712507s | No |
+
+Across the three profiles, the audit exact-scored **798 legal builds** and found no improving one-mod move. Optimizer call times were 104.045s, 35.163s, and 35.856s, respectively; these are uncontrolled desktop Node measurements, not browser Worker latency.
+
+This checks only each exact one-mod neighborhood under one shared mixed-defense target. It does not establish multi-mod or global optimality, native Underframe parity, or broad superiority. The profiles exercise rifle, hybrid-shotgun, and heavy-melee attack shapes; weapon-specific mechanics are not the subject of this audit. No production source changed.
+
+Fixtures: `scripts/fixtures/tennohubD180BratonPrimeCorpusMixedPoolFullAudit20261213.json`, `scripts/fixtures/tennohubD180CedoCorpusMixedPoolFullAudit20261213.json`, and `scripts/fixtures/tennohubD180GramPrimeCorpusMixedPoolFullAudit20261213.json`.
+
+Reproduce each exact scan with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Cedo" --attack="Normal Attack" --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Gram Prime" --attack="Heavy Slam Attack" --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+```
+
 # D179-HIGH-PELLET-DIRECT-ONLY-POOL-HISTORIES-20261213
 
 The direct-only sequential pool path previously declined exact handling whenever the largest supported projectile-count outcome exceeded six. That fixed cutoff excluded high-multishot volleys even when their branch histories fit the existing **1,024-transition** event budget. The path now tries those inputs and lets the transition budget decide; an overflow still returns to the established bounded fallback.

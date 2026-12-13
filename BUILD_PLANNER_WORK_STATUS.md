@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D180 status-active mixed-defense exact neighborhoods)
+
+- **Exact cross-class audit:** rescored every legal one-mod add/remove/replace neighbor for Braton Prime / Normal Attack, Cedo / Normal Attack, and Gram Prime / Heavy Slam Attack using the finite Expected TTK objective. With status types active, no improving neighbor was found across **798 exact legal builds** (224 / 278 / 296 per profile); each optimizer baseline remained the best score in its one-mod neighborhood.
+- **Shared assumptions:** Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor, Realistic state, eight mod slots, Catalyst, MR30, up to three Forma, no Exilus or Arcane search. The baselines were 3.911768s / 766,916.66 DPS (Braton), 10.486979s / 286,069.03 DPS (Cedo), and 7.712507s / 388,978.57 DPS (Gram Prime).
+- **Limits:** this is exact local-neighborhood evidence for three profiles, not a multi-mod/global optimum, native Underframe parity, or proof of superiority. Timing values are uncontrolled single runs. No production scoring or search code changed; detailed weapon-specific mechanics remain paused.
+- **Fixtures:** `scripts/fixtures/tennohubD180BratonPrimeCorpusMixedPoolFullAudit20261213.json`, `scripts/fixtures/tennohubD180CedoCorpusMixedPoolFullAudit20261213.json`, and `scripts/fixtures/tennohubD180GramPrimeCorpusMixedPoolFullAudit20261213.json`.
+- **Local sync:** all three fixtures and the D180 documentation are applied to the port-80 checkout and parse there; no production UI source changed.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D179 high-pellet direct-only pool histories)
 
 - **Shared model correction:** direct-only sequential pool handling no longer rejects a volley solely because it has more than six projectiles. The existing per-event transition budget remains the bound; if the exact branch exceeds it, the established fallback is used.
