@@ -8,6 +8,7 @@ Last updated: 2026-12-13
 - **Runtime:** Braton optimization took **339.12s** and Gram took **51.09s** in desktop Node. This is not browser Worker timing. The Braton audit completed in about nine minutes including exact neighbor scoring.
 - **Limits:** These are one-mod local checks within the supported damage-effect candidate pool. They do not cover coordinated multi-mod replacements, non-damage utility effects, global optimality, live-game behavior, or native Underframe ranking. No production code changed.
 - **Fixtures:** `tennohubD159BratonPrimeHighArmorOneModAudit20261213.json` and `tennohubD159GramPrimeHighArmorOneModAudit20261213.json`.
+- **Local/remote sync:** audit documentation and both fixtures are pushed to `main` in `7d471231` and applied to the port-80 checkout; existing local edits were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (post-D157 cross-class saved-build replay)
 
