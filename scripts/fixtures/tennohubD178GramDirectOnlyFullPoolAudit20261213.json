@@ -1,0 +1,1317 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Heavy Slam Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 1000000,
+    "shields": 100,
+    "overguard": 100,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "slash",
+    "cold",
+    "electricity",
+    "toxin",
+    "heat",
+    "corrosive",
+    "radiation",
+    "gas",
+    "blast",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Reflex",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Seismic Wave",
+      "rank": 3
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 2.823268571428571,
+    "damagePerSecond": 354270.2278210464
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 14600.8,
+  "exactLegalOneModNeighbors": 290,
+  "exactScoresComputed": 290,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Reflex",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Seismic Wave",
+      "rank": 3
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 2.823268571428571,
+    "damagePerSecond": 354270.2278210464
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Killing Blow",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.1,
+        "damagePerSecond": 322645.16129032255
+      },
+      "arcane": null,
+      "proxyScore": 451807.9348115069,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Killing Blow"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.1,
+        "damagePerSecond": 322645.16129032255
+      },
+      "arcane": null,
+      "proxyScore": 482026.25772422465,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Primed Smite Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Smite Corpus",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.1243999999999996,
+        "damagePerSecond": 320125.46408910514
+      },
+      "arcane": null,
+      "proxyScore": 404280.0871235433,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Smite Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.18756129032258,
+        "damagePerSecond": 313782.20178435533
+      },
+      "arcane": null,
+      "proxyScore": 368060.57619633444,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Virulent Scourge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Caustic Span",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.224435199999999,
+        "damagePerSecond": 310193.8596874269
+      },
+      "arcane": null,
+      "proxyScore": 368053.85315047705,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Caustic Span"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Focus Radon",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.224435199999999,
+        "damagePerSecond": 310193.8596874269
+      },
+      "arcane": null,
+      "proxyScore": 368053.85315047705,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Focus Radon"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Gladiator Vice",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.242613333333333,
+        "damagePerSecond": 308454.90879784216
+      },
+      "arcane": null,
+      "proxyScore": 398978.9660166444,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Gladiator Vice"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Fury",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.293813333333333,
+        "damagePerSecond": 303660.1952751826
+      },
+      "arcane": null,
+      "proxyScore": 388734.53676141764,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Berserker Fury",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.307041499330655,
+        "damagePerSecond": 302445.55449408194
+      },
+      "arcane": null,
+      "proxyScore": 387179.53126386227,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Berserker Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.351384745006773,
+        "damagePerSecond": 298443.80042912037
+      },
+      "arcane": null,
+      "proxyScore": 753430.8422483562,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Vicious Frost"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.351384745006773,
+        "damagePerSecond": 298443.80042912037
+      },
+      "arcane": null,
+      "proxyScore": 753430.8422483562,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Vicious Frost"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.5487860998358265,
+        "damagePerSecond": 281842.8532636192
+      },
+      "arcane": null,
+      "proxyScore": 666048.5572529195,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Vicious Frost"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.729851365415384,
+        "damagePerSecond": 268160.8198316531
+      },
+      "arcane": null,
+      "proxyScore": 627636.8054693973,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vicious Frost"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "North Wind",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.8591554534653483,
+        "damagePerSecond": 259175.8772251233
+      },
+      "arcane": null,
+      "proxyScore": 572929.5991432747,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "North Wind"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.9588006853289643,
+        "damagePerSecond": 252652.27514652867
+      },
+      "arcane": null,
+      "proxyScore": 533508.0350872921,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Vicious Frost"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.1,
+        "damagePerSecond": 322645.16129032255
+      },
+      "arcane": null,
+      "proxyScore": 482026.25772422465,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Primed Smite Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "North Wind",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.246733102178986,
+        "damagePerSecond": 235522.21812263186
+      },
+      "arcane": null,
+      "proxyScore": 478758.0575335617,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "North Wind"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Killing Blow",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.1,
+        "damagePerSecond": 322645.16129032255
+      },
+      "arcane": null,
+      "proxyScore": 451807.9348115069,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Killing Blow"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Gladiator Might",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.417904716068571,
+        "damagePerSecond": 292635.4252351644
+      },
+      "arcane": null,
+      "proxyScore": 406893.96589409094,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Gladiator Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Smite Corpus",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.1243999999999996,
+        "damagePerSecond": 320125.46408910514
+      },
+      "arcane": null,
+      "proxyScore": 404280.0871235433,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Smite Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.808055354141726,
+        "damagePerSecond": 208025.89120327274
+      },
+      "arcane": null,
+      "proxyScore": 402647.5736507864,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Vicious Frost"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Gladiator Might",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.9980170666666677,
+        "damagePerSecond": 250174.01960065003
+      },
+      "arcane": null,
+      "proxyScore": 399523.49650065415,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Gladiator Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        },
+        {
+          "name": "Gladiator Vice",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.242613333333333,
+        "damagePerSecond": 308454.90879784216
+      },
+      "arcane": null,
+      "proxyScore": 398978.9660166444,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Gladiator Vice"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Shocking Touch",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.117266666666667,
+        "damagePerSecond": 242928.15622014602
+      },
+      "arcane": null,
+      "proxyScore": 390433.0217298834,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Shocking Touch"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Reflex",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Seismic Wave",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.117266666666667,
+        "damagePerSecond": 242928.15622014602
+      },
+      "arcane": null,
+      "proxyScore": 390433.02172988333,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Molten Impact"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

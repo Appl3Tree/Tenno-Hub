@@ -1,0 +1,1422 @@
+{
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 1000000,
+    "shields": 100,
+    "overguard": 100,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "slash",
+    "cold",
+    "electricity",
+    "toxin",
+    "heat",
+    "corrosive",
+    "radiation",
+    "gas",
+    "blast",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 61,
+  "optimizerBuild": [
+    {
+      "name": "Critical Delay",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 1.4705882352941195,
+    "damagePerSecond": 680135.9999999985
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 24572.3,
+  "exactLegalOneModNeighbors": 301,
+  "exactScoresComputed": 301,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Critical Delay",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 1.4705882352941195,
+    "damagePerSecond": 680135.9999999985
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Piercing Hit",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.4705882352941195,
+        "damagePerSecond": 680135.9999999992
+      },
+      "arcane": null,
+      "proxyScore": 541573.1923716334,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Piercing Hit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.4736842105263135,
+        "damagePerSecond": 678707.1428571439
+      },
+      "arcane": null,
+      "proxyScore": 519325.50360708847,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Point Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.476190476190478,
+        "damagePerSecond": 677554.8387096765
+      },
+      "arcane": null,
+      "proxyScore": 481940.83465259674,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Caustic Induction"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.5652173913043497,
+        "damagePerSecond": 639016.6666666643
+      },
+      "arcane": null,
+      "proxyScore": 436953.2168957769,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Speed Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Fervor",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.5813953488372088,
+        "damagePerSecond": 632479.4117647058
+      },
+      "arcane": null,
+      "proxyScore": 437889.39072856784,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Vigilante Fervor"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.5882352941176492,
+        "damagePerSecond": 629755.5555555535
+      },
+      "arcane": null,
+      "proxyScore": 463816.86469164223,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Hammer Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.5882352941176474,
+        "damagePerSecond": 629755.5555555556
+      },
+      "arcane": null,
+      "proxyScore": 473064.7744347192,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Vigilante Armaments"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.5911602209944773,
+        "damagePerSecond": 628597.9166666643
+      },
+      "arcane": null,
+      "proxyScore": 432891.89400817803,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.642857142857145,
+        "damagePerSecond": 608817.3913043468
+      },
+      "arcane": null,
+      "proxyScore": 526375.7790878883,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Speed Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Bane Of Corpus",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.647058823529414,
+        "damagePerSecond": 607264.2857142849
+      },
+      "arcane": null,
+      "proxyScore": 473453.56424609025,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Bane Of Corpus"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7500000000000022,
+        "damagePerSecond": 571542.857142856
+      },
+      "arcane": null,
+      "proxyScore": 549432.222558436,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Caustic Induction"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Piercing Hit",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.4705882352941195,
+        "damagePerSecond": 680135.9999999992
+      },
+      "arcane": null,
+      "proxyScore": 541573.1923716334,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Piercing Hit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Speed Trigger",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.642857142857145,
+        "damagePerSecond": 608817.3913043468
+      },
+      "arcane": null,
+      "proxyScore": 526375.7790878883,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Speed Trigger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Point Strike",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.4736842105263135,
+        "damagePerSecond": 678707.1428571439
+      },
+      "arcane": null,
+      "proxyScore": 519325.50360708847,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Point Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Piercing Hit",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.1250000000000027,
+        "damagePerSecond": 470682.35294117575
+      },
+      "arcane": null,
+      "proxyScore": 517904.934837522,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Piercing Hit"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Spring-Loaded Chamber",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.6880733944954152,
+        "damagePerSecond": 592509.7826086947
+      },
+      "arcane": null,
+      "proxyScore": 516679.9501648614,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Fervor",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.8399999999999994,
+        "damagePerSecond": 543586.9565217394
+      },
+      "arcane": null,
+      "proxyScore": 506864.4576169961,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vigilante Fervor"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7058823529411762,
+        "damagePerSecond": 586324.1379310341
+      },
+      "arcane": null,
+      "proxyScore": 505050.87166131986,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Magnetic Capacity"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.476190476190478,
+        "damagePerSecond": 677554.8387096765
+      },
+      "arcane": null,
+      "proxyScore": 481940.83465259674,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Caustic Induction"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Bane Of Corpus",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.647058823529414,
+        "damagePerSecond": 607264.2857142849
+      },
+      "arcane": null,
+      "proxyScore": 473453.56424609025,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Bane Of Corpus"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.5882352941176474,
+        "damagePerSecond": 629755.5555555556
+      },
+      "arcane": null,
+      "proxyScore": 473064.7744347192,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Vigilante Armaments"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Radiated Reload",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.8235294117647083,
+        "damagePerSecond": 548496.7741935475
+      },
+      "arcane": null,
+      "proxyScore": 472138.6481850863,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Radiated Reload"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.5882352941176492,
+        "damagePerSecond": 629755.5555555535
+      },
+      "arcane": null,
+      "proxyScore": 463816.86469164223,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Hammer Shot"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 2.3749999999999996,
+        "damagePerSecond": 421136.8421052633
+      },
+      "arcane": null,
+      "proxyScore": 460934.2395582992,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Magnetic Capacity"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Critical Delay",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primed Cryo Rounds",
+          "rank": 10
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Hellfire",
+          "rank": 5
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 1.7058823529411786,
+        "damagePerSecond": 586324.1379310335
+      },
+      "arcane": null,
+      "proxyScore": 454478.3910784491,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Hellfire"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": [
+    {
+      "score": {
+        "ttkSeconds": 1.6880733944954152,
+        "damagePerSecond": 592509.7826086947
+      },
+      "arcane": null,
+      "proxyScore": 516679.9501648614,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 1.5911602209944773,
+        "damagePerSecond": 628597.9166666643
+      },
+      "arcane": null,
+      "proxyScore": 432891.89400817803,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 3.6304568527918737,
+        "damagePerSecond": 275502.5167785241
+      },
+      "arcane": null,
+      "proxyScore": 304382.51571527665,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 3.7215469613259717,
+        "damagePerSecond": 268759.2042755345
+      },
+      "arcane": null,
+      "proxyScore": 303901.7279025126,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 4.207734806629824,
+        "damagePerSecond": 237705.094537816
+      },
+      "arcane": null,
+      "proxyScore": 276124.4591410189,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 4.340331491712713,
+        "damagePerSecond": 230443.22810590576
+      },
+      "arcane": null,
+      "proxyScore": 228134.02814230986,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 7.619889502762432,
+        "damagePerSecond": 131261.745939675
+      },
+      "arcane": null,
+      "proxyScore": 132339.27519640408,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "score": {
+        "ttkSeconds": 11.474033149171262,
+        "damagePerSecond": 87170.74345146386
+      },
+      "arcane": null,
+      "proxyScore": 86426.38801523212,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Spring-Loaded Chamber"
+      }
+    }
+  ]
+}

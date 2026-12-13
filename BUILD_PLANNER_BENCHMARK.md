@@ -1,3 +1,25 @@
+# D178-DIRECT-ONLY-EXACT-ONE-MOD-NEIGHBORHOODS-20261213
+
+The D177 mixed-pool setup was checked against every legal one-mod neighbor in the eligible full-catalog pool. This includes legal one-mod additions, removals, and replacements, with up to three Forma. All four current optimizer baselines remained unchanged, and no improving exact neighbor was found among **1,101 legal moves**.
+
+| Profile | Optimizer TTK | Optimizer DPS | Exact legal neighbors | Best neighbor TTK | Improvement |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Braton Prime / Normal Attack | 9.662011s | 103,518.82 | 218 | 9.662011s | No |
+| Cedo / Normal Attack | 2.994932s | 333,964.22 | 292 | 2.994932s | No |
+| Acceltra Prime / Rocket Explosion | 1.470588s | 680,136.00 | 301 | 1.470588s | No |
+| Gram Prime / Heavy Slam Attack | 2.823269s | 354,270.23 | 290 | 2.823269s | No |
+
+All profiles use Corpus / 1,000,000 Health / 100 Shields / 100 Overguard / 0 Armor, Realistic state, and immunity to every supported status type. The searches use eight mod slots and at most three Forma. The setup exercises the direct-only sequential pool path and spans rifle, shotgun, explosive-area, and melee attacks.
+
+This is an exact one-mod neighborhood result for each returned optimizer baseline. It does not test coordinated two-or-more-mod changes, so it cannot establish a global optimum; it is also not a native Underframe comparison or gameplay validation. The full repository suite was running concurrently, so the recorded single-run optimizer timings in the fixtures are not controlled performance measurements. No production source changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD178BratonDirectOnlyFullPoolAudit20261213.json`
+- `scripts/fixtures/tennohubD178CedoDirectOnlyFullPoolAudit20261213.json`
+- `scripts/fixtures/tennohubD178AcceltraDirectOnlyFullPoolAudit20261213.json`
+- `scripts/fixtures/tennohubD178GramDirectOnlyFullPoolAudit20261213.json`
+
 # D177-DIRECT-ONLY-MIXED-POOL-OPTIMIZER-HOLDOUT-20261213
 
 Seed `20261284`–`20261287` sampled 64 exact legal two-mod replacements around the optimizer result for each of four cross-class profiles. All status types were immune, so these runs exercised D176's bounded direct-only projectile path. No improving pair was found in **256 legal alternatives**.

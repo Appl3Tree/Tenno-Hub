@@ -1,0 +1,1647 @@
+{
+  "weapon": "Cedo",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 1000000,
+    "shields": 100,
+    "overguard": 100,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "statusImmuneTypes": [
+    "impact",
+    "puncture",
+    "slash",
+    "cold",
+    "electricity",
+    "toxin",
+    "heat",
+    "corrosive",
+    "radiation",
+    "gas",
+    "blast",
+    "void",
+    "tau"
+  ],
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 109,
+  "eligibleFullPoolCandidates": 60,
+  "optimizerBuild": [
+    {
+      "name": "Accelerated Blast",
+      "rank": 3
+    },
+    {
+      "name": "Primed Point Blank",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Toxic Barrage",
+      "rank": 3
+    },
+    {
+      "name": "Frail Momentum",
+      "rank": 5
+    },
+    {
+      "name": "Primed Cleanse Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Hell",
+      "rank": 10
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 2.994931654123791,
+    "damagePerSecond": 333964.2153846153
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 17012.2,
+  "exactLegalOneModNeighbors": 292,
+  "exactScoresComputed": 292,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Accelerated Blast",
+      "rank": 3
+    },
+    {
+      "name": "Primed Point Blank",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Toxic Barrage",
+      "rank": 3
+    },
+    {
+      "name": "Frail Momentum",
+      "rank": 5
+    },
+    {
+      "name": "Primed Cleanse Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Hell",
+      "rank": 10
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 2.994931654123791,
+    "damagePerSecond": 333964.2153846153
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Repeater Clip",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.0179987888294333,
+        "damagePerSecond": 331411.6638157894
+      },
+      "arcane": null,
+      "proxyScore": 363243.0979963988,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Repeater Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Flechette",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.028720626631854,
+        "damagePerSecond": 330238.44827586215
+      },
+      "arcane": null,
+      "proxyScore": 393133.2032518184,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Flechette"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.0611326190690558,
+        "damagePerSecond": 326741.8058823529
+      },
+      "arcane": null,
+      "proxyScore": 382029.67949682055,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Magnetic Strafe"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Repeater Clip",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.0974198095881027,
+        "damagePerSecond": 322913.92884615384
+      },
+      "arcane": null,
+      "proxyScore": 346467.3070379728,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Repeater Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.133159268929504,
+        "damagePerSecond": 319230.49999999994
+      },
+      "arcane": null,
+      "proxyScore": 369873.1151804187,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Vigilante Armaments"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Flechette",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.133159268929504,
+        "damagePerSecond": 319230.4999999999
+      },
+      "arcane": null,
+      "proxyScore": 374943.4135846498,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Flechette"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.151165931394616,
+        "damagePerSecond": 317406.32571428566
+      },
+      "arcane": null,
+      "proxyScore": 366230.9941259759,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Magnetic Strafe"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2375979112271542,
+        "damagePerSecond": 308932.7419354839
+      },
+      "arcane": null,
+      "proxyScore": 361061.5279882813,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Ruinate",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2375979112271542,
+        "damagePerSecond": 308932.74193548394
+      },
+      "arcane": null,
+      "proxyScore": 350363.4385723922,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Caustic Ruinate"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2375979112271542,
+        "damagePerSecond": 308932.74193548376
+      },
+      "arcane": null,
+      "proxyScore": 346964.6382604902,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Blaze"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Flechette",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.028720626631854,
+        "damagePerSecond": 330238.44827586215
+      },
+      "arcane": null,
+      "proxyScore": 393133.2032518184,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Flechette"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.0611326190690558,
+        "damagePerSecond": 326741.8058823529
+      },
+      "arcane": null,
+      "proxyScore": 382029.67949682055,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Magnetic Strafe"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Flechette",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.133159268929504,
+        "damagePerSecond": 319230.4999999999
+      },
+      "arcane": null,
+      "proxyScore": 374943.4135846498,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Flechette"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.133159268929504,
+        "damagePerSecond": 319230.49999999994
+      },
+      "arcane": null,
+      "proxyScore": 369873.1151804187,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Vigilante Armaments"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Hunter Track",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.9686684073107052,
+        "damagePerSecond": 252024.07894736834
+      },
+      "arcane": null,
+      "proxyScore": 367346.0905744975,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Hunter Track"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.151165931394616,
+        "damagePerSecond": 317406.32571428566
+      },
+      "arcane": null,
+      "proxyScore": 366230.9941259759,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Magnetic Strafe"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Repeater Clip",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.0179987888294333,
+        "damagePerSecond": 331411.6638157894
+      },
+      "arcane": null,
+      "proxyScore": 363243.0979963988,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Repeater Clip"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2375979112271542,
+        "damagePerSecond": 308932.7419354839
+      },
+      "arcane": null,
+      "proxyScore": 361061.5279882813,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Critical Deceleration",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2920876376433195,
+        "damagePerSecond": 303819.3724137931
+      },
+      "arcane": null,
+      "proxyScore": 359485.68275847693,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Critical Deceleration"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.425311012133314,
+        "damagePerSecond": 184358.09445082975
+      },
+      "arcane": null,
+      "proxyScore": 357704.08318926214,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Galvanized Savvy"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Vigilante Armaments",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.3420365535248044,
+        "damagePerSecond": 299278.59375
+      },
+      "arcane": null,
+      "proxyScore": 352786.32146266324,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Vigilante Armaments"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Hunter Track",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.073107049608355,
+        "damagePerSecond": 245561.9230769231
+      },
+      "arcane": null,
+      "proxyScore": 350390.78386874986,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Hunter Track"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Ruinate",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2375979112271542,
+        "damagePerSecond": 308932.74193548394
+      },
+      "arcane": null,
+      "proxyScore": 350363.4385723922,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Caustic Ruinate"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frigid Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.3420365535248044,
+        "damagePerSecond": 299278.5937499999
+      },
+      "arcane": null,
+      "proxyScore": 348863.195583944,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Frigid Blast"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Scattering Inferno",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.3420365535248044,
+        "damagePerSecond": 299278.5937499999
+      },
+      "arcane": null,
+      "proxyScore": 348863.195583944,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Scattering Inferno"
+      }
+    }
+  ],
+  "blazeProposals": [
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2375979112271542,
+        "damagePerSecond": 308932.7419354839
+      },
+      "arcane": null,
+      "proxyScore": 361061.5279882813,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 3.2375979112271542,
+        "damagePerSecond": 308932.74193548376
+      },
+      "arcane": null,
+      "proxyScore": 346964.6382604902,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.578897250806328,
+        "damagePerSecond": 179282.74263438693
+      },
+      "arcane": null,
+      "proxyScore": 308447.1764584793,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.927415143603131,
+        "damagePerSecond": 91531.25298671487
+      },
+      "arcane": null,
+      "proxyScore": 129900.60644996792,
+      "change": {
+        "kind": "replace",
+        "slot": 6,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 11.157794501612656,
+        "damagePerSecond": 89641.3713171935
+      },
+      "arcane": null,
+      "proxyScore": 88500.74756131509,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Primed Point Blank",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 12.046400596792243,
+        "damagePerSecond": 83028.95059511276
+      },
+      "arcane": null,
+      "proxyScore": 84453.01874935726,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Blaze"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Blaze",
+          "rank": 3
+        },
+        {
+          "name": "Accelerated Blast",
+          "rank": 3
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Primed Cleanse Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 16.736691752418984,
+        "damagePerSecond": 59760.914211462325
+      },
+      "arcane": null,
+      "proxyScore": 58339.1071853575,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Blaze"
+      }
+    }
+  ],
+  "springLoadedChamberProposals": []
+}

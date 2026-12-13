@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D178 direct-only exact one-mod neighborhoods)
+
+- **Exact cross-class audit:** on the D177 direct-only Corpus setup, every legal one-mod add/remove/replace neighbor was exact-scored for Braton Prime, Cedo, Acceltra Prime, and Gram Prime. No improving move appeared among **1,101 legal neighbors** (218 / 292 / 301 / 290 respectively); each full-catalog optimizer baseline matched its prior build and score.
+- **Limits:** this establishes a local optimum only within the enumerated one-mod neighborhood for one all-status-immune target. It does not rule out coordinated multi-mod improvements, global optimality, native parity, or Underframe superiority. No production source changed.
+- **Fixtures:** four full per-profile audit outputs are recorded in the D178 benchmark section.
+- **Local sync:** the four D178 outputs and docs are applied to the port-80 checkout and parse there; unrelated local changes remain untouched.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D177 direct-only mixed-pool optimizer holdout)
 
 - **Independent cross-class sample:** seed `20261284`–`20261287` scored 64 exact legal two-mod replacements each for Braton Prime / Normal Attack, Cedo / Normal Attack, Acceltra Prime / Rocket Explosion, and Gram Prime / Heavy Slam Attack. No improving pair was found across **256 legal alternatives**.
