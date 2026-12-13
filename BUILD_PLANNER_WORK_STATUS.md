@@ -9,7 +9,7 @@ Last updated: 2026-12-13
 - **Change:** refreshed the regression to assert the current optimizer build and score, with a 60-second ceiling against its measured 25.82-second optimizer run. Added the current-source full-pool audit fixture. No production scoring code changed; the prior 2026-12-12 fixture remains a historical result.
 - **Validation:** the focused Braton regression passes **1/1**; TypeScript build, focused ESLint, and `git diff --check` pass. A prior named aggregate run also surfaced an unrelated World State cache failure and a weapon-specific Tennokai assertion; aggregate validation remains open.
 - **Limits:** this is a one-mod local stability check over the script's supported damage-effect pool. It is not multi-mod/global optimality, Underframe superiority, or live-game validation.
-- **Local/remote sync:** this focused correction is ready to fast-forward to `main` and apply to the port-80 checkout.
+- **Local/remote sync:** commit `7b360165` is on remote `main` and the four-file patch is applied to the port-80 checkout. The focused regression passes in both checkouts; existing local edits were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (rank-limited TTK oracle timeout reconciliation)
 
