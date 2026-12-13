@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D203 bounded multi-roll histories across Overguard and Shields)
+
+- **Cross-pool oracle:** added an independent four-projectile oracle for the full Overguard → Shields → Health sequence, with three equally weighted Corrosive/Viral rolls per projectile and 50% 2× critical chance.
+- **Exact result:** the oracle enumerates **16 critical masks × 256 status histories** under a **4,680-transition upper bound** and matches **50 Overguard damage**, **50 Shield damage**, **698.121934 Health damage**, and **6 expected applications of each status**.
+- **Validation:** `targetDamage.test.ts` passes **268/268**; the independent pool/status oracle passes within the 8,192-transition ceiling.
+- **Fixture:** `scripts/fixtures/tennohubD203OverguardShieldBreakMultiRollViralCorrosiveOracle20261213.json`.
+- **Limits:** this checks a single bounded volley and starting state with weakspot Shield-Gate bypass. DoT and multi-attack histories remain outside the exact branch.
+- **Next:** continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D202 bounded multi-roll histories across a Shield break)
 
 - **Shared-model correction:** the scoped 8,192-transition Corrosive history now also applies to a single starting encounter state with Shields or Overguard. Its conservative tree bound already counts every eligible critical/hit × status outcome across a deterministic projectile sequence, and the runtime cap still rejects overflow without committing partial branches.

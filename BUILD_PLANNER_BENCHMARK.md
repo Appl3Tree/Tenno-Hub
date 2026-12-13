@@ -10698,6 +10698,16 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D203-OVERGUARD-SHIELD-BREAK-MULTI-ROLL-VIRAL-CORROSIVE-ORACLE-20261213
+
+Added an independent exact oracle for the D202 extended transition branch across the full Overguard → Shields → Health sequence. The conservative 8,192-transition Corrosive history bound now has a direct regression for both defense pools being present at the same initial state.
+
+The oracle uses four projectiles, three equally weighted Corrosive/Viral rolls per projectile, and 50% 2× critical chance. It enumerates **16 critical masks × 256 status histories**; the conservative complete-tree upper bound is **4,680 transitions**. With 50 Overguard, 50 Shields, 10,000 Health, 100 Armor, and weakspot Shield-Gate bypass, it yields **50 expected Overguard damage**, **50 expected Shield damage**, **698.121934 Health damage**, and **6 expected applications of each status**. The focused `targetDamage.test.ts` file passes **268/268**.
+
+Fixture: `scripts/fixtures/tennohubD203OverguardShieldBreakMultiRollViralCorrosiveOracle20261213.json`.
+
+This remains a single starting state and deterministic bounded volley. The oracle follows the model's no-same-hit-overflow pool routing; it does not join DoT ticks or multiple attack histories.
+
 # D202-SHIELD-BREAK-MULTI-ROLL-VIRAL-CORROSIVE-ORACLE-20261213
 
 Widened the bounded 8,192-transition Corrosive history to allow a single starting encounter state with Shields or Overguard. The tree bound already accounts for every hit and status outcome per projectile, while the dynamic transition counter remains the final guard and falls back without committing partial history if the cap is exceeded.
