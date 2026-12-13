@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D195 bounded per-status bonus × Corrosive volley histories)
+
+- **Shared-model correction:** the same ≤8,192-transition Corrosive-plus-neutral branch can now retain sequential direct per-status bonuses when the existing exact status-count history gate is satisfied. Unsupported bonus configurations, stochastic projectile counts, multiple defense pools, and other status mixes keep the prior bound/fallback.
+- **Exact oracle:** a four-pellet volley with 50% 2× critical hits, two equally weighted Corrosive/Impact status rolls, and +80% direct damage per distinct active status was independently enumerated across 16 critical masks × 81 status histories. All **1,554 cumulative transitions** match **757.094741 Health damage** and **1 expected Corrosive application**.
+- **Validation:** `targetDamage.test.ts` passes **261/261**; the per-status oracle, test-project TypeScript, focused ESLint, `git diff --check`, and the 999-module production build pass.
+- **Port-80 sync:** source, regression, fixture, and notes are synced to the local checkout; its full `targetDamage.test.ts` file passes **261/261**. Remote push follows after the scoped commit.
+- **Fixture:** `scripts/fixtures/tennohubD195StatusBonusCorrosiveTransitionOracle20261213.json`.
+- **Limits:** this only widens the bounded same-volley Corrosive-plus-neutral path when per-status history is already exact. It does not jointly branch all defense pools, multiple damage-changing statuses, DoT ticks, or encounter kills.
+- **Next:** continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D194 bounded neutral-proc competition in Corrosive volleys)
 
 - **Shared-model correction:** the scoped 8,192-transition exact history now also covers Corrosive armor strips when Impact, Radiation, or Void compete for the same status rolls. The complete hit × status tree must fit the cap; eligibility remains limited to deterministic projectile counts, one health pool, no Shields/Overguard, no per-status damage bonus, and Corrosive plus neutral same-volley status types. Other histories retain the established budget and fallback.

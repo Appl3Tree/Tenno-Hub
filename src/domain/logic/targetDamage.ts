@@ -3163,12 +3163,12 @@ export function simulateExpectedWeaponEncounter(
             // Some single-pool Corrosive armor histories have a small enough
             // complete hit × status tree for exact same-volley scoring even
             // when it exceeds the general event budget. Neutral status types
-            // may compete for the same proc rolls, but do not change later
-            // single-target damage outside their same-volley presence. Bound
-            // the full tree from actual per-projectile outcomes, and widen
-            // only the simple, deterministic-projectile case with no Shields
-            // or Overguard. Other mixed status and defense histories keep the
-            // default.
+            // may compete for the same proc rolls and feed exact same-volley
+            // per-status bonuses. Bound the full tree from actual
+            // per-projectile outcomes, and widen only when that bonus history
+            // is supported, the projectile count is deterministic, and the
+            // target has no Shields or Overguard. Other mixed status and
+            // defense histories keep the default.
             const singlePoolState = encounterPoolStates.length === 1
                 ? encounterPoolStates[0]
                 : undefined;
@@ -3196,7 +3196,7 @@ export function simulateExpectedWeaponEncounter(
                 types.every((type) => type === "corrosive" ||
                     NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type)) &&
                 corrosiveArmorPathEnabled &&
-                !statusCountDamagePathEnabled &&
+                (!statusCountDamagePathEnabled || exactStatusCountDamageBonusHistoryEnabled) &&
                 !magneticWithinVolleyPathEnabled &&
                 singlePoolState !== undefined &&
                 singlePoolState.pools.overguard <= Number.EPSILON &&

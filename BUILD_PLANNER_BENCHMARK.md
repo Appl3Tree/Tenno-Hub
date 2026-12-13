@@ -10616,4 +10616,14 @@ Fixture: `scripts/fixtures/tennohubD194CorrosiveNeutralProcTransitionOracle20261
 
 This is an exactness extension for one bounded attack shape, not a full mixed-pool or encounter-history solution. Viral and other damage-changing status combinations, DoT tick timing, and status-conditioned kill histories remain open.
 
+# D195-STATUS-BONUS-CORROSIVE-TRANSITION-ORACLE-20261213
+
+Allowed the bounded Corrosive-plus-neutral same-volley branch to retain direct per-status damage bonuses when the existing exact status-count history gate passes. The transition budget still derives from the full per-pellet hit × status outcome tree and widens only to 8,192 for deterministic projectile counts, one health pool, and no Shields or Overguard. Unsupported per-status configurations and other status/defense shapes retain the established fallback.
+
+The independent four-pellet oracle uses 50% 2× critical hits, two status rolls, equal Corrosive/Impact weights, and +80% direct damage per distinct active status type. It enumerates **16 critical masks × 81 status histories**; the branch tree has **1,554 cumulative transitions** and yields **757.094741 expected direct Health damage** plus **1 expected Corrosive application**. The focused regression passes.
+
+Fixture: `scripts/fixtures/tennohubD195StatusBonusCorrosiveTransitionOracle20261213.json`.
+
+This validates one small same-volley profile only. It does not establish exactness for general pool distributions, mixed damage-changing statuses, DoT timing, or encounter kill histories.
+
 # D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213
