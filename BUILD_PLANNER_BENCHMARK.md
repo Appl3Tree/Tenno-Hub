@@ -1,3 +1,21 @@
+# D171-ACCELTRA-CORPUS-MIXED-DEFENSE-EXPECTED-TTK-PAIR-HOLDOUT-20261213
+
+Seed `20261270` sampled **256 legal two-mod replacements** from the current Acceltra Prime / Rocket Explosion Expected TTK build under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each sampled build replaced exactly two installed mods with two distinct eligible full-catalog mods, reassigned slots, and allowed up to three Forma. The finite encounter scored the current candidate at **3.47368421s Expected TTK / 863,636.36 DPS** and found **zero improving sampled pairs**.
+
+| Measure | Result |
+| --- | ---: |
+| Eligible full-pool mods | 61 |
+| Raw two-mod proposal space | 51,240 |
+| Raw proposals examined | 393 (0.767%) |
+| Legal pairs exact-scored | 256 |
+| Improving pairs | 0 |
+| Best sampled pair TTK | 4.53846154s |
+| Optimizer baseline time | 51.667s |
+
+The best sampled pair replaced Vile Acceleration + Serration with Amalgam Serration + Shred; it used three Forma and still had a slower TTK. This is one bounded weapon/attack sample, not full-pool or global optimality evidence, native Underframe parity, or gameplay validation. The single optimizer time is uncontrolled desktop Node timing, not browser Worker latency. Fixture: `scripts/fixtures/tennohubD171AcceltraCorpusExpectedTtkPairSample20261213.json`.
+
+Reproduce with `node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Acceltra Prime" --attack="Rocket Explosion" --samples=256 --swap-size=2 --seed=20261270 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD171AcceltraCorpusExpectedTtkPairSample20261213.json`.
+
 # D170-SAME-MODEL-CROSS-CLASS-UNDERFRAME-BUILD-CHOICE-HOLDOUT-20261213
 
 This current-source replay compares four previously captured Underframe Auto Build lists with four Tenno-Hub Expected TTK optimizer candidates. Both lists in each pair are scored by the same finite Expected TTK encounter model on the same target shown below. The search uses Realistic conditional state, eight standard slots, Catalyst, max-rank mods, up to three Forma, and no Exilus or Arcane optimization. All captured and optimized builds fit within capacity and the Forma budget.

@@ -2,6 +2,17 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D171 mixed-defense Acceltra pair holdout)
+
+- **Independent quality sample:** seed `20261270` scored **256 legal two-mod replacements** around the current Acceltra Prime / Rocket Explosion Expected TTK build on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. It found **zero improving pairs** across 256 builds from 393 raw proposals (0.767% of the 51,240-tuple proposal space).
+- **Baseline and best sampled pair:** the optimizer returned the same eight-mod, 2-Forma candidate as D170 at **3.47368421s Expected TTK / 863,636.36 DPS**. The best sampled pair was Vile Acceleration + Serration → Amalgam Serration + Shred at **4.53846154s**, and it was capacity-legal within three Forma.
+- **Runtime:** the optimizer baseline took **51.667s** in one desktop Node run. This is not controlled timing or browser Worker latency.
+- **Discarded runtime trial:** a per-encounter cache for exact status-proc probability tables produced the same D170 Acceltra build and score, but the recorded single-run time was **50.297s versus 50.336s** previously. That difference is within run noise, so the cache prototype was removed and no production code changed.
+- **Limits:** this is a bounded pair sample for one weapon and attack. It does not prove full-pool/global optimality, objective-matched Underframe parity, or gameplay accuracy. Detailed weapon-specific mechanics remain paused.
+- **Fixture:** `scripts/fixtures/tennohubD171AcceltraCorpusExpectedTtkPairSample20261213.json`.
+- **Reproduce:** `node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Acceltra Prime" --attack="Rocket Explosion" --samples=256 --swap-size=2 --seed=20261270 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD171AcceltraCorpusExpectedTtkPairSample20261213.json`.
+- **Source scope:** no calculator or optimizer source changed in this checkpoint; the sampled result and method are recorded in the benchmark documentation and fixture.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D170 same-model cross-class Underframe build-choice holdout)
 
 - **Current-source comparison:** rescored four captured Underframe mod lists and four current Tenno-Hub Expected TTK optimizer candidates through the same finite encounter model and target per profile. The Tenno-Hub candidates had lower modeled TTK in all four profiles: Lex Prime **1.9231s → 1.3462s (30.00% lower)**; Braton Prime **43.0000s → 11.1718s (74.02% lower)**; Gram Prime **46.2042s → 27.0000s (41.56% lower)**; Acceltra Prime **6.1000s → 3.4737s (43.05% lower)**. All eight compared lists were capacity-legal within three Forma.
