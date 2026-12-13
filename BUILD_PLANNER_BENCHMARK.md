@@ -10698,6 +10698,12 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D218-VIRAL-STACK-EXPIRY-BOUNDARY-ORACLE-20261213
+
+Added a paired expiry-boundary oracle for repeated Viral status and later direct damage. Two attacks each deal 10 Impact against 100 Health and apply one guaranteed Viral proc; the status duration is six seconds. At a 5.999-second interval, the first stack remains active for hit two, which deals 20 after the initial 10 (**30 total**). At a six-second interval, the first stack expires before hit two, so the total is **20**. Both traces apply two Viral procs, leave 70 / 80 Health respectively, and have no kill time. The simulator matches both cases.
+
+The full `targetDamage.test.ts` suite passes **280/280**; `npx tsc -b`, focused ESLint, fixture parsing, and `git diff --check` pass. Fixture: `scripts/fixtures/tennohubD218ViralStackExpiryBoundaryOracle20261213.json`. This is a one-pool, two-hit status-duration check and does not cover other status timers or larger encounter histories.
+
 # D217-VIRAL-SHIELD-BREAK-SLASH-TICK-ORACLE-20261213
 
 Added a deterministic two-attack encounter oracle that combines direct Shield depletion, a capped active Viral stack, and a queued Slash tick. Start with 2 Health / 2 Shields and deal 1 Impact damage per attack one second apart; each attack applies Viral and Slash, with Viral capped at one stack. Attack one deals 1.5 to Shields and leaves 0.5. At t=1, attack two clears the remaining Shield before the first Slash tick. The active Viral stack doubles the tick to 2 Health damage, defeating the target at **1s**. Expected totals are **2 direct Shield damage**, **2 Slash Health damage**, and **0 remaining pools**; the simulator matches.

@@ -3371,6 +3371,36 @@ describe("finite expected-value weapon encounters", () => {
         expect(viral.directDamageByPool.health).toBe(500);
     });
 
+    it.each([
+        { attackIntervalSeconds: 5.999, expectedHealthDamage: 30 },
+        { attackIntervalSeconds: 6, expectedHealthDamage: 20 },
+    ])("expires Viral stacks at their six-second boundary before the next hit ($attackIntervalSeconds s)", ({
+        attackIntervalSeconds,
+        expectedHealthDamage,
+    }) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 },
+            health: 100,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds,
+            maxAttacks: 2,
+            maxDurationSeconds: 7,
+            statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: 1,
+        });
+
+        // The first guaranteed Viral stack doubles attack two just before its
+        // six-second expiry. At the expiry time it is removed before the hit;
+        // the second attack's new proc only affects later attacks.
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedHealthDamage, 12);
+        expect(result.statusApplicationsByType.viral).toBe(2);
+        expect(result.remainingPools.health).toBeCloseTo(100 - expectedHealthDamage, 12);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("averages the first Viral stack bonus across active-stack probability", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

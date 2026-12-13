@@ -1,0 +1,57 @@
+{
+  "id": "D218-VIRAL-STACK-EXPIRY-BOUNDARY-ORACLE-20261213",
+  "objective": "Independent deterministic check of Viral status duration and attack-time expiry in the shared encounter simulator.",
+  "rules": {
+    "viralDurationSeconds": 6,
+    "firstStackHealthDamageMultiplier": 2
+  },
+  "input": {
+    "damageByType": {
+      "impact": 10
+    },
+    "health": 100,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0,
+    "attacks": 2,
+    "statusProcWeightsByType": {
+      "viral": 1
+    },
+    "statusRollsPerAttack": 1
+  },
+  "cases": [
+    {
+      "attackIntervalSeconds": 5.999,
+      "eventTrace": [
+        "t=0: first 10-damage hit; guaranteed Viral application expires at t=6.",
+        "t=5.999: check the prior stack before hit two; apply the second proc only after that hit."
+      ],
+      "secondHitViralMultiplier": 2,
+      "expectedDirectHealthDamage": 30,
+      "expectedViralApplications": 2,
+      "expectedRemainingHealth": 70,
+      "expectedTtkSeconds": null
+    },
+    {
+      "attackIntervalSeconds": 6,
+      "eventTrace": [
+        "t=0: first 10-damage hit; guaranteed Viral application expires at t=6.",
+        "t=6: check the prior stack before hit two; apply the second proc only after that hit."
+      ],
+      "secondHitViralMultiplier": 1,
+      "expectedDirectHealthDamage": 20,
+      "expectedViralApplications": 2,
+      "expectedRemainingHealth": 80,
+      "expectedTtkSeconds": null
+    }
+  ],
+  "scope": "Single Health pool, two deterministic attacks, guaranteed Viral proc per attack, no Armor, Shields, Overguard, or critical variance. At expiry equality the status is expired before the hit.",
+  "validation": {
+    "test": "src/domain/logic/__tests__/targetDamage.test.ts",
+    "focusedCasesPassed": 2,
+    "fullTargetDamageSuitePassed": 280,
+    "typecheck": "passed",
+    "focusedEslint": "passed",
+    "gitDiffCheck": "passed"
+  }
+}

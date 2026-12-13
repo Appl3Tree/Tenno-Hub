@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D218 Viral stack expiry boundary oracle)
+
+- **Expiry boundary:** two guaranteed Viral applications accompany two 10-damage hits against 100 Health. The second hit is tested at 5.999s and exactly 6s after the first.
+- **Exact result:** at 5.999s, the first Viral stack is active and the second hit receives ×2, giving **30 total direct damage**. At 6s, the first stack expires before the hit, so the total is **20 direct damage**. Both cases retain **2 Viral applications**, 70/80 Health, and null TTK. The simulator matches.
+- **Validation:** full `targetDamage.test.ts` suite passes **280/280**; `npx tsc -b`, focused ESLint, fixture parsing, and `git diff --check` pass. Fixture: `scripts/fixtures/tennohubD218ViralStackExpiryBoundaryOracle20261213.json`.
+- **Limits:** one Health-only target and two guaranteed Viral procs; this checks exact status expiry around the boundary, not other status timers or larger histories.
+- **Next:** finish the full encounter suite and continue shared finite-status and optimizer checks; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D217 combined Shield-break and Viral/Slash event oracle)
 
 - **Combined encounter trace:** two Impact attacks hit a 2-Health / 2-Shield target one second apart. Each applies Viral and Slash; Viral is capped at one stack.
