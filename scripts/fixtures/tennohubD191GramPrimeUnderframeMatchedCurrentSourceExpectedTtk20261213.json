@@ -1,0 +1,85 @@
+{
+  "method": {
+    "weapon": "Gram Prime",
+    "attack": "Normal Attack",
+    "faction": "Grineer",
+    "target": {
+      "description": "Grineer custom target: 100,000 Health / 3,000 Armor",
+      "health": 100000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000,
+      "toxinBypassesShields": true
+    },
+    "conditionalState": "initial",
+    "objective": "finite Expected TTK",
+    "stance": "Rending Crane counted for capacity only; Lashing Tempest hit timing is not simulated",
+    "arcane": null,
+    "exilus": null,
+    "catalyst": true,
+    "maximumForma": 3,
+    "nativeUnderframeOutput": {
+      "simulationSeconds": 5,
+      "calculation": "standard Calculate DPS after Auto Build and manual Auto Polarize",
+      "averageDamagePerShotRaw": 15880,
+      "averageDamagePerShotDot": 9120,
+      "averageDps": 49816,
+      "timeToKillSeconds": 2.01
+    },
+    "note": "Both fixed lists are scored by Tenno-Hub's finite Expected TTK evaluator. This does not make Underframe's native simulator or Auto Build objective equivalent."
+  },
+  "underframeAutoBuild": {
+    "name": "Underframe Auto Build capture after Auto Polarize",
+    "mods": [
+      "Volcanic Edge R3",
+      "Galvanized Steel R10",
+      "Primed Smite Grineer R10",
+      "Primed Pressure Point R10",
+      "Berserker Fury R5",
+      "Galvanized Elementalist R10",
+      "Molten Impact R5",
+      "Condition Overload R5"
+    ],
+    "capacity": {
+      "legal": true,
+      "used": 57,
+      "available": 60,
+      "forma": 3,
+      "formaLimit": 3
+    },
+    "commonModel": {
+      "objective": "finite Expected TTK",
+      "expectedTtkSeconds": 11.380607729664,
+      "expectedDamagePerSecond": 8786.876973129132,
+      "attacks": 10
+    }
+  },
+  "tennoHubOptimizer": {
+    "name": "Tenno-Hub Expected TTK optimizer",
+    "mods": [
+      "Primed Fury R10",
+      "Primed Smite Grineer R10",
+      "Virulent Scourge R3",
+      "Vicious Frost R3",
+      "Volcanic Edge R3",
+      "Molten Impact R5",
+      "Condition Overload R5",
+      "Primed Pressure Point R10"
+    ],
+    "capacity": {
+      "legal": true,
+      "used": 57,
+      "available": 60,
+      "forma": 2,
+      "formaLimit": 3
+    },
+    "commonModel": {
+      "objective": "finite Expected TTK",
+      "expectedTtkSeconds": 6.775645267621224,
+      "expectedDamagePerSecond": 14758.741942685509,
+      "attacks": 9
+    },
+    "refinementCandidates": 964,
+    "refined": true
+  }
+}

@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D191 Gram Prime Underframe-list replay)
+
+- **Same-model comparison:** rescored the captured Gram Prime / Normal Attack list and current Tenno-Hub Expected TTK candidate on Grineer / 100,000 Health / 3,000 Armor / Initial. Modeled TTK fell **11.380608s → 6.775645s** (40.46%); expected encounter DPS rose 8,786.88 → 14,758.74. Both builds are capacity-legal; the captured list uses three Forma and the candidate uses two.
+- **Limits:** stance combo timing is not simulated; the shared model evaluates the Normal Attack row and counts the stance only for capacity. Underframe's native 5-second readout and internal Auto Build objective are not equivalent to finite Expected TTK. This remains one bounded melee build-choice signal, not native parity or broad superiority evidence.
+- **Fixture:** `scripts/fixtures/tennohubD191GramPrimeUnderframeMatchedCurrentSourceExpectedTtk20261213.json`.
+- **Next:** continue cross-class shared-math comparisons and exact encounter validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D190 Braton Prime Underframe-list replay)
 
 - **Same-model comparison:** a saved Braton Prime / Normal Attack Underframe list and the current Tenno-Hub Expected TTK candidate were both scored on Grineer / 100,000 Health / 3,000 Armor / Realistic. Modeled TTK fell **2.197561s → 0.998457s** (54.56%); expected encounter DPS rose 45,505 → 100,154.55. Both legal builds use 60/60 capacity and three Forma.

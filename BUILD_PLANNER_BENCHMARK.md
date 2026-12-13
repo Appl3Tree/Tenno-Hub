@@ -10559,3 +10559,23 @@ node --import tsx/esm scripts/compareUnderframeBratonAutoBuild.ts --state=realis
 ```
 
 # D189-SAVED-UNDERFRAME-BUILD-REPLAYS-LEX-CEDO-CURRENT-SOURCE-20261213
+# D191-GRAM-PRIME-SAVED-UNDERFRAME-BUILD-REPLAY-CURRENT-SOURCE-20261213
+
+Rescored a captured Gram Prime / Normal Attack Underframe Auto Build and the current Tenno-Hub Expected TTK candidate on the same Tenno-Hub finite encounter model: Grineer / 100,000 Health / 3,000 Armor / Initial state, eight standard slots, Catalyst, and up to three Forma. Both lists are capacity-legal; the captured list uses three Forma and the optimizer candidate uses two.
+
+| Build | Expected TTK | Expected encounter DPS | Attacks |
+| --- | ---: | ---: | ---: |
+| Captured Underframe Auto Build | 11.380608s | 8,786.88 | 10 |
+| Tenno-Hub Expected TTK candidate | 6.775645s | 14,758.74 | 9 |
+
+This is a **40.46% lower modeled TTK** for one melee build-choice comparison. The replay uses the Normal Attack row; the stance is counted for capacity only, and its combo hit timing is not simulated. Underframe's native 5-second readout and Auto Build objective are not treated as equivalent to this finite Expected TTK score. This does not establish native parity or broad superiority.
+
+Fixture: `scripts/fixtures/tennohubD191GramPrimeUnderframeMatchedCurrentSourceExpectedTtk20261213.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeGramAutoBuild.ts
+```
+
+# D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213
