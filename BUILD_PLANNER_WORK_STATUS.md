@@ -9,6 +9,7 @@ Last updated: 2026-12-13
 - **Cross-class parity:** Braton Prime, Cedo, Broken War, Kuva Nukor, Nataruk, and Gram Prime also matched D168's optimizer builds, TTKs, and DPS exactly. Across all seven profiles, one-run optimizer totals were **863.47s before / 813.84s after (−5.75%)**. Cedo was 2.71% slower; timings are single-run and uncontrolled, so the aggregate is only a local performance signal, not a stable speedup claim or browser Worker measurement.
 - **Validation:** `targetDamage.test.ts` passes **249/249**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and `npm run build` pass (999 modules). The full repository suite was not rerun. Fixture: `scripts/fixtures/tennohubD169EncounterStateFormatCacheCrossClassParity20261213.json`.
 - **Limits:** this preserves existing scores and reduces repeated formatting work; it does not reduce optimizer search breadth or establish optimality/Underframe superiority. Browser Worker latency and objective-matched Underframe comparisons remain open; detailed weapon-specific mechanics remain paused.
+- **Sync:** D169 was pushed to remote `main` in **`89291aa2`** and applied to the port-80 checkout after a clean `git apply --check`. The parity fixture matches the worktree semantically, and existing local edits were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D168 independent mixed-defense Expected TTK pair holdout)
 
