@@ -203,7 +203,7 @@
     "displayName": "35mm Film",
     "edges": []
   },
-  "items:/Lotus/Types/Items/SongItems/NightwaveFablesSongItem": {
+  "items:/Lotus/Types/Items/SongItems/NightwaveFablesSongByteSizeItem": {
     "displayName": "A Byte-Sized Adventure",
     "edges": []
   },
@@ -1850,8 +1850,28 @@
     "displayName": "Amethyst Nexifera Tag",
     "edges": []
   },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirCollapsedUnderground": {
+    "displayName": "Amir's Collapsed Underground Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirOrbitArcade": {
+    "displayName": "Amir's Orbit Arcade Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirLavoPlayplace": {
+    "displayName": "Amir's Playplace Date",
+    "edges": []
+  },
   "items:/Lotus/Types/Items/MiscItems/NoraIntermissionSixteenCreds": {
     "displayName": "Amir's Shockwave Cred",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirSummerTenements": {
+    "displayName": "Amir's Summer Terrace Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirTechTitans": {
+    "displayName": "Amir's Tech Titans Store Date",
     "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/WeaponAmpArcaneUnlocker": {
@@ -1929,6 +1949,10 @@
         "count": 3
       }
     ]
+  },
+  "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceRare": {
+    "displayName": "Anarch Inductor",
+    "edges": []
   },
   "items:/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklyRequiemTotem": {
     "displayName": "Ancient Obelisks",
@@ -2258,6 +2282,30 @@
   },
   "items:/Lotus/Types/Keys/JadeShadows/JadeShadowsQuestStage2GetPlasma": {
     "displayName": "Anything But That",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiFallOldTown": {
+    "displayName": "Aoi's Fall Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiOrbitArcade": {
+    "displayName": "Aoi's Orbit Arcade Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiWinterSolsticeSquare": {
+    "displayName": "Aoi's Solstice Square Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiSummerTerrace": {
+    "displayName": "Aoi's Summer Terrace Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiWinterHollvanianIntersection": {
+    "displayName": "Aoi's Winter Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionE": {
+    "displayName": "Apexis Gouger",
     "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannon": {
@@ -2720,6 +2768,26 @@
   },
   "items:/Lotus/Powersuits/Ranger/PrimeExaltedBow": {
     "displayName": "Artemis Bow Prime",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurOrbitArcade": {
+    "displayName": "Arthur's Orbit Arcade Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurRoundtable": {
+    "displayName": "Arthur's Roundtable Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurHollvanianTenements": {
+    "displayName": "Arthur's Summer Tenements Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurHollvanianTerrace": {
+    "displayName": "Arthur's Summer Terrace Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurHollvanianIntersection": {
+    "displayName": "Arthur's Winter Date",
     "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/PhotoboothTileCorpusShipMedCargoRoom": {
@@ -4745,6 +4813,10 @@
     "displayName": "Blades",
     "edges": []
   },
+  "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionC": {
+    "displayName": "Blattodea Skitter",
+    "edges": []
+  },
   "items:/Lotus/Types/Restoratives/Upgraded/HealthDebuffKey": {
     "displayName": "Bleeding Dragon Key",
     "edges": [
@@ -5618,6 +5690,48 @@
   },
   "items:/Lotus/Types/Recipes/Weapons/WeaponParts/BroncoPrimeReceiver": {
     "displayName": "Bronco Prime Receiver",
+    "edges": []
+  },
+  "items:/Lotus/Powersuits/Brysko/Brysko": {
+    "displayName": "Brysko",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint": {
+    "displayName": "Brysko Blueprint",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+        "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent": {
+    "displayName": "Brysko Chassis",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent": {
+    "displayName": "Brysko Neuroptics",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent": {
+    "displayName": "Brysko Systems",
     "edges": []
   },
   "items:/Lotus/Weapons/Infested/LongGuns/InfArmCannon/InfArmCannon": {
@@ -7038,6 +7152,14 @@
     "displayName": "Chimera Prologue",
     "edges": []
   },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate": {
+    "displayName": "Chimeric Distillate",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips": {
+    "displayName": "Chips",
+    "edges": []
+  },
   "items:/Lotus/Types/Friendly/Pets/CreaturePets/CreaturePetParts/Deimos/InfestedPredatorMutagenB": {
     "displayName": "Chiten Mutagen",
     "edges": [
@@ -7829,6 +7951,14 @@
       }
     ]
   },
+  "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA": {
+    "displayName": "Coleoptera Lashalus",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase": {
+    "displayName": "Coleoptera Lashalus",
+    "edges": []
+  },
   "items:/Lotus/Types/Keys/BardQuest/BardQuestGatherPartsKey": {
     "displayName": "Collect the Mandachord components",
     "edges": []
@@ -8005,12 +8135,20 @@
       }
     ]
   },
+  "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionB": {
+    "displayName": "Coprophage Feaster",
+    "edges": []
+  },
   "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreBItem": {
     "displayName": "Coprun",
     "edges": []
   },
   "items:/Lotus/Types/Items/SongItems/OnlyneCoreContainmentSongItem": {
     "displayName": "Core Containment",
+    "edges": []
+  },
+  "items:/Lotus/Powersuits/Brysko/BryskoRevolver": {
+    "displayName": "Corecracker",
     "edges": []
   },
   "items:/Lotus/Weapons/Tenno/LongGuns/TnHeavyShotgun/TnHeavyShotgunGun": {
@@ -9011,6 +9149,44 @@
         "count": 6
       }
     ]
+  },
+  "items:/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon": {
+    "displayName": "Dabormu",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade": {
+    "displayName": "Dabormu Blade",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBladeBlueprint": {
+    "displayName": "Dabormu Blade Blueprint",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint": {
+    "displayName": "Dabormu Blueprint",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade",
+        "count": 2
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle",
+        "count": 2
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle": {
+    "displayName": "Dabormu Handle",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandleBlueprint": {
+    "displayName": "Dabormu Handle Blueprint",
+    "edges": []
   },
   "items:/Lotus/Powersuits/Dagath/Dagath": {
     "displayName": "Dagath",
@@ -10283,6 +10459,10 @@
         "count": 30
       }
     ]
+  },
+  "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon": {
+    "displayName": "Distilled Lashali",
+    "edges": []
   },
   "items:/Lotus/Types/Ship/BasicUcResourceDrone": {
     "displayName": "Distilling Extractor",
@@ -11939,6 +12119,30 @@
       }
     ]
   },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubJunkyard": {
+    "displayName": "Elder Rustgarden Scene",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorFallOldTown": {
+    "displayName": "Eleanor's Fall Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorLavoPlayplace": {
+    "displayName": "Eleanor's Playplace Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorRoundtable": {
+    "displayName": "Eleanor's Roundtable Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorSummerTerrace": {
+    "displayName": "Eleanor's Summer Terrace Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorPLZG": {
+    "displayName": "Eleanor's Zoological Gardens Date",
+    "edges": []
+  },
   "items:/Lotus/Types/Items/MiscItems/ValenceAdapter": {
     "displayName": "Elemental Vice",
     "edges": []
@@ -12666,7 +12870,7 @@
     "edges": []
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/ErisNavigationFeatureItem": {
-    "displayName": "Eris Nav Segment",
+    "displayName": "Eris Mortem Nav Segment",
     "edges": []
   },
   "items:/Lotus/Types/Restoratives/Consumable/ValentinesArrowBundle": {
@@ -14277,6 +14481,38 @@
         "count": 1
       }
     ]
+  },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagAce": {
+    "displayName": "Fornax Alliance Ace Card",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagJack": {
+    "displayName": "Fornax Alliance Jack Card",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagJoker": {
+    "displayName": "Fornax Alliance Joker Card",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagKing": {
+    "displayName": "Fornax Alliance King Card",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagQueen": {
+    "displayName": "Fornax Alliance Queen Card",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultFiltration": {
+    "displayName": "Fornax Filtration Vault Scene",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultIncubation": {
+    "displayName": "Fornax Incubation Vault Scene",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultNostalgia": {
+    "displayName": "Fornax Trophy Vault Scene",
+    "edges": []
   },
   "items:/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceQuestFortTennadis": {
     "displayName": "Fort Tennadis Scene",
@@ -19087,6 +19323,10 @@
     "displayName": "His Light",
     "edges": []
   },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore": {
+    "displayName": "Hive-Drowned Core",
+    "edges": []
+  },
   "items:/Lotus/Types/Restoratives/Upgraded/SpeedDebuffKey": {
     "displayName": "Hobbled Dragon Key",
     "edges": [
@@ -19335,6 +19575,10 @@
   },
   "items:/Lotus/Types/Game/KubrowPet/FurtiveKubrowPetPowerSuit": {
     "displayName": "Huras Kubrow",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid": {
+    "displayName": "Hydraulystic Fluid",
     "edges": []
   },
   "items:/Lotus/Powersuits/Pirate/Pirate": {
@@ -21200,6 +21444,10 @@
       }
     ]
   },
+  "items:/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaHub": {
+    "displayName": "Keepers of The Old Ways Scene",
+    "edges": []
+  },
   "items:/Lotus/Types/Keys/KelaKeys/GalleonArena": {
     "displayName": "KelaTestKey - Galleon",
     "edges": []
@@ -22671,6 +22919,60 @@
       }
     ]
   },
+  "items:/Lotus/Powersuits/PaxDuviricus/KullervoPrime": {
+    "displayName": "Kullervo Prime",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeBlueprint": {
+    "displayName": "Kullervo Prime Blueprint",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "count": 5
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent": {
+    "displayName": "Kullervo Prime Chassis",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisBlueprint": {
+    "displayName": "Kullervo Prime Chassis Blueprint",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent": {
+    "displayName": "Kullervo Prime Neuroptics",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetBlueprint": {
+    "displayName": "Kullervo Prime Neuroptics Blueprint",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent": {
+    "displayName": "Kullervo Prime Systems",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsBlueprint": {
+    "displayName": "Kullervo Prime Systems Blueprint",
+    "edges": []
+  },
   "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsComponent": {
     "displayName": "Kullervo Systems",
     "edges": [
@@ -23082,6 +23384,10 @@
       }
     ]
   },
+  "items:/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit": {
+    "displayName": "Laika",
+    "edges": []
+  },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgun": {
     "displayName": "Laith",
     "edges": [
@@ -23420,6 +23726,14 @@
   },
   "items:/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemA": {
     "displayName": "Last Chance Offerings",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubCasino": {
+    "displayName": "Lastbloom Lounge Scene",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet": {
+    "displayName": "Lastbloom Signet",
     "edges": []
   },
   "items:/Lotus/Weapons/Tenno/Pistol/Pistol": {
@@ -24429,6 +24743,10 @@
     "displayName": "Left Gauntlet",
     "edges": []
   },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet": {
+    "displayName": "Left Gauntlet",
+    "edges": []
+  },
   "items:/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartB": {
     "displayName": "Lega Prism",
     "edges": [
@@ -24582,6 +24900,26 @@
         "count": 2300
       }
     ]
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieCollapsedUnderground": {
+    "displayName": "Lettie's Collapsed Underground Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieSolsticeSquare": {
+    "displayName": "Lettie's Solstice Square Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieSubwayJunction": {
+    "displayName": "Lettie's Subway Junction Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieTenementsinSummer": {
+    "displayName": "Lettie's Summer Tenements Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieHollvaniaZoo": {
+    "displayName": "Lettie's Zoological Gardens Date",
+    "edges": []
   },
   "items:/Lotus/Weapons/Tenno/Pistol/HeavyPistol": {
     "displayName": "Lex",
@@ -24976,6 +25314,10 @@
   },
   "items:/Lotus/Types/Keys/GlassQuest/GlassQuestPlainsKey": {
     "displayName": "Locate the Shatter-Lock pieces",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkJunkyard": {
+    "displayName": "Locorda Scene",
     "edges": []
   },
   "items:/Lotus/Upgrades/Mods/FusionBundles/LoginRewardFusionBundle": {
@@ -25972,6 +26314,10 @@
     "displayName": "Mandonel Stock",
     "edges": []
   },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubDocks": {
+    "displayName": "Manifold 90-Bf Scene",
+    "edges": []
+  },
   "items:/Lotus/Types/Items/Ships/InsectShip": {
     "displayName": "Mantis",
     "edges": [
@@ -26001,6 +26347,10 @@
         "count": 1
       }
     ]
+  },
+  "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionD": {
+    "displayName": "Mantodea Imperatrix",
+    "edges": []
   },
   "items:/Lotus/Types/Gameplay/Tau/Resources/CoHResourceRareItem": {
     "displayName": "Maphica",
@@ -27314,6 +27664,10 @@
     "displayName": "Mpvdualpackfusionbundle",
     "edges": []
   },
+  "items:/Lotus/Upgrades/Mods/FusionBundles/MPVLegendsSplitPackFusionBundle": {
+    "displayName": "Mpvlegendssplitpackfusionbundle",
+    "edges": []
+  },
   "items:/Lotus/Upgrades/Mods/FusionBundles/MPVSinglePackFusionBundle": {
     "displayName": "Mpvsinglepackfusionbundle",
     "edges": []
@@ -28212,6 +28566,10 @@
   },
   "items:/Lotus/Powersuits/Frumentarius/ExaltedSniper": {
     "displayName": "Neutralizer",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkCasino": {
+    "displayName": "New Caradosi Scene",
     "edges": []
   },
   "items:/Lotus/Types/Keys/NewPlayerExperienceTest": {
@@ -29732,6 +30090,10 @@
       }
     ]
   },
+  "items:/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothPeritaHMFlora": {
+    "displayName": "Oasis of Hope Scene",
+    "edges": []
+  },
   "items:/Lotus/Powersuits/Paladin/Paladin": {
     "displayName": "Oberon",
     "edges": [
@@ -30549,6 +30911,10 @@
   },
   "items:/Lotus/Types/Gameplay/1999Wf/Gifts/CompactDisc": {
     "displayName": "on-Lyne: The Boys R Back",
+    "edges": []
+  },
+  "items:/Lotus/Types/TauFornax/Quest/OneMillionChipsItem": {
+    "displayName": "One Million Chips Stake",
     "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/PhotoboothTileOnkosCave": {
@@ -32672,6 +33038,10 @@
     "displayName": "Plantitem",
     "edges": []
   },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkDocks": {
+    "displayName": "Plantux Scene",
+    "edges": []
+  },
   "items:/Lotus/Weapons/Tenno/Melee/Swords/PlasmaSword/PlasmaLongSword": {
     "displayName": "Plasma Sword",
     "edges": [
@@ -34174,6 +34544,26 @@
       }
     ]
   },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyCentralMallSubway": {
+    "displayName": "Quincy's Central Subway Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyHistoricFallQuarter": {
+    "displayName": "Quincy's Fall Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyRoundtable": {
+    "displayName": "Quincy's Roundtable Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyHistoricSpringQuarter": {
+    "displayName": "Quincy's Spring Date",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincySummerTerrace": {
+    "displayName": "Quincy's Summer Terrace Date",
+    "edges": []
+  },
   "items:/Lotus/Types/Items/SyndicateDogTags/PerrinDogTag": {
     "displayName": "Quittance",
     "edges": []
@@ -34358,6 +34748,36 @@
   },
   "items:/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierDSmall": {
     "displayName": "Railjackendotierdsmall",
+    "edges": []
+  },
+  "items:/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer": {
+    "displayName": "Rain & Shine",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/SentEntBryskoFistBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/SentEntBryskoFistBlueprint": {
+    "displayName": "Rain & Shine Blueprint",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntletBlueprint": {
+    "displayName": "Rain & Shine Left Gauntlet Blueprint",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntletBlueprint": {
+    "displayName": "Rain & Shine Right Gauntlet Blueprint",
     "edges": []
   },
   "items:/Lotus/Types/Game/KubrowPet/GuardKubrowPetPowerSuit": {
@@ -34583,6 +35003,48 @@
         "count": 10
       }
     ]
+  },
+  "items:/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta": {
+    "displayName": "Rauta Prime",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/RautaPrimeBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeBarrel": {
+    "displayName": "Rauta Prime Barrel",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/RautaPrimeBlueprint": {
+    "displayName": "Rauta Prime Blueprint",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeBarrel",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeReceiver",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeStock",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeReceiver": {
+    "displayName": "Rauta Prime Receiver",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeStock": {
+    "displayName": "Rauta Prime Stock",
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/WeaponParts/PaxDuviricusShotgunReceiver": {
     "displayName": "Rauta Receiver",
@@ -35380,6 +35842,10 @@
     "displayName": "Right Gauntlet",
     "edges": []
   },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet": {
+    "displayName": "Right Gauntlet",
+    "edges": []
+  },
   "items:/Lotus/Weapons/Tenno/Pistols/1999EntHybridPistolWeapon/1999EntHybridPistolWeapon": {
     "displayName": "Riot-848",
     "edges": [
@@ -35896,6 +36362,10 @@
   },
   "items:/Lotus/Types/Items/PhotoBooth/Entrati/PhotoboothTileHubLabMITW": {
     "displayName": "Sanctum Anatomica Scene",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileQuestAlbrechtsHideaway": {
+    "displayName": "Sanctum Novum Scene",
     "edges": []
   },
   "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileEntrati": {
@@ -36660,6 +37130,10 @@
   },
   "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileSentientConTransitionPlusOne": {
     "displayName": "Sentient Fountain Scene",
+    "edges": []
+  },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer": {
+    "displayName": "Sentient Vitalizer",
     "edges": []
   },
   "items:/Lotus/Types/Items/Solaris/AnimalTagStoverCommon": {
@@ -40736,6 +41210,10 @@
     "displayName": "Tauforged Violet Archon Shard",
     "edges": []
   },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagBase": {
+    "displayName": "Taufornaxdogtagbase",
+    "edges": []
+  },
   "items:/Lotus/Types/Sentinels/SentinelPowersuits/TnSentinelCrossPowerSuit": {
     "displayName": "Taxon",
     "edges": [
@@ -41923,6 +42401,10 @@
         "count": 15
       }
     ]
+  },
+  "items:/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaBoss": {
+    "displayName": "Thumper Graveyard Scene",
+    "edges": []
   },
   "items:/Lotus/Types/Items/MushroomJournal/ElectricMushroomJournalItem": {
     "displayName": "Thunder-Button",
@@ -43891,6 +44373,10 @@
     "displayName": "UndermineTacAlertBonus",
     "edges": []
   },
+  "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika": {
+    "displayName": "Universal Amniotika",
+    "edges": []
+  },
   "items:/Lotus/Types/Items/Emotes/GeminiEmote": {
     "displayName": "Universal Gemini Emote",
     "edges": []
@@ -45750,6 +46236,10 @@
     "displayName": "Vesper 77 Receiver",
     "edges": []
   },
+  "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionF": {
+    "displayName": "Vespidae Lashalus",
+    "edges": []
+  },
   "items:/Lotus/Types/Gameplay/EntratiLab/Resources/VesselCapillaries": {
     "displayName": "Vessel Capillaries",
     "edges": []
@@ -46553,6 +47043,40 @@
       }
     ]
   },
+  "items:/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica": {
+    "displayName": "Vitrica Prime",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/VitricaPrimeBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade": {
+    "displayName": "Vitrica Prime Blade",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/VitricaPrimeBlueprint": {
+    "displayName": "Vitrica Prime Blueprint",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+        "count": 15
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle": {
+    "displayName": "Vitrica Prime Handle",
+    "edges": []
+  },
   "items:/Lotus/Types/Items/MiscItems/Elitium": {
     "displayName": "Vitus Essence",
     "edges": []
@@ -47039,6 +47563,56 @@
     "displayName": "Vomval Trumpet",
     "edges": []
   },
+  "items:/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer": {
+    "displayName": "Vondar",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/SentBryskoShotgunBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel": {
+    "displayName": "Vondar Barrel",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint": {
+    "displayName": "Vondar Barrel Blueprint",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/SentBryskoShotgunBlueprint": {
+    "displayName": "Vondar Blueprint",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver": {
+    "displayName": "Vondar Receiver",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint": {
+    "displayName": "Vondar Receiver Blueprint",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock": {
+    "displayName": "Vondar Stock",
+    "edges": []
+  },
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint": {
+    "displayName": "Vondar Stock Blueprint",
+    "edges": []
+  },
   "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthEnergyShareBlueprint": {
     "displayName": "Voracious Metastasis Blueprint",
     "edges": []
@@ -47421,6 +47995,10 @@
     "displayName": "Warning Shot",
     "edges": []
   },
+  "items:/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaCannon": {
+    "displayName": "Wartorn Perita Scene",
+    "edges": []
+  },
   "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishDPartItem": {
     "displayName": "Waxen Sebum Deposit",
     "edges": []
@@ -47479,6 +48057,10 @@
   },
   "items:/Lotus/Types/Keys/WeeklyMissions/TreasureHuntMissionOrokinG": {
     "displayName": "Weekly Ayatan Treasure Hunt",
+    "edges": []
+  },
+  "items:/Lotus/Types/Items/SongItems/NightwaveFablesSongItem": {
+    "displayName": "What Fables Are Made of",
     "edges": []
   },
   "items:/Lotus/Types/Items/SongItems/WhatIsMyFateSongItem": {
