@@ -5892,6 +5892,36 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBeCloseTo(0.5, 12);
     });
 
+    it("retains Viral and Slash histories across attacks and same-time ticks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 3,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 2,
+            statusProcWeightsByType: { viral: 1, slash: 1 },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 6 },
+            dotDamagePerApplicationByType: { slash: 6 },
+        });
+
+        // Four equally likely ordered status histories span the two attacks.
+        // VV/VS die to the Viral-amplified second direct hit. SV/SS survive
+        // that hit with 1 Health, then the first Slash tick kills at t=1; the
+        // new Viral proc doubles the SV tick, which is capped to 1 Health.
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.health).toBe(2.5);
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.5, 12);
+        expect(result.timeToKillSeconds).toBe(1);
+        expect(result.remainingPools.health).toBe(0);
+    });
+
     it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
         const projectileCount = 3;
         const result = simulateExpectedWeaponEncounter({

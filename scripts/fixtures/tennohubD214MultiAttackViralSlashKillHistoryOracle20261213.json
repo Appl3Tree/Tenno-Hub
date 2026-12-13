@@ -1,0 +1,63 @@
+{
+  "id": "D214-MULTI-ATTACK-VIRAL-SLASH-KILL-HISTORY-ORACLE-20261213",
+  "scope": "Two-attack Viral/Slash proc histories with direct-hit and same-time DoT amplification",
+  "target": {
+    "health": 3,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0,
+    "faction": ""
+  },
+  "attacks": {
+    "count": 2,
+    "projectilesPerAttack": 1,
+    "damageByType": {
+      "impact": 1
+    },
+    "intervalSeconds": 1,
+    "statusRollsPerAttack": 1,
+    "statusTypeWeights": {
+      "viral": 1,
+      "slash": 1
+    },
+    "slashDamagePerApplication": 6,
+    "slashTickCount": 6,
+    "firstSlashTickSeconds": 1
+  },
+  "oracle": {
+    "orderedStatusHistories": ["VV", "VS", "SV", "SS"],
+    "historyProbabilityEach": 0.25,
+    "vvBranch": {
+      "firstDirectDamage": 1,
+      "secondDirectDamageWithViral": 2,
+      "killTimeSeconds": 1
+    },
+    "vsBranch": {
+      "firstDirectDamage": 1,
+      "secondDirectDamageWithViral": 2,
+      "slashProcAppliedBeforeDeath": false,
+      "killTimeSeconds": 1
+    },
+    "svBranch": {
+      "directDamage": 2,
+      "slashTickAfterViralProc": 2,
+      "slashHealthDamageAfterCap": 1,
+      "killTimeSeconds": 1
+    },
+    "ssBranch": {
+      "directDamage": 2,
+      "slashHealthDamageAtFirstTick": 1,
+      "killTimeSeconds": 1
+    },
+    "expectedDirectHealthDamage": 2.5,
+    "expectedSlashHealthDamage": 0.5,
+    "expectedTtkSeconds": 1,
+    "expectedRemainingHealth": 0
+  },
+  "method": "Each attack applies exactly one status, Viral or Slash with equal probability. If the first status is Viral (VV/VS), its 2× Health bonus applies to the t=1 direct hit, which kills before any new status or old Slash tick. If the first status is Slash (SV/SS), the second direct hit lands without Viral, leaving 1 Health; the second status is applied before the coincident first Slash tick. In SV, Viral doubles the tick to 2, capped to 1 remaining Health; in SS, the unamplified tick deals 1. Every history kills at t=1. Independent averaging gives 2.5 direct damage and 0.5 Slash damage.",
+  "limitations": [
+    "one target, two attacks, one projectile and one status roll per attack",
+    "no Shields, Overguard, armor, critical variance, reload, or Shield Gate",
+    "bounded two-event joint-status and kill-time oracle, not general multi-status exactness"
+  ]
+}

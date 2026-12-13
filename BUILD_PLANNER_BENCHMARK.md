@@ -10698,6 +10698,20 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D214-MULTI-ATTACK-VIRAL-SLASH-KILL-HISTORY-ORACLE-20261213
+
+Added a two-attack stochastic Viral/Slash oracle against 3 Health. Each attack applies one equally weighted status; attack two lands at the first Slash tick time. Enumerating VV / VS / SV / SS at 25% each: VV and VS die to the second direct hit, amplified by the first Viral proc; SV and SS take that hit, then die to the first Slash tick at t=1. In SV, the same-time second Viral proc doubles the tick before it is capped to the remaining Health.
+
+Independent averaging gives **2.5 direct Health damage**, **0.5 Slash Health damage**, and **1s TTK**. The simulator matches all three.
+
+`targetDamage.test.ts` passes **277/277**. Fixture: `scripts/fixtures/tennohubD214MultiAttackViralSlashKillHistoryOracle20261213.json`. Reproduce with:
+
+```powershell
+npx vitest run --maxWorkers=1 src/domain/logic/__tests__/targetDamage.test.ts
+```
+
+This is a bounded two-event single-target oracle with one projectile per attack and no defense pools or critical variance. It does not establish exactness for every multi-status encounter. No production scoring code changed.
+
 # D213-CORRELATED-VIRAL-SLASH-FIRST-TICK-ORACLE-20261213
 
 Added a stochastic two-projectile status oracle against a 4-Health target. Each projectile applies one equally weighted Viral or Slash proc. Enumerating the ordered histories VV / VS / SV / SS at 25% each gives **1.5 expected Slash damage**, **1 expected application of each status**, and **0.5 expected Health remaining**. VS/SV each receive Viral's 2× Health modifier on one Slash tick; SS delivers two unamplified ticks; VV survives, so finite TTK is null. The simulator matches.

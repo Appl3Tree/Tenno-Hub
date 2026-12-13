@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D214 Viral/Slash histories across attacks)
+
+- **Two-event stochastic oracle:** one Viral-or-Slash proc is applied on each of two attacks against a 3-Health target; attack two coincides with the first possible Slash tick.
+- **Exact result:** the four ordered histories all kill at **t=1**. A first Viral proc doubles attack two; a first Slash proc leaves 1 Health after attack two, then the second proc outcome applies Viral or Slash before the tick. Independent enumeration gives **2.5 direct Health damage**, **0.5 Slash Health damage**, and **1s TTK**. The simulator matches.
+- **Validation:** `targetDamage.test.ts` passes **277/277**. Fixture: `scripts/fixtures/tennohubD214MultiAttackViralSlashKillHistoryOracle20261213.json`.
+- **Limits:** one target, two single-projectile attacks, two status types, and no defense pools or critical variance. This checks bounded multi-event status/kill histories, not all multi-status encounters.
+- **Next:** continue cross-class optimizer quality and shared encounter math; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D213 correlated Viral/Slash proc histories)
 
 - **Joint-status oracle:** two projectiles each apply one equally weighted Viral or Slash status to a 4-Health target; the direct Impact damage totals 2.
