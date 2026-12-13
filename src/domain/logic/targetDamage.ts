@@ -3629,7 +3629,6 @@ export function simulateExpectedWeaponEncounter(
                 encounterPoolStates.length === 0 ||
                 projectileCount <= 1 + 1e-9 ||
                 maximumProjectiles <= 1 ||
-                maximumProjectiles > 6 ||
                 projectileCountOutcomes === null ||
                 projectileCountOutcomes.length === 0 ||
                 Math.abs(expectedDamageMultiplier - projectileCount) > 1e-9 ||
@@ -3679,6 +3678,8 @@ export function simulateExpectedWeaponEncounter(
                     : String(branch.enemyShieldGateUntil)}|${branch.defeated ? 1 : 0}`;
             const addBranch = (branches: Map<string, DirectProjectileBranch>, branch: DirectProjectileBranch) => {
                 if (branch.probability <= 1e-15) return;
+                // Let the transition budget bound work so high-multishot
+                // direct-only volleys can stay exact when histories merge.
                 totalTransitions++;
                 if (totalTransitions > maxPoolTransitionsPerEvent) {
                     overflowed = true;

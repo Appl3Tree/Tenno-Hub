@@ -1,0 +1,36 @@
+{
+  "change": "Direct-only multishot pool sequencing now relies on the bounded transition count instead of a fixed six-projectile cutoff.",
+  "scenario": {
+    "damageByType": {
+      "impact": 40
+    },
+    "health": 1000,
+    "shields": 120,
+    "overguard": 120,
+    "armor": 0,
+    "expectedProjectiles": 8,
+    "expectedDamageMultiplier": 8,
+    "critChance": 0.5,
+    "critMultiplier": 2,
+    "enemyShieldGateHitMode": "body"
+  },
+  "independentEnumeration": {
+    "criticalHistories": 256,
+    "maximumCumulativeTransitions": 510,
+    "transitionBudget": 1024,
+    "directDamageByPool": {
+      "overguard": 120,
+      "shields": 120,
+      "health": 10.5
+    },
+    "remainingPools": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 989.5
+    }
+  },
+  "limits": [
+    "The exact branch is still bounded by the existing per-event transition budget.",
+    "Inputs exceeding that budget continue through the established fallback."
+  ]
+}

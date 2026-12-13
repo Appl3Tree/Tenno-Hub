@@ -4750,6 +4750,33 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool).toEqual({ overguard: 100, shields: 100, health: 80 });
     });
 
+    it("keeps high-pellet direct-only volleys sequential within the transition budget", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 40 },
+            health: 1_000,
+            shields: 120,
+            overguard: 120,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: 8,
+            expectedDamageMultiplier: 8,
+            critChance: 0.5,
+            critMultiplier: 2,
+            enemyShieldGateHitMode: "body",
+        });
+
+        // Eight binary critical outcomes remain below the 1,024-transition
+        // bound. Each projectile hits the current pool; bullets after the
+        // Shield break use the 5% gate. Exact enumeration gives 10.5 Health.
+        expect(result.directDamageByPool.overguard).toBeCloseTo(120, 10);
+        expect(result.directDamageByPool.shields).toBeCloseTo(120, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(10.5, 10);
+        expect(result.remainingPools).toEqual({ overguard: 0, shields: 0, health: 989.5 });
+    });
+
     it("branches critical outcomes per direct projectile before crossing defense pools", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 60 },

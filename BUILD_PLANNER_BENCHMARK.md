@@ -1,3 +1,21 @@
+# D179-HIGH-PELLET-DIRECT-ONLY-POOL-HISTORIES-20261213
+
+The direct-only sequential pool path previously declined exact handling whenever the largest supported projectile-count outcome exceeded six. That fixed cutoff excluded high-multishot volleys even when their branch histories fit the existing **1,024-transition** event budget. The path now tries those inputs and lets the transition budget decide; an overflow still returns to the established bounded fallback.
+
+The regression models eight Impact projectiles, each with 40 base damage, 50% Critical Chance, and 2× Critical Damage, against 120 Overguard / 120 Shields / 1,000 Health. Each projectile independently crits or does not crit, creating 256 full critical histories. A separate enumeration of those histories yields:
+
+| Pool | Expected direct damage | Expected remaining |
+| --- | ---: | ---: |
+| Overguard | 120 | 0 |
+| Shields | 120 | 0 |
+| Health | 10.5 | 989.5 |
+
+At most 510 binary branch transitions are generated across eight pellets, below the 1,024 event budget. The later pellets apply the 0.05 enemy Shield Gate multiplier after Shields break. `targetDamage.test.ts` passes **253/253**; test-project TypeScript, focused ESLint, diff check, and the 999-module production build pass.
+
+This widens the direct-only branch; the status-interacting branch keeps its independent six-projectile and status-history limits. Larger direct-only histories still use the existing fallback when they exceed the transition budget. This is a shared encounter-model correction, not an optimizer-quality holdout or evidence of native same-frame ordering for every projectile profile.
+
+Fixture: `scripts/fixtures/tennohubD179EightPelletCriticalPoolTransitionOracle20261213.json`.
+
 # D178-DIRECT-ONLY-EXACT-ONE-MOD-NEIGHBORHOODS-20261213
 
 The D177 mixed-pool setup was checked against every legal one-mod neighbor in the eligible full-catalog pool. This includes legal one-mod additions, removals, and replacements, with up to three Forma. All four current optimizer baselines remained unchanged, and no improving exact neighbor was found among **1,101 legal moves**.

@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D179 high-pellet direct-only pool histories)
+
+- **Shared model correction:** direct-only sequential pool handling no longer rejects a volley solely because it has more than six projectiles. The existing per-event transition budget remains the bound; if the exact branch exceeds it, the established fallback is used.
+- **Exact oracle:** an eight-projectile attack with independent 50% / 2× critical outcomes has 256 possible critical histories and at most 510 cumulative binary branch transitions, below the 1,024 limit. Independent enumeration and the regression agree on 120 Overguard / 120 Shields / 10.5 gated Health damage, leaving 989.5 Health.
+- **Validation:** `targetDamage.test.ts` passes **253/253**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the 999-module production build pass.
+- **Scope:** this widens only the direct-only path. Status-interacting volleys retain their separate existing limits; larger direct-only histories still fall back when the transition budget is exceeded. No weapon-specific mechanics were added.
+- **Fixture:** `scripts/fixtures/tennohubD179EightPelletCriticalPoolTransitionOracle20261213.json`.
+- **Local sync:** the scoped source, test, fixture, and docs are applied to the port-80 `npm run dev` checkout; its focused test passes **253/253**. The page loads in IAB. No other browser was used.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D178 direct-only exact one-mod neighborhoods)
 
 - **Exact cross-class audit:** on the D177 direct-only Corpus setup, every legal one-mod add/remove/replace neighbor was exact-scored for Braton Prime, Cedo, Acceltra Prime, and Gram Prime. No improving move appeared among **1,101 legal neighbors** (218 / 292 / 301 / 290 respectively); each full-catalog optimizer baseline matched its prior build and score.
