@@ -10636,4 +10636,19 @@ Fixture: `scripts/fixtures/tennohubD196ViralCorrosiveTransitionOracle20261213.js
 
 This covers one bounded attack only. A separate two-pellet regression confirms that more than one status roll per projectile stays on the established fallback because the presence mask cannot preserve the exact Viral proc count. Multiple defense pools, DoT tick timing, and kill histories remain outside the exact branch.
 
+# D197-REPRESENTATIVE-CROSS-CLASS-EXPECTED-TTK-AUDIT-20261213
+
+Checked three representative weapon profiles with the current shared Expected TTK optimizer, then exhaustively scored each build's legal one-mod neighborhood under Grineer / 100,000 Health / 3,000 Armor / Realistic, with no Shields or Overguard, eight slots, and up to three Forma.
+
+| Profile | Optimizer TTK | Best one-mod TTK | Legal neighbors | Improving neighbors | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 0.998457s | 0.998457s | 224 | 0 | 30.9s |
+| Cedo / Normal Attack | 2.890712s | 2.890712s | 403 | 0 | 19.9s |
+| Broken War / Normal Attack | 8.802387s | 8.802387s | 322 | 0 | 40.8s |
+| **Total** | — | — | **949** | **0** | — |
+
+A 12-profile version at 2,000,000 Health was stopped after more than seven minutes without returning its first profile. This reduced audit is bounded local-search evidence only: it is neither global-optimality evidence nor a native Underframe comparison, and all candidate scores use the Tenno-Hub model.
+
+Fixture: `scripts/fixtures/tennohubD197RepresentativeCrossClassExpectedTtkAudit20261213.json`.
+
 # D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213

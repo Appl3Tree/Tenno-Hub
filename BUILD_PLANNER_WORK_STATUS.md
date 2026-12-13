@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D197 representative cross-class Expected TTK audit)
+
+- **Optimizer audit:** Braton Prime, Cedo, and Broken War Normal Attack profiles were optimized and checked across **949 legal one-mod neighbors** on Grineer / 100,000 Health / 3,000 Armor / Realistic, with eight slots and up to three Forma. No profile had a lower-TTK legal one-mod neighbor.
+- **Scores:** Braton Prime **0.998457s** (224 neighbors), Cedo **2.890712s** (403), and Broken War **8.802387s** (322). This is a local one-mod stability check, not proof of global optimality.
+- **Runtime boundary:** a broader 12-profile version at 2,000,000 Health produced no first profile result after more than seven minutes and was stopped. The three-profile 100,000-Health run completed; optimizer timings were 30.9s, 19.9s, and 40.8s respectively.
+- **Fixture:** `scripts/fixtures/tennohubD197RepresentativeCrossClassExpectedTtkAudit20261213.json`.
+- **Limits:** all scores use Tenno-Hub's shared model. This does not compare native Underframe objectives or validate the model against live-game output. Joint status, pool, DoT, and kill histories remain incomplete.
+- **Next:** continue optimizing the shared history model and broaden tractable cross-class search checks; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D196 bounded Viral × Corrosive volley histories)
 
 - **Shared-model correction:** the extended bounded Corrosive volley branch now includes Viral when the existing exact Viral history is enabled and each projectile has at most one status roll. Viral procs are counted per projectile so later hits in the same volley use the exact active stack count; other status mixes and larger trees retain the fallback.

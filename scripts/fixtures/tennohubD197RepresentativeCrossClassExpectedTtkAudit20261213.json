@@ -1,0 +1,260 @@
+{
+  "id": "D197-REPRESENTATIVE-CROSS-CLASS-EXPECTED-TTK-20261213",
+  "assumptions": {
+    "faction": "Grineer",
+    "health": 100000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000,
+    "state": "realistic",
+    "slots": 8,
+    "formaLimit": 3,
+    "objective": "Expected TTK"
+  },
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "optimizerTtkSeconds": 0.9984569301987838,
+      "bestNeighborTtkSeconds": 0.9984569301987838,
+      "legalOneModNeighbors": 224,
+      "improvingNeighbor": false,
+      "optimizerElapsedMs": 30865.9,
+      "formaUsed": 3,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        }
+      ],
+      "bestOneModNeighbor": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "optimizerTtkSeconds": 2.8907124207385304,
+      "bestNeighborTtkSeconds": 2.8907124207385304,
+      "legalOneModNeighbors": 403,
+      "improvingNeighbor": false,
+      "optimizerElapsedMs": 19888,
+      "formaUsed": 1,
+      "optimizerBuild": [
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Frigid Blast",
+          "rank": 3
+        },
+        {
+          "name": "Scattering Inferno",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Caustic Ruinate",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "bestOneModNeighbor": [
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Frail Momentum",
+          "rank": 5
+        },
+        {
+          "name": "Frigid Blast",
+          "rank": 3
+        },
+        {
+          "name": "Scattering Inferno",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Caustic Ruinate",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "optimizerTtkSeconds": 8.80238712975427,
+      "bestNeighborTtkSeconds": 8.80238712975427,
+      "legalOneModNeighbors": 322,
+      "improvingNeighbor": false,
+      "optimizerElapsedMs": 40839.5,
+      "formaUsed": 3,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "bestOneModNeighbor": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Mandible",
+          "rank": 5
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "legalOneModNeighbors": 949,
+    "improvingProfiles": 0
+  },
+  "limitations": [
+    "bounded to one-mod neighborhoods for three representative profiles",
+    "scores are inside Tenno-Hub shared model",
+    "not a native Underframe comparison or global-optimality claim",
+    "full 12-profile 2M-Health audit was stopped after more than seven minutes without its first result"
+  ]
+}
