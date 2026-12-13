@@ -1,0 +1,64 @@
+{
+  "id": "D213-CORRELATED-VIRAL-SLASH-FIRST-TICK-ORACLE-20261213",
+  "scope": "Joint per-projectile Viral/Slash histories through a capped first DoT tick",
+  "target": {
+    "health": 4,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0,
+    "faction": ""
+  },
+  "attack": {
+    "count": 1,
+    "projectiles": 2,
+    "damagePerProjectileByType": {
+      "impact": 1
+    },
+    "criticalChance": 0,
+    "criticalMultiplier": 1,
+    "statusRollsPerProjectile": 1,
+    "statusTypeWeights": {
+      "viral": 1,
+      "slash": 1
+    },
+    "slashDamagePerApplication": 6,
+    "slashTickCount": 6,
+    "firstSlashTickSeconds": 1
+  },
+  "oracle": {
+    "enumeratedProjectileHistories": ["VV", "VS", "SV", "SS"],
+    "historyProbabilityEach": 0.25,
+    "vvBranch": {
+      "viralApplications": 2,
+      "slashApplications": 0,
+      "remainingHealth": 2
+    },
+    "vsAndSvBranches": {
+      "combinedProbability": 0.5,
+      "viralApplications": 1,
+      "slashApplications": 1,
+      "viralHealthMultiplier": 2,
+      "slashDamageAtFirstTick": 2,
+      "remainingHealth": 0
+    },
+    "ssBranch": {
+      "probability": 0.25,
+      "viralApplications": 0,
+      "slashApplications": 2,
+      "slashDamageAtFirstTick": 2,
+      "remainingHealth": 0
+    },
+    "expectedDirectHealthDamage": 2,
+    "expectedSlashHealthDamage": 1.5,
+    "expectedViralApplications": 1,
+    "expectedSlashApplications": 1,
+    "expectedRemainingHealth": 0.5,
+    "timeToKillSeconds": null
+  },
+  "method": "Two projectiles each apply exactly one weighted status; equal Viral/Slash weights yield the four ordered histories VV, VS, SV, and SS at probability 1/4 each. The VV history takes no Slash damage and retains 2 Health. VS/SV each apply one Viral stack (×2 Health damage) and one Slash stack (2 damage on the first tick). SS applies two unamplified one-damage Slash ticks, also totaling 2. The latter three histories die at t=1; the surviving VV branch makes full-encounter TTK null. Expected Slash damage is 0.25×0 + 0.5×2 + 0.25×2 = 1.5; expected remaining Health is 0.25×2 = 0.5.",
+  "limitations": [
+    "one target, one two-projectile event, no critical variance, and no defense pools",
+    "two equally weighted status types and one status roll per projectile",
+    "bounded stochastic status/DoT oracle; it does not establish exactness for every multi-attack status history"
+  ]
+}

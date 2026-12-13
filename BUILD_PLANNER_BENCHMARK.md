@@ -10698,6 +10698,18 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D213-CORRELATED-VIRAL-SLASH-FIRST-TICK-ORACLE-20261213
+
+Added a stochastic two-projectile status oracle against a 4-Health target. Each projectile applies one equally weighted Viral or Slash proc. Enumerating the ordered histories VV / VS / SV / SS at 25% each gives **1.5 expected Slash damage**, **1 expected application of each status**, and **0.5 expected Health remaining**. VS/SV each receive Viral's 2× Health modifier on one Slash tick; SS delivers two unamplified ticks; VV survives, so finite TTK is null. The simulator matches.
+
+`targetDamage.test.ts` passes **276/276**. Fixture: `scripts/fixtures/tennohubD213CorrelatedViralSlashFirstTickOracle20261213.json`. Reproduce with:
+
+```powershell
+npx vitest run --maxWorkers=1 src/domain/logic/__tests__/targetDamage.test.ts
+```
+
+This is a bounded one-event joint-status check with two projectiles and no critical variance or defense pools. It does not establish exactness for every multi-attack status history. No production scoring code changed.
+
 # D212-VIRAL-AMPLIFIES-SLASH-TICK-ORACLE-20261213
 
 Added a one-event status-synergy oracle against a 3-Health target. The direct Impact hit deals 1, then applies one Viral stack and one Slash stack. Viral contributes +100% Health damage; the first one-point Slash tick at t=1 therefore deals 2 and kills the target. The new Viral proc does not retroactively amplify the direct hit that applied it.

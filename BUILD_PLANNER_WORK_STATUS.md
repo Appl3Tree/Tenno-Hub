@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D213 correlated Viral/Slash proc histories)
+
+- **Joint-status oracle:** two projectiles each apply one equally weighted Viral or Slash status to a 4-Health target; the direct Impact damage totals 2.
+- **Exact result:** independent enumeration of **VV / VS / SV / SS** at 25% each gives **1.5 expected Slash damage**, **1 expected application of each status**, and **0.5 expected Health remaining**. VS/SV are doubled by Viral; SS produces two unamplified ticks; VV survives, so finite TTK remains null. The simulator matches.
+- **Validation:** `targetDamage.test.ts` passes **276/276**. Fixture: `scripts/fixtures/tennohubD213CorrelatedViralSlashFirstTickOracle20261213.json`.
+- **Limits:** one two-projectile attack, one target, two status types, and no critical variance or defense pools. This tests correlated proc histories through a first DoT tick, not full multi-attack exactness.
+- **Next:** continue cross-class optimizer quality and shared encounter math; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D212 Viral amplification of Slash ticks)
 
 - **Status-interaction oracle:** one direct Impact event deals 1 damage to a 3-Health target and applies one Viral and one Slash stack.
