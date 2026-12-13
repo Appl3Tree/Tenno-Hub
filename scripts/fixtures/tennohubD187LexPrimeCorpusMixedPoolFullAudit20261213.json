@@ -1,0 +1,1287 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Full-catalog exact one-mod neighborhood audit",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "jointArcane": false,
+  "arcane": null,
+  "arcaneCandidates": 0,
+  "modeledArcaneRanks": 0,
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 63,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Accelerated Isotope",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizer": {
+    "ttkSeconds": 4.6868131868131835,
+    "damagePerSecond": 640093.7866354048
+  },
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 50070.9,
+  "exactLegalOneModNeighbors": 338,
+  "exactScoresComputed": 338,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Accelerated Isotope",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "bestNeighborArcane": null,
+  "bestNeighbor": {
+    "ttkSeconds": 4.6868131868131835,
+    "damagePerSecond": 640093.7866354048
+  },
+  "bestNeighborFormaUsed": 3,
+  "change": null,
+  "improvement": false,
+  "topExactNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.923076923076922,
+        "damagePerSecond": 609375.0000000006
+      },
+      "arcane": null,
+      "proxyScore": 37417.29221251177,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.999999999999998,
+        "damagePerSecond": 599999.9999999999
+      },
+      "arcane": null,
+      "proxyScore": 14391.052643374604,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Ice Storm"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.365384615384612,
+        "damagePerSecond": 559139.7849462372
+      },
+      "arcane": null,
+      "proxyScore": 17773.541599139175,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Carnis Stinger",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.365384615384612,
+        "damagePerSecond": 559139.7849462369
+      },
+      "arcane": null,
+      "proxyScore": 10018.627220899325,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Carnis Stinger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Caustic Fortuity",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.365384615384615,
+        "damagePerSecond": 559139.7849462368
+      },
+      "arcane": null,
+      "proxyScore": 12525.651062125951,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Caustic Fortuity"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Jugulus Spines",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.365384615384613,
+        "damagePerSecond": 559139.7849462366
+      },
+      "arcane": null,
+      "proxyScore": 11746.24254637437,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Jugulus Spines"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Saxum Spittle",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.365384615384612,
+        "damagePerSecond": 559139.7849462369
+      },
+      "arcane": null,
+      "proxyScore": 9677.39208540847,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Saxum Spittle"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Target Cracker",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.365384615384612,
+        "damagePerSecond": 559139.7849462372
+      },
+      "arcane": null,
+      "proxyScore": 13322.803009860369,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Target Cracker"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Jugulus Spines",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.403846153846157,
+        "damagePerSecond": 555160.1423487542
+      },
+      "arcane": null,
+      "proxyScore": 14809.994965538888,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Jugulus Spines"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 5.403846153846149,
+        "damagePerSecond": 555160.1423487549
+      },
+      "arcane": null,
+      "proxyScore": 13892.100380325006,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Magnetic Might"
+      }
+    }
+  ],
+  "topProxyNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 45.480768730769206,
+        "damagePerSecond": 65961.94575687555
+      },
+      "arcane": null,
+      "proxyScore": 66820.6714406406,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 76.91826810576917,
+        "damagePerSecond": 39002.43822279966
+      },
+      "arcane": null,
+      "proxyScore": 43381.32264387548,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Pistol Pestilence"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Augur Pact",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 74.38907860782965,
+        "damagePerSecond": 40328.50058293709
+      },
+      "arcane": null,
+      "proxyScore": 40527.60640125996,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Augur Pact"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.9028158715659345,
+        "damagePerSecond": 434605.2474552584
+      },
+      "arcane": null,
+      "proxyScore": 39470.10789615003,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Hornet Strike"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.314903783653845,
+        "damagePerSecond": 410121.59403981635
+      },
+      "arcane": null,
+      "proxyScore": 39136.56905527068,
+      "change": {
+        "kind": "replace",
+        "slot": 4,
+        "name": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 4.923076923076922,
+        "damagePerSecond": 609375.0000000006
+      },
+      "arcane": null,
+      "proxyScore": 37417.29221251177,
+      "change": {
+        "kind": "replace",
+        "slot": 5,
+        "name": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 6.8846153846153815,
+        "damagePerSecond": 435754.18994413427
+      },
+      "arcane": null,
+      "proxyScore": 35888.447594687845,
+      "change": {
+        "kind": "replace",
+        "slot": 1,
+        "name": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 25.265384215384593,
+        "damagePerSecond": 118739.53605555106
+      },
+      "arcane": null,
+      "proxyScore": 35523.59001150373,
+      "change": {
+        "kind": "replace",
+        "slot": 7,
+        "name": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Augur Seeker",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 87.00686688186808,
+        "damagePerSecond": 34480.03712250855
+      },
+      "arcane": null,
+      "proxyScore": 34477.386155461754,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Augur Seeker"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 41.944024162774674,
+        "damagePerSecond": 71523.89547454397
+      },
+      "arcane": null,
+      "proxyScore": 32140.854157655805,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Magnetic Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Target Cracker",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 107.46050667925819,
+        "damagePerSecond": 27917.232969636247
+      },
+      "arcane": null,
+      "proxyScore": 28138.212981761473,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Target Cracker"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Gunslinger",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 108.3381238446117,
+        "damagePerSecond": 27691.08318972573
+      },
+      "arcane": null,
+      "proxyScore": 27936.045594376854,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Gunslinger"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Pressurized Magazine",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 109.7043538850787,
+        "damagePerSecond": 27346.225502978818
+      },
+      "arcane": null,
+      "proxyScore": 27574.6342248459,
+      "change": {
+        "kind": "replace",
+        "slot": 2,
+        "name": "Pressurized Magazine"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Primed Expel Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 10.999999999999991,
+        "damagePerSecond": 272727.2727272727
+      },
+      "arcane": null,
+      "proxyScore": 27197.011969261486,
+      "change": {
+        "kind": "replace",
+        "slot": 3,
+        "name": "Primed Heated Charge"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Jolt",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Convulsion",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Accelerated Isotope",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Elementalist",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 7.403846153846148,
+        "damagePerSecond": 405194.80519480543
+      },
+      "arcane": null,
+      "proxyScore": 27012.34906589065,
+      "change": {
+        "kind": "replace",
+        "slot": 0,
+        "name": "Hornet Strike"
+      }
+    }
+  ],
+  "blazeProposals": [],
+  "springLoadedChamberProposals": []
+}

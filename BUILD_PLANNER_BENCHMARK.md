@@ -10500,3 +10500,18 @@ node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="L
 ```
 
 # D185-CEDO-CORPUS-STATUS-ACTIVE-1024-PAIR-SAMPLE-20261215
+# D187-LEX-PRIME-CORPUS-STATUS-ACTIVE-EXACT-ONE-MOD-20261213
+
+The full-catalog exact Expected TTK neighborhood audit for Lex Prime / Normal Attack used Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, Catalyst, MR30, and up to three Forma. It scored all **338 legal one-mod add/remove/replace neighbors**. The optimizer baseline and best neighbor both scored **4.686813s** (640,093.79 reported DPS); no improving move was found, and the best neighbor was the unchanged baseline build.
+
+This is an exact one-mod local-neighborhood check for one secondary profile. It does not test coordinated multi-mod changes, global optimality, native Underframe parity, or superiority. Together with D186's independent 256-pair sample, it provides complementary but bounded checks for this profile.
+
+Fixture: `scripts/fixtures/tennohubD187LexPrimeCorpusMixedPoolFullAudit20261213.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+```
+
+# D186-LEX-PRIME-CORPUS-STATUS-ACTIVE-PAIR-SAMPLE-20261216

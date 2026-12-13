@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D187 Lex Prime exact one-mod neighborhood)
+
+- **Exact neighborhood:** scored every legal one-mod add/remove/replace neighbor for Lex Prime / Normal Attack under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No improvement appeared across **338 legal builds**; both optimizer and best-neighbor TTK were **4.686813s**.
+- **Cross-check:** D186's separate 256-pair sample also found no improvement for this profile. These are one-mod exhaustive plus bounded pair-sample checks, not global optimality or Underframe superiority.
+- **Fixture:** `scripts/fixtures/tennohubD187LexPrimeCorpusMixedPoolFullAudit20261213.json`.
+- **Next:** continue shared cross-class encounter and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D186 Lex Prime status-active pair sample)
 
 - **Cross-class sample:** seed `20261216` scored 256 exact legal two-mod replacements around the Lex Prime / Normal Attack Expected TTK winner on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No sampled pair improved the **4.686813s** baseline; the best sampled build was 7.051988s.
