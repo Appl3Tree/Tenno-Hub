@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D205 mixed-defense four-mod cross-class sample)
+
+- **Optimizer check:** extended the D204 Corpus mixed-defense comparison with seeded legal four-mod replacements for Braton Prime, Cedo, and Broken War.
+- **Results:** **64 legal builds per profile, 192 total**, with **0 improvements** over their matching optimizer baselines. The sampler examined **651 raw proposals** from a **100,127,720-tuple** combined proposal universe (<0.001%).
+- **Fixture:** `scripts/fixtures/tennohubD205MixedDefenseCrossClassFourModSample20261213.json`; source model commit **0a267140**.
+- **Limits:** this is a small sampled four-mod audit using only the Tenno-Hub Expected TTK model. It is neither global-optimality evidence nor a native Underframe comparison; local Node timings do not measure browser Worker latency.
+- **Next:** continue improving the shared optimizer and evaluating broader legal-search coverage; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D204 mixed-defense cross-class optimizer audit)
 
 - **Optimizer check:** reran the full legal one-mod Expected TTK neighborhood plus seeded legal two- and three-mod replacements for a rifle, shotgun, and melee build against Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic.

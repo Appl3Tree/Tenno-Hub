@@ -1,0 +1,188 @@
+{
+  "id": "D205-MIXED-DEFENSE-CROSS-CLASS-FOUR-MOD-SAMPLE-20261213",
+  "sourceCommit": "0a267140",
+  "assumptions": {
+    "faction": "Corpus",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300,
+    "state": "realistic",
+    "slots": 8,
+    "formaLimit": 3,
+    "objective": "Expected TTK"
+  },
+  "sampling": {
+    "swapSize": 4,
+    "requestedPerProfile": 64,
+    "legalBuilds": 192,
+    "improvements": 0,
+    "rawProposalsExamined": 651,
+    "rawProposalUniverse": 100127720,
+    "aggregateRawProposalCoveragePercent": 0.00065,
+    "seedPerProfile": {
+      "BratonPrime": 20261237,
+      "Cedo": 20261238,
+      "BrokenWar": 20261239
+    }
+  },
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "seed": 20261237,
+      "optimizerBuild": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 3.9117679375892713,
+      "optimizerDps": 766916.6596443945,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 105902.5,
+      "sampledLegalBuilds": 64,
+      "sampledImprovements": 0,
+      "rawProposalUniverse": 34134450,
+      "rawProposalsExamined": 304,
+      "rawProposalCoveragePercent": 0.000891,
+      "bestSampledTtkSeconds": 27.00640327961056,
+      "bestImprovingBuild": null
+    },
+    {
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "seed": 20261238,
+      "optimizerBuild": [
+        {
+          "name": "Primed Blunderbuss",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Hell",
+          "rank": 10
+        },
+        {
+          "name": "Primed Chilling Grasp",
+          "rank": 10
+        },
+        {
+          "name": "Toxic Barrage",
+          "rank": 3
+        },
+        {
+          "name": "Primed Ravage",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Strafe",
+          "rank": 3
+        },
+        {
+          "name": "Shotgun Barrage",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Savvy",
+          "rank": 10
+        }
+      ],
+      "optimizerTtkSeconds": 10.486979225791803,
+      "optimizerDps": 286069.03240751766,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 35933.2,
+      "sampledLegalBuilds": 64,
+      "sampledImprovements": 0,
+      "rawProposalUniverse": 34134450,
+      "rawProposalsExamined": 195,
+      "rawProposalCoveragePercent": 0.000571,
+      "bestSampledTtkSeconds": 30.214691483064374,
+      "bestImprovingBuild": null
+    },
+    {
+      "weapon": "Broken War",
+      "attack": "Normal Attack",
+      "seed": 20261239,
+      "optimizerBuild": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        }
+      ],
+      "optimizerTtkSeconds": 38.98445341767925,
+      "optimizerDps": 76953.75302195504,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 54421.8,
+      "sampledLegalBuilds": 64,
+      "sampledImprovements": 0,
+      "rawProposalUniverse": 31858820,
+      "rawProposalsExamined": 152,
+      "rawProposalCoveragePercent": 0.000477,
+      "bestSampledTtkSeconds": 86.76307775852521,
+      "bestImprovingBuild": null
+    }
+  ],
+  "limitations": [
+    "three representative profiles: rifle, shotgun, and melee",
+    "all scores use the Tenno-Hub Expected TTK evaluator",
+    "64 legal four-mod replacements per profile sample under 0.001% of the raw proposal universe",
+    "sampled local-search evidence only; not global optimality or objective-matched native Underframe superiority",
+    "optimizer timings are local Node measurements, not browser Worker latency"
+  ]
+}

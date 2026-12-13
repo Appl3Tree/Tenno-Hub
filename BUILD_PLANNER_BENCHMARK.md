@@ -10698,6 +10698,27 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D205-MIXED-DEFENSE-CROSS-CLASS-FOUR-MOD-SAMPLE-20261213
+
+Extended the D204 Corpus mixed-defense Expected TTK audit with a seeded legal four-mod replacement sample around each profile's current Auto Optimize baseline. The profiles remain Braton Prime / Normal Attack, Cedo / Normal Attack, and Broken War / Normal Attack against 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic.
+
+| Profile | Baseline TTK | Legal four-mod builds | Improving builds | Raw proposals examined / universe |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime | 3.911768s | 64 | 0 | 304 / 34,134,450 |
+| Cedo | 10.486979s | 64 | 0 | 195 / 34,134,450 |
+| Broken War | 38.984453s | 64 | 0 | 152 / 31,858,820 |
+| **Total** | — | **192** | **0** | **651 / 100,127,720 (<0.001%)** |
+
+Seeds: **20261237** / **20261238** / **20261239** for Braton Prime / Cedo / Broken War. Every returned build passed the sampler's legal placement and capacity checks. The best sampled TTKs were all slower than the corresponding optimizer baselines. Fixture: `scripts/fixtures/tennohubD205MixedDefenseCrossClassFourModSample20261213.json`.
+
+Reproduction pattern (change weapon and seed per fixture profile):
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --samples=64 --swap-size=4 --seed=20261237
+```
+
+This is a narrow seeded sample of an extremely large four-mod neighborhood. It provides no global-optimality result and is not an objective-matched native Underframe comparison.
+
 # D204-MIXED-DEFENSE-CROSS-CLASS-OPTIMIZER-AUDIT-20261213
 
 Replayed the current full-pool Expected TTK optimizer and exact legal one-mod neighborhood on three representative classes, then sampled legal two- and three-mod replacements around each matching baseline. Profiles used Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, and up to three Forma.
