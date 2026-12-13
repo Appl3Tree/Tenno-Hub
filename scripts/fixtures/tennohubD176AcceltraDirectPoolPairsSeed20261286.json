@@ -1,0 +1,129 @@
+{
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 1000000 Health / 100 Shields / 100 Overguard / 0 Armor",
+    "health": 1000000,
+    "shields": 100,
+    "overguard": 100,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261286,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 61,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Critical Delay",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 1.4705882352941195,
+  "optimizerDps": 680135.9999999985,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 23646.7,
+  "rawProposalUniverse": 51240,
+  "rawProposalsExamined": 111,
+  "rawProposalCoveragePercent": 0.217,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 57.658,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 2.166666666666656,
+  "bestSampledDps": 461630.7692307712,
+  "maximumSampledDps": 461630.7692307712,
+  "maximumDpsSampleTtkSeconds": 2.166666666666656,
+  "bestSampledRemovedMods": [
+    "Galvanized Chamber",
+    "Vile Acceleration"
+  ],
+  "bestSampledAddedMods": [
+    "Caustic Induction",
+    "Split Chamber"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Critical Delay",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

@@ -1,0 +1,129 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 1000000 Health / 100 Shields / 100 Overguard / 0 Armor",
+    "health": 1000000,
+    "shields": 100,
+    "overguard": 100,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261284,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 60,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Spring-Loaded Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Caustic Induction",
+      "rank": 3
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 9.662011112754001,
+  "optimizerDps": 103518.82111579414,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 32378,
+  "rawProposalUniverse": 49560,
+  "rawProposalsExamined": 192,
+  "rawProposalCoveragePercent": 0.387,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 33.333,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 15.123456706024433,
+  "bestSampledDps": 66135.673837157,
+  "maximumSampledDps": 66135.673837157,
+  "maximumDpsSampleTtkSeconds": 15.123456706024433,
+  "bestSampledRemovedMods": [
+    "Spring-Loaded Chamber",
+    "Vile Acceleration"
+  ],
+  "bestSampledAddedMods": [
+    "Hunter Munitions",
+    "Rime Rounds"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Hunter Munitions",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

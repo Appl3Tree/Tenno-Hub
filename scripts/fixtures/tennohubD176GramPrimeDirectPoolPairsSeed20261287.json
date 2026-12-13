@@ -1,0 +1,129 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Heavy Slam Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 1000000 Health / 100 Shields / 100 Overguard / 0 Armor",
+    "health": 1000000,
+    "shields": 100,
+    "overguard": 100,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261287,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Reflex",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Seismic Wave",
+      "rank": 3
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 2.823268571428571,
+  "optimizerDps": 354270.2278210464,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 14434.1,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 136,
+  "rawProposalCoveragePercent": 0.284,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 47.059,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 4.1172666666666675,
+  "bestSampledDps": 242928.156220146,
+  "maximumSampledDps": 242928.156220146,
+  "maximumDpsSampleTtkSeconds": 4.1172666666666675,
+  "bestSampledRemovedMods": [
+    "Organ Shatter",
+    "Primed Fury"
+  ],
+  "bestSampledAddedMods": [
+    "Collision Force",
+    "Killing Blow"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Reflex",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Seismic Wave",
+        "rank": 3
+      },
+      {
+        "name": "Collision Force",
+        "rank": 5
+      },
+      {
+        "name": "Killing Blow",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

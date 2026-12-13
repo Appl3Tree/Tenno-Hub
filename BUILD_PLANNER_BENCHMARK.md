@@ -1,3 +1,25 @@
+# D177-DIRECT-ONLY-MIXED-POOL-OPTIMIZER-HOLDOUT-20261213
+
+Seed `20261284`–`20261287` sampled 64 exact legal two-mod replacements around the optimizer result for each of four cross-class profiles. All status types were immune, so these runs exercised D176's bounded direct-only projectile path. No improving pair was found in **256 legal alternatives**.
+
+| Profile | Baseline Expected TTK | Baseline DPS | Legal pairs | Raw proposals examined / universe | Coverage | Best sampled TTK |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 9.6620s | 103,518.82 | 64 | 192 / 49,560 | 0.387% | 15.1235s |
+| Cedo / Normal Attack | 2.9949s | 333,964.22 | 64 | 136 / 49,560 | 0.274% | 3.9732s |
+| Acceltra Prime / Rocket Explosion | 1.4706s | 680,136.00 | 64 | 111 / 51,240 | 0.217% | 2.1667s |
+| Gram Prime / Heavy Slam Attack | 2.8233s | 354,270.23 | 64 | 136 / 47,908 | 0.284% | 4.1173s |
+
+The common setup is Corpus / 1,000,000 Health / 100 Shields / 100 Overguard / 0 Armor, Realistic state, all supported status types immune, eight slots, and at most three Forma. Every optimizer baseline and sampled replacement was capacity-legal within the Forma budget. The profiles span rifle, shotgun, explosive-area, and melee attack shapes.
+
+This is a narrow independent search check around the current optimizer winners. It covers less than 0.4% of each raw proposal universe and does not establish exhaustive optimality, broad optimizer quality, native parity, or superiority to Underframe. The Node elapsed times (14.4–32.4s per baseline) were collected while the full repository suite was also running, so they are not controlled performance measurements. No production source changed.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD176BratonDirectPoolPairsSeed20261284.json`
+- `scripts/fixtures/tennohubD176CedoDirectPoolPairsSeed20261285.json`
+- `scripts/fixtures/tennohubD176AcceltraDirectPoolPairsSeed20261286.json`
+- `scripts/fixtures/tennohubD176GramPrimeDirectPoolPairsSeed20261287.json`
+
 # D176-SHARED-DIRECT-PROJECTILE-POOL-TRANSITIONS-20261213
 
 The direct-only finite encounter path now sequences bounded multishot projectiles through the pool state left by the preceding projectile. This matters when one volley breaks Overguard or Shields: later damage instances can hit the next pool, and an enemy Shield Gate created by a Shield break applies to later pellets in the same volley. The path keeps independent critical outcomes per projectile and branches canonical fractional projectile counts before applying pool transitions.

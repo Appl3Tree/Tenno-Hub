@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D177 direct-only mixed-pool optimizer holdout)
+
+- **Independent cross-class sample:** seed `20261284`–`20261287` scored 64 exact legal two-mod replacements each for Braton Prime / Normal Attack, Cedo / Normal Attack, Acceltra Prime / Rocket Explosion, and Gram Prime / Heavy Slam Attack. No improving pair was found across **256 legal alternatives**.
+- **Shared target and path:** Corpus / 1,000,000 Health / 100 Shields / 100 Overguard / 0 Armor, Realistic state, all supported status types immune, eight mod slots, and at most three Forma. This specifically exercises direct-only sequential pool routing around small Shield/Overguard boundaries across rifle, shotgun, explosive-area, and melee attack shapes.
+- **Limits:** each 64-pair sample covered only 0.217%–0.387% of its raw proposal universe. This is bounded build-choice evidence for the direct-only scenario, not exhaustive search, global optimality, native parity, or Underframe superiority. No production scoring or optimizer code changed.
+- **Fixtures:** four per-profile files are recorded in the D177 benchmark section.
+- **Local validation:** the four audit fixtures and docs are applied to the port-80 checkout; its focused encounter suite passes **252/252**. Existing unrelated local edits are preserved.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D176 direct multishot pool transitions)
 
 - **Shared encounter correction:** bounded direct-only multishot volleys now route each projectile through the target's current Overguard, Shields, and Health pools. A Shield Gate created by an earlier projectile applies to later projectiles in that same volley. Critical outcomes branch independently per projectile; fractional projectile counts keep their floor/ceiling branch attached to the resulting pool history.
