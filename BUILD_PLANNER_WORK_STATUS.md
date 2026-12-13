@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D188–D189 current-source Underframe list replays)
+
+- **Same-model comparisons:** rescored saved Underframe Auto Build lists and current Tenno-Hub Expected TTK candidates for Lex Prime and Cedo with the same finite encounter scorer on each profile's Grineer / 100,000 Health / 3,000 Armor / Realistic target. Modeled TTK fell **1.9231s → 1.3462s** for Lex Prime (30.00%) and **5.4734s → 2.8907s** for Cedo (47.19%). The captured lists used three Forma; the legal Tenno-Hub candidates used two and one Forma, respectively, within the same three-Forma cap.
+- **Limits:** Underframe's native Auto Build used Luck Averaged, but its internal ranking objective was not confirmed as finite Expected TTK. These are single-target same-model build-choice signals, not native-score parity, live-game accuracy, or broad superiority evidence.
+- **Fixtures:** `scripts/fixtures/tennohubD188LexPrimeUnderframeMatchedCurrentSourceExpectedTtk20261213.json` and `scripts/fixtures/tennohubD189CedoUnderframeMatchedCurrentSourceExpectedTtk20261213.json`.
+- **Next:** continue shared cross-class optimizer and encounter validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D187 Lex Prime exact one-mod neighborhood)
 
 - **Exact neighborhood:** scored every legal one-mod add/remove/replace neighbor for Lex Prime / Normal Attack under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No improvement appeared across **338 legal builds**; both optimizer and best-neighbor TTK were **4.686813s**.

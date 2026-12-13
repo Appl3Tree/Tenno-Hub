@@ -1,0 +1,441 @@
+{
+  "method": {
+    "weapon": "Cedo",
+    "category": "Shotgun",
+    "attack": "Normal Attack",
+    "faction": "Grineer",
+    "target": {
+      "description": "Grineer custom target: 100,000 Health / 3,000 Armor",
+      "health": 100000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000,
+      "toxinBypassesShields": true
+    },
+    "objective": "Expected TTK",
+    "underframeAutoBuildObjective": "Luck Averaged was enabled, but the Underframe internal Auto Build ranking function was not independently confirmed to be finite Expected TTK. The paired builds are rescored with the same Tenno-Hub Expected TTK model; this does not establish native search-objective parity.",
+    "constraints": "Eight normal slots, Catalyst, max-rank mods, up to three Forma, Exilus off, Arcanes off, no external buffs/statuses, no headshots, Realistic state. Underframe disabled Accurate Ammo because Cedo Normal Attack has no ammo cost.",
+    "modelBoundary": "Both captured Underframe and Tenno-Hub builds are scored by Tenno-Hub's same single-target finite Expected TTK model. The Expected TTK optimizer's fast screening proxy is reported separately and is not the final comparison score. Underframe's native calculator is a separate model; similar DPS/TTK values do not establish parity."
+  },
+  "underframe": {
+    "runs": 3,
+    "selectedModsIdenticalAcrossRuns": true,
+    "mods": [
+      "Primed Charged Shell R10",
+      "Toxic Barrage R3",
+      "Galvanized Hell R10",
+      "Primed Point Blank R10",
+      "Amalgam Shotgun Barrage R5",
+      "Accelerated Blast R3",
+      "Galvanized Savvy R10",
+      "Frail Momentum R5"
+    ],
+    "observedCapacityAfterAutoPolarize": "0 / 60",
+    "observedFormaCountAfterAutoPolarize": 3,
+    "nativeDisplayedNormalAttackStats": {
+      "critChance": "20.00%",
+      "critMultiplier": "2.40x",
+      "statusChance": "0.80%",
+      "attackSpeed": 12.82,
+      "multishot": 19.8,
+      "damage": "288.28 total (168.75 Corrosive, 119.53 Puncture)",
+      "magazine": 40,
+      "reloadSeconds": 2.2
+    },
+    "nativeStandardResult": "32,787 DPS / 3.05 s (one sample)",
+    "repeatLuckAveragedNativeResult": "38,091 DPS / 2.74 s in all three runs",
+    "fixedBuild": {
+      "initialState": {
+        "mods": [
+          "Primed Charged Shell R10",
+          "Toxic Barrage R3",
+          "Galvanized Hell R10",
+          "Primed Point Blank R10",
+          "Amalgam Shotgun Barrage R5",
+          "Accelerated Blast R3",
+          "Galvanized Savvy R10",
+          "Frail Momentum R5"
+        ],
+        "legalUnderTennoHubCapacityPlan": {
+          "legal": true,
+          "usedCapacity": 60,
+          "formaCount": 3,
+          "polarities": [
+            "madurai",
+            "madurai",
+            "naramon",
+            "",
+            "madurai",
+            "",
+            "vazarin",
+            ""
+          ]
+        },
+        "fastScreeningProxyScore": 29899.282534869904,
+        "modelStats": {
+          "baseDamage": {
+            "total": 30,
+            "impact": 0,
+            "puncture": 30,
+            "slash": 0,
+            "heat": 0,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 0,
+            "viral": 0,
+            "corrosive": 0,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "baseFireRate": 3.83,
+          "baseCritChance": 0.2,
+          "baseStatusChance": 0.003,
+          "baseMultishot": 6,
+          "totalDamageBonus": 1.5,
+          "damageByTypeBeforeTarget": {
+            "impact": 0,
+            "puncture": 142.96875,
+            "slash": 0,
+            "heat": 0,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 0,
+            "viral": 0,
+            "corrosive": 168.75,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "totalDamageBeforeTarget": 460.50061602186577,
+          "averageShotDamageBeforeTarget": 7425.820505960554,
+          "fireRate": 12.8305,
+          "multishot": 12.600000000000001,
+          "statusChance": 0.0072,
+          "statusRollsPerAttack": 0.09072000000000001,
+          "intrinsicDamagePerStatusBonus": 0.6,
+          "intrinsicDamagePerStatusMode": "additiveBase",
+          "intrinsicDamageStatusTypes": 1.9887300387216809,
+          "directDamagePerStatusBonus": 0,
+          "conditionOverloadDamagePerStatusBonus": 0,
+          "procChanceByType": {
+            "puncture": 0.4586466165413534,
+            "corrosive": 0.5413533834586467
+          },
+          "averageProcsPerShot": 0.09072
+        },
+        "expectedEncounter": {
+          "finiteExpectedTTK": 7.032235688398737,
+          "expectedEncounterDPS": 14220.22873393914,
+          "attacks": 63
+        }
+      },
+      "realisticState": {
+        "mods": [
+          "Primed Charged Shell R10",
+          "Toxic Barrage R3",
+          "Galvanized Hell R10",
+          "Primed Point Blank R10",
+          "Amalgam Shotgun Barrage R5",
+          "Accelerated Blast R3",
+          "Galvanized Savvy R10",
+          "Frail Momentum R5"
+        ],
+        "legalUnderTennoHubCapacityPlan": {
+          "legal": true,
+          "usedCapacity": 60,
+          "formaCount": 3,
+          "polarities": [
+            "madurai",
+            "madurai",
+            "naramon",
+            "",
+            "madurai",
+            "",
+            "vazarin",
+            ""
+          ]
+        },
+        "fastScreeningProxyScore": 61311.8625396721,
+        "modelStats": {
+          "baseDamage": {
+            "total": 30,
+            "impact": 0,
+            "puncture": 30,
+            "slash": 0,
+            "heat": 0,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 0,
+            "viral": 0,
+            "corrosive": 0,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "baseFireRate": 3.83,
+          "baseCritChance": 0.2,
+          "baseStatusChance": 0.003,
+          "baseMultishot": 6,
+          "totalDamageBonus": 1.5,
+          "damageByTypeBeforeTarget": {
+            "impact": 0,
+            "puncture": 142.96875,
+            "slash": 0,
+            "heat": 0,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 0,
+            "viral": 0,
+            "corrosive": 168.75,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "totalDamageBeforeTarget": 544.7529945374287,
+          "averageShotDamageBeforeTarget": 10892.700015597693,
+          "fireRate": 12.8305,
+          "multishot": 15.624,
+          "statusChance": 0.0072,
+          "statusRollsPerAttack": 0.1124928,
+          "intrinsicDamagePerStatusBonus": 0.6,
+          "intrinsicDamagePerStatusMode": "additiveBase",
+          "intrinsicDamageStatusTypes": 1.9967375236161224,
+          "directDamagePerStatusBonus": 0.336,
+          "conditionOverloadDamagePerStatusBonus": 0,
+          "procChanceByType": {
+            "puncture": 0.45864661654135336,
+            "corrosive": 0.5413533834586466
+          },
+          "averageProcsPerShot": 0.1124928
+        },
+        "expectedEncounter": {
+          "finiteExpectedTTK": 5.473449982463661,
+          "expectedEncounterDPS": 18270.012573493706,
+          "attacks": 43
+        }
+      },
+      "fullyStackedState": {
+        "mods": [
+          "Primed Charged Shell R10",
+          "Toxic Barrage R3",
+          "Galvanized Hell R10",
+          "Primed Point Blank R10",
+          "Amalgam Shotgun Barrage R5",
+          "Accelerated Blast R3",
+          "Galvanized Savvy R10",
+          "Frail Momentum R5"
+        ],
+        "legalUnderTennoHubCapacityPlan": {
+          "legal": true,
+          "usedCapacity": 60,
+          "formaCount": 3,
+          "polarities": [
+            "madurai",
+            "madurai",
+            "naramon",
+            "",
+            "madurai",
+            "",
+            "vazarin",
+            ""
+          ]
+        },
+        "fastScreeningProxyScore": 93616.346482297,
+        "modelStats": {
+          "baseDamage": {
+            "total": 30,
+            "impact": 0,
+            "puncture": 30,
+            "slash": 0,
+            "heat": 0,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 0,
+            "viral": 0,
+            "corrosive": 0,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "baseFireRate": 3.83,
+          "baseCritChance": 0.2,
+          "baseStatusChance": 0.003,
+          "baseMultishot": 6,
+          "totalDamageBonus": 1.5,
+          "damageByTypeBeforeTarget": {
+            "impact": 0,
+            "puncture": 142.96875,
+            "slash": 0,
+            "heat": 0,
+            "cold": 0,
+            "electricity": 0,
+            "toxin": 0,
+            "blast": 0,
+            "radiation": 0,
+            "gas": 0,
+            "magnetic": 0,
+            "viral": 0,
+            "corrosive": 168.75,
+            "void": 0,
+            "tau": 0,
+            "true": 0
+          },
+          "totalDamageBeforeTarget": 660.7407336063579,
+          "averageShotDamageBeforeTarget": 16743.257569915695,
+          "fireRate": 12.8305,
+          "multishot": 19.799999999999997,
+          "statusChance": 0.0072,
+          "statusRollsPerAttack": 0.14255999999999996,
+          "intrinsicDamagePerStatusBonus": 0.6,
+          "intrinsicDamagePerStatusMode": "additiveBase",
+          "intrinsicDamageStatusTypes": 1.9994098595423295,
+          "directDamagePerStatusBonus": 0.8,
+          "conditionOverloadDamagePerStatusBonus": 0,
+          "procChanceByType": {
+            "puncture": 0.4586466165413533,
+            "corrosive": 0.5413533834586466
+          },
+          "averageProcsPerShot": 0.14255999999999996
+        },
+        "expectedEncounter": {
+          "finiteExpectedTTK": 2.5719964147928764,
+          "expectedEncounterDPS": 38880.30303030303,
+          "attacks": 34
+        }
+      }
+    }
+  },
+  "tennoHubOptimizer": {
+    "mods": [
+      "Toxic Barrage R3",
+      "Frail Momentum R5",
+      "Frigid Blast R3",
+      "Scattering Inferno R3",
+      "Galvanized Hell R10",
+      "Caustic Ruinate R3",
+      "Shotgun Barrage R5",
+      "Galvanized Savvy R10"
+    ],
+    "capacityValid": true,
+    "usedCapacity": 59,
+    "formaCount": 1,
+    "candidatesEvaluated": 558,
+    "refined": true,
+    "evaluation": {
+      "mods": [
+        "Toxic Barrage R3",
+        "Frail Momentum R5",
+        "Frigid Blast R3",
+        "Scattering Inferno R3",
+        "Galvanized Hell R10",
+        "Caustic Ruinate R3",
+        "Shotgun Barrage R5",
+        "Galvanized Savvy R10"
+      ],
+      "legalUnderTennoHubCapacityPlan": {
+        "legal": true,
+        "usedCapacity": 59,
+        "formaCount": 1,
+        "polarities": [
+          "madurai",
+          "madurai",
+          "",
+          "",
+          "madurai",
+          "",
+          "",
+          ""
+        ]
+      },
+      "fastScreeningProxyScore": 181700.78756106642,
+      "modelStats": {
+        "baseDamage": {
+          "total": 30,
+          "impact": 0,
+          "puncture": 30,
+          "slash": 0,
+          "heat": 0,
+          "cold": 0,
+          "electricity": 0,
+          "toxin": 0,
+          "blast": 0,
+          "radiation": 0,
+          "gas": 0,
+          "magnetic": 0,
+          "viral": 0,
+          "corrosive": 0,
+          "void": 0,
+          "tau": 0,
+          "true": 0
+        },
+        "baseFireRate": 3.83,
+        "baseCritChance": 0.2,
+        "baseStatusChance": 0.003,
+        "baseMultishot": 6,
+        "totalDamageBonus": -0.15,
+        "damageByTypeBeforeTarget": {
+          "impact": 0,
+          "puncture": 25.5,
+          "slash": 0,
+          "heat": 15.140625,
+          "cold": 0,
+          "electricity": 0,
+          "toxin": 0,
+          "blast": 0,
+          "radiation": 0,
+          "gas": 0,
+          "magnetic": 0,
+          "viral": 30.28125,
+          "corrosive": 15.140625,
+          "void": 0,
+          "tau": 0,
+          "true": 0
+        },
+        "totalDamageBeforeTarget": 441.1640848712803,
+        "averageShotDamageBeforeTarget": 10144.23954673335,
+        "fireRate": 10.724,
+        "multishot": 15.624,
+        "statusChance": 0.010799999999999999,
+        "statusRollsPerAttack": 0.16873919999999998,
+        "intrinsicDamagePerStatusBonus": 0.6,
+        "intrinsicDamagePerStatusMode": "additiveBase",
+        "intrinsicDamageStatusTypes": 3.7469830629026086,
+        "directDamagePerStatusBonus": 0.336,
+        "conditionOverloadDamagePerStatusBonus": 0,
+        "procChanceByType": {
+          "puncture": 0.2962962962962963,
+          "heat": 0.17592592592592593,
+          "viral": 0.35185185185185186,
+          "corrosive": 0.17592592592592593
+        },
+        "averageProcsPerShot": 0.16873919999999998
+      },
+      "expectedEncounter": {
+        "finiteExpectedTTK": 2.8907124207385304,
+        "expectedEncounterDPS": 34593.54838709678,
+        "attacks": 32
+      }
+    }
+  }
+}

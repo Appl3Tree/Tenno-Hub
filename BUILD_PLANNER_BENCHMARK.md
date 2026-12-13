@@ -10515,3 +10515,27 @@ node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Lex Prime" -
 ```
 
 # D186-LEX-PRIME-CORPUS-STATUS-ACTIVE-PAIR-SAMPLE-20261216
+# D189-SAVED-UNDERFRAME-BUILD-REPLAYS-LEX-CEDO-CURRENT-SOURCE-20261213
+
+Two saved Underframe Auto Build lists were rescored against current Tenno-Hub Expected TTK optimizer candidates using the **same Tenno-Hub finite encounter model** and each script's documented Grineer / 100,000 Health / 3,000 Armor / Realistic target. Both builds were legal within the common eight-slot, Catalyst, up-to-three-Forma constraint set:
+
+| Profile | Captured Underframe list TTK in Tenno-Hub | Current Tenno-Hub candidate TTK | Modeled TTK reduction | Underframe / Tenno-Hub Forma |
+| --- | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.9231s | 1.3462s | 30.00% | 3 / 2 |
+| Cedo / Normal Attack | 5.4734s | 2.8907s | 47.19% | 3 / 1 |
+
+These are two same-model build-choice comparisons, not direct comparisons of native DPS readouts. The captured Underframe lists were generated with Luck Averaged enabled; its internal Auto Build ranking objective was not confirmed to be finite Expected TTK. The profiles also use one unshielded Grineer target each. The results do not establish broad native parity, live-game accuracy, or general superiority over Underframe.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD188LexPrimeUnderframeMatchedCurrentSourceExpectedTtk20261213.json`
+- `scripts/fixtures/tennohubD189CedoUnderframeMatchedCurrentSourceExpectedTtk20261213.json`
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareLexPrimeUnderframeMatched.ts
+node --import tsx/esm scripts/compareCedoUnderframeMatched.ts
+```
+
+# D187-LEX-PRIME-CORPUS-STATUS-ACTIVE-EXACT-ONE-MOD-20261213
