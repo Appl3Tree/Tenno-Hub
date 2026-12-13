@@ -1,0 +1,51 @@
+{
+  "id": "D207-MULTI-ATTACK-ACTIVE-STATUS-STARTING-POOL-HISTORY-ORACLE-20261213",
+  "scope": "bounded exact status transition across multiple starting pool histories with active statuses",
+  "target": {
+    "health": 10000,
+    "shields": 400,
+    "overguard": 0,
+    "armor": 100,
+    "shieldGateHitMode": "weakspot"
+  },
+  "attacks": {
+    "count": 2,
+    "intervalSeconds": 1,
+    "projectilesPerAttack": 3,
+    "damageByType": {
+      "impact": 100
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusRollsPerAttack": 1.5,
+    "statusWeights": {
+      "corrosive": 1,
+      "impact": 1
+    },
+    "statusCaps": {
+      "corrosive": 1,
+      "impact": 1
+    }
+  },
+  "oracle": {
+    "criticalHistories": 64,
+    "statusHistories": 729,
+    "startingPoolAndStatusStatesAtSecondAttack": 20,
+    "hitAndStatusBranchesPerProjectile": 6,
+    "transitionsPerStartingState": 258,
+    "completeTransitionUpperBound": 5160,
+    "generalTransitionBudget": 1024,
+    "extendedTransitionBudget": 8192,
+    "expectedAttacks": 2,
+    "expectedDirectShieldDamage": 400,
+    "expectedDirectHealthDamage": 395.04605727956647
+  },
+  "method": "Independent enumeration of all 64 critical histories and 729 per-projectile status histories. Each projectile has no proc at probability 0.5, Corrosive at 0.25, or Impact at 0.25. Damage is routed through Shields before Health; Corrosive applies its one-stack armor reduction only to later projectiles, and its 8-second and Impact's 6-second durations keep both statuses active at attack two (t=1s). The 20 distinct pool/status states at that attack each have a three-projectile tree bound of 6 + 36 + 216 = 258 transitions.",
+  "limitations": [
+    "single target and deterministic three-projectile attacks",
+    "weakspot Shield-Gate bypass",
+    "no DoT timeline or Condition Overload damage bonus",
+    "Impact is tracked as an active status but does not otherwise change this setup's damage",
+    "bounded exact-tree validation, not general multi-attack status/pool/tick/kill exactness"
+  ]
+}

@@ -5585,6 +5585,97 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.shields).toBeCloseTo(1_145.3125, 10);
     });
 
+    it("keeps active status histories joint across multiple starting pool states", () => {
+        const projectileCount = 3;
+        const perProjectileStatusOutcomes = [
+            { corrosive: false, impact: false, probability: 0.5 },
+            { corrosive: true, impact: false, probability: 0.25 },
+            { corrosive: false, impact: true, probability: 0.25 },
+        ];
+        let independentlyEnumeratedHealthDamage = 0;
+        let independentlyEnumeratedShieldDamage = 0;
+        const startingStatesAtSecondAttack = new Set<string>();
+        for (let criticalMask = 0; criticalMask < 2 ** (projectileCount * 2); criticalMask++) {
+            for (let statusCode = 0; statusCode < perProjectileStatusOutcomes.length ** (projectileCount * 2); statusCode++) {
+                let remainingStatusCode = statusCode;
+                let shields = 400;
+                let corrosiveStacks = 0;
+                let impactStacks = 0;
+                let healthDamage = 0;
+                let shieldDamage = 0;
+                let probability = 1 / (2 ** (projectileCount * 2));
+                for (let projectileIndex = 0; projectileIndex < projectileCount * 2; projectileIndex++) {
+                    const statusOutcome = perProjectileStatusOutcomes[
+                        remainingStatusCode % perProjectileStatusOutcomes.length
+                    ]!;
+                    remainingStatusCode = Math.floor(
+                        remainingStatusCode / perProjectileStatusOutcomes.length,
+                    );
+                    probability *= statusOutcome.probability;
+                    const rawDamage = 100 * ((criticalMask & (1 << projectileIndex)) !== 0 ? 2 : 1);
+                    if (shields > 0) {
+                        const appliedShieldDamage = Math.min(shields, rawDamage);
+                        shields -= appliedShieldDamage;
+                        shieldDamage += appliedShieldDamage;
+                    } else {
+                        const armorStrip = corrosiveStacks > 0 ? 0.26 : 0;
+                        healthDamage += rawDamage * enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+                    }
+                    if (statusOutcome.corrosive) corrosiveStacks = 1;
+                    if (statusOutcome.impact) impactStacks = 1;
+                    if (projectileIndex === projectileCount - 1) {
+                        startingStatesAtSecondAttack.add([
+                            shields.toPrecision(12),
+                            healthDamage.toPrecision(12),
+                            corrosiveStacks,
+                            impactStacks,
+                        ].join("|"));
+                    }
+                }
+                independentlyEnumeratedHealthDamage += healthDamage * probability;
+                independentlyEnumeratedShieldDamage += shieldDamage * probability;
+            }
+        }
+
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 10_000,
+            shields: 400,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            enemyShieldGateHitMode: "weakspot",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 2,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1, impact: 1 },
+            statusStackCaps: { corrosive: 1, impact: 1 },
+            statusRollsPerAttack: projectileCount * 0.5,
+        });
+
+        // The first volley leaves 20 distinct Shield/Health and active-status
+        // histories. The second three-projectile tree has 258 transitions per
+        // starting state, so its 5,160-branch upper bound uses the extended
+        // budget while keeping the Corrosive and Impact histories active.
+        expect(independentlyEnumeratedHealthDamage).toBeCloseTo(395.04605728, 9);
+        expect(independentlyEnumeratedShieldDamage).toBeCloseTo(400, 10);
+        expect(result.attacks).toBe(2);
+        expect(startingStatesAtSecondAttack.size).toBe(20);
+        expect([...startingStatesAtSecondAttack].some((state) => state.endsWith("|1|1"))).toBe(true);
+        expect(startingStatesAtSecondAttack.size * (6 + 36 + 216)).toBe(5_160);
+        expect(startingStatesAtSecondAttack.size * (6 + 36 + 216)).toBeGreaterThan(1_024);
+        expect(startingStatesAtSecondAttack.size * (6 + 36 + 216)).toBeLessThanOrEqual(8_192);
+        expect(result.directDamageByPool.health).toBeCloseTo(independentlyEnumeratedHealthDamage, 9);
+        expect(result.directDamageByPool.shields).toBeCloseTo(independentlyEnumeratedShieldDamage, 10);
+    });
+
     it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
         const projectileCount = 3;
         const result = simulateExpectedWeaponEncounter({

@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D207 active status tree across multiple starting pool histories)
+
+- **Exact encounter oracle:** added a second multi-attack oracle where Corrosive and Impact remain active at the next attack instead of expiring. Three-projectile attacks at t=0 and t=1s create **20 distinct Shield/Health plus active-status states** at attack two.
+- **Bound and result:** each starting state has a 258-transition three-projectile tree; the complete bound is **20 × 258 = 5,160**, above the general 1,024 limit and below the 8,192 ceiling. Independent enumeration of **64 critical histories × 729 status histories** matches **400 expected Shield damage** and **395.04605728 expected Health damage**.
+- **Validation:** `targetDamage.test.ts` passes **270/270**; `npx tsc -b`, focused ESLint, and `git diff --check` pass. Fixture: `scripts/fixtures/tennohubD207MultiAttackActiveStatusStartingPoolHistoryOracle20261213.json`.
+- **Performance investigation:** two state-invariant hoisting/cached-set variants returned the same capacity-valid Braton Prime mixed-Corpus Expected TTK build at **110.906s / 110.625s**, versus a **110.639s** single-run baseline under CPU profiling. The change was reverted because the timing is noise-level and did not establish a speedup.
+- **Aggregate suite:** the two-worker repository run ended without a final report after its output stream disconnected. Isolating the reported files produced **208/213 passing**: one World State stale-snapshot test and four catalog lookups for Eximus Advantage, Combat Reload, and Range Advantage failed independently of the D206 calculation changes. Do not treat the aggregate suite as passed.
+- **Release state:** D206 commit `fa66f349` is confirmed at local `HEAD` and `origin/main`; D206 source and target test are synced to the port-80 repository. D207 is validation-only and does not change production scoring code.
+- **Next:** continue with shared encounter math and optimizer quality; investigate shared status/pool state propagation beyond this bounded exact tree. Detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D206 exact status tree across multiple starting pool histories)
 
 - **Shared-model correction:** before applying the bounded Corrosive/neutral status tree, exact starting states now discard expired status expiries and merge histories that are identical at the current attack time. The conservative transition bound multiplies the per-state projectile tree by that canonical starting-state count and the largest supported hit-outcome count among those states.
@@ -10,7 +20,7 @@ Last updated: 2026-12-13
 - **Validation:** `targetDamage.test.ts` passes **269/269**; `npx tsc -b`, focused ESLint, `git diff --check`, and the 999-module production build pass.
 - **Fixture:** `scripts/fixtures/tennohubD206MultiAttackExpiredStatusStartingPoolHistoryOracle20261213.json`.
 - **Limits:** this oracle uses deterministic projectile counts, weakspot Shield-Gate bypass, one target, and no DoT. It proves this bounded branch across multiple starting pool states, not general exactness for all status/pool/tick histories.
-- **Next:** finish the post-change validation, sync this slice to the port-80 repository and remote `main`, then continue the profiled optimizer performance and quality work.
+- **Release:** commit `fa66f349` is present on local `HEAD` and `origin/main`; the D206 source and target test are synced to the port-80 repository. D207 below adds an active-status starting-state oracle without production code changes.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D205 mixed-defense four-mod cross-class sample)
 

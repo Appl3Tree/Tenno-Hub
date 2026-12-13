@@ -10698,6 +10698,28 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D207-MULTI-ATTACK-ACTIVE-STATUS-STARTING-POOL-HISTORY-ORACLE-20261213
+
+Added an independent exact oracle for a second attack that begins while prior Corrosive and Impact statuses remain active. The first three-projectile attack at t=0 creates **20 distinct Shield/Health and active-status states** at t=1s. The second three-projectile volley has two critical outcomes and three status outcomes per projectile, giving a per-state tree of **6 + 36 + 216 = 258 transitions** and a full upper bound of **20 × 258 = 5,160**. That is above the general 1,024 limit and below the extended 8,192 ceiling.
+
+Independent enumeration covers **64 critical histories × 729 per-projectile status histories**. It matches **400 expected Shield damage** and **395.04605728 expected Health damage**. Both statuses are active at attack two; one Corrosive stack reduces armor for later health hits, while Impact is tracked but has no separate damage role in this setup. The test also asserts the 20 starting-state count and complete transition bound.
+
+`targetDamage.test.ts` passes **270/270**; `npx tsc -b`, focused ESLint, and `git diff --check` pass. Fixture: `scripts/fixtures/tennohubD207MultiAttackActiveStatusStartingPoolHistoryOracle20261213.json`. Reproduce with:
+
+```powershell
+npx vitest run --maxWorkers=1 src/domain/logic/__tests__/targetDamage.test.ts
+```
+
+This is bounded, single-target validation with deterministic projectile counts, weakspot Shield-Gate bypass, and no DoT or Condition Overload. It validates active status/pool histories for this branch shape, not general multi-attack status/pool/tick/kill exactness. No production scoring code changed.
+
+## D207-EXPECTED-TTK-PROFILE-ALLOCATION-EXPERIMENT-20261213
+
+The Braton Prime / Normal Attack / Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic Expected TTK profile was used to check two allocation reductions inside the sequential status path. CPU-profiled optimizer times were **110.639s** baseline, **110.906s** with state-invariant status/Corrosive checks hoisted, and **110.625s** with an additional per-status-mask set cache. All three runs returned the same capacity-valid eight-mod set. GC sample counts moved slightly, but these single runs show no measurable speedup; both code experiments were reverted. These timings are local CPU-profiled Node runs, not browser Worker latency.
+
+## D207-AGGREGATE-TEST-STATUS-20261213
+
+A two-worker full repository Vitest run started after D206 but ended without an aggregate report when its output session disconnected. A serial rerun of the two files that had reported failures completed **208/213 tests**: one World State test received an older snapshot than its cached value, and four `damageCalc.test.ts` cases could not find Eximus Advantage, Combat Reload, or Range Advantage in the current weapon-mod lookup. These failures reproduce independently of D206's `targetDamage.ts` change. The full suite is **inconclusive**, not passed; these catalog/UI and World State cases are outside the current shared weapon-math scope.
+
 # D206-MULTI-ATTACK-EXPIRED-STATUS-STARTING-POOL-HISTORY-ORACLE-20261213
 
 The bounded Corrosive/neutral exact branch now counts the full tree across every exact pool state that starts an attack. Before calculating that count, it removes status expiries at or before the attack time and merges states that then become identical. The transition estimate uses the largest supported hit-outcome count across those starting states. This lets an attack use the 8,192-transition ceiling when its aggregate tree fits, even after prior events created several pool/status histories.
