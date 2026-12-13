@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D176 direct multishot pool transitions)
+
+- **Shared encounter correction:** bounded direct-only multishot volleys now route each projectile through the target's current Overguard, Shields, and Health pools. A Shield Gate created by an earlier projectile applies to later projectiles in that same volley. Critical outcomes branch independently per projectile; fractional projectile counts keep their floor/ceiling branch attached to the resulting pool history.
+- **Scope:** this path only runs when ordinary status events are absent or fully immune and no external/forced status, linked damage, armor-per-hit, or other unsupported history is active. It is capped at six projectiles and 1,024 transitions per event. Existing status-history paths keep precedence; unsupported or over-budget inputs use the existing bounded fallback.
+- **Exact oracles and validation:** three direct encounter regressions cover sequential Overguard → Shields → gated Health, independent critical outcomes, and a 1.5-projectile count. `targetDamage.test.ts` passes **252/252**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the 999-module production build pass.
+- **Cross-class smoke:** Braton Prime, Cedo, Acceltra Prime, and Gram Prime each completed one legal mixed-defense Expected TTK pair-sample run with all status types immune; all returned legal three-Forma builds and none of the four single sampled pairs improved. The samples used Corpus / 1M Health / 100 Shields / 100 Overguard / 0 Armor and covered rifle, shotgun, explosive-area, and melee attack shapes. This verifies the bounded direct-only path enters optimizer evaluation across those profiles; it is not broad optimizer-quality evidence.
+- **Source and limits:** the model follows the Wiki's separate projectile damage instances and 0.1s / 5% enemy Shield Gate rules, but this does not establish native in-game event ordering for every projectile profile. Full repository suite and visual verification remain open; no Underframe superiority claim is made. Detailed weapon mechanics remain paused.
+- **Sync:** implementation and fixtures have been applied to the port-80 checkout while preserving its unrelated local edits. Remote `main` publication is in progress.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D175 strict-window and full-tail comparison clarified)
 
 - **Benchmark label correction:** `compareUnderframeFixedWindowDps.ts` now identifies `score.damagePerSecond` as the full-tail rate for attacks fired during `[0,5s)`. Its optional `strictWindowBreakdown` field reports the production optimizer's strict event-time cutoff. This removes a misleading label that called the full-tail field the strict optimizer objective.

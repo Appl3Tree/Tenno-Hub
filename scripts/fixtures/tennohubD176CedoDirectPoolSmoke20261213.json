@@ -1,0 +1,129 @@
+{
+  "weapon": "Cedo",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 1000000 Health / 100 Shields / 100 Overguard / 0 Armor",
+    "health": 1000000,
+    "shields": 100,
+    "overguard": 100,
+    "armor": 0,
+    "statusImmuneTypes": [
+      "impact",
+      "puncture",
+      "slash",
+      "cold",
+      "electricity",
+      "toxin",
+      "heat",
+      "corrosive",
+      "radiation",
+      "gas",
+      "blast",
+      "void",
+      "tau"
+    ]
+  },
+  "conditionalState": "realistic",
+  "seed": 20261277,
+  "candidatePool": 109,
+  "eligibleFullPoolCandidates": 60,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Accelerated Blast",
+      "rank": 3
+    },
+    {
+      "name": "Primed Point Blank",
+      "rank": 10
+    },
+    {
+      "name": "Primed Chilling Grasp",
+      "rank": 10
+    },
+    {
+      "name": "Toxic Barrage",
+      "rank": 3
+    },
+    {
+      "name": "Frail Momentum",
+      "rank": 5
+    },
+    {
+      "name": "Primed Cleanse Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Hell",
+      "rank": 10
+    },
+    {
+      "name": "Shotgun Barrage",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 2.994931654123791,
+  "optimizerDps": 333964.2153846153,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 16496.6,
+  "rawProposalUniverse": 49560,
+  "rawProposalsExamined": 1,
+  "rawProposalCoveragePercent": 0.002,
+  "requestedSample": 1,
+  "sampledLegalMoves": 1,
+  "sampledLegalPairs": 1,
+  "legalAcceptanceRatePercent": 100,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 12.859530026109656,
+  "bestSampledDps": 77778.89222772671,
+  "maximumSampledDps": 77778.89222772671,
+  "maximumDpsSampleTtkSeconds": 12.859530026109656,
+  "bestSampledRemovedMods": [
+    "Frail Momentum",
+    "Galvanized Hell"
+  ],
+  "bestSampledAddedMods": [
+    "Primed Ravage",
+    "Vigilante Supplies"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Accelerated Blast",
+        "rank": 3
+      },
+      {
+        "name": "Primed Point Blank",
+        "rank": 10
+      },
+      {
+        "name": "Primed Chilling Grasp",
+        "rank": 10
+      },
+      {
+        "name": "Toxic Barrage",
+        "rank": 3
+      },
+      {
+        "name": "Primed Cleanse Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Shotgun Barrage",
+        "rank": 5
+      },
+      {
+        "name": "Primed Ravage",
+        "rank": 10
+      },
+      {
+        "name": "Vigilante Supplies",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

@@ -3604,8 +3604,218 @@ export function simulateExpectedWeaponEncounter(
             return true;
         };
 
+        // Even without status-driven same-volley bonuses, each multishot
+        // projectile is a separate damage instance. Route supported direct
+        // hits through the pools in order so later pellets can hit the next
+        // defense pool and respect a Shield Gate created by an earlier pellet.
+        const tryApplySequentialDirectProjectileDamage = (): boolean => {
+            const projectileCountOutcomes = getSupportedProjectileCountOutcomes(
+                projectileCount,
+                directInput.projectileCountOutcomes,
+            );
+            const maximumProjectiles = projectileCountOutcomes?.reduce(
+                (maximum, outcome) => Math.max(maximum, outcome.count),
+                0,
+            ) ?? 0;
+            const hasNoEligibleOrdinaryStatuses = input.statusProcWeightsByType !== undefined &&
+                STATUS_DAMAGE_TYPES.every((type) =>
+                    statusImmuneTypes.has(type) ||
+                    finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9,
+                );
+            const noStatusEvents = finiteNonNegative(input.statusRollsPerAttack ?? 0) <= 1e-9 ||
+                hasNoEligibleOrdinaryStatuses;
+            if (
+                !poolStateDistributionExact ||
+                encounterPoolStates.length === 0 ||
+                projectileCount <= 1 + 1e-9 ||
+                maximumProjectiles <= 1 ||
+                maximumProjectiles > 6 ||
+                projectileCountOutcomes === null ||
+                projectileCountOutcomes.length === 0 ||
+                Math.abs(expectedDamageMultiplier - projectileCount) > 1e-9 ||
+                finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 1e-9 ||
+                !hitDamageMultiplierOutcomes ||
+                !noStatusEvents ||
+                hasConfiguredDotDamage ||
+                hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) ||
+                hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) ||
+                (input.uniqueStatusProcsPerAttack?.length ?? 0) > 0 ||
+                externalStatusTypes.length > 0 ||
+                finiteNonNegative(input.externalConditionOverloadStatusTypeCount ?? 0) > 0 ||
+                finiteNonNegative(input.directDamagePerStatusBonus ?? 0) > 0 ||
+                finiteNonNegative(input.conditionOverloadDamagePerStatusBonus ?? 0) > 0 ||
+                finiteNonNegative(input.intrinsicDamagePerStatusBonus ?? 0) > 0 ||
+                finiteNonNegative(input.targetStatusDamageVulnerabilityBonus ?? 0) > 0 ||
+                finiteNonNegative(input.initialHeatStatusPresenceProbability ?? 0) > 0 ||
+                finiteNonNegative(input.shatteringImpactBaseArmorPerHit ?? 0) > 0 ||
+                input.autoSpoolShotSequenceRule ||
+                input.attachedAttackDamageSequence ||
+                input.nightwatchNapalm ||
+                magneticBreakProcActive
+            ) return false;
+
+            type DirectProjectileBranch = {
+                pools: Record<TargetDamagePool, number>;
+                enemyShieldGateUntil: number;
+                probability: number;
+                defeated: boolean;
+            };
+            const sequentialAggregate = {
+                damageByPool: zeroPools(),
+                uncappedDamageByPool: zeroPools(),
+                poolBreakProbability: zeroPools(),
+            };
+            const nextStates: EncounterPoolState[] = [];
+            let totalTransitions = 0;
+            let killedTimeWeightedSum = 0;
+            let selectedActivePool: DirectTargetDamageResult["activePool"] = "health";
+            let overflowed = false;
+            const stateKey = (branch: DirectProjectileBranch) =>
+                `${encounterStateNumberToPrecision(branch.pools.overguard, 12)}|` +
+                `${encounterStateNumberToPrecision(branch.pools.shields, 12)}|` +
+                `${encounterStateNumberToPrecision(branch.pools.health, 12)}|` +
+                `${Number.isFinite(branch.enemyShieldGateUntil)
+                    ? encounterStateNumberToPrecision(branch.enemyShieldGateUntil, 12)
+                    : String(branch.enemyShieldGateUntil)}|${branch.defeated ? 1 : 0}`;
+            const addBranch = (branches: Map<string, DirectProjectileBranch>, branch: DirectProjectileBranch) => {
+                if (branch.probability <= 1e-15) return;
+                totalTransitions++;
+                if (totalTransitions > maxPoolTransitionsPerEvent) {
+                    overflowed = true;
+                    return;
+                }
+                const key = stateKey(branch);
+                const current = branches.get(key);
+                if (current) current.probability += branch.probability;
+                else branches.set(key, branch);
+            };
+
+            for (const state of encounterPoolStates) {
+                for (const countOutcome of projectileCountOutcomes) {
+                    let branches: DirectProjectileBranch[] = [{
+                        pools: { ...state.pools },
+                        enemyShieldGateUntil: state.enemyShieldGateUntil,
+                        probability: 1,
+                        defeated: isEncounterTargetDefeated(initialHealth, state.pools),
+                    }];
+                    for (let projectileIndex = 0; projectileIndex < countOutcome.count; projectileIndex++) {
+                        const merged = new Map<string, DirectProjectileBranch>();
+                        for (const branch of branches) {
+                            if (branch.defeated) {
+                                addBranch(merged, branch);
+                                if (overflowed) return false;
+                                continue;
+                            }
+                            const projectileState = {
+                                ...state,
+                                pools: branch.pools,
+                                enemyShieldGateUntil: branch.enemyShieldGateUntil,
+                            };
+                            const projectileInput = directInputForState(projectileState);
+                            const projectileHitOutcomes = projectileInput.hitDamageMultiplierOutcomes ??
+                                hitDamageMultiplierOutcomes;
+                            if (!projectileHitOutcomes) return false;
+                            for (const hitOutcome of projectileHitOutcomes) {
+                                const hitProbability = finiteNonNegative(hitOutcome.probability);
+                                if (hitProbability <= 0) continue;
+                                const hitMultiplier = finiteNonNegative(hitOutcome.multiplier);
+                                const hitResult = calculateDirectDamageToInitialPools({
+                                    ...projectileInput,
+                                    health: branch.pools.health,
+                                    shields: branch.pools.shields,
+                                    overguard: branch.pools.overguard,
+                                    expectedProjectiles: 1,
+                                    expectedDamageMultiplier: 1,
+                                    expectedHitDamageMultiplier: hitMultiplier,
+                                    hitDamageMultiplierOutcomes: [{ ...hitOutcome, probability: 1 }],
+                                    precomputedAttackDamageMultiplierOutcomes: [{
+                                        multiplier: hitMultiplier,
+                                        probability: 1,
+                                    }],
+                                    singleProjectileDamageBonus: 0,
+                                    includePoolDamageOutcomes: false,
+                                });
+                                selectedActivePool = hitResult.activePool;
+                                const gateMultiplier = gatedDamageMultiplierFor(projectileState);
+                                const applied = {
+                                    overguard: Math.min(
+                                        branch.pools.overguard,
+                                        finiteNonNegative(hitResult.uncappedDamageByPool.overguard),
+                                    ),
+                                    shields: Math.min(
+                                        branch.pools.shields,
+                                        finiteNonNegative(hitResult.uncappedDamageByPool.shields),
+                                    ),
+                                    health: Math.min(
+                                        branch.pools.health,
+                                        finiteNonNegative(hitResult.uncappedDamageByPool.health) * gateMultiplier,
+                                    ),
+                                };
+                                const nextPools = {
+                                    overguard: Math.max(0, branch.pools.overguard - applied.overguard),
+                                    shields: Math.max(0, branch.pools.shields - applied.shields),
+                                    health: Math.max(0, branch.pools.health - applied.health),
+                                };
+                                const nextEnemyShieldGateUntil = branch.pools.shields > 0 &&
+                                    nextPools.shields <= Number.EPSILON
+                                    ? eventTime + ENEMY_SHIELD_GATE_DURATION_SECONDS
+                                    : branch.enemyShieldGateUntil;
+                                const hitBranchProbability = branch.probability * hitProbability;
+                                const weightedProbability = state.probability * countOutcome.probability *
+                                    hitBranchProbability;
+                                for (const pool of TARGET_POOLS) {
+                                    sequentialAggregate.damageByPool[pool] +=
+                                        applied[pool] * weightedProbability;
+                                    sequentialAggregate.uncappedDamageByPool[pool] +=
+                                        finiteNonNegative(hitResult.uncappedDamageByPool[pool]) * weightedProbability;
+                                    if (branch.pools[pool] > 0 && nextPools[pool] <= Number.EPSILON) {
+                                        sequentialAggregate.poolBreakProbability[pool] += weightedProbability;
+                                    }
+                                }
+                                const defeated = isEncounterTargetDefeated(initialHealth, nextPools);
+                                addBranch(merged, {
+                                    pools: nextPools,
+                                    enemyShieldGateUntil: nextEnemyShieldGateUntil,
+                                    probability: hitBranchProbability,
+                                    defeated,
+                                });
+                                if (overflowed) return false;
+                            }
+                        }
+                        branches = [...merged.values()];
+                    }
+                    for (const branch of branches) {
+                        const probability = state.probability * countOutcome.probability * branch.probability;
+                        if (branch.defeated) {
+                            killedTimeWeightedSum += probability * eventTime;
+                        } else {
+                            nextStates.push({
+                                ...state,
+                                pools: { ...branch.pools },
+                                probability,
+                                enemyShieldGateUntil: branch.enemyShieldGateUntil,
+                            });
+                        }
+                    }
+                }
+            }
+            if (overflowed) return false;
+            const mergedNextStates = mergeEncounterPoolStates(nextStates);
+            if (mergedNextStates.length > maxEncounterPoolStates) return false;
+            aggregate.damageByPool = sequentialAggregate.damageByPool;
+            aggregate.uncappedDamageByPool = sequentialAggregate.uncappedDamageByPool;
+            aggregate.poolBreakProbability = sequentialAggregate.poolBreakProbability;
+            activePool = selectedActivePool;
+            expectedKillTimeWeightedSum += killedTimeWeightedSum;
+            encounterPoolStates = mergedNextStates;
+            finishEncounterPoolTransition();
+            transitionApplied = true;
+            return true;
+        };
+
         tryApplySequentialViralProjectileDamage();
         if (!transitionApplied) tryApplySequentialStatusProjectileDamage();
+        if (!transitionApplied) tryApplySequentialDirectProjectileDamage();
         const exactOutcomeSupported = hitDamageMultiplierOutcomes !== null &&
             Math.abs(expectedDamageMultiplier - projectileCount) <= 1e-9 &&
             !(projectileCount <= 0 && finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 0);

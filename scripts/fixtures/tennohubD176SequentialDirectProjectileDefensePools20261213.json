@@ -1,0 +1,91 @@
+{
+  "id": "D176-SHARED-DIRECT-PROJECTILE-POOL-TRANSITIONS-20261213",
+  "sourceRules": {
+    "multishot": "Each projectile is a separate damage instance: https://wiki.warframe.com/w/Multishot",
+    "enemyShieldGate": "0.1 seconds; body hits deal 5% damage to Health while active: https://wiki.warframe.com/w/Shield_Gating"
+  },
+  "modelScope": {
+    "statusEvents": "none, or all ordinary status types are immune",
+    "maximumProjectiles": 6,
+    "maximumEventTransitions": 1024,
+    "unsupportedInputs": "External/forced/unique statuses, configured DoT or linked sequences, per-hit armor strip, active Magnetic-break events, and over-budget distributions retain existing fallbacks."
+  },
+  "cases": [
+    {
+      "name": "sequential-overguard-shields-gated-health",
+      "input": {
+        "damageByType": { "impact": 1000 },
+        "health": 80,
+        "shields": 100,
+        "overguard": 100,
+        "armor": 0,
+        "expectedProjectiles": 3,
+        "expectedDamageMultiplier": 3,
+        "critChance": 0,
+        "critMultiplier": 2,
+        "enemyShieldGateHitMode": "body",
+        "attackIntervalSeconds": 1,
+        "maxAttacks": 2
+      },
+      "expected": {
+        "timeToKillSeconds": 1,
+        "directDamageByPool": { "overguard": 100, "shields": 100, "health": 80 },
+        "firstVolley": { "overguard": 100, "shields": 100, "health": 50 }
+      }
+    },
+    {
+      "name": "independent-critical-outcomes-per-projectile",
+      "input": {
+        "damageByType": { "impact": 60 },
+        "health": 100,
+        "shields": 100,
+        "overguard": 50,
+        "armor": 0,
+        "expectedProjectiles": 2,
+        "expectedDamageMultiplier": 2,
+        "critChance": 0.5,
+        "critMultiplier": 2,
+        "attackIntervalSeconds": 1,
+        "maxAttacks": 1
+      },
+      "expected": {
+        "directDamageByPool": { "overguard": 50, "shields": 80, "health": 0 },
+        "remainingPools": { "overguard": 0, "shields": 20, "health": 100 }
+      }
+    },
+    {
+      "name": "fractional-projectile-count-branch",
+      "input": {
+        "damageByType": { "impact": 100 },
+        "health": 100,
+        "shields": 50,
+        "overguard": 50,
+        "armor": 0,
+        "expectedProjectiles": 1.5,
+        "expectedDamageMultiplier": 1.5,
+        "projectileCountOutcomes": [
+          { "count": 1, "probability": 0.5 },
+          { "count": 2, "probability": 0.5 }
+        ],
+        "critChance": 0,
+        "critMultiplier": 2,
+        "attackIntervalSeconds": 1,
+        "maxAttacks": 1
+      },
+      "expected": {
+        "directDamageByPool": { "overguard": 50, "shields": 25, "health": 0 },
+        "remainingPools": { "overguard": 0, "shields": 25, "health": 100 }
+      }
+    }
+  ],
+  "validation": {
+    "testFile": "src/domain/logic/__tests__/targetDamage.test.ts",
+    "passed": 252,
+    "total": 252
+  },
+  "limitations": [
+    "Exact synthetic model oracles only; no in-game reproduction was performed.",
+    "No cross-class optimizer-quality holdout or Underframe comparison is included.",
+    "Status-interacting, externally conditioned, linked, and over-budget histories use existing supported branches or their bounded fallback."
+  ]
+}

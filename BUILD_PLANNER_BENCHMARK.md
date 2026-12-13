@@ -1,3 +1,29 @@
+# D176-SHARED-DIRECT-PROJECTILE-POOL-TRANSITIONS-20261213
+
+The direct-only finite encounter path now sequences bounded multishot projectiles through the pool state left by the preceding projectile. This matters when one volley breaks Overguard or Shields: later damage instances can hit the next pool, and an enemy Shield Gate created by a Shield break applies to later pellets in the same volley. The path keeps independent critical outcomes per projectile and branches canonical fractional projectile counts before applying pool transitions.
+
+The path is deliberately narrow. It requires no active ordinary status events (or complete status immunity), no external/forced/unique statuses, no configured DoT or linked attack sequence, no per-hit armor strip, and no active Magnetic-break event. It supports up to six projectiles and stops exact branching at the existing **1,024-transition** event budget; unsupported or over-budget shapes preserve the established fallback. Status-interacting volleys still use the dedicated status-history branches.
+
+Exact synthetic oracles cover three cases:
+
+| Case | Inputs | Expected result |
+| --- | --- | --- |
+| Sequential Overguard → Shields → gated Health | Three 1,000-damage Impact projectiles; 100 Overguard / 100 Shields / 80 Health; body hit | First volley deals 100 Overguard, 100 Shields, and 50 Health; the next attack finishes the remaining 30 Health at **1s Expected TTK**. Aggregate direct result: 100 / 100 / 80. |
+| Per-projectile critical branch | Two 60-damage Impact projectiles; each has 50% Critical Chance and 2× Critical Damage; 50 Overguard / 100 Shields | Overguard damage is **50**; the second projectile independently deals 60 or 100 to Shields, for **80 expected Shield damage** and 20 Shields remaining. |
+| Fractional multishot | 1.5 projectiles at 100 Impact each; 50 Overguard / 50 Shields | The one-projectile branch breaks only Overguard; the two-projectile branch also breaks Shields. Expected damage is **50 Overguard / 25 Shields / 0 Health**, leaving 25 Shields on average. |
+
+`targetDamage.test.ts` passes **252/252**; TypeScript, focused ESLint, `git diff --check`, and the 999-module production build pass. A one-worker full repository suite is still running; it reported an initial failure in `worldStateCache.test.ts`, and its final report is pending. This is a shared-model correction validated with exact synthetic oracles; it is not an optimizer-quality holdout, Underframe comparison, or proof of native in-game same-frame ordering for every projectile type.
+
+Four actual optimizer smoke runs were also scored on Corpus / 1,000,000 Health / 100 Shields / 100 Overguard / 0 Armor with all status types immune, Realistic state, eight slots, and up to three Forma. Braton Prime / Normal Attack, Cedo / Normal Attack, Acceltra Prime / Rocket Explosion, and Gram Prime / Heavy Slam Attack each returned a legal three-Forma build; one sampled legal two-mod replacement per profile produced no improvement. Optimizer elapsed times were 31.63s, 16.50s, 23.02s, and 14.14s, respectively. The samples each cover one pair from roughly 48–51 thousand raw tuples, so this is only a path/score smoke across rifle, shotgun, explosive-area, and melee attack shapes. It does not establish optimizer quality or global optimality.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD176SequentialDirectProjectileDefensePools20261213.json`
+- `scripts/fixtures/tennohubD176BratonDirectPoolSmoke20261213.json`
+- `scripts/fixtures/tennohubD176CedoDirectPoolSmoke20261213.json`
+- `scripts/fixtures/tennohubD176AcceltraDirectPoolSmoke20261213.json`
+- `scripts/fixtures/tennohubD176GramPrimeDirectPoolSmoke20261213.json`
+
 # D175-STRICT-WINDOW-FULL-TAIL-UNDERFRAME-AUDIT-20261213
 
 The Underframe comparison harness had described its default score as the production strict-window objective. The helper actually reports a **full-tail rate for attacks scheduled during `[0,5s)`**: DoT and attached-damage ticks from those attacks continue past five seconds. The production optimizer uses a strict event-time cutoff. The harness now labels `score.damagePerSecond` as full-tail and identifies the optional `strictWindowBreakdown` as the strict score.

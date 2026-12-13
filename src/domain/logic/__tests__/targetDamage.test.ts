@@ -4725,6 +4725,84 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(80, 10);
     });
 
+    it("routes direct-only multishot projectiles through sequential defense-pool breaks", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            health: 80,
+            shields: 100,
+            overguard: 100,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 2,
+            expectedProjectiles: 3,
+            expectedDamageMultiplier: 3,
+            critChance: 0,
+            critMultiplier: 2,
+            enemyShieldGateHitMode: "body",
+        });
+
+        // Pellet one breaks Overguard, pellet two breaks Shields, and the
+        // resulting 0.1s enemy Shield Gate reduces pellet three to 5% Health
+        // damage. The second attack then finishes the remaining Health.
+        expect(result.timeToKillSeconds).toBeCloseTo(1, 10);
+        expect(result.directDamageByPool).toEqual({ overguard: 100, shields: 100, health: 80 });
+    });
+
+    it("branches critical outcomes per direct projectile before crossing defense pools", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 60 },
+            health: 100,
+            shields: 100,
+            overguard: 50,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            critChance: 0.5,
+            critMultiplier: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        // The first projectile always consumes the 50 Overguard. The second
+        // independently deals 60 or 120 to Shields, capped at 100.
+        expect(result.directDamageByPool.overguard).toBeCloseTo(50, 10);
+        expect(result.directDamageByPool.shields).toBeCloseTo(80, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(0, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(20, 10);
+    });
+
+    it("keeps fractional direct-projectile counts attached to defense-pool branches", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 100,
+            shields: 50,
+            overguard: 50,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            critChance: 0,
+            critMultiplier: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+        });
+
+        // The one-projectile branch only breaks Overguard. In the two-projectile
+        // branch the second hit breaks Shields and starts a gate, with no later
+        // pellet to reach Health. Pool damage therefore remains branch-correlated.
+        expect(result.directDamageByPool.overguard).toBeCloseTo(50, 10);
+        expect(result.directDamageByPool.shields).toBeCloseTo(25, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(0, 10);
+        expect(result.remainingPools.overguard).toBeCloseTo(0, 10);
+        expect(result.remainingPools.shields).toBeCloseTo(25, 10);
+    });
+
     it("applies earlier Corrosive procs to later pellets in the same volley", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
