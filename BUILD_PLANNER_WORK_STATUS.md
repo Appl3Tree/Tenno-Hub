@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (Expected TTK saturated Galvanized feedback short-circuit)
+
+- **Shared scoring path:** the Realistic Expected TTK feedback loop now stops when every eligible Galvanized per-status on-kill condition has the same individual stack estimate at the current and next kill rates. It only takes this shortcut when no headshot/weak-point kill effects also depend on cadence and the Galvanized condition carries no other nonzero stats. Other builds retain the existing feedback iterations. The comparison calls the same stack estimator used by damage math.
+- **Exact Braton control:** the Corpus mixed-pool full-catalog audit matches the saved D150 fixture across all **29** non-timing fields: same eight-mod build, **3.9117679375892713s TTK**, **766,916.6596443945 DPS**, all **224** exact legal one-mod neighbors, and no improving neighbor.
+- **Latency signal:** the post-change optimizer run took **134,723.9ms**, versus **155,306.9ms** in the saved D150 run (**13.25% lower**). This is one uncontrolled desktop comparison and not a stable or browser Worker speedup claim.
+- **Validation:** the new saturated-stack Expected TTK regression passes **1/1**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build pass. Full-repository suite validation remains open; the latest aggregate attempt reported long optimizer-test timeouts without a final clean result.
+- **Details:** D152 in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (shared hit-outcome normalization allocation reduction)
 
 - **Shared math path:** damage-hit outcomes and projectile DoT seed rows now build canonical merge keys in fixed type order without sorting/allocating temporary entry arrays. Normalization updates only fresh internal outcome objects instead of cloning each normalized row. Per-hit probability precision, merge keys, event branching, and candidate coverage are unchanged.

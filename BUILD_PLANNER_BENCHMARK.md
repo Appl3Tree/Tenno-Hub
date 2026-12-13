@@ -1,3 +1,19 @@
+# D152-EXPECTED-TTK-SATURATED-GALVANIZED-FEEDBACK-SHORT-CIRCUIT-20261212
+
+Realistic Expected TTK estimates repeated-target kill cadence through a feedback loop because Galvanized per-status direct-hit bonuses depend on active on-kill stacks. The loop now exits after a scored rate when every such conditional has the same individual stack estimate at that rate and the next rate. This is safe only when no `onHeadshotKill` or `onWeakPointKill` effects also depend on cadence and each relevant Galvanized condition contains no other nonzero stat. The comparison uses `estimateDeterministicKillStackCount`, the same helper used by damage calculation. All other builds keep the existing iteration path; the iteration limit, encounter math, and optimizer candidate coverage are unchanged.
+
+The saturated-stack regression uses a fast, status-capable synthetic Primary and a two-stack per-status on-kill effect. Its Realistic finite Expected TTK and damage rate match the explicit Fully Stacked state. The test passes **1/1**.
+
+The refreshed Braton Prime / Normal Attack / Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic full-catalog audit matches the saved D150 fixture across all **29** non-timing fields. It returns the same eight mods, **3.9117679375892713s Expected TTK**, **766,916.6596443945 DPS**, all **224** exact legal one-mod neighbors, and no improving neighbor. Its optimizer time was **134,723.9ms**, compared with **155,306.9ms** in the saved D150 run (**13.25% lower**). This is one uncontrolled desktop comparison, not a stable performance claim or browser Worker measurement.
+
+Validation: the new focused Expected TTK regression passed **1/1**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **999-module** production build passed. The full repository suite remains open; the latest aggregate attempt reported long optimizer-test timeouts and did not provide a clean final result. The previous profile run was contended by that suite and is not used as a timing comparison. No weapon-specific scoring or browser UI changed.
+
+Reproduce the exact Braton neighborhood with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+```
+
 # D151-SHARED-HIT-OUTCOME-NORMALIZATION-ALLOCATION-REDUCTION-20261212
 
 The D150 Braton mixed-pool Expected TTK profile showed substantial time and garbage collection in repeated hit-outcome and projectile DoT seed normalization. The shared implementation now uses fixed status-type key order instead of per-row `Object.entries` / sort / map / join pipelines. Hit-outcome normalization also sums and normalizes probabilities in place on rows created by that call, avoiding a second full set of clones. Canonical key precision remains 12 digits for hit outcomes and 11 digits for attack projectile outcomes; score math, branch bounds, and search coverage are unchanged.

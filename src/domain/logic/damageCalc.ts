@@ -1844,7 +1844,7 @@ function estimateDecayingHitStackCount(ratePerSecond: number, durationSeconds: n
  * successive kills reach and maintain the stack cap; if the gap is longer,
  * one stack is active for only the duration portion of each kill interval.
  */
-function estimateDeterministicKillStackCount(ratePerSecond: number, durationSeconds: number, maxStacks: number): number {
+export function estimateDeterministicKillStackCount(ratePerSecond: number, durationSeconds: number, maxStacks: number): number {
     const stackCap = Math.max(0, Math.floor(Number.isFinite(maxStacks) ? maxStacks : 0));
     const rate = Math.max(0, Number.isFinite(ratePerSecond) ? ratePerSecond : 0);
     const duration = Math.max(0, Number.isFinite(durationSeconds) ? durationSeconds : 0);

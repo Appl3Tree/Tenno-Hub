@@ -21,6 +21,7 @@ import {
     calculateBuildForExpectedEncounter,
     calculateMeleeAverageDps,
     avgHitDamageMultiplier,
+    estimateDeterministicKillStackCount,
     DEFAULT_CONDITIONAL_STATE,
     normalizeCriticalPrecisionHeadshotProjectiles,
     normalizeCriticalMutationPriorKills,
@@ -3935,6 +3936,44 @@ function getFixedWindowScoringEffects(
     });
 }
 
+function hasSameGalvanizedKillStackState(
+    effects: (ModEffect | null)[],
+    firstKillRatePerSecond: number,
+    secondKillRatePerSecond: number,
+): boolean {
+    let foundRateSensitiveEffect = false;
+    for (const effect of effects) {
+        for (const conditional of effect?.conditionalEffects ?? []) {
+            if (conditional.trigger === "onHeadshotKill" || conditional.trigger === "onWeakPointKill") {
+                // These trigger estimates also depend on kill cadence, so the
+                // Galvanized-only fixed point cannot be short-circuited.
+                return false;
+            }
+            if (conditional.trigger !== "onKill" || (conditional.stats.directDamagePerStatusBonus ?? 0) <= 0) continue;
+            if (Object.entries(conditional.stats).some(([key, value]) =>
+                key !== "directDamagePerStatusBonus" && value !== undefined && value !== null && value !== 0,
+            )) {
+                // Keep the shortcut limited to effects whose only rate-sensitive
+                // stat is the Galvanized-style per-status direct-hit bonus.
+                return false;
+            }
+            foundRateSensitiveEffect = true;
+            const firstStacks = estimateDeterministicKillStackCount(
+                firstKillRatePerSecond,
+                conditional.durationSeconds,
+                conditional.maxStacks ?? 1,
+            );
+            const secondStacks = estimateDeterministicKillStackCount(
+                secondKillRatePerSecond,
+                conditional.durationSeconds,
+                conditional.maxStacks ?? 1,
+            );
+            if (firstStacks !== secondStacks) return false;
+        }
+    }
+    return foundRateSensitiveEffect;
+}
+
 function expectedEncounterScoreForEffects(
     weapon: WeaponEntry,
     effects: (ModEffect | null)[],
@@ -3995,6 +4034,11 @@ function expectedEncounterScoreForEffects(
         if (result.timeToKillSeconds === null || result.timeToKillSeconds <= 0) return result;
         const nextKillRatePerSecond = 1 / result.timeToKillSeconds;
         if (nextKillRatePerSecond <= expectedKillRatePerSecond * (1 + 1e-6)) return result;
+        if (hasSameGalvanizedKillStackState(effects, expectedKillRatePerSecond, nextKillRatePerSecond)) {
+            // Every cadence-sensitive stack remains unchanged at the next
+            // estimate, so another encounter simulation would be identical.
+            return result;
+        }
         expectedKillRatePerSecond = nextKillRatePerSecond;
     }
     return expectedEncounterScoreForEffectsAtKillRate(
