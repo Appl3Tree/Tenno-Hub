@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-12
 
+## CURRENT CHECKPOINT — 2026-12-12 (refreshed-catalog Expected TTK holdout)
+
+- **Cross-class pair sample:** seed `20261230` sampled 32 legal two-mod replacements in each of 12 mixed-defense Corpus profiles using 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. It found **0 improvements across 384 legal pairs**, from 776 proposals out of 573,132 raw tuples. The profiles cover Braton Prime, Cedo, Laetum, Soma Prime, Broken War, Kuva Nukor, Nataruk, Torid, Acceltra Prime, Corvas Prime, Helstrum, and Arca Titron.
+- **Exact neighborhood:** on the same refreshed catalog, Braton Prime / Normal Attack returned **3.911768s Expected TTK** and had no improving exact one-mod move across **224** legal neighbors. The best neighbor tied the TTK and score.
+- **Runtime and limits:** the 12 optimizer calls totaled **1,453.97s** (24.23 minutes) in local Node; Braton's exact-neighborhood optimizer call took **155.31s**. This is not browser Worker latency. The sample is narrow, same-model evidence, not a global optimum or Underframe comparison. The full repository suite remains open.
+- **Fixtures:** `scripts/fixtures/tennohubD150PostRefreshExpectedTtkMixedPoolsPairSample20261212.json` and `scripts/fixtures/tennohubD150BratonPrimeCorpusMixedPoolsExpectedTtkNeighborhood20261212.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-12 (post-refresh fixed-window optimizer audit)
 
 - **Refreshed-catalog result:** the merged catalog refresh expanded Braton Prime's candidate pool from 106 to 110 mods. On Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, the current optimizer now selects Caustic Induction R3 and Primed Bane Of Corpus R10 in a legal 59/60, three-Forma build scoring **235,143.748 DPS** (**1,175,718.739 damage in [0,5s)**), above the earlier 220,461.055 result.

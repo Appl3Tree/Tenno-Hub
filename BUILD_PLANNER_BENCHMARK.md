@@ -1,3 +1,40 @@
+# D150-POST-REFRESH-EXPECTED-TTK-MIXED-POOL-HOLDOUT-20261212
+
+Using the refreshed catalog, seed `20261230` sampled **32** exact legal two-mod replacements for each of 12 cross-class Expected TTK profiles on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each profile used eight mod slots, a Catalyst, up to three Forma, and no Arcane or Exilus search.
+
+The audit exact-scored **384** legal pairs, examining **776** proposals out of **573,132** raw tuples (**0.1354%**). It found **zero improving pairs**. Results:
+
+| Weapon / attack | Optimizer TTK | Best sampled TTK | Improving pairs |
+| --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 3.911768s | 8.299502s | 0 |
+| Cedo / Normal Attack | 10.486979s | 13.665547s | 0 |
+| Laetum / Normal Attack | 4.000000s | 12.536528s | 0 |
+| Soma Prime / Fully Spooled | 5.964725s | 10.022743s | 0 |
+| Broken War / Normal Attack | 38.984453s | 50.999960s | 0 |
+| Kuva Nukor / Normal Attack | 3.562500s | 6.500000s | 0 |
+| Nataruk / Perfect Shot | 5.861845s | 9.034814s | 0 |
+| Torid / Grenade Impact | 7.500000s | 10.509524s | 0 |
+| Acceltra Prime / Rocket Explosion | 3.473684s | 4.583756s | 0 |
+| Corvas Prime / Charged Shot | 5.700644s | 8.497019s | 0 |
+| Helstrum / Explosion | 206.000000s | 259.000000s | 0 |
+| Arca Titron / Heavy Slam Attack | 5.938865s | 9.098029s | 0 |
+
+Braton Prime's refreshed full-pool audit independently found no improving one-mod change across **224** legal neighbors at **3.911768s** TTK. The best one-mod neighbor tied the score. That optimizer call took **155.31s**; all 12 optimizer calls in the pair audit totaled **1,453.97s** (24.23 minutes) in desktop Node. This is a material latency cost, not a browser Worker measurement.
+
+The samples cover about **0.1354%** of the raw pair proposal universe. They are bounded same-model checks, not exhaustive pair search, global-optimality evidence, an Underframe comparison, or live-game validation. The full repository suite remains open.
+
+Reproduce with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --seed=20261230 --samples=32 --swap-size=2 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD150PostRefreshExpectedTtkMixedPoolsPairSample20261212.json
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon='Braton Prime' --attack='Normal Attack' --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3
+```
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD150PostRefreshExpectedTtkMixedPoolsPairSample20261212.json`
+- `scripts/fixtures/tennohubD150BratonPrimeCorpusMixedPoolsExpectedTtkNeighborhood20261212.json`
+
 # D149-POST-REFRESH-FIXED-WINDOW-OPTIMIZER-AUDIT-20261212
 
 After the latest remote catalog refresh was merged, Braton Prime's mod candidate pool grew from 106 to 110 mods. Re-running the same Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic fixed-window setup produced a stronger build: Rime Rounds R3, High Voltage R3, Caustic Induction R3, Serration R10, Magnetic Capacity R3, Primed Bane Of Corpus R10, Split Chamber R5, and Vile Acceleration R5. It scores **235,143.748 DPS** (**1,175,718.739 damage in `[0,5s)`**) at **59/60** capacity with three Forma.
