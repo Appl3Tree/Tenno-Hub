@@ -8,7 +8,7 @@ Last updated: 2026-12-13
 - **Cross-check:** the Torid / Grenade Impact profile retained the D163 optimizer build at **39,365.2964 DPS** and no sampled pair improved it. Its best sampled alternative scored **33,050.8025 DPS**. This is an independent seed from D163's regression-discovery and first holdout runs.
 - **Runtime and scope:** the 12 optimizer calls totaled **437.4s** in desktop Node; this is not a browser Worker benchmark. The sample checks the fixed Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic `[0,5s)` setup and does not establish exhaustive pair quality, global optimality, Underframe superiority, or gameplay accuracy. No production code changed.
 - **Fixture:** `scripts/fixtures/tennohubFixedWindowStrictMixedDefensePairSampleSeed20261249D163.json`.
-- **Sync:** pending the D164 documentation/fixture push and port-80 checkout update.
+- **Sync:** commit `67dabde9` is pushed to remote `main`. The D164 documentation and fixture are applied to the port-80 checkout; the JSON parses and matches the committed fixture semantically. Existing local edits were preserved.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D163 mixed-pool fixed-window faction/status pair reserve)
 
