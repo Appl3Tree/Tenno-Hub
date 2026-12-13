@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D190 Braton Prime Underframe-list replay)
+
+- **Same-model comparison:** a saved Braton Prime / Normal Attack Underframe list and the current Tenno-Hub Expected TTK candidate were both scored on Grineer / 100,000 Health / 3,000 Armor / Realistic. Modeled TTK fell **2.197561s → 0.998457s** (54.56%); expected encounter DPS rose 45,505 → 100,154.55. Both legal builds use 60/60 capacity and three Forma.
+- **Limits:** the native Auto Build ranking objective was not verified as finite Expected TTK. This is one rifle build-choice signal under a shared local scorer, not native parity, live-game accuracy, or broad superiority evidence.
+- **Fixture:** `scripts/fixtures/tennohubD190BratonPrimeUnderframeMatchedCurrentSourceExpectedTtk20261213.json`.
+- **Next:** continue cross-class shared-math comparisons and exact encounter validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D188–D189 current-source Underframe list replays)
 
 - **Same-model comparisons:** rescored saved Underframe Auto Build lists and current Tenno-Hub Expected TTK candidates for Lex Prime and Cedo with the same finite encounter scorer on each profile's Grineer / 100,000 Health / 3,000 Armor / Realistic target. Modeled TTK fell **1.9231s → 1.3462s** for Lex Prime (30.00%) and **5.4734s → 2.8907s** for Cedo (47.19%). The captured lists used three Forma; the legal Tenno-Hub candidates used two and one Forma, respectively, within the same three-Forma cap.

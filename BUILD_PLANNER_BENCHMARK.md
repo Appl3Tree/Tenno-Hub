@@ -10539,3 +10539,23 @@ node --import tsx/esm scripts/compareCedoUnderframeMatched.ts
 ```
 
 # D187-LEX-PRIME-CORPUS-STATUS-ACTIVE-EXACT-ONE-MOD-20261213
+# D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213
+
+Rescored a captured Braton Prime / Normal Attack Underframe Auto Build and the current Tenno-Hub Expected TTK candidate on the same Tenno-Hub finite encounter model: Grineer / 100,000 Health / 3,000 Armor / Realistic, eight standard slots, Catalyst, and up to three Forma. Both builds are legal at **60/60 capacity and three Forma**.
+
+| Build | Expected TTK | Expected encounter DPS | Attacks |
+| --- | ---: | ---: | ---: |
+| Captured Underframe Auto Build | 2.197561s | 45,505.00 | 41 |
+| Tenno-Hub Expected TTK candidate | 0.998457s | 100,154.55 | 23 |
+
+This is a **54.56% lower modeled TTK** for one saved rifle build-choice comparison. It is not a native Underframe score comparison: the same Tenno-Hub evaluator scored both lists, and Underframe's internal Auto Build objective was not confirmed to be finite Expected TTK. It does not establish broad superiority or live-game accuracy.
+
+Fixture: `scripts/fixtures/tennohubD190BratonPrimeUnderframeMatchedCurrentSourceExpectedTtk20261213.json`.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBratonAutoBuild.ts --state=realistic
+```
+
+# D189-SAVED-UNDERFRAME-BUILD-REPLAYS-LEX-CEDO-CURRENT-SOURCE-20261213

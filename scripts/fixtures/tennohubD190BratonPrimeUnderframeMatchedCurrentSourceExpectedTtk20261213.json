@@ -1,0 +1,78 @@
+{
+  "method": {
+    "weapon": "Braton Prime",
+    "attack": "Normal Attack",
+    "faction": "Grineer",
+    "target": {
+      "description": "Grineer custom target: 100,000 Health / 3,000 Armor",
+      "health": 100000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000,
+      "toxinBypassesShields": true
+    },
+    "conditionalState": "realistic",
+    "objective": "timeToKill",
+    "arcane": null,
+    "exilus": null,
+    "catalyst": true,
+    "maximumForma": 3,
+    "sharedEvaluator": "Both fixed lists are scored by Tenno-Hub's finite Expected TTK model. This does not make the native Underframe Auto Build objective or DPS simulator equivalent."
+  },
+  "underframeAutoBuild": {
+    "name": "Underframe Auto Build capture",
+    "mods": [
+      "Malignant Force R3",
+      "High Voltage R3",
+      "Rime Rounds R3",
+      "Galvanized Chamber R10",
+      "Vile Acceleration R5",
+      "Galvanized Aptitude R10",
+      "Vital Sense R5",
+      "Primed Bane Of Grineer R10"
+    ],
+    "capacity": {
+      "legal": true,
+      "used": 60,
+      "available": 60,
+      "forma": 3,
+      "formaLimit": 3
+    },
+    "commonModel": {
+      "objective": "timeToKill",
+      "finiteExpectedTtkSeconds": 2.1975607076145485,
+      "expectedDamagePerSecond": 45504.99999999998,
+      "attacks": 41,
+      "screeningScore": 40640.67752591854
+    }
+  },
+  "tennoHubOptimizer": {
+    "name": "Tenno-Hub Expected TTK optimizer",
+    "mods": [
+      "Malignant Force R3",
+      "Rime Rounds R3",
+      "Vile Acceleration R5",
+      "Caustic Induction R3",
+      "Primed Bane Of Grineer R10",
+      "Galvanized Chamber R10",
+      "Galvanized Aptitude R10",
+      "Hammer Shot R3"
+    ],
+    "capacity": {
+      "legal": true,
+      "used": 60,
+      "available": 60,
+      "forma": 3,
+      "formaLimit": 3
+    },
+    "commonModel": {
+      "objective": "timeToKill",
+      "finiteExpectedTtkSeconds": 0.9984569301987838,
+      "expectedDamagePerSecond": 100154.54545454547,
+      "attacks": 23,
+      "screeningScore": 124842.66595832999
+    },
+    "refinementCandidates": 423,
+    "refined": true
+  }
+}
