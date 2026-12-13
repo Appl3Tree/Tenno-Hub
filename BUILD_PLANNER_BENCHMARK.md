@@ -1,3 +1,15 @@
+# D193-BOUNDED-CRITICAL-CORROSIVE-VOLLEY-HISTORIES-20261213
+
+The scoped D192 8,192-transition budget now uses the actual per-pellet hit-outcome × status-outcome branch count. This admits bounded critical/status combinations while retaining the single-pool, no-Shields/no-Overguard, Corrosive-only, deterministic-projectile-count guard. The six-pellet regression has two critical outcomes and two Corrosive outcomes per pellet, so its full tree requires **5,460 cumulative transitions**.
+
+Independent enumeration of all **4,096** paired critical/proc masks produces **762.029499 Health damage** and **3 expected Corrosive applications**; the simulator returns 762.029499 within `3e-12`. D192's deterministic-hit 12-pellet oracle remains exact at 8,190 transitions. A 13-pellet binary Corrosive history still exceeds the 8,192 budget and uses the existing clean fallback. `targetDamage.test.ts` passes **259/259**; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass.
+
+Port-80 sync: the full local `targetDamage.test.ts` file passes **259/259**.
+
+Fixture: `scripts/fixtures/tennohubD193CorrosiveCriticalTransitionOracle20261213.json`.
+
+Regression: `keeps six-pellet critical and Corrosive histories exact within the extended budget` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 # D192-BOUNDED-EXACT-CORROSIVE-VOLLEY-EXTENSION-20261213
 
 The D183 twelve-pellet Corrosive diagnostic exposed a 39.439737 Health-damage shortfall when its 8,190-transition binary tree exceeded the general 1,024 per-event limit. The status-history path now permits an 8,192-transition budget only when all of these conditions hold: a single encounter pool state with no Shields or Overguard, one eligible status type (Corrosive), deterministic hit and projectile-count outcomes, and a 10–12 pellet volley with no more than one status roll per pellet. Other shapes retain the general budget.

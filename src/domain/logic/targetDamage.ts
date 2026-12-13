@@ -3124,40 +3124,6 @@ export function simulateExpectedWeaponEncounter(
             }
             if (types.length === 0 || totalEligibleWeight <= 0) return false;
 
-            // A deterministic single-target Corrosive-only volley has a
-            // compact, bounded status tree even when its 10–12 pellets exceed
-            // the general per-event budget: at most 8,190 cumulative branch
-            // transitions for 12 independent binary proc outcomes. Keep the
-            // general budget for mixed statuses, pools, hit outcomes, and
-            // larger volleys so their work remains tightly bounded.
-            const singlePoolState = encounterPoolStates.length === 1
-                ? encounterPoolStates[0]
-                : undefined;
-            const singleProjectileCount = supportedProjectileCounts.length === 1
-                ? supportedProjectileCounts[0]
-                : undefined;
-            const hasSingleDeterministicHitOutcome = hitDamageMultiplierOutcomes.length === 1 &&
-                Math.abs(finiteNonNegative(hitDamageMultiplierOutcomes[0]?.probability) - 1) <= 1e-9;
-            const useExtendedCorrosiveTransitionBudget =
-                types.length === 1 &&
-                types[0] === "corrosive" &&
-                corrosiveArmorPathEnabled &&
-                !statusCountDamagePathEnabled &&
-                !magneticWithinVolleyPathEnabled &&
-                singlePoolState !== undefined &&
-                singlePoolState.pools.overguard <= Number.EPSILON &&
-                singlePoolState.pools.shields <= Number.EPSILON &&
-                singleProjectileCount !== undefined &&
-                singleProjectileCount.count >= 10 &&
-                singleProjectileCount.count <= 12 &&
-                Math.abs(singleProjectileCount.count - Math.round(singleProjectileCount.count)) <= 1e-9 &&
-                Math.abs(projectileCount - singleProjectileCount.count) <= 1e-9 &&
-                statusRolls / singleProjectileCount.count <= 1 + 1e-9 &&
-                hasSingleDeterministicHitOutcome;
-            const statusTransitionBudget = useExtendedCorrosiveTransitionBudget
-                ? 8_192
-                : maxPoolTransitionsPerEvent;
-
             const statusOutcomesForPoolAvailability = (magneticAvailable: boolean) => {
                 const eligibleWeight = types.reduce((sum, type) =>
                     sum + (type === "magnetic" && !magneticAvailable
@@ -3193,6 +3159,54 @@ export function simulateExpectedWeaponEncounter(
                     (perProjectileMagneticAvailableOutcomes === null ||
                         perProjectileMagneticUnavailableOutcomes === null))
             ) return false;
+
+            // Some single-pool Corrosive-only volleys have a small enough
+            // complete hit × status tree for exact same-volley scoring even
+            // when it exceeds the general event budget. Bound the full tree
+            // from the actual per-projectile outcome counts, and widen only
+            // the simple, deterministic-projectile case with no Shields or
+            // Overguard. Mixed status and defense histories keep the default.
+            const singlePoolState = encounterPoolStates.length === 1
+                ? encounterPoolStates[0]
+                : undefined;
+            const singleProjectileCount = supportedProjectileCounts.length === 1
+                ? supportedProjectileCounts[0]
+                : undefined;
+            const hitOutcomeBranchCount = hitDamageMultiplierOutcomes.filter((outcome) =>
+                finiteNonNegative(outcome.probability) > 1e-15,
+            ).length;
+            const statusOutcomeBranchCount = (perProjectileStatusOutcomes ?? []).filter((outcome) =>
+                finiteNonNegative(outcome.probability) > 1e-15,
+            ).length;
+            const branchCountPerProjectile = hitOutcomeBranchCount * statusOutcomeBranchCount;
+            let fullTreeTransitionUpperBound = 0;
+            let branchesAtProjectile = 1;
+            if (singleProjectileCount && branchCountPerProjectile > 0) {
+                for (let projectileIndex = 0; projectileIndex < singleProjectileCount.count; projectileIndex++) {
+                    branchesAtProjectile *= branchCountPerProjectile;
+                    fullTreeTransitionUpperBound += branchesAtProjectile;
+                    if (fullTreeTransitionUpperBound > 8_192) break;
+                }
+            }
+            const useExtendedCorrosiveTransitionBudget =
+                types.length === 1 &&
+                types[0] === "corrosive" &&
+                corrosiveArmorPathEnabled &&
+                !statusCountDamagePathEnabled &&
+                !magneticWithinVolleyPathEnabled &&
+                singlePoolState !== undefined &&
+                singlePoolState.pools.overguard <= Number.EPSILON &&
+                singlePoolState.pools.shields <= Number.EPSILON &&
+                singleProjectileCount !== undefined &&
+                singleProjectileCount.count <= 12 &&
+                Math.abs(singleProjectileCount.count - Math.round(singleProjectileCount.count)) <= 1e-9 &&
+                Math.abs(projectileCount - singleProjectileCount.count) <= 1e-9 &&
+                statusRolls / singleProjectileCount.count <= 1 + 1e-9 &&
+                fullTreeTransitionUpperBound > maxPoolTransitionsPerEvent &&
+                fullTreeTransitionUpperBound <= 8_192;
+            const statusTransitionBudget = useExtendedCorrosiveTransitionBudget
+                ? 8_192
+                : maxPoolTransitionsPerEvent;
 
             const typeBits = new Map(types.map((type, index) => [type, 1 << index]));
             const statusDuration = Object.fromEntries(types.map((type) => [

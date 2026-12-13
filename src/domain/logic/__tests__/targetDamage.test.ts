@@ -4972,6 +4972,53 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.corrosive).toBeCloseTo(projectileCount / 2, 10);
     });
 
+    it("keeps six-pellet critical and Corrosive histories exact within the extended budget", () => {
+        const projectileCount = 6;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1 },
+            statusRollsPerAttack: projectileCount / 2,
+        });
+
+        let independentlyEnumeratedDamage = 0;
+        const outcomeCount = 2 ** projectileCount;
+        for (let criticalMask = 0; criticalMask < outcomeCount; criticalMask++) {
+            for (let procMask = 0; procMask < outcomeCount; procMask++) {
+                let corrosiveStacks = 0;
+                let damage = 0;
+                for (let pellet = 0; pellet < projectileCount; pellet++) {
+                    const armorStrip = corrosiveStacks <= 0
+                        ? 0
+                        : Math.min(0.8, 0.26 + 0.06 * (corrosiveStacks - 1));
+                    const criticalMultiplier = (criticalMask & (1 << pellet)) !== 0 ? 2 : 1;
+                    damage += 100 * criticalMultiplier * enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+                    if ((procMask & (1 << pellet)) !== 0) corrosiveStacks++;
+                }
+                independentlyEnumeratedDamage += damage / (outcomeCount ** 2);
+            }
+        }
+
+        // Each pellet can independently crit and proc. The full tree contains
+        // 5,460 cumulative hit/status transitions, below the scoped 8,192 cap.
+        expect(result.directDamageByPool.health).toBeCloseTo(independentlyEnumeratedDamage, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(projectileCount / 2, 10);
+    });
+
     it("keeps twelve-pellet single-target Corrosive histories exact within the extended budget", () => {
         const projectileCount = 12;
         const result = simulateExpectedWeaponEncounter({

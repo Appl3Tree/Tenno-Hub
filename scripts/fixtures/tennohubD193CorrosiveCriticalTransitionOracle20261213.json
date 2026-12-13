@@ -1,0 +1,33 @@
+{
+  "change": "Bound the extended same-volley transition budget from hit-outcome × status-outcome branches for a single-pool Corrosive-only target.",
+  "scenario": {
+    "damageByType": { "impact": 100 },
+    "rawDamageByType": { "impact": 100 },
+    "baseDamageTotal": 100,
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100,
+    "projectiles": 6,
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "corrosiveProcProbabilityPerPellet": 0.5
+  },
+  "independentOracle": {
+    "criticalHistories": 64,
+    "corrosiveProcHistories": 64,
+    "combinedHistories": 4096,
+    "cumulativeTransitions": 5460,
+    "transitionBudget": 8192,
+    "expectedCorrosiveApplications": 3,
+    "healthDamage": 762.0294991472293,
+    "simulatorHealthDamage": 762.0294991472263,
+    "difference": -3.069544618483633e-12,
+    "exact": true
+  },
+  "scope": [
+    "The extended budget still requires one encounter pool state with no Shields or Overguard, Corrosive as the only eligible status, deterministic integer projectile count, no more than one status roll per projectile, and a complete hit × status transition upper bound no greater than 8,192.",
+    "Mixed statuses, additional pool states, and larger branch trees retain the 1,024-transition fallback.",
+    "This does not make full encounter status, pool, tick, and kill histories jointly exact."
+  ]
+}

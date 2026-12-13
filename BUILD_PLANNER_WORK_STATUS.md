@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D193 bounded critical × Corrosive volley histories)
+
+- **Shared-model correction:** the scoped 8,192-transition Corrosive-only health-pool path now derives its bound from the actual per-pellet hit-outcome × status-outcome branch count. It can preserve small critical/status combinations alongside the D192 deterministic-hit 12-pellet case; projectile count must still be deterministic and the target must have no Shields or Overguard.
+- **Exact oracle:** six pellets with independent 50% 2× critical hits and 50% Corrosive procs generate **5,460** cumulative transitions. Independent enumeration of all 4,096 paired critical/proc histories matches **762.029499 Health damage** and **3 expected Corrosive applications**. The 12-pellet 8,190-transition case stays exact; 13-pellet binary histories exceed 8,192 and retain the fallback.
+- **Validation:** `targetDamage.test.ts` passes **259/259**; test-project TypeScript, focused ESLint, fixture JSON parsing, `git diff --check`, and the **999-module** production build pass.
+- **Limits:** the expanded budget remains restricted to the single-pool Corrosive-only shape. It does not make mixed status, multiple defense pools, DoT ticks, or kill histories jointly exact over a full encounter.
+- **Fixture:** `scripts/fixtures/tennohubD193CorrosiveCriticalTransitionOracle20261213.json`.
+- **Port-80 sync:** source, regression, fixture, and docs are applied to the local checkout; its full `targetDamage.test.ts` file passes **259/259**. This is a scorer-only change with no UI control changes.
+- **Next:** continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D192 bounded exact Corrosive volley extension)
 
 - **Shared-model correction:** single-target, single-pool volleys with only Corrosive status, deterministic hit/projectile outcomes, and 10–12 pellets can use an 8,192 cumulative-transition budget. This retains the 12-pellet binary status tree exactly (8,190 attempted branch transitions) while mixed statuses, multiple defense pools, stochastic hit outcomes, and larger volleys keep the general 1,024 bound.
