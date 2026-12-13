@@ -3123,6 +3123,41 @@ export function simulateExpectedWeaponEncounter(
                 totalEligibleWeight += weight;
             }
             if (types.length === 0 || totalEligibleWeight <= 0) return false;
+
+            // A deterministic single-target Corrosive-only volley has a
+            // compact, bounded status tree even when its 10–12 pellets exceed
+            // the general per-event budget: at most 8,190 cumulative branch
+            // transitions for 12 independent binary proc outcomes. Keep the
+            // general budget for mixed statuses, pools, hit outcomes, and
+            // larger volleys so their work remains tightly bounded.
+            const singlePoolState = encounterPoolStates.length === 1
+                ? encounterPoolStates[0]
+                : undefined;
+            const singleProjectileCount = supportedProjectileCounts.length === 1
+                ? supportedProjectileCounts[0]
+                : undefined;
+            const hasSingleDeterministicHitOutcome = hitDamageMultiplierOutcomes.length === 1 &&
+                Math.abs(finiteNonNegative(hitDamageMultiplierOutcomes[0]?.probability) - 1) <= 1e-9;
+            const useExtendedCorrosiveTransitionBudget =
+                types.length === 1 &&
+                types[0] === "corrosive" &&
+                corrosiveArmorPathEnabled &&
+                !statusCountDamagePathEnabled &&
+                !magneticWithinVolleyPathEnabled &&
+                singlePoolState !== undefined &&
+                singlePoolState.pools.overguard <= Number.EPSILON &&
+                singlePoolState.pools.shields <= Number.EPSILON &&
+                singleProjectileCount !== undefined &&
+                singleProjectileCount.count >= 10 &&
+                singleProjectileCount.count <= 12 &&
+                Math.abs(singleProjectileCount.count - Math.round(singleProjectileCount.count)) <= 1e-9 &&
+                Math.abs(projectileCount - singleProjectileCount.count) <= 1e-9 &&
+                statusRolls / singleProjectileCount.count <= 1 + 1e-9 &&
+                hasSingleDeterministicHitOutcome;
+            const statusTransitionBudget = useExtendedCorrosiveTransitionBudget
+                ? 8_192
+                : maxPoolTransitionsPerEvent;
+
             const statusOutcomesForPoolAvailability = (magneticAvailable: boolean) => {
                 const eligibleWeight = types.reduce((sum, type) =>
                     sum + (type === "magnetic" && !magneticAvailable
@@ -3321,7 +3356,7 @@ export function simulateExpectedWeaponEncounter(
                 // by transitions so deterministic high-multishot volleys can
                 // remain exact without admitting oversized branch trees.
                 totalTransitions++;
-                if (totalTransitions > maxPoolTransitionsPerEvent) {
+                if (totalTransitions > statusTransitionBudget) {
                     overflowed = true;
                     return;
                 }

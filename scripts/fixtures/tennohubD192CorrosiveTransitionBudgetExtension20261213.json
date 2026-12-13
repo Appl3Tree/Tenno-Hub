@@ -1,0 +1,39 @@
+{
+  "change": "Extend exact same-volley Corrosive history for narrowly bounded deterministic high-pellet attacks.",
+  "sharedScenario": {
+    "damageByType": { "impact": 100 },
+    "rawDamageByType": { "impact": 100 },
+    "baseDamageTotal": 100,
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100,
+    "corrosiveProcProbabilityPerPellet": 0.5,
+    "eligibleStatusTypes": ["corrosive"],
+    "hitOutcomes": "single deterministic outcome"
+  },
+  "exactTwelvePelletCase": {
+    "projectiles": 12,
+    "independentProcHistories": 4096,
+    "cumulativeTransitions": 8190,
+    "extendedTransitionBudget": 8192,
+    "expectedCorrosiveApplications": 6,
+    "independentExactHealthDamage": 1031.5936399490697,
+    "simulatorHealthDamage": 1031.5936399490697,
+    "exact": true
+  },
+  "boundedThirteenPelletCase": {
+    "projectiles": 13,
+    "independentProcHistories": 8192,
+    "fullBinaryTreeTransitionUpperBound": 16382,
+    "extendedTransitionBudget": 8192,
+    "expectedCorrosiveApplications": 6.5,
+    "usesEstablishedFallback": true,
+    "partialExactDamageRetained": false
+  },
+  "scope": [
+    "The extended limit applies only to one pool state with no Shields or Overguard, Corrosive as the sole eligible status, deterministic hit and projectile-count outcomes, and 10–12 integer projectiles with at most one status roll per projectile.",
+    "Mixed statuses, multiple pool states, stochastic hit outcomes, and volleys over 12 projectiles keep the general 1,024-transition limit.",
+    "This does not make full encounter status, defense-pool, tick, and kill histories jointly exact."
+  ]
+}

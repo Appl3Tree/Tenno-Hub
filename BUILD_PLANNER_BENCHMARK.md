@@ -1,3 +1,15 @@
+# D192-BOUNDED-EXACT-CORROSIVE-VOLLEY-EXTENSION-20261213
+
+The D183 twelve-pellet Corrosive diagnostic exposed a 39.439737 Health-damage shortfall when its 8,190-transition binary tree exceeded the general 1,024 per-event limit. The status-history path now permits an 8,192-transition budget only when all of these conditions hold: a single encounter pool state with no Shields or Overguard, one eligible status type (Corrosive), deterministic hit and projectile-count outcomes, and a 10–12 pellet volley with no more than one status roll per pellet. Other shapes retain the general budget.
+
+An independent enumerator checks all **4,096** twelve-pellet proc masks. Both it and the simulator produce **1,031.593640 Health damage** and **6 expected Corrosive applications**. Thirteen binary proc rolls require **16,382** cumulative transitions, exceed the scoped budget, and continue through the existing clean fallback. The fallback regression confirms no partial exact damage is retained.
+
+`targetDamage.test.ts` passes **258/258**. Test-project TypeScript, focused ESLint, fixture JSON parsing, `git diff --check`, and the **999-module** production build pass. The current-source browser replay remains open. This closes the synthetic D183 12-pellet discrepancy for its constrained single-pool Corrosive-only shape; it does not establish joint exactness for mixed status, pool, tick, and kill histories over full encounters.
+
+Fixture: `scripts/fixtures/tennohubD192CorrosiveTransitionBudgetExtension20261213.json`.
+
+Regressions: `keeps twelve-pellet single-target Corrosive histories exact within the extended budget` and `falls back cleanly when thirteen-pellet Corrosive histories exceed the extended transition budget` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 # D184-CEDO-CORPUS-STATUS-ACTIVE-PAIR-SAMPLE-20261214
 
 Seed `20261214` sampled **256 exact legal two-mod replacements** around the Cedo / Normal Attack Expected TTK optimizer baseline under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. No sampled build improved on the optimizer's **10.486979s** TTK. Each candidate was rescored with the shared status-active finite encounter model; the best sampled candidate was slower at **14.179255s**. The baseline used three Forma and all 256 sampled builds remained capacity-legal within the same three-Forma limit.
@@ -13,6 +25,8 @@ node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="C
 ```
 
 # D183-STATUS-TRANSITION-BUDGET-BOUNDARY-20261213
+
+Historical note: D192 supersedes the twelve-pellet fallback result below for the constrained single-pool, Corrosive-only deterministic-hit case. The 1,024 limit remains for all other event shapes, and a thirteen-pellet Corrosive volley remains over budget.
 
 This diagnostic checks both sides of the shared within-volley Corrosive history bound using 100-Impact pellets, 100 starting Armor, and a 50% independent Corrosive proc chance per pellet.
 

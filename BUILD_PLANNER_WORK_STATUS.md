@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D192 bounded exact Corrosive volley extension)
+
+- **Shared-model correction:** single-target, single-pool volleys with only Corrosive status, deterministic hit/projectile outcomes, and 10–12 pellets can use an 8,192 cumulative-transition budget. This retains the 12-pellet binary status tree exactly (8,190 attempted branch transitions) while mixed statuses, multiple defense pools, stochastic hit outcomes, and larger volleys keep the general 1,024 bound.
+- **Exact boundary:** independent enumeration of all 4,096 twelve-pellet proc masks matches **1,031.593640 Health damage** and six expected Corrosive applications. A 13-pellet regression confirms oversized histories still discard partial exact branches and use the established fallback.
+- **Validation:** `targetDamage.test.ts` passes **258/258**; test-project TypeScript, focused ESLint, `git diff --check`, fixture JSON parsing, and the **999-module** production build pass. Current-source browser replay remains open.
+- **Scope:** this closes the observed D183 12-pellet error only for the explicitly bounded shape. It does not make all status/pool/tick/kill histories jointly exact over an encounter.
+- **Fixture:** `scripts/fixtures/tennohubD192CorrosiveTransitionBudgetExtension20261213.json`.
+- **Next:** sync the scoped source, test, fixture, and docs to the port-80 checkout, then continue shared encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D191 Gram Prime Underframe-list replay)
 
 - **Same-model comparison:** rescored the captured Gram Prime / Normal Attack list and current Tenno-Hub Expected TTK candidate on Grineer / 100,000 Health / 3,000 Armor / Initial. Modeled TTK fell **11.380608s → 6.775645s** (40.46%); expected encounter DPS rose 8,786.88 → 14,758.74. Both builds are capacity-legal; the captured list uses three Forma and the candidate uses two.
