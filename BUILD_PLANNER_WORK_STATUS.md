@@ -8,7 +8,7 @@ Last updated: 2026-12-13
 - **Reproduction:** a synthetic rifle with a +100% first-shot bonus over ten magazine attacks has a 1.1 magazine-average multiplier. Before the correction, its Scaling proxy scored **636.1069589124637** versus the linearly scaled **610.8682633062426** (**4.13% too high**). The regression now checks Burst, Scaling, Expected TTK's proxy, and the fixed-window proxy.
 - **Validation:** the new targeted regression passes **1/1** (298 unrelated optimizer tests skipped in that invocation). `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and `npm run build` pass; Vite transformed **999 modules**. The full repository suite remains open.
 - **Comparison limits:** a fresh full-catalog Braton same-model Underframe replay did not return a report after more than seven minutes and was interrupted. It provides no new build-choice comparison; the prior saved replay remains the latest evidence. No visual UI changed. The in-app browser's local port-80 page refused the connection, so live Worker timing is still open.
-- **Sync:** pending commit and push to remote `main`, then a focused sync into the user's port-80 checkout while preserving its existing changes.
+- **Sync:** commit **5c0d6f45** is pushed as a fast-forward to remote `main`. The focused optimizer-core/test patch and D155 documentation are applied in the user's port-80 checkout; its targeted regression passes there too. Existing local catalog and source changes were preserved.
 
 ## PREVIOUS CHECKPOINT — 2026-12-13 (strict fixed-window oracle alignment)
 
