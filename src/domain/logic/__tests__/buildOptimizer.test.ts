@@ -2081,13 +2081,21 @@ describe("fixed-window DPS objective", () => {
         expect(baseline).not.toHaveProperty("strictWindowBreakdown");
     });
 
-    it("selects a locally stable Braton Prime multishot build for the fixed window", { timeout: 30000 }, () => {
+    it("selects the audited locally stable Braton Prime multishot build for the fixed window", { timeout: 60000 }, () => {
         const { result, weapon } = optimizeCatalogWindowFixture("Braton Prime", "Normal Attack");
 
         expect(result.capacityValid).toBe(true);
-        expect(result.mods.some((mod) => mod.name === "Vigilante Armaments")).toBe(true);
-        expect(result.mods.some((mod) => mod.name === "Galvanized Chamber")).toBe(false);
-        expect(result.windowDpsScore).toBeCloseTo(31_729.15340086156, 6);
+        expect(result.mods.map((mod) => mod.name).sort()).toEqual([
+            "Caustic Induction",
+            "Malignant Force",
+            "Primed Bane Of Grineer",
+            "Rime Rounds",
+            "Serration",
+            "Split Chamber",
+            "Thermite Rounds",
+            "Vital Sense",
+        ].sort());
+        expect(result.windowDpsScore).toBeCloseTo(72_455.86876475812, 6);
         expectStrictWindowRescore(result, weapon, "Grineer", {
             health: 2_000_000, shields: 0, overguard: 0, armor: 3_000,
         });

@@ -1,3 +1,20 @@
+# D162-BRATON-PRIME-FIXED-WINDOW-REGRESSION-REFRESH-20261213
+
+The Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic fixed-window regression still asserted the build and **31,729.15340086156 DPS** captured on 2026-12-12. That build still independently scores at the saved value, but it is no longer the current optimizer result.
+
+The current full-pool optimizer selects Malignant Force R3, Rime Rounds R3, Thermite Rounds R3, Caustic Induction R3, Primed Bane of Grineer R10, Vital Sense R5, Serration R10, and Split Chamber R5. The build is legal at **59/60** with three Forma and scores **72,455.86876475812 DPS** (362,279.3438237906 damage in `[0,5s)`). It evaluates 431 optimizer candidates from 110 catalog records / 60 supported full-rank damage candidates and takes **25,824.2ms** in desktop Node.
+
+The independent exact audit scores **223** legal one-mod add/remove/replace neighbors and finds no improvement. The best is Serration → Amalgam Serration at **69,722.37902420932 DPS**. The updated unit regression asserts the current build and exact score; its timeout is 60 seconds for the measured 25.8-second optimizer run. The previous full-pool result remains in `tennohubGrineerHighArmorBratonPrimeFixedWindowFullPool20261212.json`; the current exact neighborhood is in `tennohubGrineerHighArmorBratonPrimeFixedWindowFullPool20261213.json`.
+
+This refresh corrects a stale expected optimizer result. It changes no production scoring or search code and does not imply multi-mod/global optimality, Underframe superiority, or live-game accuracy.
+
+Reproduce the current optimizer and exact neighborhood with:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubGrineerHighArmorBratonPrimeFixedWindowFullPool20261213.json
+npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts --pool=forks --maxWorkers=1 --reporter=verbose --testNamePattern="selects the audited locally stable Braton Prime multishot build for the fixed window"
+```
+
 # D161-RANKED-TTK-ORACLE-TIMEOUT-RECONCILIATION-20261213
 
 The one-worker aggregate attempt reported this seeded five-mod, three-slot Expected TTK oracle as timed out at its **300 s** test limit; one run reported **799,447 ms** before yielding the failure. An isolated current-source run completed its synchronous oracle work in **350.49 s**, then failed only because of that old limit. No score assertion failed.

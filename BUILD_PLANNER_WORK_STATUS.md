@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (Braton fixed-window optimizer regression refresh)
+
+- **Finding:** the Braton Prime / Grineer / 2,000,000 Health / 3,000 Armor / Realistic fixed-window test still asserted the older **31,729.1534 DPS** Vigilante Armaments build. The current optimizer independently rescored the old saved build at that value, but now selects a different legal eight-mod build at **72,455.8688 DPS**.
+- **Exact local check:** the current build uses Malignant Force R3, Rime Rounds R3, Thermite Rounds R3, Caustic Induction R3, Primed Bane of Grineer R10, Vital Sense R5, Serration R10, and Split Chamber R5. It fits at **59/60** with three Forma. An independent full-pool audit exactly rescored it and found no improvement among **223** legal one-mod additions, removals, and replacements; the best is Serration → Amalgam Serration at **69,722.3790 DPS**.
+- **Change:** refreshed the regression to assert the current optimizer build and score, with a 60-second ceiling against its measured 25.82-second optimizer run. Added the current-source full-pool audit fixture. No production scoring code changed; the prior 2026-12-12 fixture remains a historical result.
+- **Validation:** the focused Braton regression passes **1/1**; TypeScript build, focused ESLint, and `git diff --check` pass. A prior named aggregate run also surfaced an unrelated World State cache failure and a weapon-specific Tennokai assertion; aggregate validation remains open.
+- **Limits:** this is a one-mod local stability check over the script's supported damage-effect pool. It is not multi-mod/global optimality, Underframe superiority, or live-game validation.
+- **Local/remote sync:** this focused correction is ready to fast-forward to `main` and apply to the port-80 checkout.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (rank-limited TTK oracle timeout reconciliation)
 
 - **Finding:** the one-worker aggregate run identified a named timeout in the seeded five-mod / three-slot Expected TTK oracle. An isolated current-source run completed its synchronous work in **350.49s**, exceeding the old **300s** limit without a score mismatch; another in-flight run reported **799,447ms** before yielding the same timeout.
