@@ -1,0 +1,33 @@
+{
+  "change": "A probabilistic within-volley Corrosive history remains exact at eight pellets when merged branch transitions fit the event budget.",
+  "scenario": {
+    "damageByType": { "impact": 100 },
+    "rawDamageByType": { "impact": 100 },
+    "baseDamageTotal": 100,
+    "health": 10000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 100,
+    "expectedProjectiles": 8,
+    "expectedDamageMultiplier": 8,
+    "statusProcWeightsByType": { "corrosive": 1 },
+    "statusRollsPerAttack": 4,
+    "corrosiveProcProbabilityPerPellet": 0.5
+  },
+  "independentEnumeration": {
+    "procHistories": 256,
+    "mergedTransitionCount": 72,
+    "transitionBudget": 1024,
+    "expectedCorrosiveApplications": 4,
+    "directDamageByPool": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 681.0893084454676
+    }
+  },
+  "limits": [
+    "This oracle covers one status type with a 50% independent proc chance per pellet.",
+    "Additional status types or hit outcomes can exceed the 1,024-transition budget and use the existing fallback.",
+    "This is within-volley math and does not make the full status/tick/kill encounter process jointly exact."
+  ]
+}

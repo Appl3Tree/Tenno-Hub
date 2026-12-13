@@ -1,3 +1,24 @@
+# D182-STOCHASTIC-HIGH-PELLET-STATUS-ORACLE-20261213
+
+The eight-pellet D181 Corrosive sequence was extended to include independent 50% proc outcomes. Each of eight 100-Impact pellets hits a target with 100 Armor. Its one Corrosive roll is successful with probability 0.5, so a separate enumerator checks all **256** proc/no-proc masks and applies each successful proc only after its pellet's damage.
+
+The simulator merges equivalent cumulative Corrosive-stack histories at each pellet. This case produces **72** cumulative branch transitions, below the 1,024-event budget, while preserving the exact expected outcomes:
+
+| Expected outcome | Exact value |
+| --- | ---: |
+| Corrosive applications | 4 |
+| Overguard damage | 0 |
+| Shield damage | 0 |
+| Health damage | 681.089308 |
+
+The new independent-history regression and complete `targetDamage.test.ts` file pass (**255/255**). Test-project TypeScript, focused ESLint, and `git diff --check` pass. No production source changed in this follow-up.
+
+This is a one-status, bounded eight-pellet case. More status or critical outcomes may exceed the transition budget and use the existing fallback. It does not make status, tick, pool, and kill histories jointly exact over a full encounter.
+
+Fixture: `scripts/fixtures/tennohubD182EightPelletStochasticCorrosiveOracle20261213.json`.
+
+Regression: `keeps stochastic eight-pellet Corrosive histories within the transition budget` in `targetDamage.test.ts`.
+
 # D181-HIGH-PELLET-STATUS-ARMOR-HISTORIES-20261213
 
 The exact within-volley status/armor path previously had a fixed six-projectile ceiling even though it already enforced a cumulative **1,024-transition** budget. The fixed ceiling is removed; other eligibility limits remain, and the transition budget still sends oversized stochastic histories through the established fallback.

@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D182 stochastic high-pellet status oracle)
+
+- **Independent branch oracle:** extended D181's eight-pellet case to 50% independent Corrosive proc probability per pellet. Independent enumeration of **256** proc masks matches the exact merged status/armor path: **72** cumulative transitions (under the 1,024 budget), 4 expected Corrosive applications, and **681.089308 Health damage**.
+- **Validation:** `targetDamage.test.ts` passes **255/255**; the new stochastic regression passes independently. Test-project TypeScript, focused ESLint, and `git diff --check` pass. No production source changed in this follow-up.
+- **Limits:** this is one status type and one bounded projectile profile. More status/hit outcomes may exceed the event budget and use the established fallback; full encounter status/tick/kill histories remain bounded.
+- **Fixture:** `scripts/fixtures/tennohubD182EightPelletStochasticCorrosiveOracle20261213.json`.
+- **Local sync:** the D182 test, fixture, and docs are applied to the port-80 checkout; its encounter suite passes **255/255**. Production source is unchanged from D181.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D181 high-pellet status/armor histories)
 
 - **Shared model correction:** the exact within-volley status/armor path no longer declines a supported attack solely because it has more than six projectiles. The existing 1,024-transition budget now bounds this branch as it already does its hit, status, and pool history work.
