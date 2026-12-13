@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (post-D157 high-armor Expected TTK neighborhoods)
+
+- **Exact local checks:** Full-catalog Expected TTK optimization and independent legal one-mod add/remove/replace scoring were repeated on Grineer high-armor targets after D157. Braton Prime / Normal Attack (2,000,000 Health / 3,000 Armor) remains **11.1718s** with no improvement among **308** legal neighbors; Gram Prime / Normal Attack (2,000,000 Health / 2,700 Armor) remains **27.0000s** with no improvement among **363**. The audited candidate subsets contain **60 / 59** supported damage-effect mods; both selected builds use three Forma.
+- **Runtime:** Braton optimization took **339.12s** and Gram took **51.09s** in desktop Node. This is not browser Worker timing. The Braton audit completed in about nine minutes including exact neighbor scoring.
+- **Limits:** These are one-mod local checks within the supported damage-effect candidate pool. They do not cover coordinated multi-mod replacements, non-damage utility effects, global optimality, live-game behavior, or native Underframe ranking. No production code changed.
+- **Fixtures:** `tennohubD159BratonPrimeHighArmorOneModAudit20261213.json` and `tennohubD159GramPrimeHighArmorOneModAudit20261213.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (post-D157 cross-class saved-build replay)
 
 - **Replay:** Re-scored four saved Underframe Auto Build lists and fresh Tenno-Hub Expected TTK candidates on the same current finite model, Realistic conditionals, eight standard slots, Catalyst, and up to three Forma. The reports were run one profile at a time after the combined run produced no interim output.

@@ -1,3 +1,21 @@
+# D159-POST-D157-HIGH-ARMOR-EXPECTED-TTK-NEIGHBORHOODS-20261213
+
+The current Expected TTK optimizer was run and then independently checked against every legal one-mod add, remove, and replacement in the script's supported damage-effect candidate pool, using eight slots, a Catalyst, and at most three Forma.
+
+| Profile | Candidate pool | Legal one-mod neighbors | Optimizer TTK | Best one-mod TTK | Improving move | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor | 60 | 308 | 11.171772s | 11.171772s | none | 339.12s |
+| Gram Prime / Normal Attack / Grineer / 2,000,000 Health / 2,700 Armor | 59 | 363 | 27.000000s | 27.000000s | none | 51.09s |
+
+Every enumerated neighbor was checked for duplicate/incompatibility constraints, slot placement, capacity, and Forma limit before exact Expected TTK scoring. The candidate pool intentionally excludes unmodeled damage-effect rows and focuses on modeled damage-effect candidates. These are bounded single-mod local checks, not multi-mod or global-optimality evidence. They do not establish native Underframe superiority or live-game accuracy. Runtimes are desktop Node measurements and do not measure browser Worker latency.
+
+Reproduce with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Braton Prime' '--attack=Normal Attack' --faction=Grineer --state=realistic --health=2000000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3 > scripts/fixtures/tennohubD159BratonPrimeHighArmorOneModAudit20261213.json
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --state=realistic --health=2000000 --shields=0 --overguard=0 --armor=2700 --slots=8 --forma=3 > scripts/fixtures/tennohubD159GramPrimeHighArmorOneModAudit20261213.json
+```
+
 # D158-POST-D157-CROSS-CLASS-SAVED-BUILD-REPLAY-20261213
 
 Four saved Underframe Auto Build lists were rescored alongside fresh Tenno-Hub finite Expected TTK candidates on each profile's same current target, using Realistic conditionals, eight standard slots, Catalyst, max-rank search, and up to three Forma. The replays use the current source after D157; this is a refreshed build-choice comparison, not a claim that D157 caused a particular result.
