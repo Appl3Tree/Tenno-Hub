@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D172 cross-category mixed-defense pair holdout)
+
+- **Independent quality sample:** added 256 legal two-mod replacements for Braton Prime / Normal Attack and Gram Prime / Heavy Slam Attack, each under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The rifle and melee samples found **zero improving pairs across 512 legal builds**.
+- **Braton Prime:** 3.91176794s Expected TTK / 766,916.66 DPS, 3 Forma; 256 sampled pairs from 769 raw proposals (1.552% of 49,560). The best sampled pair was slower at the 5s encounter cap.
+- **Gram Prime:** 7.71250715s Expected TTK / 388,978.57 DPS, 3 Forma; 256 sampled pairs from 518 raw proposals (1.081% of 47,908). The best sampled pair was slower at 10.88345782s.
+- **Runtime:** optimizer baselines took **105.688s** for Braton and **36.823s** for Gram in local Node; these single runs are not controlled timings or browser Worker measurements.
+- **Limits:** this is bounded pair evidence for one rifle and one melee profile, not full-pool/global optimality, objective-matched Underframe parity, or gameplay accuracy. Combined with D171, the recent 256-pair checks cover Acceltra, Braton, and Gram; the earlier 12-profile 64-pair holdout remains the broader slot/category sample.
+- **Fixtures:** `scripts/fixtures/tennohubD172BratonCorpusExpectedTtkPairSample20261213.json` and `scripts/fixtures/tennohubD172GramPrimeCorpusExpectedTtkPairSample20261213.json`.
+- **Source scope:** no calculator or optimizer source changed; the exact sampled outcomes and commands are recorded in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D171 mixed-defense Acceltra pair holdout)
 
 - **Independent quality sample:** seed `20261270` scored **256 legal two-mod replacements** around the current Acceltra Prime / Rocket Explosion Expected TTK build on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. It found **zero improving pairs** across 256 builds from 393 raw proposals (0.767% of the 51,240-tuple proposal space).

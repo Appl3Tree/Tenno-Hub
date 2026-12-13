@@ -1,0 +1,114 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Heavy Slam Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261271,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Reflex",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Seismic Wave",
+      "rank": 3
+    }
+  ],
+  "optimizerTtkSeconds": 7.712507152502127,
+  "optimizerDps": 388978.56957276544,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 36823.1,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 518,
+  "rawProposalCoveragePercent": 1.081,
+  "requestedSample": 256,
+  "sampledLegalMoves": 256,
+  "sampledLegalPairs": 256,
+  "legalAcceptanceRatePercent": 49.421,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 10.883457815650111,
+  "bestSampledDps": 275642.59676655347,
+  "maximumSampledDps": 275642.59676655347,
+  "maximumDpsSampleTtkSeconds": 10.883457815650111,
+  "bestSampledRemovedMods": [
+    "Primed Fever Strike",
+    "Magnetic Rush"
+  ],
+  "bestSampledAddedMods": [
+    "Fever Strike",
+    "Virulent Scourge"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Reflex",
+        "rank": 10
+      },
+      {
+        "name": "Fever Strike",
+        "rank": 5
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Seismic Wave",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

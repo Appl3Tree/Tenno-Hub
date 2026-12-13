@@ -1,3 +1,18 @@
+# D172-CROSS-CATEGORY-CORPUS-MIXED-DEFENSE-EXPECTED-TTK-PAIR-HOLDOUT-20261213
+
+Two independent seeded samples scored **256 legal two-mod replacements each** around the current optimizer baseline under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Braton Prime / Normal Attack represents a rifle hit sequence; Gram Prime / Heavy Slam Attack represents a melee event sequence. Both use eight slots and up to three Forma. Neither sample found an improving pair.
+
+| Profile | Baseline Expected TTK | Baseline DPS | Legal pairs | Raw proposals examined | Raw coverage | Best sampled TTK | Improving pairs | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 3.91176794s | 766,916.66 | 256 | 769 / 49,560 | 1.552% | 5.00000000s (cap) | 0 | 105.688s |
+| Gram Prime / Heavy Slam Attack | 7.71250715s | 388,978.57 | 256 | 518 / 47,908 | 1.081% | 10.88345782s | 0 | 36.823s |
+
+The Braton sample's best pair replaced Rifle Elementalist + Vile Acceleration with Spring-Loaded Chamber + Stormbringer; it reached only the 5s encounter cap. The Gram sample's best pair replaced Primed Fever Strike + Magnetic Rush with Fever Strike + Virulent Scourge; it was slower than the 7.71250715s baseline. The current candidates and finite scores match the corresponding D168 mixed-pool baselines. The two optimizer times are single, uncontrolled desktop Node observations, not a stable performance estimate or browser Worker timing. This is bounded pair evidence for these two profiles, not full-pool/global optimality, Underframe parity, or gameplay validation.
+
+Fixtures: `scripts/fixtures/tennohubD172BratonCorpusExpectedTtkPairSample20261213.json` and `scripts/fixtures/tennohubD172GramPrimeCorpusExpectedTtkPairSample20261213.json`.
+
+Reproduce with `node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Braton Prime" --attack="Normal Attack" --samples=256 --swap-size=2 --seed=2674697039 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD172BratonCorpusExpectedTtkPairSample20261213.json` and `node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Gram Prime" --attack="Heavy Slam Attack" --samples=256 --swap-size=2 --seed=20261271 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD172GramPrimeCorpusExpectedTtkPairSample20261213.json`.
+
 # D171-ACCELTRA-CORPUS-MIXED-DEFENSE-EXPECTED-TTK-PAIR-HOLDOUT-20261213
 
 Seed `20261270` sampled **256 legal two-mod replacements** from the current Acceltra Prime / Rocket Explosion Expected TTK build under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. Each sampled build replaced exactly two installed mods with two distinct eligible full-catalog mods, reassigned slots, and allowed up to three Forma. The finite encounter scored the current candidate at **3.47368421s Expected TTK / 863,636.36 DPS** and found **zero improving sampled pairs**.
