@@ -1,0 +1,112 @@
+{
+  "changeUnderAudit": "D166 reuses identical critical-hit outcome distributions within one expected encounter simulation.",
+  "baselineFixture": "scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261266D165.json",
+  "assumptions": {
+    "faction": "Corpus",
+    "target": {
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "mainSlots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "arcaneOptimization": false,
+    "exilusOptimization": false
+  },
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "category": "Primary rifle",
+      "attack": "Normal Attack",
+      "currentReplay": "scripts/fixtures/tennohubD166ExpectedTtkCriticalOutcomeCacheProfile20261213.json",
+      "baselineOptimizerElapsedMs": 133310,
+      "currentOptimizerElapsedMs": 117853,
+      "currentRunUsedCpuProfiler": true,
+      "baselineExpectedTtkSeconds": 3.9117679375892713,
+      "currentExpectedTtkSeconds": 3.9117679375892713,
+      "baselineDps": 766916.6596443945,
+      "currentDps": 766916.6596443945,
+      "sameSelectedBuild": true,
+      "sameExpectedTtk": true,
+      "sameDps": true,
+      "singlePairSmokeImprovements": 0
+    },
+    {
+      "weapon": "Gram Prime",
+      "category": "Melee",
+      "attack": "Heavy Slam Attack",
+      "currentReplay": "scripts/fixtures/tennohubD166GramPrimeMixedPoolsOnePair20261213.json",
+      "baselineOptimizerElapsedMs": 48574.1,
+      "currentOptimizerElapsedMs": 47319.4,
+      "currentRunUsedCpuProfiler": false,
+      "baselineExpectedTtkSeconds": 7.712507152502127,
+      "currentExpectedTtkSeconds": 7.712507152502127,
+      "baselineDps": 388978.56957276544,
+      "currentDps": 388978.56957276544,
+      "sameSelectedBuild": true,
+      "sameExpectedTtk": true,
+      "sameDps": true,
+      "singlePairSmokeImprovements": 0
+    },
+    {
+      "weapon": "Laetum",
+      "category": "Incarnon secondary",
+      "attack": "Normal Attack",
+      "currentReplay": "scripts/fixtures/tennohubD167LaetumMixedPoolsOnePair20261213.json",
+      "baselineOptimizerElapsedMs": 110685.1,
+      "currentOptimizerElapsedMs": 92644.5,
+      "currentRunUsedCpuProfiler": false,
+      "baselineExpectedTtkSeconds": 4.000000000000004,
+      "currentExpectedTtkSeconds": 4.000000000000004,
+      "baselineDps": 749999.999999999,
+      "currentDps": 749999.999999999,
+      "sameSelectedBuild": true,
+      "sameExpectedTtk": true,
+      "sameDps": true,
+      "singlePairSmokeImprovements": 0
+    },
+    {
+      "weapon": "Kuva Nukor",
+      "category": "Beam secondary",
+      "attack": "Normal Attack",
+      "currentReplay": "scripts/fixtures/tennohubD167KuvaNukorMixedPoolsOnePair20261213.json",
+      "baselineOptimizerElapsedMs": 88390.9,
+      "currentOptimizerElapsedMs": 78424.3,
+      "currentRunUsedCpuProfiler": false,
+      "baselineExpectedTtkSeconds": 3.5624999999999973,
+      "currentExpectedTtkSeconds": 3.5624999999999973,
+      "baselineDps": 842105.2631578982,
+      "currentDps": 842105.2631578982,
+      "sameSelectedBuild": true,
+      "sameExpectedTtk": true,
+      "sameDps": true,
+      "singlePairSmokeImprovements": 0
+    },
+    {
+      "weapon": "Nataruk",
+      "category": "Bow",
+      "attack": "Perfect Shot",
+      "currentReplay": "scripts/fixtures/tennohubD167NatarukMixedPoolsOnePair20261213.json",
+      "baselineOptimizerElapsedMs": 78913.6,
+      "currentOptimizerElapsedMs": 75492.9,
+      "currentRunUsedCpuProfiler": false,
+      "baselineExpectedTtkSeconds": 5.861845175224222,
+      "currentExpectedTtkSeconds": 5.861845175224222,
+      "baselineDps": 511784.2437531197,
+      "currentDps": 511784.2437531197,
+      "sameSelectedBuild": true,
+      "sameExpectedTtk": true,
+      "sameDps": true,
+      "singlePairSmokeImprovements": 0
+    }
+  ],
+  "conclusion": "The optimizer winner, exact finite score, and one sampled legal pair score path were preserved across five weapon categories. The one-pair samples are smoke checks, not search-quality or global-optimality evidence.",
+  "limitations": [
+    "Elapsed times are one-run desktop Node measurements and are not controlled; the Braton after measurement used the CPU profiler.",
+    "This confirms score parity for five profiles, not all weapon classes or every encounter state.",
+    "No browser Worker latency or native Underframe parity was measured."
+  ]
+}

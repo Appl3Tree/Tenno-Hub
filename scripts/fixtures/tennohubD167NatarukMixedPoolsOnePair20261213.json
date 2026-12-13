@@ -1,0 +1,114 @@
+{
+  "weapon": "Nataruk",
+  "attack": "Perfect Shot",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 1421442465,
+  "candidatePool": 105,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Critical Delay",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 5.861845175224222,
+  "optimizerDps": 511784.2437531197,
+  "optimizerFormaUsed": 1,
+  "optimizerElapsedMs": 75492.9,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 3,
+  "rawProposalCoveragePercent": 0.006,
+  "requestedSample": 1,
+  "sampledLegalMoves": 1,
+  "sampledLegalPairs": 1,
+  "legalAcceptanceRatePercent": 33.333,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 18.71361386460772,
+  "bestSampledDps": 160311.09873832422,
+  "maximumSampledDps": 160311.09873832422,
+  "maximumDpsSampleTtkSeconds": 18.71361386460772,
+  "bestSampledRemovedMods": [
+    "Malignant Force",
+    "Vile Acceleration"
+  ],
+  "bestSampledAddedMods": [
+    "Primed Bane Of Corpus",
+    "Vigilante Supplies"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Critical Delay",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Vigilante Supplies",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

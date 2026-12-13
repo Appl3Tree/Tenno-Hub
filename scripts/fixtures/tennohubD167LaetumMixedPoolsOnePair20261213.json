@@ -1,0 +1,114 @@
+{
+  "weapon": "Laetum",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 3688601277,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 63,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 4.000000000000004,
+  "optimizerDps": 749999.999999999,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 92644.5,
+  "rawProposalUniverse": 54684,
+  "rawProposalsExamined": 1,
+  "rawProposalCoveragePercent": 0.002,
+  "requestedSample": 1,
+  "sampledLegalMoves": 1,
+  "sampledLegalPairs": 1,
+  "legalAcceptanceRatePercent": 100,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 459.2631578947371,
+  "bestSampledDps": 6532.20261288157,
+  "maximumSampledDps": 6532.20261288157,
+  "maximumDpsSampleTtkSeconds": 459.2631578947371,
+  "bestSampledRemovedMods": [
+    "Primed Convulsion",
+    "Galvanized Shot"
+  ],
+  "bestSampledAddedMods": [
+    "Concussion Rounds",
+    "Fulmination"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Anemic Agility",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Concussion Rounds",
+        "rank": 5
+      },
+      {
+        "name": "Fulmination",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D167 cross-class Expected TTK cache parity)
+
+- **Math-preservation replay:** after D166, replayed the exact D165 mixed Corpus setup for Braton Prime, Gram Prime, Laetum, Kuva Nukor, and Nataruk. All five returned the same selected builds, Expected TTKs, and encounter DPS as D165. The profiles cover rifle, melee, Incarnon secondary, beam secondary, and bow scoring.
+- **Pair smoke checks:** each current replay also exact-scored one seeded legal pair; none improved on its optimizer baseline. These one-pair probes only verify that another legal candidate still passes through the cached scorer; they are not the 64-pair holdout and do not add optimizer-quality evidence.
+- **Runtime:** Braton 117.85s (CPU-profiled), Gram 47.32s, Laetum 92.64s, Kuva Nukor 78.42s, and Nataruk 75.49s. D165 baseline single-run times were 133.31s, 48.57s, 110.69s, 88.39s, and 78.91s respectively; run conditions are not controlled, so only the paired CPU profile in D166 is described as a latency signal.
+- **Fixtures:** `scripts/fixtures/tennohubD167CrossClassExpectedTtkCacheParity20261213.json`, plus the individual replay outputs named inside it.
+- **Scope:** no production source changed in this checkpoint. This confirms exact winner/score stability across five profiles only; it does not establish global optimality, Underframe superiority, or browser Worker latency. Detailed weapon-specific mechanics remain paused.
+- **Sync:** pending final commit, push to remote `main`, and scoped fixture/docs sync to the port-80 checkout.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D166 shared hit-outcome cache)
 
 - **Shared runtime change:** the Expected TTK encounter loop now reuses its existing per-simulation cache for critical-hit outcome distributions. Repeated status/pool histories often request the same crit chance, crit multiplier, hit-location profile, and noncritical-proc list; those outcomes were being rebuilt and normalized for every history event. The cache key covers those exact inputs, and score formulas and branch probabilities are unchanged.

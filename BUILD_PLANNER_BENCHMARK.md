@@ -1,3 +1,19 @@
+# D167-CROSS-CLASS-EXPECTED-TTK-CACHE-PARITY-20261213
+
+After the D166 per-simulation critical-hit outcome cache change, the exact D165 optimizer profile was replayed for five representative weapon categories under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic, eight slots, and up to three Forma. Each current-source run used the same profile target, candidate pool, and objective as D165. The D165 baseline fixture is `scripts/fixtures/tennohubExpectedTtkCorpusMixedPoolsPairSampleSeed20261266D165.json`; current outputs and equality flags are summarized in `scripts/fixtures/tennohubD167CrossClassExpectedTtkCacheParity20261213.json`.
+
+| Profile | D165 TTK | Current TTK | D165 DPS | Current DPS | Build/score match | Current time |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| Braton Prime / Normal Attack | 3.91176794s | 3.91176794s | 766,916.66 | 766,916.66 | exact | 117.85s* |
+| Gram Prime / Heavy Slam Attack | 7.71250715s | 7.71250715s | 388,978.57 | 388,978.57 | exact | 47.32s |
+| Laetum / Normal Attack | 4.00000000s | 4.00000000s | 750,000.00 | 750,000.00 | exact | 92.64s |
+| Kuva Nukor / Normal Attack | 3.56250000s | 3.56250000s | 842,105.26 | 842,105.26 | exact | 78.42s |
+| Nataruk / Perfect Shot | 5.86184518s | 5.86184518s | 511,784.24 | 511,784.24 | exact | 75.49s |
+
+\*Braton's current measurement used the CPU profiler. Every one-pair smoke replay found no sampled improvement, but each sampled only one pair. This is a math-preservation check across five categories, not a fresh quality holdout. The runtimes are single-run and uncontrolled; only the matched profiled Braton A/B in D166 is presented as a latency signal. No browser Worker or native Underframe timing was collected.
+
+Reproduce a profile with `node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="<weapon>" --attack="<attack>" --samples=1 --swap-size=2 --seed=<seed> --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300`, taking the weapon, attack, and seed from the summary fixture. The three outputs from this replay are `tennohubD167LaetumMixedPoolsOnePair20261213.json`, `tennohubD167KuvaNukorMixedPoolsOnePair20261213.json`, and `tennohubD167NatarukMixedPoolsOnePair20261213.json`; Braton and Gram outputs are in D166.
+
 # D166-SHARED-CRITICAL-OUTCOME-CACHE-20261213
 
 The encounter simulator already cached critical-hit outcome distributions while branching pool states, but its per-event damage-modifier path rebuilt the same distribution for repeated status/pool histories. That path now uses the existing per-simulation cache keyed by critical chance, critical multiplier, noncritical-proc list, hit-location profile, and crit-tier enhancement chance. Those inputs determine the complete distribution; no probabilities or score formulas changed.
