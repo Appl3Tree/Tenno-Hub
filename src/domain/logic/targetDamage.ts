@@ -3164,20 +3164,64 @@ export function simulateExpectedWeaponEncounter(
             // hit × status tree for exact same-volley scoring even when it
             // exceeds the general event budget. The tree bound includes every
             // hit/status outcome for each projectile from one starting state,
-            // so it remains conservative as branches cross defense pools.
+            // so it remains conservative as branches cross defense pools. Multiply
+            // it by the current exact starting-state count before widening the
+            // budget for histories carried from earlier attacks.
             // Neutral types may compete for proc rolls or feed exact same-volley
             // per-status bonuses; Viral may also alter later Health hits when
             // its stack history is exact. Other unsupported histories retain
             // the default budget and fallback.
-            const singleInitialState = encounterPoolStates.length === 1
-                ? encounterPoolStates[0]
-                : undefined;
+            // Histories that have expired by this event no longer distinguish
+            // starting branches. Remove them before bounding the tree so prior
+            // attacks do not consume budget for stale status combinations.
+            const startingEncounterPoolStates = mergeEncounterPoolStates(
+                encounterPoolStates.map((state) => {
+                    const statusCountStackExpiriesByType = state.statusCountStackExpiriesByType === undefined
+                        ? undefined
+                        : Object.fromEntries(
+                            Object.entries(state.statusCountStackExpiriesByType)
+                                .map(([type, expiries]) => [
+                                    type,
+                                    (expiries ?? []).filter((expiresAt) => expiresAt > eventTime + 1e-9),
+                                ])
+                                .filter(([, expiries]) => (expiries as number[]).length > 0),
+                        ) as Partial<Record<StatusDamageType, number[]>>;
+                    const armorStatusHistory = state.armorStatusHistory === undefined
+                        ? undefined
+                        : {
+                            ...state.armorStatusHistory,
+                            corrosiveStackExpiries: state.armorStatusHistory.corrosiveStackExpiries.filter(
+                                (expiresAt) => expiresAt > eventTime + 1e-9,
+                            ),
+                        };
+                    return {
+                        ...state,
+                        ...(state.viralStackExpiries !== undefined
+                            ? {
+                                viralStackExpiries: state.viralStackExpiries.filter(
+                                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                                ),
+                            }
+                            : {}),
+                        ...(statusCountStackExpiriesByType !== undefined
+                            ? { statusCountStackExpiriesByType }
+                            : {}),
+                        ...(armorStatusHistory !== undefined ? { armorStatusHistory } : {}),
+                    };
+                }),
+            );
+            const startingPoolStateCount = startingEncounterPoolStates.length;
             const singleProjectileCount = supportedProjectileCounts.length === 1
                 ? supportedProjectileCounts[0]
                 : undefined;
-            const hitOutcomeBranchCount = hitDamageMultiplierOutcomes.filter((outcome) =>
-                finiteNonNegative(outcome.probability) > 1e-15,
-            ).length;
+            const hitOutcomeBranchCount = startingEncounterPoolStates.reduce((maximum, state) => {
+                const stateHitOutcomes = directInputForState(state).hitDamageMultiplierOutcomes ??
+                    hitDamageMultiplierOutcomes;
+                const branchCount = stateHitOutcomes.filter((outcome) =>
+                    finiteNonNegative(outcome.probability) > 1e-15,
+                ).length;
+                return Math.max(maximum, branchCount);
+            }, 0);
             const statusOutcomeBranchCount = (perProjectileStatusOutcomes ?? []).filter((outcome) =>
                 finiteNonNegative(outcome.probability) > 1e-15,
             ).length;
@@ -3191,6 +3235,8 @@ export function simulateExpectedWeaponEncounter(
                     if (fullTreeTransitionUpperBound > 8_192) break;
                 }
             }
+            const completeEncounterTransitionUpperBound =
+                fullTreeTransitionUpperBound * startingPoolStateCount;
             const useExtendedCorrosiveTransitionBudget =
                 types.includes("corrosive") &&
                 types.every((type) => type === "corrosive" ||
@@ -3199,13 +3245,13 @@ export function simulateExpectedWeaponEncounter(
                 corrosiveArmorPathEnabled &&
                 (!statusCountDamagePathEnabled || exactStatusCountDamageBonusHistoryEnabled) &&
                 !magneticWithinVolleyPathEnabled &&
-                singleInitialState !== undefined &&
+                startingPoolStateCount > 0 &&
                 singleProjectileCount !== undefined &&
                 singleProjectileCount.count <= 12 &&
                 Math.abs(singleProjectileCount.count - Math.round(singleProjectileCount.count)) <= 1e-9 &&
                 Math.abs(projectileCount - singleProjectileCount.count) <= 1e-9 &&
-                fullTreeTransitionUpperBound > maxPoolTransitionsPerEvent &&
-                fullTreeTransitionUpperBound <= 8_192;
+                completeEncounterTransitionUpperBound > maxPoolTransitionsPerEvent &&
+                completeEncounterTransitionUpperBound <= 8_192;
             const statusTransitionBudget = useExtendedCorrosiveTransitionBudget
                 ? 8_192
                 : maxPoolTransitionsPerEvent;
@@ -3382,7 +3428,7 @@ export function simulateExpectedWeaponEncounter(
                 else map.set(key, branch);
             };
 
-            for (const state of encounterPoolStates) {
+            for (const state of startingEncounterPoolStates) {
                 for (const countOutcome of supportedProjectileCounts) {
                     let branches: SequentialStatusBranch[] = [{
                         pools: { ...state.pools },

@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D206 exact status tree across multiple starting pool histories)
+
+- **Shared-model correction:** before applying the bounded Corrosive/neutral status tree, exact starting states now discard expired status expiries and merge histories that are identical at the current attack time. The conservative transition bound multiplies the per-state projectile tree by that canonical starting-state count and the largest supported hit-outcome count among those states.
+- **Exact encounter oracle:** two four-projectile attacks hit 1,200 Shields / 10,000 Health / 100 Armor, with 50% 2× critical chance and two equally weighted Corrosive/Impact rolls per volley. The first attack creates multiple pool/status histories; Corrosive (8s) and Impact (6s) expire before attack two at t=9s. The remaining five exact Shield states fit a **5 × 1,554 = 7,770-transition** tree, above the normal 1,024 budget and below the 8,192 ceiling.
+- **Result:** independent enumeration matches **1,145.3125 expected Shield damage** and **30.536361 expected Health damage** over two attacks.
+- **Validation:** `targetDamage.test.ts` passes **269/269**; `npx tsc -b`, focused ESLint, `git diff --check`, and the 999-module production build pass.
+- **Fixture:** `scripts/fixtures/tennohubD206MultiAttackExpiredStatusStartingPoolHistoryOracle20261213.json`.
+- **Limits:** this oracle uses deterministic projectile counts, weakspot Shield-Gate bypass, one target, and no DoT. It proves this bounded branch across multiple starting pool states, not general exactness for all status/pool/tick histories.
+- **Next:** finish the post-change validation, sync this slice to the port-80 repository and remote `main`, then continue the profiled optimizer performance and quality work.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D205 mixed-defense four-mod cross-class sample)
 
 - **Optimizer check:** extended the D204 Corpus mixed-defense comparison with seeded legal four-mod replacements for Braton Prime, Cedo, and Broken War.

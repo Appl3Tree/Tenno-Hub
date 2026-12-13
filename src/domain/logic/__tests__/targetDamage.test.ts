@@ -5499,6 +5499,92 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(6, 10);
     });
 
+    it("keeps the extended status tree exact across multiple starting Shield states", () => {
+        const projectileCount = 4;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 10_000,
+            shields: 1_200,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            enemyShieldGateHitMode: "weakspot",
+            attackIntervalSeconds: 9,
+            maxAttacks: 2,
+            maxDurationSeconds: 10,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1, impact: 1 },
+            statusStackCaps: { corrosive: 1, impact: 1 },
+            statusRollsPerAttack: projectileCount * 0.5,
+        });
+
+        let independentlyEnumeratedHealthDamage = 0;
+        let independentlyEnumeratedSecondAttackShieldDamage = 0;
+        const perProjectileStatusOutcomes = [
+            { corrosive: false, probability: 0.5 },
+            { corrosive: true, probability: 0.25 },
+            { corrosive: false, probability: 0.25 },
+        ];
+        for (let firstCriticalMask = 0; firstCriticalMask < 2 ** projectileCount; firstCriticalMask++) {
+            let shieldsAfterFirstAttack = 1_200;
+            for (let projectile = 0; projectile < projectileCount; projectile++) {
+                shieldsAfterFirstAttack -= 100 * ((firstCriticalMask & (1 << projectile)) !== 0 ? 2 : 1);
+            }
+            for (let secondCriticalMask = 0; secondCriticalMask < 2 ** projectileCount; secondCriticalMask++) {
+                for (let statusCode = 0; statusCode < perProjectileStatusOutcomes.length ** projectileCount; statusCode++) {
+                    let remainingStatusCode = statusCode;
+                    let shields = shieldsAfterFirstAttack;
+                    let corrosiveStacks = 0;
+                    let healthDamage = 0;
+                    let shieldDamage = 0;
+                    let probability = 1 / (2 ** (projectileCount * 2));
+                    for (let projectile = 0; projectile < projectileCount; projectile++) {
+                        const statusOutcome = perProjectileStatusOutcomes[
+                            remainingStatusCode % perProjectileStatusOutcomes.length
+                        ]!;
+                        remainingStatusCode = Math.floor(
+                            remainingStatusCode / perProjectileStatusOutcomes.length,
+                        );
+                        probability *= statusOutcome.probability;
+                        const rawDamage = 100 * ((secondCriticalMask & (1 << projectile)) !== 0 ? 2 : 1);
+                        if (shields > 0) {
+                            const appliedShieldDamage = Math.min(shields, rawDamage);
+                            shields -= appliedShieldDamage;
+                            shieldDamage += appliedShieldDamage;
+                        } else {
+                            const armorStrip = corrosiveStacks <= 0
+                                ? 0
+                                : Math.min(0.8, 0.26 + 0.06 * (corrosiveStacks - 1));
+                            healthDamage += rawDamage * enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+                        }
+                        corrosiveStacks = Math.min(1, corrosiveStacks + Number(statusOutcome.corrosive));
+                    }
+                    independentlyEnumeratedHealthDamage += healthDamage * probability;
+                    independentlyEnumeratedSecondAttackShieldDamage += shieldDamage * probability;
+                }
+            }
+        }
+
+        // The first attack cannot break 1,200 Shields and deals 600 expected
+        // damage. Corrosive (8s) and Impact (6s) expire before attack two at
+        // t=9, merging prior status histories into five exact Shield states.
+        // Its tree is bounded by 5 × 1,554 = 7,770 transitions.
+        expect(independentlyEnumeratedHealthDamage).toBeCloseTo(30.536360679677223, 10);
+        expect(result.attacks).toBe(2);
+        expect(result.directDamageByPool.health).toBeCloseTo(independentlyEnumeratedHealthDamage, 10);
+        expect(result.directDamageByPool.shields).toBeCloseTo(
+            600 + independentlyEnumeratedSecondAttackShieldDamage,
+            10,
+        );
+        expect(result.directDamageByPool.shields).toBeCloseTo(1_145.3125, 10);
+    });
+
     it("keeps multi-roll Viral, Corrosive, neutral status, and direct status bonuses joint", () => {
         const projectileCount = 3;
         const result = simulateExpectedWeaponEncounter({

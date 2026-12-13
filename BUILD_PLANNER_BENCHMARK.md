@@ -10698,6 +10698,18 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D206-MULTI-ATTACK-EXPIRED-STATUS-STARTING-POOL-HISTORY-ORACLE-20261213
+
+The bounded Corrosive/neutral exact branch now counts the full tree across every exact pool state that starts an attack. Before calculating that count, it removes status expiries at or before the attack time and merges states that then become identical. The transition estimate uses the largest supported hit-outcome count across those starting states. This lets an attack use the 8,192-transition ceiling when its aggregate tree fits, even after prior events created several pool/status histories.
+
+The oracle uses two four-projectile attacks against 1,200 Shields and 10,000 Health with 100 Armor, 50% 2× critical chance, and two equally weighted Corrosive/Impact status rolls per attack. After the first attack, Impact expires at six seconds and Corrosive at eight seconds; both are expired by attack two at t=9s. The five remaining Shield values form the starting state set. For each starting state, the second volley has two hit outcomes and three status outcomes per projectile; the cumulative transition bound is **5 × (6 + 36 + 216 + 1,296) = 7,770**. This exceeds the default 1,024 per-event budget while remaining below the 8,192 hard limit.
+
+Independent enumeration of the first and second critical histories and the second volley’s **81** status histories matches **1,145.3125 expected Shield damage** and **30.536360679677223 expected Health damage**. The first volley’s status branches are marginalized in the oracle because all their expiries precede attack two. `targetDamage.test.ts` passes **269/269**.
+
+Fixture: `scripts/fixtures/tennohubD206MultiAttackExpiredStatusStartingPoolHistoryOracle20261213.json`.
+
+The result is limited to deterministic four-projectile attacks, one target, weakspot Shield-Gate bypass, and no DoT timeline. It validates this bounded multi-state status tree, not general exactness of multi-attack status, pool, tick, and kill histories.
+
 # D205-MIXED-DEFENSE-CROSS-CLASS-FOUR-MOD-SAMPLE-20261213
 
 Extended the D204 Corpus mixed-defense Expected TTK audit with a seeded legal four-mod replacement sample around each profile's current Auto Optimize baseline. The profiles remain Braton Prime / Normal Attack, Cedo / Normal Attack, and Broken War / Normal Attack against 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic.

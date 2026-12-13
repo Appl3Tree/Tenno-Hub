@@ -1,0 +1,51 @@
+{
+  "id": "D206-MULTI-ATTACK-EXPIRED-STATUS-STARTING-POOL-HISTORY-ORACLE-20261213",
+  "scope": "bounded exact status transition across multiple starting Shield histories after status expiry",
+  "target": {
+    "health": 10000,
+    "shields": 1200,
+    "overguard": 0,
+    "armor": 100,
+    "shieldGateHitMode": "weakspot"
+  },
+  "attacks": {
+    "count": 2,
+    "intervalSeconds": 9,
+    "projectilesPerAttack": 4,
+    "damageByType": {
+      "impact": 100
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusRollsPerAttack": 2,
+    "statusWeights": {
+      "corrosive": 1,
+      "impact": 1
+    },
+    "statusCaps": {
+      "corrosive": 1,
+      "impact": 1
+    }
+  },
+  "oracle": {
+    "firstAttackCriticalHistories": 16,
+    "secondAttackCriticalHistories": 16,
+    "secondAttackStatusHistories": 81,
+    "startingShieldStatesAtSecondAttack": 5,
+    "hitAndStatusBranchesPerProjectile": 6,
+    "perStartingStateTransitionUpperBound": 1554,
+    "completeTransitionUpperBound": 7770,
+    "generalTransitionBudget": 1024,
+    "extendedTransitionBudget": 8192,
+    "expectedAttacks": 2,
+    "expectedDirectShieldDamage": 1145.3125,
+    "expectedDirectHealthDamage": 30.536360679677223
+  },
+  "method": "Independent enumeration of first-attack critical histories to derive the five remaining Shield values, then second-attack critical masks and all 81 per-projectile Corrosive/Impact outcome histories. First-attack status outcomes are marginalized because Corrosive expires after 8 seconds and Impact after 6 seconds, both before attack two at t=9 seconds. Each projectile routes damage through the remaining Shields before Health and applies its current Corrosive proc only to later projectiles.",
+  "limitations": [
+    "single target and deterministic four-projectile attacks",
+    "weakspot Shield-Gate bypass",
+    "no DoT timeline",
+    "bounded exact-tree validation, not general multi-attack status/pool/tick/kill exactness"
+  ]
+}
