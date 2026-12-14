@@ -766,6 +766,45 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps twelve eligible status types joint within the event-state budget", () => {
+        const statusTypes = [
+            "impact", "puncture", "slash", "heat", "cold", "electricity",
+            "toxin", "blast", "radiation", "gas", "corrosive", "void",
+        ] as const;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 16,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 1,
+            directDamagePerStatusBonus: 0.1,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: Object.fromEntries(statusTypes.map((type) => [type, 1])),
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 600, electricity: 600, toxin: 600 },
+            dotDamagePerApplicationByType: { slash: 600, electricity: 600, toxin: 600 },
+            blastStackHitDamagePerProc: 1,
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+        // One roll selects exactly one of twelve types. Three outcomes have a
+        // first tick that consumes the 15 Health left after Impact. The other
+        // nine have no configured first-window DoT. The exact capped mean is
+        // 45/12.
+        for (const type of statusTypes) {
+            expect(result.statusApplicationsByType[type] ?? 0).toBeCloseTo(1 / 12, 10);
+        }
+        expect(result.statusDamageByPool.health).toBeCloseTo(3.75, 10);
+        expect(result.remainingPools.health).toBeCloseTo(16 - 1 - 3.75, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("keeps fractional projectile count and DoT crit seeds in the same history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },

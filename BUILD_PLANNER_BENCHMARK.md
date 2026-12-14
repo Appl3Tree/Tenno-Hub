@@ -11390,3 +11390,22 @@ node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="A
 ```
 
 Fixture: `scripts/fixtures/tennohubD253CrossClassExpectedTtkFourModSamplePostD24820261214.json`. No Underframe native parity, broad superiority, or live-game accuracy claim follows.
+
+# D254-FULL-CATALOG-JOINT-STATUS-TYPE-BOUND-20261214
+
+The shared finite encounter now permits joint status history vectors to contain any of the **15** catalog status types (previously seven). The count-vector generator clamps each event to **65,536** outcomes, matching the encounter pool-state ceiling; the per-projectile presence generator has the same hard ceiling. With at most six status rolls and 15 types, the count-vector state space including no-proc outcomes is bounded by **C(21,6) = 54,264**, below the ceiling. Larger event distributions still return to the existing fallback when they exceed the configured bound.
+
+The independent oracle uses one Impact hit against 16 Health and one equally weighted status roll over twelve types. Slash, Electricity, and Toxin each produce a first tick that caps the 15 Health left; the other outcomes have no first-window DoT. Enumerating all twelve outcomes gives **3.75** expected status damage and **11.25** remaining Health. The previous seven-type cutoff returned **15** status damage for this same profile.
+
+Validation: `targetDamage.test.ts` passes **291/291**; the oracle diagnostic and JSON fixture match, `npx tsc -b`, focused ESLint, diff check, and `npm run build` pass. The production build transformed 999 modules and reports the existing large-chunk warning.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/diagnoseD254TwelveJointStatusTypes.ts
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b
+npm run build
+```
+
+Fixture: `scripts/fixtures/tennohubD254TwelveJointStatusTypes20261214.json`. This one-hit oracle validates bounded pool capping only; no optimizer audit or Underframe comparison was run specifically for D254. No global optimality, native parity, or live-game accuracy claim follows.

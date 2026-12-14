@@ -1,0 +1,32 @@
+{
+  "id": "D254-TWELVE-JOINT-STATUS-TYPES-20261214",
+  "method": {
+    "target": "One Impact damage leaves 15 Health; Shields, Overguard, and Armor are zero.",
+    "statusRoll": "One roll selects exactly one of twelve equally weighted status types.",
+    "damage": "Slash, Electricity, and Toxin each cap the remaining 15 Health on their first tick; all other first-window outcomes deal no DoT.",
+    "exactOracle": "Enumerate the twelve mutually exclusive outcomes. Three deal 15 Health damage, so expected status damage is 45/12 = 3.75.",
+    "previousSevenTypeFallback": "The same profile returned 15 status damage with the prior seven-type history cutoff; all three capped DoTs were averaged before the shared Health cap.",
+    "eventBound": "Joint status outcome vectors and encounter pool states are capped at 65,536; a one-projectile event with at most six status rolls and 15 types has at most 54,264 count vectors including no-proc outcomes."
+  },
+  "exactOutcomeCount": 12,
+  "exactExpectedStatusDamage": 3.75,
+  "previousSevenTypeFallbackStatusDamage": 15,
+  "modeledStatusDamage": 3.75,
+  "remainingHealth": 11.25,
+  "timeToKillSeconds": null,
+  "statusApplications": {
+    "impact": 0.08333333333333333,
+    "puncture": 0.08333333333333333,
+    "slash": 0.08333333333333333,
+    "heat": 0.08333333333333333,
+    "cold": 0.08333333333333333,
+    "electricity": 0.08333333333333333,
+    "toxin": 0.08333333333333333,
+    "blast": 0.08333333333333333,
+    "radiation": 0.08333333333333333,
+    "gas": 0.08333333333333333,
+    "corrosive": 0.08333333333333333,
+    "void": 0.08333333333333333
+  },
+  "matchesExactOracle": true
+}

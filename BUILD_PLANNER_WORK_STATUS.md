@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D253 post-D248 cross-class four-mod samples)
+## CURRENT CHECKPOINT — 2026-12-14 (D254 full catalog status-type history bound)
+
+- **Shared encounter math:** joint status histories may now include all **15** catalog status types instead of stopping at seven. Status outcome vectors and encounter pool states both enforce the **65,536** ceiling; the one-projectile, six-roll, 15-type presence path has at most **54,264** count vectors including no-proc outcomes.
+- **Independent pool-cap oracle:** one of twelve equally weighted status types is selected; Slash, Electricity, and Toxin each cap the 15 Health left after Impact. Exhaustive enumeration gives **3.75** expected status damage and **11.25** Health remaining. The prior seven-type fallback scored **15** status damage on the same case.
+- **Validation:** `targetDamage.test.ts` passes **291/291**; the independent D254 diagnostic matches, its fixture parses, `npx tsc -b`, focused ESLint, `git diff --check`, and `npm run build` pass. Vite transformed 999 modules; the build retains the existing large-chunk warning.
+- **Fixture and reproduction:** `scripts/fixtures/tennohubD254TwelveJointStatusTypes20261214.json`; run `npx tsx scripts/diagnoseD254TwelveJointStatusTypes.ts`. The twelve-type regression is in `src/domain/logic/__tests__/targetDamage.test.ts`.
+- **Limits:** this expands bounded event-level joint histories, not every event combination. Existing probability/state limits and unsupported-mechanic fallbacks remain; no optimizer holdout was run specifically for D254 yet.
+
+## Historical checkpoint — 2026-12-14 (D253 post-D248 cross-class four-mod samples)
 
 - **Optimizer audit:** sampled **64 exact legal four-mod replacements** around each of the D251 Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK candidates. Across **256 legal sampled builds**, no profile improved on its D251 candidate; all samples stayed within the three-Forma budget.
 - **Coverage:** **696** raw proposals were examined from **144,219,670** possible four-mod replacement tuples (**0.0004826%**). Best sampled TTKs were Lex **7.908654s**, Braton **81.100609s**, Gram **41.995886s**, and Acceltra **12.000000s** against candidates at **1.346154s**, **11.171772s**, **27.000000s**, and **3.473684s**.

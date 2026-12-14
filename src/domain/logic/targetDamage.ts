@@ -221,7 +221,8 @@ const DOT_STATUS_COUNT_BITS = 5;
 const DOT_STATUS_COUNT_MASK = (1n << BigInt(DOT_STATUS_COUNT_BITS)) - 1n;
 const MAX_EXACT_DOT_PROCS_PER_TYPE = 31;
 const MAX_EXACT_JOINT_PROJECTILE_COUNT = 16;
-const MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT = 7;
+const MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT = STATUS_DAMAGE_TYPES.length;
+const MAX_EXACT_JOINT_STATUS_OUTCOMES = 65_536;
 // These proc effects do not change later single-target hit damage in the same
 // trigger. Damage-changing, pool-changing, and immediate-DoT types stay out.
 const NEUTRAL_SAME_VOLLEY_STATUS_TYPES = new Set<StatusDamageType>([
@@ -1448,7 +1449,7 @@ export function simulateExpectedWeaponEncounter(
     let poolStateDistributionExact = true;
     // Keep up to sixteen binary projectile-status outcomes (2^16 = 65,536)
     // exact; per-event transition budgets still bound the work that can create them.
-    const maxEncounterPoolStates = 65_536;
+    const maxEncounterPoolStates = MAX_EXACT_JOINT_STATUS_OUTCOMES;
     // Viral plus DoT correlations can multiply state identity across attacks;
     // keep that more expensive joint branch inside a smaller per-event budget.
     const maxViralDotHistoryStates = 512;
@@ -7996,6 +7997,10 @@ function weightedStatusProcCountVectorDistribution(
 ): StatusProcCountVectorOutcome[] | null {
     const projectileCount = finiteNonNegative(projectileCountRaw);
     const uniqueTypes = [...new Set(types)];
+    const outcomeLimit = Math.min(
+        MAX_EXACT_JOINT_STATUS_OUTCOMES,
+        Math.max(0, Math.floor(finiteNonNegative(maximumOutcomes))),
+    );
     if (
         uniqueTypes.length === 0 ||
         uniqueTypes.length > MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT ||
@@ -8039,7 +8044,7 @@ function weightedStatusProcCountVectorDistribution(
                 addOutcome(next, counts, outcome.probability * probability);
             }
         }
-        return next.size <= maximumOutcomes ? next : null;
+        return next.size <= outcomeLimit ? next : null;
     };
     const convolve = (
         left: Map<string, { counts: number[]; probability: number }>,
@@ -8051,7 +8056,7 @@ function weightedStatusProcCountVectorDistribution(
                 const counts = leftOutcome.counts.map((count, index) => count + (rightOutcome.counts[index] ?? 0));
                 if (counts.some((count) => count > maximumCount)) return null;
                 addOutcome(result, counts, leftOutcome.probability * rightOutcome.probability);
-                if (result.size > maximumOutcomes) return null;
+                if (result.size > outcomeLimit) return null;
             }
         }
         return result;
@@ -8094,7 +8099,7 @@ function weightedStatusProcCountVectorDistribution(
         for (const outcome of withFractionalProjectile.values()) {
             addOutcome(mixed, [...outcome.counts], outcome.probability * fractionalProjectile);
         }
-        if (mixed.size > maximumOutcomes) return null;
+        if (mixed.size > outcomeLimit) return null;
         attackDistribution = mixed;
     }
 
@@ -8178,7 +8183,10 @@ function weightedStatusTypePresenceDistributionPerProjectile(
                 );
             }
         }
-        return next.size <= maskSpace * countRadix * countRadix ? next : null;
+        return next.size <= Math.min(
+            MAX_EXACT_JOINT_STATUS_OUTCOMES,
+            maskSpace * countRadix * countRadix,
+        ) ? next : null;
     };
 
     const wholeRolls = Math.floor(statusRollCount);
