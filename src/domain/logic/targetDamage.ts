@@ -7828,7 +7828,22 @@ function heapPop(heap: ScheduledStatusTick[]): ScheduledStatusTick | undefined {
 }
 
 function compareTicks(left: ScheduledStatusTick, right: ScheduledStatusTick): number {
-    return left.time - right.time || left.sequence - right.sequence;
+    const timeOrder = left.time - right.time;
+    if (timeOrder !== 0) return timeOrder;
+
+    const typeOrder = scheduledTickTypeOrder(left.type) - scheduledTickTypeOrder(right.type);
+    return typeOrder || left.sequence - right.sequence;
+}
+
+// Tied scheduled damage can cross defense-pool boundaries. Use the catalog
+// damage-type order so property insertion cannot choose which pool a tick sees;
+// this is a deterministic model convention, not a verified engine ordering.
+function scheduledTickTypeOrder(type: ScheduledStatusTick["type"]): number {
+    if (type === "magneticBreakElectricity") return DAMAGE_TYPES.indexOf("electricity");
+    if (type === "nightwatchNapalm") return DAMAGE_TYPES.indexOf("heat");
+    if (type === "coldFreezeEnd") return DAMAGE_TYPES.length;
+    if (type === "attachedAttackDamage") return DAMAGE_TYPES.length + 1;
+    return DAMAGE_TYPES.indexOf(type);
 }
 
 function finiteNonNegative(value: number): number {

@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D231 simultaneous DoT pool-order tie-break)
+
+- **Shared encounter correction:** same-time scheduled damage ticks now use a stable total order by timestamp and catalog damage-type order. This removes score changes caused only by object-property insertion order when one tick breaks a defense pool before another reaches Health. Synthetic Magnetic-break Electricity maps to Electricity; Nightwatch Napalm maps to Heat; other synthetic event types have explicit positions.
+- **Exact optimizer-relevant oracle:** against a Grineer target with 2 Health / 5 Overguard / 300 Armor, one 1-damage Impact attack applies one Viral, Slash, and Electricity proc. Before the tie-break, reversing the two DoT record keys changed modeled TTK from **3s to 2s**. Both orders now score **3s** under the documented calculator convention.
+- **Order sweep:** checked **6,150** pool/armor profiles across 10 pairs of Slash, Heat, Electricity, Toxin, and Gas ticks, in both record orders (**12,300** runs). TTK, per-pool status damage, remaining pools, Magnetic-break damage, and status counts had **zero order mismatches**.
+- **Validation:** `targetDamage.test.ts` passes **285/285**; TypeScript, focused ESLint, the sweep script, `npm run build` (999 modules), and `git diff --check` pass. Fixture: `scripts/fixtures/tennohubD231SimultaneousDotTickPoolOrderOracle20261213.json`.
+- **Limits:** the game/Wiki pages describe DoT cadence but do not establish the calculator's exact same-timestamp resolution order. Catalog order is an explicit deterministic model assumption, not a gameplay-verified engine rule. The [Status Effect Wiki](https://wiki.warframe.com/w/Status_Effect) and [Damage over Time Wiki](https://wiki.warframe.com/w/Damage_over_Time) are the cadence references.
+- **Next:** replay cross-class Expected TTK optimization after this event-order change, then refresh any affected neighborhoods; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D230 post-D226 four-mod holdout)
 
 - **Four-mod replacement revalidation:** reran the D225 seeded four-profile Realistic finite Expected TTK holdout after D226 changed simultaneous scheduled-event status expiry.

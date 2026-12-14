@@ -3463,6 +3463,37 @@ describe("finite expected-value weapon encounters", () => {
         },
     );
 
+    it.each(["slashFirst", "electricityFirst"] as const)(
+        "uses a stable type order for simultaneous DoT ticks crossing Overguard (%s)",
+        (tickOrder) => {
+            const dotRules = tickOrder === "slashFirst"
+                ? { slash: 6, electricity: 6 }
+                : { electricity: 6, slash: 6 };
+            const result = simulateExpectedWeaponEncounter({
+                damageByType: { impact: 1 },
+                health: 2,
+                shields: 0,
+                overguard: 5,
+                armor: 300,
+                faction: "Grineer",
+                attackIntervalSeconds: 1,
+                maxAttacks: 1,
+                maxDurationSeconds: 6,
+                forcedStatusApplicationsPerAttackByType: { viral: 1, slash: 1, electricity: 1 },
+                dotDamagePerAttackByType: dotRules,
+                dotDamagePerApplicationByType: dotRules,
+            });
+
+            // Electricity ticks begin at t=0 while Slash begins at t=1, so
+            // their later ticks coincide. The canonical type order is stable
+            // even when the input records use the opposite insertion order.
+            expect(result.attacks).toBe(1);
+            expect(result.timeToKillSeconds).toBe(3);
+            expect(result.statusDamageByPool.overguard).toBe(3.5);
+            expect(result.remainingPools.health).toBe(0);
+        },
+    );
+
     it("averages the first Viral stack bonus across active-stack probability", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

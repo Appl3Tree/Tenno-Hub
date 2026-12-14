@@ -1,0 +1,108 @@
+{
+  "id": "D231-SIMULTANEOUS-DOT-TICK-POOL-ORDER-ORACLE-20261213",
+  "objective": "Stable finite encounter results when multiple periodic status ticks share a timestamp",
+  "modelPolicy": {
+    "ordering": "Scheduled tick time, then DAMAGE_TYPES catalog order; magneticBreakElectricity uses the Electricity rank, Nightwatch Napalm uses Heat rank, coldFreezeEnd follows damage types, and attachedAttackDamage follows coldFreezeEnd; sequence remains the final tie-break.",
+    "scope": "This is a deterministic calculator convention. It is not a verified in-game resolution order.",
+    "sources": [
+      "https://wiki.warframe.com/w/Status_Effect",
+      "https://wiki.warframe.com/w/Damage_over_Time"
+    ]
+  },
+  "exactOrderOracle": {
+    "target": {
+      "faction": "Grineer",
+      "health": 2,
+      "shields": 0,
+      "overguard": 5,
+      "armor": 300
+    },
+    "attack": {
+      "damageByType": {
+        "impact": 1
+      },
+      "maxAttacks": 1,
+      "attackIntervalSeconds": 1,
+      "maxDurationSeconds": 6
+    },
+    "forcedStatusApplications": {
+      "viral": 1,
+      "slash": 1,
+      "electricity": 1
+    },
+    "dotDamagePerAttack": {
+      "slash": 6,
+      "electricity": 6
+    },
+    "oldInsertionOrderResults": [
+      {
+        "dotRecordOrder": "slash,electricity",
+        "expectedTtkSeconds": 3
+      },
+      {
+        "dotRecordOrder": "electricity,slash",
+        "expectedTtkSeconds": 2
+      }
+    ],
+    "stableOrderResults": [
+      {
+        "dotRecordOrder": "slash,electricity",
+        "expectedTtkSeconds": 3
+      },
+      {
+        "dotRecordOrder": "electricity,slash",
+        "expectedTtkSeconds": 3
+      }
+    ],
+    "stableStatusDamageOverguard": 3.5,
+    "stableRemainingHealth": 0
+  },
+  "permutationSweep": {
+    "dotTypes": [
+      "slash",
+      "heat",
+      "electricity",
+      "toxin",
+      "gas"
+    ],
+    "unorderedDotTypePairs": 10,
+    "shields": "0 through 40 inclusive",
+    "overguard": [
+      0,
+      1,
+      5,
+      20,
+      40
+    ],
+    "armor": [
+      0,
+      300,
+      2700
+    ],
+    "health": 1000,
+    "faction": "Grineer",
+    "forcedViralStacks": 1,
+    "forcedMagneticStacks": 1,
+    "profilesCompared": 6150,
+    "orderingsScored": 12300,
+    "comparedFields": [
+      "timeToKillSeconds",
+      "statusDamageByPool",
+      "remainingPools",
+      "magneticBreakDamageByPool",
+      "statusApplicationsByType"
+    ],
+    "orderMismatches": 0
+  },
+  "validation": {
+    "targetDamageTests": "285/285",
+    "typescript": "npx tsc -b passed",
+    "eslint": "focused targetDamage/source-test/diagnostic-script ESLint passed",
+    "diffCheck": "git diff --check passed",
+    "script": "scripts/diagnoseSimultaneousDotTickOrder.ts"
+  },
+  "reproduction": [
+    "npx vitest run --maxWorkers=1 src/domain/logic/__tests__/targetDamage.test.ts -t \"uses a stable type order for simultaneous DoT ticks crossing Overguard\"",
+    "node --import tsx/esm scripts/diagnoseSimultaneousDotTickOrder.ts"
+  ]
+}
