@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D266 Condition Overload Heat seed histories)
+## CURRENT CHECKPOINT — 2026-12-14 (D267 post-D266 Gram Prime neighborhoods)
+
+- **Exact neighborhood:** the D266 Gram Prime Realistic Expected TTK candidate remains at **27.000000s** after scoring all **363** exact legal one-mod add/remove/replacements. The best neighbor ties the baseline; no one-mod improvement was found. The optimizer build remains legal within three Forma.
+- **Coordinated sample:** seed **20261219** sampled **128** exact legal two-mod replacements. None improved the 27.000000s baseline; the best sampled TTK was **35.000000s**. All samples were legal within three Forma.
+- **Sampling coverage / runtime:** the pair sampler examined **184 of 47,908 raw proposals (0.384%)**. The full-pool exact-neighbor and pair-sample optimizer calls took **55.298s** and **69.932s**, respectively, in uncontrolled desktop Node time; pair scoring time is excluded, and these are not browser Worker measurements.
+- **Fixtures / limits:** `scripts/fixtures/tennohubD267GramPrimeExactOneModPostD26620261214.json` and `scripts/fixtures/tennohubD267GramPrimePairSamplePostD26620261214.json`. Reproduction commands are under D267 in `BUILD_PLANNER_BENCHMARK.md`. These are bounded same-model local checks, not exhaustive multi-mod search, native Underframe parity, or global-optimality evidence. Continue with shared-math accuracy and coordinated optimizer-quality audits.
+
+## Historical checkpoint — 2026-12-14 (D266 Condition Overload Heat seed histories)
 
 - **Shared math correction:** Heat seeds now use each retained pre-attack status history's Condition Overload multiplier when a single-projectile joint history is complete. The weighted exact seeds must still reproduce the shared Heat stream before branch damage is used; unsupported or collapsed histories keep the existing mean fallback. Exact direct-hit Condition Overload histories also count retained Tau stacks.
 - **Exact oracle:** two independent 50% Heat rolls at t=0 and t=1, first-shot damage bonus 50%, and Condition Overload +50% per active status produce second-proc seeds of **1.0 / 1.5** depending on the first roll. Exact expected damage is **1.375** uncapped and **1.175** against 2.2 Health; the former mean-seed result was **1.2375** after the cap. A +100% base-damage-bracket case matches **1.275** against 2.6 Health. A separate two-hit Tau/Condition Overload oracle matches **250** direct Overguard damage.

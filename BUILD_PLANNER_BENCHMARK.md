@@ -1,3 +1,20 @@
+# D267-POST-D266-GRAM-PRIME-NEIGHBORHOODS-20261214
+
+Rechecked the D266 Gram Prime / Normal Attack Realistic Expected TTK candidate after the Condition Overload / Heat-seed math correction. The candidate scores **27.000000s** and remains within the three-Forma limit. An exact full-catalog one-mod scan found no improvement across **363** legal add/remove/replacement neighbors; the best neighbor ties at 27.000000s.
+
+Seed **20261219** sampled **128** exact legal two-mod replacements around the same candidate. No sampled build improved the baseline; the best sampled TTK is **35.000000s**. The best sample removes Primed Fury and Galvanized Steel and adds Molten Impact and Pressure Point. It fits within three Forma. The sampler examined **184 of 47,908 raw proposals (0.384%)**, so this is sparse local evidence rather than exhaustive pair search.
+
+The full-pool optimizer call took **55.298s** and the pair-sample optimizer call took **69.932s** in uncontrolled desktop Node time. Pair rescoring time is not included, and these are not browser Worker measurements. The candidate's exact baseline matches the D266 cross-class replay; this bounded audit does not establish global optimality, native Underframe parity, or superiority.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=2700 --state=realistic --slots=8 --forma=3 | Set-Content -Path scripts/fixtures/tennohubD267GramPrimeExactOneModPostD26620261214.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Gram Prime" --attack="Normal Attack" --samples=128 --seed=20261219 --swap-size=2 --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --output=scripts/fixtures/tennohubD267GramPrimePairSamplePostD26620261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD267GramPrimeExactOneModPostD26620261214.json` and `scripts/fixtures/tennohubD267GramPrimePairSamplePostD26620261214.json`.
+
 # D266-CONDITION-OVERLOAD-HEAT-SEED-HISTORIES-20261214
 
 D263 retained attack-specific Heat proc seeds through Health caps, but the per-proc seed still used the mean Condition Overload multiplier across status histories. That pairs a high expected multiplier with branches where the triggering status is absent. The bounded single-projectile path now derives each Heat seed from that retained pre-attack status history. It uses the result only when the exact joint history is complete and its weighted seeds still reproduce the shared Heat stream; unsupported shapes and history overflow retain the existing mean fallback. Exact direct-hit Condition Overload history also now reads retained Tau expirations.
