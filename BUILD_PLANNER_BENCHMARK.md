@@ -10698,6 +10698,28 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D223-CROSS-CLASS-EXPECTED-TTK-SEEDED-PAIR-REPLACEMENT-HOLDOUT-20261213
+
+Seeded pair audits sampled **128 exact legal two-mod replacements** around the D215 Realistic finite Expected TTK candidate for each of three weapon classes. The worker regenerates each Auto Optimize baseline, then samples two-out/two-in proposals from the supported damage-effect pool and checks legality, capacity, Forma, and exact Expected TTK. All generated candidate baselines match D215 by mod set and exact score.
+
+| Profile | Underframe captured list TTK | Candidate TTK | Legal pairs sampled | Best sampled TTK | Improving pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Secondary / Normal Attack / Grineer / 100,000 Health / 3,000 Armor | 1.923077s | 1.346154s | 128 | 1.802885s | 0 |
+| Gram Prime / Melee / Normal Attack / Grineer / 2,000,000 Health / 2,700 Armor | 46.204201s | 27.000000s | 128 | 35.000000s | 0 |
+| Acceltra Prime / Primary / Rocket Explosion / Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor | 6.100000s | 3.473684s | 128 | 7.000000s | 0 |
+
+The sampler examined **622 of 153,832 raw proposals (0.404%)** and accepted **384 capacity-legal builds** within the three-Forma limit. Fixture with seeds, target profiles, candidates, best samples, and full commands: `scripts/fixtures/tennohubD223CrossClassExpectedTtkPairReplacementHoldout20261213.json`.
+
+This is a sparse pair-neighborhood sample across three weapon classes, not exhaustive or global-optimality evidence. The comparison uses the same Tenno-Hub model for captured Underframe lists and candidates; it is not native Underframe parity/superiority or live-game evidence. No production optimizer code changed.
+
+Reproduce with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=128 --swap-size=2 --seed=20261213
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --samples=128 --swap-size=2 --seed=20261214
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=128 --swap-size=2 --seed=20261215
+```
+
 # D222-VIRAL-EXPIRY-SLASH-TICK-BOUNDARY-ORACLE-20261213
 
 One deterministic Impact attack deals **1** damage to a 100-Health target and applies one Viral and one Slash stack. Slash has six 1-damage base ticks at t=1 through t=6, while the Viral stack duration is six seconds. Independent event enumeration predicts six Viral-amplified ticks: at t=6 the Slash tick resolves before stack cleanup, so the tick is still doubled. Expected results are **1 direct Health damage**, **12 Slash Health damage**, **87 Health remaining**, and null TTK. The simulator matches.

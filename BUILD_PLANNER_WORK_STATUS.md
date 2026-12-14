@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D223 cross-class Expected TTK pair holdout)
+
+- **Seeded coordinated replacements:** sampled 128 exact legal two-mod replacements around each D215 Realistic Expected TTK candidate for Lex Prime / Secondary, Gram Prime / Melee, and Acceltra Prime / Primary.
+- **Results:** **384 legal pairs** across the three profiles, with **no improvement**. All sampled baselines match D215 mod sets and exact TTK. Best sampled TTKs were Lex **1.803s** vs. **1.346s**, Gram **35.000s** vs. **27.000s**, and Acceltra **7.000s** vs. **3.474s**.
+- **Coverage:** the sampler examined **622 of 153,832 raw two-mod proposals (0.404%)**. All accepted samples fit within eight slots and three Forma.
+- **Fixture:** `scripts/fixtures/tennohubD223CrossClassExpectedTtkPairReplacementHoldout20261213.json`.
+- **Limits:** seeded pair samples cover three weapon classes and one target per class; they are sparse local checks, not exhaustive or global-optimality evidence. D215's same-model comparisons do not establish native Underframe parity/superiority or live-game accuracy. No production optimizer code changed.
+- **Next:** continue cross-class shared-model quality checks and exact encounter math validation; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D222 Viral expiry and Slash tick boundary)
 
 - **Tie-time event oracle:** one attack deals 1 Impact and applies one Viral and one Slash stack to a 100-Health target. Slash has six 1-damage base ticks at t=1 through t=6; Viral expires at t=6.
