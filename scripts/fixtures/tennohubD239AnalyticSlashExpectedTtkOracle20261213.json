@@ -1,0 +1,110 @@
+{
+  "id": "D239-ANALYTIC-PROBABILISTIC-SLASH-EXPECTED-TTK-ORACLE-20261213",
+  "method": {
+    "attackDamage": "40 base Impact damage per attack at t=0, 1, 2 seconds; the scorer produces 60 Health damage per hit against this Grineer profile.",
+    "targetHealth": 130,
+    "slash": "At most one Slash proc per attack, probability p; 60 total DoT damage per proc across six one-second ticks, so the first tick deals 10 at t+1.",
+    "attackTickTie": "An attack is resolved before an exactly simultaneous scheduled tick in the current encounter model.",
+    "analyticExpectedTtk": "With no proc, the t=1 attack leaves 10 Health and the t=2 direct attack kills. If the first attack applies Slash, the t=1 direct attack plus the 10-damage tick kills. E[TTK] = p*1 + (1-p)*2 = 2-p seconds."
+  },
+  "probabilityGrid": "p = 0.0, 0.1, ..., 1.0 for one Slash status roll per attack",
+  "oracleResult": {
+    "profiles": 11,
+    "maximumAbsoluteErrorSeconds": 2.220446049250313E-16,
+    "result": [
+      {
+        "statusProcProbabilityPerAttack": 0,
+        "expectedTtkSeconds": 2,
+        "modeledTtkSeconds": 2,
+        "modeledStatusDamageToHealth": 0,
+        "modeledDirectDamageToHealth": 130,
+        "absoluteErrorSeconds": 0
+      },
+      {
+        "statusProcProbabilityPerAttack": 0.1,
+        "expectedTtkSeconds": 1.9,
+        "modeledTtkSeconds": 1.9000000000000001,
+        "modeledStatusDamageToHealth": 1.0000000000000002,
+        "modeledDirectDamageToHealth": 129,
+        "absoluteErrorSeconds": 2.220446049250313E-16
+      },
+      {
+        "statusProcProbabilityPerAttack": 0.2,
+        "expectedTtkSeconds": 1.8,
+        "modeledTtkSeconds": 1.8000000000000003,
+        "modeledStatusDamageToHealth": 2.0000000000000004,
+        "modeledDirectDamageToHealth": 128,
+        "absoluteErrorSeconds": 2.220446049250313E-16
+      },
+      {
+        "statusProcProbabilityPerAttack": 0.3,
+        "expectedTtkSeconds": 1.7,
+        "modeledTtkSeconds": 1.6999999999999997,
+        "modeledStatusDamageToHealth": 3,
+        "modeledDirectDamageToHealth": 127,
+        "absoluteErrorSeconds": 2.220446049250313E-16
+      },
+      {
+        "statusProcProbabilityPerAttack": 0.4,
+        "expectedTtkSeconds": 1.6,
+        "modeledTtkSeconds": 1.6,
+        "modeledStatusDamageToHealth": 4,
+        "modeledDirectDamageToHealth": 126,
+        "absoluteErrorSeconds": 0
+      },
+      {
+        "statusProcProbabilityPerAttack": 0.5,
+        "expectedTtkSeconds": 1.5,
+        "modeledTtkSeconds": 1.5,
+        "modeledStatusDamageToHealth": 5,
+        "modeledDirectDamageToHealth": 125,
+        "absoluteErrorSeconds": 0
+      },
+      {
+        "statusProcProbabilityPerAttack": 0.6,
+        "expectedTtkSeconds": 1.4,
+        "modeledTtkSeconds": 1.4,
+        "modeledStatusDamageToHealth": 6,
+        "modeledDirectDamageToHealth": 124,
+        "absoluteErrorSeconds": 0
+      },
+      {
+        "statusProcProbabilityPerAttack": 0.7,
+        "expectedTtkSeconds": 1.3,
+        "modeledTtkSeconds": 1.3,
+        "modeledStatusDamageToHealth": 7,
+        "modeledDirectDamageToHealth": 123,
+        "absoluteErrorSeconds": 0
+      },
+      {
+        "statusProcProbabilityPerAttack": 0.8,
+        "expectedTtkSeconds": 1.2,
+        "modeledTtkSeconds": 1.2,
+        "modeledStatusDamageToHealth": 8,
+        "modeledDirectDamageToHealth": 122,
+        "absoluteErrorSeconds": 0
+      },
+      {
+        "statusProcProbabilityPerAttack": 0.9,
+        "expectedTtkSeconds": 1.1,
+        "modeledTtkSeconds": 1.1,
+        "modeledStatusDamageToHealth": 9.000000000000002,
+        "modeledDirectDamageToHealth": 121,
+        "absoluteErrorSeconds": 0
+      },
+      {
+        "statusProcProbabilityPerAttack": 1,
+        "expectedTtkSeconds": 1,
+        "modeledTtkSeconds": 1,
+        "modeledStatusDamageToHealth": 10,
+        "modeledDirectDamageToHealth": 120,
+        "absoluteErrorSeconds": 0
+      }
+    ]
+  },
+  "limits": [
+    "One deterministic direct-damage profile and one trackable DoT status only.",
+    "The attack-before-status-tick tie is a model convention, not an engine-verified rule.",
+    "This does not test overflow/unsupported status combinations that fall back to mean-field."
+  ]
+}

@@ -11187,3 +11187,10 @@ The D232 post-D231 comparison replay recalculated both optimizer candidates and 
 | Acceltra Prime / Rocket Explosion | 6.1000000000s | 57 | 3 | Yes |
 
 All four capture mod lists, scores, capacity totals, Forma counts, and legality flags match D215. D231 changed neither these baselines nor the four optimizer candidates. These are saved Underframe list rescoring results in one shared Tenno-Hub model; they are not native Underframe output/objective parity or live-game evidence. Assertions and profile details are in `scripts/fixtures/tennohubD232CrossClassExpectedTtkPostD231Replay20261213.json`.
+# D239-ANALYTIC-SLASH-EXPECTED-TTK-ORACLE-20261213
+
+This reduced finite-encounter case checks expected kill-time weighting through one probabilistic Slash DoT. The target has **130 Health**, receives two **60-damage** direct attacks by t=1, and a Slash proc deals **10 damage** on its first tick at t=1. Under the encounter model's attack-before-tick tie convention, a Slash proc on the first attack kills at t=1; without it, the t=1 attack leaves 10 Health and the t=2 direct attack kills. Thus **E[TTK] = p·1 + (1−p)·2 = 2−p seconds**.
+
+The analytic and modeled results match for all **11** proc probabilities from 0.0 to 1.0 in 0.1 steps; maximum absolute error is **2.22e-16s**. The diagnostic, test-project TypeScript, focused ESLint, and `git diff --check` pass. Reproduce with `node --import tsx/esm scripts/diagnoseD239ExpectedTtkSlashOracle.ts`. Inputs and exact results: `scripts/fixtures/tennohubD239AnalyticSlashExpectedTtkOracle20261213.json`.
+
+This validates one bounded DoT count history and kill-time weighting path. It does not verify the attack/tick tie against game semantics or the state-budget/unsupported-shape mean-field fallback.

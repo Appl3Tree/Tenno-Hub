@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D239 analytic Slash Expected TTK oracle)
+
+- **Reduced finite-encounter oracle:** with 130 Health, two 60-damage direct hits by t=1, and a 10-damage first Slash tick at t=1, the target dies at 1s if the first attack applies Slash; otherwise the t=2 direct attack kills. For proc probability `p`, exact Expected TTK is `p*1 + (1-p)*2 = 2-p` seconds.
+- **Results:** evaluated `p = 0.0` through `1.0` in 0.1 steps; all 11 modeled TTKs match the closed-form oracle with maximum absolute error **2.22e-16s**.
+- **Interpretation:** the bounded single-DoT proc-count branch and weighted kill-time accumulation reproduce this reduced expected-TTK case. No production formula change was indicated.
+- **Fixture and script:** `scripts/fixtures/tennohubD239AnalyticSlashExpectedTtkOracle20261213.json`, `scripts/diagnoseD239ExpectedTtkSlashOracle.ts`.
+- **Limits:** one target/status shape; attack-before-tick is the current model convention and is not verified engine semantics. This does not validate state-budget overflow or unsupported mixtures that use mean-field fallback.
+- **Scope status:** the planned post-D231 replay, neighborhoods, pair/four-mod samples, and input-order checks are complete. Remaining shared-model boundaries are joint-history mean-field fallback and unverified game event semantics; no cross-class oracle has identified a concrete correction in this continuation.
 ## CURRENT CHECKPOINT — 2026-12-13 (D238 saved Underframe baseline replay after D231)
 
 - **Comparison baseline audit:** explicitly compared the four saved Underframe Auto Build lists in the D232 post-D231 replay with their D215 records.
