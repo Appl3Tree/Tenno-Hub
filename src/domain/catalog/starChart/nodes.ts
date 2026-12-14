@@ -1,6 +1,7 @@
 // ===== FILE: src/domain/catalog/starChart/nodes.ts =====
 
 import type { StarChartNode } from "../../models/starChart";
+import nodeJson from "../../../../external/warframe-items/raw/Node.json";
 
 /**
  * Authoritative node registry.
@@ -12,7 +13,7 @@ import type { StarChartNode } from "../../models/starChart";
  *
  * - Junctions are nodes with nodeType="junction".
  */
-export const STAR_CHART_NODES: StarChartNode[] = [
+const CURATED_STAR_CHART_NODES: StarChartNode[] = [
     // =============================
     // Junctions — full Star Chart progression chain
     // =============================
@@ -4834,6 +4835,158 @@ export const STAR_CHART_NODES: StarChartNode[] = [
     },
 
     // =============================
+    // Tau System (Update 45)
+    // Canonical TauNode IDs are in external/warframe-items/raw/Node.json.
+    // Mission names and Perita's unlock order follow the official patch notes.
+    // =============================
+    {
+        id: "node:mr/fornax/assassination",
+        planetId: "region:tau_fornax",
+        name: "Assassination",
+        nodeType: "mission",
+        missionType: "Assassination",
+        faction: "Fornax Drowners",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        targetLabel: "Jeldrin & Zoff",
+        pos: { x: 0, y: -0.28 },
+        edges: []
+    },
+    {
+        id: "node:mr/fornax/mayhem",
+        planetId: "region:tau_fornax",
+        name: "Mayhem",
+        nodeType: "mission",
+        missionType: "Mayhem",
+        faction: "Fornax Drowners",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: -0.16, y: 0.02 },
+        edges: []
+    },
+    {
+        id: "node:mr/fornax/racket",
+        planetId: "region:tau_fornax",
+        name: "Racket",
+        nodeType: "mission",
+        missionType: "Racket",
+        faction: "Fornax Drowners",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: 0.30, y: -0.28 },
+        edges: []
+    },
+    {
+        id: "node:mr/fornax/spy",
+        planetId: "region:tau_fornax",
+        name: "Spy",
+        nodeType: "mission",
+        missionType: "Spy",
+        faction: "Fornax Drowners",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: -0.30, y: -0.28 },
+        edges: []
+    },
+    {
+        id: "node:mr/fornax/survival",
+        planetId: "region:tau_fornax",
+        name: "Survival",
+        nodeType: "mission",
+        missionType: "Survival",
+        faction: "Fornax Drowners",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: 0, y: 0.30 },
+        edges: []
+    },
+    {
+        id: "node:mr/fornax/void-cascade",
+        planetId: "region:tau_fornax",
+        name: "Void Cascade",
+        nodeType: "mission",
+        missionType: "Void Cascade",
+        faction: "Fornax Drowners",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: 0.16, y: 0.02 },
+        edges: []
+    },
+    {
+        id: "node:mr/perita/olivine",
+        planetId: "region:tau_perita",
+        name: "Olivine",
+        nodeType: "mission",
+        missionType: "Exterminate",
+        faction: "Sump Dazannah",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: -0.50, y: -0.40 },
+        edges: ["node:mr/perita/ooid"]
+    },
+    {
+        id: "node:mr/perita/ooid",
+        planetId: "region:tau_perita",
+        name: "Ooid",
+        nodeType: "mission",
+        missionType: "Sandstorm Survival",
+        faction: "Sump Dazannah",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: -0.50, y: 0 },
+        edges: ["node:mr/perita/coral"]
+    },
+    {
+        id: "node:mr/perita/coral",
+        planetId: "region:tau_perita",
+        name: "Coral",
+        nodeType: "mission",
+        missionType: "Harvest",
+        faction: "Sump Dazannah",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: -0.50, y: 0.40 },
+        edges: ["node:mr/perita/silica"]
+    },
+    {
+        id: "node:mr/perita/silica",
+        planetId: "region:tau_perita",
+        name: "Silica",
+        nodeType: "mission",
+        missionType: "Engineer Defense",
+        faction: "Sump Dazannah",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: 0.50, y: -0.40 },
+        edges: ["node:mr/perita/basalt"]
+    },
+    {
+        id: "node:mr/perita/basalt",
+        planetId: "region:tau_perita",
+        name: "Basalt",
+        nodeType: "mission",
+        missionType: "Convoy",
+        faction: "Sump Dazannah",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        pos: { x: 0.50, y: 0 },
+        edges: ["node:mr/perita/garnet"]
+    },
+    {
+        id: "node:mr/perita/garnet",
+        planetId: "region:tau_perita",
+        name: "Garnet",
+        nodeType: "mission",
+        missionType: "Assassination",
+        faction: "Sump Dazannah",
+        minEnemyLevel: 70,
+        maxEnemyLevel: 75,
+        targetLabel: "Ancient Thumper",
+        pos: { x: 0.50, y: 0.40 },
+        edges: []
+    },
+
+    // =============================
     // Hub / Open World nodes
     // These are nodes that appear as selectable locations in the Star Chart
     // but lead to social hubs or open-world zones rather than standard missions.
@@ -5032,4 +5185,222 @@ export const STAR_CHART_NODES: StarChartNode[] = [
         pos: undefined,
         edges: []
     },
+
+    // =============================
+    // Current Node.json locations not represented by the older mission rewards feed
+    // =============================
+    {
+        id: "node:mr/earth/plains-of-eidolon",
+        planetId: "planet:earth",
+        name: "Plains Of Eidolon",
+        nodeType: "mission",
+        missionType: "Free Roam",
+        faction: "Grineer",
+        minEnemyLevel: 10,
+        maxEnemyLevel: 30,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:mr/venus/orb-vallis",
+        planetId: "planet:venus",
+        name: "Orb Vallis",
+        nodeType: "mission",
+        missionType: "Free Roam",
+        faction: "Corpus",
+        minEnemyLevel: 10,
+        maxEnemyLevel: 30,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:mr/deimos/cambion-drift",
+        planetId: "planet:deimos",
+        name: "Cambion Drift",
+        nodeType: "mission",
+        missionType: "Free Roam",
+        faction: "Infested",
+        minEnemyLevel: 15,
+        maxEnemyLevel: 30,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:duviri/experience",
+        planetId: "region:duviri",
+        name: "The Duviri Experience",
+        nodeType: "mission",
+        missionType: "Free Roam",
+        faction: "Duviri",
+        minEnemyLevel: 20,
+        maxEnemyLevel: 20,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:duviri/lone_story",
+        planetId: "region:duviri",
+        name: "The Lone Story",
+        nodeType: "mission",
+        missionType: "Free Roam",
+        faction: "Duviri",
+        minEnemyLevel: 20,
+        maxEnemyLevel: 20,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:mr/dark-refractory-deimos/descend",
+        planetId: "region:dark_refractory_deimos",
+        name: "Descend",
+        nodeType: "mission",
+        minEnemyLevel: 65,
+        maxEnemyLevel: 65,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:mr/dark-refractory-deimos/descend-from-maries-sanctuary",
+        planetId: "region:dark_refractory_deimos",
+        name: "Descend From Marie's Sanctuary",
+        nodeType: "mission",
+        minEnemyLevel: 72,
+        maxEnemyLevel: 72,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:mr/dark-refractory-deimos/descend-from-lyons-sanctuary",
+        planetId: "region:dark_refractory_deimos",
+        name: "Descend From Lyon's Sanctuary",
+        nodeType: "mission",
+        minEnemyLevel: 79,
+        maxEnemyLevel: 79,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:mr/dark-refractory-deimos/roathes-oblivion",
+        planetId: "region:dark_refractory_deimos",
+        name: "Roathe's Oblivion",
+        nodeType: "mission",
+        minEnemyLevel: 86,
+        maxEnemyLevel: 86,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:mr/dark-refractory-deimos/the-guilty",
+        planetId: "region:dark_refractory_deimos",
+        name: "The Guilty",
+        nodeType: "mission",
+        minEnemyLevel: 165,
+        maxEnemyLevel: 170,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:mr/hollvania/faceoff-squad-vs-squad",
+        planetId: "region:hollvania",
+        name: "Faceoff: Squad Vs Squad",
+        nodeType: "mission",
+        minEnemyLevel: 65,
+        maxEnemyLevel: 70,
+        pos: undefined,
+        edges: []
+    },
+    {
+        id: "node:mr/hollvania/faceoff-single-squad",
+        planetId: "region:hollvania",
+        name: "Faceoff: Single Squad",
+        nodeType: "mission",
+        minEnemyLevel: 65,
+        maxEnemyLevel: 70,
+        pos: undefined,
+        edges: []
+    },
 ];
+
+type SourceStarChartNode = {
+    uniqueName: string;
+    name: string;
+    systemName: string;
+    missionIndex: number;
+    factionIndex: number;
+    minEnemyLevel: number;
+    maxEnemyLevel: number;
+};
+
+const SOURCE_NODES = nodeJson as unknown as SourceStarChartNode[];
+
+function normalizeSourceLabel(value: string): string {
+    return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function sourceSystemPlanetId(systemName: string): string | null {
+    const aliases: Record<string, string> = {
+        "dark refractory, deimos": "region:dark_refractory_deimos",
+        "eris mortem": "planet:eris",
+        "höllvania": "region:hollvania",
+        "fornax": "region:tau_fornax",
+        "perita": "region:tau_perita",
+        "duviri": "region:duviri",
+        "void": "region:void",
+        "kuva fortress": "region:kuva_fortress",
+        "lua": "region:lua",
+        "zariman": "region:zariman",
+    };
+    const alias = aliases[systemName.trim().toLowerCase()];
+    if (alias) return alias;
+    const planetId = `planet:${normalizeSourceLabel(systemName)}`;
+    return CURATED_STAR_CHART_NODES.some((node) => node.planetId === planetId) ? planetId : null;
+}
+
+function findCuratedNodeForSource(source: SourceStarChartNode): StarChartNode | undefined {
+    const planetId = sourceSystemPlanetId(source.systemName);
+    if (!planetId) return undefined;
+
+    const sourceName = normalizeSourceLabel(source.name);
+    const onSystem = CURATED_STAR_CHART_NODES.filter((node) => node.planetId === planetId);
+    const exactMatches = onSystem.filter((node) => normalizeSourceLabel(node.name) === sourceName);
+
+    if (exactMatches.length === 1) return exactMatches[0];
+    if (exactMatches.length > 1 && source.uniqueName === "SolNode239") {
+        return exactMatches.find((node) => node.id === "node:hub/venus/vesper-relay");
+    }
+
+    const cacheVariantMatches = onSystem.filter((node) =>
+        normalizeSourceLabel(node.name.replace(/\s*\([^)]+\)$/, "")) === sourceName,
+    );
+    return cacheVariantMatches.length === 1 ? cacheVariantMatches[0] : undefined;
+}
+
+/**
+ * Join the current upstream node identities and level bands onto stable tracker
+ * IDs. This keeps profile imports aligned as DE reassigns SolNode identifiers.
+ */
+const SOURCE_BY_CURATED_NODE_ID = new Map<string, SourceStarChartNode>();
+for (const source of SOURCE_NODES) {
+    const node = findCuratedNodeForSource(source);
+    if (node) SOURCE_BY_CURATED_NODE_ID.set(node.id, source);
+}
+
+export const STAR_CHART_NODES: StarChartNode[] = CURATED_STAR_CHART_NODES.map((node) => {
+    const source = SOURCE_BY_CURATED_NODE_ID.get(node.id);
+    if (!source) return node;
+
+    return {
+        ...node,
+        sourceUniqueName: source.uniqueName,
+        sourceSystemName: source.systemName,
+        sourceMissionIndex: source.missionIndex,
+        sourceFactionIndex: source.factionIndex,
+        minEnemyLevel: source.minEnemyLevel,
+        maxEnemyLevel: source.maxEnemyLevel,
+    };
+});
+
+export const STAR_CHART_SOURCE_ID_TO_NODE_ID: Record<string, string> = {};
+for (const node of STAR_CHART_NODES) {
+    if (node.sourceUniqueName) STAR_CHART_SOURCE_ID_TO_NODE_ID[node.sourceUniqueName] = node.id;
+}

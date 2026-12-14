@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import type { ReactNode } from "react";
 import type { PlanetId, StarChartNode, StarChartPlanet } from "../domain/models/starChart";
 import { STAR_CHART_DATA } from "../domain/catalog/starChart";
+import { PR } from "../domain/ids/prereqIds";
 import { useTrackerStore } from "../store/store";
 import {
     EMPTY_NODE_COMPLETED,
@@ -21,15 +22,19 @@ import {
     applyExclusiveAssignment,
     normalizeMissionRewardItemsForDisplay,
     groupPlanetNodesForDisplay,
+    isInTauMap,
 } from "./starChart/starChartMapData";
 import type { ViewBox, NodeGroupKind, NodeGroup, TabSpec } from "./starChart/starChartMapData";
 import { buildSourceToItemsIndex } from "./starChart/starChartUtils";
 import { getPendingStarChartNodeId } from "../store/starChartNav";
+import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { buildDropMetaLookup } from "./starChart/dropMetaLookup";
 import type { DropMetaLookup } from "./starChart/dropMetaLookup";
+import { canAccessDuviriStarChart, canAccessTauStarChart, hasTauProloguePrerequisites } from "./starChart/starChartAccess";
 import StarChartMap from "./starChart/StarChartMap";
 import { StarChartListView } from "./starChart/StarChartListView";
 import { StarChartProximaView } from "./starChart/StarChartProximaView";
+import { StarChartTauView } from "./starChart/StarChartTauView";
 import { StarChartDuviriView } from "./starChart/StarChartDuviriView";
 import { StarChartModalStyles, StarChartModal } from "./starChart/StarChartModal";
 import { WorkspaceAction, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
@@ -41,9 +46,25 @@ function Section(props: { title: string; subtitle?: string; children: ReactNode;
 export default function StarChart() {
     const nodeCompleted = useTrackerStore((s) => s.state.missions?.nodeCompleted ?? EMPTY_NODE_COMPLETED);
     const steelPathNodeCompleted = useTrackerStore((s) => s.state.missions?.steelPathNodeCompleted ?? EMPTY_NODE_COMPLETED);
+    const baseCompletedPrereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_NODE_COMPLETED);
+    const completedPrereqs = useMemo(
+        () => deriveCompletedMap(baseCompletedPrereqs, [], null, nodeCompleted),
+        [baseCompletedPrereqs, nodeCompleted],
+    );
+    const tauQuestMarkedComplete = baseCompletedPrereqs[PR.TAU_QUEST] === true;
+    const canViewDuviri = canAccessDuviriStarChart(completedPrereqs);
+    const canViewTau = canAccessTauStarChart(completedPrereqs);
+    const tauPrologueComplete = hasTauProloguePrerequisites(completedPrereqs);
+    const setPrereqCompleted = useTrackerStore((s) => s.setPrereqCompleted);
     const [selectedPlanetId, setSelectedPlanetId] = useState<PlanetId | null>(null);
     const [selectedGroupKey, setSelectedGroupKey] = useState<string | null>(null);
     const [selectedTab, setSelectedTab] = useState<NodeGroupKind>(DEFAULT_NODE_GROUP_TAB);
+    const [mainMapMode, setMainMapMode] = useState<"normal" | "proxima" | "duviri" | "tau">("normal");
+    const [pendingTauNodeId, setPendingTauNodeId] = useState<string | null>(null);
+    const visibleMapMode =
+        (mainMapMode === "duviri" && !canViewDuviri) || (mainMapMode === "tau" && !canViewTau)
+            ? "normal"
+            : mainMapMode;
 
     // Steel Path tracking toggle — declared early so tabsForPanel can read it.
     const [steelPathMode, setSteelPathMode] = useState(false);
@@ -81,12 +102,19 @@ export default function StarChart() {
     }, []);
 
     const scale = useMemo(() => viewBoxToScale(vb), [vb]);
-    const focusedPlanet = useMemo(() => (selectedPlanetId ? planetsById.get(selectedPlanetId) ?? null : null), [selectedPlanetId, planetsById]);
+    const focusedPlanet = useMemo(() => {
+        if (!selectedPlanetId) return null;
+        const planet = planetsById.get(selectedPlanetId) ?? null;
+        if (!planet) return null;
+        if (planet.id === "region:duviri" && !canViewDuviri) return null;
+        if (isInTauMap(planet) && !canViewTau) return null;
+        return planet;
+    }, [selectedPlanetId, planetsById, canViewDuviri, canViewTau]);
 
     const focusedPlanetGroups = useMemo(() => {
-        if (!selectedPlanetId) return [] as NodeGroup[];
-        return groupedByPlanet.get(selectedPlanetId) ?? [];
-    }, [selectedPlanetId, groupedByPlanet]);
+        if (!focusedPlanet) return [] as NodeGroup[];
+        return groupedByPlanet.get(focusedPlanet.id) ?? [];
+    }, [focusedPlanet, groupedByPlanet]);
 
     const selectedGroup = useMemo(() => {
         if (!selectedGroupKey) return null;
@@ -146,6 +174,19 @@ export default function StarChart() {
         const node = STAR_CHART_DATA.nodes.find((n) => n.id === nodeId);
         if (!node) return;
 
+        const planet = planetsById.get(String(node.planetId));
+        if (planet && isInTauMap(planet)) {
+            if (!canViewTau) return;
+            setPendingTauNodeId(nodeId);
+            setMainMapMode("tau");
+            return;
+        }
+        if (planet?.id === "region:duviri") {
+            if (!canViewDuviri) return;
+            setMainMapMode("duviri");
+            return;
+        }
+
         const planetGroups = groupedByPlanet.get(String(node.planetId)) ?? [];
         const group = planetGroups.find((g) =>
             Object.values(g.kinds).some((ids) => ids?.includes(node.id as any))
@@ -155,7 +196,7 @@ export default function StarChart() {
         setSelectedPlanetId(node.planetId);
         setSelectedGroupKey(group.key);
         setSelectedTab(DEFAULT_NODE_GROUP_TAB);
-    }, [groupedByPlanet]);
+    }, [groupedByPlanet, planetsById, canViewDuviri, canViewTau]);
 
     useEffect(() => {
         navigateToPendingNode();
@@ -166,9 +207,6 @@ export default function StarChart() {
 
     // View mode: "map" shows the SVG star chart, "list" shows the flat node list.
     const [viewMode, setViewMode] = useState<"map" | "list">("map");
-
-    // Which alternate map is displayed (normal = main star chart).
-    const [mainMapMode, setMainMapMode] = useState<"normal" | "proxima" | "duviri">("normal");
 
     function resetView() {
         setSelectedGroupKey(null);
@@ -183,7 +221,7 @@ export default function StarChart() {
         return `Selected: ${focusedPlanet.name}`;
     }, [scale, focusedPlanet]);
 
-    const showDropsPanel = Boolean(selectedGroupKey);
+    const showDropsPanel = Boolean(selectedGroup);
 
     // 6.5: Resolve junction node for the selected group
     const junctionNode = useMemo<StarChartNode | null>(() => {
@@ -203,9 +241,9 @@ export default function StarChart() {
 
     const sharedMapProps = {
         vb, setVb,
-        selectedPlanetId, setSelectedPlanetId,
+        selectedPlanetId: focusedPlanet?.id ?? null, setSelectedPlanetId,
         selectedPlanetName: focusedPlanet?.name ?? null,
-        selectedGroupKey, setSelectedGroupKey,
+        selectedGroupKey: selectedGroup ? selectedGroupKey : null, setSelectedGroupKey,
         selectedTab, setSelectedTab,
         selectedGroupDisplayName: selectedGroup?.displayName ?? null,
         tabsForPanel, activeTab, focusedTitle,
@@ -220,14 +258,26 @@ export default function StarChart() {
     const sectionSubtitle =
         viewMode === "list"
             ? "Flat list of all star chart nodes. Check off nodes as you complete them."
-            : mainMapMode === "proxima"
+            : visibleMapMode === "proxima"
             ? "Railjack mission regions."
-            : mainMapMode === "duviri"
+            : visibleMapMode === "duviri"
             ? "The Duviri Paradox."
+            : visibleMapMode === "tau"
+            ? "Tau System missions on Fornax and Perita."
             : "Drag to pan. Wheel to zoom. Click a planet to expand it. Click a node to view obtainable items.";
 
-    const completedNodeCount = Object.values(steelPathMode ? steelPathNodeCompleted : nodeCompleted).filter(Boolean).length;
-    const totalNodeCount = STAR_CHART_DATA.nodes.length;
+    const visibleNodeCatalog = STAR_CHART_DATA.nodes.filter((node) =>
+        (node.planetId !== "region:duviri" || canViewDuviri) &&
+        (!String(node.planetId).startsWith("region:tau_") || canViewTau)
+    );
+    const visibleNodeIds = new Set(visibleNodeCatalog.map((node) => node.id));
+    const activeCompletedNodeMap = steelPathMode ? steelPathNodeCompleted : nodeCompleted;
+    const completedNodeCount = Object.entries(activeCompletedNodeMap).filter(([id, complete]) => complete && visibleNodeIds.has(id)).length;
+    const totalNodeCount = visibleNodeCatalog.length;
+    const visiblePlanetCount = STAR_CHART_DATA.planets.filter((planet) =>
+        (planet.id !== "region:duviri" || canViewDuviri) &&
+        (!isInTauMap(planet) || canViewTau)
+    ).length;
     const selectedNodeCount = selectedGroup
         ? Object.values(selectedGroup.kinds).reduce((sum, ids) => sum + (ids?.length ?? 0), 0)
         : 0;
@@ -268,12 +318,12 @@ export default function StarChart() {
                         <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Display mode</div>
                         <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{viewMode === "map" ? "Map" : "List"}</div>
                         <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                            {mainMapMode === "normal" ? "Main chart" : mainMapMode === "proxima" ? "Proxima regions" : "Duviri map"}
+                            {visibleMapMode === "normal" ? "Origin System" : visibleMapMode === "proxima" ? "Proxima regions" : visibleMapMode === "duviri" ? "Duviri map" : "Tau System"}
                         </div>
                     </div>
                     <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
                         <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Planets</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{STAR_CHART_DATA.planets.length.toLocaleString()}</div>
+                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{visiblePlanetCount.toLocaleString()}</div>
                         <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Mapped planetary regions in the current chart dataset.</div>
                     </div>
                     <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
@@ -317,8 +367,57 @@ export default function StarChart() {
                             </WorkspaceSegmentedButton>
                         </WorkspaceSegmented>
 
+                        {canViewTau && visibleMapMode !== "tau" && (
+                            <WorkspaceAction
+                                className="rounded-lg border-slate-700 bg-slate-950/20 px-3 py-2 text-sm font-semibold text-slate-100 hover:bg-slate-900/40"
+                                title="Open the Tau System star chart"
+                                onClick={() => {
+                                    setMainMapMode("tau");
+                                    setViewMode("map");
+                                }}
+                            >
+                                Open Tau Map
+                            </WorkspaceAction>
+                        )}
+
+                        <div className="flex flex-col gap-1 rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2">
+                            <label className="flex items-center gap-2 text-sm font-medium text-slate-200">
+                                <input
+                                    type="checkbox"
+                                    aria-label="Tau quest complete"
+                                    checked={tauQuestMarkedComplete}
+                                    disabled={!tauPrologueComplete && !tauQuestMarkedComplete}
+                                    title={tauPrologueComplete
+                                        ? "Mark the Tau quest complete to reveal its star chart."
+                                        : "Complete and mark Lua, Vessel, and Eris Mortem first."}
+                                    onChange={(event) => {
+                                        const complete = event.currentTarget.checked;
+                                        if (complete && !tauPrologueComplete) return;
+                                        setPrereqCompleted(PR.TAU_QUEST, complete);
+                                        if (complete) {
+                                            setMainMapMode("tau");
+                                            setViewMode("map");
+                                        } else {
+                                            setMainMapMode("normal");
+                                        }
+                                    }}
+                                    className="h-4 w-4 accent-teal-500 disabled:cursor-not-allowed"
+                                />
+                                Tau quest complete
+                            </label>
+                            {!canViewTau && (
+                                <span className="text-xs text-slate-400">
+                                    {tauQuestMarkedComplete
+                                        ? "Tau stays hidden until Lua, Vessel, and Eris Mortem are marked complete."
+                                        : tauPrologueComplete
+                                            ? "Mark the Tau quest complete to reveal its chart data."
+                                            : "Complete Lua, Vessel, and Eris Mortem in Prerequisites to enable this control."}
+                                </span>
+                            )}
+                        </div>
+
                         {/* Steel Path toggle — visible in normal map and list modes */}
-                        {(viewMode === "list" || mainMapMode === "normal") && (
+                        {(viewMode === "list" || visibleMapMode === "normal" || visibleMapMode === "tau") && (
                             <WorkspaceAction
                                 className={[
                                     "rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
@@ -333,7 +432,7 @@ export default function StarChart() {
                             </WorkspaceAction>
                         )}
 
-                        {viewMode === "map" && mainMapMode === "normal" && (
+                        {viewMode === "map" && visibleMapMode === "normal" && (
                             <>
                                 <WorkspaceAction
                                     className="rounded-lg border-slate-700 bg-slate-950/20 px-3 py-2 text-sm font-semibold text-slate-100 hover:bg-slate-900/40"
@@ -353,11 +452,19 @@ export default function StarChart() {
                 }
             >
                 {viewMode === "list" ? (
-                    <StarChartListView steelPathMode={steelPathMode} mapMode={mainMapMode} />
-                ) : mainMapMode === "proxima" ? (
+                    <StarChartListView steelPathMode={steelPathMode} mapMode={visibleMapMode} />
+                ) : visibleMapMode === "proxima" ? (
                     <StarChartProximaView onBack={() => setMainMapMode("normal")} />
-                ) : mainMapMode === "duviri" ? (
-                    <StarChartDuviriView onBack={() => setMainMapMode("normal")} />
+                ) : visibleMapMode === "duviri" && canViewDuviri ? (
+                    <StarChartDuviriView onBack={() => setMainMapMode("normal")} isUnlocked={canViewDuviri} />
+                ) : visibleMapMode === "tau" && canViewTau ? (
+                    <StarChartTauView
+                        onBack={() => setMainMapMode("normal")}
+                        steelPathMode={steelPathMode}
+                        isUnlocked={canViewTau}
+                        pendingNodeId={pendingTauNodeId}
+                        onPendingNodeHandled={() => setPendingTauNodeId(null)}
+                    />
                 ) : (
                     <StarChartMap isInModal={false} {...sharedMapProps} />
                 )}

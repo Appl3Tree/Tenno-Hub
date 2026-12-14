@@ -86,6 +86,9 @@ export const PLANET_IMAGES: Record<string, string> = {
     "region:neptune_proxima": "Neptune.webp",
     "region:pluto_proxima":   "Pluto.webp",
     "region:veil_proxima":    "Kuva_Fortress.webp",
+    "region:tau_natahgasa":   "Natahgasa.svg",
+    "region:tau_fornax":      "Fornax.svg",
+    "region:tau_perita":      "Perita.svg",
 };
 
 // Returns the URL for a planet's image, or null if not mapped.
@@ -146,6 +149,11 @@ export const MANUAL_POS: Record<string, ManualPos> = {
     "region:neptune_proxima": { x: 65, y: 30 },
     "region:pluto_proxima":   { x: 70, y: 60 },
     "region:veil_proxima":    { x: 83, y: 45 },
+
+    // Tau bodies are arranged left-to-right like the in-game system view.
+    "region:tau_natahgasa": { x: 20, y: 78 },
+    "region:tau_perita":    { x: 51, y: 84 },
+    "region:tau_fornax":    { x: 75, y: 72 },
 };
 
 export function isInMainMap(p: StarChartPlanet): boolean {
@@ -163,6 +171,10 @@ export function isInMainMap(p: StarChartPlanet): boolean {
     if (p.id === "region:kuva_fortress") return true;
 
     return p.kind === "planet";
+}
+
+export function isInTauMap(p: StarChartPlanet): boolean {
+    return p.id === "region:tau_natahgasa" || p.id === "region:tau_fornax" || p.id === "region:tau_perita";
 }
 
 // ── ViewBox and world space ───────────────────────────────────────────────────
@@ -216,6 +228,9 @@ export const PLANET_COLORS: Record<string, { base: string; light: string; dark: 
     "region:sanctuary":      { base: "#409880", light: "#68c8a8", dark: "#104028", glow: "rgba(60,170,140,0.45)" },
     "region:hollvania":      { base: "#507060", light: "#789090", dark: "#182820", glow: "rgba(80,120,100,0.38)" },
     "region:dark_refractory_deimos": { base: "#806048", light: "#b09070", dark: "#302010", glow: "rgba(150,110,80,0.38)" },
+    "region:tau_natahgasa": { base: "#ad542a", light: "#f59e52", dark: "#451b20", glow: "rgba(239,105,55,0.58)" },
+    "region:tau_fornax": { base: "#198f91", light: "#55d3c3", dark: "#073a49", glow: "rgba(45,190,180,0.52)" },
+    "region:tau_perita": { base: "#8e6847", light: "#d3b17b", dark: "#3f2d34", glow: "rgba(207,154,94,0.48)" },
 };
 export const DEFAULT_PLANET_COLOR = { base: "#507090", light: "#80a0c0", dark: "#182030", glow: "rgba(80,120,170,0.40)" };
 
@@ -295,6 +310,9 @@ export function nodeRevealAlpha(scale: number): number {
 export type PlanetLayout = { planet: StarChartPlanet; x: number; y: number; r: number };
 
 export function getPlanetRadius(p: StarChartPlanet): number {
+    if (p.id === "region:tau_natahgasa") return 8.5;
+    if (p.id === "region:tau_fornax") return 17;
+    if (p.id === "region:tau_perita") return 4.5;
     if (p.kind === "planet") return 5.5;
     if (p.kind === "region") return 5.0;
     return 4.5;

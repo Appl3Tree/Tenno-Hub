@@ -16,6 +16,8 @@ export interface StarChartPlanet {
      */
     kind: "planet" | "hub" | "region";
     sortOrder: number;
+    /** False for a visible chart landmark whose mission data is not yet curated. */
+    selectable?: boolean;
 }
 
 /**
@@ -28,6 +30,14 @@ export interface StarChartPlanet {
  */
 export interface StarChartNode {
     id: NodeId;
+
+    /** Canonical identity from the upstream Node.json mission catalog. */
+    sourceUniqueName?: string;
+    /** Raw system label from Node.json (kept distinct from our chart grouping). */
+    sourceSystemName?: string;
+    /** Raw mission/faction enum indices from Node.json for audit/import mapping. */
+    sourceMissionIndex?: number;
+    sourceFactionIndex?: number;
 
     /**
      * Planet this node belongs to (for junction nodes, this is the "from" planet).
@@ -43,6 +53,12 @@ export interface StarChartNode {
 
     /** Enemy faction (e.g. "Grineer", "Corpus", "Infested", "Orokin"). */
     faction?: string;
+
+    /** Canonical base mission level range, before Steel Path scaling. */
+    minEnemyLevel?: number;
+    maxEnemyLevel?: number;
+    /** Optional encounter target shown for assassination missions. */
+    targetLabel?: string;
 
     pos?: { x: number; y: number };
     /**

@@ -8,6 +8,7 @@ import type { NodeId, PlanetId, StarChartNode, StarChartPlanet } from "../../dom
 import { getRegionResourcesForPlanet } from "../../domain/catalog/starChart/regionResources";
 import { describePrereqCondition, PREREQ_REGISTRY } from "../../catalog/prereqs/prereqRegistry";
 import { PR } from "../../domain/ids/prereqIds";
+import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChartAccess";
 import { getUnlockedStarChartDestinationIds } from "../../domain/logic/starChartUnlocks";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
@@ -25,6 +26,7 @@ import {
     hashToUnitFloat,
     planetImgUrl,
     MANUAL_POS,
+    isInTauMap,
     isInMainMap,
     WORLD_MIN,
     WORLD_MAX,
@@ -120,6 +122,34 @@ function rarityClass(rarity: string): string {
     return RARITY_CLASSES[rarity.toLowerCase()] ?? "text-slate-400";
 }
 
+function tauMissionGlyph(missionType: string): ReactNode {
+    switch (missionType.toLowerCase()) {
+        case "spy":
+            return <><path d="M2 12s3.4-6.2 10-6.2S22 12 22 12s-3.4 6.2-10 6.2S2 12 2 12Z" /><circle cx="12" cy="12" r="3.1" /></>;
+        case "assassination":
+            return <><circle cx="12" cy="12" r="6.7" /><path d="M12 1.8v4M12 18.2v4M1.8 12h4m12.4 0h4M8.5 8.5l7 7m0-7-7 7" /></>;
+        case "mayhem":
+            return <path d="m12 2 2.3 6.2 6.2-2.3-2.3 6.1 5 3.7-6.5.3-.7 6.5-4-5.1-5.4 3.5 1.8-6.3L2 12l6.2-2.1L6 3.8l6 3Z" />;
+        case "racket":
+            return <><path d="M7 3v18m10-18v18M4 8h16M4 16h16" /><circle cx="12" cy="12" r="2.1" /></>;
+        case "survival":
+        case "sandstorm survival":
+            return <><path d="M12 2.5c4 2.6 6 5.6 6 9.5s-2 7-6 9.5c-4-2.5-6-5.6-6-9.5s2-6.9 6-9.5Z" /><path d="M12 6v12M8.8 9.4l3.2 2.6 3.2-2.6" /></>;
+        case "void cascade":
+            return <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5.7" /><circle cx="12" cy="12" r="2.3" /><path d="M12 1v3m11 8h-3M12 23v-3M1 12h3" /></>;
+        case "harvest":
+            return <><path d="M12 21V10m0 5c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-3c0-5 3-8 8-8 0 5-3 8-8 8Z" /><path d="M7 21h10" /></>;
+        case "engineer defense":
+            return <><path d="M4 20V9l8-5 8 5v11M8 20v-6h8v6M2 20h20" /><circle cx="12" cy="9" r="1.3" /></>;
+        case "convoy":
+            return <><path d="M3 8h12l3 4h3v5H3zM15 8v4h6" /><circle cx="7" cy="18" r="1.8" /><circle cx="18" cy="18" r="1.8" /></>;
+        case "exterminate":
+            return <><path d="M12 2 14 8l6-3-3 6 6 2-6 2 3 6-6-3-2 6-2-6-6 3 3-6-6-2 6-2-3-6 6 3Z" /><circle cx="12" cy="12" r="2" /></>;
+        default:
+            return <><path d="M12 2 21 7v10l-9 5-9-5V7z" /><circle cx="12" cy="12" r="3" /></>;
+    }
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 
 const EMPTY_INTRINSICS: Record<string, number> = {};
@@ -148,12 +178,14 @@ export default function StarChartMap(props: {
     selectedGroupBaseNodeId: NodeId | null;
     /** Whether we're tracking Steel Path completions instead of normal ones */
     steelPathMode: boolean;
-    /** Navigate to a different map view (proxima / duviri) */
-    setMainMapMode: (mode: "normal" | "proxima" | "duviri") => void;
+    /** Navigate to a different system or alternate map view. */
+    setMainMapMode: (mode: "normal" | "proxima" | "duviri" | "tau") => void;
     /** Drop metadata lookup for rotation/chance/rarity display */
     dropMetaLookup?: DropMetaLookup;
     /** Hide the Proxima / Duviri nav buttons — true when already inside a sub-map */
     hideAlternateMaps?: boolean;
+    /** Use the in-game Tau planet and mission marker treatment. */
+    tauVisuals?: boolean;
     /** Optional filter controlling which planets appear — defaults to isInMainMap */
     planetFilter?: (p: StarChartPlanet) => boolean;
 }) {
@@ -180,6 +212,7 @@ export default function StarChartMap(props: {
         setMainMapMode,
         dropMetaLookup = {},
         hideAlternateMaps = false,
+        tauVisuals = false,
         planetFilter = isInMainMap,
     } = props;
 
@@ -225,6 +258,10 @@ export default function StarChartMap(props: {
         () => deriveCompletedMap(baseCompletedPrereqs, [], masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts),
         [baseCompletedPrereqs, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts],
     );
+    // Spoiler-gated maps require their explicit quest marks. Progress derived
+    // from other profile data must not reveal a chart the user has not marked.
+    const canViewDuviriMap = canAccessDuviriStarChart(completedPrereqs);
+    const canViewTauMap = canAccessTauStarChart(completedPrereqs);
 
     // When in Steel Path mode, setters and raw map point to the SP tracking store.
     const activeSetNodeCompleted      = steelPathMode ? setSteelPathNodeCompleted      : setNodeCompleted;
@@ -688,9 +725,10 @@ export default function StarChartMap(props: {
 
     // Keep nodes/lines from getting “noisy” as you zoom further in.
     const nodeDotR = useMemo(() => {
+        if (tauVisuals) return clamp(2.0 / scale, 0.32, 0.44);
         const r = 1.1 / scale;
         return clamp(r, 0.22, 0.48);
-    }, [scale]);
+    }, [scale, tauVisuals]);
 
     const lineStroke = useMemo(() => {
         // Keep lines thin as scale increases (but never disappear).
@@ -748,6 +786,13 @@ export default function StarChartMap(props: {
         for (let i = 0; i < overviewPlanets.length; i++) {
             const a = overviewPlanets[i];
 
+            if (tauVisuals && isInTauMap(a.planet)) {
+                // Tau's in-game node maps fill most of the screen, with the
+                // body framed behind the nodes instead of growing to the edge.
+                out.set(a.planet.id, a.planet.id === "region:tau_natahgasa" ? 6.2 : 6.4);
+                continue;
+            }
+
             let minDist = Infinity;
             for (let j = 0; j < overviewPlanets.length; j++) {
                 if (i === j) continue;
@@ -769,7 +814,7 @@ export default function StarChartMap(props: {
         }
 
         return out;
-    }, [overviewPlanets, vb.w]);
+    }, [overviewPlanets, vb.w, tauVisuals]);
 
     // Physics runs in a unit disk (center = 0, radius = 1) with a fixed node
     // size so that the resulting normalized positions never shift with zoom.
@@ -961,6 +1006,7 @@ export default function StarChartMap(props: {
 
         for (const pl of overviewPlanets) {
             const pid = pl.planet.id as PlanetId;
+            if (pl.planet.selectable === false) continue;
             const diskR = expandedRadiusByPlanetId.get(pid) ?? 18;
             const grownR = lerp(pl.r, diskR, reveal);
             const clipBase = String(pid).replace(/[^a-z0-9_:-]/gi, "_");
@@ -1002,6 +1048,7 @@ export default function StarChartMap(props: {
 
     function onClickPlanet(pid: PlanetId) {
         if (suppressClickRef.current) return;
+        if (planetsById.get(pid)?.selectable === false) return;
 
         setSelectedPlanetId(pid);
         setSelectedGroupKey(null);
@@ -1104,7 +1151,7 @@ export default function StarChartMap(props: {
     }, [zoomedPlanetLayers, canInteractPlanetNodes, reveal, boundsTick, vb, svgSize]);
 
     const nodeLabelScreens = useMemo(() => {
-        if (!canInteractPlanetNodes) return [];
+        if (!canInteractPlanetNodes || tauVisuals) return [];
         const out: Array<{ key: string; x: number; y: number; text: string; anchor: "start" | "end" }> = [];
 
         for (const zl of zoomedPlanetLayers) {
@@ -1126,7 +1173,7 @@ export default function StarChartMap(props: {
 
         return out;
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [zoomedPlanetLayers, canInteractPlanetNodes, boundsTick, vb, svgSize]);
+    }, [zoomedPlanetLayers, canInteractPlanetNodes, boundsTick, vb, svgSize, tauVisuals]);
 
     // Region resources are merged into Drops (base tab) for the selected planet.
     const regionResources = useMemo(() => {
@@ -1376,8 +1423,8 @@ export default function StarChartMap(props: {
                                 </div>
                             </div>
 
-                            {/* Mission metadata — faction and mission type */}
-                            {selectedMissionNode && (selectedMissionNode.missionType || selectedMissionNode.faction) && (
+                            {/* Mission metadata — Tau levels include Steel Path's +100 range. */}
+                            {selectedMissionNode && (selectedMissionNode.missionType || selectedMissionNode.faction || selectedMissionNode.targetLabel || selectedMissionNode.minEnemyLevel !== undefined) && (
                                 <div className="mt-2 flex flex-wrap gap-2">
                                     {selectedMissionNode.faction && (
                                         <span className="text-[11px] px-2 py-0.5 rounded-full border border-slate-700 bg-slate-900/60 text-slate-400">
@@ -1387,6 +1434,21 @@ export default function StarChartMap(props: {
                                     {selectedMissionNode.missionType && (
                                         <span className="text-[11px] px-2 py-0.5 rounded-full border border-blue-800/60 bg-blue-950/30 text-blue-300">
                                             {selectedMissionNode.missionType}
+                                        </span>
+                                    )}
+                                    {selectedMissionNode.minEnemyLevel !== undefined && selectedMissionNode.maxEnemyLevel !== undefined && (
+                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-slate-700 bg-slate-900/60 text-slate-300">
+                                            {selectedMissionNode.minEnemyLevel + (steelPathMode ? 100 : 0)}–{selectedMissionNode.maxEnemyLevel + (steelPathMode ? 100 : 0)}
+                                        </span>
+                                    )}
+                                    {steelPathMode && selectedMissionNode.minEnemyLevel !== undefined && (
+                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-amber-800/60 bg-amber-950/30 text-amber-300">
+                                            Steel Path
+                                        </span>
+                                    )}
+                                    {selectedMissionNode.targetLabel && (
+                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-rose-800/60 bg-rose-950/30 text-rose-300">
+                                            Target: {selectedMissionNode.targetLabel}
                                         </span>
                                     )}
                                 </div>
@@ -1843,6 +1905,7 @@ export default function StarChartMap(props: {
                         {overviewPlanets.map((pl) => {
                             const p = pl.planet;
                             const isSelected = p.id === selectedPlanetId;
+                            const isSelectable = p.selectable !== false;
                             const gId = planetGradId(p.id);
 
                             const imgUrl = planetImgUrl(p.id);
@@ -1850,19 +1913,26 @@ export default function StarChartMap(props: {
                                 <g
                                     key={p.id}
                                     data-clickable="true"
-                                    role="button"
-                                    tabIndex={0}
-                                    aria-label={`Select ${p.name}`}
-                                    aria-pressed={isSelected}
-                                    onClick={() => onClickPlanet(p.id)}
-                                    onKeyDown={(event) => {
+                                    role={isSelectable ? "button" : "img"}
+                                    tabIndex={isSelectable ? 0 : -1}
+                                    aria-label={isSelectable ? `Select ${p.name}` : p.name}
+                                    aria-pressed={isSelectable ? isSelected : undefined}
+                                    onClick={isSelectable ? () => onClickPlanet(p.id) : undefined}
+                                    onKeyDown={isSelectable ? (event) => {
                                         if (event.key === "Enter" || event.key === " ") {
                                             event.preventDefault();
                                             onClickPlanet(p.id);
                                         }
-                                    }}
-                                    style={{ cursor: "pointer" }}
+                                    } : undefined}
+                                    style={{ cursor: isSelectable ? "pointer" : "default" }}
                                 >
+                                    {!isSelectable && <title>Mission map details are pending</title>}
+                                    {tauVisuals && p.id === "region:tau_fornax" && (
+                                        <g pointerEvents="none" transform={`rotate(-18 ${pl.x} ${pl.y})`}>
+                                            <ellipse cx={pl.x} cy={pl.y} rx={pl.r * 1.78} ry={pl.r * 0.58} fill="none" stroke="#9db9bd" strokeOpacity="0.62" strokeWidth={circleStroke * 1.8} />
+                                            <ellipse cx={pl.x} cy={pl.y} rx={pl.r * 1.63} ry={pl.r * 0.49} fill="none" stroke="#ee4738" strokeOpacity="0.9" strokeWidth={circleStroke * 1.3} strokeDasharray={`${pl.r * 1.45} ${pl.r * 0.3} ${pl.r * 1.7} ${pl.r * 0.48}`} />
+                                        </g>
+                                    )}
                                     {/* Selection ring — neutral white, no color fill */}
                                     {isSelected && (
                                         <circle cx={pl.x} cy={pl.y} r={pl.r * 1.45} fill="none" stroke="rgba(226,232,240,0.90)" strokeWidth={circleStroke * 1.1} />
@@ -1878,6 +1948,13 @@ export default function StarChartMap(props: {
                                         />
                                     ) : (
                                         <circle cx={pl.x} cy={pl.y} r={pl.r} fill={`url(#${gId})`} stroke="rgba(180,200,230,0.55)" strokeWidth={circleStroke} />
+                                    )}
+                                    {tauVisuals && p.id === "region:tau_natahgasa" && (
+                                        <g pointerEvents="none" fill="#e8a45a" stroke="#ff6b38" strokeWidth={circleStroke * 0.7}>
+                                            <path d={`M ${pl.x - pl.r * 0.92} ${pl.y - pl.r * 0.25} l ${-pl.r * 0.52} ${-pl.r * 0.34} l ${pl.r * 0.62} ${pl.r * 0.02} Z`} />
+                                            <path d={`M ${pl.x + pl.r * 0.83} ${pl.y - pl.r * 0.12} l ${pl.r * 0.62} ${-pl.r * 0.48} l ${-pl.r * 0.22} ${pl.r * 0.66} Z`} />
+                                            <path d={`M ${pl.x + pl.r * 0.36} ${pl.y + pl.r * 0.85} l ${pl.r * 0.56} ${pl.r * 0.48} l ${-pl.r * 0.73} ${-pl.r * 0.15} Z`} />
+                                        </g>
                                     )}
                                 </g>
                             );
@@ -1927,6 +2004,12 @@ export default function StarChartMap(props: {
                                             })()}
                                             {/* Very subtle dark tint — just enough to lift node text without hiding the image */}
                                             <circle cx={zl.cx} cy={zl.cy} r={zl.grownR} fill="rgba(1,4,18,0.28)" fillOpacity={diskAlpha} />
+                                            {tauVisuals && pid === "region:tau_fornax" && (
+                                                <g pointerEvents="none" transform={`rotate(-18 ${zl.cx} ${zl.cy})`}>
+                                                    <ellipse cx={zl.cx} cy={zl.cy} rx={zl.grownR * 1.82} ry={zl.grownR * 0.58} fill="none" stroke="#9db9bd" strokeOpacity="0.72" strokeWidth={circleStroke * 2.2} />
+                                                    <ellipse cx={zl.cx} cy={zl.cy} rx={zl.grownR * 1.69} ry={zl.grownR * 0.49} fill="none" stroke="#ee4738" strokeOpacity="0.92" strokeWidth={circleStroke * 1.8} strokeDasharray={`${zl.grownR * 1.45} ${zl.grownR * 0.28} ${zl.grownR * 1.6} ${zl.grownR * 0.38}`} />
+                                                </g>
+                                            )}
                                         </g>
 
                                         <g pointerEvents={canInteractPlanetNodes ? "auto" : "none"} opacity={clamp(reveal * 3.0, 0, 1)}>
@@ -1956,7 +2039,8 @@ export default function StarChartMap(props: {
                                             {zl.layouts.map((nd) => {
                                                 const isActive = selectedPlanetId === pid && selectedGroupKey === nd.group.key;
                                                 const isCompleted = Boolean(effectiveNodeCompletedMap[nd.group.baseNodeId]);
-                                                const isAvailable = !isCompleted && unlockedPlanetIds.has(String(pid));
+                                                const isTauMission = tauVisuals && isInTauMap(zl.planet);
+                                                const isAvailable = !isCompleted && (isTauMission || unlockedPlanetIds.has(String(pid)));
                                                 const isLocked = !isCompleted && !isAvailable;
 
                                                 // 3-state: active > completed (grey) > available (blue) > locked
@@ -1979,10 +2063,39 @@ export default function StarChartMap(props: {
                                                 const acx = zl.cx + nd.ncx * zl.grownR;
                                                 const acy = zl.cy + nd.ncy * zl.grownR;
                                                 const r = nodeDotR;
+                                                const isFornaxNode = pid === "region:tau_fornax";
+                                                const missionType = groupBaseNode(nd.group)?.missionType ?? nd.group.displayName;
+                                                const tauGlyph = tauMissionGlyph(missionType);
 
                                                 // Shape by nodeType (locked nodes always show padlock)
                                                 let shape: ReactNode;
-                                                if (isLocked) {
+                                                if (tauVisuals && isTauMission) {
+                                                    if (isFornaxNode) {
+                                                        shape = (
+                                                            <g>
+                                                                {isActive && <rect x={acx - r * 1.0} y={acy - r * 1.34} width={r * 2.0} height={r * 2.68} rx={r * 0.2} fill="#4bd9f4" fillOpacity="0.18" />}
+                                                                <rect x={acx - r * 0.78} y={acy - r * 1.12} width={r * 1.56} height={r * 2.24} rx={r * 0.13} fill="#06111d" fillOpacity="0.95" stroke="#55dff3" strokeWidth={nodeStroke * 1.8} />
+                                                                <rect x={acx - r * 0.64} y={acy - r * 0.97} width={r * 1.28} height={r * 1.94} rx={r * 0.1} fill="none" stroke="#e54851" strokeOpacity="0.9" strokeWidth={nodeStroke * 1.05} />
+                                                                <svg x={acx - r * 0.57} y={acy - r * 0.57} width={r * 1.14} height={r * 1.14} viewBox="0 0 24 24" overflow="visible">
+                                                                    <g fill="none" stroke="#54e5ff" strokeOpacity="0.55" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">{tauGlyph}</g>
+                                                                    <g fill="none" stroke="#ff526d" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{tauGlyph}</g>
+                                                                </svg>
+                                                            </g>
+                                                        );
+                                                    } else {
+                                                        const badge = `${acx},${acy - r * 1.25} ${acx + r * 0.94},${acy - r * 0.38} ${acx + r * 0.78},${acy + r * 0.82} ${acx},${acy + r * 1.18} ${acx - r * 0.78},${acy + r * 0.82} ${acx - r * 0.94},${acy - r * 0.38}`;
+                                                        shape = (
+                                                            <g>
+                                                                {isActive && <circle cx={acx} cy={acy} r={r * 1.55} fill="#f3be48" fillOpacity="0.2" />}
+                                                                <polygon points={badge} fill="#102b63" stroke="#193b78" strokeWidth={nodeStroke * 2.1} />
+                                                                <svg x={acx - r * 0.69} y={acy - r * 0.69} width={r * 1.38} height={r * 1.38} viewBox="0 0 24 24" overflow="visible">
+                                                                    <g fill="none" stroke="#193a75" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round">{tauGlyph}</g>
+                                                                    <g fill="none" stroke="#f2bd49" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">{tauGlyph}</g>
+                                                                </svg>
+                                                            </g>
+                                                        );
+                                                    }
+                                                } else if (isLocked) {
                                                     const lk = r * 1.05;
                                                     shape = (
                                                         <g>
@@ -2070,6 +2183,7 @@ export default function StarChartMap(props: {
                                                         }}
                                                         style={{ cursor: "pointer" }}
                                                     >
+                                                        {tauVisuals && <title>{nd.group.displayName}</title>}
                                                         <circle cx={acx} cy={acy} r={nodeDotR * 2} fill="transparent" />
                                                         {shape}
                                                     </g>
@@ -2271,6 +2385,22 @@ export default function StarChartMap(props: {
 
                 {/* ── Alternative map buttons (top-right) ─────────────────── */}
                 {!hideAlternateMaps && <div className="absolute right-3 top-3 z-30 flex flex-col gap-2">
+                    {/* Tau System stays hidden until its quest prerequisite is marked complete. */}
+                    {canViewTauMap && <>
+                    <button
+                        className="group flex h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-slate-600 bg-slate-950/80 backdrop-blur-sm hover:border-teal-500/60 hover:bg-slate-900/90 transition-colors"
+                        title="Open the Tau System map"
+                        onClick={() => setMainMapMode("tau")}
+                    >
+                        <svg width="28" height="22" viewBox="0 0 28 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-slate-300 group-hover:text-teal-300 transition-colors">
+                            <circle cx="8" cy="11" r="4.2" stroke="currentColor" strokeWidth="1.2" fill="rgba(70,220,190,0.12)" />
+                            <circle cx="20" cy="11" r="2.8" stroke="currentColor" strokeWidth="1.1" fill="rgba(70,220,190,0.08)" />
+                            <ellipse cx="14" cy="11" rx="12" ry="7.5" stroke="currentColor" strokeWidth="0.8" opacity="0.55" />
+                        </svg>
+                        <span className="text-[9px] font-semibold uppercase tracking-widest text-slate-400 group-hover:text-teal-300 transition-colors">Tau</span>
+                    </button>
+                    </>}
+
                     {/* Railjack / Proxima */}
                     <button
                         className="group flex h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-slate-600 bg-slate-950/80 backdrop-blur-sm hover:border-cyan-500/60 hover:bg-slate-900/90 transition-colors"
@@ -2285,7 +2415,8 @@ export default function StarChartMap(props: {
                         <span className="text-[9px] font-semibold uppercase tracking-widest text-slate-400 group-hover:text-cyan-300 transition-colors">Proxima</span>
                     </button>
 
-                    {/* Duviri */}
+                    {/* Duviri stays hidden until its quest prerequisite is marked complete. */}
+                    {canViewDuviriMap && <>
                     <button
                         className="group flex h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-slate-600 bg-slate-950/80 backdrop-blur-sm hover:border-purple-500/60 hover:bg-slate-900/90 transition-colors"
                         title="Open Duviri map"
@@ -2302,6 +2433,7 @@ export default function StarChartMap(props: {
                         </svg>
                         <span className="text-[9px] font-semibold uppercase tracking-widest text-slate-400 group-hover:text-purple-300 transition-colors">Duviri</span>
                     </button>
+                    </>}
                 </div>}
             </div>
         </div>

@@ -70,6 +70,13 @@ const CURATED_STAR_CHART_PLANETS: StarChartPlanet[] = [
     { id: "region:dark_refractory_deimos", name: "Dark Refractory, Deimos", kind: "region", sortOrder: 260 },
 
     // =============================
+    // Tau System (Update 45)
+    // =============================
+    { id: "region:tau_natahgasa", name: "Natahgasa", kind: "region", sortOrder: 270, selectable: false },
+    { id: "region:tau_fornax", name: "Fornax", kind: "region", sortOrder: 280 },
+    { id: "region:tau_perita", name: "Perita", kind: "region", sortOrder: 290 },
+
+    // =============================
     // Railjack regions (Proxima)
     // =============================
     { id: "region:earth_proxima", name: "Earth Proxima", kind: "region", sortOrder: 310 },
