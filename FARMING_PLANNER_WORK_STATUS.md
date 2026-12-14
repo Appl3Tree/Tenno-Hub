@@ -4,11 +4,12 @@ Updated: 2026-12-14
 
 ## Current checkpoint
 
-- Branch: `codex/farming-planner-overhaul`; six implementation/milestone commits are rebased onto `origin/main` at `e6dff85c`.
+- Branch: `codex/farming-planner-overhaul`; six implementation/milestone commits plus the final acceptance commit are based on `origin/main` at `e6dff85c`.
+- Draft pull request: [#473](https://github.com/Appl3Tree/Tenno-Hub/pull/473) is open; it has not been merged or deployed.
 - Working directory: isolated Codex worktree. The original checkout has extensive pre-existing changes and was left untouched.
 - Current milestone: **Milestone 0 — blocked; Milestones 1–4 — complete; Milestone 5 — active / partial because the full suite remains inconclusive**.
-- Exact task: commit the final validation and benchmark records, complete the diff review, and open the authorized draft PR.
-- Next exact task: stage and commit the final documentation, generated snapshots, and route-normalizer lint fix; then open a draft PR that discloses the incomplete full-suite result. Do not merge or deploy.
+- Exact task: review CI and maintainer feedback on draft PR #473 and keep the full-suite limitation visible.
+- Next exact task: inspect the draft PR checks and respond to review findings; do not merge or deploy.
 
 ## Milestones
 
@@ -19,7 +20,7 @@ Updated: 2026-12-14
 | 2. Acquisition ingestion and reconciliation | Complete with documented data gaps | Public exact-ID routes, source-family supplements, exact Relic reward IDs, local-only heterogeneous AlecaFrame normalization, same-context dedup, field-level priority reconciliation, provenance and dataset-wide gap reporting are implemented. The 42,746-route snapshot covers 2,697/5,998 displayable items; 3,294 displayable no-route items remain unclassified gaps and are not hidden or assigned synthetic routes. Four official-table comparisons are bounded samples, not corpus parity. |
 | 3. Shared inventory-aware requirements engine | Complete | One deterministic exact-ID allocator now drives Requirements/Farming, Goals, Inventory reservations, item detail/Crafting Trees, and Relic Planner. A tiny exhaustive choice oracle and cross-feature regressions pass. Pending Foundry jobs are supported by the pure engine but the current persisted inventory/import model has no trustworthy job feed. |
 | 4. Farming Planner and progression UX | Complete | Overlap-first routes explain ranking, goal contribution, costs, provenance, evidence and access state; targeted and relic/vendor/quest paths remain distinct. Accessibility and Tau/Duviri spoiler preferences persist and affect ranking/navigation independently of quest completion. Responsive, light/dark and mobile review passed; the isolated end-to-end goal journey passed. |
-| 5. Acceptance, regression and delivery | Active / partial | The 164-test / 22-file cross-milestone run, build, source/snapshot/prerequisite audits, deterministic generation, benchmark and isolated browser journey pass. The complete suite remains inconclusive for M0 baseline failures and the optimizer-shard timeout. Open a draft PR with that limit stated; do not merge or deploy. |
+| 5. Acceptance, regression and delivery | Active / partial | The 164-test / 22-file cross-milestone run, build, source/snapshot/prerequisite audits, deterministic generation, benchmark and isolated browser journey pass. Draft PR #473 is open with the complete-suite limitation stated. The full suite remains inconclusive for M0 baseline failures and the optimizer-shard timeout; do not merge or deploy. |
 
 ## Baseline evidence
 
@@ -64,4 +65,4 @@ The user explicitly confirmed permission to publish routes derived from Overfram
 
 ## Context recovery
 
-Read this file first, inspect git status and the latest commit, then resume the exact task above. Supporting detail lives in the other four `FARMING_PLANNER` documents; do not repeat completed baseline measurements without new evidence. Milestone 0 remains blocked until the full suite produces a bounded complete report. The current worktree is rebased and its focused checks pass; finish the final diff check, commit the M5 records and open the authorized draft PR.
+Read this file first, inspect git status and the latest commit, then resume the exact task above. Supporting detail lives in the other four `FARMING_PLANNER` documents; do not repeat completed baseline measurements without new evidence. Milestone 0 remains blocked until the full suite produces a bounded complete report. The current worktree is rebased, its focused checks pass, and draft PR #473 is open. Do not merge or deploy.

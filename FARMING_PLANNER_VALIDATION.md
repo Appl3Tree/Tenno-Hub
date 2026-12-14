@@ -114,3 +114,5 @@ Do not alter existing validation thresholds to hide baseline defects. Keep upstr
 ## Final acceptance evidence
 
 After rebase onto `e6dff85cee677fa33dfbfac6fd1a67cd09856cce`, the focused regression (164 tests / 22 files), production build, source/snapshot/prerequisite audits, generator determinism, synthetic benchmark and isolated browser review have been rerun or reconfirmed. The latest upstream change after the test run updates only optimizer comparison documentation. The new helper lint passes; focused lint over all changed modules remains at 134 errors / 7 warnings. External raw-data validation still fails only on the documented upstream 13 `NaN` chances and one missing relic name. The full suite remains inconclusive until a bounded complete report is obtained. A stopped or partial run is never recorded as a pass.
+
+Draft PR [#473](https://github.com/Appl3Tree/Tenno-Hub/pull/473) is open on the current base. It remains draft and has not been merged or deployed.
