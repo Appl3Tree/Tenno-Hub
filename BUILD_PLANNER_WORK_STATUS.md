@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D263 Heat proc seed cohorts)
+## CURRENT CHECKPOINT — 2026-12-14 (D264 post-D263 exact one-mod neighborhoods)
+
+- **Optimizer audit:** regenerated the four D263 Realistic finite Expected TTK candidates and scored every exact legal one-mod add/remove/replacement from the supported full pool. Across **1,495** neighbors (**420 / 308 / 363 / 404**), none improves its baseline. All four candidates reproduce D263 by mod set, exact TTK, capacity legality, and Forma count.
+- **Scores:** Lex Prime **1.346154s / 2 Forma**, Braton Prime **11.171772s / 3**, Gram Prime **27.000000s / 3**, and Acceltra Prime **3.473684s / 2**. Each best exact neighbor ties its candidate. Captured-list replay scores remain **1.923077s**, **43.000000s**, **46.204201s**, and **6.100000s**, respectively.
+- **Search time:** optimizer calls totaled **410.343s** in uncontrolled desktop Node time, excluding exact-neighbor rescoring; this is not browser Worker latency.
+- **Fixtures and reproduction:** the four `scripts/fixtures/tennohubD264*ExactOneModPostD26320261214.json` files record the candidates, target profiles, neighbor counts, exact best neighbors, and capacity/Forma checks. Reproduce with the four commands under D264 in `BUILD_PLANNER_BENCHMARK.md`.
+- **Limits / next work:** these are full one-mod neighborhoods only; they do not establish coordinated/global optimality or Underframe-native parity/superiority. Continue with shared-math cross-class pair samples and status-history audits; detailed weapon-specific mechanics remain paused.
+
+## Historical checkpoint — 2026-12-14 (D263 Heat proc seed cohorts)
 
 - **Shared math correction:** D262 retained exact Heat proc counts but distributed the shared mean tick seed evenly over every active proc. When different attacks gave Heat procs different seeds, this preserved uncapped mean damage but changed expected damage after a Health cap. Bounded Heat branches now carry their accumulated per-proc tick seeds and active accumulator value; the exact branch path is used only when the weighted seed/count/presence histories reproduce the existing shared Heat stream.
 - **Exact oracle:** two independent 50% Heat rolls resolve before the first t=1 tick. A 50% first-shot bonus makes the first proc seed **1.5** and the next seed **1.0**. Four equally likely outcomes give **1.25** uncapped expected tick damage and **0.85** expected damage against 1.2 Health. Evenly distributing the mean seed returned **0.90** after the cap.

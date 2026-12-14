@@ -11596,3 +11596,27 @@ npm run build
 ```
 
 Fixtures: `scripts/fixtures/tennohubD263HeatSeedCohorts20261214.json` and `scripts/fixtures/tennohubD263CrossClassExpectedTtkAfterHeatSeedCohorts20261214.json`. Regression: `keeps different Heat proc seeds attached to their capped histories` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+# D264-POST-D263-CROSS-CLASS-EXACT-ONE-MOD-NEIGHBORHOODS-20261214
+
+Regenerated the D263 Realistic finite Expected TTK candidates, then scored every exact legal one-mod add/remove/replacement from the supported full-pool candidates with eight slots, Catalyst, maximum ranks, up to three Forma, and no Arcane search. All candidate mod sets, exact scores, capacity legality, and Forma counts reproduce D263.
+
+| Weapon / attack | Target | Candidate TTK | Best one-mod TTK | Exact legal neighbors | Forma |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | Grineer / 100k Health / 3,000 Armor | 1.346154s | 1.346154s | 420 | 2 |
+| Braton Prime / Normal Attack | Grineer / 2M Health / 3,000 Armor | 11.171772s | 11.171772s | 308 | 3 |
+| Gram Prime / Normal Attack | Grineer / 2M Health / 2,700 Armor | 27.000000s | 27.000000s | 363 | 3 |
+| Acceltra Prime / Rocket Explosion | Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor | 3.473684s | 3.473684s | 404 | 2 |
+
+No improving legal neighbor was found among **1,495** candidates. The captured Underframe-list scores under this same local model remain **1.923077s**, **43.000000s**, **46.204201s**, and **6.100000s**, respectively. Optimizer calls totaled **410.343s** of uncontrolled desktop Node time, excluding neighbor rescoring; this is not browser Worker latency.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=100000 --armor=3000 --state=realistic --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=3000 --state=realistic --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=2700 --state=realistic --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3
+```
+
+Fixtures: `scripts/fixtures/tennohubD264LexPrimeExactOneModPostD26320261214.json`, `scripts/fixtures/tennohubD264BratonPrimeExactOneModPostD26320261214.json`, `scripts/fixtures/tennohubD264GramPrimeExactOneModPostD26320261214.json`, and `scripts/fixtures/tennohubD264AcceltraPrimeExactOneModPostD26320261214.json`. These are bounded local one-mod checks only; they do not establish coordinated/global optimality, native Underframe parity/superiority, or live-game accuracy.
