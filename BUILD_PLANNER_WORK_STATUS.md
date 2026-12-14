@@ -8,6 +8,19 @@ Last updated: 2026-12-14
 - **Runtime:** optimizer calls took **42.367s / 269.555s / 46.407s / 51.433s**, totaling **409.762s**, versus D273's **405.542s** (**1.04% higher**) in these uncontrolled desktop Node runs. This is not browser Worker latency or a controlled performance comparison.
 - **Fixture / limits:** `scripts/fixtures/tennohubD275CrossClassExpectedTtkAfterDotCountWidening20261214.json`; reproduction is under D275 in `BUILD_PLANNER_BENCHMARK.md`. This four-profile replay found no candidate or score changes and is not native Underframe parity, broad superiority, or global-optimality evidence. No production code changed for D275.
 
+## CURRENT CHECKPOINT — 2026-12-14 (D277 cross-class replay after eight-bit DoT counts)
+
+- **Cross-class parity:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D275's exact candidate builds/scores, captured-list scores, candidate-evaluation counts, Forma, and capacity. Candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; captured-list TTKs remain **1.923077s / 43.000000s / 46.204201s / 6.100000s**.
+- **Runtime:** D277 optimizer calls took **42.027s / 268.443s / 47.131s / 51.124s**, totaling **408.725s** versus D275's **409.762s** (**0.25% lower**) in uncontrolled desktop Node runs. This is not browser Worker latency or evidence of a meaningful speed difference.
+- **Fixture / limits:** `scripts/fixtures/tennohubD277CrossClassExpectedTtkAfterEightBitDotCounts20261214.json`; reproduction is under D277 in `BUILD_PLANNER_BENCHMARK.md`. This four-profile replay found no build or score changes; it is not native Underframe parity, broad superiority, or global-optimality evidence. No production code changed for D277.
+
+## Historical checkpoint — 2026-12-14 (D276 exact DoT proc-count range through 255)
+
+- **Shared math correction:** DoT status-count history slots now use eight bits, retaining 0–255 per-type proc counts (192 packed key bits across 24 cohort slots). The prior six-bit cap sent 64 rolls to mean-field even though the two-type event has only 65 possible outcomes.
+- **Exact cap oracle:** independently enumerated Slash/Radiation histories match at 32 / 63 / 64 / 255 rolls: **14.880401 / 29.910452 / 30.410452 / 124.311577** expected first-tick Health damage. At 256 rolls, the 257-outcome case still falls back by the explicit 255-count bound and reports **128**, while the same oracle gives **124.811577**.
+- **Validation / limits:** `targetDamage.test.ts` passes **303/303**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. D277 confirms the same four optimizer builds and scores, with no meaningful aggregate runtime change in one uncontrolled run. The synchronized port-80 checkout also passes the **303-test** file and TypeScript build. Counts beyond 255 remain on bounded fallback; the cap keeps per-roll dynamic-program work finite.
+- **Fixture:** `scripts/fixtures/tennohubD276TwoHundredFiftyFiveDotProcs20261214.json`; reproduction is under D276 in `BUILD_PLANNER_BENCHMARK.md`. Synthetic shared-math oracle only; no live-game or Underframe-parity claim.
+
 ## Historical checkpoint — 2026-12-14 (D274 exact DoT proc-count boundary)
 
 - **Shared math correction:** weighted status events now retain exact per-type DoT counts through 63 rolls in each packed history slot (six bits). The previous five-bit boundary sent 32-roll events to mean-field despite only 33 joint Slash/Radiation count outcomes; for a capped synthetic Slash oracle, this overstated expected Health damage from **57.241702** to **60**.

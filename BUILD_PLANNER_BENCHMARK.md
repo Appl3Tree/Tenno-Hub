@@ -1,3 +1,50 @@
+# D277-CROSS-CLASS-REPLAY-AFTER-EIGHT-BIT-DOT-COUNTS-20261214
+
+Replayed the four D275 Realistic finite Expected TTK profiles after D276 expanded packed DoT count slots from six to eight bits. All candidate mod lists, candidate TTKs/DPS, candidate evaluations, Forma/capacity results, and captured Underframe-list TTKs/DPS match D275 exactly.
+
+| Weapon / attack | Captured-list TTK | Candidate TTK | Candidate evaluations | Optimizer time D275 | Optimizer time D277 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.923077s | 1.346154s | 679 | 42.367s | 42.027s |
+| Braton Prime / Normal Attack | 43.000000s | 11.171772s | 510 | 269.555s | 268.443s |
+| Gram Prime / Normal Attack | 46.204201s | 27.000000s | 510 | 46.407s | 47.131s |
+| Acceltra Prime / Rocket Explosion | 6.100000s | 3.473684s | 1,227 | 51.433s | 51.124s |
+
+Aggregate optimizer time was **409.762s** in D275 and **408.725s** in D277 (**0.25% lower**) in single uncontrolled desktop Node runs. This shows no meaningful aggregate runtime change in these four profiles; it is not browser Worker latency or a controlled performance study.
+
+These are bounded shared-model build-choice results. Underframe's native objective/state is not matched, so they do not establish native parity, broad superiority, or global optimality.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD277CrossClassExpectedTtkAfterEightBitDotCounts20261214.json
+```
+
+Fixture: `scripts/fixtures/tennohubD277CrossClassExpectedTtkAfterEightBitDotCounts20261214.json`.
+
+# D276-EXACT-DOT-PROC-COUNT-RANGE-THROUGH-255-20261214
+
+D274 widened the packed count from five to six bits, but a 64-roll Slash/Radiation event still fell back even though its 65 count pairs fit the 65,536-outcome limit. The per-type DoT count slot now uses eight bits and retains 0–255 procs. Across 24 cohort slots the packed state key uses 192 bits and continues to use BigInt.
+
+The regression uses a synthetic single-attack encounter with 5 direct Impact damage, equal Slash/Radiation status weights, and an independently computed `K ~ Binomial(n, 0.5)` Slash count. Health is set to `5 + n/2`, leaving a first-tick cap of `n/2`; the input damage produces one effective Slash damage per proc. Exact expected Health damage is `sum(k=0..n) P(K=k) * min(n/2,k)`.
+
+| Status rolls | Exact count history | Expected Slash applications | Expected Radiation applications | Expected capped Slash damage |
+| ---: | :---: | ---: | ---: | ---: |
+| 32 | Yes | 16 | 16 | 14.880401 |
+| 63 | Yes | 31.5 | 31.5 | 29.910452 |
+| 64 | Yes | 32 | 32 | 30.410452 |
+| 255 | Yes | 127.5 | 127.5 | 124.311577 |
+| 256 | No; bounded fallback | 128 | 128 | 128.000000 (exact oracle: 124.811577) |
+
+This makes the existing boundary explicit: counts above 255 fall back even when a particular low-type event would still fit the outcome cap. The bound also prevents the per-roll dynamic program from growing without limit. Other existing projectile and outcome limits remain in force.
+
+Validation: `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts` passes **303/303**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. D277 confirms unchanged four-profile candidate builds, scores, and capacity. The synchronized port-80 checkout also passes the focused **303-test** file and TypeScript build. Reproduction:
+
+```powershell
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts
+```
+
+Fixture: `scripts/fixtures/tennohubD276TwoHundredFiftyFiveDotProcs20261214.json`. This synthetic boundary oracle does not claim live-game accuracy or Underframe parity.
+
 # D275-CROSS-CLASS-REPLAY-AFTER-EXACT-DOT-PROC-COUNT-WIDENING-20261214
 
 Replayed the same four Realistic finite Expected TTK profiles after D274 widened the packed DoT proc-count slots. All candidate mod lists, exact candidate TTKs/DPS, candidate-evaluation counts, Forma/capacity results, and captured Underframe-list TTKs/DPS reproduce D273 exactly.
