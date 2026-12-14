@@ -14,6 +14,7 @@ import {
 } from "../lib/externalDataPipeline";
 import {
     buildResolvedWarframeItemsAll,
+    buildWfcdCraftingProducts,
     buildWfcdRequirements,
     parseWarframeItemCategory,
     WARFRAME_ITEMS_REQUIRED_FILES,
@@ -43,9 +44,14 @@ function makeValidItemFiles(): Map<string, unknown[]> {
         name: "Example Frame",
         category: "Warframes",
         description: "Frame description retained by aggregation",
+        buildQuantity: 3,
+        buildPrice: 2500,
+        buildTime: 60,
+        consumeOnBuild: false,
         components: [
             { uniqueName: "/Lotus/Test/ExampleFrameChassisComponent", itemCount: 2 },
             { uniqueName: "/Lotus/Test/ExampleResource", itemCount: 7 },
+            { uniqueName: "/Lotus/Test/ExampleResource", itemCount: 3 },
         ],
     }]);
     files.set("Components.json", [{
@@ -198,13 +204,54 @@ describe("WFCD component aggregation", () => {
                 drops: [{ location: "Example node", chance: 12.5, rarity: "Common" }],
                 itemCount: 7,
             },
+            {
+                uniqueName: "/Lotus/Test/ExampleResource",
+                name: "Example Resource",
+                category: "Resources",
+                description: "A standalone ingredient",
+                drops: [{ location: "Example node", chance: 12.5, rarity: "Common" }],
+                itemCount: 3,
+            },
         ]);
 
         const requirements = buildWfcdRequirements(files);
         expect(requirements["items:/Lotus/Test/ExampleFrame"]?.components).toEqual([
             { catalogId: "items:/Lotus/Test/ExampleFrameChassisComponent", count: 2 },
             { catalogId: "items:/Lotus/Test/ExampleResource", count: 7 },
+            { catalogId: "items:/Lotus/Test/ExampleResource", count: 3 },
         ]);
+
+        expect(buildWfcdCraftingProducts(files).find((recipe) => recipe.outputItemId === "items:/Lotus/Test/ExampleFrame"))
+            .toEqual({
+                id: "wfcd:/Lotus/Test/ExampleFrame",
+                outputItemId: "items:/Lotus/Test/ExampleFrame",
+                outputQuantity: 3,
+                components: [
+                    { itemId: "items:/Lotus/Test/ExampleFrameChassisComponent", count: 2 },
+                    { itemId: "items:/Lotus/Test/ExampleResource", count: 10 },
+                ],
+                buildCredits: 2500,
+                buildTimeSeconds: 60,
+                blueprintConsumed: false,
+                sourceCategory: "Warframes.json",
+            });
+    });
+
+    it("keeps missing recipe product facts unknown rather than inventing defaults", () => {
+        const files = makeValidItemFiles();
+        const frame = files.get("Warframes.json")![0] as Record<string, unknown>;
+        delete frame.buildQuantity;
+        delete frame.buildPrice;
+        delete frame.buildTime;
+        delete frame.consumeOnBuild;
+
+        const recipe = buildWfcdCraftingProducts(files).find((row) => row.outputItemId === "items:/Lotus/Test/ExampleFrame");
+        expect(recipe).toMatchObject({
+            outputQuantity: null,
+            buildCredits: null,
+            buildTimeSeconds: null,
+            blueprintConsumed: null,
+        });
     });
 
     it("fails closed for duplicate item identities, missing components, and invalid quantities", () => {

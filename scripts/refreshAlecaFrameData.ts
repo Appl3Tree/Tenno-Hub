@@ -10,7 +10,7 @@ import {
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, "..");
-const OUTPUT = path.join(ROOT, ".local-data", "alecaframe", "normalized-crafting.v1.json");
+const OUTPUT = path.join(ROOT, ".local-data", "alecaframe", "normalized-crafting.v2.json");
 
 function parseArgs(args: string[]): { archivePath?: string; rollback: boolean; help: boolean } {
     let archivePath: string | undefined;
@@ -66,6 +66,7 @@ async function main(): Promise<void> {
         archivePath,
         outputPath: OUTPUT,
         reader: createSystemAlecaFrameArchiveReader(),
+        onProgress: (stage, counts) => console.log(`[local-data] ${stage}: ${JSON.stringify(counts)}`),
     });
     printResult(result);
 }

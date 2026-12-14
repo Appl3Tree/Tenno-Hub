@@ -88,7 +88,7 @@ describe("AlecaFrame local archive refresh", () => {
     it("is idempotent, preserves output on corrupt input and rolls back atomically", async () => {
         const directory = await makeTempDirectory();
         const archivePath = path.join(directory, "json.7z");
-        const outputPath = path.join(directory, ".local-data", "alecaframe", "normalized-crafting.v1.json");
+        const outputPath = path.join(directory, ".local-data", "alecaframe", "normalized-crafting.v2.json");
         await writeFile(archivePath, "archive-v1");
 
         const versionOne = archiveFiles("Fixture One");

@@ -8,15 +8,15 @@ Current branch base: `origin/main` at `eaaafe20` (latest commit adds benchmark f
 
 | Area | Required evidence | Status |
 | --- | --- | --- |
-| Rhino/Rhino Prime exact component blueprints and relic rewards | Synthetic regression for all three parts; requirement and Relic Planner agreement | Exact graph and blueprint labels pass for all three parts; exact reward-ID relic matching and planner agreement remain pending |
-| Output ownership and blueprint-only ownership | Shared resolver tests | Distinct exact-ID persistence/migration passes; inventory-aware shared resolver pending M3 |
-| Trumna, direct-drop parts, Forma, Aklex, alternate resource routes, reusable blueprint and batch yields | Recipe/acquisition fixtures | M1 nested recipe, direct-drop identity, blueprint reuse flag, batch yield and aggregate-count fixtures pass; broader cases pending |
-| Multi-goal inventory allocation, shared stock, batches and pending crafts | Pure-engine tests | Pending |
-| Official/AlecaFrame/Wiki conflict and semantic deduplication | Synthetic source fixtures and integrity audit | Pending |
-| Exact-ID relic matching, refinement and vaulted-but-owned relics | Relic catalog tests | Pending |
-| Progression access, accessibility and spoiler independence | Settings persistence and recommendation tests | Pending |
+| Rhino/Rhino Prime exact component blueprints and relic rewards | Synthetic regression for all three parts; requirement and Relic Planner agreement | Exact graph, gzip route loading, source index, reward-ID match and exact shared outstanding quantities pass for all three |
+| Output ownership and blueprint-only ownership | Shared resolver tests | Owned output suppresses descendants; exact owned blueprint satisfies only its blueprint input; migration and sparse inventory flags pass |
+| Trumna, direct-drop parts, Forma, Aklex, alternate resource routes, reusable blueprint and batch yields | Recipe/acquisition fixtures | M1 nested recipe, direct-drop identity, blueprint reuse flag, batch yield and aggregate-count fixtures pass; M3 verifies exact Aklex two-Lex requirement and reverse inventory index |
+| Multi-goal inventory allocation, shared stock, batches and pending crafts | Pure-engine tests | Pass: shared stock, deterministic allocation, reusable/consumed/unknown blueprint rules, batch surplus, pending separation, limits/cycles and exhaustive tiny recipe-choice oracle |
+| Official/AlecaFrame/Wiki conflict and semantic deduplication | Synthetic source fixtures and integrity audit | Exact-context dedup, probability conflict-to-unknown, vendor price conflict, local heterogeneous rows, synthetic source-priority resolution and four bounded official/WFCD context comparisons pass; full-corpus mirror parity remains unproven |
+| Exact-ID relic matching, refinement and vaulted-but-owned relics | Relic catalog tests | Exact intact relic reward IDs, refinement routes and shared outstanding exact reward IDs pass; vaulted acquisition remains separate from opening owned relics |
+| Progression access, accessibility and spoiler independence | Settings persistence and recommendation tests | Effective prerequisites feed M3 source states consistently; persisted M4 accessibility/spoiler controls pending |
 | AlecaFrame import coverage, idempotence and migration | Synthetic tests plus local-only aggregate replay | Existing user-save importer replay remains partial; local exact-path model replay passed; output/blueprint IDs survive migration and backup round-trip |
-| Refresh with/without archive, idempotence, corrupt input and rollback | CLI integration tests | Synthetic path, schema, corruption, idempotence and rollback tests pass; installed archive refresh is idempotent, and the CLI's absent-archive path exits successfully without changing public data |
+| Refresh with/without archive, idempotence, corrupt input and rollback | CLI integration tests | M1 synthetic path/schema/corruption/idempotence/rollback tests pass; M2 local replay now writes 20,260 items, 1,326 recipes and 61,172 local routes with 38,250 unresolved-label warnings; rerun unchanged and absent-archive checks after M2 |
 | Responsive browser journeys, light/dark, mobile | In-app browser session | Pending |
 | Full regression, build, lint and dataset integrity | Clean branch release checks | Pending |
 
@@ -34,7 +34,7 @@ Current branch base: `origin/main` at `eaaafe20` (latest commit adds benchmark f
 | `npm run audit:prerequisites` | Pass | 162 entries; no unresolved references or cycles. |
 | `npm run audit:unknown-sources` | Pass with generated output | Aggregate coverage: 24,528 catalog rows; 21,831 displayable; 14,229 with acquisition; 10,299 without; 9,895 displayable without; 342 placeholder blueprints; 6 zero-source recipes; 24 coarse mappings. The command wrote two generated audit files; both were restored. |
 | Focused ESLint (18 related files) | Fail (existing baseline) | 288 errors and 3 warnings, mainly `@typescript-eslint/no-explicit-any`. |
-| `git diff --check` | Pending | Run after checkpoint files are staged. |
+| `git -c core.whitespace=cr-at-eol diff --check` | Pending | Run after checkpoint files are staged. |
 
 The first `npm test -- --reporter=dot` attempt was invalid because npm treated the option as configuration and Vite could not create `.vite-temp` in the sandbox. A plain full run overlapped a writing audit and was inconclusive. A later clean direct Vitest run consumed substantial CPU/memory without reaching a summary and was stopped. Milestone 0 is blocked on obtaining a complete report; do not call either run a pass.
 
@@ -52,6 +52,35 @@ The first `npm test -- --reporter=dot` attempt was invalid because npm treated t
 | CRLF-aware staged diff check | Pass | `git -c core.whitespace=cr-at-eol diff --cached --check`. |
 
 The full suite remains unverified because Milestone 0 did not produce a bounded complete report. The final acceptance milestone must retry it with constrained workers and distinguish inherited baseline failures from regressions.
+
+## Milestone 2 route validation
+
+| Command / check | Result | Notes |
+| --- | --- | --- |
+| Focused route, local normalizer, Relic identity and profile regressions | Pass, 37 tests / 7 files | Covers exact alias resolution, scoped contexts, conflict-to-unknown behavior, local heterogeneous AlecaFrame rows, gzip loader, Rhino Prime exact blueprints, `All.json`-backed Ticor Plate/Ayatan Amber Star IDs, exact Relic IDs, explicit Market price/currency behavior, exact maintainer sources and profile-import compatibility. |
+| `npm run generate:normalized-acquisition` | Pass | 42,246 exact-ID resolutions from 55,840 WFCD/Wiki source rows; 4,893 unmatched and 8,701 ambiguous. Reconciliation removed 510 exact-context duplicate rows and marked 68 same-priority chance disagreements unknown. Final snapshot has 42,746 routes: 41,736 from source reward rows, 581 explicit Market prices and 429 exact maintainer mappings. |
+| Route data integrity | Pass | Every reward, source, input and currency reference is checked against the exact runtime catalog/source indexes; route IDs are unique and the full normalized schema is validated before compression. |
+| Public route coverage | Partial | Exact set intersection: 2,697/5,998 displayable inventory IDs have routes; 3,301 do not. Among the no-route set, 7 have explicit unavailable evidence, 3,294 remain unclassified gaps, and 0 are internal-only. Four bounded official/WFCD contexts match; this does not prove full mirror parity. Across all catalog items, 14 have explicit unavailable evidence and 4 are internal-only (those internal IDs currently have routes). Prerequisites are unknown on 42,360 routes and partially known on 386; live availability is unknown on 42,723 and retired on 23. |
+| Compressed data footprint | Pass | 87,174,316-byte formatted JSON static import was replaced after `tsc -b` reached the 4 GB heap limit. The gzip runtime asset is 6,276,637 bytes and is loaded only on demand; static exact-Relic/source indexes are 569,240/500,171 bytes. A generated audit JSON records source provenance, before/after resolution, route kinds and all 76 catalog-category coverage counts. |
+| Production build after compressed loading | Pass | `npm run build`; TypeScript and Vite pass, 1,004 modules; Vite phase 11.43s; existing large-chunk warning remains. |
+| Source/data/prerequisite validation | Pass | `validate:sources`; 25 JSON snapshots structurally valid; 163 prerequisite entries and 16,812 source-catalog entries audited with no unresolved references or cycles. New route snapshots/audit have no committed baselines yet; structural JSON validation passes. |
+| Generator determinism | Pass | Two consecutive regenerations match for gzip route snapshot (`C2A55772…3F2BDC2`), relic index (`94FFD3D2…E4043`), source index (`60E016E4…8E26AF`) and audit JSON (`802B4600…17A50`). |
+| Local AlecaFrame route refresh | Pass with unresolved diagnostics | 20,260 exact-path items, 1,326 recipes, 61,172 local routes, zero blocking integrity issues; warning summary is 19,332 ambiguous and 18,918 unmatched reward labels. The archive and generated file stay local. |
+
+M2 provenance limits: route evidence is attributed to the WFCD data snapshot actually ingested. The current DE URL is recorded as a reference only, and the generator does not claim per-row official verification. Wiki syndicate data remains a separate supplement. Route availability and prerequisites remain unknown until supported source data and progression links are integrated.
+
+## Milestone 3 shared allocation validation
+
+| Command / check | Result | Notes |
+| --- | --- | --- |
+| Focused M3 regression command | Pass, 89 tests / 10 files | `npx vitest run src/domain/logic/__tests__/requirementEngine.test.ts src/domain/logic/__tests__/sharedRequirementEngine.test.ts src/domain/logic/__tests__/sharedRequirementCatalog.test.ts src/domain/logic/__tests__/farmingPlannerIdentity.test.ts src/domain/__tests__/relicCatalog.test.ts src/catalog/items/__tests__/wikiBlueprintRequirements.test.ts src/domain/logic/__tests__/sourcePrerequisiteAccess.test.ts scripts/__tests__/normalizedAcquisitionRoutes.test.ts src/domain/logic/__tests__/safeToSell.test.ts scripts/__tests__/externalDataPipeline.test.ts --pool=forks --maxWorkers=1 --no-file-parallelism` |
+| `npx tsc -b --pretty false` | Pass | TypeScript project references compile. |
+| `npm run build` | Pass | 1,007 modules; Vite phase 22.32s; optimizer Worker 410.78 kB. The build reports a `sharedRequirementCatalog` chunk of 2,079.48 kB (144.65 kB gzip) and existing large-chunk warnings. This is a built artifact size, not measured browser decode or planner latency. |
+| Source/snapshot/prerequisite audits | Pass | `npm run validate:sources`; `npm run validate:data-snapshot` (26 JSON files, including structurally valid new M3 artifacts without committed baselines); `npm run audit:prerequisites` (163 entries, 16,812 source entries, no unresolved references or cycles). |
+| Focused ESLint and diff check | Pass | `npx eslint` on the new shared engine/catalog and focused logic tests; `git -c core.whitespace=cr-at-eol diff --check`. Existing unrelated full-repository ESLint baseline remains documented under M0. |
+| Shared-engine contract | Pass | Exact shared stock allocation, owned-output short circuit, blueprint-only ownership, acquire/craft preference, reusable/consumed/unknown blueprints, batch surplus, sparse inventory flag, pending quantities, unknown credits, locked/unavailable routes, work bounds and cycles are covered. A tiny exhaustive two-recipe oracle matches source need and chosen recipe. |
+| Cross-feature agreement | Pass | Requirements/Farming, Goals, Inventory active-goal weapon reservations, item detail/Crafting Trees and Relic goal selection consume the same exact-ID plan. Syndicate materials remain visible beside goal demands. Aklex uses two Lex; potential weapon use is distinct from active-goal demand. |
+| Pending Foundry runtime feed | Partial / unavailable | The pure engine supports distinct `pendingCrafts`, but current tracker store and imported profile do not provide a reliable pending-job field. Runtime planner does not infer jobs from missing materials or mastery. |
 
 ## Baseline run policy
 

@@ -2,12 +2,15 @@
 // Indexes all relic data: contents (rewards) and mission farming locations.
 
 import relicsDropRaw from "../../data/_generated/relics-lean.auto.json";
+import exactRelicRewardIdentityRows from "../../data/_generated/relic-reward-identities.v2.auto.json";
 
 export type RelicTier = "Lith" | "Meso" | "Neo" | "Axi";
 export type RelicRarity = "Common" | "Uncommon" | "Rare";
 
 export interface RelicReward {
     itemName: string;
+    /** Exact catalog identity when the source-scoped acquisition row resolves it. */
+    catalogId: string | null;
     rarity: RelicRarity;
     /** Drop chance percent (e.g. 25.33 = 25.33%) */
     chance: number;
@@ -47,10 +50,27 @@ interface RawRelicEntry {
 
 const _relicByKey = new Map<string, RelicEntry>();
 const _relicsByItemName = new Map<string, string[]>(); // itemName → relicKeys
+const _relicsByItemId = new Map<string, string[]>(); // exact reward catalog ID → relicKeys
 
 const relicsArr: RawRelicEntry[] = Array.isArray(relicsDropRaw)
     ? (relicsDropRaw as RawRelicEntry[])
     : (((relicsDropRaw as any)?.relics ?? []) as RawRelicEntry[]);
+
+type ExactRelicRewardIdentity = [sourceId: string, normalizedAlias: string, rewardItemId: string];
+const exactRelicRewardIdsBySourceAndAlias = new Map<string, Set<string>>();
+for (const row of exactRelicRewardIdentityRows as ExactRelicRewardIdentity[]) {
+    if (!Array.isArray(row) || row.length !== 3 || row.some((value) => typeof value !== "string")) continue;
+    const key = `${row[0]}\0${row[1]}`;
+    const ids = exactRelicRewardIdsBySourceAndAlias.get(key) ?? new Set<string>();
+    ids.add(row[2]);
+    exactRelicRewardIdsBySourceAndAlias.set(key, ids);
+}
+
+function exactRelicRewardId(sourceId: string, itemName: string): string | null {
+    const normalizedName = itemName.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+    const ids = exactRelicRewardIdsBySourceAndAlias.get(`${sourceId}\0${normalizedName}`);
+    return ids?.size === 1 ? ids.values().next().value ?? null : null;
+}
 
 function deriveRelicSlotRarityFromChance(chance: number): RelicRarity {
     // The source JSON is inconsistent for slot rarity, especially on common slots.
@@ -71,8 +91,10 @@ for (const r of relicsArr) {
     const key = `${tier.toLowerCase()} ${relicName.toLowerCase()}`;
     const displayName = `${tier} ${relicName} Relic`;
 
+    const sourceId = `data:relic/${tier.toLowerCase()}/${relicName.toLowerCase()}`;
     const rewards: RelicReward[] = (r.rewards ?? []).map((rw) => ({
         itemName: rw.itemName ?? "",
+        catalogId: rw.itemName ? exactRelicRewardId(sourceId, rw.itemName) : null,
         rarity: deriveRelicSlotRarityFromChance(rw.chance ?? 0),
         chance: rw.chance ?? 0,
     })).filter((rw) => rw.itemName);
@@ -92,10 +114,16 @@ for (const r of relicsArr) {
     });
 
     for (const rw of rewards) {
-        if (!rw.itemName) continue;
-        const existing = _relicsByItemName.get(rw.itemName) ?? [];
-        if (!existing.includes(key)) existing.push(key);
-        _relicsByItemName.set(rw.itemName, existing);
+        if (rw.itemName) {
+            const existing = _relicsByItemName.get(rw.itemName) ?? [];
+            if (!existing.includes(key)) existing.push(key);
+            _relicsByItemName.set(rw.itemName, existing);
+        }
+        if (rw.catalogId) {
+            const existing = _relicsByItemId.get(rw.catalogId) ?? [];
+            if (!existing.includes(key)) existing.push(key);
+            _relicsByItemId.set(rw.catalogId, existing);
+        }
     }
 }
 
@@ -125,36 +153,9 @@ export function getAllRelicRewardItemNames(): string[] {
     return Array.from(_relicsByItemName.keys()).sort((a, b) => a.localeCompare(b));
 }
 
-/**
- * Expand a goal item name into the full set of relic rewards that can satisfy it.
- *
- * Why this exists:
- * - Some top-level Prime items do not have complete recipe/component data in our
- *   requirements snapshot, which causes the relic planner to only see the parent
- *   blueprint line.
- * - Relic rewards themselves are authoritative for "what can be cracked", so for
- *   Prime-family goals we expand by reward-name prefix.
- *
- * Example:
- * - "Trinity Prime" ->
- *   "Trinity Prime Blueprint"
- *   "Trinity Prime Chassis Blueprint"
- *   "Trinity Prime Neuroptics Blueprint"
- *   "Trinity Prime Systems Blueprint"
- */
-export function expandRelicGoalItemNames(targetItemNames: Set<string>): Set<string> {
-    const expanded = new Set<string>(targetItemNames);
-    const allRewardNames = getAllRelicRewardItemNames();
-
-    for (const name of targetItemNames) {
-        for (const rewardName of allRewardNames) {
-            if (rewardName === name || rewardName.startsWith(`${name} `)) {
-                expanded.add(rewardName);
-            }
-        }
-    }
-
-    return expanded;
+/** Get every exact catalog identity that resolves to an intact relic reward. */
+export function getAllRelicRewardItemIds(): string[] {
+    return Array.from(_relicsByItemId.keys()).sort((a, b) => a.localeCompare(b));
 }
 
 /**
@@ -167,11 +168,11 @@ export interface ScoredRelic {
     score: number; // higher is better
 }
 
-export function scoreRelicsForItems(targetItemNames: Set<string>): ScoredRelic[] {
+export function scoreRelicsForItems(targetItemIds: ReadonlySet<string>): ScoredRelic[] {
     const results: ScoredRelic[] = [];
 
     for (const relic of _relicByKey.values()) {
-        const matched = relic.rewards.filter((rw) => targetItemNames.has(rw.itemName));
+        const matched = relic.rewards.filter((rw) => rw.catalogId !== null && targetItemIds.has(rw.catalogId));
         if (matched.length === 0) continue;
 
         // Score = number of matched items weighted by rarity

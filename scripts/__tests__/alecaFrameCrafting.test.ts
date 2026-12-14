@@ -138,6 +138,112 @@ describe("AlecaFrame crafting normalization", () => {
         expect(result.issues).toEqual([]);
     });
 
+    it("treats category drops as reward evidence and uses exact relic source paths", () => {
+        const input = fixture() as AlecaCraftingInput;
+        const relicPath = "/Lotus/Types/Keys/Relics/LithL1Intact";
+        input.categoryItemsByDataset = {
+            Components: [{
+                uniqueName: paths.part,
+                name: "Example Frame Part Blueprint",
+                drops: [{
+                    location: "Lith relic reward",
+                    type: "Example Frame Part Blueprint",
+                    chance: 13,
+                    rarity: "Uncommon",
+                    uniqueName: relicPath,
+                }],
+            }],
+            Relics: [{ uniqueName: relicPath, name: "Lith L1 Relic" }],
+        };
+
+        const result = normalizeAlecaFrameCrafting(input);
+        expect(result.data.acquisitionRoutes).toHaveLength(1);
+        expect(result.data.acquisitionRoutes[0]).toMatchObject({
+            rewardItemId: `items:${paths.partBlueprint}`,
+            rewardAlias: { value: "Example Frame Part Blueprint" },
+            sourceKind: "relic",
+            inputs: [{ itemId: `items:${relicPath}`, count: 1 }],
+            inputDisposition: "known",
+            chance: { kind: "unknown" },
+            costsDisposition: "unknown",
+            prerequisitesDisposition: "unknown",
+            context: { refinement: "intact", baseRelicId: `items:${relicPath}` },
+        });
+        expect(result.data.acquisitionRoutes[0]?.evidence.map((row) => row.field)).toContain("drops[0].location");
+        expect(result.data.acquisitionRoutes[0]?.rewardItemId).not.toBe(`items:${paths.part}`);
+        expect(result.data.acquisitionRoutes[0]?.evidence.map((row) => row.field)).toContain("explicit recipe blueprint requirement");
+        expect(auditNormalizedFarmingData(result.data)).toEqual([]);
+    });
+
+    it("uses exact Relics.json reward paths and keeps relic opening separate from relic acquisition", () => {
+        const input = fixture() as AlecaCraftingInput;
+        const intactPath = "/Lotus/Types/Keys/Relics/LithL1Intact";
+        const radiantPath = "/Lotus/Types/Keys/Relics/LithL1Radiant";
+        input.categoryItemsByDataset = {
+            Components: [{
+                uniqueName: paths.part,
+                name: "Example Frame Part Blueprint",
+                drops: [{
+                    location: "Lith L1 Radiant",
+                    type: "Example Frame Part Blueprint",
+                    chance: 13,
+                    rarity: "Uncommon",
+                    uniqueName: radiantPath,
+                }],
+            }],
+            Relics: [
+                { uniqueName: intactPath, name: "Lith L1 Intact", rewards: [], locations: ["Earth Defense"] },
+                {
+                    uniqueName: radiantPath,
+                    name: "Lith L1 Radiant",
+                    rewards: [{ item: { name: "Example Frame Part Blueprint", uniqueName: paths.partBlueprint }, chance: 13, rarity: "Uncommon" }],
+                    locations: ["Earth Defense"],
+                },
+            ],
+        };
+
+        const result = normalizeAlecaFrameCrafting(input);
+        const rewardRoute = result.data.acquisitionRoutes.find((route) => route.rewardItemId === `items:${paths.partBlueprint}`)!;
+        const acquisitionRoute = result.data.acquisitionRoutes.find((route) => route.rewardItemId === `items:${radiantPath}` && route.context.locationLabel === "Earth Defense")!;
+
+        expect(rewardRoute).toMatchObject({
+            sourceKind: "relic",
+            sourceId: expect.any(String),
+            context: { refinement: "radiant", baseRelicId: `items:${intactPath}` },
+            inputs: [{ itemId: `items:${radiantPath}`, count: 1 }],
+            inputDisposition: "known",
+            chance: { kind: "known", value: 0.13, semantics: "table-slot" },
+            costsDisposition: "unknown",
+        });
+        expect(rewardRoute.rewardAlias.rationale).toContain("exact Lotus path");
+        expect(acquisitionRoute).toMatchObject({
+            sourceKind: "unknown",
+            chance: { kind: "unknown" },
+            context: { refinement: "radiant", baseRelicId: `items:${intactPath}` },
+        });
+        expect(result.data.acquisitionRoutes.length).toBe(3);
+        expect(auditNormalizedFarmingData(result.data)).toEqual([]);
+    });
+
+    it("leaves ambiguous category reward labels unresolved instead of using the enclosing item", () => {
+        const input = fixture() as AlecaCraftingInput;
+        const ownerPath = "/Lotus/Types/Items/MiscItems/DropOwner";
+        const duplicateA = "/Lotus/Types/Items/MiscItems/DuplicateA";
+        const duplicateB = "/Lotus/Types/Items/MiscItems/DuplicateB";
+        input.categoryItemsByDataset = {
+            Misc: [
+                { uniqueName: ownerPath, name: "Drop Owner", drops: [{ location: "Unknown source", type: "Duplicate Reward" }] },
+                { uniqueName: duplicateA, name: "Duplicate Reward" },
+                { uniqueName: duplicateB, name: "Duplicate Reward" },
+            ],
+        };
+
+        const result = normalizeAlecaFrameCrafting(input);
+        expect(result.data.acquisitionRoutes).toEqual([]);
+        expect(result.issues.filter((issue) => issue.code === "ambiguous-drop-reward")).toHaveLength(1);
+        expect(result.issues.some((issue) => issue.code === "unresolved-drop-reward")).toBe(false);
+    });
+
     it("reports unsafe paths, unknown roles and invalid quantities", () => {
         const input = fixture() as AlecaCraftingInput;
         (input.craftsByUUID as Record<string, { components: Array<Record<string, unknown>> }>)[paths.frame].components.push(
@@ -181,7 +287,7 @@ describe("normalized Farming Planner data integrity", () => {
         const firstPath = "/Lotus/Items/Fixture/First";
         const secondPath = "/Lotus/Items/Fixture/Second";
         const data = NormalizedFarmingDataSchema.parse({
-            schemaVersion: 1,
+            schemaVersion: 2,
             sources: [{ source: "maintainer", dataset: "fixture", sha256: null, licenseDisposition: "permitted" }],
             items: [item(firstPath), item(secondPath)],
             recipes: [recipe(firstPath, secondPath), recipe(secondPath, firstPath)],

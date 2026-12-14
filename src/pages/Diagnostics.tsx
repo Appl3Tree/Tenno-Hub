@@ -147,7 +147,6 @@ export default function Diagnostics() {
             goals,
             completedPrereqs: effectiveCompletedPrereqs,
             inventory,
-            expandMode: "direct"
         });
     }, [syndicates, goals, effectiveCompletedPrereqs, inventory]);
 

@@ -97,6 +97,67 @@ Each generated file is written to a sibling temporary file and atomically
 replaced after serialization completes, so a failed write does not truncate an
 existing artifact.
 
+The shared Farming Planner recipe adapter also consumes a versioned exact-ID
+product snapshot:
+
+- `npm run generate:normalized-crafting`
+- `npm run generate:data` runs the normalizer immediately after rebuilding
+  WFCD `All.json`.
+- Output: `src/data/_generated/wfcd-crafting-products.v1.auto.json`. It stores
+  exact output and component IDs, aggregated component quantities, batch yield,
+  credits, build time, blueprint consumption and source category. Root and
+  nested recipes remain separate output actions.
+- The runtime adapter joins an output to an exact blueprint through the
+  explicit item requirement graph. It supplements nested recipe records that
+  `All.json` omits from the permitted Wiki blueprint catalog. It does not read
+  the optional AlecaFrame archive or local AlecaFrame outputs.
+- Validate the result with the shared requirement adapter tests and
+  `npm run build`; the public recipe schema is checked before use. Recipe
+  identities, exact graph links and source gaps are documented in
+  `FARMING_PLANNER_DATA_ARCHITECTURE.md` and
+  `FARMING_PLANNER_VALIDATION.md`.
+
+The Farming Planner's normalized acquisition routes use a separate generator:
+
+- `npm run generate:normalized-acquisition`
+- `npm run generate:data` runs it after the existing unified item-acquisition
+  snapshot.
+- The output is a gzip-compressed, schema-versioned route dataset at
+  `public/data/acquisition-routes.v2.auto.json.gz`. Runtime code fetches and
+  decompresses it only when structured routes are requested; it is not a large
+  static JSON import in the main TypeScript graph.
+- Small exact-ID companion indexes under `src/data/_generated/` support
+  synchronous source lookup and relic reward identity matching.
+- Exact reward-label resolution draws on the current WFCD `All.json` identity
+  array and exact catalog IDs, alongside the scoped Public Export Plus and
+  Overframe supplements. Parenthesized vendor annotations are retained in
+  context and removed from the match string only when the base label resolves
+  to exactly one catalog identity.
+- Route rows retain source dataset, record key, exact reward identity,
+  probability semantics, costs, inputs and context. Unmatched and ambiguous
+  reward labels are reported and omitted rather than assigned to an enclosing
+  item.
+- The public generator does not read the optional local AlecaFrame archive or
+  its ignored local output. Its source inputs and current coverage limits are
+  recorded in `FARMING_PLANNER_DATA_AUDIT.md` and
+  `FARMING_PLANNER_VALIDATION.md`.
+- The current pass resolves 42,246 of 55,840 considered WFCD/Wiki reward rows
+  into 41,736 semantic routes; it adds 581 explicit Overframe Market price
+  routes and 429 exact maintainer source routes, for 42,746 total. Unmatched
+  and ambiguous labels remain in per-dataset diagnostics. Prerequisites and
+  live availability stay unknown unless evidence is available. Trading remains
+  unsupported because no exact listing/price feed is checked in. The generated
+  `src/data/_generated/acquisition-route-audit.v2.auto.json` records provenance,
+  before/after resolution, no-route classifications and all 76 catalog-category
+  coverage counts; local AlecaFrame data is not an input.
+
+WFCD drop-data rows are attributed to the WFCD snapshot that Tenno Hub actually
+reads. The Digital Extremes drop-table URL is retained as a reference; the
+generator does not claim that every mirrored row has been individually compared
+with the current official HTML table. Do not treat the official and Wiki tables
+as interchangeable; record direct verification before promoting a mirrored
+field to official provenance.
+
 The legacy upgrade identity fallback is pinned to the 2018-01-20
 `IhToN/warframe-item-data` snapshot. Its generator emits only exact records
 absent from Overframe, WFCD, and Public Export Plus, and runs after the

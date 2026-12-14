@@ -8,8 +8,7 @@ import { formatSourceDisplayLabel } from "../utils/sourceLabels";
 import {
     buildRequirementsSnapshot,
     buildFarmingSnapshot,
-    type RequirementViewMode,
-    type RequirementExpandMode
+    type RequirementViewMode
 } from "../domain/logic/requirementEngine";
 import type { CurrencyRequirementLine } from "../domain/logic/requirementEngine";
 import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
@@ -231,7 +230,6 @@ export default function Requirements() {
     );
 
     const [mode, setMode] = useState<RequirementViewMode>("targeted");
-    const [expandMode, setExpandMode] = useState<RequirementExpandMode>("direct");
     const [query, setQuery] = useState("");
     const [showHidden, setShowHidden] = useState(false);
     const worldState = useWorldStateData();
@@ -264,12 +262,11 @@ export default function Requirements() {
             goals,
             completedPrereqs: effectiveCompletedPrereqs,
             inventory,
-            expandMode,
             // Farming page always shows all remaining rank requirements so players can
             // plan their full farming runs, not just the immediate next rank.
             syndicateScope: "allRemaining"
         });
-    }, [syndicates, goals, effectiveCompletedPrereqs, inventory, expandMode]);
+    }, [syndicates, goals, effectiveCompletedPrereqs, inventory]);
 
     const farming = useMemo(() => {
         return buildFarmingSnapshot({
@@ -464,7 +461,7 @@ export default function Requirements() {
                 title="Farming"
                 subtitle="Targeted shows actionable sources for each needed item. Overlap groups items by a shared acquisition source."
             >
-                {/* Mode + expand toggles */}
+                {/* Targeting and overlap views use the same shared recursive plan. */}
                 <WorkspaceFilterBar>
                     <WorkspaceFilterGroup>
                         <PillButton
@@ -478,18 +475,6 @@ export default function Requirements() {
                             onClick={() => setMode("overlap")}
                         />
 
-                        <div className="w-px h-7 bg-slate-800 mx-1" />
-
-                        <PillButton
-                            label="Top-level only"
-                            active={expandMode === "direct"}
-                            onClick={() => setExpandMode("direct")}
-                        />
-                        <PillButton
-                            label="Expand crafted deps"
-                            active={expandMode === "recursive"}
-                            onClick={() => setExpandMode("recursive")}
-                        />
                     </WorkspaceFilterGroup>
 
                     <WorkspaceFilterGroup>

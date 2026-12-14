@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
 import {
     FARMING_DATA_SCHEMA_VERSION,
     NormalizedFarmingDataSchema,
+    type AcquisitionRoute,
     type CanonicalFarmingItem,
     type FarmingCatalogId,
     type NormalizedFarmingData,
@@ -44,11 +46,12 @@ export type AlecaCraftingInput = {
     basicByPath?: unknown;
     categoryItemsByDataset?: Record<string, unknown[]>;
     sourceSha256?: string | null;
+    onProgress?: (stage: string, counts: Record<string, number>) => void;
 };
 
 export type AlecaCraftingIssue = {
     severity: "error" | "warning";
-    code: "invalid-root" | "invalid-path" | "invalid-catalog-root" | "invalid-category-array" | "invalid-category-row" | "missing-display-name" | "root-identity-mismatch" | "unknown-component-role" | "invalid-component-count" | "invalid-output-yield" | "nested-output-without-blueprint" | "identity-role-conflict";
+    code: "invalid-root" | "invalid-path" | "invalid-catalog-root" | "invalid-category-array" | "invalid-category-row" | "missing-display-name" | "root-identity-mismatch" | "unknown-component-role" | "invalid-component-count" | "invalid-output-yield" | "nested-output-without-blueprint" | "identity-role-conflict" | "invalid-drop-row" | "unresolved-drop-reward" | "ambiguous-drop-reward" | "conflicting-acquisition-evidence";
     recordPath?: string;
     relatedPath?: string;
     detail?: string;
@@ -150,12 +153,85 @@ function makeEvidence(dataset: string, recordPath: string, field: string, confid
     return { source: ITEM_SOURCE, dataset, recordPath, field, confidence };
 }
 
+function mergeUnique<T>(existing: T[], additions: T[], keyOf: (value: T) => string): T[] {
+    const output = [...existing];
+    const seen = new Set(existing.map(keyOf));
+    for (const value of additions) {
+        const key = keyOf(value);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        output.push(value);
+    }
+    return output;
+}
+
+function evidenceProvenanceKey(evidence: SourceEvidence): string {
+    // Keep a representative identity citation per source field. Row-level
+    // reward evidence remains attached to each acquisition route, where its
+    // exact record path is meaningful and must not be collapsed.
+    return JSON.stringify([evidence.source, evidence.dataset, evidence.field, evidence.sourceUrl, evidence.confidence]);
+}
+
+function normalizeDropLabel(value: string): string {
+    return value.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function parseDropQuantity(value: string): { label: string; quantity: number | null } {
+    const normalized = value.replace(/\s+/g, " ").trim();
+    const match = normalized.match(/^([\d,]+)\s*[xX]\s*(.+)$/);
+    if (!match) return { label: normalized, quantity: null };
+    const quantity = Number(match[1]!.replace(/,/g, ""));
+    if (!Number.isSafeInteger(quantity) || quantity <= 0 || !match[2]!.trim()) return { label: normalized, quantity: null };
+    return { label: match[2]!.trim(), quantity };
+}
+
+function stableLocalRouteId(key: unknown): string {
+    return `local-route:${createHash("sha256").update(JSON.stringify(key)).digest("hex").slice(0, 24)}`;
+}
+
+function stableLocalSourceId(kind: string, value: string): string {
+    const hash = createHash("sha256").update(`${kind}\0${value}`).digest("hex").slice(0, 20);
+    return `alecaframe:${kind}:${hash}`;
+}
+
+function readRelicRefinement(record: Record<string, unknown>): AcquisitionRoute["context"]["refinement"] {
+    const candidates = [record.refinement, record.relicState, record.state, record.name];
+    for (const value of candidates) {
+        const text = safeText(value);
+        if (!text) continue;
+        const match = text.match(/\b(Intact|Exceptional|Flawless|Radiant)\b/i);
+        if (match) return match[1]!.toLowerCase() as NonNullable<AcquisitionRoute["context"]["refinement"]>;
+    }
+    return undefined;
+}
+
+function parseRelicIdentity(value: unknown): { key: string; refinement: NonNullable<AcquisitionRoute["context"]["refinement"]> } | null {
+    const text = safeText(value);
+    const match = text?.match(/^(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Za-z0-9]+)(?:\s+Relic)?(?:\s+(Intact|Exceptional|Flawless|Radiant)|\s*\((Intact|Exceptional|Flawless|Radiant)\))?$/i);
+    if (!match) return null;
+    const refinement = (match[3] ?? match[4] ?? "Intact").toLowerCase() as NonNullable<AcquisitionRoute["context"]["refinement"]>;
+    return { key: `${match[1]!.toLowerCase()} ${match[2]!.toLowerCase()}`, refinement };
+}
+
+function readAlecaPercent(value: unknown, field: string): AcquisitionRoute["chance"] {
+    const percent = typeof value === "number"
+        ? value
+        : typeof value === "string" && /^\d+(?:\.\d+)?$/.test(value.trim())
+            ? Number(value)
+            : Number.NaN;
+    if (!Number.isFinite(percent) || percent < 0 || percent > 100) {
+        return { kind: "unknown", reason: `AlecaFrame ${field} has no valid percentage value.` };
+    }
+    return { kind: "known", value: percent / 100, semantics: "table-slot" };
+}
+
 export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCraftingNormalizationResult {
     const issues: AlecaCraftingIssue[] = [];
     const roots = asRecord(input.craftsByUUID);
     const basicRoot = asRecord(input.basicByPath);
     const basicItems = asRecord(basicRoot?.items) ?? basicRoot;
     const categoryItems = input.categoryItemsByDataset ?? {};
+    const report = (stage: string, counts: Record<string, number>): void => input.onProgress?.(stage, counts);
     if (!roots) {
         return {
             data: NormalizedFarmingDataSchema.parse({
@@ -236,8 +312,8 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
             displayName: mergedName,
             kind: preferredKind,
             categories: [...new Set([...existing.categories, ...categories])],
-            aliases: [...existing.aliases, ...aliases].filter((row, index, list) => list.findIndex((candidate) => candidate.value === row.value && candidate.evidence.dataset === row.evidence.dataset) === index),
-            evidence: [...existing.evidence, ...metadataEvidence, evidence].filter((row, index, list) => list.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(row)) === index),
+            aliases: mergeUnique(existing.aliases, aliases, (row) => `${row.value}\0${row.evidence.dataset}`),
+            evidence: mergeUnique(existing.evidence, [...metadataEvidence, evidence], evidenceProvenanceKey),
         });
     };
 
@@ -280,6 +356,40 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
             );
         }
     }
+    report("catalog-items", { items: itemsByPath.size, categories: Object.keys(categoryItems).length });
+
+    const relicRecordsByPath = new Map<string, Record<string, unknown>>();
+    for (const rawRelic of categoryItems.Relics ?? []) {
+        const relicRecord = asRecord(rawRelic);
+        const relicPath = safeText(relicRecord?.uniqueName);
+        if (!relicRecord || !relicPath || !isLotusPath(relicPath)) continue;
+        relicRecordsByPath.set(relicPath, relicRecord);
+        if (!Array.isArray(relicRecord.rewards)) continue;
+        for (const rawReward of relicRecord.rewards) {
+            const reward = asRecord(rawReward);
+            const rewardItem = asRecord(reward?.item);
+            const rewardPath = safeText(rewardItem?.uniqueName);
+            if (!rewardPath || !isLotusPath(rewardPath)) continue;
+            const rewardName = usableDisplayName(rewardItem?.name);
+            const rewardKind: CanonicalFarmingItem["kind"] = rewardPath.startsWith("/Lotus/Upgrades/Mods/") ? "mod" : "unclassified";
+            addCatalogItem(
+                rewardPath,
+                rewardName,
+                rewardKind,
+                null,
+                makeEvidence("json/Relics.json", relicPath, "rewards[].item.uniqueName", "verified"),
+            );
+        }
+    }
+    const intactRelicPathsByKey = new Map<string, Set<string>>();
+    for (const [relicPath, relicRecord] of relicRecordsByPath) {
+        const identity = parseRelicIdentity(relicRecord.name);
+        if (!identity || identity.refinement !== "intact") continue;
+        const paths = intactRelicPathsByKey.get(identity.key) ?? new Set<string>();
+        paths.add(relicPath);
+        intactRelicPathsByKey.set(identity.key, paths);
+    }
+    report("relic-index", { relics: relicRecordsByPath.size, intactRelicKeys: intactRelicPathsByKey.size });
 
     const ensureItem = (
         rawPath: unknown,
@@ -362,8 +472,8 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
                         ? kind
                         : existing.kind,
             categories: [...new Set([...existing.categories, ...normalizeCategories(metadata?.categories, metadata?.category)])],
-            aliases: [...existing.aliases, ...aliases].filter((alias, index, list) => list.findIndex((candidate) => candidate.value === alias.value && candidate.rationale === alias.rationale) === index),
-            evidence: [...existing.evidence, ...metadataEvidence, evidence].filter((row, index, list) => list.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(row)) === index),
+            aliases: mergeUnique(existing.aliases, aliases, (alias) => `${alias.value}\0${alias.rationale}`),
+            evidence: mergeUnique(existing.evidence, [...metadataEvidence, evidence], evidenceProvenanceKey),
         });
         return id;
     };
@@ -471,15 +581,354 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
         }
         addRecipeForOutput(path, node, false);
     }
+    report("recipes", { items: itemsByPath.size, recipes: recipesById.size });
+
+    const aliasesByLabel = new Map<string, Map<string, CanonicalFarmingItem>>();
+    for (const item of itemsByPath.values()) {
+        const labels = [item.displayName, ...item.aliases.map((alias) => alias.value)].filter((label): label is string => Boolean(label));
+        for (const label of labels) {
+            const key = normalizeDropLabel(label);
+            const candidates = aliasesByLabel.get(key) ?? new Map<string, CanonicalFarmingItem>();
+            candidates.set(item.catalogId, item);
+            aliasesByLabel.set(key, candidates);
+        }
+    }
+
+    const acquisitionRoutes: AcquisitionRoute[] = [];
+    for (const dataset of SOURCE_DATASETS) {
+        const categoryRows = categoryItems[dataset];
+        if (!Array.isArray(categoryRows)) continue;
+        const routeCountBeforeDataset = acquisitionRoutes.length;
+        for (let recordIndex = 0; recordIndex < categoryRows.length; recordIndex += 1) {
+            const record = asRecord(categoryRows[recordIndex]);
+            const recordPath = safeText(record?.uniqueName);
+            const drops = record?.drops;
+            if (!Array.isArray(drops)) continue;
+            for (let dropIndex = 0; dropIndex < drops.length; dropIndex += 1) {
+                const drop = asRecord(drops[dropIndex]);
+                const rawRewardLabel = safeText(drop?.type);
+                if (!drop || !rawRewardLabel) {
+                    issues.push({ severity: "warning", code: "invalid-drop-row" });
+                    continue;
+                }
+
+                const parsed = parseDropQuantity(rawRewardLabel);
+                let rewardLabel = parsed.label;
+                let quantity = parsed.quantity;
+                let candidates = aliasesByLabel.get(normalizeDropLabel(rewardLabel));
+                if ((!candidates || candidates.size === 0) && quantity === null) {
+                    const leadingQuantity = rewardLabel.match(/^([\d,]+)\s+(.+)$/);
+                    if (leadingQuantity) {
+                        const parsedQuantity = Number(leadingQuantity[1]!.replace(/,/g, ""));
+                        const quantityCandidates = aliasesByLabel.get(normalizeDropLabel(leadingQuantity[2]!));
+                        if (Number.isSafeInteger(parsedQuantity) && parsedQuantity > 0 && quantityCandidates?.size === 1) {
+                            rewardLabel = leadingQuantity[2]!.trim();
+                            quantity = parsedQuantity;
+                            candidates = quantityCandidates;
+                        }
+                    }
+                }
+
+                let rewardCandidate: CanonicalFarmingItem | null = null;
+                let blueprintLinkEvidence: SourceEvidence | null = null;
+                if (recordPath && normalizeDropLabel(rewardLabel).endsWith(" blueprint")) {
+                    const ownerLabels = [
+                        safeText(record?.name),
+                        usableDisplayName(metadataByPath.get(recordPath)?.name),
+                        itemsByPath.get(recordPath)?.displayName ?? null,
+                    ].filter((label): label is string => Boolean(label));
+                    const recipe = recipesById.get(`alecaframe:${recordPath}`);
+                    const blueprintRequirements = recipe?.blueprintRequirements ?? [];
+                    if (ownerLabels.some((label) => normalizeDropLabel(label) === normalizeDropLabel(rewardLabel))
+                        && blueprintRequirements.length === 1) {
+                        const blueprintId = blueprintRequirements[0]!.itemId;
+                        const blueprint = itemsByPath.get(blueprintId.slice("items:".length));
+                        if (blueprint?.kind === "blueprint") {
+                            rewardCandidate = blueprint;
+                            blueprintLinkEvidence = makeEvidence(
+                                CRAFTING_DATASET,
+                                recordPath,
+                                "explicit recipe blueprint requirement",
+                                "verified",
+                            );
+                        }
+                    }
+                }
+
+                if (!rewardCandidate) {
+                    if (candidates?.size === 1) rewardCandidate = [...candidates.values()][0]!;
+                    else {
+                        issues.push({ severity: "warning", code: candidates && candidates.size > 1 ? "ambiguous-drop-reward" : "unresolved-drop-reward" });
+                        continue;
+                    }
+                }
+
+                const sourceRelicPath = safeText(drop.uniqueName);
+                const sourceRelic = sourceRelicPath ? itemsByPath.get(sourceRelicPath) : null;
+                const isRelicSource = sourceRelic?.categories.includes("Relics") === true;
+                const sourceRelicRecord = isRelicSource && sourceRelicPath ? relicRecordsByPath.get(sourceRelicPath) : undefined;
+                const sourceRelicIdentity = sourceRelicRecord ? parseRelicIdentity(sourceRelicRecord.name) : null;
+                const refinement = (sourceRelicRecord ? readRelicRefinement(sourceRelicRecord) : undefined)
+                    ?? sourceRelicIdentity?.refinement;
+                const matchingBasePaths = sourceRelicIdentity ? intactRelicPathsByKey.get(sourceRelicIdentity.key) : undefined;
+                const baseRelicId = sourceRelicRecord && typeof sourceRelicRecord.baseRelicUniqueName === "string"
+                    && itemsByPath.has(sourceRelicRecord.baseRelicUniqueName)
+                    ? itemsByPath.get(sourceRelicRecord.baseRelicUniqueName)!.catalogId
+                    : matchingBasePaths?.size === 1
+                        ? itemsByPath.get([...matchingBasePaths][0]!)?.catalogId
+                        : undefined;
+                const locationLabel = safeText(drop.location);
+                const sourceId = isRelicSource && sourceRelicPath
+                    ? stableLocalSourceId("relic", sourceRelicPath)
+                    : locationLabel
+                        ? stableLocalSourceId("location", `${dataset}:${locationLabel}`)
+                        : "alecaframe:unknown";
+                const routeContext: AcquisitionRoute["context"] = {
+                    tableId: isRelicSource && sourceRelicPath ? `relic-opening/${sourceRelicPath}` : `json/${dataset}.json`,
+                    ...(locationLabel && !isRelicSource ? { locationLabel } : {}),
+                    ...(isRelicSource && sourceRelic ? { variant: sourceRelic.displayName ?? sourceRelic.lotusPath } : {}),
+                    ...(refinement ? { refinement } : {}),
+                    ...(baseRelicId ? { baseRelicId } : {}),
+                };
+                const recordEvidencePath = recordPath && isLotusPath(recordPath) ? recordPath : null;
+                if (!recordEvidencePath) {
+                    issues.push({ severity: "warning", code: "invalid-drop-row" });
+                    continue;
+                }
+                const evidence = [
+                    makeEvidence(`json/${dataset}.json`, recordEvidencePath, `drops[${dropIndex}].type`, "verified"),
+                    rewardCandidate.evidence[0] ?? makeEvidence(`json/${dataset}.json`, recordEvidencePath, `drops[${dropIndex}].type`, "inferred"),
+                    ...(blueprintLinkEvidence ? [blueprintLinkEvidence] : []),
+                    ...(locationLabel ? [makeEvidence(`json/${dataset}.json`, recordEvidencePath, `drops[${dropIndex}].location`, "verified")] : []),
+                    ...(typeof drop.chance === "number" || typeof drop.chance === "string"
+                        ? [makeEvidence(`json/${dataset}.json`, recordEvidencePath, `drops[${dropIndex}].chance`, "verified")]
+                        : []),
+                    ...(safeText(drop.rarity) ? [makeEvidence(`json/${dataset}.json`, recordEvidencePath, `drops[${dropIndex}].rarity`, "verified")] : []),
+                    ...(sourceRelicPath ? [makeEvidence(`json/${dataset}.json`, recordEvidencePath, `drops[${dropIndex}].uniqueName`, isRelicSource ? "verified" : "unknown")] : []),
+                ];
+                const route: AcquisitionRoute = {
+                    id: stableLocalRouteId({ dataset, recordPath: recordEvidencePath, recordIndex, dropIndex, rewardItemId: rewardCandidate.catalogId, sourceId, quantity }),
+                    rewardItemId: rewardCandidate.catalogId,
+                    rewardAlias: {
+                        value: rawRewardLabel,
+                        scope: "exact-source",
+                        sourceDataset: `json/${dataset}.json`,
+                        rationale: blueprintLinkEvidence
+                            ? "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge."
+                            : "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+                        evidence: blueprintLinkEvidence ?? rewardCandidate.evidence[0] ?? evidence[0]!,
+                    },
+                    sourceId,
+                    sourceKind: isRelicSource ? "relic" : "unknown",
+                    context: routeContext,
+                    quantityMin: quantity,
+                    quantityMax: quantity,
+                    chance: { kind: "unknown", reason: "AlecaFrame category drop rows do not document the probability unit and roll semantics required for normalization." },
+                    inputDisposition: isRelicSource ? "known" : "unknown",
+                    inputs: isRelicSource && sourceRelic ? [{ itemId: sourceRelic.catalogId, count: 1 }] : [],
+                    costsDisposition: "unknown",
+                    costs: [],
+                    prerequisitesDisposition: "unknown",
+                    prerequisites: [],
+                    availability: "unknown",
+                    evidence,
+                };
+                acquisitionRoutes.push(route);
+            }
+        }
+        report(`category-drops:${dataset}`, { rows: categoryRows.length, routes: acquisitionRoutes.length - routeCountBeforeDataset });
+    }
+    report("category-drops-complete", { routes: acquisitionRoutes.length });
+
+    for (const [relicPath, relicRecord] of relicRecordsByPath) {
+        const relicItem = itemsByPath.get(relicPath);
+        if (!relicItem) continue;
+        const identity = parseRelicIdentity(relicRecord.name);
+        const refinement = (readRelicRefinement(relicRecord) ?? identity?.refinement);
+        const matchingBasePaths = identity ? intactRelicPathsByKey.get(identity.key) : undefined;
+        const baseRelicId = typeof relicRecord.baseRelicUniqueName === "string"
+            && itemsByPath.has(relicRecord.baseRelicUniqueName)
+            ? itemsByPath.get(relicRecord.baseRelicUniqueName)!.catalogId
+            : matchingBasePaths?.size === 1
+                ? itemsByPath.get([...matchingBasePaths][0]!)?.catalogId
+                : undefined;
+        const sourceId = stableLocalSourceId("relic", relicPath);
+        const relicContext: AcquisitionRoute["context"] = {
+            tableId: `relic-opening/${relicPath}`,
+            variant: relicItem.displayName ?? relicPath,
+            ...(refinement ? { refinement } : {}),
+            ...(baseRelicId ? { baseRelicId } : {}),
+        };
+
+        if (Array.isArray(relicRecord.rewards)) {
+            for (let rewardIndex = 0; rewardIndex < relicRecord.rewards.length; rewardIndex += 1) {
+                const reward = asRecord(relicRecord.rewards[rewardIndex]);
+                const rewardItem = asRecord(reward?.item);
+                const rewardPath = safeText(rewardItem?.uniqueName);
+                if (!reward || !rewardItem || !rewardPath || !isLotusPath(rewardPath)) {
+                    issues.push({ severity: "warning", code: "unresolved-drop-reward" });
+                    continue;
+                }
+                const rewardCandidate = itemsByPath.get(rewardPath);
+                if (!rewardCandidate) {
+                    issues.push({ severity: "warning", code: "unresolved-drop-reward" });
+                    continue;
+                }
+                const rewardName = safeText(rewardItem.name) ?? rewardCandidate.displayName ?? rewardPath;
+                const parsed = parseDropQuantity(rewardName);
+                const rewardEvidence = makeEvidence("json/Relics.json", relicPath, `rewards[${rewardIndex}].item.uniqueName`, "verified");
+                const route: AcquisitionRoute = {
+                    id: stableLocalRouteId({ dataset: "json/Relics.json", relicPath, rewardIndex, rewardPath, sourceId, refinement }),
+                    rewardItemId: rewardCandidate.catalogId,
+                    rewardAlias: {
+                        value: rewardName,
+                        scope: "exact-source",
+                        sourceDataset: "json/Relics.json",
+                        rationale: "Relics.json supplies the reward's exact Lotus path in rewards[].item.uniqueName; no display-name identity join is used.",
+                        evidence: rewardEvidence,
+                    },
+                    sourceId,
+                    sourceKind: "relic",
+                    context: relicContext,
+                    quantityMin: parsed.quantity,
+                    quantityMax: parsed.quantity,
+                    chance: readAlecaPercent(reward.chance, "Relics.json rewards[].chance"),
+                    inputDisposition: "known",
+                    inputs: [{ itemId: relicItem.catalogId, count: 1 }],
+                    costsDisposition: refinement && refinement !== "intact" ? "unknown" : "none",
+                    costs: [],
+                    prerequisitesDisposition: "unknown",
+                    prerequisites: [],
+                    availability: "unknown",
+                    evidence: [
+                        rewardEvidence,
+                        ...(typeof reward.chance === "number" || typeof reward.chance === "string"
+                            ? [makeEvidence("json/Relics.json", relicPath, `rewards[${rewardIndex}].chance`, "verified")]
+                            : []),
+                        ...(safeText(reward.rarity)
+                            ? [makeEvidence("json/Relics.json", relicPath, `rewards[${rewardIndex}].rarity`, "verified")]
+                            : []),
+                        rewardCandidate.evidence[0] ?? rewardEvidence,
+                    ],
+                };
+                acquisitionRoutes.push(route);
+            }
+        }
+
+        if (Array.isArray(relicRecord.locations)) {
+            for (let locationIndex = 0; locationIndex < relicRecord.locations.length; locationIndex += 1) {
+                const locationRow = relicRecord.locations[locationIndex];
+                const locationLabel = typeof locationRow === "string"
+                    ? safeText(locationRow)
+                    : safeText(asRecord(locationRow)?.location);
+                if (!locationLabel) continue;
+                const locationSourceId = stableLocalSourceId("location", locationLabel);
+                const locationEvidence = makeEvidence("json/Relics.json", relicPath, `locations[${locationIndex}]`, "verified");
+                acquisitionRoutes.push({
+                    id: stableLocalRouteId({ dataset: "json/Relics.json", relicPath, locationIndex, locationLabel, sourceId: locationSourceId }),
+                    rewardItemId: relicItem.catalogId,
+                    rewardAlias: {
+                        value: relicItem.displayName ?? relicPath,
+                        scope: "exact-source",
+                        sourceDataset: "json/Relics.json",
+                        rationale: "The relic record's exact Lotus path identifies the relic item; locations[] is retained as its acquisition-source label.",
+                        evidence: makeEvidence("json/Relics.json", relicPath, "uniqueName", "verified"),
+                    },
+                    sourceId: locationSourceId,
+                    sourceKind: "unknown",
+                    context: {
+                        tableId: `relic-location/${relicPath}`,
+                        locationLabel,
+                        variant: relicItem.displayName ?? relicPath,
+                        ...(refinement ? { refinement } : {}),
+                        ...(baseRelicId ? { baseRelicId } : {}),
+                    },
+                    quantityMin: null,
+                    quantityMax: null,
+                    chance: { kind: "unknown", reason: "AlecaFrame relic locations do not document the probability unit and roll semantics required for normalization." },
+                    inputDisposition: "unknown",
+                    inputs: [],
+                    costsDisposition: "unknown",
+                    costs: [],
+                    prerequisitesDisposition: "unknown",
+                    prerequisites: [],
+                    availability: "unknown",
+                    evidence: [locationEvidence, makeEvidence("json/Relics.json", relicPath, "uniqueName", "verified")],
+                });
+            }
+        }
+    }
+    report("relic-routes", { routes: acquisitionRoutes.length, relics: relicRecordsByPath.size });
+
+    const reconciledRoutes: AcquisitionRoute[] = [];
+    const candidateRouteIndices = new Map<string, number[]>();
+    const isExactRelicReward = (route: AcquisitionRoute): boolean => route.evidence.some((row) =>
+        row.dataset === "json/Relics.json" && row.field.startsWith("rewards["));
+    const isCategoryDrop = (route: AcquisitionRoute): boolean => route.evidence.some((row) =>
+        row.dataset.startsWith("json/") && row.field.startsWith("drops["));
+    for (const route of acquisitionRoutes) {
+        if (route.sourceKind !== "relic" || (!isExactRelicReward(route) && !isCategoryDrop(route))) {
+            reconciledRoutes.push(route);
+            continue;
+        }
+        const semanticKey = JSON.stringify({
+            rewardItemId: route.rewardItemId,
+            sourceId: route.sourceId,
+            sourceKind: route.sourceKind,
+            context: route.context,
+            quantityMin: route.quantityMin,
+            quantityMax: route.quantityMax,
+            inputs: route.inputs,
+        });
+        const indices = candidateRouteIndices.get(semanticKey) ?? [];
+        const matchingIndex = indices.find((index) => {
+            const existing = reconciledRoutes[index]!;
+            return (isExactRelicReward(existing) && isCategoryDrop(route))
+                || (isCategoryDrop(existing) && isExactRelicReward(route));
+        });
+        if (matchingIndex === undefined) {
+            indices.push(reconciledRoutes.length);
+            candidateRouteIndices.set(semanticKey, indices);
+            reconciledRoutes.push(route);
+            continue;
+        }
+
+        const existing = reconciledRoutes[matchingIndex]!;
+        const primary = isExactRelicReward(route) ? route : existing;
+        const secondary = primary === route ? existing : route;
+        const chanceConflict = existing.chance.kind !== "unknown"
+            && route.chance.kind !== "unknown"
+            && JSON.stringify(existing.chance) !== JSON.stringify(route.chance);
+        if (chanceConflict) issues.push({ severity: "warning", code: "conflicting-acquisition-evidence" });
+        const chance = chanceConflict
+            ? { kind: "unknown" as const, reason: "Conflicting AlecaFrame representations describe different probabilities for the same exact relic reward route." }
+            : primary.chance.kind !== "unknown"
+                ? primary.chance
+                : secondary.chance;
+        const uniqueEvidence = [...primary.evidence, ...secondary.evidence]
+            .filter((row, index, list) => list.findIndex((candidate) => JSON.stringify(candidate) === JSON.stringify(row)) === index);
+        reconciledRoutes[matchingIndex] = {
+            ...primary,
+            chance,
+            inputDisposition: primary.inputDisposition === "known" ? primary.inputDisposition : secondary.inputDisposition,
+            costsDisposition: primary.costsDisposition !== "unknown" ? primary.costsDisposition : secondary.costsDisposition,
+            prerequisitesDisposition: primary.prerequisitesDisposition !== "unknown" ? primary.prerequisitesDisposition : secondary.prerequisitesDisposition,
+            availability: primary.availability !== "unknown" ? primary.availability : secondary.availability,
+            evidence: uniqueEvidence,
+        };
+    }
+    report("routes-reconciled", { routes: reconciledRoutes.length, issues: issues.length });
 
     const sourceDatasets = [CRAFTING_DATASET, BASIC_DATASET, ...SOURCE_DATASETS.map((dataset) => `json/${dataset}.json`)];
+    report("schema-validation-start", { items: itemsByPath.size, recipes: recipesById.size, routes: reconciledRoutes.length });
     const data = NormalizedFarmingDataSchema.parse({
         schemaVersion: FARMING_DATA_SCHEMA_VERSION,
         sources: sourceDatasets.map((dataset) => ({ source: ITEM_SOURCE, dataset, sha256: input.sourceSha256 ?? null, licenseDisposition: "local-only" })),
         items: [...itemsByPath.values()].sort((a, b) => a.catalogId.localeCompare(b.catalogId)),
         recipes: [...recipesById.values()].sort((a, b) => a.outputItemId.localeCompare(b.outputItemId)),
-        acquisitionRoutes: [],
+        acquisitionRoutes: reconciledRoutes.sort((a, b) => a.id.localeCompare(b.id)),
     });
+    report("schema-validation-complete", { items: data.items.length, recipes: data.recipes.length, routes: data.acquisitionRoutes.length });
 
     return { data, issues };
 }

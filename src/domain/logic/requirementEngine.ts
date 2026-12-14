@@ -3,7 +3,7 @@
 
 import type { CatalogId } from "../catalog/loadFullCatalog";
 import { FULL_CATALOG } from "../catalog/loadFullCatalog";
-import { getItemRequirements, resolveItemRequirementGraph } from "../../catalog/items/itemRequirements";
+import { getItemRequirements } from "../../catalog/items/itemRequirements";
 import {
     countUniqueSources,
     overlapSourceKey,
@@ -21,6 +21,8 @@ import { PROGRESSION_ITEM_IDS } from "../../catalog/items/itemsIndex";
 import { SYNDICATE_VENDOR_CATALOG } from "../catalog/syndicates/syndicateVendorCatalog";
 import { getSyndicateDisplayName } from "../ids/syndicateIds";
 import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
+import { buildCatalogSharedRequirementPlan } from "./sharedRequirementCatalog";
+import type { RequirementStatus, SharedRequirementPlan } from "./sharedRequirementEngine";
 
 const PROGRESSION_ITEM_ID_SET = new Set<CatalogId>(PROGRESSION_ITEM_IDS);
 
@@ -55,11 +57,6 @@ function getPlatinumCost(catalogId: CatalogId): number | null {
 
 export type RequirementViewMode = "targeted" | "overlap";
 
-// Controls how goal requirements are expanded into component requirements.
-// - "direct": only the immediate components for each goal are added.
-// - "recursive": recursively expands crafted dependencies.
-export type RequirementExpandMode = "direct" | "recursive";
-
 // Controls which syndicate rank-up tiers are included in requirements.
 // - "nextOnly": only the immediately next rank-up for each syndicate.
 // - "allRemaining": all remaining rank-up tiers up to max rank.
@@ -89,6 +86,11 @@ export type ItemRequirementLine = {
     remaining: number;
     sources: RequirementSource[];
     uniqueSourceCount: number;
+    inventoryRecorded?: boolean;
+    pending?: number;
+    planned?: number;
+    remainingToPlan?: number;
+    status?: RequirementStatus;
 };
 
 export type CurrencyRequirementLine = {
@@ -111,12 +113,14 @@ export type RequirementsResult = {
         totalRemainingCredits: number;
         totalRemainingPlatinum: number;
     };
+    sharedPlan?: SharedRequirementPlan;
 };
 
 type InventoryLike = {
     credits?: number;
     platinum?: number;
     counts?: Record<string, number>;
+    arcaneRanks?: Record<string, Record<string, number>>;
 };
 
 type GoalLike = {
@@ -146,61 +150,6 @@ function lookupCatalogIdByDisplayName(displayName: string): CatalogId | null {
     return (itemId ?? ids[0]) as CatalogId;
 }
 
-function isExplicitBlueprintItem(catalogId: CatalogId, name: string): boolean {
-    const cidStr = String(catalogId).toLowerCase();
-    const nm = String(name ?? "").toLowerCase();
-    if (nm.endsWith(" blueprint")) return true;
-    if (cidStr.endsWith("blueprint")) return true;
-    return false;
-}
-
-function isDirectMarketPurchasableOutput(catalogId: CatalogId): boolean {
-    const rec = FULL_CATALOG.recordsById[catalogId];
-    const raw: any = rec?.raw as any;
-    const data = raw?.rawLotus?.data ?? raw?.data ?? null;
-    if (!data || typeof data !== "object") return false;
-
-    const regularPrice = Number((data as any).RegularPrice ?? 0);
-    const premiumPrice = Number((data as any).PremiumPrice ?? 0);
-    return (Number.isFinite(regularPrice) && regularPrice > 0) || (Number.isFinite(premiumPrice) && premiumPrice > 0);
-}
-
-type RequirementComponent = {
-    catalogId: CatalogId;
-    count: number;
-};
-
-function getDirectRequirementsForExpansion(catalogId: CatalogId): RequirementComponent[] {
-    const rec = FULL_CATALOG.recordsById[catalogId];
-    const name = rec?.displayName ?? String(catalogId);
-    const resolution = resolveItemRequirementGraph(catalogId);
-
-    // Critical fix:
-    // If this is a craftable OUTPUT that has a sibling Blueprint record,
-    // treat the OUTPUT as requiring the Blueprint (qty 1) and DO NOT also
-    // treat the OUTPUT as directly requiring the Blueprint's ingredients.
-    if (!isExplicitBlueprintItem(catalogId, name)) {
-        const blueprintEdge = resolution.edges.find((edge) =>
-            edge.provenance === "wfcd-output-blueprint" || edge.provenance === "derived-output-blueprint",
-        );
-        if (isDirectMarketPurchasableOutput(catalogId) && !blueprintEdge) return [];
-        if (blueprintEdge) {
-            return [{ catalogId: blueprintEdge.catalogId, count: blueprintEdge.count }];
-        }
-    }
-
-    const comps = resolution.edges;
-    if (!Array.isArray(comps) || comps.length === 0) return [];
-
-    const out: RequirementComponent[] = [];
-    for (const c of comps) {
-        const cid = c.catalogId as CatalogId;
-        const ct = Math.max(1, safeInt((c as any).count ?? 0, 0));
-        out.push({ catalogId: cid, count: ct });
-    }
-    return out;
-}
-
 /**
  * IMPORTANT: This snapshot is "what you need", not "what is actionable".
  * It must NOT filter based on acquisition knowledge.
@@ -211,12 +160,23 @@ export function buildRequirementsSnapshot(args: {
     goals: GoalLike[];
     completedPrereqs: Record<string, boolean>;
     inventory: InventoryLike;
-    expandMode?: RequirementExpandMode;
     syndicateScope?: SyndicateScopeMode;
 }): RequirementsResult {
     const { syndicates, goals, inventory } = args;
-    const expandMode: RequirementExpandMode = args.expandMode ?? "recursive";
     const syndicateScope: SyndicateScopeMode = args.syndicateScope ?? "nextOnly";
+    const sharedPlan = buildCatalogSharedRequirementPlan({
+        goals: (goals ?? [])
+            .filter((goal) => goal && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"))
+            .map((goal) => ({
+                id: goal.id,
+                type: goal.type,
+                catalogId: String(goal.catalogId),
+                qty: goal.qty,
+                isActive: goal.isActive,
+            })),
+        inventory,
+        completedPrereqs: args.completedPrereqs ?? {},
+    });
 
     const itemAgg: Record<
         string,
@@ -259,65 +219,6 @@ export function buildRequirementsSnapshot(args: {
     function addCurrencyNeed(key: "credits" | "platinum", need: number, source: RequirementSource) {
         currencyAgg[key].totalNeed += need;
         currencyAgg[key].sources.push(source);
-    }
-
-    function addGoalWithRecursiveComponents(args2: {
-        goal: GoalLike;
-        rootCatalogId: CatalogId;
-        rootQty: number;
-        rootName: string;
-    }): void {
-        const { goal, rootCatalogId, rootQty, rootName } = args2;
-
-        const visited = new Set<string>();
-        const maxDepth = 25;
-
-        function walk(catalogId: CatalogId, multiplier: number, depth: number): void {
-            const k = String(catalogId);
-            if (visited.has(k)) return;
-            if (depth > maxDepth) return;
-
-            visited.add(k);
-
-            // Use the corrected "direct requirements" rule that prevents:
-            // OUTPUT -> (ingredients of blueprint) AND OUTPUT -> Blueprint -> (ingredients)
-            // which is what was blowing out Nano Spores and other materials.
-            const comps = getDirectRequirementsForExpansion(catalogId);
-
-            if (Array.isArray(comps) && comps.length > 0) {
-                for (const c of comps) {
-                    const cNeed = Math.max(1, safeInt(c.count ?? 0, 0)) * multiplier;
-                    if (cNeed <= 0) continue;
-
-                    const compId = c.catalogId as CatalogId;
-
-                    addItemNeed(compId, cNeed, {
-                        type: "goal",
-                        id: goal.id,
-                        name: rootName,
-                        label: expandMode === "recursive" ? "Goal Component (Expanded)" : "Goal Component",
-                        need: cNeed
-                    });
-
-                    // Only expand crafted dependencies in recursive mode.
-                    if (expandMode === "recursive") {
-                        walk(compId, cNeed, depth + 1);
-                    }
-                }
-            }
-
-            visited.delete(k);
-        }
-
-        addItemNeed(rootCatalogId, rootQty, {
-            type: "goal",
-            id: goal.id,
-            name: rootName,
-            label: "Goal",
-            need: rootQty
-        });
-
-        walk(rootCatalogId, rootQty, 0);
     }
 
     for (const syn of syndicates ?? []) {
@@ -370,48 +271,67 @@ export function buildRequirementsSnapshot(args: {
         }
     }
 
-    for (const g of goals ?? []) {
-        if (!g || g.isActive === false) continue;
-
-        const cid = String(g.catalogId) as CatalogId;
-        const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
-
-        const rec = FULL_CATALOG.recordsById[cid];
-        const goalName = rec?.displayName || cid;
-
-        if (g.type === "item") {
-            addGoalWithRecursiveComponents({
-                goal: g,
-                rootCatalogId: cid,
-                rootQty: qty,
-                rootName: goalName
-            });
-
-            // Add platinum purchase cost if the item can be bought directly on the market.
-            const platCost = getPlatinumCost(cid);
-            if (platCost !== null) {
-                addCurrencyNeed("platinum", platCost * qty, {
-                    type: "goal",
-                    id: g.id,
-                    name: goalName,
-                    label: "Purchase (Platinum)",
-                    need: platCost * qty
-                });
-            }
-        } else {
-            addItemNeed(cid, qty, {
+    const goalById = new Map((goals ?? []).filter((goal) => goal && goal.isActive !== false).map((goal) => [goal.id, goal]));
+    for (const need of sharedPlan.itemNeeds) {
+        for (const contribution of need.contributions) {
+            const goal = goalById.get(contribution.goalId);
+            if (!goal) continue;
+            const goalCatalogId = String(goal.catalogId);
+            const goalRecord = FULL_CATALOG.recordsById[goalCatalogId as CatalogId];
+            const goalName = goalRecord?.displayName ?? goalCatalogId;
+            const label = goalCatalogId === need.itemId
+                ? goal.type === "arcane"
+                    ? "Wanted Arcane"
+                    : goal.type === "mod"
+                        ? "Wanted Mod"
+                        : "Goal"
+                : "Goal Component (Expanded)";
+            addItemNeed(need.itemId as CatalogId, contribution.quantity, {
                 type: "goal",
-                id: g.id,
+                id: goal.id,
                 name: goalName,
-                label: g.type === "arcane" ? "Wanted Arcane" : "Wanted Mod",
-                need: qty
+                label,
+                need: contribution.quantity,
             });
         }
     }
 
+    for (const g of goals ?? []) {
+        if (!g || g.isActive === false || g.type !== "item") continue;
+        const cid = String(g.catalogId) as CatalogId;
+        const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
+        const goalName = FULL_CATALOG.recordsById[cid]?.displayName || cid;
+        const platCost = getPlatinumCost(cid);
+        if (platCost === null) continue;
+        addCurrencyNeed("platinum", platCost * qty, {
+            type: "goal",
+            id: g.id,
+            name: goalName,
+            label: "Purchase (Platinum)",
+            need: platCost * qty,
+        });
+    }
+
+    const craftCreditNeed = sharedPlan.currencyNeeds.find((need) => need.currencyId === "currency:credits");
+    if (craftCreditNeed && craftCreditNeed.totalDemand > 0) {
+        addCurrencyNeed("credits", craftCreditNeed.totalDemand, {
+            type: "goal",
+            id: "foundry:crafting",
+            name: "Foundry crafting",
+            label: "Recipe costs",
+            need: craftCreditNeed.totalDemand,
+        });
+    }
+
+    const sharedNeedById = new Map(sharedPlan.itemNeeds.map((need) => [need.itemId, need]));
     const itemLines: ItemRequirementLine[] = Object.values(itemAgg)
         .map((agg) => {
-            const have = getOwnedCountForCatalogId(agg.key, inventory);
+            const sharedNeed = sharedNeedById.get(String(agg.key));
+            const ownedCount = getOwnedCountForCatalogId(agg.key, inventory);
+            const sharedOwned = Math.min(sharedNeed?.ownedAllocated ?? 0, ownedCount);
+            const externalNeed = Math.max(0, agg.totalNeed - (sharedNeed?.totalDemand ?? 0));
+            const externalOwned = Math.min(externalNeed, Math.max(0, ownedCount - sharedOwned));
+            const have = sharedOwned + externalOwned;
             const remaining = Math.max(0, agg.totalNeed - have);
 
             const sources = [...agg.sources];
@@ -427,7 +347,11 @@ export function buildRequirementsSnapshot(args: {
                 have,
                 remaining,
                 sources,
-                uniqueSourceCount
+                uniqueSourceCount,
+                inventoryRecorded: sharedNeed?.inventoryRecorded ?? Object.prototype.hasOwnProperty.call(inventory?.counts ?? {}, String(agg.key)),
+                pending: sharedNeed?.pending ?? 0,
+                planned: sharedNeed?.planned ?? 0,
+                remainingToPlan: (sharedNeed?.remainingToPlan ?? 0) + Math.max(0, externalNeed - externalOwned),
             };
         })
         .filter((l) => l.remaining > 0);
@@ -476,7 +400,8 @@ export function buildRequirementsSnapshot(args: {
             totalRemainingItems,
             totalRemainingCredits,
             totalRemainingPlatinum
-        }
+        },
+        sharedPlan,
     };
 }
 
@@ -492,6 +417,7 @@ export type FarmingItemLine = {
     name: string;
     remaining: number;
     sources: FarmingItemSource[];
+    goalIds?: string[];
 };
 
 export type FarmingOverlapItem = {
@@ -533,6 +459,8 @@ export type FarmingSnapshot = {
     targeted: FarmingItemLine[];
     overlap: FarmingSourceGroup[];
     hidden: HiddenFarmingItem[];
+    craftableNow: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
+    pending: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
     stats: {
         actionableItemsWithKnownAcquisition: number;
         hiddenForOutOfScope: number;
@@ -973,26 +901,131 @@ export function buildFarmingSnapshot(args: {
 
     const targeted: FarmingItemLine[] = [];
     const hidden: HiddenFarmingItem[] = [];
+    const craftableNow: FarmingSnapshot["craftableNow"] = [];
+    const pending: FarmingSnapshot["pending"] = [];
 
-    for (const line of requirements.itemLines) {
-        const analysis = analyzeCatalogIdForFarming({
-            catalogId: line.key,
-            name: line.name,
-            remaining: line.remaining,
-            completedPrereqs,
-            visited: new Set<string>(),
-            depth: 0
-        });
+    if (requirements.sharedPlan) {
+        const linesById = new Map(requirements.itemLines.map((line) => [String(line.key), line]));
+        const sharedNeedById = new Map(requirements.sharedPlan.itemNeeds.map((need) => [need.itemId, need]));
+        const targetedById = new Map<string, FarmingItemLine>();
+        const addTargeted = (line: FarmingItemLine) => {
+            const existing = targetedById.get(String(line.key));
+            if (!existing) {
+                targetedById.set(String(line.key), { ...line, sources: line.sources.slice(), goalIds: line.goalIds?.slice() });
+                return;
+            }
+            existing.remaining += line.remaining;
+            const sourceIds = new Set(existing.sources.map((source) => source.sourceId));
+            for (const source of line.sources) {
+                if (!sourceIds.has(source.sourceId)) existing.sources.push(source);
+            }
+            if (line.goalIds?.length) existing.goalIds = [...new Set([...(existing.goalIds ?? []), ...line.goalIds])].sort();
+        };
 
-        if (analysis.kind === "ok") {
-            targeted.push({
-                key: line.key,
+        for (const need of requirements.sharedPlan.acquisitionNeeds) {
+            const line = linesById.get(need.itemId);
+            const sources = need.sources
+                .filter((source) => source.state === "available")
+                .map((source) => ({ sourceId: source.sourceId as SourceId, sourceLabel: source.label }));
+            if (sources.length === 0) continue;
+            addTargeted({
+                key: need.itemId as CatalogId,
+                name: line?.name ?? need.name,
+                remaining: need.quantity,
+                sources,
+                goalIds: need.goalIds,
+            });
+        }
+
+        const hiddenByItemId = new Map<string, HiddenFarmingItem>();
+        const addHidden = (item: HiddenFarmingItem) => {
+            const key = String(item.key);
+            const existing = hiddenByItemId.get(key);
+            if (!existing) {
+                hiddenByItemId.set(key, {
+                    ...item,
+                    missingPrereqs: item.missingPrereqs?.slice(),
+                    blockedBySources: item.blockedBySources?.slice(),
+                });
+                return;
+            }
+            existing.remaining += item.remaining;
+            if (item.reason === "missing-prereqs") existing.reason = item.reason;
+            existing.missingPrereqs = [...new Set([...(existing.missingPrereqs ?? []), ...(item.missingPrereqs ?? [])])].sort() as PrereqId[];
+            existing.blockedBySources = [...new Set([...(existing.blockedBySources ?? []), ...(item.blockedBySources ?? [])])];
+        };
+        const walkPlanNode = (node: SharedRequirementPlan["goals"][number]["root"]): void => {
+            if (node.remainingToPlan > 0 && node.action === "blocked") {
+                const reason: HiddenFarmingItem["reason"] = node.status === "progression-locked"
+                    ? "missing-prereqs"
+                    : node.status === "unavailable"
+                        ? "no-accessible-sources"
+                        : "unknown-acquisition";
+                const hiddenItem: HiddenFarmingItem = {
+                    key: node.itemId as CatalogId,
+                    name: node.name,
+                    remaining: node.remainingToPlan,
+                    reason,
+                    ...(reason === "missing-prereqs" ? { missingPrereqs: node.missingPrereqs as PrereqId[] } : {}),
+                    blockedBySources: node.sources.map((source) => source.sourceId as SourceId),
+                };
+                addHidden(hiddenItem);
+            }
+            for (const child of node.children) walkPlanNode(child);
+        };
+
+        for (const goal of requirements.sharedPlan.goals) {
+            if (goal.status === "craftable-now" && goal.root.planned > 0) craftableNow.push({ key: goal.itemId as CatalogId, name: goal.root.name, quantity: goal.root.planned, goalId: goal.goalId });
+            if (goal.pending > 0) pending.push({ key: goal.itemId as CatalogId, name: goal.root.name, quantity: goal.pending, goalId: goal.goalId });
+            walkPlanNode(goal.root);
+        }
+
+        // Syndicate rank-up demands live beside goal requirements. The shared plan
+        // allocates inventory for goal recipes, so add only the still-uncovered
+        // vendor demand here and never subtract the same owned stock twice.
+        for (const line of requirements.itemLines) {
+            const sharedNeed = sharedNeedById.get(String(line.key));
+            const sharedRemaining = sharedNeed?.remainingToPlan ?? 0;
+            const externalRemaining = Math.max(0, (line.remainingToPlan ?? line.remaining) - sharedRemaining);
+            if (externalRemaining <= 0) continue;
+            const analysis = analyzeCatalogIdForFarming({
+                catalogId: line.key,
+                name: line.name,
+                remaining: externalRemaining,
+                completedPrereqs,
+                visited: new Set<string>(),
+                depth: 0,
+            });
+            if (analysis.kind === "ok") {
+                addTargeted({ key: line.key, name: line.name, remaining: externalRemaining, sources: analysis.sources });
+            } else {
+                addHidden({ ...analysis.hidden, remaining: externalRemaining });
+            }
+        }
+
+        targeted.push(...targetedById.values());
+        hidden.push(...hiddenByItemId.values());
+    } else {
+        for (const line of requirements.itemLines) {
+            const analysis = analyzeCatalogIdForFarming({
+                catalogId: line.key,
                 name: line.name,
                 remaining: line.remaining,
-                sources: analysis.sources
+                completedPrereqs,
+                visited: new Set<string>(),
+                depth: 0
             });
-        } else {
-            hidden.push(analysis.hidden);
+
+            if (analysis.kind === "ok") {
+                targeted.push({
+                    key: line.key,
+                    name: line.name,
+                    remaining: line.remaining,
+                    sources: analysis.sources
+                });
+            } else {
+                hidden.push(analysis.hidden);
+            }
         }
     }
 
@@ -1063,6 +1096,8 @@ export function buildFarmingSnapshot(args: {
         targeted,
         overlap,
         hidden,
+        craftableNow,
+        pending,
         stats: {
             actionableItemsWithKnownAcquisition: targeted.length,
             hiddenForOutOfScope,

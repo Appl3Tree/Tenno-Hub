@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import { buildCatalogSharedRequirementPlan, getWfcdRequirementRecipes } from "../sharedRequirementCatalog";
+
+const RHINO_PRIME = "items:/Lotus/Powersuits/Rhino/RhinoPrime";
+const RHINO_PRIME_BLUEPRINT = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeBlueprint";
+const RHINO_PRIME_HELMET = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetComponent";
+const RHINO_PRIME_HELMET_BLUEPRINT = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetBlueprint";
+const RHINO_PRIME_CHASSIS_BLUEPRINT = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeChassisBlueprint";
+const RHINO_PRIME_SYSTEMS_BLUEPRINT = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeSystemsBlueprint";
+const AKLEX = "items:/Lotus/Weapons/Tenno/Akimbo/AkLexPistols";
+const LEX = "items:/Lotus/Weapons/Tenno/Pistol/HeavyPistol";
+
+type ChildNode = { itemId: string; children: ChildNode[] };
+
+function walk(children: ChildNode[], output: string[] = []): string[] {
+    for (const child of children) {
+        output.push(child.itemId);
+        walk(child.children, output);
+    }
+    return output;
+}
+
+describe("canonical shared requirement adapter", () => {
+    it("preserves Rhino Prime output, main blueprint, and all three exact nested part blueprints", () => {
+        const recipes = getWfcdRequirementRecipes()[RHINO_PRIME] ?? [];
+        expect(recipes).toHaveLength(1);
+        expect(recipes[0]?.blueprints).toEqual([
+            expect.objectContaining({ itemId: RHINO_PRIME_BLUEPRINT, count: 1, consumption: "consumed" }),
+        ]);
+        expect(recipes[0]?.ingredients.map((ingredient) => ingredient.itemId)).toContain(RHINO_PRIME_HELMET);
+
+        const plan = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "rhino-prime", type: "item", catalogId: RHINO_PRIME, qty: 1, isActive: true }],
+            inventory: { counts: {}, credits: 0 },
+            completedPrereqs: {},
+        });
+        const dependencyIds = walk(plan.goals[0]!.root.children);
+        expect(dependencyIds).toContain(RHINO_PRIME_BLUEPRINT);
+        expect(dependencyIds).toContain(RHINO_PRIME_HELMET_BLUEPRINT);
+        expect(dependencyIds).toContain(RHINO_PRIME_CHASSIS_BLUEPRINT);
+        expect(dependencyIds).toContain(RHINO_PRIME_SYSTEMS_BLUEPRINT);
+        expect(plan.itemNeeds.map((need) => need.itemId)).toEqual(expect.arrayContaining([
+            RHINO_PRIME_BLUEPRINT,
+            RHINO_PRIME_HELMET_BLUEPRINT,
+            RHINO_PRIME_CHASSIS_BLUEPRINT,
+            RHINO_PRIME_SYSTEMS_BLUEPRINT,
+        ]));
+    });
+
+    it("matches exact catalog IDs without using display names to fulfill a blueprint goal", () => {
+        const plan = buildCatalogSharedRequirementPlan({
+            goals: [
+                { id: "crafted", type: "item", catalogId: RHINO_PRIME, qty: 1, isActive: true },
+                { id: "helmet-blueprint", type: "item", catalogId: RHINO_PRIME_HELMET_BLUEPRINT, qty: 1, isActive: true },
+            ],
+            inventory: { counts: { [RHINO_PRIME_HELMET_BLUEPRINT]: 1 }, credits: 0 },
+            completedPrereqs: {},
+        });
+
+        const blueprintNeed = plan.itemNeeds.find((need) => need.itemId === RHINO_PRIME_HELMET_BLUEPRINT);
+        expect(blueprintNeed).toMatchObject({ totalDemand: 2, ownedAllocated: 1, remaining: 1 });
+        expect(blueprintNeed?.contributions).toEqual(expect.arrayContaining([
+            { goalId: "crafted", quantity: 1 },
+            { goalId: "helmet-blueprint", quantity: 1 },
+        ]));
+    });
+
+    it("normalizes Aklex's two Lex inputs as one exact aggregated weapon dependency", () => {
+        const recipe = (getWfcdRequirementRecipes()[AKLEX] ?? []).find((candidate) => candidate.ingredients.some((ingredient) => ingredient.itemId === LEX));
+        expect(recipe?.ingredients.filter((ingredient) => ingredient.itemId === LEX)).toEqual([{ itemId: LEX, count: 2 }]);
+
+        const plan = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "aklex", type: "item", catalogId: AKLEX, qty: 1, isActive: true }],
+            inventory: { counts: {}, credits: 0 },
+            completedPrereqs: {},
+            planPreferenceByItem: { [AKLEX]: "craft" },
+        });
+        expect(plan.itemNeeds).toContainEqual(expect.objectContaining({
+            itemId: LEX,
+            totalDemand: 2,
+            remaining: 2,
+            goalIds: ["aklex"],
+        }));
+    });
+});

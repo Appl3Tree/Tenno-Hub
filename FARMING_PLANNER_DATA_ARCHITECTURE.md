@@ -1,7 +1,7 @@
 # Farming Planner data architecture
 
 Updated: 2026-12-14
-Status: Milestone 1 model and local refresh complete; Milestone 2 route normalization active.
+Status: Milestones 1–3 complete with documented source/coverage gaps; Milestone 4 planner UX active.
 
 The feature branch is based on `origin/main` at `eaaafe20`. The M0 baseline build is green at `fd9ed145`; the inherited full-suite run is inconclusive. See `FARMING_PLANNER_VALIDATION.md`.
 
@@ -21,14 +21,38 @@ The feature branch is based on `origin/main` at `eaaafe20`. The M0 baseline buil
 - The local item model unions the 23 collectible category arrays with `custom/basic.json`; `Node` and `Quests` arrays are parsed as source/progression entities and excluded from collectible items.
 - Nested recipes remain separate from their parent requirements. The parent consumes the nested output once; that output's own recipe carries its aggregated ingredients. The normalized model stores batch yield, credits, time and `consumeOnBuild` state.
 - A direct-drop weapon part remains a collectible item; a recipe is created only when source data proves it.
-- Deduplicate by reward ID plus source identity and all material context. Reconcile fields by source priority: official tables, AlecaFrame where applicable, Wiki supplement, then documented maintainer override. Do not sum duplicate probabilities.
+- Deduplicate by reward ID plus source identity and all material context. Reconcile comparable fields by the implemented hierarchy: maintainer override (explicit exception), official table, AlecaFrame where applicable, Wiki supplement, then the WFCD/Public Export Plus/Overframe identity supplements. WFCD mirrored drop rows are not promoted to official evidence without row-level verification. Same-priority disagreement remains unknown. Do not sum duplicate probabilities.
 - Unknown source, cost or chance remains unknown. A 100% vendor row does not imply free purchase.
+- Route evidence describes the dataset actually read. WFCD `warframe-drop-data` rows stay attributed to WFCD until checked against current Digital Extremes tables; the DE URL in the route manifest is a reference, not row-level verification.
+
+## Milestone 2 route representation
+
+- Public route rows use exact `rewardItemId` values and preserve the distinct `sourceId`, table/context, quantity, chance semantics, costs, inputs, prerequisites, availability and evidence. Exact alias matching normalizes Unicode and whitespace only. The current route alias index uses exact catalog identities from WFCD `All.json`, plus scoped Public Export Plus/Overframe identity supplements; newly covered resource identities include Ticor Plate and Ayatan Amber Star. Explicit Overframe market prices add 581 cost-based routes. Exact maintainer source-ID mappings add 429 supplemental routes; broad crafting, internal, variant-family, or duplicate source-label fallbacks are excluded. Missing or multi-ID labels stay unresolved.
+- The generator validates the full schema, then writes `public/data/acquisition-routes.v2.auto.json.gz`; runtime fetches it on demand. Compact generated indexes provide exact intact-relic reward IDs and merge route source IDs into existing synchronous catalog source lookups.
+- Reconciliation groups only equal reward ID, normalized source alias, source ID, source kind, full table context, quantity and input requirements. Exact enemy record IDs and row-level rotation values are retained when upstream tables use repeated display names or flat arrays. Parenthesized vendor annotations are stripped for resolution only when the unannotated item label is unique; the original label and seller remain in route evidence/context. It does not merge across different rotations or known table identities. Exact duplicate rows retain record evidence. Field-level evidence applies source priority to conflicting comparable values; conflicting values at the same highest priority become unknown. Values are never summed. Known standing/cost fields have direct evidence.
+- Source manifests include an observed date and SHA-256 for each checked-in source snapshot; the DE reference records the date it was checked, not an ingested data snapshot. The current pinned dates are recorded in `FARMING_PLANNER_DATA_AUDIT.md`.
+- The current 42,746-route snapshot contains 41,736 routes from WFCD/Wiki reward rows, 581 explicit Overframe market-price routes, and 429 exact maintainer-mapped routes. It contains 4,533 exact reward catalog IDs overall, 2,697 of them in the 5,998-item displayable inventory set; 1,836 additional IDs are valid non-displayable blueprint/intermediate targets. Of 3,301 displayable IDs without routes, 7 have explicit unavailable evidence, 3,294 remain unclassified gaps, and none are internal-only; all 4 internal-only identities currently have routes. These cases remain visible in the generated audit rather than receiving synthetic acquisition methods. Four selected contexts match the current DE table and are covered by source fixtures, but this is not proof that every mirrored row matches. Live availability is unknown on 42,723 routes and retired on 23; prerequisites are unknown on 42,360 and partially known on 386. Unknown means the source does not establish the state, not that the route is unlocked or unavailable. Trading routes remain unsupported because the checked-in source corpus has no exact trade listing/price data.
+- Local AlecaFrame category `drops` use `type` as the reward label and treat `uniqueName` as a source relic only after exact category-path resolution. `Relics.json` reward IDs use `rewards[].item.uniqueName`; location and refinement records remain separate. Category chances stay unknown. Exact-source semantic dedup merges category and relic reward representations without adding probabilities. All outputs remain under ignored `.local-data/alecaframe/`.
+
+## Milestone 3 shared requirement allocation
+
+- Public craft actions are normalized from WFCD `All.json` into `wfcd-crafting-products.v1.auto.json`. The adapter joins each output to its exact blueprint catalog ID through explicit requirement-graph evidence; it does not synthesize IDs by name or suffix. Wiki supplements provide validated nested recipes when `All.json` lacks the output record, with exact blueprint identity, materials, credits and time when documented.
+- `sharedRequirementEngine.ts` is pure and receives exact item definitions, route options with access state, recipe alternatives, sparse exact stock, optional pending crafts, credits, explicit craft/acquire preferences and goal priorities. `buildCatalogSharedRequirementPlan()` adapts the app catalog and normalized route-source index. `Requirements`/`Farming`, `Goals`, `Inventory`, item detail/Crafting Trees and Relic goal selection now call this shared model or consume its exact allocation output.
+- Deterministic allocation processes active goals by descending explicit priority, then original goal order. A directly accessible route is the default choice when an output also has an optional recipe. Exact craft preference is available for detail trees and explicit planning. Candidate recipes are ranked by blocked-status severity, outstanding source quantity, missing credits and stable recipe ID. Every chosen node retains goal identity, exact item ID, quantity, ownership allocation, pending/planned quantity, recipe, route state and uncertainty.
+- Owned output stops its recipe branch. Owned output blueprints satisfy only their blueprint requirement; ingredients remain separate. Reusable blueprints are shared across craft actions, consumed blueprints are allocated per run, and unknown consumption conservatively reserves one per run while marking the plan uncertain. Known batch surplus can satisfy later goals. Mastery and completion are not stock.
+- Missing inventory keys are marked `inventoryRecorded: false`; the engine can produce a working estimate but consumers must present that estimate as provisional rather than verified zero. Credits have the same explicit unknown state in the pure engine. The current tracker inventory exposes item counts and credits but has no trustworthy pending-Foundry field, so `pendingCrafts` is an engine input only and runtime UI does not claim live job awareness.
+- Syndicate rank-up materials are still supplied by the vendor requirement catalog rather than recipe goals. `Requirements` allocates shared goal stock first, then applies remaining stock to vendor demand; Farming restores only the uncovered vendor demand beside the shared plan. This keeps rank-up farming visible without duplicating owned stock.
+- Inventory weapon reverse-use tags are generated from exact normalized recipe inputs. Duplicate requirements aggregate within one recipe; alternative recipes remain alternatives and display a min/max quantity range (including zero when an alternative does not use that weapon). Active-goal allocations are shown separately from potential uses. Aklex's Lex requirement is exact and totals two.
+- Relic Planner filters the same shared plan to exact reward IDs from intact relic tables. It receives the same effective derived prerequisite state as Requirements and Inventory; vaulted acquisition state remains separate from opening an owned relic.
+- The M3 correctness check exhaustively enumerates the tiny two-recipe stock-allocation case; larger workloads remain bounded deterministic planner results, not a claim of globally optimal recipe strategy. Current production build emits a 2,079.48 kB (144.65 kB gzip) `sharedRequirementCatalog` chunk. No user-facing response-time or mobile performance claim has been measured.
 
 ## Licensing and update boundary
 
 AlecaFrame archive and personal save remain local-only pending permission. The optional `refresh:alecaframe` command accepts a file override, discovers the documented installation path, validates required archive paths and JSON schemas, stages fixed members, hashes the source, writes atomically, is idempotent, preserves last-known-good output and supports validated rollback. Its generated file is ignored under `.local-data/alecaframe/` and is never imported by the public runtime. The public deployment must use permitted source data only. No private endpoint or undocumented retrieval will be used.
 
 The official [AlecaFrame FAQ](https://docs.alecaframe.com/faq.html) says the application is not open-source, and its [About page](https://docs.alecaframe.com/about) reserves rights. The [documentation site](https://docs.alecaframe.com/) is MIT-licensed, which does not establish redistribution rights for the app archive or derived data. Keep those data local until rights are established.
+
+For the public acquisition-route adapter only, the user explicitly confirmed permission to publish derived routes using Overframe, Public Export Plus, and Wiki supplements after the initial auto-review block. Generated manifests retain each route source and dataset provenance. This confirmation does not cover AlecaFrame and is not a blanket license reclassification for unrelated catalogs.
 
 ## Migration contract
 
@@ -38,8 +62,9 @@ Store persistence remains schema v2 / persistence version 9 because this milesto
 
 - Global suffix insertion/removal or Component-to-Blueprint renaming.
 - Display-name-only identity joins or enclosing-item attribution of heterogeneous drop rows.
-- Recursive expansion that makes every nested recipe a mandatory farming strategy.
+- Recursive expansion that makes every nested recipe a mandatory default farming strategy.
 - Summing duplicate chances from different representations.
+- Labeling WFCD-mirrored rows as direct Digital Extremes evidence before source-context comparison.
 - Treating missing source rows or inventory sections as verified zero.
 - Publishing the local AlecaFrame-derived item/recipe/acquisition catalog before rights are resolved.
 
@@ -51,3 +76,13 @@ Store persistence remains schema v2 / persistence version 9 because this milesto
 - 2026-12-14 — Treat component-role blueprint evidence as a kind refinement of a collectible component, while retaining its source category tag.
 - 2026-12-14 — Do not bump persisted state for M1 because canonical catalog IDs remain unchanged; cover distinct output/blueprint counts through migration and backup tests.
 - 2026-12-14 — Delay acquisition-route exact-ID joins to M2; the route reward ID and its mission, vendor, enemy or relic source remain separate entities.
+- 2026-12-14 — The user confirmed permission to publish derived acquisition routes from Overframe, Public Export Plus, and Wiki supplements; retain per-source provenance and keep AlecaFrame archive-derived routes local-only.
+- 2026-12-14 — Publish the 34k-row structured route index as a gzip public asset loaded on demand, with small static exact-relic and source-ID indexes, after a static 87 MB JSON import exceeded the TypeScript heap.
+- 2026-12-14 — Attribute current drop-table evidence to the WFCD snapshot actually consumed. Keep the DE URL as a reference until direct stratified comparison establishes which rows can receive official provenance.
+- 2026-12-14 — Official/WFCD samples match for Apollodorus, Caloris, Tolstoj and all Axi A2 refinement reward rows; retain WFCD provenance because the official page is not comprehensive and the sample is bounded.
+- 2026-12-14 — Include exact enemy source-record context and row-level rotation fields after the audit showed that repeated labels and flat reward arrays otherwise collide and erase route distinctions.
+- 2026-12-14 — Apply source priority to field-level route conflicts; same-priority conflicts remain unknown. The current corpus has no cross-source field conflict resolved by priority, so the branch does not claim that source-priority reconciliation changed a current route value.
+- 2026-12-14 — Build shared allocation from public normalized `All.json` recipes plus exact output-blueprint edges and permitted Wiki gaps; keep the AlecaFrame recipe archive local-only.
+- 2026-12-14 — Prefer direct acquisition over optional crafting by default. Expose forced craft only for the explicit item-detail tree until M4 adds planning controls.
+- 2026-12-14 — Mark sparse stock as unrecorded and keep pending Foundry quantities as a distinct engine input. The current profile model does not expose reliable pending job state.
+- 2026-12-14 — Preserve weapon-use alternative recipes as a quantity range and distinguish potential use from active shared-plan demand; do not sum mutually exclusive recipe choices.

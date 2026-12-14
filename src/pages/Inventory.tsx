@@ -57,6 +57,7 @@ import { useCollectionVirtualWindow } from "../components/collection/useCollecti
 import { getAllWikiBlueprintReferencedCatalogIds, getWikiBlueprintRequirements } from "../catalog/items/wikiBlueprintRequirements";
 import { getEntityImageUrl } from "../utils/entityImage";
 import { getSyndicateVendorOffer, getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../catalog/sources/syndicateVendorPricing";
+import { buildCatalogSharedRequirementPlan, getWfcdRequirementRecipes } from "../domain/logic/sharedRequirementCatalog";
 import { getManualReleaseDateFallback, withManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
 import {
   GroupedSourceList,
@@ -2339,17 +2340,11 @@ function isIncarnonCatalogRecord(rec: any): boolean {
 }
 
 function getSiblingBlueprintCatalogId(catalogId: CatalogId): CatalogId | null {
-  const candidate = `${String(catalogId)}Blueprint` as CatalogId;
-  if (FULL_CATALOG.recordsById[candidate]) return candidate;
-
-  const rec: any = FULL_CATALOG.recordsById[catalogId];
-  const displayName = String(rec?.displayName ?? "").trim();
-  if (!displayName) return null;
-
-  const blueprintName = normalize(`${displayName} Blueprint`);
-  const hits = (FULL_CATALOG.nameIndex?.[blueprintName] ?? []) as CatalogId[];
-  const itemHit = hits.find((id) => String(id).startsWith("items:"));
-  return itemHit ?? hits[0] ?? null;
+  const candidates = new Set((getWfcdRequirementRecipes()[String(catalogId)] ?? [])
+    .flatMap((recipe) => recipe.blueprints.map((blueprint) => blueprint.itemId)));
+  if (candidates.size !== 1) return null;
+  const exactBlueprintId = [...candidates][0] as CatalogId;
+  return FULL_CATALOG.recordsById[exactBlueprintId] ? exactBlueprintId : null;
 }
 
 type Row = {
@@ -2371,6 +2366,18 @@ type Row = {
 type SellSafetyInfo = {
   protectionKeys: SafeToSellProtectionKey[];
   weaponRecipeUses: WeaponIngredientUse[];
+  activeGoalNeeds: ActiveGoalRequirement[];
+};
+
+type ActiveGoalRequirement = {
+  goalId: string;
+  goalName: string;
+    kind: "goal target" | "recipe input";
+  quantity: number;
+  owned: number;
+  pending: number;
+  planned: number;
+  remaining: number;
 };
 
 function isSafeToSellSlotBearingRow(row: Row): boolean {
@@ -2389,6 +2396,7 @@ function isSafeToSellSlotBearingRow(row: Row): boolean {
 // which would cause useSyncExternalStore to detect a new snapshot reference and loop.
 const EMPTY_BOOL_RECORD: Record<string, boolean> = {};
 const EMPTY_NUM_RECORD: Record<string, number> = {};
+const EMPTY_ARCANE_RANKS: Record<string, Record<string, number>> = {};
 const EMPTY_ARRAY: never[] = [];
 
 // 5.2 Filter mode types
@@ -2446,6 +2454,8 @@ export default function Inventory() {
   );
 
   const goals = useTrackerStore((s) => s.state.goals ?? EMPTY_ARRAY);
+  const inventoryCredits = useTrackerStore((s) => s.state.inventory.credits ?? 0);
+  const arcaneRanks = useTrackerStore((s) => s.state.inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS);
   const addGoalItem = useTrackerStore((s) => s.addGoalItem);
   const removeGoal = useTrackerStore((s) => s.removeGoal);
   const setGoalQty = useTrackerStore((s) => s.setGoalQty);
@@ -2460,6 +2470,59 @@ export default function Inventory() {
     }
     return map;
   }, [goals]);
+
+  const sharedGoalPlan = useMemo(() => buildCatalogSharedRequirementPlan({
+    goals: (goals ?? [])
+      .filter((goal) => goal && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"))
+      .map((goal) => ({
+        id: goal.id,
+        type: goal.type,
+        catalogId: String(goal.catalogId),
+        qty: goal.qty,
+        isActive: goal.isActive,
+      })),
+    inventory: { counts, credits: inventoryCredits, arcaneRanks },
+    completedPrereqs: effectiveCompletedPrereqs,
+  }), [goals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs]);
+
+  const activeGoalNeedsByCatalogId = useMemo(() => {
+    const byItemId = new Map<string, ActiveGoalRequirement[]>();
+    for (const goal of sharedGoalPlan.goals) {
+      const perGoal = new Map<string, ActiveGoalRequirement>();
+      const visit = (node: typeof goal.root) => {
+        if (node.requested > 0) {
+          const current = perGoal.get(node.itemId) ?? {
+            goalId: goal.goalId,
+            goalName: goal.root.name,
+            kind: goal.itemId === node.itemId ? "goal target" : "recipe input",
+            quantity: 0,
+            owned: 0,
+            pending: 0,
+            planned: 0,
+            remaining: 0,
+          };
+          current.quantity += node.requested;
+          if (goal.itemId === node.itemId) current.kind = "goal target";
+          current.owned += node.owned;
+          current.pending += node.pending;
+          current.planned += node.planned;
+          current.remaining += node.remainingToPlan;
+          perGoal.set(node.itemId, current);
+        }
+        node.children.forEach(visit);
+      };
+      visit(goal.root);
+
+      for (const [itemId, requirement] of perGoal) {
+        const existing = byItemId.get(itemId) ?? [];
+        existing.push(requirement);
+        byItemId.set(itemId, existing);
+      }
+    }
+
+    for (const needs of byItemId.values()) needs.sort((a, b) => a.goalName.localeCompare(b.goalName) || a.goalId.localeCompare(b.goalId));
+    return byItemId;
+  }, [sharedGoalPlan]);
 
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("az");
@@ -2895,16 +2958,16 @@ export default function Inventory() {
   }, [counts, inventoryCatalogIds, mastered, overLevelMastered, query, sortKey, worldState]);
 
   const weaponIngredientIndex = useMemo(() => {
+    const recipesByOutput = getWfcdRequirementRecipes();
     return buildWeaponIngredientIndex({
-      outputCatalogIds: inventoryCatalogIds.map((id) => String(id)),
-      getRequirements: (outputCatalogId) => {
-        const outputId = outputCatalogId as CatalogId;
-        const requirementCatalogId = getSiblingBlueprintCatalogId(outputId) ?? outputId;
-        return getWikiBlueprintRequirements(requirementCatalogId).map((requirement) => ({
-          catalogId: String(requirement.catalogId),
-          count: requirement.count,
-        }));
-      },
+      outputCatalogIds: Object.keys(recipesByOutput),
+      getRequirements: () => [],
+      getRequirementAlternatives: (outputCatalogId) => (recipesByOutput[outputCatalogId] ?? []).map((recipe) => [
+        ...recipe.ingredients.map((ingredient) => ({ catalogId: ingredient.itemId, count: ingredient.count })),
+        ...recipe.blueprints
+          .filter((blueprint) => blueprint.consumption !== "reusable")
+          .map((blueprint) => ({ catalogId: blueprint.itemId, count: blueprint.count })),
+      ]),
       isWeaponCatalogId: (catalogId) => {
         const rec: any = FULL_CATALOG.recordsById[catalogId as CatalogId];
         if (!rec) return false;
@@ -2913,7 +2976,7 @@ export default function Inventory() {
       },
       getDisplayName: (catalogId) => FULL_CATALOG.recordsById[catalogId as CatalogId]?.displayName ?? null,
     });
-  }, [inventoryCatalogIds]);
+  }, []);
 
   const sellSafetyById = useMemo(() => {
     const map = new Map<string, SellSafetyInfo>();
@@ -2977,11 +3040,12 @@ export default function Inventory() {
       map.set(String(row.id), {
         protectionKeys,
         weaponRecipeUses,
+        activeGoalNeeds: activeGoalNeedsByCatalogId.get(String(row.id)) ?? [],
       });
     }
 
     return map;
-  }, [rows, weaponIngredientIndex]);
+  }, [rows, weaponIngredientIndex, activeGoalNeedsByCatalogId]);
 
   const safeToSellCandidateRows = useMemo(() => {
     return rows.filter(isSafeToSellSlotBearingRow);
@@ -4327,6 +4391,7 @@ export default function Inventory() {
                   const goalTarget = goal ? safeInt(goal.qty ?? 1, 1) : 0;
                   const sellSafety = sellSafetyById.get(String(r.id));
                   const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
+                  const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
                   const activeSellProtections = (sellSafety?.protectionKeys ?? []).filter((key) => safeToSellProtections[key]);
                   const isSafeToSell = primaryTab === "safeToSell" ? activeSellProtections.length === 0 : false;
                   const isSelected = selectedDetailId === r.id;
@@ -4428,9 +4493,17 @@ export default function Inventory() {
                                   {weaponRecipeUses.length > 0 && (
                                     <span
                                       className="shrink-0 rounded border border-amber-700/50 bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
-                                      title={`Used to craft ${weaponRecipeUses.map((use) => use.outputName).join(", ")}`}
+                                      title={`Used in weapon recipes: ${weaponRecipeUses.map((use) => `${use.outputName} ${use.minCount === use.maxCount ? `×${use.maxCount}` : `×${use.minCount}–${use.maxCount}`}`).join(", ")}`}
                                     >
                                       WEAPON INGREDIENT
+                                    </span>
+                                  )}
+                                  {activeGoalNeeds.length > 0 && (
+                                    <span
+                                      className="shrink-0 rounded border border-cyan-700/50 bg-cyan-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-200"
+                                      title={`Active goals: ${activeGoalNeeds.map((need) => `${need.goalName} needs ${need.quantity}; ${need.owned} owned and allocated`).join("; ")}`}
+                                    >
+                                      GOAL NEED
                                     </span>
                                   )}
                                   {primaryTab === "safeToSell" && (
@@ -4622,6 +4695,7 @@ export default function Inventory() {
           const sellSafety = sellSafetyById.get(String(selectedDetailId));
           const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
           const matchedSellProtections = sellSafety?.protectionKeys ?? [];
+          const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
 
           const acq = getAcquisitionByCatalogId(selectedDetailId);
           const sources: string[] = Array.isArray(acq?.sources)
@@ -4871,9 +4945,14 @@ export default function Inventory() {
                     {weaponRecipeUses.length > 0 && (
                       <span
                         className="text-[10px] px-1.5 py-0.5 rounded border border-amber-700 bg-amber-950/30 text-amber-300"
-                        title={`Used to craft ${weaponRecipeUses.map((use) => use.outputName).join(", ")}`}
+                        title={`Used in weapon recipes: ${weaponRecipeUses.map((use) => `${use.outputName} ${use.minCount === use.maxCount ? `×${use.maxCount}` : `×${use.minCount}–${use.maxCount}`}`).join(", ")}`}
                       >
                         Weapon Ingredient
+                      </span>
+                    )}
+                    {activeGoalNeeds.length > 0 && (
+                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-cyan-700 bg-cyan-950/30 text-cyan-200">
+                        Active Goal Need
                       </span>
                     )}
                     <span
@@ -5180,9 +5259,9 @@ export default function Inventory() {
 
                 {/* ── RIGHT COLUMN ── */}
                 <div className="space-y-4">
-                  {(matchedSellProtections.length > 0 || weaponRecipeUses.length > 0) && (
+                  {(matchedSellProtections.length > 0 || weaponRecipeUses.length > 0 || activeGoalNeeds.length > 0) && (
                     <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
-                      <Label>Sell Safety</Label>
+                      <Label>Crafting, Goals & Sell Safety</Label>
                       <div className="space-y-2">
                         {matchedSellProtections.length > 0 && (
                           <div className="flex flex-wrap gap-2">
@@ -5199,7 +5278,27 @@ export default function Inventory() {
                         )}
                         {weaponRecipeUses.length > 0 && (
                           <div className="rounded-xl border border-amber-800/40 bg-amber-950/20 px-3 py-2 text-xs text-amber-100/90">
-                            This weapon is used to craft: {weaponRecipeUses.map((use) => `${use.outputName}${use.count > 1 ? ` x${use.count}` : ""}`).join(", ")}.
+                            Weapon recipes use this item: {weaponRecipeUses.map((use) => {
+                              const quantity = use.minCount === use.maxCount
+                                ? `×${use.maxCount}`
+                                : use.minCount === 0
+                                  ? `up to ×${use.maxCount}, depending on recipe`
+                                  : `×${use.minCount}–${use.maxCount}, depending on recipe`;
+                              return `${use.outputName} (${quantity} per build)`;
+                            }).join(", ")}.
+                          </div>
+                        )}
+                        {activeGoalNeeds.length > 0 && (
+                          <div className="rounded-xl border border-cyan-800/40 bg-cyan-950/20 px-3 py-2 text-xs text-cyan-100/90">
+                            Active goal allocation: {activeGoalNeeds.map((need) => {
+                              const stock = [
+                                need.owned > 0 ? `${need.owned} owned/reserved` : null,
+                                need.pending > 0 ? `${need.pending} pending` : null,
+                                need.planned > 0 ? `${need.planned} planned` : null,
+                                need.remaining > 0 ? `${need.remaining} still missing` : null,
+                              ].filter((value): value is string => Boolean(value)).join(", ") || "no outstanding quantity";
+                              return `${need.goalName} (${need.kind}): ${need.quantity} needed; ${stock}`;
+                            }).join("; ")}.
                           </div>
                         )}
                       </div>

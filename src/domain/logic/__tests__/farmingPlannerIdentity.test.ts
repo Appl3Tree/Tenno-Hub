@@ -1,11 +1,11 @@
+import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
+import { vi } from "vitest";
 import { resolveItemRequirementGraph } from "../../../catalog/items/itemRequirements";
+import { getAcquisitionByCatalogId, getAcquisitionRoutesByCatalogId } from "../../../catalog/items/itemAcquisition";
 import { FULL_CATALOG } from "../../../domain/catalog/loadFullCatalog";
-import { buildRelicGoalItemNames } from "../relicGoalExpansion";
-import {
-    expandRelicGoalItemNames,
-    scoreRelicsForItems,
-} from "../../../domain/catalog/relicCatalog";
+import { buildRelicGoalItemIds } from "../relicGoalExpansion";
+import { getAllRelics, scoreRelicsForItems } from "../../../domain/catalog/relicCatalog";
 
 const FRAME_ID = "items:/Lotus/Powersuits/Rhino/RhinoPrime";
 const FRAME_BLUEPRINT_ID = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeBlueprint";
@@ -29,6 +29,61 @@ const PRIME_PARTS = [
 ] as const;
 
 describe("Rhino Prime exact component blueprint identities", () => {
+    it("loads the compressed public route snapshot only when exact routes are requested", async () => {
+        const compressedSnapshot = await readFile(new URL("../../../../public/data/acquisition-routes.v2.auto.json.gz", import.meta.url));
+        const fetchMock = vi.fn(async () => new Response(compressedSnapshot));
+        vi.stubGlobal("fetch", fetchMock);
+        try {
+            for (const part of PRIME_PARTS) {
+                const routes = await getAcquisitionRoutesByCatalogId(part.blueprintId as never);
+                expect(routes.length).toBeGreaterThan(0);
+                expect(routes.every((route) => route.rewardItemId === part.blueprintId)).toBe(true);
+                expect(routes.some((route) => route.sourceKind === "relic" && route.context.refinement === "intact")).toBe(true);
+                expect(new Set(routes.map((route) => route.rewardAlias.value))).toEqual(new Set([part.relicRewardName]));
+            }
+
+            const ticorPlateId = "items:/Lotus/Types/Items/RailjackMiscItems/ScrapRailjackItem";
+            const ticorRoutes = await getAcquisitionRoutesByCatalogId(ticorPlateId as never);
+            expect(ticorRoutes.length).toBeGreaterThan(0);
+            expect(ticorRoutes.every((route) => route.rewardItemId === ticorPlateId)).toBe(true);
+            expect(ticorRoutes.some((route) => route.rewardAlias.value === "Ticor Plate"
+                && route.rewardAlias.evidence.dataset === "external/warframe-items/raw/All.json")).toBe(true);
+
+            const amberStarId = "items:/Lotus/Types/Items/FusionTreasures/OroFusexOrnamentB";
+            const amberStarRoutes = await getAcquisitionRoutesByCatalogId(amberStarId as never);
+            expect(amberStarRoutes.length).toBeGreaterThan(0);
+            expect(amberStarRoutes.every((route) => route.rewardItemId === amberStarId)).toBe(true);
+            expect(amberStarRoutes.some((route) => route.rewardAlias.value === "Ayatan Amber Star"
+                && route.rewardAlias.evidence.dataset === "external/warframe-items/raw/All.json")).toBe(true);
+
+            const lavosId = "items:/Lotus/Powersuits/Alchemist/Alchemist";
+            const lavosMarketRoutes = await getAcquisitionRoutesByCatalogId(lavosId as never);
+            expect(lavosMarketRoutes).toEqual(expect.arrayContaining([
+                expect.objectContaining({
+                    rewardItemId: lavosId,
+                    sourceId: "data:market/platinum",
+                    sourceKind: "market",
+                    costsDisposition: "known",
+                    costs: [{ currencyId: "currency:platinum", amount: 325 }],
+                    chance: { kind: "unknown", reason: expect.any(String) },
+                }),
+            ]));
+            expect(fetchMock).toHaveBeenCalledTimes(1);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it("attaches exact normalized relic reward identities to nested blueprint catalog IDs", () => {
+        const allRewards = getAllRelics().flatMap((relic) => relic.rewards);
+        for (const part of PRIME_PARTS) {
+            const rewards = allRewards.filter((reward) => reward.catalogId === part.blueprintId);
+            expect(rewards.length).toBeGreaterThan(0);
+            expect(rewards.every((reward) => reward.itemName === part.relicRewardName)).toBe(true);
+            expect(getAcquisitionByCatalogId(part.blueprintId as never)?.sources.some((source) => source.startsWith("data:relic/"))).toBe(true);
+        }
+    });
+
     it("keeps each component output, blueprint recipe and relic reward target distinct", () => {
         const frameEdges = resolveItemRequirementGraph(FRAME_ID as never).edges;
         expect(frameEdges.some((edge) => edge.catalogId === FRAME_BLUEPRINT_ID)).toBe(true);
@@ -49,7 +104,7 @@ describe("Rhino Prime exact component blueprint identities", () => {
             expect(blueprintEdges.every((edge) => edge.catalogId !== part.blueprintId)).toBe(true);
         }
 
-        const itemNames = buildRelicGoalItemNames({
+        const itemIds = buildRelicGoalItemIds({
             goals: [{
                 id: "fixture-rhino-prime",
                 type: "item",
@@ -59,16 +114,17 @@ describe("Rhino Prime exact component blueprint identities", () => {
             }],
             inventory: { counts: {} },
         });
-        expect(itemNames.has("Rhino Prime Blueprint")).toBe(true);
+        expect(itemIds.has(FRAME_BLUEPRINT_ID)).toBe(true);
         for (const part of PRIME_PARTS) {
-            expect(itemNames.has(part.relicRewardName)).toBe(true);
+            expect(itemIds.has(part.blueprintId)).toBe(true);
         }
 
-        const scored = scoreRelicsForItems(expandRelicGoalItemNames(itemNames));
-        const matchedNames = new Set(scored.flatMap((row) => row.matchedItems.map((item) => item.itemName)));
+        const scored = scoreRelicsForItems(itemIds);
+        const matchedIds = new Set(scored.flatMap((row) => row.matchedItems.map((item) => item.catalogId)));
         for (const part of PRIME_PARTS) {
-            expect(matchedNames.has(part.relicRewardName)).toBe(true);
+            expect(matchedIds.has(part.blueprintId)).toBe(true);
         }
+        expect(scoreRelicsForItems(new Set(PRIME_PARTS.map((part) => part.relicRewardName)))).toEqual([]);
     });
 
     it("uses exact Lotus result links for WeaponParts blueprints instead of path prefixes", () => {

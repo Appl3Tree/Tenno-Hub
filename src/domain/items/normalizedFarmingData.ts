@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const FARMING_DATA_SCHEMA_VERSION = 1 as const;
+export const FARMING_DATA_SCHEMA_VERSION = 2 as const;
 
 export const LotusPathSchema = z.string().min(8).refine(
     (path) => path.startsWith("/Lotus/") && !path.includes("\\") && !/(^|\/)\.{1,2}(\/|$)/.test(path),
@@ -26,7 +26,9 @@ export const SourceEvidenceSchema = z.object({
     source: FarmingSourceSchema,
     dataset: z.string().min(1),
     recordPath: LotusPathSchema.optional(),
+    recordKey: z.string().min(1).optional(),
     field: z.string().min(1).optional(),
+    sourceUrl: z.string().url().optional(),
     confidence: z.enum(["verified", "inferred", "unknown"]),
 }).strict();
 
@@ -81,6 +83,35 @@ export const NormalizedRecipeSchema = z.object({
     evidence: z.array(SourceEvidenceSchema).min(1),
 }).strict();
 
+/**
+ * Compact public snapshot of the recipe facts preserved by WFCD All.json.
+ * Components intentionally remain unsplit here; the runtime adapter uses the
+ * exact item/blueprint identity graph to classify blueprint inputs.
+ */
+export const WfcdCraftingProductSchema = z.object({
+    id: z.string().min(1),
+    outputItemId: FarmingCatalogIdSchema,
+    outputQuantity: z.number().int().positive().nullable(),
+    components: z.array(RecipeIngredientSchema),
+    buildCredits: z.number().nonnegative().nullable(),
+    buildTimeSeconds: z.number().nonnegative().nullable(),
+    blueprintConsumed: z.boolean().nullable(),
+    sourceCategory: z.string().min(1),
+}).strict();
+
+export const WfcdCraftingProductsSchema = z.object({
+    schemaVersion: z.literal(1),
+    source: z.literal("wfcd"),
+    dataset: z.literal("external/warframe-items/raw/All.json"),
+    observedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    sha256: z.string().regex(/^[a-f0-9]{64}$/i),
+    sourceUrl: z.string().url(),
+    recipes: z.array(WfcdCraftingProductSchema),
+}).strict();
+
+export type WfcdCraftingProduct = z.infer<typeof WfcdCraftingProductSchema>;
+export type WfcdCraftingProducts = z.infer<typeof WfcdCraftingProductsSchema>;
+
 export const AcquisitionContextSchema = z.object({
     tableId: z.string().min(1).optional(),
     nodeId: z.string().min(1).optional(),
@@ -91,31 +122,64 @@ export const AcquisitionContextSchema = z.object({
     rotation: z.string().min(1).optional(),
     bountyStage: z.number().int().positive().optional(),
     bountyTier: z.string().min(1).optional(),
+    stageLabel: z.string().min(1).optional(),
+    gameMode: z.string().min(1).optional(),
+    isEvent: z.boolean().optional(),
+    locationLabel: z.string().min(1).optional(),
     variant: z.string().min(1).optional(),
     difficulty: z.string().min(1).optional(),
     availabilityWindow: z.string().min(1).optional(),
 }).strict();
 
 export const AcquisitionChanceSchema = z.discriminatedUnion("kind", [
-    z.object({ kind: z.literal("known"), value: z.number().min(0).max(1), semantics: z.enum(["independent-roll", "table-slot", "conditional", "guaranteed"]) }).strict(),
+    z.object({ kind: z.literal("known"), value: z.number().min(0).max(1), semantics: z.enum(["independent-roll", "table-slot", "guaranteed"]) }).strict(),
+    z.object({
+        kind: z.literal("conditional"),
+        value: z.number().min(0).max(1),
+        semantics: z.enum(["independent-roll", "table-slot"]),
+        condition: z.string().min(1),
+        trigger: z.discriminatedUnion("kind", [
+            z.object({ kind: z.literal("known"), value: z.number().min(0).max(1), semantics: z.enum(["independent-roll", "table-slot", "guaranteed"]) }).strict(),
+            z.object({ kind: z.literal("unknown"), reason: z.string().min(1) }).strict(),
+        ]),
+    }).strict(),
     z.object({ kind: z.literal("unknown"), reason: z.string().min(1) }).strict(),
 ]);
 
+export const FarmingCurrencyIdSchema = z.union([
+    z.literal("currency:credits"),
+    z.literal("currency:platinum"),
+    z.string().regex(/^currency:standing\/[a-z0-9-]+$/),
+]);
+
 export const CurrencyCostSchema = z.object({
-    currencyId: FarmingCatalogIdSchema,
+    currencyId: z.union([FarmingCatalogIdSchema, FarmingCurrencyIdSchema]).nullable(),
     amount: z.number().nonnegative().nullable(),
+}).strict();
+
+export const ResolvedRewardAliasSchema = z.object({
+    value: z.string().min(1),
+    scope: z.literal("exact-source"),
+    sourceDataset: z.string().min(1),
+    rationale: z.string().min(1),
+    evidence: SourceEvidenceSchema,
 }).strict();
 
 export const AcquisitionRouteSchema = z.object({
     id: z.string().min(1),
     rewardItemId: FarmingCatalogIdSchema,
+    rewardAlias: ResolvedRewardAliasSchema,
     sourceId: z.string().min(1),
     sourceKind: z.enum(["mission", "enemy", "relic", "vendor", "quest", "clan", "market", "invasion", "alert", "circuit", "nightwave", "event", "crafting", "other", "unknown"]),
     context: AcquisitionContextSchema,
     quantityMin: z.number().int().positive().nullable(),
     quantityMax: z.number().int().positive().nullable(),
     chance: AcquisitionChanceSchema,
+    inputDisposition: z.enum(["none", "known", "partially-known", "unknown"]),
+    inputs: z.array(z.object({ itemId: FarmingCatalogIdSchema, count: z.number().int().positive() }).strict()),
+    costsDisposition: z.enum(["none", "known", "partially-known", "unknown"]),
     costs: z.array(CurrencyCostSchema),
+    prerequisitesDisposition: z.enum(["none", "known", "partially-known", "unknown"]),
     prerequisites: z.array(CraftingPrerequisiteSchema),
     availability: z.enum(["available", "temporarily-unavailable", "retired", "unknown"]),
     evidence: z.array(SourceEvidenceSchema).min(1),
@@ -129,6 +193,8 @@ export const SourceManifestEntrySchema = z.object({
     source: FarmingSourceSchema,
     dataset: z.string().min(1),
     sha256: z.string().regex(/^[a-f0-9]{64}$/i).nullable(),
+    observedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    sourceUrl: z.string().url().optional(),
     licenseDisposition: z.enum(["permitted", "local-only", "needs-review"]),
 }).strict();
 
@@ -140,16 +206,24 @@ export const NormalizedFarmingDataSchema = z.object({
     acquisitionRoutes: z.array(AcquisitionRouteSchema),
 }).strict();
 
+export const NormalizedAcquisitionRoutesSchema = z.object({
+    schemaVersion: z.literal(FARMING_DATA_SCHEMA_VERSION),
+    sources: z.array(SourceManifestEntrySchema),
+    acquisitionRoutes: z.array(AcquisitionRouteSchema),
+}).strict();
+
 export type FarmingCatalogId = z.infer<typeof FarmingCatalogIdSchema>;
 export type SourceEvidence = z.infer<typeof SourceEvidenceSchema>;
 export type CanonicalFarmingItem = z.infer<typeof CanonicalFarmingItemSchema>;
 export type NormalizedRecipe = z.infer<typeof NormalizedRecipeSchema>;
 export type AcquisitionRoute = z.infer<typeof AcquisitionRouteSchema>;
+export type SourceManifestEntry = z.infer<typeof SourceManifestEntrySchema>;
+export type NormalizedAcquisitionRouteDataset = z.infer<typeof NormalizedAcquisitionRoutesSchema>;
 export type NormalizedFarmingData = z.infer<typeof NormalizedFarmingDataSchema>;
 
 export type FarmingDataIssue = {
     severity: "error" | "warning";
-    code: "duplicate-item-id" | "duplicate-item-path" | "duplicate-recipe-id" | "dangling-output" | "dangling-ingredient" | "dangling-blueprint" | "dangling-reward" | "dangling-currency" | "recipe-cycle";
+    code: "duplicate-item-id" | "duplicate-item-path" | "duplicate-recipe-id" | "duplicate-acquisition-route-id" | "dangling-output" | "dangling-ingredient" | "dangling-blueprint" | "dangling-reward" | "dangling-input" | "dangling-currency" | "recipe-cycle";
     entityId: string;
     relatedId?: string;
 };
@@ -206,10 +280,18 @@ export function auditNormalizedFarmingData(data: NormalizedFarmingData): Farming
         dependenciesByOutput.set(recipe.outputItemId, dependencies);
     }
 
+    const acquisitionRouteIds = new Set<string>();
     for (const route of data.acquisitionRoutes) {
+        if (acquisitionRouteIds.has(route.id)) issues.push({ severity: "error", code: "duplicate-acquisition-route-id", entityId: route.id });
+        acquisitionRouteIds.add(route.id);
         if (!itemIds.has(route.rewardItemId)) issues.push({ severity: "error", code: "dangling-reward", entityId: route.id, relatedId: route.rewardItemId });
+        for (const input of route.inputs) {
+            if (!itemIds.has(input.itemId)) issues.push({ severity: "error", code: "dangling-input", entityId: route.id, relatedId: input.itemId });
+        }
         for (const cost of route.costs) {
-            if (!itemIds.has(cost.currencyId)) issues.push({ severity: "error", code: "dangling-currency", entityId: route.id, relatedId: cost.currencyId });
+            if (cost.currencyId && !cost.currencyId.startsWith("currency:") && !itemIds.has(cost.currencyId)) {
+                issues.push({ severity: "error", code: "dangling-currency", entityId: route.id, relatedId: cost.currencyId });
+            }
         }
     }
 

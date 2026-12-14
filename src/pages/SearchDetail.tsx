@@ -13,7 +13,7 @@ import {
     type GroupedSourceEntry,
 } from "../components/sources/GroupedSourceList";
 import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
-import { resolveItemRequirementGraph, type ItemRequirementEdge } from "../catalog/items/itemRequirements";
+import { getItemRequirements } from "../catalog/items/itemRequirements";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../catalog/sources/syndicateVendorPricing";
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
@@ -22,6 +22,12 @@ import { useTrackerStore } from "../store/store";
 import { formatSourceDisplayLabel } from "../utils/sourceLabels";
 import { getHighestOwnedArcaneRankWithFallback } from "../domain/logic/arcaneInventory";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
+import { buildCatalogSharedRequirementPlan, getWfcdRequirementRecipes } from "../domain/logic/sharedRequirementCatalog";
+import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
+import type {
+  RequirementItemNeed,
+  RequirementPlanNode,
+} from "../domain/logic/sharedRequirementEngine";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { CURRENT_RIVEN_STAT_MULTIPLIER } from "../domain/rivens";
 import {
@@ -59,7 +65,13 @@ type CraftingNode = {
     name: string;
     count: number;
     owned: number;
-    acquisitionSources: Array<{ label: string; group: string }>;
+    inventoryQuantity: number;
+    pending: number;
+    planned: number;
+    remaining: number;
+    inventoryRecorded: boolean;
+    status: string;
+    acquisitionSources: Array<{ label: string; group: string; state: string; missingPrereqs?: string[] }>;
     children: CraftingNode[];
 };
 
@@ -67,6 +79,8 @@ type CraftedWithEntry = {
     catalogId: string;
     name: string;
     count: number;
+    maxCount: number;
+    usage: string[];
 };
 
 type StepperControlProps = {
@@ -84,6 +98,11 @@ const EMPTY_MOD_RANK_COUNTS: Record<string, Record<string, number>> = {};
 const EMPTY_MOD_UNKNOWN_RANK_COUNTS: Record<string, number> = {};
 const EMPTY_ARCANE_RANKS: Record<string, Record<string, number>> = {};
 const EMPTY_MASTERY: Record<string, boolean> = {};
+const EMPTY_PREREQS: Record<string, boolean> = {};
+const EMPTY_SYNDICATES: never[] = [];
+const EMPTY_NODE_COMPLETIONS: Record<string, boolean> = {};
+const EMPTY_INTRINSICS: Record<string, number> = {};
+const EMPTY_GOALS: never[] = [];
 
 const _statusImgs = import.meta.glob<string>("../assets/statuses/*.png", {
     eager: true,
@@ -419,78 +438,63 @@ function buildOverviewStats(args: {
     ].filter((item) => item.value !== "—" || item.label === "Tradable");
 }
 
-function isExplicitBlueprintItem(catalogId: string, name: string): boolean {
-    const cidStr = String(catalogId).toLowerCase();
-    const nm = String(name ?? "").toLowerCase();
-    return nm.endsWith(" blueprint") || cidStr.endsWith("blueprint");
-}
-
-function isDirectMarketPurchasableOutput(catalogId: string): boolean {
-    const rec = FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById];
-    const raw: any = rec?.raw as any;
-    const data = raw?.rawLotus?.data ?? raw?.data ?? null;
-    if (!data || typeof data !== "object") return false;
-
-    const regularPrice = Number((data as any).RegularPrice ?? 0);
-    const premiumPrice = Number((data as any).PremiumPrice ?? 0);
-    return (Number.isFinite(regularPrice) && regularPrice > 0) || (Number.isFinite(premiumPrice) && premiumPrice > 0);
-}
-
-function getDirectRequirementsForCraftingTree(catalogId: string): ItemRequirementEdge[] {
-    const rec = FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById];
-    const name = rec?.displayName ?? String(catalogId);
-    const resolution = resolveItemRequirementGraph(catalogId as never);
-
-    if (!isExplicitBlueprintItem(catalogId, name)) {
-        const blueprintEdge = resolution.edges.find((edge) =>
-            edge.provenance === "wfcd-output-blueprint" || edge.provenance === "derived-output-blueprint",
-        );
-        if (isDirectMarketPurchasableOutput(catalogId) && !blueprintEdge) return [];
-        if (blueprintEdge) return [blueprintEdge];
-    }
-
-    return Array.isArray(resolution.edges) ? resolution.edges : [];
-}
-
 function getDisplayName(catalogId: string): string {
     return FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById]?.displayName ?? catalogId;
 }
 
-function getAcquisitionSourcesForCatalogId(catalogId: string): Array<{ label: string; group: string }> {
-    const acquisition = getAcquisitionByCatalogId(catalogId as never);
-    if (!acquisition) return [];
-
-    const seen = new Set<string>();
-    return acquisition.sources
-        .slice(0, 16)
-        .map((sourceId) => formatSourceDisplayLabel(SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX]?.label ?? sourceId))
-        .filter((label) => {
-            if (!label || seen.has(label)) return false;
-            seen.add(label);
-            return true;
-        })
-        .slice(0, 4)
-        .map((label) => ({
-            label,
-            group: getSourceGroup(label),
-        }));
+function toCraftingNode(node: RequirementPlanNode, counts: Record<string, number>): CraftingNode {
+    return {
+        catalogId: node.itemId,
+        name: node.name,
+        count: node.requested,
+        owned: node.owned,
+        inventoryQuantity: Number(counts[node.itemId] ?? 0),
+        pending: node.pending,
+        planned: node.planned,
+        remaining: node.remainingToPlan,
+        inventoryRecorded: node.inventoryRecorded,
+        status: node.status,
+        acquisitionSources: node.sources.map((source) => ({
+            label: source.label,
+            group: getSourceGroup(source.label),
+            state: source.state,
+            ...(source.missingPrereqs ? { missingPrereqs: source.missingPrereqs } : {}),
+        })),
+        children: node.children.map((child) => toCraftingNode(child, counts)),
+    };
 }
 
-function buildCraftingTree(catalogId: string, counts: Record<string, number>, depth = 0, seen = new Set<string>()): CraftingNode[] {
-    if (depth > 4 || seen.has(catalogId)) return [];
+function buildCraftingTree(
+    catalogId: string,
+    counts: Record<string, number>,
+    credits: number,
+    completedPrereqs: Record<string, boolean>,
+): CraftingNode[] {
+    const recipePreferences = Object.fromEntries(Object.keys(getWfcdRequirementRecipes()).map((itemId) => [itemId, "craft" as const]));
+    const record = FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById];
+    const isBlueprint = catalogId.toLowerCase().endsWith("blueprint") || (record?.displayName ?? "").toLowerCase().endsWith(" blueprint");
+    const blueprintRequirements = isBlueprint ? getItemRequirements(catalogId as never) : [];
+    const goals = isBlueprint
+        ? blueprintRequirements.map((requirement, index) => ({
+            id: `detail-blueprint-requirement-${index}`,
+            type: "item",
+            catalogId: String(requirement.catalogId),
+            qty: requirement.count,
+            isActive: true,
+        }))
+        : [{ id: "detail-crafting-tree", type: "item", catalogId, qty: 1, isActive: true }];
+    if (!isBlueprint) recipePreferences[catalogId] = "craft";
 
-    const nextSeen = new Set(seen);
-    nextSeen.add(catalogId);
+    const plan = buildCatalogSharedRequirementPlan({
+        goals,
+        inventory: { counts, credits },
+        completedPrereqs,
+        planPreferenceByItem: recipePreferences,
+    });
 
-    const edges = getDirectRequirementsForCraftingTree(catalogId);
-    return edges.map((edge) => ({
-        catalogId: edge.catalogId,
-        name: getDisplayName(edge.catalogId),
-        count: edge.count,
-        owned: Number(counts[edge.catalogId] ?? 0),
-        acquisitionSources: getAcquisitionSourcesForCatalogId(edge.catalogId),
-        children: buildCraftingTree(edge.catalogId, counts, depth + 1, nextSeen),
-    }));
+    return isBlueprint
+        ? plan.goals.map((goal) => toCraftingNode(goal.root, counts))
+        : plan.goals[0]?.root.children.map((child) => toCraftingNode(child, counts)) ?? [];
 }
 
 const CRAFTED_WITH_CACHE = new Map<string, CraftedWithEntry[]>();
@@ -499,31 +503,61 @@ function computeCraftedWithEntries(catalogId: string): CraftedWithEntry[] {
     const cached = CRAFTED_WITH_CACHE.get(catalogId);
     if (cached) return cached;
 
-    const entries: CraftedWithEntry[] = [];
+    const displayableOutputs = new Set((FULL_CATALOG.displayableInventoryItemIds ?? []).map(String));
+    const usesByOutput = new Map<string, { counts: number[]; usages: Set<string> }>();
+    for (const recipes of Object.values(getWfcdRequirementRecipes())) {
+        for (const recipe of recipes) {
+            if (!displayableOutputs.has(recipe.outputItemId) || recipe.outputItemId === catalogId) continue;
+            const matchingIngredients = recipe.ingredients.filter((ingredient) => ingredient.itemId === catalogId);
+            const matchingBlueprints = recipe.blueprints.filter((blueprint) => blueprint.itemId === catalogId);
+            if (matchingIngredients.length === 0 && matchingBlueprints.length === 0) continue;
 
-    for (const candidateId of FULL_CATALOG.displayableInventoryItemIds ?? []) {
-        const rawCandidateId = String(candidateId);
-        const edges = getDirectRequirementsForCraftingTree(rawCandidateId);
-        if (edges.length === 0) continue;
-
-        for (const edge of edges) {
-            if (String(edge.catalogId) !== catalogId) continue;
-            entries.push({
-                catalogId: rawCandidateId,
-                name: getDisplayName(rawCandidateId),
-                count: edge.count,
-            });
+            const use = usesByOutput.get(recipe.outputItemId) ?? { counts: [], usages: new Set<string>() };
+            for (const ingredient of matchingIngredients) {
+                use.counts.push(ingredient.count);
+                use.usages.add("ingredient");
+            }
+            for (const blueprint of matchingBlueprints) {
+                use.counts.push(blueprint.count);
+                use.usages.add(blueprint.consumption === "consumed"
+                    ? "consumed blueprint"
+                    : blueprint.consumption === "reusable"
+                        ? "reusable blueprint"
+                        : "blueprint; consumption unknown");
+            }
+            usesByOutput.set(recipe.outputItemId, use);
         }
     }
+
+    const entries = [...usesByOutput.entries()].map(([outputId, use]) => ({
+        catalogId: outputId,
+        name: getDisplayName(outputId),
+        count: Math.min(...use.counts),
+        maxCount: Math.max(...use.counts),
+        usage: [...use.usages].sort(),
+    }));
 
     entries.sort((a, b) => {
         if (a.name !== b.name) return a.name.localeCompare(b.name);
         return a.catalogId.localeCompare(b.catalogId);
     });
 
-    const deduped = entries.filter((entry, index) => index === 0 || entry.catalogId !== entries[index - 1]?.catalogId);
-    CRAFTED_WITH_CACHE.set(catalogId, deduped);
-    return deduped;
+    CRAFTED_WITH_CACHE.set(catalogId, entries);
+    return entries;
+}
+
+function craftingStatusLabel(status: string): string {
+    switch (status) {
+        case "complete": return "Ready";
+        case "craftable-now": return "Craftable now";
+        case "pending": return "In Foundry";
+        case "missing-inputs": return "Missing inputs";
+        case "progression-locked": return "Progression locked";
+        case "unavailable": return "Unavailable";
+        case "cycle": return "Recipe cycle";
+        case "work-limit": return "Plan limit";
+        default: return "Source unknown";
+    }
 }
 
 function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDetail?: (catalogId: string) => void }) {
@@ -561,7 +595,11 @@ function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDeta
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-3">
                         <div className="text-xs text-[color:var(--wf-text-dim)]">
-                            Need {props.node.count} · Owned {props.node.owned}
+                            Need {props.node.count}
+                            {props.node.inventoryRecorded ? ` · Owned ${props.node.inventoryQuantity}` : " · Inventory not recorded"}
+                            {props.node.owned > 0 ? ` · Allocated ${props.node.owned}` : ""}
+                            {props.node.pending > 0 ? ` · Pending ${props.node.pending}` : ""}
+                            {props.node.planned > 0 ? ` · Planned ${props.node.planned}` : ""}
                         </div>
                         <div
                             className="flex items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)]"
@@ -570,19 +608,19 @@ function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDeta
                             <button
                                 type="button"
                                 className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-white/5 hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35"
-                                onClick={() => setCount(props.node.catalogId, Math.max(0, props.node.owned - 1))}
-                                disabled={props.node.owned <= 0}
+                                onClick={() => setCount(props.node.catalogId, Math.max(0, props.node.inventoryQuantity - 1))}
+                                disabled={props.node.inventoryQuantity <= 0}
                                 aria-label={`Decrease owned ${props.node.name}`}
                             >
                                 -
                             </button>
                             <div className="min-w-[3rem] px-3 text-center text-sm font-semibold text-[color:var(--wf-text-strong)]">
-                                {props.node.owned}
+                                {props.node.inventoryQuantity}
                             </div>
                             <button
                                 type="button"
                                 className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-white/5 hover:text-[color:var(--wf-text-strong)]"
-                                onClick={() => setCount(props.node.catalogId, props.node.owned + 1)}
+                                onClick={() => setCount(props.node.catalogId, props.node.inventoryQuantity + 1)}
                                 aria-label={`Increase owned ${props.node.name}`}
                             >
                                 +
@@ -594,9 +632,10 @@ function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDeta
                             {props.node.acquisitionSources.map((source) => (
                                 <div
                                     key={`${props.node.catalogId}-${source.group}-${source.label}`}
+                                    title={source.missingPrereqs?.length ? `Requires: ${source.missingPrereqs.join(", ")}` : undefined}
                                     className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2.5 py-1 text-[10px] leading-relaxed text-[color:var(--wf-text-muted)]"
                                 >
-                                    <span className="font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{source.group}</span>
+                                    <span className="font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{source.state === "available" ? source.group : source.state}</span>
                                     {" · "}
                                     <span>{source.label}</span>
                                 </div>
@@ -607,12 +646,14 @@ function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDeta
                 <div
                     className={[
                         "rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]",
-                        props.node.owned >= props.node.count
+                        props.node.status === "complete" || props.node.status === "craftable-now"
                             ? "bg-emerald-500/10 text-emerald-300"
-                            : "bg-amber-500/10 text-amber-200",
+                            : props.node.status === "pending"
+                                ? "bg-sky-500/10 text-sky-200"
+                                : "bg-amber-500/10 text-amber-200",
                     ].join(" ")}
                 >
-                    {props.node.owned >= props.node.count ? "Ready" : "Missing"}
+                    {craftingStatusLabel(props.node.status)}
                 </div>
             </div>
             {hasChildren && expanded ? (
@@ -689,11 +730,47 @@ export default function SearchDetail(props: {
     const setModRankInventory = useTrackerStore((s) => s.setModRankInventory);
     const setArcaneRankCount = useTrackerStore((s) => s.setArcaneRankCount);
     const counts = useTrackerStore((s) => s.state.inventory.counts);
+    const inventoryCredits = useTrackerStore((s) => s.state.inventory.credits ?? 0);
+    const inventoryArcaneRanks = useTrackerStore((s) => s.state.inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS);
+    const goals = useTrackerStore((s) => s.state.goals ?? EMPTY_GOALS);
     const modRanks = useTrackerStore((s) => s.state.inventory.modRanks ?? EMPTY_MOD_RANKS);
     const modRankCounts = useTrackerStore((s) => s.state.inventory.modRankCounts ?? EMPTY_MOD_RANK_COUNTS);
     const modUnknownRankCounts = useTrackerStore((s) => s.state.inventory.modUnknownRankCounts ?? EMPTY_MOD_UNKNOWN_RANK_COUNTS);
     const arcaneRanks = useTrackerStore((s) => s.state.inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS);
     const mastered = useTrackerStore((s) => s.state.mastery.mastered ?? EMPTY_MASTERY);
+    const baseCompletedPrereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_PREREQS);
+    const syndicates = useTrackerStore((s) => s.state.syndicates ?? EMPTY_SYNDICATES);
+    const masteryRank = useTrackerStore((s) => s.state.player?.masteryRank ?? null);
+    const nodeCompleted = useTrackerStore((s) => s.state.missions?.nodeCompleted ?? EMPTY_NODE_COMPLETIONS);
+    const railjackIntrinsics = useTrackerStore((s) => s.state.intrinsics?.railjack ?? EMPTY_INTRINSICS);
+    const completedPrereqs = useMemo(
+        () => deriveCompletedMap(baseCompletedPrereqs, syndicates, masteryRank, nodeCompleted, railjackIntrinsics, counts ?? {}),
+        [baseCompletedPrereqs, syndicates, masteryRank, nodeCompleted, railjackIntrinsics, counts],
+    );
+    const activeGoalPlan = useMemo(() => buildCatalogSharedRequirementPlan({
+        goals: (goals ?? [])
+            .filter((goal) => goal && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"))
+            .map((goal) => ({
+                id: goal.id,
+                type: goal.type,
+                catalogId: String(goal.catalogId),
+                qty: goal.qty,
+                isActive: goal.isActive,
+            })),
+        inventory: { counts: counts ?? {}, credits: inventoryCredits, arcaneRanks: inventoryArcaneRanks },
+        completedPrereqs,
+    }), [goals, counts, inventoryCredits, inventoryArcaneRanks, completedPrereqs]);
+    const activeRequirementById = useMemo(() => {
+        const goalNameById = new Map(activeGoalPlan.goals.map((goal) => [goal.goalId, goal.root.name]));
+        const byItemId = new Map<string, { need: RequirementItemNeed; goalNames: string[] }>();
+        for (const need of activeGoalPlan.itemNeeds) {
+            byItemId.set(need.itemId, {
+                need,
+                goalNames: need.goalIds.map((goalId) => goalNameById.get(goalId) ?? goalId),
+            });
+        }
+        return byItemId;
+    }, [activeGoalPlan]);
     const detailRef = props.detailRef;
     const mode = props.mode ?? "page";
 
@@ -761,9 +838,10 @@ export default function SearchDetail(props: {
         [entity?.subtitle, entry?.description],
     );
     const craftingTree = useMemo(
-        () => (detailRef?.kind === "item" && catalogId ? buildCraftingTree(catalogId, counts) : []),
-        [catalogId, counts, detailRef?.kind],
+        () => (detailRef?.kind === "item" && catalogId ? buildCraftingTree(catalogId, counts, inventoryCredits, completedPrereqs) : []),
+        [catalogId, counts, inventoryCredits, completedPrereqs, detailRef?.kind],
     );
+    const activeRequirement = catalogId ? activeRequirementById.get(String(catalogId)) : undefined;
     const [craftedWithEntries, setCraftedWithEntries] = useState<CraftedWithEntry[]>([]);
     const [craftedWithLoading, setCraftedWithLoading] = useState(false);
     const [showAllCraftedWith, setShowAllCraftedWith] = useState(false);
@@ -1243,17 +1321,39 @@ export default function SearchDetail(props: {
                 </WorkspaceSection>
             ) : null}
 
+            {activeRequirement ? (
+                <WorkspaceSection
+                    title="Active Goal Demand"
+                    subtitle="This exact catalog item appears in the shared inventory plan. Owned quantities are allocated once across active goals."
+                >
+                    <div className="rounded-2xl border border-cyan-800/40 bg-cyan-950/15 px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
+                        <div className="font-medium text-[color:var(--wf-text-strong)]">
+                            {activeRequirement.need.totalDemand} needed · {activeRequirement.need.ownedAllocated} owned and allocated
+                            {activeRequirement.need.pending > 0 ? ` · ${activeRequirement.need.pending} pending` : ""}
+                            {activeRequirement.need.planned > 0 ? ` · ${activeRequirement.need.planned} planned` : ""}
+                            {activeRequirement.need.remainingToPlan > 0 ? ` · ${activeRequirement.need.remainingToPlan} still to plan` : ""}
+                        </div>
+                        {activeRequirement.goalNames.length > 0 ? (
+                            <div className="mt-1">Goals: {activeRequirement.goalNames.join(", ")}</div>
+                        ) : null}
+                        {!activeRequirement.need.inventoryRecorded ? (
+                            <div className="mt-1 text-amber-200">Inventory for this item is not recorded, so the owned allocation is provisional.</div>
+                        ) : null}
+                    </div>
+                </WorkspaceSection>
+            ) : null}
+
             {craftedWithLoading || craftedWithEntries.length > 0 ? (
                 <WorkspaceSection
                     title="Used In"
-                    subtitle="Items and blueprints that directly consume this entry as a crafting requirement."
+                    subtitle="Exact recipes that use this entry. Alternative recipes may require different quantities or blueprint handling."
                 >
                     <div className="space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="text-sm text-[color:var(--wf-text-muted)]">
                                 {craftedWithLoading
                                     ? "Scanning direct crafting results..."
-                                    : `${craftedWithEntries.length} direct crafting result${craftedWithEntries.length === 1 ? "" : "s"}`}
+                                    : `${craftedWithEntries.length} recipe output${craftedWithEntries.length === 1 ? "" : "s"}`}
                             </div>
                             {craftedWithEntries.length > 10 ? (
                                 <button
@@ -1279,14 +1379,21 @@ export default function SearchDetail(props: {
                             ) : null}
                             {(showAllCraftedWith ? craftedWithEntries : craftedWithEntries.slice(0, 10)).map((crafted) => {
                                 const canOpenDetail = Boolean(getSearchDetailRefForCatalogId(crafted.catalogId as never));
+                                const goalNeed = activeRequirementById.get(crafted.catalogId);
+                                const goalBenefit = goalNeed
+                                    ? `Active plan: ${goalNeed.goalNames.join(", ") || "active goal"} (${goalNeed.need.totalDemand} required, ${goalNeed.need.remainingToPlan} still to plan)`
+                                    : "Potential recipe use only; no active goal currently needs this output.";
                                 const row = (
                                     <>
                                         <div className="min-w-0">
                                             <div className="text-sm font-medium text-[color:var(--wf-text-strong)]">{crafted.name}</div>
-                                            <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Consumes {crafted.count} in its direct recipe</div>
+                                            <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                                                Needed {crafted.count === crafted.maxCount ? crafted.count : `${crafted.count}–${crafted.maxCount}`} per craft · {crafted.usage.join(", ")}
+                                            </div>
+                                            <div className={goalNeed ? "mt-1 text-xs text-cyan-200" : "mt-1 text-xs text-[color:var(--wf-text-dim)]"}>{goalBenefit}</div>
                                         </div>
                                         <div className="shrink-0 rounded-full border border-[color:var(--wf-border-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-text-dim)]">
-                                            ×{crafted.count}
+                                            {crafted.count === crafted.maxCount ? `×${crafted.count}` : `×${crafted.count}–${crafted.maxCount}`}
                                         </div>
                                     </>
                                 );

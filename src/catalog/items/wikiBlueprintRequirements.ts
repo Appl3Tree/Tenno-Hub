@@ -7,6 +7,11 @@ export type WikiBlueprintRequirement = {
     count: number;
 };
 
+export type WikiBlueprintCraftingMetadata = {
+    buildCredits: number | null;
+    buildTimeSeconds: number | null;
+};
+
 type WikiBlueprintPart = {
     Count?: number;
     Name?: string;
@@ -23,6 +28,10 @@ type WikiBlueprintRecord = {
     Name?: string;
     Result?: string;
     Parts?: WikiBlueprintPart[];
+    Cost?: {
+        Credits?: number;
+        Time?: number;
+    };
     Credits?: number;
     MarketCost?: number;
     Rush?: number;
@@ -215,6 +224,17 @@ export function getWikiBlueprintRequirements(outputCatalogId: CatalogId): WikiBl
     }
 
     return requirementsFromWikiRecord(outputCatalogId, record);
+}
+
+export function getWikiBlueprintCraftingMetadata(outputCatalogId: CatalogId): WikiBlueprintCraftingMetadata | null {
+    const record = findWikiBlueprintRecordForCatalogId(outputCatalogId);
+    if (!record) return null;
+    const credits = Number(record.Credits ?? record.Cost?.Credits);
+    const timeSeconds = Number(record.Time ?? record.Cost?.Time);
+    return {
+        buildCredits: Number.isFinite(credits) && credits >= 0 ? credits : null,
+        buildTimeSeconds: Number.isFinite(timeSeconds) && timeSeconds >= 0 ? timeSeconds : null,
+    };
 }
 
 export function getAllWikiBlueprintReferencedCatalogIds(): CatalogId[] {

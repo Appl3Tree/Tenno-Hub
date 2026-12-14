@@ -6,7 +6,6 @@ import IconCommon from "../assets/rarity/IconCommon.png";
 import IconRare from "../assets/rarity/IconRare.png";
 import IconUncommon from "../assets/rarity/IconUncommon.png";
 import {
-    expandRelicGoalItemNames,
     getAllRelics,
     scoreRelicsForItems,
     type RelicEntry,
@@ -15,7 +14,8 @@ import {
 import { getRelicAvailabilityStatus, type RelicAvailabilityStatus } from "../domain/catalog/relicAvailability";
 import { useVaultTraderData } from "../lib/useVaultTraderData";
 import { WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
-import { buildRelicGoalItemNames, getRelicGoalDisplayName } from "../domain/logic/relicGoalExpansion";
+import { buildRelicGoalItemIds } from "../domain/logic/relicGoalExpansion";
+import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 
 const VoidTraceCalc = lazy(() => import("./relics/VoidTraceCalc"));
 const RelicFarming = lazy(() => import("./relics/RelicFarming"));
@@ -37,6 +37,9 @@ const RARITY_ICON: Record<string, string> = {
     Uncommon: IconUncommon,
     Common: IconCommon,
 };
+const EMPTY_BOOLEAN_RECORD: Record<string, boolean> = {};
+const EMPTY_NUMBER_RECORD: Record<string, number> = {};
+const EMPTY_LIST: never[] = [];
 
 const TIER_COLOR: Record<string, string> = {
     Lith: "text-blue-300  border-blue-700/50  bg-blue-950/30",
@@ -189,7 +192,7 @@ function RelicCard({
 
     // Separate matched rewards (from goals) from the rest
     const allRewards = relic.rewards;
-    const otherRewards = allRewards.filter((rw) => !goalItems.has(rw.itemName));
+    const otherRewards = allRewards.filter((rw) => !rw.catalogId || !goalItems.has(rw.catalogId));
 
     return (
         <div className={[
@@ -304,11 +307,20 @@ function RelicCard({
 
 export default function RelicPlanner() {
     const vaultTrader = useVaultTraderData();
-    const { goals, inventory } = useTrackerStore(
+    const { goals, inventory, completedPrereqs, syndicates, masteryRank, nodeCompleted, railjackIntrinsics } = useTrackerStore(
         useShallow((s) => ({
-            goals: s.state.goals ?? [],
+            goals: s.state.goals ?? EMPTY_LIST,
             inventory: s.state.inventory,
+            completedPrereqs: s.state.prereqs?.completed ?? EMPTY_BOOLEAN_RECORD,
+            syndicates: s.state.syndicates ?? EMPTY_LIST,
+            masteryRank: s.state.player?.masteryRank ?? null,
+            nodeCompleted: s.state.missions?.nodeCompleted ?? EMPTY_BOOLEAN_RECORD,
+            railjackIntrinsics: s.state.intrinsics?.railjack ?? EMPTY_NUMBER_RECORD,
         }))
+    );
+    const effectiveCompletedPrereqs = useMemo(
+        () => deriveCompletedMap(completedPrereqs, syndicates, masteryRank, nodeCompleted, railjackIntrinsics, inventory.counts ?? EMPTY_NUMBER_RECORD),
+        [completedPrereqs, syndicates, masteryRank, nodeCompleted, railjackIntrinsics, inventory.counts],
     );
 
     const [tab, setTab] = useState<"goals" | "traces" | "farming">("goals");
@@ -321,46 +333,30 @@ export default function RelicPlanner() {
     const [relicSearch, setRelicSearch] = useState("");
 
     // Find all relic-sourced items and map to relic catalog entries
-    const { scoredRelics, goalItemNames } = useMemo(() => {
-        const activeItemGoals = goals.filter((g) => g.isActive && g.type === "item");
-
-        let itemNames = buildRelicGoalItemNames({
+    const { scoredRelics, goalItemIds } = useMemo(() => {
+        const activeItemGoals = goals.filter((g) => g.isActive !== false && (g.type === "item" || g.type === "mod" || g.type === "arcane"));
+        const itemIds = buildRelicGoalItemIds({
             goals: activeItemGoals,
             inventory,
+            completedPrereqs: effectiveCompletedPrereqs,
         });
-
-        let expandedItemNames = expandRelicGoalItemNames(itemNames);
-        let scored = scoreRelicsForItems(expandedItemNames);
-
-        if (scored.length === 0 && activeItemGoals.length > 0) {
-            const fallbackNames = new Set<string>();
-            for (const goal of activeItemGoals) {
-                const displayName = getRelicGoalDisplayName(String(goal.catalogId));
-                if (displayName) fallbackNames.add(displayName);
-            }
-
-            if (fallbackNames.size > 0) {
-                itemNames = fallbackNames;
-                expandedItemNames = expandRelicGoalItemNames(itemNames);
-                scored = scoreRelicsForItems(expandedItemNames);
-            }
-        }
+        const scored = scoreRelicsForItems(itemIds);
 
         // Only include items that actually appear in at least one relic —
         // farmingItems may contain non-relic targets (crafting, vendors, etc.)
-        const goalItemNames = new Set<string>();
+        const goalItemIds = new Set<string>();
         for (const sr of scored) {
             for (const rw of sr.matchedItems) {
-                goalItemNames.add(rw.itemName);
+                if (rw.catalogId) goalItemIds.add(rw.catalogId);
             }
         }
 
-        return { scoredRelics: scored, goalItemNames };
-    }, [goals, inventory]);
+        return { scoredRelics: scored, goalItemIds };
+    }, [goals, inventory, effectiveCompletedPrereqs]);
 
     const browsableRelics = useMemo(() => {
         const scored = getAllRelics().map((relic) => {
-            const matchedItems = relic.rewards.filter((rw) => goalItemNames.has(rw.itemName));
+            const matchedItems = relic.rewards.filter((rw) => rw.catalogId !== null && goalItemIds.has(rw.catalogId));
             const score = matchedItems.reduce((sum, rw) => {
                 const rarityBonus = rw.rarity === "Rare" ? 1.5 : rw.rarity === "Uncommon" ? 1.1 : 1.0;
                 return sum + rarityBonus;
@@ -369,7 +365,7 @@ export default function RelicPlanner() {
         });
 
         return scored.sort((a, b) => b.score - a.score || a.relic.key.localeCompare(b.relic.key));
-    }, [goalItemNames]);
+    }, [goalItemIds]);
 
     const relicPool = limitToGoalItems ? scoredRelics : browsableRelics;
 
@@ -443,7 +439,7 @@ export default function RelicPlanner() {
                         </div>
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
                             <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Target parts</div>
-                            <div className="mt-1 font-mono text-[color:var(--wf-text-strong)]">{goalItemNames.size}</div>
+                            <div className="mt-1 font-mono text-[color:var(--wf-text-strong)]">{goalItemIds.size}</div>
                         </div>
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
                             <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Relevant relics</div>
@@ -497,7 +493,7 @@ export default function RelicPlanner() {
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                                 <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
                                     <div className="text-[11px] uppercase tracking-wide text-slate-400">Items to find</div>
-                                    <div className="mt-0.5 font-mono text-sm text-slate-100">{goalItemNames.size}</div>
+                                    <div className="mt-0.5 font-mono text-sm text-slate-100">{goalItemIds.size}</div>
                                 </div>
                                 <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
                                     <div className="text-[11px] uppercase tracking-wide text-slate-400">Relevant relics</div>
@@ -648,7 +644,7 @@ export default function RelicPlanner() {
                                         <RelicCard
                                             key={sr.relic.key}
                                             scored={sr}
-                                            goalItems={goalItemNames}
+                                            goalItems={goalItemIds}
                                             availability={availabilityByRelicKey.get(sr.relic.key) ?? "vaulted"}
                                             searchQuery={relicSearch}
                                             showAllRewardsByDefault={showAllOtherRewards}

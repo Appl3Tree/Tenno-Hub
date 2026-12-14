@@ -193,8 +193,9 @@ export async function refreshAlecaFrameCraftingData(options: {
     archivePath: string;
     outputPath: string;
     reader: AlecaFrameArchiveReader;
+    onProgress?: (stage: string, counts: Record<string, number>) => void;
 }): Promise<AlecaFrameRefreshResult> {
-    const { archivePath, outputPath, reader } = options;
+    const { archivePath, outputPath, reader, onProgress } = options;
     const entries = validateAlecaFrameArchiveEntries(await reader.listEntries(archivePath));
     const sha256 = await hashFile(archivePath);
     const stagingParent = path.dirname(outputPath);
@@ -242,10 +243,17 @@ export async function refreshAlecaFrameCraftingData(options: {
             categoryItemsByDataset,
             craftsByUUID: crafting.craftsByUUID,
             sourceSha256: sha256,
+            onProgress,
         });
         if (normalized.data.recipes.length === 0) throw new Error("No crafting recipes were normalized; source schema may have changed.");
+        onProgress?.("integrity-audit-start", {
+            items: normalized.data.items.length,
+            recipes: normalized.data.recipes.length,
+            routes: normalized.data.acquisitionRoutes.length,
+        });
 
         const integrityIssues = auditNormalizedFarmingData(normalized.data);
+        onProgress?.("integrity-audit-complete", { issues: integrityIssues.length });
         const errors = [
             ...normalized.issues.filter((issue) => issue.severity === "error"),
             ...integrityIssues.filter((issue) => issue.severity === "error"),
@@ -261,7 +269,9 @@ export async function refreshAlecaFrameCraftingData(options: {
         const warningSummary = summarizeWarnings(warnings);
 
         const serialized = Buffer.from(`${JSON.stringify(normalized.data, null, 2)}\n`, "utf8");
-        const validated = NormalizedFarmingDataSchema.parse(JSON.parse(serialized.toString("utf8")) as unknown);
+        // `normalizeAlecaFrameCrafting` already schema-validates this exact value.
+        // Re-parsing a large local route catalog after serialization doubles peak memory.
+        const validated = normalized.data;
         const currentBytes = await readFile(outputPath).catch(() => null);
         if (currentBytes?.equals(serialized)) {
             return {
