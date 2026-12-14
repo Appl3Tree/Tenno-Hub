@@ -11547,3 +11547,27 @@ npm run build
 ```
 
 Fixtures: `scripts/fixtures/tennohubD261CorrelatedArmorStatusDot20261214.json` and `scripts/fixtures/tennohubD261CrossClassExpectedTtkAfterCorrelatedArmor20261214.json`. Regression: `uses each retained Heat and Corrosive armor history for a correlated Toxin tick` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+# D262-BOUNDED-HEAT-DOT-HISTORIES-20261214
+
+The bounded joint-status path retained Heat armor history, but dynamic Heat ticks still used the mean active damage stream. A Heat proc therefore contributed damage and armor strip on separate marginals, and the one-damage minimum was applied after averaging. With one projectile, 3,000 Armor, a 50% Heat-proc chance, and a `100/6` first tick at t=1, the prior model returned **1.044643464776708**; enumerating the no-proc and proc histories gives **1.718955055671857**. The corrected model matches exact results at Heat-proc probabilities **0.25, 0.5, 0.75, and 1.0**.
+
+Encounter states now retain the active Heat proc count alongside the bounded Heat armor state. For a dynamic tick, the simulator uses that count only when its expected stack count and active-presence probability match the existing mean queue. It applies the shared per-proc mean seed to each retained count, then evaluates that branch's Heat/Corrosive armor and target-pool cap. This retains the existing mean damage seed while avoiding the wrong pairing of Heat presence and armor.
+
+An independent **16-outcome** oracle uses two projectiles that select among Heat, Corrosive, Toxin, and Viral; Heat and Toxin ticks resolve at t=1. The exact and modeled combined tick is **3.760882656253746** before the Health cap and **2.307581337923221** expected damage against 3.1 Health. Tracked status applications also match for all four types.
+
+The post-fix four-class Realistic finite Expected TTK replay reproduces the D261 candidates and captured-list scores: Lex Prime **1.346154s / 1.923077s**, Braton Prime **11.171772s / 43.000000s**, Gram Prime **27.000000s / 46.204201s**, and Acceltra Prime **3.473684s / 6.100000s**. Candidate mod sets are unchanged and legal within three Forma. The optimizer evaluated **2,926** candidates in **437.684s** of uncontrolled local Node time. This is a shared-model regression replay, not native Underframe parity or superiority evidence.
+
+Validation: all **296/296** `targetDamage.test.ts` tests pass; the D262 diagnostic and fixture match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing large-chunk warning remains.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/diagnoseD262ExactHeatTickHistories.ts
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD262CrossClassExpectedTtkAfterHeatHistories20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b
+npm run build
+```
+
+Fixtures: `scripts/fixtures/tennohubD262ExactHeatTickHistories20261214.json` and `scripts/fixtures/tennohubD262CrossClassExpectedTtkAfterHeatHistories20261214.json`. Regression: `keeps Heat proc presence, armor, and the minimum tick damage on the same history` in `src/domain/logic/__tests__/targetDamage.test.ts`.

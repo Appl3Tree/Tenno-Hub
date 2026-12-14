@@ -4941,6 +4941,39 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(10 + expectedSecondHit + expectedThirdHit, 10);
     });
 
+    it("keeps Heat proc presence, armor, and the minimum tick damage on the same history", () => {
+        const input = {
+            damageByType: { impact: 0 },
+            health: 1_000_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { heat: 1 },
+            statusRollsPerAttack: 0.5,
+            dotDamagePerAttackByType: { heat: 100 },
+            dotDamagePerApplicationByType: { heat: 100 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        };
+        const result = simulateExpectedWeaponEncounter(input);
+        const healthCap = 3.1;
+        const exactDamagePerProc = (100 / 6) * enemyArmorDamageMultiplier(2_100);
+        const capped = simulateExpectedWeaponEncounter({ ...input, health: healthCap });
+
+        // One Heat proc occurs with probability 1/2. Its first t=1 tick sees
+        // the proc's full 30% armor strip and exceeds the one-damage floor;
+        // averaging the tick and strip first returned 1.044643464776708.
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.5 * exactDamagePerProc, 12);
+        expect(capped.statusDamageByPool.health).toBeCloseTo(0.5 * Math.min(healthCap, exactDamagePerProc), 12);
+        expect(capped.remainingPools.health).toBeCloseTo(healthCap - 0.5 * healthCap, 12);
+        expect(result.statusApplicationsByType.heat).toBeCloseTo(0.5, 12);
+    });
+
     it("keeps mutually exclusive Heat and Corrosive histories separate for armor mitigation", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },

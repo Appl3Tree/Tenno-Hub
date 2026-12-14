@@ -1,0 +1,26 @@
+{
+  "id": "D262-BOUNDED-HEAT-DOT-HISTORIES-20261214",
+  "method": {
+    "singleHeat": "One projectile has a Heat-proc probability of 0.25, 0.5, 0.75, or 1. A present proc deals one 100/6 Heat tick at t=1 with its own 30% armor strip.",
+    "mixed": "Enumerate all 16 outcomes from two projectiles selecting Heat, Corrosive, Toxin, or Viral; Heat and Toxin ticks land at t=1 and use each outcome's armor, Viral stacks, and 3.1-Health cap.",
+    "priorMeanFieldAtHalfProc": 1.0446434647767078
+  },
+  "singleHeatResults": [
+    { "procProbability": 0.25, "exactDamage": 0.8594775278359285, "modeledDamage": 0.8594775278359285 },
+    { "procProbability": 0.5, "exactDamage": 1.718955055671857, "modeledDamage": 1.718955055671857 },
+    { "procProbability": 0.75, "exactDamage": 2.5784325835077855, "modeledDamage": 2.5784325835077855 },
+    { "procProbability": 1, "exactDamage": 3.437910111343714, "modeledDamage": 3.437910111343714 }
+  ],
+  "exactMixedOutcomeCount": 16,
+  "exactMixedTickDamage": 3.760882656253746,
+  "modeledMixedTickDamage": 3.7608826562537456,
+  "exactMixedCappedDamage": 2.3075813379232213,
+  "modeledMixedCappedDamage": 2.3075813379232213,
+  "mixedStatusApplications": {
+    "heat": 0.5,
+    "toxin": 0.5,
+    "viral": 0.5,
+    "corrosive": 0.5
+  },
+  "matchesExactOracle": true
+}

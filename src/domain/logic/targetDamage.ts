@@ -1113,6 +1113,8 @@ interface HeatArmorStripState {
     durationSeconds: number;
     /** Active-status weight: a probability in mean-field state, or one in a discrete history. */
     activeWeight: number;
+    /** Exact active Heat DoT proc count while a bounded encounter history is retained. */
+    activeProcStacks?: number;
 }
 
 interface HeatDotState {
@@ -1622,7 +1624,8 @@ export function simulateExpectedWeaponEncounter(
                     ? "heat:none"
                     : `heat:${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.firstAppliedAt, 12)},` +
                         `${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.lastAppliedAt, 12)},` +
-                        `${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.durationSeconds, 12)}`,
+                        `${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.durationSeconds, 12)},` +
+                        `${state.armorStatusHistory.heatArmorStripState.activeProcStacks ?? "mean"}`,
             ].join("|"),
         state.criticalStatusHistory === undefined
             ? "critical-status-untracked"
@@ -2138,7 +2141,15 @@ export function simulateExpectedWeaponEncounter(
                             activeHeatState,
                             durationMultiplier,
                         ) > 1e-9
-                            ? activeHeatState
+                            ? activeHeatState === null
+                                ? null
+                                : {
+                                    ...activeHeatState,
+                                    activeProcStacks: activeHeatState.lastAppliedAt +
+                                        activeHeatState.durationSeconds >= statusTime - 1e-9
+                                        ? activeHeatState.activeProcStacks ?? 0
+                                        : 0,
+                                }
                             : null,
                     };
                 }
@@ -2280,6 +2291,9 @@ export function simulateExpectedWeaponEncounter(
                                         durationSeconds: STATUS_EFFECT_RULES.heat.durationSeconds *
                                             durationMultiplier,
                                         activeWeight: 1,
+                                        activeProcStacks: (canRefresh
+                                            ? previousHeatState?.activeProcStacks ?? 0
+                                            : 0) + Math.max(0, Math.floor(outcome.counts.heat ?? 0)),
                                     },
                                 };
                             }
@@ -4220,6 +4234,7 @@ export function simulateExpectedWeaponEncounter(
         magneticBreakProcActive = false,
         magneticBreakEventId = nextMagneticBreakEventId++,
         statusDamageContributions?: readonly ScheduledStatusDamageContribution[],
+        heatDotTickHistory?: { damagePerProc: number; accumulatorDamage: number },
     ) => {
         const dealt = zeroPools();
         const poolBreakProbability = zeroPools();
@@ -4285,9 +4300,14 @@ export function simulateExpectedWeaponEncounter(
             if (
                 exactJointStatusHistoryEnabled &&
                 state.armorStatusHistory !== undefined &&
-                statusDamageContributions !== undefined &&
-                statusDamageContributions.length > 0 &&
-                statusDamageContributions.every((contribution) => contribution.branchTracked)
+                (
+                    heatDotTickHistory !== undefined ||
+                    (
+                        statusDamageContributions !== undefined &&
+                        statusDamageContributions.length > 0 &&
+                        statusDamageContributions.every((contribution) => contribution.branchTracked)
+                    )
+                )
             ) {
                 // Bounded DoT proc histories already share these exact Heat /
                 // Corrosive states. Apply their armor strip on each same history
@@ -4308,6 +4328,15 @@ export function simulateExpectedWeaponEncounter(
                     armor: armorAfterBaseStrip * (1 - corrosiveStrip) * (1 - heatArmorStrip),
                 };
             }
+            const heatState = state.armorStatusHistory?.heatArmorStripState;
+            const activeHeatProcStacks = heatState !== null && heatState !== undefined &&
+                eventTime <= heatState.lastAppliedAt + heatState.durationSeconds + 1e-9
+                ? Math.max(0, Math.floor(heatState.activeProcStacks ?? 0))
+                : 0;
+            const exactHeatTickDamage = heatDotTickHistory !== undefined
+                ? activeHeatProcStacks * heatDotTickHistory.damagePerProc +
+                    (activeHeatProcStacks > 0 ? heatDotTickHistory.accumulatorDamage : 0)
+                : tickDamage;
             const eventDamage = calculateStatusTickToTargetPools(
                 { ...input, ...stateStatusModifiers },
                 targetPools,
@@ -4330,6 +4359,8 @@ export function simulateExpectedWeaponEncounter(
                             : 0;
                         return sum + contributionDamage;
                     }, 0)
+                    : heatDotTickHistory !== undefined
+                        ? exactHeatTickDamage
                     : magneticBreakEvent?.damagePerStackPerTick !== undefined
                         ? (state.magneticBreakProcStackCounts[magneticBreakEvent.sourcePool] ?? 0) *
                             magneticBreakEvent.damagePerStackPerTick
@@ -7023,12 +7054,53 @@ export function simulateExpectedWeaponEncounter(
             }
             let tickDamage = tick.damage;
             let statusDamageContributions = tick.statusDamageContributions;
+            let heatDotTickHistory: { damagePerProc: number; accumulatorDamage: number } | undefined;
             if (tick.dynamicHeat) {
                 const activeHeatDot = heatDotState.current;
                 if (!activeHeatDot || now > activeHeatDot.expiresAt + 1e-9) {
                     heatDotState.current = null;
                     expireStatusStacksAfterScheduledEvent(now);
                     continue;
+                }
+                const expectedHeatStacks = stackCount("heat");
+                const heatQueue = statusStackQueues.get("heat");
+                if (
+                    exactJointStatusHistoryEnabled &&
+                    heatQueue !== undefined &&
+                    expectedHeatStacks > 1e-9 &&
+                    encounterPoolStates.length > 0 &&
+                    encounterPoolStates.every((state) => state.armorStatusHistory !== undefined)
+                ) {
+                    const exactHeatStacks = encounterPoolStates.reduce((sum, state) => {
+                        const heatState = state.armorStatusHistory?.heatArmorStripState;
+                        return sum + state.probability * (
+                            heatState !== null && heatState !== undefined &&
+                            now <= heatState.lastAppliedAt + heatState.durationSeconds + 1e-9
+                                ? Math.max(0, Math.floor(heatState.activeProcStacks ?? 0))
+                                : 0
+                        );
+                    }, 0);
+                    const exactHeatPresence = encounterPoolStates.reduce((sum, state) => {
+                        const heatState = state.armorStatusHistory?.heatArmorStripState;
+                        return sum + state.probability * Number(
+                            heatState !== null && heatState !== undefined &&
+                            now <= heatState.lastAppliedAt + heatState.durationSeconds + 1e-9 &&
+                            (heatState.activeProcStacks ?? 0) > 0,
+                        );
+                    }, 0);
+                    if (
+                        Math.abs(exactHeatStacks - expectedHeatStacks) <= 1e-9 &&
+                        Math.abs(exactHeatPresence - expectedStatusPresence(heatQueue)) <= 1e-9
+                    ) {
+                        // Heat's shared stream stores its marginal per-tick
+                        // seed. Spread that mean over the retained exact stack
+                        // counts only when both count and presence marginals
+                        // agree, so armor and pool caps see the same proc history.
+                        heatDotTickHistory = {
+                            damagePerProc: activeHeatDot.tickDamage / expectedHeatStacks,
+                            accumulatorDamage: activeHeatDot.accumulatorDamage,
+                        };
+                    }
                 }
                 tickDamage = activeHeatDot.tickDamage +
                     (heatArmorStripState.current?.activeWeight ?? 0) * activeHeatDot.accumulatorDamage;
@@ -7087,6 +7159,7 @@ export function simulateExpectedWeaponEncounter(
                 magneticBreakProcActiveAtEvent(),
                 statusBreakEventId,
                 statusDamageContributions,
+                heatDotTickHistory,
             );
             const dealt = tickTransition.dealt;
             addPools(statusDamageByPool, dealt);

@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D261 joint armor and DoT histories)
+## CURRENT CHECKPOINT — 2026-12-14 (D262 bounded Heat DoT histories)
+
+- **Shared math correction:** dynamic Heat ticks previously averaged active Heat damage and armor strip separately, then applied the minimum one-damage tick. This could combine armor from a no-Heat branch with damage from a Heat branch. Bounded encounter histories now retain active Heat proc counts beside their armor state. The exact tick path is used only when its active-count and presence marginals match the existing Heat queue; it applies each history's armor and target-pool cap before averaging.
+- **Exact oracle:** with a 50% chance of one Heat proc and 3,000 Armor, the previous result was **1.044643464776708** first-tick damage; exact absent/present outcomes and the corrected model give **1.718955055671857**. Proc probabilities **0.25 / 0.5 / 0.75 / 1.0** all match exact enumeration. A two-projectile, four-type Heat/Corrosive/Toxin/Viral oracle matches the exact **3.760882656253746** uncapped combined tick and **2.307581337923221** expected damage after a 3.1-Health cap.
+- **Cross-class replay:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce the D261 candidates and captured-list scores at **1.346154s / 1.923077s**, **11.171772s / 43.000000s**, **27.000000s / 46.204201s**, and **3.473684s / 6.100000s**. Candidate sets are unchanged and all builds remain legal within three Forma. The four searches evaluated **2,926** candidates in **437.684s** of uncontrolled desktop Node time; this is not browser Worker latency.
+- **Validation:** all **296/296** `targetDamage.test.ts` tests pass; the exact D262 diagnostic and fixture match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing Vite large-chunk warning remains.
+- **Limits / next work:** exact Heat stack histories use the existing per-proc mean damage seed only when their count and presence marginals match the shared queue. Cases needing richer per-proc damage-modifier correlation, unsupported status histories, or states beyond the retained bound continue through the existing fallback. The cross-class replay is a regression check, not native Underframe parity or superiority evidence.
+
+## Historical checkpoint — 2026-12-14 (D261 joint armor and DoT histories)
 
 - **Shared math correction:** when an already branch-tracked status tick resolves, its armor mitigation now uses the same retained Heat and Corrosive history as that tick before applying the target Health cap. This avoids combining a Toxin proc branch with a marginal mean armor value. The exact override is limited to ticks whose status damage contributions are all branch-tracked; other supported fallbacks remain unchanged.
 - **Exact oracle:** exhaustive enumeration of **9** two-projectile histories, each choosing Heat, Corrosive, or Toxin, gives **1.781835063205878** first-tick Toxin damage; the previous mean-armor path gave **2.245400589936425**. With a 3.1-Health cap, exact per-history expected damage is **1.706743927351720**, which the simulator matches.
