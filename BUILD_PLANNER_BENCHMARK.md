@@ -11295,3 +11295,18 @@ The synthetic oracle starts with 16 Health and a 1-damage Impact hit. One status
 Reproduce with `node --import tsx/esm scripts/diagnoseD248SevenJointStatusTypes.ts`; fixture: `scripts/fixtures/tennohubD248SevenJointStatusTypes20261213.json`. The regression is `keeps seven mutually exclusive status types joint through pool caps` in `src/domain/logic/__tests__/targetDamage.test.ts`.
 
 This is a bounded single-target, one-hit, one-roll, first-tick oracle. It does not establish accuracy for larger status vectors, histories that exceed the existing state/outcome limits, Underframe superiority, or live-game parity. No weapon-specific mechanics changed.
+
+# D249-POST-D248-CROSS-CLASS-EXPECTED-TTK-REPLAY-20261213
+
+Replayed four saved Underframe Auto Build lists and the current Tenno-Hub Realistic finite Expected TTK candidates after D248. The same target profiles, eight-slot/Catalyst/three-Forma limits, no-Arcane/Exilus setting, and common Tenno-Hub scorer were used as the prior D245 comparison. All four candidate builds, exact scores, capacity checks, and Forma counts reproduced; the seven-type joint-status bound changed none of these four candidate results.
+
+| Weapon / attack | Captured list TTK | Tenno-Hub TTK | Reduction | Candidate evaluations | Forma |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.923077s | 1.346154s | 30.00% | 679 | 2 |
+| Braton Prime / Normal Attack | 43.000000s | 11.171772s | 74.02% | 510 | 3 |
+| Gram Prime / Normal Attack | 46.204201s | 27.000000s | 41.56% | 510 | 3 |
+| Acceltra Prime / Rocket Explosion | 6.100000s | 3.473684s | 43.05% | 1,227 | 2 |
+
+The four optimizer calls totaled **431.901s** in local Node. This is one uncontrolled run, not browser Worker latency. Reproduce with `node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkPostD24820261213.json`.
+
+This is a bounded shared-model candidate replay only. No exact-neighbor scan was run; Underframe's native ranking objective is not matched, so the result does not establish native parity, global optimality, broad superiority, or live-game accuracy. No production optimizer code changed.

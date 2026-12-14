@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D248 seven-type joint status boundary)
+## CURRENT CHECKPOINT — 2026-12-13 (D249 post-D248 cross-class Expected TTK replay)
+
+- **Shared optimizer holdout:** replayed the same saved Underframe lists and Tenno-Hub Realistic finite Expected TTK candidates for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime after D248. All four candidate mod sets, exact TTK scores, legal-capacity checks, and Forma counts reproduce the prior D245 run. The new seven-type status bound changed none of these four current candidate results.
+- **Scores:** Lex **1.923077→1.346154s** (30.00%, 679 candidates); Braton **43.000000→11.171772s** (74.02%, 510); Gram **46.204201→27.000000s** (41.56%, 510); Acceltra **6.100000→3.473684s** (43.05%, 1,227). Both captured and optimized builds are capacity-legal; optimizer builds use **2 / 3 / 3 / 2 Forma**.
+- **Search time:** the four optimizer calls totaled **431.901s** in this one local Node run. This is uncontrolled and is not browser Worker latency.
+- **Fixture:** `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkPostD24820261213.json`.
+- **Limits:** bounded same-model replay only. No current exact-neighbor scan was run, and the captured Underframe objective is not matched; this is not native parity, global-optimality, or superiority evidence.
+
+## Historical checkpoint — 2026-12-13 (D248 seven-type joint status boundary)
 
 - **Shared finite-encounter correction:** joint event history now admits seven participating status types instead of six. The existing 65,536 encounter-state ceiling and five-bit 0–31 per-type proc-count slots are unchanged; events beyond the joint-type or state/outcome bounds retain their fallback.
 - **Independent oracle:** one roll selects among seven equal status types; three possible DoTs each consume all 15 Health left after a 1-damage Impact hit. Exact enumeration gives **45/7 = 6.428571** expected status damage. The previous six-type fallback returned **15**, an **8.571429** overstatement that incorrectly removed all expected remaining Health. The new model matches the oracle within floating-point precision and leaves **8.571429** expected Health.
