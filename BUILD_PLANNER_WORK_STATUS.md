@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D303 Braton Fully Stacked pair holdout)
+
+- **Optimizer holdout:** sampled **128 legal two-mod replacements** around the target-matched D302 Fully Stacked Braton optimizer candidate on Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard. The same **289,360.12 DPS** candidate reproduced; no sampled pair improved it.
+- **Best sample / coverage:** the best sampled pair scored **273,142.90 DPS**, replacing Bladed Rounds + Proton Jet with Radiated Reload + Vital Sense. The sampler examined **324 of 43,120 raw proposals (0.751%)**; this is sparse search evidence, not exhaustive pair or global-optimality evidence. All 128 sampled builds were legal within three Forma.
+- **Runtime / validation:** optimizer took **37.64s** and pair rescoring **13.01s** in local Node; neither is browser Worker timing. A repository-wide one-worker Vitest run reported four known missing-catalog assertions in `damageCalc.test.ts` and one `worldStateCache.test.ts` timing failure, then was interrupted without a final suite report after prolonged silence. Aggregate validation remains open; the latest focused status-math result is D299's **307/307** `targetDamage.test.ts` pass. No production code changed.
+- **Fixture / reproduction:** `scripts/fixtures/tennohubD303BratonPrimeFullyStackedPairSample20261214.json`; command is recorded in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D302 target-matched Braton build-choice audit)
 
 - **Target-matched capture:** replayed the verified Underframe Braton Prime Auto Build on Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard. It used no Arcanes, Accurate Ammo, or headshots; its native five-second Luck Averaged result was **112,085 DPS**, with Galvanized Chamber at **5/5** and Galvanized Aptitude at **2/2**.

@@ -1,3 +1,21 @@
+# D303-BRATON-FULLY-STACKED-PAIR-HOLDOUT-20261214
+
+Sampled **128 legal two-mod replacements** around the D302 Fully Stacked Braton Prime optimizer candidate on Grineer / **2,000,000 Health / 3,000 Armor / no Shields or Overguard**, using eight slots, a Catalyst, up to three Forma, no Arcane optimization, and strict **[0,5s)** DPS. The optimizer reproduced the D302 candidate at **289,360.12 DPS**.
+
+| Candidate DPS | Best sampled pair | Best sampled DPS | Legal pairs | Raw proposals examined / universe | Seed | Optimizer time | Pair scoring |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 289,360.12 | Bladed Rounds + Proton Jet → Radiated Reload + Vital Sense | 273,142.90 | 128 | 324 / 43,120 (0.751%) | 20261214 | 37.64s | 13.01s |
+
+No sampled pair improved the baseline. All samples fit within three Forma. Optimizer and scoring times are uncontrolled desktop Node measurements, not browser Worker timings. This sparse sample is not exhaustive pair search, global-optimality evidence, or native Underframe superiority evidence. It supports the D302 Fully Stacked candidate only within Tenno-Hub's local model; the native Luck Averaged versus strict-window score gap remains unresolved. No production code changed.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --weapon="Braton Prime" --attack="Normal Attack" --seed=20261214 --samples=128 --swap-size=2 --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=fullyStacked --baseline-file=scripts/fixtures/tennohubD302BratonPrimeCandidateBaseline20261214.json | Set-Content -LiteralPath scripts/fixtures/tennohubD303BratonPrimeFullyStackedPairSample20261214.json -Encoding utf8NoBOM
+```
+
+Fixture: `scripts/fixtures/tennohubD303BratonPrimeFullyStackedPairSample20261214.json`.
+
 # D302-TARGET-MATCHED-BRATON-BUILD-CHOICE-AUDIT-20261214
 
 Replayed the verified Underframe Braton Prime Auto Build capture from `scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json`. The captured native setup is Grineer / **2,000,000 Health / 3,000 Armor / no Shields or Overguard**, with Arcanes, Accurate Ammo, and headshots off. Underframe reported **112,085 DPS** for its five-second Luck Averaged objective, with Galvanized Chamber at **5/5** and Galvanized Aptitude at **2/2**. Tenno-Hub's deterministic strict `[0,5s)` objective was applied to both lists; its conditional state is reported separately because Realistic and Fully Stacked do not represent the same native snapshot.

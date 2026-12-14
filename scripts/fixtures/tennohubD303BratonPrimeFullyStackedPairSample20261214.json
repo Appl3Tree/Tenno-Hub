@@ -1,0 +1,123 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261214,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "fullyStacked",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 56,
+  "optimizerBuild": [
+    {
+      "name": "Primed Cryo Rounds",
+      "rank": 10
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Caustic Induction",
+      "rank": 3
+    },
+    {
+      "name": "Bladed Rounds",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Proton Jet",
+      "rank": 3
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 289360.11686759384,
+  "optimizerDamageInWindow": 1446800.5843379693,
+  "comparisonBaseline": {
+    "source": "scripts/fixtures/tennohubD302BratonPrimeCandidateBaseline20261214.json",
+    "mods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Bladed Rounds",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Proton Jet",
+        "rank": 3
+      }
+    ],
+    "damagePerSecond": 289360.11686759384,
+    "damageInWindow": 1446800.5843379693,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 363,
+  "optimizerElapsedMs": 37641.6,
+  "rawProposalUniverse": 43120,
+  "rawProposalsExamined": 324,
+  "rawProposalCoveragePercent": 0.751,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 39.506,
+  "scoringElapsedMs": 13008.4,
+  "improvementsFound": 0,
+  "bestSampledDps": 273142.9022417221,
+  "bestSampledDamageInWindow": 1365714.5112086104,
+  "bestSampledRemovedMods": [
+    "Bladed Rounds",
+    "Proton Jet"
+  ],
+  "bestSampledAddedMods": [
+    "Radiated Reload",
+    "Vital Sense"
+  ],
+  "topImprovements": []
+}
