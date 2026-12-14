@@ -1,0 +1,471 @@
+{
+  "id": "D230-CROSS-CLASS-EXPECTED-TTK-POST-D226-FOUR-MOD-HOLDOUT-20261213",
+  "extendsFixture": "scripts/fixtures/tennohubD225CrossClassExpectedTtkFourModHoldout20261213.json",
+  "baselineFixture": "scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD21520261213.json",
+  "method": {
+    "objective": "Realistic finite Expected TTK",
+    "sourceRevision": "After D226 simultaneous scheduled-event status-expiry correction",
+    "sampleMethod": "Seeded uniform sampling without replacement of outgoing four-mod × incoming eligible-pool four-mod proposals; exact legality, capacity, Forma, and Expected TTK are checked for each accepted build.",
+    "search": "Eight standard slots, Catalyst, max-rank builds, at most three Forma, no Arcane or Exilus optimization; each profile reruns Auto Optimize.",
+    "limits": [
+      "Four representative weapon/target profiles only.",
+      "The sample covers far below 0.001% of all raw four-mod proposals; it does not establish global optimality.",
+      "Same-model comparisons do not establish native Underframe parity/superiority or live-game accuracy.",
+      "Optimizer timings are uncontrolled desktop Node measurements, not browser Worker latency."
+    ]
+  },
+  "summary": {
+    "profiles": 4,
+    "sampledLegalBuilds": 256.0,
+    "improvingBuilds": 0.0,
+    "rawProposalUniverse": 144219670.0,
+    "rawProposalsExamined": 701.0,
+    "rawProposalCoveragePercent": 0.000486,
+    "allBaselinesMatchD215": true,
+    "allSampledBuildsCapacityLegal": true
+  },
+  "profiles": [
+    {
+      "weapon": "Lex Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Grineer, 100000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 100000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "seed": 20261217,
+      "candidatePool": 113,
+      "eligibleFullPoolCandidates": 63,
+      "candidateMods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Fortuity",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "candidateExpectedTtkSeconds": 1.3461538461538458,
+      "candidateMatchesD215BuildTtkAndForma": true,
+      "candidateFormaUsed": 2,
+      "rawProposalUniverse": 41696550,
+      "rawProposalsExamined": 127,
+      "sampledLegalBuilds": 64,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 11.530219637362634,
+      "bestSampledDps": 8672.861675241566,
+      "bestSampledRemovedMods": [
+        "Pistol Pestilence",
+        "Frostbite",
+        "Anemic Agility",
+        "Galvanized Shot"
+      ],
+      "bestSampledAddedMods": [
+        "Maim",
+        "Pummel",
+        "Semi-Pistol Cannonade",
+        "Tainted Clip"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Galvanized Diffusion",
+            "rank": 10
+          },
+          {
+            "name": "Scorch",
+            "rank": 3
+          },
+          {
+            "name": "Caustic Fortuity",
+            "rank": 3
+          },
+          {
+            "name": "Lethal Torrent",
+            "rank": 5
+          },
+          {
+            "name": "Maim",
+            "rank": 5
+          },
+          {
+            "name": "Pummel",
+            "rank": 5
+          },
+          {
+            "name": "Semi-Pistol Cannonade",
+            "rank": 5
+          },
+          {
+            "name": "Tainted Clip",
+            "rank": 5
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "optimizerElapsedMs": 44570.9
+    },
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "seed": 20261220,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 60,
+      "candidateMods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "candidateExpectedTtkSeconds": 11.171771647867578,
+      "candidateMatchesD215BuildTtkAndForma": true,
+      "candidateFormaUsed": 3,
+      "rawProposalUniverse": 34134450,
+      "rawProposalsExamined": 293,
+      "sampledLegalBuilds": 64,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 99.00000000000006,
+      "bestSampledDps": 20202.02020202003,
+      "bestSampledRemovedMods": [
+        "Thermite Rounds",
+        "Caustic Induction",
+        "Primed Bane Of Grineer",
+        "Galvanized Chamber"
+      ],
+      "bestSampledAddedMods": [
+        "Galvanized Scope",
+        "Hammer Shot",
+        "Hellfire",
+        "Wildfire"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Hellfire",
+            "rank": 5
+          },
+          {
+            "name": "Wildfire",
+            "rank": 3
+          },
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Aptitude",
+            "rank": 10
+          },
+          {
+            "name": "Galvanized Scope",
+            "rank": 10
+          },
+          {
+            "name": "Hammer Shot",
+            "rank": 3
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "optimizerElapsedMs": 286873.1
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 2700 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 2700
+      },
+      "seed": 20261218,
+      "candidatePool": 112,
+      "eligibleFullPoolCandidates": 59,
+      "candidateMods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "candidateExpectedTtkSeconds": 26.99999999999999,
+      "candidateMatchesD215BuildTtkAndForma": true,
+      "candidateFormaUsed": 3,
+      "rawProposalUniverse": 31858820,
+      "rawProposalsExamined": 143,
+      "sampledLegalBuilds": 64,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 62.99899698760282,
+      "bestSampledDps": 31746.53717730726,
+      "bestSampledRemovedMods": [
+        "Primed Fury",
+        "Virulent Scourge",
+        "Vicious Frost",
+        "Galvanized Elementalist"
+      ],
+      "bestSampledAddedMods": [
+        "Berserker Fury",
+        "Heavy Trauma",
+        "Molten Impact",
+        "Spoiled Strike"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Primed Smite Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Condition Overload",
+            "rank": 5
+          },
+          {
+            "name": "Volcanic Edge",
+            "rank": 3
+          },
+          {
+            "name": "Molten Impact",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Steel",
+            "rank": 10
+          },
+          {
+            "name": "Berserker Fury",
+            "rank": 5
+          },
+          {
+            "name": "Heavy Trauma",
+            "rank": 5
+          },
+          {
+            "name": "Spoiled Strike",
+            "rank": 3
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "optimizerElapsedMs": 49210.8
+    },
+    {
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "faction": "Corpus",
+      "target": {
+        "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "seed": 20261219,
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 61,
+      "candidateMods": [
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "candidateExpectedTtkSeconds": 3.473684210526312,
+      "candidateMatchesD215BuildTtkAndForma": true,
+      "candidateFormaUsed": 2,
+      "rawProposalUniverse": 36529850,
+      "rawProposalsExamined": 138,
+      "sampledLegalBuilds": 64,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 14.199999999999994,
+      "bestSampledDps": 211267.6056338025,
+      "bestSampledRemovedMods": [
+        "Vile Acceleration",
+        "Serration",
+        "Rime Rounds",
+        "Malignant Force"
+      ],
+      "bestSampledAddedMods": [
+        "Fanged Fusillade",
+        "Infected Clip",
+        "Rifle Aptitude",
+        "Tainted Mag"
+      ],
+      "bestSampledBuild": {
+        "mods": [
+          {
+            "name": "Infected Clip",
+            "rank": 5
+          },
+          {
+            "name": "Primed Bane Of Corpus",
+            "rank": 10
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          },
+          {
+            "name": "Rifle Elementalist",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Chamber",
+            "rank": 10
+          },
+          {
+            "name": "Fanged Fusillade",
+            "rank": 5
+          },
+          {
+            "name": "Rifle Aptitude",
+            "rank": 5
+          },
+          {
+            "name": "Tainted Mag",
+            "rank": 10
+          }
+        ],
+        "formaUsed": 3,
+        "capacityLegal": true
+      },
+      "optimizerElapsedMs": 55375.3
+    }
+  ],
+  "reproduction": [
+    "node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=4 --seed=20261217",
+    "node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Braton Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=4 --seed=20261220",
+    "node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --samples=64 --swap-size=4 --seed=20261218",
+    "node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=64 --swap-size=4 --seed=20261219"
+  ]
+}

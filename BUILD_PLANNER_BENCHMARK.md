@@ -11093,3 +11093,15 @@ Repeated the D224 seeded four-profile Realistic finite Expected TTK pair holdout
 | Acceltra Prime / Rocket Explosion | 20261215 | 3.4736842105s | 128 | 206 | 7.0000000000s | 0 |
 
 Across all four profiles, **512 exact legal pairs** scored with no improvement. The sampler examined **900 of 203,392 raw proposals (0.442%)**. All regenerated baselines match D215 by mod set, exact score, and Forma count; all sampled builds are capacity-legal. This is sparse local search evidence, not exhaustive or global-optimality evidence, native Underframe parity/superiority, or live-game accuracy. Optimizer timing is uncontrolled local Node time, not browser Worker latency. Per-profile seeds, candidate details, and best samples: `scripts/fixtures/tennohubD229CrossClassExpectedTtkPostD226PairHoldout20261213.json`.
+# D230-CROSS-CLASS-EXPECTED-TTK-POST-D226-FOUR-MOD-HOLDOUT-20261213
+
+Repeated the D225 seeded four-profile Realistic finite Expected TTK four-mod holdout after D226 changed shared simultaneous scheduled-event status expiry. Each profile regenerated its Auto Optimize baseline, then exact-scored 64 legal four-mod replacements with the same saved seed.
+
+| Profile | Seed | Baseline TTK | Legal builds | Raw proposals examined | Best sampled TTK | Improvements |
+|---|---:|---:|---:|---:|---:|---:|
+| Lex Prime | 20261217 | 1.3461538462s | 64 | 127 | 11.5302196374s | 0 |
+| Braton Prime | 20261220 | 11.1717716479s | 64 | 293 | 99.0000000000s | 0 |
+| Gram Prime | 20261218 | 27.0000000000s | 64 | 143 | 62.9989969876s | 0 |
+| Acceltra Prime / Rocket Explosion | 20261219 | 3.4736842105s | 64 | 138 | 14.2000000000s | 0 |
+
+Across all profiles, **256 exact legal builds** were sampled with no improvement. The sampler examined **701 of 144,219,670 raw proposals (0.000486%)**. All regenerated baselines match D215 by mod set, exact score, and Forma count; sampled builds passed capacity/three-Forma checks. This remains a sparse local sample, not exhaustive or global-optimality evidence, native Underframe parity/superiority, or live-game accuracy. Optimizer timing is uncontrolled local Node time, not browser Worker latency. Seeds and exact candidates are in `scripts/fixtures/tennohubD230CrossClassExpectedTtkPostD226FourModHoldout20261213.json`.
