@@ -1,0 +1,50 @@
+{
+  "method": "Independent Binomial(7, 0.5) count oracle; each successful independent proc doubles the 10-damage hit before a 30-Health cap",
+  "procCount": 7,
+  "outcomes": [
+    {
+      "successfulProcs": 0,
+      "probability": 0.0078125,
+      "appliedDamage": 10
+    },
+    {
+      "successfulProcs": 1,
+      "probability": 0.0546875,
+      "appliedDamage": 20
+    },
+    {
+      "successfulProcs": 2,
+      "probability": 0.1640625,
+      "appliedDamage": 30
+    },
+    {
+      "successfulProcs": 3,
+      "probability": 0.2734375,
+      "appliedDamage": 30
+    },
+    {
+      "successfulProcs": 4,
+      "probability": 0.2734375,
+      "appliedDamage": 30
+    },
+    {
+      "successfulProcs": 5,
+      "probability": 0.1640625,
+      "appliedDamage": 30
+    },
+    {
+      "successfulProcs": 6,
+      "probability": 0.0546875,
+      "appliedDamage": 30
+    },
+    {
+      "successfulProcs": 7,
+      "probability": 0.0078125,
+      "appliedDamage": 30
+    }
+  ],
+  "exactCappedDamage": 29.296875,
+  "modeledDamage": 29.296875,
+  "remainingHealth": 0.703125,
+  "matchesExact": true
+}

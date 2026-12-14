@@ -45,6 +45,7 @@ type DamageKey = DamageType;
 
 const EMPTY_EXTERNAL_STATUS_TYPE_SET: ReadonlySet<ExternalStatusType> = new Set();
 const EMPTY_WEAPON_UNIQUE_STATUS_TYPES: readonly WeaponUniqueStatusType[] = [];
+const MAX_EXACT_NONCRITICAL_PROC_OUTCOMES = 4_096;
 
 const DAMAGE_KEYS: DamageKey[] = [...DAMAGE_TYPES];
 
@@ -1165,25 +1166,26 @@ function getCriticalTierOutcomes(critChance: number, enhancementChance: number):
 function getNonCriticalProcOutcomes(
     procs: readonly NonCriticalHitDamageProc[],
 ): HitDamageMultiplierOutcome[] {
-    if (procs.length > 6) {
-        const meanMultiplier = procs.reduce((multiplier, proc) => {
-            const chance = Math.max(0, Math.min(1, Number.isFinite(proc.chance) ? proc.chance : 0));
-            const bonus = Math.max(0, Number.isFinite(proc.damageBonus) ? proc.damageBonus : 0);
-            return multiplier * (1 + chance * bonus);
-        }, 1);
-        return [{ multiplier: meanMultiplier, probability: 1 }];
-    }
+    const meanMultiplier = procs.reduce((multiplier, proc) => {
+        const chance = Math.max(0, Math.min(1, Number.isFinite(proc.chance) ? proc.chance : 0));
+        const bonus = Math.max(0, Number.isFinite(proc.damageBonus) ? proc.damageBonus : 0);
+        return multiplier * (1 + chance * bonus);
+    }, 1);
     let outcomes: HitDamageMultiplierOutcome[] = [{ multiplier: 1, probability: 1 }];
     for (const proc of procs) {
         const chance = Math.max(0, Math.min(1, Number.isFinite(proc.chance) ? proc.chance : 0));
         const bonus = Math.max(0, Number.isFinite(proc.damageBonus) ? proc.damageBonus : 0);
         if (chance <= 0 || bonus <= 0) continue;
-        outcomes = outcomes.flatMap((outcome) => [
+        const nextOutcomes = normalizeHitDamageMultiplierOutcomes(outcomes.flatMap((outcome) => [
             { multiplier: outcome.multiplier, probability: outcome.probability * (1 - chance) },
             { multiplier: outcome.multiplier * (1 + bonus), probability: outcome.probability * chance },
-        ]);
+        ]));
+        if (nextOutcomes.length > MAX_EXACT_NONCRITICAL_PROC_OUTCOMES) {
+            return [{ multiplier: meanMultiplier, probability: 1 }];
+        }
+        outcomes = nextOutcomes;
     }
-    return normalizeHitDamageMultiplierOutcomes(outcomes);
+    return outcomes;
 }
 
 function getHitDamageOutcomesForCritChance(

@@ -1725,6 +1725,41 @@ describe("target damage progress across defense pools", () => {
         expect(result.uncappedDamageByPool.health).toBeCloseTo(1_100, 8);
     });
 
+    it("keeps more than six noncritical proc outcomes exact at a Health cap", () => {
+        const procCount = 7;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 },
+            health: 30,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            nonCriticalHitDamageProcs: Array.from({ length: procCount }, () => ({
+                chance: 0.5,
+                damageBonus: 1,
+            })),
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+        });
+
+        let exactCappedDamage = 0;
+        let binomialCoefficient = 1;
+        for (let successfulProcs = 0; successfulProcs <= procCount; successfulProcs++) {
+            if (successfulProcs > 0) {
+                binomialCoefficient = binomialCoefficient *
+                    (procCount - successfulProcs + 1) / successfulProcs;
+            }
+            exactCappedDamage += binomialCoefficient / (2 ** procCount) *
+                Math.min(30, 10 * (2 ** successfulProcs));
+        }
+
+        expect(exactCappedDamage).toBeCloseTo(29.296875, 12);
+        expect(result.directDamageByPool.health).toBeCloseTo(exactCappedDamage, 10);
+        expect(result.remainingPools.health).toBeCloseTo(30 - exactCappedDamage, 10);
+    });
+
     it("preserves noncritical proc outcomes in finite encounter scoring", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

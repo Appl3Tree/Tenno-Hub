@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D298 fractional projectile DoT seed histories)
+## CURRENT CHECKPOINT — 2026-12-14 (D299 bounded noncritical-proc outcome histories)
+
+- **Shared math correction:** independent noncritical hit-proc outcomes no longer collapse to one mean multiplier solely because there are more than six configured procs. The scorer now coalesces exact multiplier states incrementally up to **4,096 outcomes**, then retains the explicit mean fallback if the bound is exceeded.
+- **Capped-hit oracle:** seven independent 50% procs each double a 10-damage hit against 30 Health. An independent `Binomial(7, 0.5)` oracle gives **29.296875** expected applied damage and **0.703125** remaining Health. The old mean-hit path returned 30; the bounded exact distribution matches the oracle.
+- **Validation / limits:** all **307/307** `targetDamage.test.ts` tests pass; the D299 diagnostic fixture and focused Devouring Attrition test pass; TypeScript, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The combined `targetDamage` + `damageCalc` run had **509/513** tests pass; four unrelated `damageCalc` catalog-availability assertions failed because Eximus Advantage, Combat Reload, and Range Advantage mods were absent from this checkout's loaded weapon catalogs. The build retains its existing large-chunk warning. The 4,096-outcome bound remains; larger distinct distributions use the mean fallback. This synthetic oracle is not live-game accuracy or Underframe parity evidence.
+- **Fixture / reproduction:** `scripts/fixtures/tennohubD299NoncriticalProcCap20261214.json`; exact oracle command and regression are documented in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D298 fractional projectile DoT seed histories)
 
 - **Shared math correction:** raised the fractional-projectile seed-history gate to the same **511 rolls per projectile** ceiling. This removes the last six-roll guard from the shared per-projectile status/DoT history path; exact fractional projectile presence still uses the existing bounded floor/ceiling branches and vector-count budget.
 - **Independent oracle:** at 1.5 expected projectiles with seven rolls per projectile, the independent one-/two-projectile binomial and critical-mask results average to **14.375** direct Health damage and **7.0411834717** first-tick Slash damage. The model matches exactly; the stale fractional fallback returned **10.625** Slash damage. Expected applications are **5.25 Slash + 5.25 Radiation**.

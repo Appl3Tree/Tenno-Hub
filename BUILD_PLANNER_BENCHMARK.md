@@ -1,3 +1,23 @@
+# D299-BOUNDED-NONCRITICAL-PROC-OUTCOMES-20261214
+
+Removed the shortcut that replaced all noncritical hit-proc outcomes with one mean multiplier whenever the build contained more than six such procs. The scorer now coalesces exact independent outcomes incrementally up to **4,096 distinct multiplier states**; only distributions exceeding that bound use the existing mean fallback. The incremental coalescing keeps memory and work bounded while allowing repeated/equivalent proc results to merge.
+
+The synthetic capped-hit profile uses seven independent 50% procs, each doubling a 10-damage hit against 30 Health. An independent `Binomial(7, 0.5)` enumeration scores each hit after the Health cap and yields **29.296875** expected applied damage with **0.703125** remaining Health. The previous mean-hit path scored the hit at 30 damage and depleted the target. The bounded exact model matches the binomial oracle.
+
+`targetDamage.test.ts` passes **307/307**, and the focused Devouring Attrition test passes; TypeScript, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. A combined `targetDamage` + `damageCalc` run passed **509/513** tests; its four failures were unrelated catalog-availability assertions for Eximus Advantage, Combat Reload, and Range Advantage mods absent from this checkout's loaded catalogs. The build retains its existing large-chunk warning. This synthetic math oracle is not live-game accuracy or Underframe parity evidence.
+
+Reproduce the oracle and regression with:
+
+```powershell
+node --import tsx/esm scripts/diagnoseD299NoncriticalProcCap.ts > scripts/fixtures/tennohubD299NoncriticalProcCap20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b --pretty false
+npx eslint src/domain/logic/damageCalc.ts src/domain/logic/targetDamage.ts src/domain/logic/__tests__/targetDamage.test.ts scripts/diagnoseD299NoncriticalProcCap.ts
+git diff --check
+```
+
+Fixture: `scripts/fixtures/tennohubD299NoncriticalProcCap20261214.json`. Regression: `keeps more than six noncritical proc outcomes exact at a Health cap` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 # D298-FRACTIONAL-PROJECTILE-DOT-SEED-HISTORIES-THROUGH-511-20261214
 
 Raised the fractional-projectile presence gate to the same **511 rolls per projectile** limit as the exact joint status/DoT seed-vector paths. Fractional multishot still branches over its canonical floor/ceiling projectile counts, and the existing per-vector outcome and encounter-state budgets remain in force.
