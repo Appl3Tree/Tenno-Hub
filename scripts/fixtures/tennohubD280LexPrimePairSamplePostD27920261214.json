@@ -1,0 +1,114 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 100000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 100000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261228,
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 63,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Caustic Fortuity",
+      "rank": 3
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 1.3461538461538458,
+  "optimizerDps": 74285.71428571428,
+  "optimizerFormaUsed": 2,
+  "optimizerElapsedMs": 51353.3,
+  "rawProposalUniverse": 54684,
+  "rawProposalsExamined": 188,
+  "rawProposalCoveragePercent": 0.344,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 68.085,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 3.0000000000000027,
+  "bestSampledDps": 33333.33333333331,
+  "maximumSampledDps": 33333.33333333331,
+  "maximumDpsSampleTtkSeconds": 3.0000000000000027,
+  "bestSampledRemovedMods": [
+    "Scorch",
+    "Anemic Agility"
+  ],
+  "bestSampledAddedMods": [
+    "Jolt",
+    "Pummel"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Fortuity",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Pummel",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

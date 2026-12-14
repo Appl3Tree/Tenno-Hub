@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D279 post-D276 cross-class exact neighborhoods)
+## CURRENT CHECKPOINT — 2026-12-14 (D280 post-D279 cross-class pair samples)
+
+- **Coordinated swaps:** sampled **128 exact legal two-mod replacements** each for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. All four optimizer builds, TTK/DPS, and Forma counts reproduce D279; all sampled best builds fit within three Forma.
+- **Results:** no improvement in **512 legal pairs**. Best sampled TTKs are **3.000000s / 22.733925s / 31.950685s / 6.200000s**, all slower than the corresponding **1.346154s / 11.171772s / 27.000000s / 3.473684s** baselines. The sampler examined **924 of 203,392 raw proposals (0.454%)**, so this is sparse bounded evidence, not exhaustive pair search.
+- **Runtime / limits:** optimizer calls totaled **477.091s** in uncontrolled desktop Node runs, excluding pair rescoring. This is not browser Worker latency, global-optimality evidence, or native Underframe superiority.
+- **Fixtures / reproduction:** `scripts/fixtures/tennohubD280{LexPrime,BratonPrime,GramPrime,AcceltraPrime}PairSamplePostD27920261214.json`; commands and per-profile details are in `BUILD_PLANNER_BENCHMARK.md`. No production code changed.
+
+## Historical checkpoint — 2026-12-14 (D279 post-D276 cross-class exact neighborhoods)
 
 - **Candidate stability:** regenerated the Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK builds. All four match D277 exactly in candidate mod list, TTK/DPS, and Forma count. Exact legal one-mod add/remove/replacement audits found no improvement across **420 / 308 / 363 / 404** neighbors (**1,495 total**).
 - **Scores:** candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; each best one-mod neighbor ties its baseline. Builds fit the same eight-slot, Catalyst, up-to-three-Forma search constraints.

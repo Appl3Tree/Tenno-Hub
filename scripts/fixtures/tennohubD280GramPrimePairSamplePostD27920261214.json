@@ -1,0 +1,114 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 2700 Armor",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 2700
+  },
+  "conditionalState": "realistic",
+  "seed": 20261230,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Condition Overload",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 26.99999999999999,
+  "optimizerDps": 74074.0740740741,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 50355,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 211,
+  "rawProposalCoveragePercent": 0.44,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 60.664,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 31.950684603170032,
+  "bestSampledDps": 62596.467801555904,
+  "maximumSampledDps": 62596.467801555904,
+  "maximumDpsSampleTtkSeconds": 31.950684603170032,
+  "bestSampledRemovedMods": [
+    "Galvanized Elementalist",
+    "Galvanized Steel"
+  ],
+  "bestSampledAddedMods": [
+    "Melee Elementalist",
+    "Molten Impact"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Molten Impact",
+        "rank": 5
+      },
+      {
+        "name": "Condition Overload",
+        "rank": 5
+      },
+      {
+        "name": "Melee Elementalist",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

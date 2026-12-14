@@ -1,3 +1,27 @@
+# D280-POST-D279-CROSS-CLASS-EXPECTED-TTK-PAIR-SAMPLES-20261214
+
+Sampled **128 exact legal two-mod replacements** around each D279 Realistic finite Expected TTK candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. All optimizer candidate builds, TTK/DPS scores, and Forma counts reproduce D279 exactly, and every best sampled build is capacity-legal within eight slots, a Catalyst, and up to three Forma.
+
+| Weapon / attack | Candidate TTK | Best sampled TTK | Legal pairs | Raw proposals examined / universe | Seed | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.346154s | 3.000000s | 128 | 188 / 54,684 | 20261228 | 51.353s |
+| Braton Prime / Normal Attack | 11.171772s | 22.733925s | 128 | 324 / 49,560 | 20261229 | 318.256s |
+| Gram Prime / Normal Attack | 27.000000s | 31.950685s | 128 | 211 / 47,908 | 20261230 | 50.355s |
+| Acceltra Prime / Rocket Explosion | 3.473684s | 6.200000s | 128 | 201 / 51,240 | 20261231 | 57.127s |
+
+No sample improved the candidate across **512 legal pairs**. The sampler examined **924 of 203,392 raw proposals (0.454%)**, so this is a sparse coordinated-swap miss check, not exhaustive pair search. Optimizer calls totaled **477.091s** in uncontrolled desktop Node runs; pair scoring time is additional, and these are not browser Worker timings.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=128 --seed=20261228 --swap-size=2 --output=scripts/fixtures/tennohubD280LexPrimePairSamplePostD27920261214.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Braton Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=128 --seed=20261229 --swap-size=2 --output=scripts/fixtures/tennohubD280BratonPrimePairSamplePostD27920261214.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --samples=128 --seed=20261230 --swap-size=2 --output=scripts/fixtures/tennohubD280GramPrimePairSamplePostD27920261214.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=128 --seed=20261231 --swap-size=2 --output=scripts/fixtures/tennohubD280AcceltraPrimePairSamplePostD27920261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD280LexPrimePairSamplePostD27920261214.json`, `scripts/fixtures/tennohubD280BratonPrimePairSamplePostD27920261214.json`, `scripts/fixtures/tennohubD280GramPrimePairSamplePostD27920261214.json`, and `scripts/fixtures/tennohubD280AcceltraPrimePairSamplePostD27920261214.json`. This sample does not prove global optimality, native Underframe parity/superiority, or live-game accuracy. No production code changed.
+
 # D279-POST-D276-CROSS-CLASS-EXACT-ONE-MOD-NEIGHBORHOODS-20261214
 
 Regenerated the four D277 Realistic finite Expected TTK optimizer candidates after D276 widened exact per-event DoT count histories through 255. The optimizer reproduced each D277 candidate mod list, TTK/DPS, and Forma count exactly. All builds are capacity-valid within eight slots, a Catalyst, and up to three Forma.
