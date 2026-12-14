@@ -286,7 +286,8 @@ const GENERIC_COMPONENT_SLOT_NAMES = new Set<string>([
 
 function buildFoundryOverrides(
     wfdataRaw: any,
-    wfcdItemsByPath: Record<string, { name?: unknown }>
+    wfcdItemsByPath: Record<string, { name?: unknown }>,
+    lotusItemsByPath: Record<string, any>
 ): FoundryOverrides {
     const byPath: Record<string, string> = {};
     const byResultItemType: Record<string, string> = {};
@@ -319,11 +320,18 @@ function buildFoundryOverrides(
                         : slotName;
 
             byPath[path] = baseLabel;
-
-            if (path.startsWith("/Lotus/Types/Recipes/Weapons/WeaponParts/")) {
-                byResultItemType[path] = baseLabel;
-            }
+            byResultItemType[path] = baseLabel;
         }
+    }
+
+    for (const [recipePath, recipe] of Object.entries(lotusItemsByPath)) {
+        if (!isRecipeItem(recipe)) continue;
+        const resultPath = getResultItemType(recipe);
+        if (!resultPath || resultPath === recipePath) continue;
+        const resultLabel = byPath[resultPath]
+            ?? safeString(wfcdItemsByPath[resultPath]?.name)
+            ?? safeString(lotusItemsByPath[resultPath]?.name);
+        if (resultLabel) byPath[recipePath] = /\bblueprint$/i.test(resultLabel) ? resultLabel : `${resultLabel} Blueprint`;
     }
 
     return { byPath, byResultItemType };
@@ -335,9 +343,6 @@ function isRecipeItem(rec: any): boolean {
 
     const pc = safeString(rec?.data?.ProductCategory);
     if (pc === "Recipes") return true;
-
-    const path = safeString(rec?.path) ?? "";
-    if (path && path.toLowerCase().startsWith("/lotus/types/recipes/")) return true;
 
     return false;
 }
@@ -352,10 +357,6 @@ function getResultItemType(rec: any): string | null {
     return null;
 }
 
-function isWeaponPartRecipePath(pathKey: string): boolean {
-    return String(pathKey).startsWith("/Lotus/Types/Recipes/Weapons/WeaponParts/");
-}
-
 function applyFoundryOverrideName(
     pathKey: string,
     wfcdRec: any | null,
@@ -365,12 +366,6 @@ function applyFoundryOverrideName(
     // 1) Direct path match
     const direct = ov.byPath[pathKey];
     if (direct) {
-        // Critical: WeaponParts recipe-path records must NOT be forced into "... Blueprint".
-        // These are treated as craftable outputs in the farming layer (data:crafting).
-        if (isWeaponPartRecipePath(pathKey)) {
-            return direct;
-        }
-
         const srcName =
             safeString(wfcdRec?.name) ??
             safeString(lotusRec?.name) ??
@@ -391,17 +386,11 @@ function applyFoundryOverrideName(
     // 2) Recipe items: name as "<ResultLabel> Blueprint" when safe
     const merged = lotusRec ?? wfcdRec;
     if (merged && isRecipeItem(merged)) {
-        // Critical: Do NOT auto-name WeaponParts recipe records as "... Blueprint".
-        // That breaks the farming crafted-output rule and reintroduces unknown-acquisition.
-        if (isWeaponPartRecipePath(pathKey)) {
-            return null;
-        }
-
         const r = getResultItemType(merged);
-        if (r) {
+        if (r && r !== pathKey) {
             const resultLabel = ov.byResultItemType[r];
             if (resultLabel) {
-                return `${resultLabel} Blueprint`;
+                return /\bblueprint$/i.test(resultLabel) ? resultLabel : `${resultLabel} Blueprint`;
             }
         }
     }
@@ -512,7 +501,7 @@ export function buildFullCatalog(): FullCatalog {
     const legacyUpgradesByPath = parseJsonMap("legacy upgrade identities", legacyUpgradesJson);
 
     const wfdataJson = buildWfdataFromExternal();
-    const foundryOverrides = buildFoundryOverrides(wfdataJson, wfcdItemsByPath);
+    const foundryOverrides = buildFoundryOverrides(wfdataJson, wfcdItemsByPath, lotusItemsByPath);
 
     const allowBase = buildInventoryAllowSetFromWfdata(wfdataJson);
     const inventoryAllow = extendAllowWithRecipesProducingAllowed(allowBase, lotusItemsByPath);

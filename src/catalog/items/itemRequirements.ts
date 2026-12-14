@@ -72,9 +72,6 @@ function isRecipeLike(rec: any): boolean {
     const parent = safeString(rec?.parent) ?? "";
     if (parent === "/Lotus/Types/Game/RecipeItem") return true;
 
-    const path = safeString(rec?.path) ?? "";
-    if (path.toLowerCase().startsWith("/lotus/types/recipes/")) return true;
-
     const pc = safeString(rec?.data?.ProductCategory);
     if (pc === "Recipes") return true;
 
@@ -146,25 +143,11 @@ function canonicalizeComponentCatalogId(cid: CatalogId): CatalogId {
     return outCid;
 }
 
-/**
- * Treat a recipe record as "blueprint-ish" only if it looks like an actual foundry/research blueprint,
- * not a bogus/derived "resource blueprint" or garbage edge that causes Control Module-style false recipes.
- *
- * Deterministic rule (no guessing):
- * - the record must be a RecipeItem AND
- * - the catalog displayName OR uniqueName-ish path strongly indicates Blueprint.
- */
-function isBlueprintishRecipeCatalogId(recipeCatalogId: CatalogId): boolean {
-    const rec: any = FULL_CATALOG.recordsById[recipeCatalogId] ?? null;
-    const name = String(rec?.displayName ?? rec?.name ?? "").toLowerCase();
-    const cid = String(recipeCatalogId).toLowerCase();
-
-    if (name.includes("blueprint")) return true;
-    if (cid.includes("blueprint")) return true;
-
-    return false;
+/** The record must be a RecipeItem with an explicit result identity. */
+function hasExplicitRecipeOutput(recipeCatalogId: CatalogId): boolean {
+    const merged = getMergedRecordForCatalogId(recipeCatalogId);
+    return Boolean(merged && isRecipeLike(merged) && getResultItemTypePath(merged));
 }
-
 /**
  * If wfcd-requirements has no entry keyed by the *output item* itself (common for weapons/frames),
  * resolve via a RecipeItem that produces that output:
@@ -179,32 +162,8 @@ function resolveRecipeRequirementsKeyForOutput(outputCatalogId: CatalogId, reqMa
     const outPath = catalogIdToLotusPath(outputCatalogId);
     if (!outPath) return null;
 
-    const candidates: CatalogId[] = [];
-
-    for (const cid of FULL_CATALOG.displayableInventoryItemIds ?? []) {
-        const s = String(cid);
-        if (!s.startsWith("items:/Lotus/Types/Recipes/")) continue;
-
-        const rec = FULL_CATALOG.recordsById[cid];
-        if (!rec) continue;
-
-        const raw: any = rec.raw as any;
-        const lotus = raw?.rawLotus ?? null;
-        const wfcd = raw?.rawWfcd ?? null;
-        const merged = lotus ?? wfcd ?? raw ?? null;
-
-        if (!merged || !isRecipeLike(merged)) continue;
-
-        const resultPath = getResultItemTypePath(merged);
-        if (!resultPath) continue;
-
-        if (resultPath === outPath) {
-            // Only accept if wfcd-requirements actually has this recipe key.
-            if (reqMap[String(cid)]) {
-                candidates.push(cid);
-            }
-        }
-    }
+    const candidates = (RECIPE_IDS_BY_RESULT_PATH.get(outPath) ?? [])
+        .filter((catalogId) => Boolean(reqMap[String(catalogId)]));
 
     if (candidates.length !== 1) return null;
     return candidates[0];
@@ -237,12 +196,6 @@ function getAllEntryForCatalogId(catalogId: CatalogId): AllLeanItemLike | null {
     return ALL_ITEMS_BY_UNIQUE.get(path) ?? null;
 }
 
-function isBlueprintLikeAllComponent(component: AllComponentLike): boolean {
-    const name = safeString(component?.name)?.toLowerCase() ?? "";
-    const uniqueName = safeString(component?.uniqueName)?.toLowerCase() ?? "";
-    return name === "blueprint" || name.endsWith(" blueprint") || uniqueName.includes("blueprint");
-}
-
 function requirementsFromAllOutputEntry(outputCatalogId: CatalogId, options?: { excludeBlueprint?: boolean }): ItemRequirement[] {
     const entry = getAllEntryForCatalogId(outputCatalogId);
     const components = Array.isArray(entry?.components) ? entry.components : [];
@@ -250,13 +203,12 @@ function requirementsFromAllOutputEntry(outputCatalogId: CatalogId, options?: { 
 
     const out: ItemRequirement[] = [];
     for (const component of components) {
-        if (options?.excludeBlueprint && isBlueprintLikeAllComponent(component)) continue;
-
         const uniqueName = safeString(component?.uniqueName);
         if (!uniqueName) continue;
 
         const cid = safeLotusPathToItemsCatalogId(uniqueName);
         if (!cid) continue;
+        if (options?.excludeBlueprint && isExplicitBlueprintForOutput(cid, outputCatalogId)) continue;
 
         const count =
             safeCount(component?.itemCount ?? 0)
@@ -274,20 +226,21 @@ function requirementsFromAllOutputEntry(outputCatalogId: CatalogId, options?: { 
 }
 
 function getAllBlueprintCatalogIdForOutput(outputCatalogId: CatalogId): CatalogId | null {
+    const outputPath = catalogIdToLotusPath(outputCatalogId);
+    if (!outputPath) return null;
     const entry = getAllEntryForCatalogId(outputCatalogId);
     const components = Array.isArray(entry?.components) ? entry.components : [];
 
     const blueprintCandidates = components
-        .filter(isBlueprintLikeAllComponent)
         .map((component) => safeString(component?.uniqueName))
         .filter((value): value is string => Boolean(value))
         .map((uniqueName) => safeLotusPathToItemsCatalogId(uniqueName))
-        .filter((value): value is CatalogId => Boolean(value));
+        .filter((value): value is CatalogId => Boolean(value))
+        .filter((catalogId) => isExplicitBlueprintForOutput(catalogId, outputCatalogId));
 
     if (blueprintCandidates.length !== 1) return null;
     return blueprintCandidates[0];
 }
-
 function getAllRequirementsForRecipeItem(recipeCatalogId: CatalogId): ItemRequirement[] {
     const merged = getMergedRecordForCatalogId(recipeCatalogId);
     if (!merged || !isRecipeLike(merged)) return [];
@@ -377,6 +330,21 @@ function getMergedRecordForCatalogId(catalogId: CatalogId): any | null {
     return lotus ?? wfcd ?? raw ?? null;
 }
 
+const RECIPE_IDS_BY_RESULT_PATH = new Map<string, CatalogId[]>();
+for (const catalogId of FULL_CATALOG.itemIds ?? []) {
+    if (!String(catalogId).startsWith("items:")) continue;
+    const merged = getMergedRecordForCatalogId(catalogId);
+    if (!merged || !isRecipeLike(merged)) continue;
+    const resultPath = getResultItemTypePath(merged);
+    if (!resultPath || !safeLotusPathToItemsCatalogId(resultPath)) continue;
+    const candidates = RECIPE_IDS_BY_RESULT_PATH.get(resultPath) ?? [];
+    candidates.push(catalogId);
+    RECIPE_IDS_BY_RESULT_PATH.set(resultPath, candidates);
+}
+for (const candidates of RECIPE_IDS_BY_RESULT_PATH.values()) {
+    candidates.sort((a, b) => String(a).localeCompare(String(b)));
+}
+
 function isDirectMarketPurchasableOutput(catalogId: CatalogId): boolean {
     const rec = FULL_CATALOG.recordsById[catalogId];
     if (!rec) return false;
@@ -395,7 +363,7 @@ function isDirectMarketPurchasableOutput(catalogId: CatalogId): boolean {
 }
 
 /**
- * Find the unique "blueprint-ish" RecipeItem CatalogId that produces the given output lotus path.
+ * Find the unique RecipeItem CatalogId that explicitly produces the given output Lotus path.
  * Fail-closed: if 0 or >1 candidates, return null.
  *
  * This is the key guard that prevents false "recipes" from creating Control Module ingredients.
@@ -404,24 +372,7 @@ function findUniqueBlueprintRecipeCatalogIdProducingOutput(outputCatalogId: Cata
     const outPath = catalogIdToLotusPath(outputCatalogId);
     if (!outPath) return null;
 
-    const candidates: CatalogId[] = [];
-
-    for (const cid of FULL_CATALOG.displayableInventoryItemIds ?? []) {
-        const s = String(cid);
-        if (!s.startsWith("items:/Lotus/Types/Recipes/")) continue;
-
-        if (!isBlueprintishRecipeCatalogId(cid)) continue;
-
-        const merged = getMergedRecordForCatalogId(cid);
-        if (!merged || !isRecipeLike(merged)) continue;
-
-        const resultPath = getResultItemTypePath(merged);
-        if (!resultPath) continue;
-
-        if (resultPath === outPath) {
-            candidates.push(cid);
-        }
-    }
+    const candidates = RECIPE_IDS_BY_RESULT_PATH.get(outPath) ?? [];
 
     if (candidates.length !== 1) return null;
     return candidates[0];
@@ -435,7 +386,7 @@ function findUniqueBlueprintRecipeCatalogIdProducingOutput(outputCatalogId: Cata
  * This creates the exact double-counting you saw (Ack & Brunt, etc).
  *
  * Fix (deterministic):
- * - If the WFCD component list contains a *single* recipe-like component that produces the output item,
+ * - If the WFCD component list contains a single recipe item that produces the output,
  *   then the output item's requirements are ONLY that blueprint component (and its count),
  *   and all other WFCD material requirements are ignored at this layer.
  *
@@ -464,9 +415,9 @@ function extractBlueprintComponentOnlyForOutput(outputCatalogId: CatalogId, def:
         const resultPath = getResultItemTypePath(merged);
         if (!resultPath) continue;
 
-        // Must be a blueprint-ish recipe and must produce this output.
+        // The recipe item must explicitly produce this exact output.
         if (resultPath !== outPath) continue;
-        if (!isBlueprintishRecipeCatalogId(cid)) continue;
+        if (!hasExplicitRecipeOutput(cid)) continue;
 
         blueprintCandidates.push({ cid, count: cnt });
     }
@@ -561,14 +512,13 @@ function recipeItemHasMeaningfulRequirements(recipeCatalogId: CatalogId, reqMap:
     return false;
 }
 
+function isExplicitBlueprintForOutput(blueprintCatalogId: CatalogId, outputCatalogId: CatalogId): boolean {
+    return hasExplicitRecipeOutput(blueprintCatalogId)
+        && getResultItemTypePath(getMergedRecordForCatalogId(blueprintCatalogId)) === catalogIdToLotusPath(outputCatalogId);
+}
 export function getCraftingBlueprintCatalogIdForOutput(outputCatalogId: CatalogId): CatalogId | null {
     const reqMap = parseMap(wfcdReqJson);
     const candidates = new Set<CatalogId>();
-
-    const siblingBlueprint = `${String(outputCatalogId)}Blueprint` as CatalogId;
-    if (FULL_CATALOG.recordsById[siblingBlueprint]) {
-        candidates.add(siblingBlueprint);
-    }
 
     const uniqueBlueprint = findUniqueBlueprintRecipeCatalogIdProducingOutput(outputCatalogId);
     if (uniqueBlueprint) {
@@ -591,15 +541,6 @@ export function getCraftingBlueprintCatalogIdForOutput(outputCatalogId: CatalogI
 
 function getCraftingBlueprintEdgeForOutput(outputCatalogId: CatalogId): ItemRequirementEdge | null {
     const raw = parseMap(wfcdReqJson);
-    const siblingBlueprint = `${String(outputCatalogId)}Blueprint` as CatalogId;
-    if (FULL_CATALOG.recordsById[siblingBlueprint] && recipeItemHasMeaningfulRequirements(siblingBlueprint, raw)) {
-        return {
-            catalogId: siblingBlueprint,
-            count: 1,
-            provenance: "derived-output-blueprint"
-        };
-    }
-
     const uniqueBlueprint = findUniqueBlueprintRecipeCatalogIdProducingOutput(outputCatalogId);
     if (uniqueBlueprint && recipeItemHasMeaningfulRequirements(uniqueBlueprint, raw)) {
         return {

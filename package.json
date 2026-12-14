@@ -27,6 +27,7 @@
     "generate:wiki-blueprints": "node --import tsx/esm scripts/generate/generateWikiBlueprints.ts",
     "generate:data": "npm run generate:warframe-items-all && tsx scripts/generate/generateLeanItems.ts && tsx scripts/generate/generatePublicExportIdentityCatalog.ts && tsx scripts/generate/generateLegacyUpgradeCatalog.ts && tsx scripts/generate/generateLeanWarframeAll.ts && tsx scripts/generate/generateLeanMods.ts && tsx scripts/generate/generateLeanRelicCatalog.ts && tsx scripts/generate/generateWfcdItems.ts && tsx scripts/generate/generateWfcdRequirements.ts && tsx scripts/generate/generateRelicMissionIndex.ts && tsx scripts/generate/generateWfcdAcquisition.ts && tsx scripts/generate/generateSourceLabelMap.ts && tsx scripts/generate/generateUnifiedItemAcquisition.ts && tsx scripts/generate/generateRelicGoalIndex.ts && tsx scripts/generate/generatePrimeAvailabilityIndex.ts",
     "refresh:data": "npm run update:data && npm run generate:data",
+    "refresh:alecaframe": "tsx scripts/refreshAlecaFrameData.ts",
     "test": "vitest run",
     "test:data-refresh": "vitest run scripts/__tests__",
     "test:watch": "vitest",

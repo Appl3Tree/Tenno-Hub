@@ -9,6 +9,40 @@ import { migrateToUserStateV2 } from "../migrations";
 import { PR } from "../../domain/ids/prereqIds";
 
 describe("progress pack inventory serialization", () => {
+    it("preserves separate item and blueprint inventory IDs through migration and backup round-trip", () => {
+        const outputId = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetComponent";
+        const blueprintId = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetBlueprint";
+        const state = makeDefaultState();
+        state.inventory.counts[outputId] = 2;
+        state.inventory.counts[blueprintId] = 1;
+        state.inventory.modRanks = { "/Lotus/Upgrades/Mods/Serration": 10 };
+        state.inventory.arcaneRanks = { "/Lotus/Upgrades/Mods/PrimaryMerciless": { "5": 1 } };
+        state.prereqs.completed[PR.VORS_PRIZE] = true;
+        state.goals = [{
+            id: "rhino-neuroptics-output",
+            type: "item",
+            catalogId: outputId,
+            qty: 1,
+            isActive: true,
+            createdAtIso: "2026-12-14T00:00:00.000Z",
+            updatedAtIso: "2026-12-14T00:00:00.000Z",
+        }];
+
+        const migrated = migrateToUserStateV2(JSON.parse(JSON.stringify(state)) as unknown)!;
+        expect(migrated.inventory.counts).toMatchObject({ [outputId]: 2, [blueprintId]: 1 });
+        expect(migrated.goals[0]?.catalogId).toBe(outputId);
+        expect(migrated.inventory.modRanks).toEqual({ "/Lotus/Upgrades/Mods/Serration": 10 });
+        expect(migrated.inventory.arcaneRanks).toEqual({ "/Lotus/Upgrades/Mods/PrimaryMerciless": { "5": 1 } });
+        expect(migrated.prereqs.completed[PR.VORS_PRIZE]).toBe(true);
+
+        const pack = ProgressPackSchemaV2.parse(JSON.parse(JSON.stringify(migrated)) as unknown);
+        const restored = replaceProgressPackState(pack);
+        expect(restored.inventory.counts).toMatchObject({ [outputId]: 2, [blueprintId]: 1 });
+        expect(restored.goals[0]?.catalogId).toBe(outputId);
+        expect(restored.inventory.modRanks).toEqual({ "/Lotus/Upgrades/Mods/Serration": 10 });
+        expect(restored.inventory.arcaneRanks).toEqual({ "/Lotus/Upgrades/Mods/PrimaryMerciless": { "5": 1 } });
+    });
+
     it("preserves saved Heat, Gas, and Strain Infection assumptions through profile export and restore", () => {
         const source = makeDefaultState();
         source.modBuilder = {
