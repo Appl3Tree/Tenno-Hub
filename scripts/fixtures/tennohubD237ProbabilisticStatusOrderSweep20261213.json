@@ -1,0 +1,61 @@
+{
+  "id": "D237-PROBABILISTIC-STATUS-ORDER-PERMUTATION-SWEEP-20261213",
+  "method": {
+    "purpose": "Exercise status/input map order under supported joint status and discrete critical-hit pool histories.",
+    "permutations": "All 120 property orders of Slash, Heat, Electricity, Toxin, and Gas across each target profile. Status-weight, direct-damage, and both DoT maps use varying insertion orders.",
+    "profiles": [
+      {
+        "overguard": 10,
+        "maxAttacks": 3,
+        "faction": "Grineer",
+        "health": 100,
+        "armor": 300,
+        "shields": 0
+      },
+      {
+        "overguard": 5,
+        "maxAttacks": 3,
+        "faction": "Grineer",
+        "health": 500,
+        "armor": 2700,
+        "shields": 20
+      },
+      {
+        "overguard": 20,
+        "maxAttacks": 2,
+        "faction": "Corpus",
+        "health": 20,
+        "armor": 0,
+        "shields": 10
+      }
+    ],
+    "attack": {
+      "expectedProjectiles": 2,
+      "expectedDamageMultiplier": 2,
+      "critChance": 0.5,
+      "critMultiplier": 2,
+      "statusRollsPerAttack": 2
+    },
+    "statusAssumptions": "Viral, Cold, Slash, Electricity, and Toxin each have 0.15 status weight; Heat and Gas are zero. Slash/Electricity/Toxin have explicit per-application DoT values; no forced statuses are applied.",
+    "comparison": "Compare TTK, direct/status damage by pool, remaining pools, status applications, total damage, and DPS after recursively sorting object keys; arrays and numeric values remain exact.",
+    "limits": [
+      "Three target profiles and this bounded status shape only.",
+      "This verifies input order under the calculator model; it does not validate all state branches or live-game same-time event semantics.",
+      "State-budget overflow and unsupported status mixtures still fall back to mean-field behavior."
+    ]
+  },
+  "result": {
+    "dotTypes": [
+      "slash",
+      "heat",
+      "electricity",
+      "toxin",
+      "gas"
+    ],
+    "permutationsPerProfile": 120,
+    "profiles": 3,
+    "orderingsScored": 360,
+    "mismatches": 0,
+    "examples": []
+  }
+}

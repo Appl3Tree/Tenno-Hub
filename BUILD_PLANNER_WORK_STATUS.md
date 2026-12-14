@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D237 probabilistic joint-history order audit)
+
+- **Exact-history determinism:** repeated all 120 five-DoT input-map orders across three mixed-defense targets with probabilistic Viral/Cold/Slash/Electricity/Toxin rolls, two projectiles, and 50% critical chance. This shape enables the bounded joint status histories and discrete hit/pool branches.
+- **Results:** **360 orderings scored, zero mismatches** in TTK, damage by pool, remaining pools, status applications, total damage, or DPS.
+- **Validation:** diagnostic, `npx tsc -b`, focused ESLint, and diff check pass.
+- **Fixture and script:** `scripts/fixtures/tennohubD237ProbabilisticStatusOrderSweep20261213.json`, `scripts/diagnoseD237ProbabilisticOrder.ts`.
+- **Limits:** three profiles and one supported status shape; does not prove all branch combinations or gameplay event semantics. State-budget overflow and unsupported mixtures still use mean-field fallback.
+- **Next:** examine the documented mean-field fallback for a bounded cross-class analytical mismatch; keep weapon-specific mechanics paused.
 ## CURRENT CHECKPOINT — 2026-12-13 (D236 five-status input-order audit)
 
 - **Shared scorer determinism audit:** expanded beyond D231's two-status pairs to all **120 property orders** of Slash, Heat, Electricity, Toxin, and Gas across 54 Grineer Health/Shield/Overguard/Armor profiles.
