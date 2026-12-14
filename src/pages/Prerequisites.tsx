@@ -5,7 +5,9 @@ import { describePrereqCondition } from "../catalog/prereqs/prereqRegistry";
 import { computeUnlockGraphSnapshot } from "../domain/logic/unlockGraph";
 import { deriveCompletedMap, isAutoTrackedPrereq } from "../domain/logic/syndicatePrereqs";
 import { useTrackerStore } from "../store/store";
+import { PR } from "../domain/ids/prereqIds";
 import type { UserStateV2 } from "../domain/models/userState";
+import { TAU_PROLOGUE_PREREQUISITES } from "./starChart/starChartAccess";
 import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 
 type StatusFilter = "all" | "incomplete" | "complete";
@@ -14,6 +16,11 @@ const EMPTY_COMPLETED_MAP: Record<string, boolean> = {};
 const EMPTY_INVENTORY_COUNTS: Record<string, number> = {};
 const EMPTY_INTRINSICS: Record<string, number> = {};
 const EMPTY_SYNDICATES: UserStateV2["syndicates"] = [];
+const SPOILER_GATED_QUEST_IDS = new Set<string>([
+    PR.DUVIRI_PARADOX,
+    ...TAU_PROLOGUE_PREREQUISITES,
+    PR.TAU_QUEST,
+]);
 
 // ── Chevron icon ──────────────────────────────────────────────────────────────
 function Chevron({ open }: { open: boolean }) {
@@ -265,7 +272,25 @@ export default function Prerequisites() {
                                     const missingAnyLabels = st.missingAnyPrerequisites.length > 0
                                         ? [`Either ${st.missingAnyPrerequisites.map((id) => labelFor(id)).join(" or ")}`]
                                         : [];
-                                    const missingLabels = [...st.missingPrereqs.map((m) => labelFor(m)), ...missingAnyLabels, ...missingConditionLabels];
+                                    const tauPrerequisiteLabels = d.id === PR.TAU_QUEST
+                                        ? TAU_PROLOGUE_PREREQUISITES
+                                            .filter((prerequisiteId) => mergedMap[prerequisiteId] !== true)
+                                            .map(labelFor)
+                                        : [];
+                                    const missingLabels = [...new Set([
+                                        ...st.missingPrereqs.map((m) => labelFor(m)),
+                                        ...missingAnyLabels,
+                                        ...missingConditionLabels,
+                                        ...tauPrerequisiteLabels,
+                                    ])];
+                                    const spoilerGatedQuest = SPOILER_GATED_QUEST_IDS.has(d.id);
+                                    const spoilerPrerequisitesIncomplete = spoilerGatedQuest && missingLabels.length > 0;
+                                    const completionCheckboxDisabled = !st.completed && (
+                                        missingProgressionLabels.length > 0 || spoilerPrerequisitesIncomplete
+                                    );
+                                    const completionCheckboxTitle = completionCheckboxDisabled
+                                        ? `Complete and mark ${missingLabels.join(", ")} before marking ${d.label} complete.`
+                                        : undefined;
 
                                     return (
                                         <div
@@ -298,10 +323,10 @@ export default function Prerequisites() {
                                                         <input
                                                             type="checkbox"
                                                             checked={st.completed}
-                                                            disabled={missingProgressionLabels.length > 0 && !st.completed}
-                                                            title={missingProgressionLabels.length > 0 && !st.completed
+                                                            disabled={completionCheckboxDisabled}
+                                                            title={completionCheckboxTitle ?? (missingProgressionLabels.length > 0 && !st.completed
                                                                 ? `Available in the progression plan after ${missingProgressionLabels.join(", ")}.`
-                                                                : undefined}
+                                                                : undefined)}
                                                             onChange={(e) => setPrereqCompleted(d.id, e.target.checked)}
                                                             className="w-4 h-4 accent-emerald-500"
                                                         />

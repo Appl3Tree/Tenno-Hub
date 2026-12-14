@@ -2,6 +2,7 @@
 // src/utils/profileImport.ts
 import type { SyndicateState } from "../domain/types";
 import { isOverLevelWeapon } from "../domain/catalog/overLevelWeapons";
+import { STAR_CHART_SOURCE_ID_TO_NODE_ID } from "../domain/catalog/starChart/nodes";
 
 // ---------------------------------------------------------------------------
 // Affiliation tag → canonical syndicate ID mapping.
@@ -612,6 +613,22 @@ const SOL_NODE_TO_NODE_ID: Record<string, string> = {
     "SolNode906": "node:mr/eris/ixodes",
     "SolNode907": "node:mr/void/ani",
     "SolNode908": "node:mr/void/belenus",
+    // TauNode tags (Update 45 Tau System missions)
+    "TauNode102": "node:mr/fornax/assassination",
+    "TauNode104": "node:mr/fornax/void-cascade",
+    "TauNode112": "node:mr/fornax/mayhem",
+    "TauNode120": "node:mr/fornax/racket",
+    "TauNode122": "node:mr/fornax/spy",
+    "TauNode124": "node:mr/fornax/survival",
+    "TauNode151": "node:mr/perita/olivine",
+    "TauNode152": "node:mr/perita/ooid",
+    "TauNode153": "node:mr/perita/garnet",
+    "TauNode154": "node:mr/perita/silica",
+    "TauNode155": "node:mr/perita/coral",
+    "TauNode156": "node:mr/perita/basalt",
+    // Current source Node.json identities override the legacy SolNode lookup
+    // where DE has reassigned node tags to current chart locations.
+    ...STAR_CHART_SOURCE_ID_TO_NODE_ID,
     // SettlementNode tags (Phobos expansion nodes)
     "SettlementNode1": "node:mr/phobos/roche",
     "SettlementNode2": "node:mr/phobos/skyresh",

@@ -92,6 +92,7 @@ export const PR = {
     TAU_PROLOGUE_LUA:       "quest_tau_prologue_lua",       // First released Prologue to Tau quest; requires The Hex and The Old Peace
     TAU_PROLOGUE_VESSEL:    "quest_tau_prologue_vessel",    // Second released Prologue to Tau quest; requires Lua
     TAU_PROLOGUE_ERIS_MORTEM: "quest_tau_prologue_eris_mortem", // Third released Prologue to Tau quest; requires Vessel
+    TAU_QUEST:              "quest_tau",                      // Unlocks access to the Tau System; req. Prologue to Tau chapters
 
     // =========================================================================
     // SIDE QUESTS — Feature Gates
