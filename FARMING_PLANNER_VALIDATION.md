@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14
 Baseline commit: `fd9ed14507fffdf05e1a8122ea4a36a42b3db426`
-Current branch base: `origin/main` at `eaaafe20` (latest commit adds benchmark fixtures only)
+Current branch base: `origin/main` at `e6dff85cee677fa33dfbfac6fd1a67cd09856cce`
 
 ## Acceptance matrix
 
@@ -34,7 +34,7 @@ Current branch base: `origin/main` at `eaaafe20` (latest commit adds benchmark f
 | `npm run audit:prerequisites` | Pass | 162 entries; no unresolved references or cycles. |
 | `npm run audit:unknown-sources` | Pass with generated output | Aggregate coverage: 24,528 catalog rows; 21,831 displayable; 14,229 with acquisition; 10,299 without; 9,895 displayable without; 342 placeholder blueprints; 6 zero-source recipes; 24 coarse mappings. The command wrote two generated audit files; both were restored. |
 | Focused ESLint (18 related files) | Fail (existing baseline) | 288 errors and 3 warnings, mainly `@typescript-eslint/no-explicit-any`. |
-| `git -c core.whitespace=cr-at-eol diff --check` | Pending | Run after documentation, rebase and final staging. |
+| `git -c core.whitespace=cr-at-eol diff --check` | Pass | Rechecked after the current-base documentation and generated route update. A cached check is still required after staging. |
 
 The first `npm test -- --reporter=dot` attempt was invalid because npm treated the option as configuration and Vite could not create `.vite-temp` in the sandbox. A plain full run overlapped a writing audit and was inconclusive. A later clean direct Vitest run consumed substantial CPU/memory without reaching a summary and was stopped. Milestone 0 is blocked on obtaining a complete report; do not call either run a pass.
 
@@ -86,20 +86,24 @@ M2 provenance limits: route evidence is attributed to the WFCD data snapshot act
 
 | Command / check | Result | Notes |
 | --- | --- | --- |
-| Cross-milestone focused regression | Pass, 153 tests / 22 files | Bounded Vitest run covering archive/profile migration, exact recipes and route identities, shared requirements, relic reward IDs, source prerequisites, M4 accessibility, preference persistence, route loading and versioned overrides. Run with `--configLoader runner --pool=forks --maxWorkers=1 --no-file-parallelism --reporter=dot`. |
+| Cross-milestone focused regression | Pass, 164 tests / 22 files | Rerun after the latest-main rebase and final route-normalizer lint fix. Covers archive/profile migration, exact recipes and route identities, shared requirements, relic reward IDs, source prerequisites, M4 accessibility, preference persistence, route loading and versioned overrides. Run with `--configLoader runner --pool=forks --maxWorkers=1 --no-file-parallelism --reporter=dot`. |
 | Override-focused regressions | Pass, 5 tests / 2 files | `scripts/__tests__/farmingPlannerOverrides.test.ts` and `src/domain/catalog/__tests__/farmingCatalogOverrideIndex.test.ts`; cover add/remove/replace, stale pre-change hash/scope checks, exact reindex and invalid identity rejection. |
-| `npm run build` | Pass | 1,012 Vite modules; Vite phase 15.84s; existing large chunks remain (`sharedRequirementCatalog` 2,080.46 kB / 144.98 kB gzip; `sourceCatalog` 7,152.18 kB / 919.19 kB gzip; `loadFullCatalog` 13,754.54 kB / 1,162.54 kB gzip). |
+| `npm run build` | Pass | 1,012 Vite modules; latest Vite phase 9.33s; existing large chunks remain (`sharedRequirementCatalog` 2,080.46 kB / 144.98 kB gzip; `sourceCatalog` 7,152.18 kB / 919.19 kB gzip; `loadFullCatalog` 13,754.54 kB / 1,162.54 kB gzip). |
 | `npm run validate:sources` | Pass | No source validation errors. |
 | `npm run validate:data-snapshot` | Pass | 28 generated JSON snapshots, including empty versioned item/source override artifacts. |
 | `npm run audit:prerequisites` | Pass | 163 prerequisite entries and 16,812 source entries; no unresolved references or cycles. |
 | `npm run validate:external-data` | Fail (known upstream data) | 13 upstream `NaN` drop chances and one relic record missing `relicName`; thresholds were not changed. |
 | `npm run generate:normalized-crafting` | Pass | 1,357 normalized recipes; snapshot SHA-256 `0d72083c15db8a85b006399753a7e90224c2000816c60823d5447ffc701f2b51`; configured override count is zero. |
-| `npm run generate:normalized-acquisition` | Pass / deterministic | 42,746 routes, 42,246/55,840 rows resolved, 510 duplicate rows removed, 68 same-priority chance conflicts retained as unknown. Repeated route, relic-ID, source-index, audit and empty override outputs are byte-identical. Latest gzip asset is 6,276,677 bytes. |
-| `npm run benchmark:farming-planner` | Pass / bounded Node benchmark | 25-goal synthetic workload; exact timing and memory limits are in `FARMING_PLANNER_BENCHMARK.md`. No pre-overhaul or browser Worker baseline exists. |
+| `npm run generate:normalized-acquisition` | Pass / deterministic | Two consecutive current-base runs produced 42,746 routes, 42,246/55,840 rows resolved, 510 duplicate rows removed, and 68 same-priority chance conflicts retained as unknown. Gzip route asset SHA-256 `8D44C12AF9B99046CD97CF9BBBF45139268DFE160D952CDFFC6F59046CA8DD90` (6,276,683 bytes); relic identity index `FD63D73D2099184A901724D66651381807CB6E5B8A6D1AB04468C1B8D6E405AF`; source index `60E016E47C1B44055FDA3736E298FF9EF2CC908BDB27C5B32809EBD8A28E26AF`; route audit `514A3A681C58113164FE07A551CD13B80843E6B6078B9423BF4EC28A9FA84D41`. Empty override outputs are also deterministic. |
+| `npm run generate:normalized-crafting` | Pass / deterministic | 1,357 normalized recipes; snapshot SHA-256 `0d72083c15db8a85b006399753a7e90224c2000816c60823d5447ffc701f2b51`; configured override count is zero. |
+| `npm run benchmark:farming-planner` | Pass / bounded Node benchmark | Node v22.16 / Windows x64, synthetic route load and 1–25-goal workloads; dataset SHA-256 and exact measurements are in `FARMING_PLANNER_BENCHMARK.md`. Stable workload result hashes; no pre-overhaul or browser Worker baseline exists. |
 | Browser workflow on `http://127.0.0.1:4180/Tenno-Hub/?qa=isolated` | Pass / isolated test origin | Added Rhino Prime as a test goal; the shared plan showed 17 item needs, 13 targeted sources and 110 overlap groups, with three groups covering multiple needs. Expanded route evidence, verified four exact Prime part blueprint rewards (including Neo R8 at 2%), selected Neo R8 for Relic Farming, then cleared the selected relic and removed the goal. No inventory counts changed. |
 | Preference persistence | Pass / isolated test origin | Changed progression access to Accessible only and disabled spoiler protection, reloaded to confirm both values persisted, then restored Prioritize accessible and spoiler protection on. No test quest completion or profile data was written. |
 | Full test suite | Inconclusive / blocked by baseline and runtime | The deterministic suite shards are not a full pass. One sorted shard reported the existing `questCatalog.test.ts` expected registry missing `quest_tau`; an earlier shard showed the `worldStateCache.test.ts` “older snapshot” order failure. The optimizer-heavy shard exceeded three minutes without a summary and was interrupted. Earlier whole-suite runs also failed to produce a bounded report; no thresholds were changed. |
-| Focused ESLint | Partial / existing rule debt | Earlier focused lint reported explicit-`any` and hook-dependency violations in touched legacy UI/tests; newly added override/preference helpers passed. Final exact command/result will be recorded after rebase. |
+| New-helper ESLint | Pass | `npx eslint scripts/lib/farmingPlannerOverrides.ts scripts/lib/normalizedAcquisitionRoutes.ts src/domain/logic/farmingPlannerAccess.ts src/lib/farmingPlannerPreferences.ts`. |
+| Changed-module ESLint | Fail / rule debt | Focused lint over 17 changed runtime/maintenance modules reports 134 errors and 7 warnings, mainly `@typescript-eslint/no-explicit-any` plus React hook diagnostics. The `prefer-const` issue found in `normalizedAcquisitionRoutes.ts` was fixed, and helper-only lint passes; broad touched-module lint remains unresolved. |
+| Full test suite | Inconclusive / blocked by baseline and runtime | The deterministic suite shards are not a full pass. One sorted shard reported the existing `questCatalog.test.ts` expected registry missing `quest_tau`; an earlier shard showed the `worldStateCache.test.ts` “older snapshot” order failure. The optimizer-heavy shard exceeded three minutes without a summary and was interrupted. Earlier whole-suite runs also failed to produce a bounded report; no thresholds were changed. |
+| `git -c core.whitespace=cr-at-eol diff --check` | Pass on working tree; cached pass pending | Rechecked after the final persistent documentation update. Repeat against the staged diff before commit. |
 
 The source publishability question is resolved for derived routes from Overframe, Public Export Plus and Wiki supplements: the user explicitly confirmed permission on 2026-12-14. The AlecaFrame archive, personal save and archive-derived runtime data remain local-only.
 
@@ -109,4 +113,4 @@ Do not alter existing validation thresholds to hide baseline defects. Keep upstr
 
 ## Final acceptance evidence
 
-After rebase, record exact commands, pass/fail status and known limits for the focused rerun, build, lint, source and data audits, generator determinism, migration fixtures, small-case allocation oracle and browser review. A stopped or partial run is never recorded as a pass. The full suite remains inconclusive until a bounded complete report is obtained.
+After rebase onto `e6dff85cee677fa33dfbfac6fd1a67cd09856cce`, the focused regression (164 tests / 22 files), production build, source/snapshot/prerequisite audits, generator determinism, synthetic benchmark and isolated browser review have been rerun or reconfirmed. The latest upstream change after the test run updates only optimizer comparison documentation. The new helper lint passes; focused lint over all changed modules remains at 134 errors / 7 warnings. External raw-data validation still fails only on the documented upstream 13 `NaN` chances and one missing relic name. The full suite remains inconclusive until a bounded complete report is obtained. A stopped or partial run is never recorded as a pass.

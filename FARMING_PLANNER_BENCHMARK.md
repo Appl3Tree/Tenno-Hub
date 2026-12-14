@@ -1,7 +1,7 @@
 # Farming Planner correctness and performance benchmark
 
 Updated: 2026-12-14
-Status: correctness and M4 synthetic Node benchmark recorded; no pre-overhaul comparison or browser/mobile performance claim made. The latest validated Vite phase completed in 15.84s after TypeScript compilation and transformed 1,012 modules; this is build timing, not planner runtime.
+Status: correctness and M4 synthetic Node benchmark recorded; no pre-overhaul comparison or browser/mobile performance claim made. The latest validated Vite phase completed in 9.33s after TypeScript compilation and transformed 1,012 modules; this is build timing, not planner runtime.
 
 ## Correctness oracle
 
@@ -19,7 +19,7 @@ The primary small-case oracle will exhaustively enumerate legal recipe/acquisiti
 ## Milestone 2 data pipeline footprint
 
 - `npm run generate:normalized-acquisition` completed in 6.76 seconds on the latest desktop run. It produces 42,746 exact-ID public routes: 41,736 from 55,840 considered WFCD/Wiki rows, 581 explicit visible Overframe Market prices, and 429 exact maintainer mappings. Exact-context reconciliation removes 510 duplicate rows and retains 68 same-priority probability disagreements as unknown. Four checked source contexts match the current DE table, but this is not full-corpus parity. The alias corpus now includes exact identities from WFCD `All.json`, which increases resolved source rows by 7,581 versus the first M2 pass while retaining newly exposed name collisions as ambiguous. Two consecutive regenerations are byte-identical across the gzip route snapshot and all three generated indexes/reports.
-- The first formatted route artifact was 87,174,316 bytes. Importing it as JSON caused `tsc -b` to exhaust Node's 4 GB heap. The M2 checkpoint route asset was gzip-compressed at 6,276,637 bytes; the latest M4 asset is 6,276,677 bytes. Both are fetched only when structured routes are requested. Static exact-Relic and route-source indexes are 569,240 and 500,171 bytes respectively. The generated route audit records all 76 catalog-category counts; exact route rewards intersect 2,697/5,998 displayable items, with 1,836 additional route IDs belonging to non-displayable blueprint/intermediate targets. Among the 3,301 displayable items without routes, 7 have explicit unavailable evidence and 3,294 remain unclassified gaps.
+- The first formatted route artifact was 87,174,316 bytes. Importing it as JSON caused `tsc -b` to exhaust Node's 4 GB heap. The M2 checkpoint route asset was gzip-compressed at 6,276,637 bytes; the latest M4 asset is 6,276,683 bytes. Both are fetched only when structured routes are requested. Static exact-Relic and route-source indexes are 569,240 and 500,171 bytes respectively. The generated route audit records all 76 catalog-category counts; exact route rewards intersect 2,697/5,998 displayable items, with 1,836 additional route IDs belonging to non-displayable blueprint/intermediate targets. Among the 3,301 displayable items without routes, 7 have explicit unavailable evidence and 3,294 remain unclassified gaps.
 - The production build succeeds with this split; the route snapshot does not appear in the static TypeScript import graph. Current gzip size is a transfer artifact size, not decoded heap usage or browser load timing.
 - The optimized local AlecaFrame replay completed in 7.87 seconds with 20,260 items, 1,326 recipes and 61,172 routes. Its result remains ignored and local-only. The prior unoptimized replay was stopped after several minutes during repeated relic evidence merging; the Set-backed provenance dedup removed that hot path.
 - These M2 data measurements do not establish Farming Planner recomputation or mobile responsiveness. M4 adds a deterministic synthetic Node benchmark; browser Worker decode/heap and mobile timing remain unmeasured.
@@ -50,16 +50,17 @@ Never invent mission durations. When timings/costs are unknown, report overlap o
 
 | Measurement | Result |
 | --- | ---: |
-| Compressed route data | 6,276,677 bytes |
+| Compressed route data | 6,276,683 bytes |
 | Decoded route JSON | 84,531,990 bytes |
-| Gzip decode | 189.68 ms |
-| JSON parse | 608.70 ms |
-| Node heap delta | +170.45 MiB |
-| Process RSS delta | +325.66 MiB |
-| 1 goal recompute median / max | 13.41 / 14.83 ms |
-| 5 goals recompute median / max | 12.07 / 12.24 ms |
-| 10 goals recompute median / max | 12.64 / 14.79 ms |
-| 20 goals recompute median / max | 16.45 / 17.85 ms |
-| 25 goals recompute median / max | 17.26 / 17.48 ms |
+| Dataset SHA-256 | `6c4b845f37975b8b125e425059c36e97692591df1964680859fb70b91ac26c1a` |
+| Gzip decode | 99.57 ms |
+| JSON parse | 333.58 ms |
+| Node heap delta | +153.02 MiB |
+| Process RSS delta | +329.12 MiB |
+| 1 goal recompute median / max | 7.04 / 8.68 ms |
+| 5 goals recompute median / max | 7.29 / 7.65 ms |
+| 10 goals recompute median / max | 7.86 / 7.98 ms |
+| 20 goals recompute median / max | 8.27 / 9.32 ms |
+| 25 goals recompute median / max | 9.31 / 10.34 ms |
 
 The run checks stable output hashes for repeated synthetic inputs. These are desktop Node measurements, not browser Worker timings. No pre-overhaul baseline harness exists, no target is inferred from these numbers, and they do not show improvement versus the old planner. The current build's largest Farming-related chunks are `sharedRequirementCatalog` 2,080.46 kB / 144.98 kB gzip, source catalog 7,152.18 kB / 919.19 kB gzip, and full catalog 13,754.54 kB / 1,162.54 kB gzip. Browser transfer/decode, Worker memory and phone response time remain open measurements.

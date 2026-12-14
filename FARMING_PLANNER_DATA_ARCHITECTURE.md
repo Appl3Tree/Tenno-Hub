@@ -3,7 +3,7 @@
 Updated: 2026-12-14
 Status: Milestones 1–4 complete with documented source/coverage gaps; Milestone 5 acceptance is active and the full-suite baseline remains inconclusive.
 
-M4 was implemented on `eaaafe20`; current `origin/main` is `e0795430`, and the branch is awaiting rebase. The M0 baseline build is green at `fd9ed145`; the inherited full-suite run is inconclusive. See `FARMING_PLANNER_VALIDATION.md`.
+The feature branch is rebased onto `origin/main` at `e6dff85c`. The M0 baseline build is green at `fd9ed145`; the inherited full-suite run is inconclusive. See `FARMING_PLANNER_VALIDATION.md`.
 
 ## Intended canonical model
 
@@ -53,7 +53,7 @@ M4 was implemented on `eaaafe20`; current `origin/main` is `e0795430`, and the b
 - Preferences are versioned at `tnh.farmingPlanner.preferences.v1` in browser local storage, separate from profile progress. Defaults are `prioritize-accessible` and spoiler protection enabled. The three access modes are Accessible only, Prioritize accessible and Ignore prerequisites. Spoiler protection gates Tau/Duviri chart and route details until existing quest prerequisites are complete; disabling it never modifies those prerequisites.
 - The same effective prerequisite state feeds the shared requirements/acquisition views. Accessibility changes route ordering/visibility and does not rewrite quest completion, source availability evidence or the underlying progression graph. Unknown access stays explicitly unknown.
 - The normalized route loader accepts standards-compliant fetch responses already decoded by the browser when `Content-Encoding` has been applied, and recognizes raw gzip streams with `DecompressionStream`; it validates the decoded route schema before caching.
-- Latest route data is 6,276,677 bytes compressed and 84,531,990 bytes decoded. The 2026-12-14 Vite build emits `sharedRequirementCatalog` at 2,080.46 kB (144.98 kB gzip), source catalog at 7,152.18 kB (919.19 kB gzip), and full catalog at 13,754.54 kB (1,162.54 kB gzip). These sizes do not establish browser heap or mobile response time; see `FARMING_PLANNER_BENCHMARK.md`.
+- Latest route data is 6,276,683 bytes compressed and 84,531,990 bytes decoded. The 2026-12-14 Vite build emits `sharedRequirementCatalog` at 2,080.46 kB (144.98 kB gzip), source catalog at 7,152.18 kB (919.19 kB gzip), and full catalog at 13,754.54 kB (1,162.54 kB gzip). These sizes do not establish browser heap or mobile response time; see `FARMING_PLANNER_BENCHMARK.md`.
 
 ## Versioned maintainer overrides
 

@@ -226,7 +226,7 @@
     {
       "source": "maintainer",
       "dataset": "scripts/data/farmingPlannerOverrides.v1.json",
-      "sha256": "9bb9af61a019829abd2fc84a112c17819c1b89c32dce0e8969c4fb37984b0f98",
+      "sha256": "9544e07ec3ae7b61e1ff18db4a4be5a13bff1c92dbe3a6576ab95d6bfcfb6e46",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },

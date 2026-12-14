@@ -499,7 +499,7 @@ function addSeed(
     let input: AcquisitionRoute["inputs"][number] | null = seed.input ?? null;
     let inputDisposition = seed.inputDisposition ?? (input ? "known" : "none");
     let costsDisposition = seed.costsDisposition ?? "none";
-    let costs = seed.costs ?? [];
+    const costs = seed.costs ?? [];
 
     if (relicLabel) {
         context.refinement = relicLabel.refinement;
