@@ -2,7 +2,13 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D277 cross-class replay after eight-bit DoT counts)
+## CURRENT CHECKPOINT — 2026-12-14 (D278 Braton optimizer profile and cache-cap trial)
+
+- **Profile:** a V8 CPU-profiled Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic / eight-slot, three-Forma finite Expected TTK search took **284.296s** in desktop Node. The largest sampled self-cost was the encounter-state number formatter (**64.389s**); garbage collection sampled **30.160s**, and `simulateExpectedWeaponEncounter` sampled **25.476s**. This is one instrumented run, not browser Worker latency.
+- **Cache-cap trial:** temporarily raising the per-precision number-format cache from **4,096 to 16,384** retained the exact D277 candidate, capacity, captured-list score, and TTK, but took **273.915s** versus D277's **268.443s** in single uncontrolled runs (**2.04% higher**). The trial was reverted; it did not demonstrate a speedup, and no production code changed.
+- **Fixture / limits:** profile and replay summary: `scripts/fixtures/tennohubD278BratonOptimizerProfile20261214.json`. The profile points to key-formatting and allocation work for further measurement; a practical browser Worker timing and current-source visual check remain open because in-app browser controls are unavailable here. No native Underframe parity or global-optimality claim follows.
+
+## Historical checkpoint — 2026-12-14 (D277 cross-class replay after eight-bit DoT counts)
 
 - **Cross-class parity:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D275's exact candidate builds/scores, captured-list scores, candidate-evaluation counts, Forma, and capacity. Candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; captured-list TTKs remain **1.923077s / 43.000000s / 46.204201s / 6.100000s**.
 - **Runtime:** D277 optimizer calls took **42.027s / 268.443s / 47.131s / 51.124s**, totaling **408.725s** versus D275's **409.762s** (**0.25% lower**) in uncontrolled desktop Node runs. This is not browser Worker latency or evidence of a meaningful speed difference.

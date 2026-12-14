@@ -1,0 +1,60 @@
+{
+  "id": "D278-BRATON-OPTIMIZER-PROFILE-20261214",
+  "date": "2026-12-14",
+  "baselineCommit": "27494f2cec65724b6db2e03461a430bb04cf7027",
+  "profile": {
+    "weapon": "Braton Prime",
+    "attack": "Normal Attack",
+    "faction": "Grineer",
+    "target": {
+      "health": 2000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "conditionalState": "Realistic",
+    "slots": 8,
+    "formaLimit": 3,
+    "arcane": false,
+    "exilus": false,
+    "objective": "Finite Expected TTK"
+  },
+  "reproductionCommand": "node --cpu-prof --cpu-prof-dir=.tmp-D278-braton-cpu-profile --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts '--weapon=Braton Prime' '--output=.tmp-D278-braton-cpu-profile/replay.json'",
+  "profiledRun": {
+    "optimizerElapsedMs": 284296,
+    "v8ProfileDurationMs": 287466,
+    "sampledSelfTimeMs": {
+      "encounterStateNumberToPrecision": 64389,
+      "garbageCollector": 30160,
+      "simulateExpectedWeaponEncounter": 25476
+    },
+    "note": "Single instrumented desktop Node run; CPU profiling adds overhead. The V8 profile was inspected locally and its raw file was not retained."
+  },
+  "cacheCapTrial": {
+    "previousLimit": 4096,
+    "temporaryLimit": 16384,
+    "optimizerElapsedMs": 273915,
+    "d277BaselineOptimizerElapsedMs": 268443,
+    "deltaPercentAgainstD277SingleRun": 2.0384215643544534,
+    "candidateAndCapturedBuildScoresMatchD277": true,
+    "disposition": "Reverted. One uncontrolled run did not demonstrate a speedup; no production source change was retained."
+  },
+  "candidate": {
+    "mods": [
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Rime Rounds", "rank": 3 },
+      { "name": "Thermite Rounds", "rank": 3 },
+      { "name": "Caustic Induction", "rank": 3 },
+      { "name": "Vital Sense", "rank": 5 },
+      { "name": "Primed Bane Of Grineer", "rank": 10 },
+      { "name": "Galvanized Chamber", "rank": 10 },
+      { "name": "Galvanized Aptitude", "rank": 10 }
+    ],
+    "finiteExpectedTtkSeconds": 11.171771647867578,
+    "encounterDps": 179022.63517727217,
+    "candidatesEvaluated": 510,
+    "capacityUsed": 58,
+    "formaCount": 3
+  },
+  "conclusion": "The number-format cache-cap change preserved the exact result but did not show an optimizer-time improvement. Further performance work needs a controlled measurement and browser Worker latency remains unmeasured."
+}

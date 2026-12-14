@@ -1,3 +1,18 @@
+# D278-BRATON-EXPECTED-TTK-OPTIMIZER-PROFILE-AND-CACHE-CAP-TRIAL-20261214
+
+Profiled the D277 Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic / eight-slot, three-Forma finite Expected TTK search. The V8-instrumented optimizer call took **284.296s**; the full CPU-profile sample span was **287.466s**. The largest sampled self-cost mapped to `encounterStateNumberToPrecision` at **64.389s**. Garbage collection sampled **30.160s**, and `simulateExpectedWeaponEncounter` sampled **25.476s**. These figures come from one instrumented desktop Node run; they are not browser Worker timings.
+
+A temporary cache-cap increase from **4,096 to 16,384** preserved the exact D277 candidate and captured build results, but its one unprofiled run took **273.915s**, versus the D277 single-run baseline of **268.443s** (**2.04% higher**). This uncontrolled difference is inconclusive and did not show a speedup, so the code change was reverted. No production source changed.
+
+Reproduce the profile with:
+
+```powershell
+New-Item -ItemType Directory -Force .tmp-D278-braton-cpu-profile | Out-Null
+node --cpu-prof --cpu-prof-dir=.tmp-D278-braton-cpu-profile --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts '--weapon=Braton Prime' '--output=.tmp-D278-braton-cpu-profile/replay.json'
+```
+
+Fixture: `scripts/fixtures/tennohubD278BratonOptimizerProfile20261214.json`. The raw CPU profile was temporary and is not retained. This is a diagnostic for shared optimizer cost, not an optimization result, native Underframe comparison, or global-optimality evidence.
+
 # D277-CROSS-CLASS-REPLAY-AFTER-EIGHT-BIT-DOT-COUNTS-20261214
 
 Replayed the four D275 Realistic finite Expected TTK profiles after D276 expanded packed DoT count slots from six to eight bits. All candidate mod lists, candidate TTKs/DPS, candidate evaluations, Forma/capacity results, and captured Underframe-list TTKs/DPS match D275 exactly.
