@@ -1,0 +1,14 @@
+{
+  "method": "Independent Binomial(7, 0.5) first-projectile status-count oracle; second-projectile damage applies first-projectile Corrosive strip and Viral stacks",
+  "projectiles": 2,
+  "rollsPerProjectile": 7,
+  "expectedStatusApplicationsByType": {
+    "corrosive": 7,
+    "viral": 7
+  },
+  "exactDirectDamage": 309.46519098219375,
+  "modeledDirectDamage": 309.46519098219375,
+  "remainingHealth": 9690.534809017805,
+  "directDamageMatchesExact": true,
+  "statusApplicationsMatchExact": true
+}

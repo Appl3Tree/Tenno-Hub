@@ -6931,6 +6931,56 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(6.0000000005, 9);
     });
 
+    it("keeps seven Corrosive/Viral status rolls per projectile joint within the state budget", () => {
+        const projectileCount = 2;
+        const rollsPerProjectile = 7;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            rawDamageByType: { impact: 100 },
+            baseDamageTotal: 100,
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { corrosive: 1, viral: 1 },
+            statusRollsPerAttack: projectileCount * rollsPerProjectile,
+        });
+
+        const binomialCoefficient = (trials: number, selected: number) => {
+            let coefficient = 1;
+            for (let index = 1; index <= selected; index++) {
+                coefficient = coefficient * (trials - index + 1) / index;
+            }
+            return coefficient;
+        };
+        let expectedDamage = 100 * enemyArmorDamageMultiplier(100);
+        for (let corrosiveStacks = 0; corrosiveStacks <= rollsPerProjectile; corrosiveStacks++) {
+            const probability = binomialCoefficient(rollsPerProjectile, corrosiveStacks) /
+                (2 ** rollsPerProjectile);
+            const viralStacks = rollsPerProjectile - corrosiveStacks;
+            const armorStrip = corrosiveStacks <= 0
+                ? 0
+                : Math.min(0.8, 0.26 + 0.06 * (corrosiveStacks - 1));
+            const viralMultiplier = viralStacks <= 0
+                ? 1
+                : 2 + 0.25 * (Math.min(10, viralStacks) - 1);
+            expectedDamage += probability * 100 * viralMultiplier *
+                enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+        }
+
+        expect(expectedDamage).toBeCloseTo(309.46519098219375, 10);
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(7, 10);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(7, 10);
+    });
+
     it("keeps twelve-to-sixteen-pellet single-target Corrosive histories exact within the extended budget", () => {
         for (const projectileCount of [12, 13, 14, 15, 16]) {
             const result = simulateExpectedWeaponEncounter({

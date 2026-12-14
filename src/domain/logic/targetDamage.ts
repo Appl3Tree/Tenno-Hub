@@ -223,6 +223,7 @@ const MAX_EXACT_DOT_PROCS_PER_TYPE = 511;
 const MAX_EXACT_JOINT_PROJECTILE_COUNT = 16;
 const MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT = STATUS_DAMAGE_TYPES.length;
 const MAX_EXACT_JOINT_STATUS_OUTCOMES = 65_536;
+const MAX_EXACT_JOINT_STATUS_ROLLS_PER_PROJECTILE = 511;
 // These proc effects do not change later single-target hit damage in the same
 // trigger. Damage-changing, pool-changing, and immediate-DoT types stay out.
 const NEUTRAL_SAME_VOLLEY_STATUS_TYPES = new Set<StatusDamageType>([
@@ -3245,7 +3246,7 @@ export function simulateExpectedWeaponEncounter(
                 supportedProjectileCounts.length > 2 ||
                 finiteNonNegative(directInput.singleProjectileDamageBonus ?? 0) > 1e-9 ||
                 statusRolls <= 0 ||
-                statusRolls / projectileCount > 6 + 1e-9 ||
+                statusRolls / projectileCount > MAX_EXACT_JOINT_STATUS_ROLLS_PER_PROJECTILE + 1e-9 ||
                 expectedTauStackCount() > 1e-9 ||
                 statusWeights === undefined ||
                 !hitDamageMultiplierOutcomes ||
@@ -8523,7 +8524,7 @@ function weightedStatusTypePresenceDistributionPerProjectile(
         uniqueTypes.length === 0 ||
         uniqueTypes.length > MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT ||
         statusRollCount <= 0 ||
-        statusRollCount > 6 + 1e-9
+        statusRollCount > MAX_EXACT_JOINT_STATUS_ROLLS_PER_PROJECTILE + 1e-9
     ) return null;
 
     const probabilities = uniqueTypes.map((type) => clampProbability(typeProbabilitiesByType[type] ?? 0));

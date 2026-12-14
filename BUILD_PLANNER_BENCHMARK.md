@@ -1,3 +1,23 @@
+# D296-JOINT-SAME-VOLLEY-STATUS-HISTORIES-THROUGH-511-20261214
+
+Removed the old six-roll-per-projectile guard for exact joint same-volley status outcomes. The path now permits up to **511 rolls per projectile**, with the existing **65,536 outcome limit** and complete hit/status transition budget continuing to choose exact history versus bounded fallback. The separate per-projectile DoT-seed history cap is unchanged.
+
+The synthetic profile has two sequential projectiles, each with seven status rolls split equally between Corrosive and Viral. The first projectile deals 100 Impact against 100 Armor; an independent `Binomial(7, 0.5)` enumeration applies its Corrosive strip and Viral stacks to the second projectile. Expected direct damage is **309.4651909822**, and expected applications are **7 Corrosive + 7 Viral**. The model matches the independent oracle exactly. This covers the first integer case rejected by the prior six-roll guard.
+
+`targetDamage.test.ts` passes **304/304**; TypeScript, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The build retains its existing large-chunk warning. Events exceeding outcome or transition budgets remain on the bounded fallback, so this synthetic oracle is not live-game accuracy or Underframe parity evidence.
+
+Reproduce the oracle and focused regression with:
+
+```powershell
+node --import tsx/esm scripts/diagnoseD296JointStatusRollBoundary.ts > scripts/fixtures/tennohubD296JointStatusRollBoundary20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b --pretty false
+npx eslint src/domain/logic/targetDamage.ts src/domain/logic/__tests__/targetDamage.test.ts scripts/diagnoseD296JointStatusRollBoundary.ts
+git diff --check
+```
+
+Fixture: `scripts/fixtures/tennohubD296JointStatusRollBoundary20261214.json`. Regression: `keeps seven Corrosive/Viral status rolls per projectile joint within the state budget` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 # D295-EXACT-DOT-PROC-COUNT-HISTORIES-THROUGH-511-20261214
 
 Widened each packed DoT proc-count cohort slot from **8 to 9 bits**, raising the exact per-type range from **0–255 to 0–511**. The 24 bounded cohort slots now occupy **216 bits**. A supported 256-roll status event previously fell back to mean-field even though its two-type binomial count vector has only 257 outcomes.

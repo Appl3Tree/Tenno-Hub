@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D295 exact DoT proc-count histories through 511)
+## CURRENT CHECKPOINT — 2026-12-14 (D296 joint same-volley histories beyond six rolls)
+
+- **Shared math correction:** removed the six-roll-per-projectile guard from exact joint same-volley Corrosive/Viral status histories. A separate **511 rolls per projectile** ceiling now bounds the path; the existing 65,536-outcome ceiling and complete hit/status transition budget still determine whether each event remains exact or falls back.
+- **Independent oracle:** for two sequential projectiles with seven status rolls each, an independent `Binomial(7, 0.5)` enumeration applies the first projectile's Corrosive strip and Viral stacks to the second. Exact and modeled direct damage both equal **309.4651909822**, with **7** expected applications of each type. This covers the first integer case that was unnecessarily falling back above six.
+- **Validation / limits:** all **304/304** `targetDamage.test.ts` tests pass; the D296 diagnostic fixture matches; TypeScript, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The build retains its existing large-chunk warning. Higher histories remain bounded by outcome and transition budgets; unsupported cases still use the existing fallback. This synthetic oracle is not live-game accuracy or Underframe parity evidence.
+- **Fixture / reproduction:** `scripts/fixtures/tennohubD296JointStatusRollBoundary20261214.json`; exact oracle command and regression are documented in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D295 exact DoT proc-count histories through 511)
 
 - **Shared math correction:** DoT status-count history slots are now nine bits, retaining per-type counts **0–511** instead of **0–255**. The 24 packed cohort slots span 216 bits. Supported 256-roll histories now stay exact; 512 rolls still use the explicit bounded fallback.
 - **Exact cap oracle:** an independent `Binomial(n, 0.5)` Slash/Radiation oracle matches at **255 / 256 / 511** rolls: **124.311577 / 124.811577 / 250.988687** expected Health damage. The former 256-roll fallback returned 128. At 512 rolls the model retains the fallback at **256**, versus **251.488687** from the exact oracle.
