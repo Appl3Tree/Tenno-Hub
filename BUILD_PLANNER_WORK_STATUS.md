@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D232 cross-class replay after D231)
+
+- **Optimizer revalidation:** reran the Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK profiles after D231 added the simultaneous-tick tie-break.
+- **Results:** every optimizer candidate reproduced D215 exactly by mod set, Expected TTK, capacity use, and Forma count: **1.346154s / 11.171772s / 27.000000s / 3.473684s**. Candidate evaluations were 679 / 510 / 510 / 1,227; measured optimizer time totaled **432.7s** in local Node.
+- **Interpretation:** the new event-order convention did not move these four winners. D228–D230 neighborhoods and pair/four-mod samples predate D231 and must be separately refreshed before carrying those results forward.
+- **Fixture:** `scripts/fixtures/tennohubD232CrossClassExpectedTtkPostD231Replay20261213.json`.
+- **Limits:** four target profiles only; not global-optimality, native Underframe parity/superiority, or live-game accuracy. Timings are uncontrolled desktop Node measurements, not browser Worker latency. No visual or native Underframe UI review was performed because usable in-app browser controls are unavailable.
+- **Next:** audit exact legal one-mod neighborhoods under D231, then refresh pair and four-mod samples; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D231 simultaneous DoT pool-order tie-break)
 
 - **Shared encounter correction:** same-time scheduled damage ticks now use a stable total order by timestamp and catalog damage-type order. This removes score changes caused only by object-property insertion order when one tick breaks a defense pool before another reaches Health. Synthetic Magnetic-break Electricity maps to Electricity; Nightwatch Napalm maps to Heat; other synthetic event types have explicit positions.

@@ -11112,3 +11112,16 @@ The finite encounter heap previously used only insertion sequence to break same-
 The queue now orders events by time, then by the calculator's `DAMAGE_TYPES` order; synthetic Magnetic-break Electricity and Nightwatch Napalm use their Electricity and Heat positions. This is an explicit deterministic model convention. The [Status Effect Wiki](https://wiki.warframe.com/w/Status_Effect) and [Damage over Time Wiki](https://wiki.warframe.com/w/Damage_over_Time) document tick cadence, but the exact simultaneous resolution order has not been verified against the game engine. Both input orders now yield **3s** for this oracle.
 
 The reproducible sweep checked all 10 unordered pairs of Slash, Heat, Electricity, Toxin, and Gas over Shields **0–40**, Overguard **0 / 1 / 5 / 20 / 40**, and Armor **0 / 300 / 2,700**, with one Viral and one Magnetic proc active. Across **6,150 profiles / 12,300 orderings**, there were zero differences in TTK, status damage by pool, remaining pools, Magnetic-break damage, or application counts. `targetDamage.test.ts` passes **285/285**; `npx tsc -b`, focused ESLint, `npm run build` (999 modules), the sweep script, and `git diff --check` pass. Reproduce with `node --import tsx/esm scripts/diagnoseSimultaneousDotTickOrder.ts`. Full inputs and results: `scripts/fixtures/tennohubD231SimultaneousDotTickPoolOrderOracle20261213.json`.
+
+# D232-CROSS-CLASS-EXPECTED-TTK-POST-D231-REPLAY-20261213
+
+Replayed the four D215 Realistic finite Expected TTK optimizer profiles after D231 added the deterministic simultaneous status-tick tie-break. Each regenerated candidate was compared with D215 by sorted mod name/rank, exact Expected TTK, capacity use, and Forma count.
+
+| Profile | Post-D231 optimizer TTK | D215 candidate match | Capacity / Forma match | Candidate evaluations | Optimizer time |
+|---|---:|---|---|---:|---:|
+| Lex Prime | 1.3461538462s | exact | exact | 679 | 44.5s |
+| Braton Prime | 11.1717716479s | exact | exact | 510 | 284.4s |
+| Gram Prime | 27.0000000000s | exact | exact | 510 | 49.2s |
+| Acceltra Prime / Rocket Explosion | 3.4736842105s | exact | exact | 1,227 | 54.6s |
+
+All four candidates are unchanged from D215 by mod set, exact score, and capacity/Forma use. This revalidates winners only; exact one-mod neighborhoods and D229/D230 replacement samples were scored before D231. The replay is bounded same-model evidence, not global-optimality, native Underframe parity/superiority, or live-game accuracy. Optimizer times are uncontrolled desktop Node measurements, not browser Worker latency. Full comparison data: `scripts/fixtures/tennohubD232CrossClassExpectedTtkPostD231Replay20261213.json`.
