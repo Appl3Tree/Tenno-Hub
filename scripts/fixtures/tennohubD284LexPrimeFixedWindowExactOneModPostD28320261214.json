@@ -1,0 +1,298 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Lex Prime",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Grineer",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 100000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 63,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Expel Grineer",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "",
+      "naramon",
+      "",
+      "",
+      "madurai",
+      "vazarin"
+    ],
+    "capacity": {
+      "used": 55,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 19999.999999999993,
+      "damageInWindow": 99999.99999999997,
+      "windowSeconds": 5,
+      "timeToKillSeconds": 3.9999999999999947,
+      "encounter": {
+        "attacks": 8,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": 3.9999999999999947,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 40824.52912021422
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 59175.47087978575
+        },
+        "statusApplicationsByType": {
+          "impact": 0.2484507042253521,
+          "puncture": 2.153239436619718,
+          "slash": 0.2484507042253521,
+          "heat": 5.962816901408451,
+          "viral": 3.1470422535211258
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "remainingArmorAfterBaseStrip": 3000,
+        "totalDamage": 99999.99999999997,
+        "damagePerAttack": 12499.999999999996,
+        "damagePerSecond": 19999.999999999993
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 99999.99999999997,
+        "damagePerSecond": 19999.999999999993,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 40824.52912021422
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 59175.47087978575
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 26920.5,
+        "score": {
+          "damagePerSecond": 19999.999999999993,
+          "damageInWindow": 99999.99999999997,
+          "timeToKillSeconds": 3.9999999999999947,
+          "candidatesEvaluated": 638,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 638
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 420,
+  "exactScoresComputed": 420,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 20000.00000000002,
+    "damageInWindow": 100000.00000000009,
+    "timeToKillSeconds": 4.807692307692303,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Frostbite",
+      "incoming": "Ice Storm"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 20000.00000000002,
+      "damageInWindow": 100000.00000000009,
+      "timeToKillSeconds": 4.807692307692303,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Frostbite",
+        "incoming": "Ice Storm"
+      }
+    },
+    {
+      "damagePerSecond": 20000.000000000015,
+      "damageInWindow": 100000.00000000007,
+      "timeToKillSeconds": 3.9999999999999947,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Pistol Elementalist",
+        "incoming": "Hornet Strike"
+      }
+    },
+    {
+      "damagePerSecond": 20000.000000000007,
+      "damageInWindow": 100000.00000000004,
+      "timeToKillSeconds": 3.9999999999999947,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Expel Grineer",
+        "incoming": "Hornet Strike"
+      }
+    },
+    {
+      "damagePerSecond": 20000,
+      "damageInWindow": 100000,
+      "timeToKillSeconds": 3.9999999999999947,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Pistol Elementalist",
+        "incoming": "Primed Target Cracker"
+      }
+    },
+    {
+      "damagePerSecond": 19999.999999999996,
+      "damageInWindow": 99999.99999999999,
+      "timeToKillSeconds": 4.3269230769230775,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Pistol Elementalist",
+        "incoming": "Ice Storm"
+      }
+    },
+    {
+      "damagePerSecond": 19999.999999999993,
+      "damageInWindow": 99999.99999999997,
+      "timeToKillSeconds": 3.9999999999999947,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Diffusion",
+        "incoming": "Amalgam Barrel Diffusion"
+      }
+    },
+    {
+      "damagePerSecond": 19999.999999999993,
+      "damageInWindow": 99999.99999999997,
+      "timeToKillSeconds": 4.807692307692308,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Expel Grineer",
+        "incoming": "Ice Storm"
+      }
+    },
+    {
+      "damagePerSecond": 19999.999999999993,
+      "damageInWindow": 99999.99999999997,
+      "timeToKillSeconds": 3.4038461538461493,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Expel Grineer",
+        "incoming": "Primed Expel Grineer"
+      }
+    },
+    {
+      "damagePerSecond": 19999.999999999993,
+      "damageInWindow": 99999.99999999997,
+      "timeToKillSeconds": 4.000000000000001,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Pistol Elementalist",
+        "incoming": "Lethal Torrent"
+      }
+    },
+    {
+      "damagePerSecond": 19999.999999999993,
+      "damageInWindow": 99999.99999999997,
+      "timeToKillSeconds": 4.807692307692301,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Pistol Elementalist",
+        "incoming": "Primed Slip Magazine"
+      }
+    }
+  ]
+}

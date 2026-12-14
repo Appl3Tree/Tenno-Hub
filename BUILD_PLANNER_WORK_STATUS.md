@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D283 cross-class legal triple samples)
+## CURRENT CHECKPOINT — 2026-12-14 (D284 strict-window cross-class exact neighborhoods)
+
+- **Finite objective audit:** reran the strict `[0,5s)` average-DPS optimizer on the same four cross-class profiles, then checked every exact legal one-mod add/remove/replacement. The builds use the same eight slots, Catalyst, Realistic conditionals, and up to three Forma.
+- **Results:** no improving one-mod neighbor across **1,417 legal moves** (Lex **420**, Braton **223**, Gram **374**, Acceltra **400**). Scores are Lex **20,000.00**, Braton **72,455.87**, Gram **12,015.06**, and Acceltra **593,246.55** DPS. All four baselines are capacity-legal; Lex and Acceltra kill within the modeled encounter at **4.000s** and **5.263s**.
+- **Limits / next:** one-mod local stability is not coordinated/global optimality or native Underframe parity. Optimizer calls totaled **149.645s** in uncontrolled desktop Node runs. Continue with higher-order strict-window samples and shared-math validation; detailed weapon-specific mechanics remain paused.
+- **Fixtures:** `scripts/fixtures/tennohubD284{LexPrime,BratonPrime,GramPrime,AcceltraPrime}FixedWindowExactOneModPostD28320261214.json`; inputs, best-neighbor scores, and reproduction commands are in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D283 cross-class legal triple samples)
 
 - **Optimizer search:** sampled 64 exact legal three-mod replacements around each D280 finite Expected TTK candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. All four candidate builds and TTKs reproduce D280; all best sampled builds remain within three Forma.
 - **Results:** no improvement across **256 legal triples**. Candidate → best sampled TTKs are Lex **1.346154s → 4.000000s**, Braton **11.171772s → 48.775649s**, Gram **27.000000s → 47.446749s**, and Acceltra **3.473684s → 8.100000s**.

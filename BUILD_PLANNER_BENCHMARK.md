@@ -1,3 +1,27 @@
+# D284-POST-D283-STRICT-FIVE-SECOND-CROSS-CLASS-EXACT-NEIGHBORHOODS-20261214
+
+Reoptimized the strict `[0,5s)` Average DPS objective on four cross-class Realistic profiles, then scored every exact legal one-mod add/remove/replacement. Search limits are eight mod slots, Catalyst, max-rank candidate mods, up to three Forma, no Exilus or Arcane optimization. Each baseline was capacity-legal.
+
+| Weapon / attack | Target | Candidate 5s DPS | Damage in `[0,5s)` | Candidate TTK | Best neighbor DPS | Exact legal neighbors | Forma | Optimizer time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | Grineer / 100k Health / 3,000 Armor | 20,000.000 | 100,000.000 | 4.000s | 20,000.000 | 420 | 3 | 26.921s |
+| Braton Prime / Normal Attack | Grineer / 2M Health / 3,000 Armor | 72,455.869 | 362,279.344 | — | 69,722.379 | 223 | 3 | 32.993s |
+| Gram Prime / Normal Attack | Grineer / 2M Health / 2,700 Armor | 12,015.058 | 60,075.292 | — | 11,723.421 | 374 | 3 | 48.314s |
+| Acceltra Prime / Rocket Explosion | Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor | 593,246.547 | 2,966,232.733 | 5.263s | 589,874.460 | 400 | 3 | 41.417s |
+
+No exact legal one-mod neighbor improved the baseline across **1,417 moves**. The Lex neighbor ties its baseline within the scorer's tolerance but has a slower **4.808s** TTK; Acceltra's best neighbor has **5.158s** TTK but lower strict-window DPS. Braton and Gram do not defeat their configured targets within the finite encounter cap. The four optimizer calls took **149.645s** total in uncontrolled desktop Node runs; these are not browser Worker measurements.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubD284LexPrimeFixedWindowExactOneModPostD28320261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubD284BratonPrimeFixedWindowExactOneModPostD28320261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubD284GramPrimeFixedWindowExactOneModPostD28320261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubD284AcceltraPrimeFixedWindowExactOneModPostD28320261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD284LexPrimeFixedWindowExactOneModPostD28320261214.json`, `scripts/fixtures/tennohubD284BratonPrimeFixedWindowExactOneModPostD28320261214.json`, `scripts/fixtures/tennohubD284GramPrimeFixedWindowExactOneModPostD28320261214.json`, and `scripts/fixtures/tennohubD284AcceltraPrimeFixedWindowExactOneModPostD28320261214.json`. These are bounded local-model neighborhood checks, not coordinated/global optimality, native Underframe parity/superiority, or live-game accuracy evidence.
+
 # D283-POST-D280-CROSS-CLASS-EXPECTED-TTK-TRIPLE-SAMPLES-20261214
 
 Sampled **64 exact legal three-mod replacements** around each D280 Realistic finite Expected TTK candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. The optimizer reproduced all four D280 candidate builds and TTKs; each best sampled build remained capacity-legal within eight slots, a Catalyst, and up to three Forma.
