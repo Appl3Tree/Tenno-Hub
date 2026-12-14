@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D280 post-D279 cross-class pair samples)
+## CURRENT CHECKPOINT — 2026-12-14 (D282 formatter-cache diagnostic)
+
+- **Search correctness / cache profile:** the instrumented Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic pair-sample run reproduces D280's optimizer build, **11.171772s** TTK, 128 sampled legal pairs, and zero improvements. Its diagnostic hook counted **76,784,683** `toPrecision` calls, **299,130,075** numeric-format cache hits, **74,030,645** misses/sets, and **16,845** cache clears. The observed hit rate among counted lookups is about **80.2%**; the counter run's time is instrumented and must not be compared as a clean benchmark.
+- **Prior cache experiments:** D281's same-cap FIFO eviction run took **319.811s** versus D280's **318.256s** single-run baseline (+0.49%); the expiry-array `WeakMap` serialization cache took **366.589s** (+15.19%). Both preserved the output but did not show a speedup and were reverted. D278's larger cache-cap trial was also inconclusive. No cache implementation change is accepted.
+- **Limits / next:** these are diagnostics from uncontrolled desktop Node runs, not browser Worker timing. The formatter cache already avoids many repeated conversions, but its miss/eviction volume does not identify a safe faster replacement. Continue shared encounter correctness and optimizer-quality work; detailed weapon-specific mechanics remain paused.
+- **Fixture / reproduction:** the instrumented sample's result matches `scripts/fixtures/tennohubD280BratonPrimePairSamplePostD27920261214.json`; the temporary counter hook and instrumented output are not retained. D278/D280 commands and prior profile details remain in `BUILD_PLANNER_BENCHMARK.md`. No production code changed.
+
+## Historical checkpoint — 2026-12-14 (D280 post-D279 cross-class pair samples)
 
 - **Coordinated swaps:** sampled **128 exact legal two-mod replacements** each for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. All four optimizer builds, TTK/DPS, and Forma counts reproduce D279; all sampled best builds fit within three Forma.
 - **Results:** no improvement in **512 legal pairs**. Best sampled TTKs are **3.000000s / 22.733925s / 31.950685s / 6.200000s**, all slower than the corresponding **1.346154s / 11.171772s / 27.000000s / 3.473684s** baselines. The sampler examined **924 of 203,392 raw proposals (0.454%)**, so this is sparse bounded evidence, not exhaustive pair search.

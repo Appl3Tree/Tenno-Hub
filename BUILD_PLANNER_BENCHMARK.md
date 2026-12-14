@@ -1,3 +1,17 @@
+# D282-ENCOUNTER-STATE-FORMATTER-CACHE-COUNTERS-20261214
+
+Instrumented the same Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic pair-sample command and seed as D280. The optimizer build and **11.171772s** TTK match D280; all **128** sampled legal pairs and the zero-improvement result also match. The instrumentation run's **331.762s** optimizer time is not comparable to D280's clean **318.256s** because the diagnostic hook wraps hot Map and number-format operations.
+
+The temporary hook counted **76,784,683** `Number.toPrecision` calls, **299,130,075** numeric-format cache hits, **74,030,645** misses/sets, and **16,845** cache clears. That is about **80.2% hits** among counted cache lookups. The counts show repeated cache reuse alongside substantial miss/eviction churn; by themselves they do not identify a replacement that is faster or preserve the current key equivalence.
+
+The temporary counter script and instrumented JSON output were not retained. The clean D280 Braton result is `scripts/fixtures/tennohubD280BratonPrimePairSamplePostD27920261214.json`. No production source changed.
+
+# D281-ENCOUNTER-STATE-FORMATTER-CACHE-EVICTION-TRIALS-20261214
+
+Two temporary variants were tested against the D280 Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic pair-sample baseline. Same-cap FIFO ring eviction took **319.811s** versus **318.256s** in D280 (**+0.49%**). A `WeakMap` cache for expiry-array serialization took **366.589s** (**+15.19%**). Both produced the same optimizer candidate and sampled-pair result, but neither demonstrated a speedup; both changes were reverted. These are single uncontrolled desktop Node runs, not browser Worker timings.
+
+No production code changed. The clean comparison fixture is `scripts/fixtures/tennohubD280BratonPrimePairSamplePostD27920261214.json`; the D278 cache-cap trial is documented below.
+
 # D280-POST-D279-CROSS-CLASS-EXPECTED-TTK-PAIR-SAMPLES-20261214
 
 Sampled **128 exact legal two-mod replacements** around each D279 Realistic finite Expected TTK candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. All optimizer candidate builds, TTK/DPS scores, and Forma counts reproduce D279 exactly, and every best sampled build is capacity-legal within eight slots, a Catalyst, and up to three Forma.
