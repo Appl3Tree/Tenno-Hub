@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D238 saved Underframe baseline replay after D231)
+
+- **Comparison baseline audit:** explicitly compared the four saved Underframe Auto Build lists in the D232 post-D231 replay with their D215 records.
+- **Results:** all four mod lists, same-model Expected TTKs, capacity use, Forma counts, and legality match exactly. Captured-list TTKs are **1.923077s / 43s / 46.2s / 6.1s** for Lex / Braton / Gram / Acceltra; all lists are legal at three Forma.
+- **Interpretation:** D231 left both the optimizer candidates and these saved comparison baselines unchanged. These are saved build-list rescoring results in the Tenno-Hub model, not native Underframe output equivalence.
+- **Fixture:** `scripts/fixtures/tennohubD232CrossClassExpectedTtkPostD231Replay20261213.json` now records the capture comparison assertions.
+- **Limits:** four profiles only; same-model replay does not establish native objective parity, live-game accuracy, or broad Underframe superiority.
+- **Next:** the post-D231 replay/neighborhood/pair/four-mod and input-order validation queue is complete. Remaining broad limitation is bounded status/defense/kill history with mean-field fallback; continue only when a cross-class analytical mismatch or sourced rule yields a concrete correction.
 ## CURRENT CHECKPOINT — 2026-12-13 (D237 probabilistic joint-history order audit)
 
 - **Exact-history determinism:** repeated all 120 five-DoT input-map orders across three mixed-defense targets with probabilistic Viral/Cold/Slash/Electricity/Toxin rolls, two projectiles, and 50% critical chance. This shape enables the bounded joint status histories and discrete hit/pool branches.

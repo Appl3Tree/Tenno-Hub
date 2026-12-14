@@ -550,7 +550,18 @@
           "postD231CapacityUsed": 56,
           "d215Forma": 2,
           "postD231Forma": 2,
-          "optimizerElapsedMs": 44504
+          "optimizerElapsedMs": 44504,
+          "underframeModsIdentical": true,
+          "d215UnderframeExpectedTtkSeconds": 1.9230769230769222,
+          "postD231UnderframeExpectedTtkSeconds": 1.9230769230769222,
+          "underframeExpectedTtkIdentical": true,
+          "underframeCapacityIdentical": true,
+          "d215UnderframeCapacityUsed": 60,
+          "postD231UnderframeCapacityUsed": 60,
+          "underframeFormaIdentical": true,
+          "d215UnderframeForma": 3,
+          "postD231UnderframeForma": 3,
+          "underframeLegalBoth": true
         },
         {
           "weapon": "Braton Prime",
@@ -563,7 +574,18 @@
           "postD231CapacityUsed": 58,
           "d215Forma": 3,
           "postD231Forma": 3,
-          "optimizerElapsedMs": 284377
+          "optimizerElapsedMs": 284377,
+          "underframeModsIdentical": true,
+          "d215UnderframeExpectedTtkSeconds": 42.99999999999997,
+          "postD231UnderframeExpectedTtkSeconds": 42.99999999999997,
+          "underframeExpectedTtkIdentical": true,
+          "underframeCapacityIdentical": true,
+          "d215UnderframeCapacityUsed": 59,
+          "postD231UnderframeCapacityUsed": 59,
+          "underframeFormaIdentical": true,
+          "d215UnderframeForma": 3,
+          "postD231UnderframeForma": 3,
+          "underframeLegalBoth": true
         },
         {
           "weapon": "Gram Prime",
@@ -576,7 +598,18 @@
           "postD231CapacityUsed": 55,
           "d215Forma": 3,
           "postD231Forma": 3,
-          "optimizerElapsedMs": 49228
+          "optimizerElapsedMs": 49228,
+          "underframeModsIdentical": true,
+          "d215UnderframeExpectedTtkSeconds": 46.20420114486034,
+          "postD231UnderframeExpectedTtkSeconds": 46.20420114486034,
+          "underframeExpectedTtkIdentical": true,
+          "underframeCapacityIdentical": true,
+          "d215UnderframeCapacityUsed": 57,
+          "postD231UnderframeCapacityUsed": 57,
+          "underframeFormaIdentical": true,
+          "d215UnderframeForma": 3,
+          "postD231UnderframeForma": 3,
+          "underframeLegalBoth": true
         },
         {
           "weapon": "Acceltra Prime",
@@ -589,10 +622,22 @@
           "postD231CapacityUsed": 57,
           "d215Forma": 2,
           "postD231Forma": 2,
-          "optimizerElapsedMs": 54612
+          "optimizerElapsedMs": 54612,
+          "underframeModsIdentical": true,
+          "d215UnderframeExpectedTtkSeconds": 6.100000000000002,
+          "postD231UnderframeExpectedTtkSeconds": 6.100000000000002,
+          "underframeExpectedTtkIdentical": true,
+          "underframeCapacityIdentical": true,
+          "d215UnderframeCapacityUsed": 57,
+          "postD231UnderframeCapacityUsed": 57,
+          "underframeFormaIdentical": true,
+          "d215UnderframeForma": 3,
+          "postD231UnderframeForma": 3,
+          "underframeLegalBoth": true
         }
       ],
-      "scope": "Realistic finite Expected TTK; same four targets, legal search space, and optimizer settings as D215."
+      "scope": "Realistic finite Expected TTK; same four targets, legal search space, and optimizer settings as D215.",
+      "allFourUnderframeCapturesUnchanged": true
     }
   }
 }

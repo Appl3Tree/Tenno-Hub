@@ -11175,3 +11175,15 @@ The D236 forced-status sweep confirmed deterministic input handling across all f
 Across **360** orderings, there were **zero output mismatches** in TTK, direct/status damage by pool, remaining pools, status applications, total damage, or DPS. Object keys were canonicalized for comparison while arrays and numeric values remained exact. The diagnostic, test-project TypeScript, focused ESLint, and `git diff --check` pass. Reproduce with `node --import tsx/esm scripts/diagnoseD237ProbabilisticOrder.ts`. Full method and results: `scripts/fixtures/tennohubD237ProbabilisticStatusOrderSweep20261213.json`.
 
 This covers three targets and one bounded status shape. It does not prove all joint status branches or gameplay semantics; overflow and unsupported combinations still use existing mean-field behavior.
+# D238-SAVED-UNDERFRAME-BASELINES-POST-D231-REPLAY-20261213
+
+The D232 post-D231 comparison replay recalculated both optimizer candidates and the saved Underframe Auto Build lists under the same Tenno-Hub finite Expected TTK model. The saved capture assertions had not been stated explicitly, so this checkpoint compares their mod sets, exact score, capacity, Forma, and legality with D215.
+
+| Captured list | Same-model TTK | Capacity used | Forma | Legal |
+|---|---:|---:|---:|---|
+| Lex Prime | 1.9230769231s | 60 | 3 | Yes |
+| Braton Prime | 43.0000000000s | 59 | 3 | Yes |
+| Gram Prime | 46.2000000000s | 57 | 3 | Yes |
+| Acceltra Prime / Rocket Explosion | 6.1000000000s | 57 | 3 | Yes |
+
+All four capture mod lists, scores, capacity totals, Forma counts, and legality flags match D215. D231 changed neither these baselines nor the four optimizer candidates. These are saved Underframe list rescoring results in one shared Tenno-Hub model; they are not native Underframe output/objective parity or live-game evidence. Assertions and profile details are in `scripts/fixtures/tennohubD232CrossClassExpectedTtkPostD231Replay20261213.json`.
