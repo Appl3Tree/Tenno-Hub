@@ -1,0 +1,2297 @@
+{
+  "id": "D228-CROSS-CLASS-EXPECTED-TTK-POST-D226-EXACT-ONE-MOD-NEIGHBORHOODS-20261213",
+  "extendsFixture": "scripts/fixtures/tennohubD221CrossClassExpectedTtkExactOneModAudit20261213.json",
+  "baselineFixture": "scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD21520261213.json",
+  "method": {
+    "objective": "Realistic finite Expected TTK",
+    "scorerRevision": "Post-D226 simultaneous scheduled-event status-expiry correction",
+    "search": "Full exact legal one-mod additions, removals, and replacements from the supported damage-effect candidate pool; eight standard slots, Catalyst, max-rank search, at most three Forma, no Arcane search.",
+    "comparison": "Each regenerated optimizer candidate is matched against D215 by mod names/ranks, exact Expected TTK, and Forma count; each exact legal neighbor is scored by the current encounter model.",
+    "limits": [
+      "Four representative weapon/target profiles only.",
+      "Neighborhoods are local one-mod checks, not global optimality evidence.",
+      "The D215 same-model comparison is not native Underframe parity or superiority evidence and is not live-game accuracy.",
+      "Optimizer timings are uncontrolled local Node measurements, not browser Worker latency."
+    ]
+  },
+  "summary": {
+    "profiles": 4,
+    "exactLegalOneModNeighbors": 1495.0,
+    "improvingNeighbors": 0.0,
+    "allCandidatesMatchD215": true,
+    "allCandidatesCapacityLegal": true,
+    "allBestNeighborsEqualCandidate": true
+  },
+  "profiles": [
+    {
+      "weapon": "Lex Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Full-catalog exact one-mod neighborhood audit",
+        "health": 100000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "capturedUnderframeExpectedTtkSeconds": 1.9230769230769222,
+      "candidateExpectedTtkSeconds": 1.3461538461538458,
+      "candidateMods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Fortuity",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "candidateMatchesD215BuildTtkAndForma": true,
+      "capacityLegal": true,
+      "capacityUsed": 56,
+      "formaUsed": 2,
+      "eligibleFullPoolCandidates": 63,
+      "legalOneModNeighbors": 420,
+      "exactScoresComputed": 420,
+      "bestOneModNeighbor": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Fortuity",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "bestNeighborExpectedTtkSeconds": 1.3461538461538458,
+      "bestNeighborMatchesCandidate": true,
+      "improvingLegalOneModNeighbors": 0,
+      "improved": false,
+      "optimizerElapsedMs": 44283.3,
+      "topExactNeighbors": [
+        {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Primed Target Cracker",
+              "rank": 10
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.384615384615386,
+            "damagePerSecond": 72222.2222222221
+          },
+          "arcane": null,
+          "proxyScore": 176915.48008693758,
+          "change": {
+            "kind": "replace",
+            "slot": 3,
+            "name": "Primed Target Cracker"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Scorch",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Gunslinger",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.4505968169761272,
+            "damagePerSecond": 68937.14285714278
+          },
+          "arcane": null,
+          "proxyScore": 166178.35278946022,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Gunslinger"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Scorch",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Pressurized Magazine",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.4792899408284022,
+            "damagePerSecond": 67599.99999999993
+          },
+          "arcane": null,
+          "proxyScore": 164610.16465869994,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Pressurized Magazine"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Scorch",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Primed Target Cracker",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.5024038461538458,
+            "damagePerSecond": 66560.00000000004
+          },
+          "arcane": null,
+          "proxyScore": 247056.41840854794,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Primed Target Cracker"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Ice Storm",
+              "rank": 3
+            },
+            {
+              "name": "Scorch",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.5384615384615365,
+            "damagePerSecond": 65000.00000000005
+          },
+          "arcane": null,
+          "proxyScore": 189526.4115788126,
+          "change": {
+            "kind": "replace",
+            "slot": 2,
+            "name": "Ice Storm"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Scorch",
+              "rank": 3
+            },
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Accelerated Isotope",
+              "rank": 3
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.682692307692307,
+            "damagePerSecond": 59428.57142857132
+          },
+          "arcane": null,
+          "proxyScore": 201744.49083155987,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Accelerated Isotope"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Ice Storm",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Lethal Torrent",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.7307692307692284,
+            "damagePerSecond": 57777.777777777876
+          },
+          "arcane": null,
+          "proxyScore": 129689.4041747089,
+          "change": {
+            "kind": "replace",
+            "slot": 3,
+            "name": "Ice Storm"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Scorch",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Expel Grineer",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.7712550607287447,
+            "damagePerSecond": 56457.142857142826
+          },
+          "arcane": null,
+          "proxyScore": 152842.13423497262,
+          "change": {
+            "kind": "replace",
+            "slot": 7,
+            "name": "Expel Grineer"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Scorch",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Hollow Point",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.7712550607287447,
+            "damagePerSecond": 56457.14285714289
+          },
+          "arcane": null,
+          "proxyScore": 165211.05000935524,
+          "change": {
+            "kind": "replace",
+            "slot": 7,
+            "name": "Hollow Point"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Galvanized Diffusion",
+              "rank": 10
+            },
+            {
+              "name": "Pistol Pestilence",
+              "rank": 3
+            },
+            {
+              "name": "Frostbite",
+              "rank": 3
+            },
+            {
+              "name": "Scorch",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Fortuity",
+              "rank": 3
+            },
+            {
+              "name": "Anemic Agility",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Shot",
+              "rank": 10
+            },
+            {
+              "name": "Hornet Strike",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 1.7712550607287447,
+            "damagePerSecond": 56457.142857142906
+          },
+          "arcane": null,
+          "proxyScore": 156551.89373138,
+          "change": {
+            "kind": "replace",
+            "slot": 7,
+            "name": "Hornet Strike"
+          }
+        }
+      ]
+    },
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Full-catalog exact one-mod neighborhood audit",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "capturedUnderframeExpectedTtkSeconds": 42.99999999999997,
+      "candidateExpectedTtkSeconds": 11.171771647867578,
+      "candidateMods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "candidateMatchesD215BuildTtkAndForma": true,
+      "capacityLegal": true,
+      "capacityUsed": 58,
+      "formaUsed": 3,
+      "eligibleFullPoolCandidates": 60,
+      "legalOneModNeighbors": 308,
+      "exactScoresComputed": 308,
+      "bestOneModNeighbor": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "bestNeighborExpectedTtkSeconds": 11.171771647867578,
+      "bestNeighborMatchesCandidate": true,
+      "improvingLegalOneModNeighbors": 0,
+      "improved": false,
+      "optimizerElapsedMs": 289127.2,
+      "topExactNeighbors": [
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Wildfire",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Vital Sense",
+              "rank": 5
+            },
+            {
+              "name": "Primed Bane Of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Aptitude",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 11.470012029615262,
+            "damagePerSecond": 174367.73342835615
+          },
+          "arcane": null,
+          "proxyScore": 103198.07626915263,
+          "change": {
+            "kind": "replace",
+            "slot": 2,
+            "name": "Wildfire"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Vital Sense",
+              "rank": 5
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Aptitude",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 12.513853365732176,
+            "damagePerSecond": 159822.87322278935
+          },
+          "arcane": null,
+          "proxyScore": 114269.40730563216,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Serration"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Vital Sense",
+              "rank": 5
+            },
+            {
+              "name": "Amalgam Serration",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Aptitude",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 12.66297355660602,
+            "damagePerSecond": 157940.78626632065
+          },
+          "arcane": null,
+          "proxyScore": 109959.72371269413,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Amalgam Serration"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Vital Sense",
+              "rank": 5
+            },
+            {
+              "name": "Primed Bane Of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 19.06289909651059,
+            "damagePerSecond": 104915.83624686314
+          },
+          "arcane": null,
+          "proxyScore": 106197.12290028959,
+          "change": {
+            "kind": "replace",
+            "slot": 7,
+            "name": "Serration"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Hellfire",
+              "rank": 5
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Aptitude",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 19.659379860005988,
+            "damagePerSecond": 101732.60877209474
+          },
+          "arcane": null,
+          "proxyScore": 81095.29003771597,
+          "change": {
+            "kind": "replace",
+            "slot": 4,
+            "name": "Hellfire"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Vital Sense",
+              "rank": 5
+            },
+            {
+              "name": "Primed Bane Of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Amalgam Serration",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 19.65937986000597,
+            "damagePerSecond": 101732.60877209563
+          },
+          "arcane": null,
+          "proxyScore": 102191.35751403442,
+          "change": {
+            "kind": "replace",
+            "slot": 7,
+            "name": "Amalgam Serration"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Wildfire",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Aptitude",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 21.000000000000018,
+            "damagePerSecond": 95238.09523809548
+          },
+          "arcane": null,
+          "proxyScore": 73238.43734351544,
+          "change": {
+            "kind": "replace",
+            "slot": 4,
+            "name": "Wildfire"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Vile Acceleration",
+              "rank": 5
+            },
+            {
+              "name": "Primed Bane Of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Aptitude",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 22.65994856177725,
+            "damagePerSecond": 88261.45366338693
+          },
+          "arcane": null,
+          "proxyScore": 67889.21626112971,
+          "change": {
+            "kind": "replace",
+            "slot": 4,
+            "name": "Vile Acceleration"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Speed Trigger",
+              "rank": 5
+            },
+            {
+              "name": "Primed Bane Of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Aptitude",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 22.999999999999993,
+            "damagePerSecond": 86956.52173912794
+          },
+          "arcane": null,
+          "proxyScore": 68784.64145034943,
+          "change": {
+            "kind": "replace",
+            "slot": 4,
+            "name": "Speed Trigger"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Thermite Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Hammer Shot",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            },
+            {
+              "name": "Galvanized Aptitude",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 23.673382345929035,
+            "damagePerSecond": 84483.06924523192
+          },
+          "arcane": null,
+          "proxyScore": 73974.2299198642,
+          "change": {
+            "kind": "replace",
+            "slot": 4,
+            "name": "Hammer Shot"
+          }
+        }
+      ]
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Full-catalog exact one-mod neighborhood audit",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 2700
+      },
+      "capturedUnderframeExpectedTtkSeconds": 46.20420114486034,
+      "candidateExpectedTtkSeconds": 26.99999999999999,
+      "candidateMods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "candidateMatchesD215BuildTtkAndForma": true,
+      "capacityLegal": true,
+      "capacityUsed": 55,
+      "formaUsed": 3,
+      "eligibleFullPoolCandidates": 59,
+      "legalOneModNeighbors": 363,
+      "exactScoresComputed": 363,
+      "bestOneModNeighbor": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "bestNeighborExpectedTtkSeconds": 26.99999999999999,
+      "bestNeighborMatchesCandidate": true,
+      "improvingLegalOneModNeighbors": 0,
+      "improved": false,
+      "optimizerElapsedMs": 49183.7,
+      "topExactNeighbors": [
+        {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Molten Impact",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Elementalist",
+              "rank": 10
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 27.872312480594214,
+            "damagePerSecond": 71755.79713353445
+          },
+          "arcane": null,
+          "proxyScore": 53984.11057740248,
+          "change": {
+            "kind": "replace",
+            "slot": 4,
+            "name": "Molten Impact"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Galvanized Elementalist",
+              "rank": 10
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Lasting Sting",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 29.000000000000025,
+            "damagePerSecond": 68965.51724137922
+          },
+          "arcane": null,
+          "proxyScore": 90306.4307813712,
+          "change": {
+            "kind": "replace",
+            "slot": 7,
+            "name": "Lasting Sting"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Molten Impact",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Elementalist",
+              "rank": 10
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            }
+          ],
+          "score": {
+            "ttkSeconds": 29.000000000000007,
+            "damagePerSecond": 68965.5172413794
+          },
+          "arcane": null,
+          "proxyScore": 43907.91615751928,
+          "change": {
+            "kind": "replace",
+            "slot": 7,
+            "name": "Molten Impact"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Molten Impact",
+              "rank": 5
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 29.34937358980661,
+            "damagePerSecond": 68144.55490438895
+          },
+          "arcane": null,
+          "proxyScore": 46897.899328126485,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Molten Impact"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Lasting Sting",
+              "rank": 10
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 29.6286708879909,
+            "damagePerSecond": 67502.18420397113
+          },
+          "arcane": null,
+          "proxyScore": 87606.76912022533,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Lasting Sting"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Lasting Sting",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Galvanized Elementalist",
+              "rank": 10
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 29.999999999999986,
+            "damagePerSecond": 66666.66666666663
+          },
+          "arcane": null,
+          "proxyScore": 86109.7861537619,
+          "change": {
+            "kind": "replace",
+            "slot": 0,
+            "name": "Lasting Sting"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Melee Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 30.277625353763728,
+            "damagePerSecond": 66055.37840672792
+          },
+          "arcane": null,
+          "proxyScore": 51880.4854084609,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Melee Elementalist"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Lasting Sting",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Galvanized Elementalist",
+              "rank": 10
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 30.999999999999986,
+            "damagePerSecond": 64516.12903225814
+          },
+          "arcane": null,
+          "proxyScore": 79787.76002875176,
+          "change": {
+            "kind": "replace",
+            "slot": 1,
+            "name": "Lasting Sting"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Virulent Scourge",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Organ Shatter",
+              "rank": 5
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 31.045061082406775,
+            "damagePerSecond": 64422.485582848465
+          },
+          "arcane": null,
+          "proxyScore": 53150.16783161127,
+          "change": {
+            "kind": "replace",
+            "slot": 5,
+            "name": "Organ Shatter"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Primed Fury",
+              "rank": 10
+            },
+            {
+              "name": "Primed Smite Grineer",
+              "rank": 10
+            },
+            {
+              "name": "Proton Snap",
+              "rank": 3
+            },
+            {
+              "name": "Vicious Frost",
+              "rank": 3
+            },
+            {
+              "name": "Volcanic Edge",
+              "rank": 3
+            },
+            {
+              "name": "Galvanized Elementalist",
+              "rank": 10
+            },
+            {
+              "name": "Condition Overload",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Steel",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 31.19042580744722,
+            "damagePerSecond": 64122.24098340034
+          },
+          "arcane": null,
+          "proxyScore": 49781.20929042832,
+          "change": {
+            "kind": "replace",
+            "slot": 2,
+            "name": "Proton Snap"
+          }
+        }
+      ]
+    },
+    {
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "faction": "Corpus",
+      "target": {
+        "description": "Full-catalog exact one-mod neighborhood audit",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "capturedUnderframeExpectedTtkSeconds": 6.100000000000002,
+      "candidateExpectedTtkSeconds": 3.473684210526312,
+      "candidateMods": [
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "candidateMatchesD215BuildTtkAndForma": true,
+      "capacityLegal": true,
+      "capacityUsed": 57,
+      "formaUsed": 2,
+      "eligibleFullPoolCandidates": 61,
+      "legalOneModNeighbors": 404,
+      "exactScoresComputed": 404,
+      "bestOneModNeighbor": [
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "bestNeighborExpectedTtkSeconds": 3.473684210526312,
+      "bestNeighborMatchesCandidate": true,
+      "improvingLegalOneModNeighbors": 0,
+      "improved": false,
+      "optimizerElapsedMs": 54655,
+      "topExactNeighbors": [
+        {
+          "mods": [
+            {
+              "name": "Vile Acceleration",
+              "rank": 5
+            },
+            {
+              "name": "Amalgam Serration",
+              "rank": 10
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 3.578947368421049,
+            "damagePerSecond": 838235.2941176461
+          },
+          "arcane": null,
+          "proxyScore": 120168.38461350359,
+          "change": {
+            "kind": "replace",
+            "slot": 1,
+            "name": "Amalgam Serration"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Speed Trigger",
+              "rank": 5
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 3.812499999999996,
+            "damagePerSecond": 786885.2459016413
+          },
+          "arcane": null,
+          "proxyScore": 117525.36457529216,
+          "change": {
+            "kind": "replace",
+            "slot": 0,
+            "name": "Speed Trigger"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Spring-Loaded Chamber",
+              "rank": 5
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 3.895999999999996,
+            "damagePerSecond": 770020.5338809054
+          },
+          "arcane": null,
+          "proxyScore": 115519.36947681784,
+          "change": {
+            "kind": "replace",
+            "slot": 0,
+            "name": "Spring-Loaded Chamber"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Primed Shred",
+              "rank": 10
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 3.903225806451609,
+            "damagePerSecond": 768595.0413223159
+          },
+          "arcane": null,
+          "proxyScore": 114844.8772977375,
+          "change": {
+            "kind": "replace",
+            "slot": 0,
+            "name": "Primed Shred"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Vigilante Fervor",
+              "rank": 5
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 4.206896551724139,
+            "damagePerSecond": 713114.7540983601
+          },
+          "arcane": null,
+          "proxyScore": 111554.23060861009,
+          "change": {
+            "kind": "replace",
+            "slot": 0,
+            "name": "Vigilante Fervor"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Caustic Induction",
+              "rank": 3
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 4.2142857142857135,
+            "damagePerSecond": 711864.4067796594
+          },
+          "arcane": null,
+          "proxyScore": 141968.02933432924,
+          "change": {
+            "kind": "replace",
+            "slot": 0,
+            "name": "Caustic Induction"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Hammer Shot",
+              "rank": 3
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 4.399999999999999,
+            "damagePerSecond": 681818.1818181813
+          },
+          "arcane": null,
+          "proxyScore": 114302.76283147314,
+          "change": {
+            "kind": "replace",
+            "slot": 0,
+            "name": "Hammer Shot"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Vile Acceleration",
+              "rank": 5
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Cryo Rounds",
+              "rank": 5
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 4.684210526315787,
+            "damagePerSecond": 640449.4382022478
+          },
+          "arcane": null,
+          "proxyScore": 133825.61077476369,
+          "change": {
+            "kind": "replace",
+            "slot": 2,
+            "name": "Cryo Rounds"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Vile Acceleration",
+              "rank": 5
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Infected Clip",
+              "rank": 5
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 4.684210526315787,
+            "damagePerSecond": 640449.4382022478
+          },
+          "arcane": null,
+          "proxyScore": 133825.61077476369,
+          "change": {
+            "kind": "replace",
+            "slot": 3,
+            "name": "Infected Clip"
+          }
+        },
+        {
+          "mods": [
+            {
+              "name": "Shred",
+              "rank": 5
+            },
+            {
+              "name": "Serration",
+              "rank": 10
+            },
+            {
+              "name": "Rime Rounds",
+              "rank": 3
+            },
+            {
+              "name": "Malignant Force",
+              "rank": 3
+            },
+            {
+              "name": "Primed Bane Of Corpus",
+              "rank": 10
+            },
+            {
+              "name": "Magnetic Capacity",
+              "rank": 3
+            },
+            {
+              "name": "Rifle Elementalist",
+              "rank": 5
+            },
+            {
+              "name": "Galvanized Chamber",
+              "rank": 10
+            }
+          ],
+          "score": {
+            "ttkSeconds": 4.692307692307688,
+            "damagePerSecond": 639344.2622950833
+          },
+          "arcane": null,
+          "proxyScore": 100709.73368147545,
+          "change": {
+            "kind": "replace",
+            "slot": 0,
+            "name": "Shred"
+          }
+        }
+      ]
+    }
+  ],
+  "reproduction": [
+    "node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --state=realistic --health=100000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3",
+    "node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Braton Prime' '--attack=Normal Attack' --faction=Grineer --state=realistic --health=2000000 --shields=0 --overguard=0 --armor=3000 --slots=8 --forma=3",
+    "node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --state=realistic --health=2000000 --shields=0 --overguard=0 --armor=2700 --slots=8 --forma=3",
+    "node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3"
+  ]
+}

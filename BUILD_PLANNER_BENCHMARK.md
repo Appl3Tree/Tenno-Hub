@@ -11069,3 +11069,15 @@ Replayed the four D215 Realistic finite Expected TTK optimizer profiles after D2
 | Acceltra Prime / Rocket Explosion | 3.4736842105s | exact | exact | 1,227 | 55.2s |
 
 All four candidate builds and scores are unchanged from D215. This revalidates only the optimizer winners on these four profiles; the D221 exact neighborhoods and D223–D225 sampled replacements were scored before D226 and require separate post-fix checks. Timings are uncontrolled local Node optimizer time, not browser Worker latency. This is bounded same-model evidence, not global optimality, native Underframe parity, or superiority evidence. Full replay and exact comparison data: `scripts/fixtures/tennohubD227CrossClassExpectedTtkPostD226Replay20261213.json`.
+# D228-CROSS-CLASS-EXPECTED-TTK-POST-D226-EXACT-NEIGHBORHOODS-20261213
+
+After the D226 simultaneous scheduled-event status-expiry correction, reran the full exact legal one-mod add/remove/replace neighborhood around each D215 Realistic finite Expected TTK candidate. The search uses the supported damage-effect pool, eight standard slots, a Catalyst, maximum-rank builds, at most three Forma, and no Arcane search.
+
+| Profile | Candidate TTK | Exact legal neighbors | Best neighbor TTK | Improving neighbors |
+|---|---:|---:|---:|---:|
+| Lex Prime | 1.3461538462s | 420 | 1.3461538462s | 0 |
+| Braton Prime | 11.1717716479s | 308 | 11.1717716479s | 0 |
+| Gram Prime | 27.0000000000s | 363 | 27.0000000000s | 0 |
+| Acceltra Prime / Rocket Explosion | 3.4736842105s | 404 | 3.4736842105s | 0 |
+
+The **1,495** post-fix legal neighbors contain no improvement. All four regenerated candidate mod sets, exact scores, and Forma counts match D215; each baseline build is capacity-legal. These exhaustive one-mod neighborhoods do not test coordinated multi-mod changes or prove global optimality. The D223–D225 pair/four-mod samples still predate D226. Same-model comparisons are not native Underframe parity/superiority or live-game accuracy evidence. Optimizer times are uncontrolled local Node measurements, not browser Worker latency. Full profiles, exact best-neighbor records, and reproduction commands: `scripts/fixtures/tennohubD228CrossClassExpectedTtkPostD226ExactOneMod20261213.json`.

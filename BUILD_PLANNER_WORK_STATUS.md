@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D228 post-D226 exact neighborhoods)
+
+- **Post-fix full-pool checks:** reran the exact legal one-mod add/remove/replace audit for the four D215 Realistic finite Expected TTK candidates under the D226 simultaneous-event correction.
+- **Results:** Lex Prime had 420 legal neighbors (1.346154s baseline / best); Braton Prime 308 (11.171772s / 11.171772s); Gram Prime 363 (27.000000s / 27.000000s); Acceltra Prime / Rocket Explosion 404 (3.473684s / 3.473684s). Total: **1,495 exact legal neighbors, zero improvements**.
+- **Consistency:** all four regenerated optimizer candidates match D215 by mod set, exact score, and Forma count. All candidates are capacity-legal within three Forma. The supported candidate pool and one-mod neighborhood are fully checked for each profile; this remains local evidence only.
+- **Fixture:** `scripts/fixtures/tennohubD228CrossClassExpectedTtkPostD226ExactOneMod20261213.json`.
+- **Limits:** four targets only; no global-optimality, native Underframe superiority, or live-game accuracy claim. Optimizer timings are uncontrolled desktop Node measurements, not browser Worker latency. No production code changed.
+- **Next:** continue cross-class shared encounter math checks, especially same-time status/pool/death transitions; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D227 cross-class replay after simultaneous-tick correction)
 
 - **Revalidation:** reran the four D215 Realistic finite Expected TTK optimizer profiles after D226 changed shared scheduled-event expiry ordering.
@@ -10,6 +19,7 @@ Last updated: 2026-12-13
 - **Fixture:** `scripts/fixtures/tennohubD227CrossClassExpectedTtkPostD226Replay20261213.json`.
 - **Limits:** optimizer times are uncontrolled desktop Node measurements, not browser Worker latency. Native Underframe UI comparison and visual testing were not performed because no usable in-app browser controls are available.
 - **Next:** refresh exact legal one-mod neighborhoods under the corrected scorer, then continue shared timestamp and pool/status/kill-history audits; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D226 simultaneous DoT ticks at Viral expiry)
 
 - **Shared event-order correction:** scheduled event cleanup now waits until the last event at a timestamp before expiring status stacks. This keeps simultaneous DoT types on the same status snapshot.
