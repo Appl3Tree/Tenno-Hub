@@ -1,0 +1,123 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261350,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 59,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Heated Charge",
+      "rank": 10
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Expel Grineer",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 2,
+    "legal": true
+  },
+  "optimizerDps": 19999.999999999993,
+  "optimizerDamageInWindow": 99999.99999999997,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Expel Grineer",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 19999.999999999993,
+    "damageInWindow": 99999.99999999997,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 2
+    }
+  },
+  "optimizerCandidatesEvaluated": 638,
+  "optimizerElapsedMs": 28455.8,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 199,
+  "rawProposalCoveragePercent": 0.415,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 64.322,
+  "scoringElapsedMs": 4745.3,
+  "improvementsFound": 0,
+  "bestSampledDps": 17846.28335097754,
+  "bestSampledDamageInWindow": 89231.4167548877,
+  "bestSampledRemovedMods": [
+    "Galvanized Diffusion",
+    "Scorch"
+  ],
+  "bestSampledAddedMods": [
+    "Amalgam Barrel Diffusion",
+    "Creeping Bullseye"
+  ],
+  "topImprovements": []
+}

@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D284 strict-window cross-class exact neighborhoods)
+## CURRENT CHECKPOINT — 2026-12-14 (D285 strict-window cross-class pair samples)
+
+- **Coordinated optimizer check:** sampled **128 exact legal two-mod replacements** around each D284 strict `[0,5s)` Realistic candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. All candidate builds and baseline scores reproduce D284, and each baseline remains capacity-legal.
+- **Results:** no improving pair in **512 legal samples**. Best sampled DPS was Lex **17,846.28**, Braton **47,317.48**, Gram **7,958.78**, and Acceltra **579,114.72**, each below its optimizer baseline.
+- **Coverage / runtime:** the sampler examined **879 of 174,300 raw proposals (0.5043%)**. Optimizer calls totaled **142.949s** and pair scoring took **29.635s** in uncontrolled desktop Node runs; these are not browser Worker timings or exhaustive/global-optimality evidence.
+- **Fixtures / next:** `scripts/fixtures/tennohubD285{LexPrime,BratonPrime,GramPrime,AcceltraPrime}FixedWindowPairSamplePostD28420261214.json`; exact commands and profile counts are in `BUILD_PLANNER_BENCHMARK.md`. Continue shared finite-encounter math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
+## Historical checkpoint — 2026-12-14 (D284 strict-window cross-class exact neighborhoods)
 
 - **Finite objective audit:** reran the strict `[0,5s)` average-DPS optimizer on the same four cross-class profiles, then checked every exact legal one-mod add/remove/replacement. The builds use the same eight slots, Catalyst, Realistic conditionals, and up to three Forma.
 - **Results:** no improving one-mod neighbor across **1,417 legal moves** (Lex **420**, Braton **223**, Gram **374**, Acceltra **400**). Scores are Lex **20,000.00**, Braton **72,455.87**, Gram **12,015.06**, and Acceltra **593,246.55** DPS. All four baselines are capacity-legal; Lex and Acceltra kill within the modeled encounter at **4.000s** and **5.263s**.

@@ -1,0 +1,123 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261351,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 56,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Caustic Induction",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Split Chamber",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 72455.86876475812,
+  "optimizerDamageInWindow": 362279.3438237906,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 72455.86876475812,
+    "damageInWindow": 362279.3438237906,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 431,
+  "optimizerElapsedMs": 30699.1,
+  "rawProposalUniverse": 43120,
+  "rawProposalsExamined": 291,
+  "rawProposalCoveragePercent": 0.675,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 43.986,
+  "scoringElapsedMs": 9768.4,
+  "improvementsFound": 0,
+  "bestSampledDps": 47317.484790701106,
+  "bestSampledDamageInWindow": 236587.42395350552,
+  "bestSampledRemovedMods": [
+    "Thermite Rounds",
+    "Split Chamber"
+  ],
+  "bestSampledAddedMods": [
+    "High Voltage",
+    "Vigilante Armaments"
+  ],
+  "topImprovements": []
+}

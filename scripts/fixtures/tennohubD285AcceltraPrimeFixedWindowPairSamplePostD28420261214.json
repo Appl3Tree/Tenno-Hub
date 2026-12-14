@@ -1,0 +1,123 @@
+{
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "swapSize": 2,
+  "selectionSeed": 20261353,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 57,
+  "optimizerBuild": [
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Amalgam Serration",
+      "rank": 10
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Split Chamber",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 58,
+    "limit": 60,
+    "formaUsed": 2,
+    "legal": true
+  },
+  "optimizerDps": 593246.5466696093,
+  "optimizerDamageInWindow": 2966232.7333480464,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Amalgam Serration",
+        "rank": 10
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 593246.5466696093,
+    "damageInWindow": 2966232.7333480464,
+    "capacity": {
+      "used": 58,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 2
+    }
+  },
+  "optimizerCandidatesEvaluated": 856,
+  "optimizerElapsedMs": 40997.5,
+  "rawProposalUniverse": 44688,
+  "rawProposalsExamined": 189,
+  "rawProposalCoveragePercent": 0.423,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 67.725,
+  "scoringElapsedMs": 8188.1,
+  "improvementsFound": 0,
+  "bestSampledDps": 579114.7244967439,
+  "bestSampledDamageInWindow": 2895573.622483719,
+  "bestSampledRemovedMods": [
+    "Vile Acceleration",
+    "Amalgam Serration"
+  ],
+  "bestSampledAddedMods": [
+    "Primed Shred",
+    "Serration"
+  ],
+  "topImprovements": []
+}
