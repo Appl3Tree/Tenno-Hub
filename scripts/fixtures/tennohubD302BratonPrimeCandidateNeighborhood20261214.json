@@ -1,0 +1,393 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Braton Prime",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Grineer",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "fullyStacked",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 60,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": ".tmp-D302-BratonCandidateBaseline.json",
+    "requestedMods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Bladed Rounds",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Proton Jet",
+        "rank": 3
+      }
+    ],
+    "mods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Bladed Rounds",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Proton Jet",
+        "rank": 3
+      }
+    ],
+    "slotPolarities": [
+      "vazarin",
+      "",
+      "",
+      "",
+      "",
+      "madurai",
+      "vazarin",
+      ""
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 289360.11686759384,
+      "damageInWindow": 1446800.5843379693,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 68,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1430151.1870185148
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 37042.19205640063
+        },
+        "statusApplicationsByType": {
+          "impact": 3.4513352112676032,
+          "puncture": 5,
+          "slash": 32.787684507042265,
+          "heat": 32.787684507042265,
+          "viral": 10,
+          "corrosive": 10
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 532806.6209250893
+        },
+        "remainingArmorAfterBaseStrip": 3000,
+        "totalDamage": 1467193.3790749155,
+        "damagePerAttack": 21576.373221689933,
+        "damagePerSecond": 293438.6758149831
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 1446800.5843379693,
+        "damagePerSecond": 289360.11686759384,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1430151.1870185148
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 16649.397319454463
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 38618,
+        "score": {
+          "damagePerSecond": 289360.11686759384,
+          "damageInWindow": 1446800.5843379693,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 363,
+          "refined": false
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": false,
+    "optimizerCandidatesEvaluated": 363
+  },
+  "tennoHubOptimizerBaseline": {
+    "mods": [
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Bladed Rounds",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Proton Jet",
+        "rank": 3
+      }
+    ],
+    "slotPolarities": [
+      "vazarin",
+      "",
+      "",
+      "",
+      "",
+      "madurai",
+      "vazarin",
+      ""
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 289360.11686759384,
+      "damageInWindow": 1446800.5843379693,
+      "timeToKillSeconds": null,
+      "candidatesEvaluated": 363,
+      "refined": false
+    },
+    "runs": [
+      38618
+    ]
+  },
+  "exactLegalOneModNeighbors": 212,
+  "exactScoresComputed": 212,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 289360.11686759384,
+    "damageInWindow": 1446800.5843379693,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Bladed Rounds",
+      "incoming": "Vital Sense"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 289360.11686759384,
+      "damageInWindow": 1446800.5843379693,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Bladed Rounds",
+        "incoming": "Vital Sense"
+      }
+    },
+    {
+      "damagePerSecond": 273142.9022417221,
+      "damageInWindow": 1365714.5112086104,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Proton Jet",
+        "incoming": "Radiated Reload"
+      }
+    },
+    {
+      "damagePerSecond": 251571.91300867771,
+      "damageInWindow": 1257859.5650433886,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Cryo Rounds",
+        "incoming": "Cryo Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 251060.34568134585,
+      "damageInWindow": 1255301.7284067292,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Proton Jet",
+        "incoming": "Rime Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 247275.24937143992,
+      "damageInWindow": 1236376.2468571996,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Proton Jet",
+        "incoming": "Magnetic Capacity"
+      }
+    },
+    {
+      "damagePerSecond": 243588.78279405745,
+      "damageInWindow": 1217943.9139702872,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Proton Jet",
+        "incoming": "Spring-Loaded Chamber"
+      }
+    },
+    {
+      "damagePerSecond": 242064.35523271552,
+      "damageInWindow": 1210321.7761635776,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Thermite Rounds",
+        "incoming": "High Voltage"
+      }
+    },
+    {
+      "damagePerSecond": 239540.7646230089,
+      "damageInWindow": 1197703.8231150445,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Cryo Rounds",
+        "incoming": "Rime Rounds"
+      }
+    },
+    {
+      "damagePerSecond": 231748.7884570157,
+      "damageInWindow": 1158743.9422850786,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Bladed Rounds",
+        "incoming": "Hammer Shot"
+      }
+    },
+    {
+      "damagePerSecond": 231100.44930615774,
+      "damageInWindow": 1155502.2465307887,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Thermite Rounds",
+        "incoming": "Radiated Reload"
+      }
+    }
+  ]
+}

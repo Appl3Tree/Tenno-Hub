@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D302 target-matched Braton build-choice audit)
+
+- **Target-matched capture:** replayed the verified Underframe Braton Prime Auto Build on Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard. It used no Arcanes, Accurate Ammo, or headshots; its native five-second Luck Averaged result was **112,085 DPS**, with Galvanized Chamber at **5/5** and Galvanized Aptitude at **2/2**.
+- **Realistic state diagnostic:** Tenno-Hub's strict `[0,5s)` model scores the captured list at **8,044.41 DPS** and its current optimizer candidate at **72,455.87 DPS**. This is not a matched conditional snapshot: the native capture had full Galvanized stacks, while the Realistic scorer evaluates stack buildup from the encounter state.
+- **Fully Stacked common-model replay:** Tenno-Hub scores the captured list at **78,217.16 DPS**, its best exact legal one-mod neighbor at **215,748.42 DPS** across **307** moves, and its current candidate at **289,360.12 DPS**. The candidate is **269.94%** above the list in the same deterministic model, but that is one common-model build-choice signal, not native parity or broad superiority. The native Luck Averaged result remains 30.22% above the local Fully Stacked strict-window score for the captured list; their different objectives and status-tick windows are not reconciled.
+- **Candidate neighborhood / legality:** reran the candidate deterministically and checked **212** exact legal one-mod neighbors; none scored higher, and one Vital Sense replacement tied at **289,360.12 DPS**. Candidate capacity is **59/60**; the captured list is **58/60**. Both fit within the same three-Forma budget.
+- **Validation / boundary:** the two optimizer runs returned the same candidate and score. The Fully Stacked refinement flag is false, so the exact neighborhood is the relevant local-stability check. This remains bounded evidence; no production formula changed.
+- **Fixtures:** `scripts/fixtures/tennohubD302BratonPrime{TargetMatchedReplay,FullyStackedReplay,CandidateBaseline,CandidateNeighborhood}20261214.json`; commands and objective limits are recorded in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D301 target-matched Lex replay and D300 baseline correction)
 
 - **D300 evidence correction:** its Braton, Lex, and Gram saved-list scores are not target-matched Underframe baselines. The Braton list has no saved target provenance and includes Primed Bane of Grineer; the Lex fixture is only an unverified mod-list capture, while the available verified Corpus Auto Build uses a different list and 2,000,000,000 Health; the Gram Auto Build was captured on Grineer / 2,100,000,000 Health / 2,700 Armor without defense pools, then scored by D300 on Corpus / 2,000,000 Health / 300 Armor with 500,000 Shields and Overguard. Treat D300's three list scores as local diagnostics only. The candidate replay and later candidate-neighborhood checks remain valid for their Tenno-Hub objective.

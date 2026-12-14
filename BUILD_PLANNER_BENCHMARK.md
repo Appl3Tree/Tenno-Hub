@@ -1,3 +1,33 @@
+# D302-TARGET-MATCHED-BRATON-BUILD-CHOICE-AUDIT-20261214
+
+Replayed the verified Underframe Braton Prime Auto Build capture from `scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json`. The captured native setup is Grineer / **2,000,000 Health / 3,000 Armor / no Shields or Overguard**, with Arcanes, Accurate Ammo, and headshots off. Underframe reported **112,085 DPS** for its five-second Luck Averaged objective, with Galvanized Chamber at **5/5** and Galvanized Aptitude at **2/2**. Tenno-Hub's deterministic strict `[0,5s)` objective was applied to both lists; its conditional state is reported separately because Realistic and Fully Stacked do not represent the same native snapshot.
+
+| Tenno-Hub state / build | Strict `[0,5s)` DPS | Legal moves / capacity | Interpretation |
+| --- | ---: | --- | --- |
+| Realistic: captured Auto Build list | 8,044.41 | 307 exact one-mod moves; 58/60 at 3 Forma | Realistic evaluates stack buildup from the encounter state; it does not start from the captured 5/5 Chamber and 2/2 Aptitude snapshot. |
+| Realistic: optimizer candidate | 72,455.87 | 59/60 at 3 Forma | Not a matched-state comparison to the native saved list. |
+| Fully Stacked: captured Auto Build list | 78,217.16 | 307 exact one-mod moves; 58/60 at 3 Forma | Matches the captured Galvanized stack snapshot more closely; strict status-tick window still differs from Luck Averaged. |
+| Fully Stacked: best exact legal one-mod neighbor of captured list | 215,748.42 | 307 moves checked | Replaces Vile Acceleration with Caustic Induction. |
+| Fully Stacked: current optimizer candidate | 289,360.12 | 59/60 at 3 Forma | **269.94%** above the captured list in the same local model. |
+| Fully Stacked: best exact legal one-mod neighbor of optimizer candidate | 289,360.12 | 212 moves checked | Replacing Bladed Rounds with Vital Sense ties; no neighbor scores higher. |
+
+The optimizer returned the same Fully Stacked candidate in both runs. Fully Stacked activates every modeled conditional, including conditions not exposed in the captured Underframe readout. Its `refined` flag is false, so the exact neighborhood check is the relevant local-stability evidence. The native Luck Averaged score of **112,085 DPS** is **30.22%** above Tenno-Hub's Fully Stacked strict-window score for the captured list. Luck Averaged and strict-window scoring resolve status damage on different timelines; this gap is unresolved. This is one target-matched common-model build-choice signal, not native simulator parity, broad Underframe superiority, global optimality, or live-game validation. No production formula changed.
+
+Reproduce the initial Realistic and Fully Stacked optimizer runs with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json | Set-Content -LiteralPath scripts/fixtures/tennohubD302BratonPrimeTargetMatchedReplay20261214.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=fullyStacked --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json | Set-Content -LiteralPath scripts/fixtures/tennohubD302BratonPrimeFullyStackedReplay20261214.json -Encoding utf8NoBOM
+```
+
+Reproduce the exact candidate neighborhood with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=fullyStacked --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/tennohubD302BratonPrimeCandidateBaseline20261214.json | Set-Content -LiteralPath scripts/fixtures/tennohubD302BratonPrimeCandidateNeighborhood20261214.json -Encoding utf8NoBOM
+```
+
+The exact candidate input is `scripts/fixtures/tennohubD302BratonPrimeCandidateBaseline20261214.json`. Replay outputs are `scripts/fixtures/tennohubD302BratonPrime{TargetMatchedReplay,FullyStackedReplay,CandidateNeighborhood}20261214.json`.
+
 # D300-POST-MATH-FIX-CROSS-CLASS-MIXED-POOL-REPLAY-20261214
 
 > **D301 correction:** D300's three saved-list scores are not target-matched Underframe Auto Build baselines. Braton's fixture has no target metadata and includes Primed Bane of Grineer; the Lex fixture is an unverified list-only capture, while the verified Corpus Auto Build fixture uses a different list on a 2,000,000,000-Health target; Gram's verified Auto Build was captured on Grineer / 2,100,000,000 Health / 2,700 Armor without defense pools and then replayed by D300 on Corpus / 2,000,000 Health / 300 Armor with 500,000 Shields and Overguard. Keep the D300 list scores as local diagnostics, not Underframe comparison evidence. The Tenno-Hub candidates and their candidate-neighborhood checks remain valid for the specified local objective.

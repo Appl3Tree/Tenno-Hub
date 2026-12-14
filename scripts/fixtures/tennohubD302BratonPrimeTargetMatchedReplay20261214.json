@@ -1,0 +1,384 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Braton Prime",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Grineer",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 60,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "scripts/fixtures/underframeBratonAutoBuild20261129NoArcane.json",
+    "requestedMods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Hellfire",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      }
+    ],
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "Hellfire",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "",
+      "",
+      "vazarin",
+      "",
+      "vazarin",
+      "madurai",
+      "",
+      ""
+    ],
+    "capacity": {
+      "used": 58,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 8044.40508891515,
+      "damageInWindow": 40222.02544457575,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 75,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 35922.25417574269
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 8856.913987038139
+        },
+        "statusApplicationsByType": {
+          "impact": 1.2667669172932332,
+          "puncture": 5,
+          "slash": 12.034285714285705,
+          "heat": 18.368120300751897,
+          "viral": 10
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1955220.8318372308
+        },
+        "remainingArmorAfterBaseStrip": 3000,
+        "totalDamage": 44779.16816278083,
+        "damagePerAttack": 597.0555755037444,
+        "damagePerSecond": 8955.833632556165
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 40222.02544457575,
+        "damagePerSecond": 8044.40508891515,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 35922.25417574269
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 4299.771268833067
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 46390.1,
+        "score": {
+          "damagePerSecond": 72455.86876475812,
+          "damageInWindow": 362279.3438237906,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 431,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 431
+  },
+  "tennoHubOptimizerBaseline": {
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "",
+      "",
+      "",
+      "",
+      "madurai",
+      "",
+      "madurai",
+      "madurai"
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 72455.86876475812,
+      "damageInWindow": 362279.3438237906,
+      "timeToKillSeconds": null,
+      "candidatesEvaluated": 431,
+      "refined": true
+    },
+    "runs": [
+      46390.1
+    ]
+  },
+  "exactLegalOneModNeighbors": 307,
+  "exactScoresComputed": 307,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 20601.329059651856,
+    "damageInWindow": 103006.64529825927,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Galvanized Aptitude",
+      "incoming": "Serration"
+    }
+  },
+  "improvesBaseline": true,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 20601.329059651856,
+      "damageInWindow": 103006.64529825927,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Serration"
+      }
+    },
+    {
+      "damagePerSecond": 19777.575055564663,
+      "damageInWindow": 98887.87527782332,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Amalgam Serration"
+      }
+    },
+    {
+      "damagePerSecond": 17033.176655649328,
+      "damageInWindow": 85165.88327824663,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vile Acceleration",
+        "incoming": "Caustic Induction"
+      }
+    },
+    {
+      "damagePerSecond": 12549.735187916282,
+      "damageInWindow": 62748.67593958141,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Caustic Induction"
+      }
+    },
+    {
+      "damagePerSecond": 12128.581218111061,
+      "damageInWindow": 60642.906090555305,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Crash Course"
+      }
+    },
+    {
+      "damagePerSecond": 11685.622257885901,
+      "damageInWindow": 58428.11128942951,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Hellfire",
+        "incoming": "Caustic Induction"
+      }
+    },
+    {
+      "damagePerSecond": 11347.703922381525,
+      "damageInWindow": 56738.51961190762,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Aptitude",
+        "incoming": "Primed Bane Of Grineer"
+      }
+    },
+    {
+      "damagePerSecond": 11303.638487468332,
+      "damageInWindow": 56518.192437341655,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Chamber",
+        "incoming": "Serration"
+      }
+    },
+    {
+      "damagePerSecond": 10918.727327435347,
+      "damageInWindow": 54593.636637176736,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vital Sense",
+        "incoming": "Caustic Induction"
+      }
+    },
+    {
+      "damagePerSecond": 10851.745925578256,
+      "damageInWindow": 54258.72962789128,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Chamber",
+        "incoming": "Amalgam Serration"
+      }
+    }
+  ]
+}
