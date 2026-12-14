@@ -1,3 +1,25 @@
+# D291-MIXED-POOL-CANDIDATE-ONE-MOD-NEIGHBORHOODS-20261214
+
+Reoptimized the three D290 Corpus mixed-pool profiles, then scored every exact legal one-mod add/remove/replacement from each optimizer candidate. The profiles use Realistic conditionals, strict `[0,5s)` DPS, eight mod slots, a Catalyst, no Arcane search, and up to three Forma. All candidates are legal, and their scores reproduce D290.
+
+| Weapon / attack | Candidate DPS | Best exact one-mod neighbor | Legal moves | Forma | Optimizer time |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 235,143.75 | 234,237.46 (`Serration → Amalgam Serration`) | 223 | 3 | 74.783s |
+| Lex Prime / Normal Attack | 320,619.35 | 320,615.31 (`Creeping Bullseye → Primed Pistol Gambit`) | 353 | 3 | 64.953s |
+| Gram Prime / Normal Attack | 49,469.73 | 48,269.60 (`Organ Shatter → Amalgam Organ Shatter`) | 357 | 3 | 49.050s |
+
+No exact legal one-mod move improved the candidate across **933 moves**. The Lex local margin is only **4.05 DPS**, so this supports one-mod stability under the current scorer but not coordinated/global optimality. Total optimizer time was **188.786s** in uncontrolled desktop Node runs, not browser Worker timing. No production code changed.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubD291BratonPrimeMixedPoolCandidateNeighborhood20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubD291LexPrimeMixedPoolCandidateNeighborhood20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 > scripts/fixtures/tennohubD291GramPrimeMixedPoolCandidateNeighborhood20261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD291BratonPrimeMixedPoolCandidateNeighborhood20261214.json`, `scripts/fixtures/tennohubD291LexPrimeMixedPoolCandidateNeighborhood20261214.json`, and `scripts/fixtures/tennohubD291GramPrimeMixedPoolCandidateNeighborhood20261214.json`.
+
 # D290-CROSS-CLASS-MIXED-POOL-FIXED-WINDOW-REPLAY-20261214
 
 Replayed saved Braton Prime, Lex Prime, and Gram Prime Underframe Auto Build lists on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor with Realistic conditionals and strict `[0,5s)` scoring. The target has multiple active defense pools, so the D289 alternate-seed refinement runs. Each optimizer candidate is legal within eight slots, a Catalyst, and up to three Forma.

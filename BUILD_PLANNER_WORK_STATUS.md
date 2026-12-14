@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D290 cross-class mixed-pool fixed-window replay)
+## CURRENT CHECKPOINT — 2026-12-14 (D291 mixed-pool candidate one-mod neighborhoods)
+
+- **Exact candidate scans:** reran the three D290 Corpus mixed-pool profiles and scored every exact legal one-mod add/remove/replacement around each optimizer candidate. The candidates reproduce D290 and remain capacity-legal with three Forma.
+- **Results:** no improving neighbor across **933 legal moves**: Braton **235,143.75 → 234,237.46 DPS** (223 moves), Lex **320,619.35 → 320,615.31 DPS** (353 moves), and Gram **49,469.73 → 48,269.60 DPS** (357 moves). The arrows show candidate → best neighbor; Lex's closest neighbor is only **4.05 DPS** lower.
+- **Evidence / cost:** these are bounded local one-mod checks, not coordinated or global-optimality evidence. Single uncontrolled desktop Node runs took **74.78 / 64.95 / 49.05s** for Braton / Lex / Gram; these are not browser Worker timings. No production code changed.
+- **Fixtures:** `scripts/fixtures/tennohubD291{BratonPrime,LexPrime,GramPrime}MixedPoolCandidateNeighborhood20261214.json`; reproduction commands and method are in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D290 cross-class mixed-pool fixed-window replay)
 
 - **Cross-class validation:** exercised D289's alternate-seed refinement on Braton Prime, Lex Prime, and Gram Prime with Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic and strict `[0,5s)` scoring. All candidates are legal within eight slots, a Catalyst, and three Forma.
 - **Saved-list replay:** captured list → best exact one-mod neighbor → optimizer scores are Braton **5,407.30 → 34,212.48 → 235,143.75 DPS** (230 neighbors), Lex **8,994.70 → 31,409.23 → 320,619.35 DPS** (293 neighbors), and Gram **6,179.50 → 12,497.50 → 49,469.73 DPS** (392 neighbors). This broadens the mixed-pool gate check beyond D289's Acceltra profile.
