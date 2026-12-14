@@ -10698,6 +10698,30 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D225-CROSS-CLASS-EXPECTED-TTK-FOUR-PROFILE-FOUR-MOD-REPLACEMENT-HOLDOUT-20261213
+
+Seeded four-mod audits sampled **64 exact legal four-mod replacements** around each current D215 Realistic finite Expected TTK candidate. Each worker regenerates its optimizer baseline, checks it against the D215 mod set and exact score, and then samples four-out/four-in proposals from the supported damage-effect pool.
+
+| Profile | Candidate TTK | Legal four-mod samples | Best sampled TTK | Improving samples |
+| --- | ---: | ---: | ---: | ---: |
+| Lex Prime / Secondary / Grineer / 100,000 Health / 3,000 Armor | 1.346154s | 64 | 11.530220s | 0 |
+| Braton Prime / Primary / Grineer / 2,000,000 Health / 3,000 Armor | 11.171772s | 64 | 99.000000s | 0 |
+| Gram Prime / Melee / Grineer / 2,000,000 Health / 2,700 Armor | 27.000000s | 64 | 62.998997s | 0 |
+| Acceltra Prime / Primary / Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor | 3.473684s | 64 | 14.200000s | 0 |
+
+Across the four profiles, **256 legal builds** were sampled with no improvement. The sampler examined **701 of 144,219,670 raw proposals (0.000486%)**; all accepted builds satisfied the eight-slot and three-Forma limits. Fixture with seeds, candidate builds, best samples, and commands: `scripts/fixtures/tennohubD225CrossClassExpectedTtkFourModHoldout20261213.json`.
+
+This is a sparse coordinated-change sample, not exhaustive or global-optimality evidence. The current candidates and captured Underframe lists were compared with Tenno-Hub's same model in D215; this does not establish native Underframe parity/superiority or live-game accuracy. No optimizer code changed.
+
+Reproduce with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=4 --seed=20261217
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Braton Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --swap-size=4 --seed=20261220
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --samples=64 --swap-size=4 --seed=20261218
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=64 --swap-size=4 --seed=20261219
+```
+
 # D224-CROSS-CLASS-EXPECTED-TTK-FOUR-PROFILE-PAIR-REPLACEMENT-HOLDOUT-20261213
 
 D224 adds Braton Prime to the three-profile D223 seeded pair holdout. Its target is the D215 Grineer / 2,000,000 Health / 3,000 Armor / Realistic profile. The worker regenerated the D215 Braton candidate exactly, then scored **128 exact legal two-mod replacements** from the supported damage-effect pool.

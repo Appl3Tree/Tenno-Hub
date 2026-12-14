@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D225 four-profile Expected TTK four-mod holdout)
+
+- **Coordinated replacements:** sampled 64 exact legal four-mod replacements around each D215 Realistic Expected TTK candidate for Lex, Braton, Gram, and Acceltra Prime.
+- **Results:** **256 legal four-mod builds** scored; **no sample improved** its baseline. Best sampled TTKs were Lex **11.530s** vs. **1.346s**, Braton **99.000s** vs. **11.172s**, Gram **62.999s** vs. **27.000s**, and Acceltra **14.200s** vs. **3.474s**.
+- **Coverage:** **701 of 144,219,670 raw proposals (0.000486%)** were examined. Every generated baseline matches its D215 build and score; accepted samples met the eight-slot and three-Forma limits.
+- **Fixture:** `scripts/fixtures/tennohubD225CrossClassExpectedTtkFourModHoldout20261213.json`.
+- **Limits:** this is a sparse four-mod sample across four target profiles, not exhaustive or global-optimality evidence. Same-model Underframe comparisons do not establish native parity/superiority or live-game accuracy. No optimizer code changed.
+- **Next:** continue shared encounter math validation and broader optimizer checks; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D224 four-profile Expected TTK pair holdout)
 
 - **Four-profile coverage:** added Braton Prime to the D223 seeded pair holdout, using the same Grineer / 2,000,000 Health / 3,000 Armor / Realistic profile as D215.
