@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D233 exact one-mod neighborhoods after D231)
+
+- **Exact optimizer neighborhood audit:** reran the full legal add/remove/replace scan around the Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK candidates after D231.
+- **Results:** **1,495 exact legal one-mod neighbors, zero improvements.** Each optimizer build, Expected TTK, and Forma count matches D215 and the post-D231 D232 replay; all four baselines are capacity-legal. Best TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**.
+- **Interpretation:** D231 does not change these four winners or reveal a one-mod improvement. Coordinated multi-mod changes remain outside this exhaustive neighborhood check.
+- **Fixture:** `scripts/fixtures/tennohubD233CrossClassExpectedTtkPostD231ExactOneMod20261213.json`.
+- **Limits:** four profiles only; bounded local search is not global-optimality evidence, native Underframe parity/superiority, or live-game accuracy. Recorded optimizer times cover only optimizer execution in local Node; full neighborhood scoring takes longer and is not browser Worker timing.
+- **Next:** refresh seeded pair and four-mod samples under D231, then continue auditing shared status/defense event ordering; weapon-specific mechanics remain paused.
 ## CURRENT CHECKPOINT — 2026-12-13 (D232 cross-class replay after D231)
 
 - **Optimizer revalidation:** reran the Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK profiles after D231 added the simultaneous-tick tie-break.

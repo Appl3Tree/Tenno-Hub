@@ -11125,3 +11125,15 @@ Replayed the four D215 Realistic finite Expected TTK optimizer profiles after D2
 | Acceltra Prime / Rocket Explosion | 3.4736842105s | exact | exact | 1,227 | 54.6s |
 
 All four candidates are unchanged from D215 by mod set, exact score, and capacity/Forma use. This revalidates winners only; exact one-mod neighborhoods and D229/D230 replacement samples were scored before D231. The replay is bounded same-model evidence, not global-optimality, native Underframe parity/superiority, or live-game accuracy. Optimizer times are uncontrolled desktop Node measurements, not browser Worker latency. Full comparison data: `scripts/fixtures/tennohubD232CrossClassExpectedTtkPostD231Replay20261213.json`.
+# D233-CROSS-CLASS-EXPECTED-TTK-POST-D231-EXACT-ONE-MOD-NEIGHBORHOODS-20261213
+
+After D231 added a deterministic same-time status-tick ordering convention, reran the full exact legal one-mod add/remove/replace neighborhood around the four D215 Realistic finite Expected TTK candidates. Searches used the supported damage-effect pool, eight standard slots, Catalyst, maximum-rank optimizer builds, at most three Forma, and no Arcane search. Each candidate was compared with D215 and the D232 post-D231 replay by mod set, Expected TTK, capacity legality, and Forma count.
+
+| Profile | Candidate TTK | Legal one-mod neighbors | Best neighbor TTK | Improvements | Forma |
+|---|---:|---:|---:|---:|---:|
+| Lex Prime | 1.3461538462s | 420 | 1.3461538462s | 0 | 2 |
+| Braton Prime | 11.1717716479s | 308 | 11.1717716479s | 0 | 3 |
+| Gram Prime | 27.0000000000s | 363 | 27.0000000000s | 0 | 3 |
+| Acceltra Prime / Rocket Explosion | 3.4736842105s | 404 | 3.4736842105s | 0 | 2 |
+
+Across all profiles, **1,495 exact legal neighbors** contained no improvement. All four candidate mod sets, exact scores, capacity legality, and Forma counts match D215 and D232. This checks one-mod changes only; it does not establish global optimality or rule out coordinated replacements. Same-model replays are not native Underframe parity/superiority or live-game accuracy evidence. Recorded per-profile timings in the fixture are for the optimizer stage only; exact neighborhood scoring adds substantial local Node time, and these are not browser Worker timings. Full candidate comparisons, top exact neighbors, and reproduction commands: `scripts/fixtures/tennohubD233CrossClassExpectedTtkPostD231ExactOneMod20261213.json`.
