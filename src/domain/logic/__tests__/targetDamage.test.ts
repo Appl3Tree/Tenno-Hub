@@ -3429,6 +3429,40 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBe(87);
     });
 
+    it.each(["slashFirst", "toxinFirst"] as const)(
+        "uses one Viral state for simultaneous Slash and Toxin ticks at expiry (%s)",
+        (tickOrder) => {
+            const dotRules = tickOrder === "slashFirst"
+                ? { slash: 6, toxin: 6 }
+                : { toxin: 6, slash: 6 };
+            const result = simulateExpectedWeaponEncounter({
+                damageByType: { impact: 1 },
+                health: 1_000,
+                shields: 0,
+                overguard: 0,
+                armor: 0,
+                faction: "",
+                attackIntervalSeconds: 1,
+                maxAttacks: 1,
+                maxDurationSeconds: 6,
+                forcedStatusApplicationsPerAttackByType: { viral: 1, slash: 1, toxin: 1 },
+                dotDamagePerAttackByType: dotRules,
+                dotDamagePerApplicationByType: dotRules,
+            });
+
+            // Each status has six one-damage base ticks at t=1 through t=6.
+            // Both ticks at t=6 must use the same active Viral state regardless
+            // of which DoT type was inserted into the schedule first.
+            expect(result.directDamageByPool.health).toBe(1);
+            expect(result.statusDamageByPool.health).toBe(24);
+            expect(result.statusApplicationsByType.viral).toBe(1);
+            expect(result.statusApplicationsByType.slash).toBe(1);
+            expect(result.statusApplicationsByType.toxin).toBe(1);
+            expect(result.timeToKillSeconds).toBeNull();
+            expect(result.remainingPools.health).toBe(975);
+        },
+    );
+
     it("averages the first Viral stack bonus across active-stack probability", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

@@ -6337,6 +6337,12 @@ export function simulateExpectedWeaponEncounter(
         }
     };
 
+    const expireStatusStacksAfterScheduledEvent = (eventTime: number) => {
+        while (ticks[0] && cancelledTickSequences.delete(ticks[0].sequence)) heapPop(ticks);
+        if (ticks[0] && Math.abs(ticks[0].time - eventTime) <= 1e-9) return;
+        expireStatusStacks(eventTime);
+    };
+
     while ((!killed && attacks < maxSimulatedAttacks) || ticks.length > 0) {
         while (ticks[0] && cancelledTickSequences.delete(ticks[0].sequence)) heapPop(ticks);
         const nextScheduledAttackTime = !killed && attacks < maxSimulatedAttacks
@@ -6750,7 +6756,7 @@ export function simulateExpectedWeaponEncounter(
             if (killed && tick.type !== "gas") continue;
             if (tick.type === "coldFreezeEnd") {
                 finishColdFreeze(now);
-                expireStatusStacks(now);
+                expireStatusStacksAfterScheduledEvent(now);
                 continue;
             }
             // Expire older stacks before resolving this event while retaining
@@ -6830,7 +6836,7 @@ export function simulateExpectedWeaponEncounter(
                     if (primaryKilledAt === null) primaryKilledAt = now;
                     resolveBlastDeathRadial();
                 }
-                expireStatusStacks(now);
+                expireStatusStacksAfterScheduledEvent(now);
                 continue;
             }
             if (tick.type === "attachedAttackDamage") {
@@ -6967,7 +6973,7 @@ export function simulateExpectedWeaponEncounter(
                     if (primaryKilledAt === null) primaryKilledAt = now;
                     resolveBlastDeathRadial();
                 }
-                expireStatusStacks(now);
+                expireStatusStacksAfterScheduledEvent(now);
                 continue;
             }
             if (tick.type === "blast") {
@@ -6981,7 +6987,7 @@ export function simulateExpectedWeaponEncounter(
                 const activeHeatDot = heatDotState.current;
                 if (!activeHeatDot || now > activeHeatDot.expiresAt + 1e-9) {
                     heatDotState.current = null;
-                    expireStatusStacks(now);
+                    expireStatusStacksAfterScheduledEvent(now);
                     continue;
                 }
                 tickDamage = activeHeatDot.tickDamage +
@@ -7110,9 +7116,9 @@ export function simulateExpectedWeaponEncounter(
                 if (primaryKilledAt === null) primaryKilledAt = now;
                 resolveBlastDeathRadial();
             }
-            // Status stacks remain active for a DoT tick that lands exactly at
-            // expiration, then expire before the next attack or scheduled event.
-            expireStatusStacks(now);
+            // Keep one shared status snapshot across every scheduled event at
+            // this timestamp. Expire stacks after the final event at this time.
+            expireStatusStacksAfterScheduledEvent(now);
         }
     }
 

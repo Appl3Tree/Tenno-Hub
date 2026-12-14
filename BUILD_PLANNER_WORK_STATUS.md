@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D226 simultaneous DoT ticks at Viral expiry)
+
+- **Shared event-order correction:** scheduled event cleanup now waits until the last event at a timestamp before expiring status stacks. This keeps simultaneous DoT types on the same status snapshot.
+- **Exact oracle:** one Impact hit applies one Viral, Slash, and Toxin stack. At t=6, Slash and Toxin ticks coincide with Viral expiry. Both must still receive ×2, for **12 Slash + 12 Toxin = 24 status damage**; direct Impact deals **1**, leaving **975 Health**. Both tick insertion orders now match.
+- **Regression:** before the fix, status damage was **23** because the first t=6 tick expired Viral before the other tick read its multiplier. Direct attack expiry ordering at the same timestamp remains covered by D218.
+- **Validation:** full `targetDamage.test.ts` passes **283/283**; `npx tsc -b`, focused ESLint, and `git diff --check` pass. Fixture: `scripts/fixtures/tennohubD226SimultaneousDotTicksViralExpiryOracle20261213.json`.
+- **Limits:** deterministic one-hit, Health-only case with Viral, Slash, and Toxin. This fixes simultaneous scheduled DoT ordering but does not establish exactness across all weapon-specific delayed events or joint defense histories.
+- **Next:** continue shared timestamp ordering and pool/status/kill-history audits; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D225 four-profile Expected TTK four-mod holdout)
 
 - **Coordinated replacements:** sampled 64 exact legal four-mod replacements around each D215 Realistic Expected TTK candidate for Lex, Braton, Gram, and Acceltra Prime.

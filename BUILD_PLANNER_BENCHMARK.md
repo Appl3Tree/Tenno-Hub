@@ -10698,6 +10698,20 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D226-SIMULTANEOUS-DOT-TICKS-VIRAL-EXPIRY-ORACLE-20261213
+
+One Impact attack deals **1** to a 1,000-Health target and applies one Viral, Slash, and Toxin status. Slash and Toxin each have six 1-damage base ticks at t=1 through t=6. The single Viral stack expires at t=6, when the final Slash and Toxin ticks share the same scheduled timestamp. Independent enumeration gives **12 Slash + 12 Toxin = 24 status Health damage**, **1 direct Health damage**, **975 Health remaining**, and null TTK.
+
+Both tick insertion orders returned 24 status damage. Before the fix, the simulator returned 23: whichever DoT tick was processed first at t=6 expired Viral before the other tick read its status multiplier. Scheduled-event cleanup now waits until the last event at a timestamp; direct attack events still expire stacks before resolving the hit, as covered by D218.
+
+The two focused order-variant tests pass. Full `targetDamage.test.ts` passes **283/283**, `npx tsc -b`, focused ESLint, and `git diff --check` pass. Fixture: `scripts/fixtures/tennohubD226SimultaneousDotTicksViralExpiryOracle20261213.json`. This is one deterministic Health-only attack and does not prove exact event ordering for every delayed weapon event or joint defense history.
+
+Reproduce with:
+
+```sh
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts -t "uses one Viral state for simultaneous Slash and Toxin ticks at expiry"
+```
+
 # D225-CROSS-CLASS-EXPECTED-TTK-FOUR-PROFILE-FOUR-MOD-REPLACEMENT-HOLDOUT-20261213
 
 Seeded four-mod audits sampled **64 exact legal four-mod replacements** around each current D215 Realistic finite Expected TTK candidate. Each worker regenerates its optimizer baseline, checks it against the D215 mod set and exact score, and then samples four-out/four-in proposals from the supported damage-effect pool.

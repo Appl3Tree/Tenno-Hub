@@ -1,0 +1,54 @@
+{
+  "id": "D226-SIMULTANEOUS-DOT-TICKS-VIRAL-EXPIRY-ORACLE-20261213",
+  "question": "Do simultaneous Slash and Toxin ticks at Viral expiry use the same active-status snapshot regardless of queue order?",
+  "objective": "Exact single-target finite encounter event-order oracle",
+  "input": {
+    "damageByType": {
+      "impact": 1
+    },
+    "health": 1000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0,
+    "attackIntervalSeconds": 1,
+    "maxAttacks": 1,
+    "maxDurationSeconds": 6,
+    "viralDurationSeconds": 6,
+    "viralStacks": 1,
+    "slashApplications": 1,
+    "toxinApplications": 1,
+    "slashFullLifetimeDamage": 6,
+    "toxinFullLifetimeDamage": 6,
+    "tickTimesSeconds": [1, 2, 3, 4, 5, 6]
+  },
+  "independentEventEnumeration": {
+    "t0": "Impact deals 1 Health damage; one Viral, one Slash, and one Toxin application are added.",
+    "perTick": "Each DoT type deals 1 base Health damage per tick. The one active Viral stack multiplies each tick by 2.",
+    "t6Ordering": "Slash and Toxin ticks at t=6 share the same active Viral snapshot. Both ticks resolve before stack cleanup at the end of the timestamp.",
+    "expectedSlashHealthDamage": 12,
+    "expectedToxinHealthDamage": 12,
+    "expectedStatusHealthDamage": 24,
+    "expectedDirectHealthDamage": 1,
+    "expectedRemainingHealth": 975,
+    "expectedTimeToKillSeconds": null,
+    "expectedResultIsIndependentOfTickInsertionOrder": true
+  },
+  "regression": {
+    "beforeFixStatusHealthDamage": 23,
+    "cause": "The first t=6 tick removed the expiring Viral stack before the other t=6 tick read its status multiplier.",
+    "afterFixStatusHealthDamage": 24,
+    "fix": "Defer expiration cleanup until the last scheduled event at a timestamp; attack events still expire stacks before resolving their direct hit."
+  },
+  "validation": {
+    "testCases": 2,
+    "testName": "uses one Viral state for simultaneous Slash and Toxin ticks at expiry",
+    "targetDamageTestFile": "283/283 passed",
+    "typescriptBuild": "passed",
+    "focusedEslint": "passed",
+    "diffCheck": "passed"
+  },
+  "limits": [
+    "One deterministic single-projectile attack against Health only, with one forced Viral, Slash, and Toxin application.",
+    "This validates simultaneous scheduled DoT events at Viral expiry; it does not prove exact ordering for every weapon-specific delayed attack or all joint status/defense histories."
+  ]
+}
