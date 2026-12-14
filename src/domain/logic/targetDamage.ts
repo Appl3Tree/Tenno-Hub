@@ -220,7 +220,7 @@ const DOT_STATUS_COUNT_BITS = 3;
 // Twelve three-bit cohort slots span 36 bits, beyond JavaScript Number bitwise width.
 const DOT_STATUS_COUNT_MASK = (1n << BigInt(DOT_STATUS_COUNT_BITS)) - 1n;
 const MAX_EXACT_DOT_PROCS_PER_TYPE = 6;
-const MAX_EXACT_JOINT_PROJECTILE_COUNT = 14;
+const MAX_EXACT_JOINT_PROJECTILE_COUNT = 15;
 const MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT = 6;
 // These proc effects do not change later single-target hit damage in the same
 // trigger. Damage-changing, pool-changing, and immediate-DoT types stay out.
@@ -1446,14 +1446,14 @@ export function simulateExpectedWeaponEncounter(
     let primaryKilledAt = killed ? 0 : null;
     let expectedKillTimeWeightedSum = 0;
     let poolStateDistributionExact = true;
-    // Keep up to fourteen binary projectile-status outcomes (2^14 = 16,384)
+    // Keep up to fifteen binary projectile-status outcomes (2^15 = 32,768)
     // exact; per-event transition budgets still bound the work that can create them.
-    const maxEncounterPoolStates = 16_384;
+    const maxEncounterPoolStates = 32_768;
     // Viral plus DoT correlations can multiply state identity across attacks;
     // keep that more expensive joint branch inside a smaller per-event budget.
     const maxViralDotHistoryStates = 512;
     const maxPoolTransitionsPerEvent = 1_024;
-    const maxExtendedCorrosiveTransitionsPerEvent = 32_768;
+    const maxExtendedCorrosiveTransitionsPerEvent = 65_536;
     const maxTrackedDotStatusTypesPerEvent = 3;
     const maxJointStatusTypesPerEvent = MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT;
     const maxTrackedDotStatusCohorts = 24;

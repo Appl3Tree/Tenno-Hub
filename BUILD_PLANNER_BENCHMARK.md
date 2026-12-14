@@ -11207,8 +11207,20 @@ This is a synthetic same-volley Corrosive/armor oracle for shared mathematics. I
 
 # D241-FOURTEEN-PELLET-CORROSIVE-STATE-BOUNDARY-20261213
 
-D240's 13-projectile extension still fell back at 14 because the encounter-state ceiling was 8,192. D241 raises that ceiling to **16,384** and the eligible Corrosive transition budget to **32,768**. Fourteen binary proc rolls need **32,766** cumulative transitions and produce at most **16,384** proc masks, so this event now retains its exact joint projectile/status history. The general event/state ceilings remain finite; 15 projectiles require 65,534 transitions and still use the bounded fallback.
+At D241 commit `9f1f328e`, D240's 13-projectile extension was widened through 14 by raising the encounter-state ceiling to **16,384** and the eligible Corrosive transition budget to **32,768**. Fourteen binary proc rolls need **32,766** cumulative transitions and produce at most **16,384** proc masks, so that event retained its exact joint projectile/status history. Fifteen projectiles required 65,534 transitions and remained on the bounded fallback at that checkpoint.
 
 Independent proc-mask enumeration gives expected Health damage **1,031.593640 / 1,120.184410 / 1,209.180335** for 12 / 13 / 14 projectiles. The model matches within **2.30e-11**; the 14-pellet result removes the prior **51.667**-damage fallback gap. At 15 projectiles, the model remains at **1,240.192379** versus **1,298.582914** exact expectation. Reproduce with `node --import tsx/esm scripts/diagnoseD241CorrosiveProjectileBudget.ts`; fixture: `scripts/fixtures/tennohubD241CorrosiveProjectileBudget20261213.json`.
 
-The 285-test shared encounter file, test-project TypeScript, focused ESLint, diff check, and production build pass. One existing high-multishot optimizer smoke run completed 599 candidate evaluations in 23.23s, but there is no matched pre-change timing. The oracle has no defense pools, DoT ticks, or kill branching; it does not validate 15+ projectiles, other overflowing histories, or Underframe superiority.
+The 285-test shared encounter file, test-project TypeScript, focused ESLint, diff check, and production build passed. One existing high-multishot optimizer smoke run completed 599 candidate evaluations in 23.23s, but that was a single run without a matched timing baseline. Reproduce against commit `9f1f328e` with `node --import tsx/esm scripts/diagnoseD241CorrosiveProjectileBudget.ts`; fixture: `scripts/fixtures/tennohubD241CorrosiveProjectileBudget20261213.json`. D242 below records the later extension.
+
+The oracle has no defense pools, DoT ticks, or kill branching; it does not validate 15+ projectiles, other overflowing histories, or Underframe superiority.
+
+# D242-FIFTEEN-PELLET-CORROSIVE-STATE-BOUNDARY-20261213
+
+D241's 14-projectile history remained exact, but 15 projectiles required more states and transitions. D242 raises the bounded ceilings to **32,768 encounter states** and **65,536 Corrosive same-volley transitions**. Fifteen binary proc rolls enumerate 32,768 outcome masks and 65,534 cumulative transitions, preserving the complete armor-changing event. Sixteen projectiles require 65,536 masks and 131,070 transitions, so they remain on the fallback.
+
+Independent enumeration gives **1,209.180 / 1,298.583** expected Health damage for 14 / 15 projectiles. The model matches within **9.57e-10**; the 15-pellet update removes the prior **58.391**-damage fallback gap. At 16 projectiles, fallback damage is **1,322.872** versus **1,388.385** exact. Reproduce with `node --import tsx/esm scripts/diagnoseD242FifteenPelletCorrosiveBudget.ts`; fixture: `scripts/fixtures/tennohubD242FifteenPelletCorrosiveBudget20261213.json`.
+
+All **285** shared encounter tests, test-project TypeScript, focused ESLint, `git diff --check`, and the production build pass. One repeated high-multishot optimizer smoke run evaluated the same 599 candidates and returned the same build, score, and Expected TTK as the D241 run; elapsed times were 23.185s and 23.234s. These two samples are not a controlled timing study.
+
+This is a synthetic same-volley Corrosive/armor oracle. It does not validate pool transitions, DoT ticks, kill-history branching, 16+ projectile histories, other overflow shapes, or Underframe superiority.

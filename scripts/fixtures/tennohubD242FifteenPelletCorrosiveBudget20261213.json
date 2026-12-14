@@ -1,0 +1,54 @@
+{
+  "id": "D242-FIFTEEN-PELLET-CORROSIVE-STATE-BOUNDARY-20261213",
+  "method": {
+    "projectileDamage": "Each projectile deals 100 Impact damage against 100 Armor and Health-only pools.",
+    "statusRolls": "Each projectile has one independent 50% Corrosive proc chance; each proc applies after that projectile's hit.",
+    "exactOracle": "Enumerate every proc mask and apply each projectile against the armor after prior Corrosive procs; Corrosive strip caps at 80%.",
+    "transitionCount": "A binary status tree visits 2 + 4 + ... + 2^N = 2^(N+1) - 2 branches.",
+    "newBoundary": "Exact joint projectile support through 15 projectiles with an extended 65536-transition Corrosive budget and 32768 retained encounter states."
+  },
+  "profiles": 3,
+  "maximumExactOracleError": 9.561063052387908e-10,
+  "everyProfileMatchesSelectedPath": true,
+  "results": [
+    {
+      "projectileCount": 14,
+      "independentProcMasks": 16384,
+      "exactBranchTransitions": 32766,
+      "path": "exact-sequential-status-history",
+      "exactExpectedDamage": 1209.1803348586866,
+      "modeledDamage": 1209.1803348586636,
+      "absoluteErrorFromExact": 2.2964741219766438e-11,
+      "expectedFallbackDamage": 1157.5128869403572,
+      "matchesSelectedPath": true,
+      "modeledCorrosiveApplications": 7,
+      "expectedCorrosiveApplications": 7
+    },
+    {
+      "projectileCount": 15,
+      "independentProcMasks": 32768,
+      "exactBranchTransitions": 65534,
+      "path": "exact-sequential-status-history",
+      "exactExpectedDamage": 1298.5829143270355,
+      "modeledDamage": 1298.5829143279916,
+      "absoluteErrorFromExact": 9.561063052387908e-10,
+      "expectedFallbackDamage": 1240.1923788646684,
+      "matchesSelectedPath": true,
+      "modeledCorrosiveApplications": 7.5,
+      "expectedCorrosiveApplications": 7.5
+    },
+    {
+      "projectileCount": 16,
+      "independentProcMasks": 65536,
+      "exactBranchTransitions": 131070,
+      "path": "bounded-mean-field-fallback",
+      "exactExpectedDamage": 1388.3846612204381,
+      "modeledDamage": 1322.8718707889798,
+      "absoluteErrorFromExact": 65.51279043145837,
+      "expectedFallbackDamage": 1322.8718707889798,
+      "matchesSelectedPath": true,
+      "modeledCorrosiveApplications": 8,
+      "expectedCorrosiveApplications": 8
+    }
+  ]
+}

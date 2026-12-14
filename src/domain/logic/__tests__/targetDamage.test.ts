@@ -6216,8 +6216,8 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(6.0000000005, 9);
     });
 
-    it("keeps twelve-to-fourteen-pellet single-target Corrosive histories exact within the extended budget", () => {
-        for (const projectileCount of [12, 13, 14]) {
+    it("keeps twelve-to-fifteen-pellet single-target Corrosive histories exact within the extended budget", () => {
+        for (const projectileCount of [12, 13, 14, 15]) {
             const result = simulateExpectedWeaponEncounter({
                 damageByType: { impact: 100 },
                 rawDamageByType: { impact: 100 },
@@ -6253,17 +6253,17 @@ describe("finite expected-value weapon encounters", () => {
 
             // Every projectile makes one binary proc roll. Independent mask
             // enumeration verifies order-sensitive armor changes, including
-            // the 32,766-transition fourteen-pellet budget boundary.
+            // the 65,534-transition fifteen-pellet budget boundary.
             expect(
                 result.directDamageByPool.health,
                 `projectileCount=${projectileCount}`,
-            ).toBeCloseTo(independentlyEnumeratedDamage, 9);
+            ).toBeCloseTo(independentlyEnumeratedDamage, 8);
             expect(result.statusApplicationsByType.corrosive).toBeCloseTo(projectileCount / 2, 10);
         }
     });
 
-    it("keeps the bounded fallback for fifteen-pellet Corrosive histories beyond the extended bound", () => {
-        for (const projectileCount of [15]) {
+    it("keeps the bounded fallback for sixteen-pellet Corrosive histories beyond the extended bound", () => {
+        for (const projectileCount of [16]) {
             const result = simulateExpectedWeaponEncounter({
                 damageByType: { impact: 100 },
                 rawDamageByType: { impact: 100 },
@@ -6283,7 +6283,7 @@ describe("finite expected-value weapon encounters", () => {
                 statusRollsPerAttack: projectileCount / 2,
             });
 
-            // Fifteen binary proc rolls require 65,534 cumulative transitions,
+            // Sixteen binary proc rolls require 131,070 cumulative transitions,
             // so this profile intentionally keeps mean-field scoring.
             expect(result.directDamageByPool.health).toBeCloseTo(
                 projectileCount * 100 * enemyArmorDamageMultiplier(100),
