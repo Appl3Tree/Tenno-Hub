@@ -10698,6 +10698,31 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D221-CROSS-CLASS-EXPECTED-TTK-EXACT-ONE-MOD-AUDIT-20261213
+
+The four current D215 Realistic finite Expected TTK candidates were checked against every exact legal one-mod add, remove, and replacement in the supported damage-effect pool. The search uses eight standard mod slots, a Catalyst, maximum-rank optimizer builds, at most three Forma, and no Arcane search. Each proposed build is checked for duplicate and incompatibility constraints, slot placement, capacity, and Forma limit before exact scoring.
+
+| Profile | Captured Underframe list TTK | Candidate TTK | Legal one-mod neighbors | Best neighbor TTK | Improving move | Capacity |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| Lex Prime / Normal Attack / Grineer / 100,000 Health / 3,000 Armor | 1.923077s | 1.346154s | 420 | 1.346154s | none | 56/60, 2 Forma |
+| Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor | 43.000000s | 11.171772s | 308 | 11.171772s | none | 58/60, 3 Forma |
+| Gram Prime / Normal Attack / Grineer / 2,000,000 Health / 2,700 Armor | 46.204201s | 27.000000s | 363 | 27.000000s | none | 55/60, 3 Forma |
+| Acceltra Prime / Rocket Explosion / Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor | 6.100000s | 3.473684s | 404 | 3.473684s | none | 57/60, 2 Forma |
+
+All four audited builds match the D215 candidates by mod set and exact score. The total neighborhood contains **1,495 legal builds** with no improvement. Braton reuses the D159 exact neighborhood; D216's replay confirms its candidate and score stayed identical after a performance-only aggregation change. The fixture records target profiles, candidate mod sets, scores, capacity, neighbor counts, and reproduction commands: `scripts/fixtures/tennohubD221CrossClassExpectedTtkExactOneModAudit20261213.json`.
+
+These checks cover only one-mod local changes in the supported damage-effect pool. They do not test coordinated multi-mod changes or establish global optimality. The captured-list comparison uses the same Tenno-Hub model on each profile and is not a native Underframe superiority, parity, or live-game claim. No production scoring code changed.
+
+Reproduce the fresh Lex, Gram, and Acceltra audits with:
+
+```sh
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3
+```
+
+The Braton reproduction is recorded under D159. The exact command lines used for all four profiles are also stored in the D221 fixture.
+
 # D218-VIRAL-STACK-EXPIRY-BOUNDARY-ORACLE-20261213
 
 Added a paired expiry-boundary oracle for repeated Viral status and later direct damage. Two attacks each deal 10 Impact against 100 Health and apply one guaranteed Viral proc; the status duration is six seconds. At a 5.999-second interval, the first stack remains active for hit two, which deals 20 after the initial 10 (**30 total**). At a six-second interval, the first stack expires before hit two, so the total is **20**. Both traces apply two Viral procs, leave 70 / 80 Health respectively, and have no kill time. The simulator matches both cases.

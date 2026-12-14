@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D221 cross-class Expected TTK exact neighborhoods)
+
+- **Exact candidate neighborhoods:** checked every legal one-mod add, remove, and replacement around the current Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime candidates under their D215 Realistic finite Expected TTK profiles.
+- **Results:** **1,495 legal neighbors** total (420 / 308 / 363 / 404 by weapon) with **no improving move**. Every audited candidate matches the D215 candidate's mod set and exact TTK; all four builds are capacity-legal within three Forma.
+- **Same-model context:** the captured Underframe lists were slower than the candidates by **30.00% / 74.02% / 41.56% / 43.05%** on these respective targets, as recorded in D215.
+- **Fixture:** `scripts/fixtures/tennohubD221CrossClassExpectedTtkExactOneModAudit20261213.json`.
+- **Limits:** these are supported-pool, one-mod local checks. They do not test coordinated multi-mod changes or global optimality, and same-model build-choice gains do not establish native Underframe superiority or live-game accuracy. Braton's neighborhood is the D159 audit; D216 confirmed the candidate and score were unchanged by its performance-only aggregation edit.
+- **Code/validation:** no production scoring code changed. Fixture parsing and `git diff --check` pass.
+- **Next:** continue shared encounter-oracle coverage and optimizer checks on additional cross-class targets; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D218 Viral stack expiry boundary oracle)
 
 - **Expiry boundary:** two guaranteed Viral applications accompany two 10-damage hits against 100 Health. The second hit is tested at 5.999s and exactly 6s after the first.
