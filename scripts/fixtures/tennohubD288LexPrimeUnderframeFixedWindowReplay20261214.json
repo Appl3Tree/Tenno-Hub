@@ -1,0 +1,392 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Lex Prime",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Grineer",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 100000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 63,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "scripts/fixtures/underframeLexPrimeFixedWindowCapture.json",
+    "requestedMods": [
+      {
+        "name": "Ice Storm",
+        "rank": 3
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Anemic Agility",
+        "rank": 5
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      }
+    ],
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Ice Storm",
+        "rank": 3
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Anemic Agility",
+        "rank": 5
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "",
+      "naramon",
+      "",
+      "vazarin",
+      "",
+      "madurai"
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 6607.205561672417,
+      "damageInWindow": 33036.02780836209,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 14,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 23532.728172092917
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 26493.070815601484
+        },
+        "statusApplicationsByType": {
+          "impact": 0.6253676470588236,
+          "puncture": 5,
+          "slash": 0.6253676470588236,
+          "heat": 11.048161764705883,
+          "viral": 10
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 49974.201012305464
+        },
+        "remainingArmorAfterBaseStrip": 3000,
+        "totalDamage": 50025.798987694405,
+        "damagePerAttack": 3573.271356263886,
+        "damagePerSecond": 10005.159797538881
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 33036.02780836209,
+        "damagePerSecond": 6607.205561672417,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 23532.728172092917
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 9503.299636269172
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 27659.4,
+        "score": {
+          "damagePerSecond": 19999.999999999993,
+          "damageInWindow": 99999.99999999997,
+          "timeToKillSeconds": 3.9999999999999947,
+          "candidatesEvaluated": 638,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 638
+  },
+  "tennoHubOptimizerBaseline": {
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Expel Grineer",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "",
+      "naramon",
+      "",
+      "vazarin",
+      "",
+      ""
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 2
+    },
+    "score": {
+      "damagePerSecond": 19999.999999999993,
+      "damageInWindow": 99999.99999999997,
+      "timeToKillSeconds": 3.9999999999999947,
+      "candidatesEvaluated": 638,
+      "refined": true
+    },
+    "runs": [
+      27659.4
+    ]
+  },
+  "exactLegalOneModNeighbors": 293,
+  "exactScoresComputed": 293,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 20000,
+    "damageInWindow": 100000,
+    "timeToKillSeconds": 4.807692307692307,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Anemic Agility",
+      "incoming": "Semi-Pistol Cannonade"
+    }
+  },
+  "improvesBaseline": true,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 20000,
+      "damageInWindow": 100000,
+      "timeToKillSeconds": 4.807692307692307,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Anemic Agility",
+        "incoming": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "damagePerSecond": 18363.473871926246,
+      "damageInWindow": 91817.36935963124,
+      "timeToKillSeconds": 4.999999999999998,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Hornet Strike"
+      }
+    },
+    {
+      "damagePerSecond": 17432.53101956464,
+      "damageInWindow": 87162.65509782321,
+      "timeToKillSeconds": 5.999999999999998,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "damagePerSecond": 14845.30161420725,
+      "damageInWindow": 74226.50807103625,
+      "timeToKillSeconds": 8.000000000000005,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Lethal Torrent",
+        "incoming": "Semi-Pistol Cannonade"
+      }
+    },
+    {
+      "damagePerSecond": 12123.21224600083,
+      "damageInWindow": 60616.061230004154,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Lethal Torrent",
+        "incoming": "Hornet Strike"
+      }
+    },
+    {
+      "damagePerSecond": 11123.02010126597,
+      "damageInWindow": 55615.10050632986,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Anemic Agility",
+        "incoming": "Augur Pact"
+      }
+    },
+    {
+      "damagePerSecond": 10621.864925296011,
+      "damageInWindow": 53109.324626480055,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Diffusion",
+        "incoming": "Hornet Strike"
+      }
+    },
+    {
+      "damagePerSecond": 10536.96690909575,
+      "damageInWindow": 52684.83454547875,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Augur Pact"
+      }
+    },
+    {
+      "damagePerSecond": 9929.352094251037,
+      "damageInWindow": 49646.760471255184,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Shot",
+        "incoming": "Pistol Elementalist"
+      }
+    },
+    {
+      "damagePerSecond": 9870.278758858225,
+      "damageInWindow": 49351.39379429113,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Diffusion",
+        "incoming": "Semi-Pistol Cannonade"
+      }
+    }
+  ]
+}

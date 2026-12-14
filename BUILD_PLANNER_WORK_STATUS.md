@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D287 strict-window cross-class four-mod samples)
+## CURRENT CHECKPOINT — 2026-12-14 (D288 strict-window Underframe-list neighborhood replay)
+
+- **Shared-model replay:** rescored the saved Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Auto Build lists from their existing fixtures under the corresponding D284 Realistic strict `[0,5s)` profiles. Each list is legal under the same eight-slot / Catalyst / up-to-three-Forma constraints.
+- **Results:** saved-list → best exact legal one-mod neighbor → Tenno-Hub optimizer scores are Lex **6,607.21 → 20,000.00 → 20,000.00**, Braton **5,960.71 → 18,174.60 → 72,455.87**, Gram **3,779.66 → 6,783.91 → 12,015.06**, and Acceltra **476,458.28 → 599,809.59 → 593,246.55 DPS**. The Acceltra neighbor is `Point Strike → Stormbringer`; it exceeds the current candidate by **1.106%** under Tenno-Hub's scorer, exposing a coordinated-search miss even though D284 found no improving neighbor around the candidate itself.
+- **Evidence boundary / next:** this is a reproducible local-model build-choice signal, not native Underframe parity/superiority, global-optimality evidence, or live-game validation. The four candidates and captured lists use up to three Forma, Arcanes disabled, and the same deterministic single-target strict `[0,5s)` model. No production code changed. Next, improve shared finite-window search coverage and add the Acceltra replay as a regression; weapon-specific mechanics remain paused.
+- **Fixtures:** `scripts/fixtures/tennohubD288{LexPrime,BratonPrime,GramPrime,AcceltraPrime}UnderframeFixedWindowReplay20261214.json`; reproduction commands and details are in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D287 strict-window cross-class four-mod samples)
 
 - **Coordinated search:** sampled **64 exact legal four-mod replacements** around each D284 strict `[0,5s)` Realistic candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. The optimizer reproduced each D284 build and score; sampled builds stayed capacity-legal.
 - **Results:** no improvement across **256 legal four-mod builds**. Best sampled DPS was Lex **4,735.10**, Braton **14,202.29**, Gram **4,257.40**, and Acceltra **215,995.03**, all below the baseline.

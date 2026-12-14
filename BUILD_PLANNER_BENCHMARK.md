@@ -1,3 +1,29 @@
+# D288-STRICT-FIVE-SECOND-CROSS-CLASS-UNDERFRAME-LIST-REPLAY-20261214
+
+Replayed four saved Auto Build mod lists against the same Realistic strict `[0,5s)` Tenno-Hub scorer and target profiles used by D284. Each result compares the captured list, the best exact legal one-mod neighbor of that list, and the current optimizer candidate. The legal neighborhood contains additions, removals, and replacements, respects unique/incompatible mods and capacity, uses eight slots and up to three Forma, and has Arcanes disabled.
+
+| Weapon / attack | Saved list DPS | Best saved-list one-mod neighbor | Current optimizer DPS | Neighbor count |
+| --- | ---: | --- | ---: | ---: |
+| Lex Prime / Normal Attack | 6,607.21 | 20,000.00 (`Anemic Agility → Semi-Pistol Cannonade`) | 20,000.00 | 293 |
+| Braton Prime / Normal Attack | 5,960.71 | 18,174.60 (`High Voltage → Caustic Induction`) | 72,455.87 | 224 |
+| Gram Prime / Normal Attack | 3,779.66 | 6,783.91 (`Berserker Fury → Primed Pressure Point`) | 12,015.06 | 379 |
+| Acceltra Prime / Rocket Explosion | 476,458.28 | **599,809.59** (`Point Strike → Stormbringer`) | 593,246.55 | 371 |
+
+The Acceltra neighbor exceeds the optimizer candidate by **6,563.05 DPS (1.106%)** under the same local scorer. Its saved list and one-mod neighbor are capacity-legal within the configured three-Forma limit. This demonstrates that zero improving one-mod moves around the optimizer candidate and sparse coordinated samples do not establish global optimality: the captured list is a distinct start, and its exact neighborhood reaches a slightly stronger build. The other three profiles do not expose a stronger neighbor than the optimizer candidate.
+
+This is a bounded common-model build-choice comparison. It does not replay Underframe's native objective/state, establish broad Underframe superiority, prove global optimality, or validate live-game damage. The target profiles are Lex / Grineer / 100k Health / 3,000 Armor; Braton / Grineer / 2M Health / 3,000 Armor; Gram / Grineer / 2M Health / 2,700 Armor; and Acceltra / Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor. All use Realistic conditionals and a strict half-open `[0,5s)` window.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeFixedWindowCapture.json > scripts/fixtures/tennohubD288LexPrimeUnderframeFixedWindowReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeBratonFixedWindowCapture.json > scripts/fixtures/tennohubD288BratonPrimeUnderframeFixedWindowReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeGramPrimeAutoBuild20261128.json > scripts/fixtures/tennohubD288GramPrimeUnderframeFixedWindowReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeAcceltraPrimeStrictAutoBuild20261201.json > scripts/fixtures/tennohubD288AcceltraPrimeUnderframeFixedWindowReplay20261214.json
+```
+
+Full replay fixtures: `scripts/fixtures/tennohubD288LexPrimeUnderframeFixedWindowReplay20261214.json`, `scripts/fixtures/tennohubD288BratonPrimeUnderframeFixedWindowReplay20261214.json`, `scripts/fixtures/tennohubD288GramPrimeUnderframeFixedWindowReplay20261214.json`, and `scripts/fixtures/tennohubD288AcceltraPrimeUnderframeFixedWindowReplay20261214.json`.
+
 # D287-POST-D284-STRICT-FIVE-SECOND-CROSS-CLASS-FOUR-MOD-SAMPLES-20261214
 
 Sampled **64 exact legal four-mod replacements** around each D284 Realistic strict `[0,5s)` Average DPS candidate. All four optimizer builds and baseline scores reproduce D284; all sampled builds remain legal within eight slots, a Catalyst, and up to three Forma.
