@@ -11217,10 +11217,20 @@ The oracle has no defense pools, DoT ticks, or kill branching; it does not valid
 
 # D242-FIFTEEN-PELLET-CORROSIVE-STATE-BOUNDARY-20261213
 
-D241's 14-projectile history remained exact, but 15 projectiles required more states and transitions. D242 raises the bounded ceilings to **32,768 encounter states** and **65,536 Corrosive same-volley transitions**. Fifteen binary proc rolls enumerate 32,768 outcome masks and 65,534 cumulative transitions, preserving the complete armor-changing event. Sixteen projectiles require 65,536 masks and 131,070 transitions, so they remain on the fallback.
+At D242 commit `1a59c920`, the exact 14-projectile history was extended through 15 by raising the bounded ceilings to **32,768 encounter states** and **65,536 Corrosive same-volley transitions**. Fifteen binary proc rolls enumerate 32,768 outcome masks and 65,534 cumulative transitions, preserving the complete armor-changing event. Sixteen projectiles required 65,536 masks and 131,070 transitions, so they remained on the fallback at that checkpoint.
 
 Independent enumeration gives **1,209.180 / 1,298.583** expected Health damage for 14 / 15 projectiles. The model matches within **9.57e-10**; the 15-pellet update removes the prior **58.391**-damage fallback gap. At 16 projectiles, fallback damage is **1,322.872** versus **1,388.385** exact. Reproduce with `node --import tsx/esm scripts/diagnoseD242FifteenPelletCorrosiveBudget.ts`; fixture: `scripts/fixtures/tennohubD242FifteenPelletCorrosiveBudget20261213.json`.
 
-All **285** shared encounter tests, test-project TypeScript, focused ESLint, `git diff --check`, and the production build pass. One repeated high-multishot optimizer smoke run evaluated the same 599 candidates and returned the same build, score, and Expected TTK as the D241 run; elapsed times were 23.185s and 23.234s. These two samples are not a controlled timing study.
+All **285** shared encounter tests, test-project TypeScript, focused ESLint, `git diff --check`, and the production build passed. One repeated high-multishot optimizer smoke run evaluated the same 599 candidates and returned the same build, score, and Expected TTK as the D241 run; elapsed times were 23.185s and 23.234s. These two samples are not a controlled timing study. Reproduce at commit `1a59c920` with `node --import tsx/esm scripts/diagnoseD242FifteenPelletCorrosiveBudget.ts`; fixture: `scripts/fixtures/tennohubD242FifteenPelletCorrosiveBudget20261213.json`. D243 below records the later extension.
 
 This is a synthetic same-volley Corrosive/armor oracle. It does not validate pool transitions, DoT ticks, kill-history branching, 16+ projectile histories, other overflow shapes, or Underframe superiority.
+
+# D243-SIXTEEN-PELLET-CORROSIVE-STATE-BOUNDARY-20261213
+
+D242 still used the fallback at 16 because the full binary proc tree requires 65,536 states and 131,070 cumulative transitions. D243 raises the bounded state ceiling to **65,536** and the eligible Corrosive event budget to **131,072**, retaining all 16 projectile histories. Seventeen projectiles require 131,072 masks and 262,142 transitions, so that case remains on the fallback.
+
+Independent enumeration gives expected Health damage **1,298.583 / 1,388.385** for 15 / 16 projectiles. The model matches within **9.57e-10**; the 16-pellet update removes the prior **65.513**-damage fallback gap. At 17 projectiles, fallback damage is **1,405.551** versus **1,478.568** exact. Reproduce with `node --import tsx/esm scripts/diagnoseD243SixteenPelletCorrosiveBudget.ts`; fixture: `scripts/fixtures/tennohubD243SixteenPelletCorrosiveBudget20261213.json`.
+
+All **285** shared encounter tests, test-project TypeScript, focused ESLint, diff check, and production build pass. One optimizer smoke across 599 candidates returned the same legal build, score, and Expected TTK as D242; elapsed times were 22.694s and 23.185s. This is not a controlled latency comparison.
+
+The oracle remains a synthetic same-volley Corrosive/armor shape without defense pools, DoT ticks, or kill-history branching. It does not validate 17+ projectiles, other overflow shapes, or Underframe superiority.

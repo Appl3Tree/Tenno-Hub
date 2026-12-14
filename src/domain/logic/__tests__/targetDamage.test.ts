@@ -6216,8 +6216,8 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(6.0000000005, 9);
     });
 
-    it("keeps twelve-to-fifteen-pellet single-target Corrosive histories exact within the extended budget", () => {
-        for (const projectileCount of [12, 13, 14, 15]) {
+    it("keeps twelve-to-sixteen-pellet single-target Corrosive histories exact within the extended budget", () => {
+        for (const projectileCount of [12, 13, 14, 15, 16]) {
             const result = simulateExpectedWeaponEncounter({
                 damageByType: { impact: 100 },
                 rawDamageByType: { impact: 100 },
@@ -6253,7 +6253,7 @@ describe("finite expected-value weapon encounters", () => {
 
             // Every projectile makes one binary proc roll. Independent mask
             // enumeration verifies order-sensitive armor changes, including
-            // the 65,534-transition fifteen-pellet budget boundary.
+            // the 131,070-transition sixteen-pellet budget boundary.
             expect(
                 result.directDamageByPool.health,
                 `projectileCount=${projectileCount}`,
@@ -6262,8 +6262,8 @@ describe("finite expected-value weapon encounters", () => {
         }
     });
 
-    it("keeps the bounded fallback for sixteen-pellet Corrosive histories beyond the extended bound", () => {
-        for (const projectileCount of [16]) {
+    it("keeps the bounded fallback for seventeen-pellet Corrosive histories beyond the extended bound", () => {
+        for (const projectileCount of [17]) {
             const result = simulateExpectedWeaponEncounter({
                 damageByType: { impact: 100 },
                 rawDamageByType: { impact: 100 },
@@ -6283,7 +6283,7 @@ describe("finite expected-value weapon encounters", () => {
                 statusRollsPerAttack: projectileCount / 2,
             });
 
-            // Sixteen binary proc rolls require 131,070 cumulative transitions,
+            // Seventeen binary proc rolls require 262,142 cumulative transitions,
             // so this profile intentionally keeps mean-field scoring.
             expect(result.directDamageByPool.health).toBeCloseTo(
                 projectileCount * 100 * enemyArmorDamageMultiplier(100),

@@ -2,13 +2,21 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D243 sixteen-projectile Corrosive state boundary)
+
+- **Shared finite-encounter correction:** retained up to 65,536 encounter states and allowed up to 131,072 guarded same-volley Corrosive transitions. Sixteen binary proc rolls require 65,536 masks and 131,070 cumulative branch transitions, preserving the full event history.
+- **Independent oracle:** 14–16-projectile results match sequential armor enumeration within **9.57e-10 damage**. Sixteen-pellet expected damage is **1,388.385**, eliminating the prior fallback gap of **65.513**. Seventeen projectiles remain bounded: **1,405.551** modeled versus **1,478.568** exact.
+- **Validation:** all **285** `targetDamage.test.ts` tests pass; test-project TypeScript, focused ESLint, diff check, and production build pass. One high-multishot optimizer smoke returned the same legal build, score, and TTK as D242 across 599 candidate evaluations; elapsed times were **22.694s / 23.185s**. These single runs are not a controlled latency comparison.
+- **Fixture and script:** `scripts/fixtures/tennohubD243SixteenPelletCorrosiveBudget20261213.json`, `scripts/diagnoseD243SixteenPelletCorrosiveBudget.ts`.
+- **Limits:** one same-volley Corrosive/armor shape without defense pools, DoT ticks, or kill-history branching. Seventeen-plus projectiles and other status-overflow shapes still use bounded fallbacks; no Underframe-superiority claim follows.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D242 fifteen-projectile Corrosive state boundary)
 
 - **Shared finite-encounter correction:** retained up to 32,768 encounter states and allowed up to 65,536 guarded same-volley Corrosive transitions. Fifteen binary proc rolls require 32,767 outcome masks and 65,534 cumulative branch transitions, so the complete per-projectile armor history remains exact.
 - **Independent oracle:** 12–15-projectile results match sequential armor enumeration within **9.57e-10 damage**. Fifteen-pellet damage is **1,298.583**, eliminating the former fallback gap of **58.391**. Sixteen projectiles remain on the bounded fallback: **1,322.872** modeled versus **1,388.385** exact.
 - **Validation:** all **285** `targetDamage.test.ts` tests pass; test-project TypeScript, focused ESLint, diff check, and production build pass. A one-run high-multishot optimizer smoke evaluated 599 candidates in **23.185s**, returning the same legal build, score, and Expected TTK as the D241 run at **23.234s**. These are single-run timings, not a controlled performance comparison.
 - **Fixture and script:** `scripts/fixtures/tennohubD242FifteenPelletCorrosiveBudget20261213.json`, `scripts/diagnoseD242FifteenPelletCorrosiveBudget.ts`.
-- **Limits:** one same-volley Corrosive/armor shape, without defense pools, DoT ticks, or kill-history branching. Sixteen-plus projectile histories and other over-budget status mixtures still use mean-field fallbacks; this does not establish Underframe superiority.
+- **Historical boundary:** this checkpoint records the D242 baseline at commit `1a59c920`; D243 subsequently extended the exact range through 16 projectiles. The same no-pool/no-DoT/no-kill-history limits and broader comparison caveats remain.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D241 fourteen-projectile Corrosive state boundary)
 
