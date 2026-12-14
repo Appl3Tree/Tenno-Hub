@@ -1,3 +1,25 @@
+# D290-CROSS-CLASS-MIXED-POOL-FIXED-WINDOW-REPLAY-20261214
+
+Replayed saved Braton Prime, Lex Prime, and Gram Prime Underframe Auto Build lists on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor with Realistic conditionals and strict `[0,5s)` scoring. The target has multiple active defense pools, so the D289 alternate-seed refinement runs. Each optimizer candidate is legal within eight slots, a Catalyst, and up to three Forma.
+
+| Weapon / attack | Captured list DPS | Best captured-list one-mod neighbor | Current candidate DPS | Exact captured-list neighbors | Optimizer time |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 5,407.30 | 34,212.48 (`Malignant Force → Magnetic Capacity`) | 235,143.75 | 230 | 76.222s |
+| Lex Prime / Normal Attack | 8,994.70 | 31,409.23 (`Anemic Agility → Semi-Pistol Cannonade`) | 320,619.35 | 293 | 67.413s |
+| Gram Prime / Normal Attack | 6,179.50 | 12,497.50 (`Berserker Fury → Magnetic Rush`) | 49,469.73 | 392 | 49.236s |
+
+All scores use the same local deterministic strict-window encounter model. In each profile the current optimizer candidate scores above both the captured list and that list's best exact one-mod neighbor. This adds three mixed-pool profiles to the D289 gate check; it does not isolate the change's causal effect. The result is not a native Underframe objective replay, broad superiority claim, global-optimality proof, or live-game validation. Timings are uncontrolled desktop Node measurements, not browser Worker latency. No production code changed in D290.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeBratonFixedWindowCapture.json > scripts/fixtures/tennohubD290BratonPrimeMixedPoolReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeFixedWindowCapture.json > scripts/fixtures/tennohubD290LexPrimeMixedPoolReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeGramPrimeAutoBuild20261128.json > scripts/fixtures/tennohubD290GramPrimeMixedPoolReplay20261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD290BratonPrimeMixedPoolReplay20261214.json`, `scripts/fixtures/tennohubD290LexPrimeMixedPoolReplay20261214.json`, and `scripts/fixtures/tennohubD290GramPrimeMixedPoolReplay20261214.json`.
+
 # D289-MIXED-POOL-STRICT-WINDOW-ALTERNATE-SEED-REFINEMENT-20261214
 
 The fixed-window beam now preserves the original 12-seed exact-refinement path and retains 12 additional proxy-diverse finalist seeds. When the target has more than one active Health / Shields / Overguard pool, the optimizer independently refines this alternate seed group for up to eight passes, then compares the exact result with the original path. The primary path remains the fallback, so an alternate seed that leads to a weaker local basin cannot lower the returned score. The alternate path holds the primary path's current Arcane fixed; the existing outer Arcane refinement reselects the final rank. Expected TTK and single-pool fixed-window searches keep the original 12-seed path.

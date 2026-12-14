@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D289 mixed-pool strict-window alternate-seed refinement)
+## CURRENT CHECKPOINT — 2026-12-14 (D290 cross-class mixed-pool fixed-window replay)
+
+- **Cross-class validation:** exercised D289's alternate-seed refinement on Braton Prime, Lex Prime, and Gram Prime with Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic and strict `[0,5s)` scoring. All candidates are legal within eight slots, a Catalyst, and three Forma.
+- **Saved-list replay:** captured list → best exact one-mod neighbor → optimizer scores are Braton **5,407.30 → 34,212.48 → 235,143.75 DPS** (230 neighbors), Lex **8,994.70 → 31,409.23 → 320,619.35 DPS** (293 neighbors), and Gram **6,179.50 → 12,497.50 → 49,469.73 DPS** (392 neighbors). This broadens the mixed-pool gate check beyond D289's Acceltra profile.
+- **Cost / boundary:** single uncontrolled desktop Node optimizer runs took **76.22 / 67.41 / 49.24s** for Braton / Lex / Gram; these are not browser Worker timings. These deterministic Tenno-Hub common-model build-choice results do not establish native Underframe parity/superiority, global optimality, or live-game accuracy. No production code changed.
+- **Fixtures:** `scripts/fixtures/tennohubD290{BratonPrime,LexPrime,GramPrime}MixedPoolReplay20261214.json`; exact replay commands and method are in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D289 mixed-pool strict-window alternate-seed refinement)
 
 - **Shared search change:** fixed-window beam search now retains 24 proxy-diverse exact-scoring seeds while preserving the original top-12 refinement path. When more than one of Health / Shields / Overguard is active, the next 12 seeds receive an independent bounded refinement (eight passes); the optimizer returns whichever fully scored path is better. This prevents a higher raw seed score from replacing a better result in another local basin. The alternate pass holds the primary path's current Arcane fixed; the existing outer Arcane refinement reselects the final rank. Expected TTK and single-pool fixed-window paths keep the original 12-seed refinement.
 - **Mixed-pool result:** Acceltra Prime / Rocket Explosion on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor now reaches **600,000 DPS**, the exact ceiling from 3M total initial pools divided by five seconds; modeled TTK is **4.842105s**. The candidate uses Vile Acceleration, Split Chamber, Primed Cryo Rounds, High Voltage, Thermite Rounds, Serration, Rifle Elementalist, and Primed Bane of Corpus; it is legal at 58/60 with three Forma. It exceeds the D288 candidate by **1.138%** and the captured list's best exact one-mod neighbor by **190.41 DPS (0.032%)**.
