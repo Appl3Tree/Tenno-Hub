@@ -1,3 +1,32 @@
+# D269-MULTISHOT-HEAT-CRITICAL-SEEDS-20261214
+
+The shared encounter scorer already carried critical DoT seed multipliers for supported projectile histories, but excluded Heat because Heat uses a separate accumulating tick stream. This left Heat proc damage averaged across critical outcomes before Health caps, even when the exact projectile and status histories were retained. The [WARFRAME Wiki damage calculation](https://wiki.warframe.com/w/Damage/Calculation) states that critical DoTs use the effective critical multiplier of their inducing hit.
+
+The bounded Heat path now retains each projectile's normalized critical seed alongside its Heat proc. It sums the proc-specific critical seeds and applies the exact pre-volley Condition Overload snapshot before the shared Heat tick and Health cap. The change is limited to histories whose existing exact projectile/status distributions and stream checks remain supported; unsupported distributions and state overflow keep the existing fallback.
+
+Three exact examples distinguish the correction:
+
+| Scenario | Exact capped damage | Previous mean-seed damage |
+| --- | ---: | ---: |
+| One projectile: 50% Heat chance, 50% critical chance, 2× critical multiplier; 1.5 Health | 0.625000 | 0.750000 |
+| Two-pellet volley with the same chances and 1.5 Health | 1.000000 | 1.125000 |
+| Two such volleys; first-volley Heat enables +50% Condition Overload; 3.5 Health | 2.640625 | 2.718750 |
+
+The last example has **3.5625** expected uncapped damage. Its oracle enumerates all **81** raw pellet-seed histories, aggregated into **25** per-volley seed pairs. The simulator also matches the one-volley critical seed outcomes and the two expected Heat applications over two volleys.
+
+Validation: `targetDamage.test.ts` passes **303/303**; the D269 independent oracle matches; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing Vite large-chunk warning remains. These synthetic checks validate a shared math transition; they do not measure optimizer quality against Underframe or establish native simulator parity.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/diagnoseD269MultishotHeatCriticalSeeds.ts --output=scripts/fixtures/tennohubD269MultishotHeatCriticalSeeds20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b
+npm run build
+```
+
+Fixture: `scripts/fixtures/tennohubD269MultishotHeatCriticalSeeds20261214.json`. Regressions: `applies a single Heat proc's own critical seed before capping the tick`, `keeps multishot Heat critical seeds attached to their source projectiles`, and `keeps multishot Heat critical seeds joint with later Condition Overload snapshots` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 # D268-MULTISHOT-CONDITION-OVERLOAD-HEAT-SEEDS-20261214
 
 D266 corrected Heat proc seeds to use each retained pre-attack Condition Overload history, but initially limited that correction to single-projectile attacks. Exact joint status branches already retain the volley-wide pre-attack snapshot for supported multishot outcomes, so the single-projectile restriction was unnecessary. The seed callback now applies the same exact snapshot to every Heat proc in a supported volley. It still requires complete joint histories, supported projectile-count distributions, matching Heat-stream seed totals, and excludes the inherited-proc diagnostic path; unsupported or collapsed histories keep the bounded fallback.

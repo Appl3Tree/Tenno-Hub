@@ -1904,7 +1904,10 @@ export function simulateExpectedWeaponEncounter(
         statusCountTypesToTrack: readonly StatusDamageType[] = [],
         heatTickDamagePerProc?: number,
         heatAccumulatorDamagePerTick?: number,
-        heatTickDamagePerProcForState?: (state: EncounterPoolState) => number,
+        heatSeedDamageForOutcome?: (
+            state: EncounterPoolState,
+            outcome: StatusProcCountVectorOutcome,
+        ) => number,
     ): Partial<Record<StatusDamageType, StatusProcCountSlot>> | undefined => {
         const uniqueTypes = [...new Set(types)];
         const trackedDotTypes = [...new Set(dotTypesToTrack)];
@@ -2388,8 +2391,9 @@ export function simulateExpectedWeaponEncounter(
                                             : 0) + addedStacks,
                                         activeProcTickDamage: (canRefresh
                                             ? previousHeatState?.activeProcTickDamage ?? 0
-                                            : 0) + addedStacks * finiteNonNegative(
-                                                heatTickDamagePerProcForState?.(state) ?? heatTickDamagePerProc ?? 0,
+                                            : 0) + finiteNonNegative(
+                                                heatSeedDamageForOutcome?.(state, outcome) ??
+                                                    addedStacks * finiteNonNegative(heatTickDamagePerProc ?? 0),
                                             ),
                                         activeAccumulatorDamage: finiteNonNegative(heatAccumulatorDamagePerTick ?? 0),
                                     },
@@ -6316,24 +6320,53 @@ export function simulateExpectedWeaponEncounter(
             input.conditionOverloadDamagePerStatusBonus ?? 0,
         );
         // Joint volley outcomes apply Heat procs after the volley, so every
-        // seed in that attack shares the same retained pre-attack CO snapshot.
-        const heatTickDamagePerProcForState =
+        // seed shares the retained pre-attack CO snapshot. Per-projectile
+        // critical seed multipliers remain attached to their Heat procs too.
+        const exactConditionOverloadHeatSeedHistoryEnabled =
             exactJointStatusHistoryEnabled &&
             exactStatusCountDamageBonusHistoryEnabled &&
             conditionOverloadDamagePerStatusBonus > 1e-9 &&
             !input.diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication &&
             jointTypesMatchTrackableDots &&
             encounterPoolStates.length > 0 &&
-            encounterPoolStates.every(exactConditionOverloadHistoryCoversState)
-                ? (state: EncounterPoolState) => {
+            encounterPoolStates.every(exactConditionOverloadHistoryCoversState);
+        const heatSeedDamageForOutcome = jointTypesMatchTrackableDots
+            ? (state: EncounterPoolState, outcome: StatusProcCountVectorOutcome) => {
+                const addedHeatProcs = Math.max(0, Math.floor(outcome.counts.heat ?? 0));
+                if (addedHeatProcs <= 0) return 0;
+                let conditionOverloadCorrection = 1;
+                if (exactConditionOverloadHeatSeedHistoryEnabled) {
                     const statusTypeCount = exactConditionOverloadStatusTypeCountForState(state, attackTime);
                     const exactConditionOverloadMultiplier = 1 +
                         conditionOverloadDamagePerStatusBonus * statusTypeCount / damageBracket;
-                    return finiteNonNegative(heatApplicationTickDamage?.tickDamagePerProc ?? 0) *
-                        exactConditionOverloadMultiplier /
+                    conditionOverloadCorrection = exactConditionOverloadMultiplier /
                         Math.max(0.0001, conditionOverloadDamageMultiplier);
                 }
-                : undefined;
+                const projectileSeeds = state.pendingDotDamageMultipliersByProjectileByType;
+                const projectileProcCounts = outcome.countsByProjectile;
+                let seedMultiplierSum = addedHeatProcs;
+                if (
+                    projectileSeeds !== undefined &&
+                    projectileProcCounts !== undefined &&
+                    projectileSeeds.length === projectileProcCounts.length &&
+                    projectileSeeds.every((seedByType) => Number.isFinite(seedByType.heat) && seedByType.heat! >= 0)
+                ) {
+                    seedMultiplierSum = projectileSeeds.reduce(
+                        (sum, seedByType, projectileIndex) => sum +
+                            Math.max(0, Math.floor(projectileProcCounts[projectileIndex]?.heat ?? 0)) *
+                            finiteNonNegative(seedByType.heat ?? 0),
+                        0,
+                    );
+                } else {
+                    const singleProjectileSeedMultiplier = state.pendingDotDamageMultipliersByType?.heat;
+                    if (Number.isFinite(singleProjectileSeedMultiplier) && singleProjectileSeedMultiplier! >= 0) {
+                        seedMultiplierSum *= finiteNonNegative(singleProjectileSeedMultiplier!);
+                    }
+                }
+                return finiteNonNegative(heatApplicationTickDamage?.tickDamagePerProc ?? 0) *
+                    conditionOverloadCorrection * seedMultiplierSum;
+            }
+            : undefined;
         const jointStatusCountSlots = jointTypesMatchTrackableDots
             ? branchDotStatusCountVector(
                 jointDistributionForBranching!.outcomes,
@@ -6353,7 +6386,7 @@ export function simulateExpectedWeaponEncounter(
                 statusCountTypesForBranching,
                 heatApplicationTickDamage?.tickDamagePerProc,
                 heatApplicationTickDamage?.accumulatorDamagePerTick,
-                heatTickDamagePerProcForState,
+                heatSeedDamageForOutcome,
             )
             : undefined;
         if (exactTauStackHistoryEnabled && (!jointHasTauHistory || jointStatusCountSlots === undefined)) {
@@ -6803,9 +6836,11 @@ export function simulateExpectedWeaponEncounter(
             const statusWeightsForDotCritHistory = attackInput.statusProcWeightsByType ??
                 input.statusProcWeightsByType ?? {};
             const statusImmuneTypesForDotCritHistory = new Set(input.statusImmuneTypes ?? []);
+            // Heat uses its own shared tick stream, but its seed still inherits
+            // the inducing projectile's critical multiplier.
             const dotCritTrackableTypes = STATUS_DAMAGE_TYPES.filter((type) => {
                 const rule = STATUS_EFFECT_RULES[type];
-                return type !== "heat" && type !== "gas" &&
+                return type !== "gas" &&
                     !statusImmuneTypesForDotCritHistory.has(type) &&
                     finiteNonNegative(statusWeightsForDotCritHistory[type] ?? 0) > 0 &&
                     rule.firstTickSeconds !== null &&

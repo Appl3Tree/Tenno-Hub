@@ -5104,6 +5104,129 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.heat).toBeCloseTo(2, 12);
     });
 
+    it("keeps multishot Heat critical seeds attached to their source projectiles", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 },
+            health: 1.5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { heat: 1 },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { heat: 9 },
+            dotDamagePerApplicationByType: { heat: 9 },
+            attackIntervalSeconds: 2,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // Per projectile, Heat yields a 1-damage tick with probability 1/4, a
+        // 2-damage critical tick with probability 1/4, or no seed with
+        // probability 1/2. Exact enumeration caps the combined two-projectile
+        // tick at 1 Health on average. Replacing both seeds with their 1.5 mean
+        // before the 1.5-Health cap yields 1.125 instead.
+        expect(result.statusDamageByPool.health).toBeCloseTo(1, 12);
+        expect(result.remainingPools.health).toBeCloseTo(0.5, 12);
+        expect(result.statusApplicationsByType.heat).toBeCloseTo(1, 12);
+    });
+
+    it("applies a single Heat proc's own critical seed before capping the tick", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 },
+            health: 1.5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { heat: 1 },
+            statusRollsPerAttack: 0.5,
+            dotDamagePerAttackByType: { heat: 4.5 },
+            dotDamagePerApplicationByType: { heat: 9 },
+            attackIntervalSeconds: 2,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // The Heat proc lands with 50% probability. Conditional on landing,
+        // its tick is 1 or 2 damage with equal probability; the Health cap
+        // yields 0.625 expected damage instead of 0.75 from the mean seed.
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.625, 12);
+        expect(result.remainingPools.health).toBeCloseTo(0.875, 12);
+        expect(result.statusApplicationsByType.heat).toBeCloseTo(0.5, 12);
+    });
+
+    it("keeps multishot Heat critical seeds joint with later Condition Overload snapshots", () => {
+        const pelletOutcomes = [
+            { heat: false, criticalMultiplier: 1, probability: 0.25 },
+            { heat: false, criticalMultiplier: 2, probability: 0.25 },
+            { heat: true, criticalMultiplier: 1, probability: 0.25 },
+            { heat: true, criticalMultiplier: 2, probability: 0.25 },
+        ];
+        let exactCappedDamage = 0;
+        let exactUncappedDamage = 0;
+        for (const firstPellet of pelletOutcomes) {
+            for (const secondPellet of pelletOutcomes) {
+                for (const thirdPellet of pelletOutcomes) {
+                    for (const fourthPellet of pelletOutcomes) {
+                        const firstVolleySeed = Number(firstPellet.heat) * firstPellet.criticalMultiplier +
+                            Number(secondPellet.heat) * secondPellet.criticalMultiplier;
+                        const secondVolleySeed = (
+                            Number(thirdPellet.heat) * thirdPellet.criticalMultiplier +
+                            Number(fourthPellet.heat) * fourthPellet.criticalMultiplier
+                        ) * (firstVolleySeed > 0 ? 1.5 : 1);
+                        const hasHeat = firstPellet.heat || secondPellet.heat ||
+                            thirdPellet.heat || fourthPellet.heat;
+                        const rawDamage = hasHeat ? Math.max(1, firstVolleySeed + secondVolleySeed) : 0;
+                        const probability = firstPellet.probability * secondPellet.probability *
+                            thirdPellet.probability * fourthPellet.probability;
+                        exactCappedDamage += probability * Math.min(3.5, rawDamage);
+                        exactUncappedDamage += probability * rawDamage;
+                    }
+                }
+            }
+        }
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 },
+            health: 3.5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { heat: 1 },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { heat: 9 },
+            dotDamagePerApplicationByType: { heat: 9 },
+            conditionOverloadDamagePerStatusBonus: 0.5,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.1,
+        });
+
+        // Independent critical and proc rolls give 2.640625 capped damage.
+        // Retaining Condition Overload but averaging each Heat crit seed gives
+        // 2.71875 against the same target.
+        expect(exactUncappedDamage).toBeCloseTo(3.5625, 12);
+        expect(exactCappedDamage).toBeCloseTo(2.640625, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(exactCappedDamage, 12);
+        expect(result.remainingPools.health).toBeCloseTo(3.5 - exactCappedDamage, 12);
+        expect(result.statusApplicationsByType.heat).toBeCloseTo(2, 12);
+    });
+
     it("keeps mutually exclusive Heat and Corrosive histories separate for armor mitigation", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },

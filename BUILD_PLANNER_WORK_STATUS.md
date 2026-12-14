@@ -2,12 +2,19 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D268 multishot Condition Overload Heat seeds)
+## CURRENT CHECKPOINT — 2026-12-14 (D269 Heat critical-seed histories)
+
+- **Shared math correction:** weapon Heat tick seeds now keep the inducing projectile's critical multiplier through supported bounded projectile and status histories. The Heat seed is joined with that projectile's Heat proc and the exact pre-volley Condition Overload snapshot; seed totals are combined before Health caps. Unsupported distributions and collapsed histories retain the existing fallback.
+- **Exact oracles:** a single 50%-chance Heat proc with 50% critical chance / 2× crit multiplier scores **0.625** capped damage instead of the prior **0.75** mean-seed result. Two projectiles at 50% Heat / 50% critical score **1.000000** against 1.5 Health instead of **1.125000**. Two such volleys with +50% Condition Overload after a first-volley Heat proc score **2.640625** against 3.5 Health (3.5625 uncapped), versus **2.71875** when critical seeds are averaged.
+- **Validation:** all **303/303** `targetDamage.test.ts` tests pass; the D269 independent enumerator matches all three encounter cases; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing Vite large-chunk warning remains.
+- **Fixture / limits:** `scripts/fixtures/tennohubD269MultishotHeatCriticalSeeds20261214.json`; reproduction is under D269 in `BUILD_PLANNER_BENCHMARK.md`. The critical DoT rule is sourced from the [WARFRAME Wiki damage calculation](https://wiki.warframe.com/w/Damage/Calculation). This improves the shared Heat path only where projectile, status, and pool histories remain within existing exact bounds; unsupported distributions and overflow still use the documented fallback. The synthetic oracle is not native Underframe parity or broad optimizer-superiority evidence.
+
+## Historical checkpoint — 2026-12-14 (D268 multishot Condition Overload Heat seeds)
 
 - **Shared math correction:** the D266 exact Heat-seed Condition Overload snapshot now also applies to supported multishot volleys. All Heat procs in a volley use its exact pre-attack active-status history; this stays behind complete joint-history, supported-projectile, and shared-Heat-stream checks. Unsupported distributions, inherited-proc diagnostics, and collapsed histories retain the existing bounded fallbacks.
 - **Exact oracle:** two volleys each have two independent 50% Heat rolls; the first volley gets +50% damage and active Heat contributes +50% Condition Overload to volley two. Enumerating all nine projectile-count pairs gives **2.875** uncapped and **2.625** against 4 Health; the mean-multiplier path gives **2.6875** capped damage. The simulator matches both exact values and two expected Heat applications.
 - **Validation:** all **300/300** `targetDamage.test.ts` tests pass; the D268 oracle matches; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing Vite large-chunk warning remains.
-- **Fixture / limits:** `scripts/fixtures/tennohubD268MultishotConditionOverloadHeatSeeds20261214.json`; reproduction is under D268 in `BUILD_PLANNER_BENCHMARK.md`. This extends one shared encounter transition. It does not change the existing limitations for per-pellet crit-to-proc correlation, status-history overflow, or unsupported status ordering, and it is not native Underframe parity or optimizer-superiority evidence.
+- **Fixture / limits:** `scripts/fixtures/tennohubD268MultishotConditionOverloadHeatSeeds20261214.json`; reproduction is under D268 in `BUILD_PLANNER_BENCHMARK.md`. D269 subsequently adds bounded per-projectile Heat critical-seed histories. Status-history overflow and unsupported distributions/orderings still use existing fallbacks; neither checkpoint establishes native Underframe parity or optimizer-superiority evidence.
 
 ## Historical checkpoint — 2026-12-14 (D267 post-D266 Gram Prime neighborhoods)
 

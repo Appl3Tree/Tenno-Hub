@@ -1,0 +1,295 @@
+{
+  "id": "D269-MULTISHOT-HEAT-CRITICAL-SEEDS-20261214",
+  "sourceRule": "Critical DoTs use the effective critical multiplier of the inducing hit (https://wiki.warframe.com/w/Damage/Calculation).",
+  "method": {
+    "eachProjectileHeatChance": 0.5,
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "averageHeatApplicationTickDamage": 1.5,
+    "singleProjectileTargetHealth": 1.5,
+    "singleProjectileExpectedDamage": 0.625,
+    "singleProjectileMeanSeedDamage": 0.75,
+    "oneVolleyTargetHealth": 1.5,
+    "twoVolleyTargetHealth": 3.5,
+    "twoVolleyConditionOverloadBonusPerActiveStatusType": 0.5,
+    "twoVolleyMeanConditionOverloadMultiplier": 1.375,
+    "twoVolleyMeanCriticalSeedDamage": 2.71875
+  },
+  "oneVolleyOutcomes": [
+    {
+      "firstProjectileSeed": 0,
+      "secondProjectileSeed": 0,
+      "probability": 0.25,
+      "rawDamage": 0,
+      "cappedDamage": 0
+    },
+    {
+      "firstProjectileSeed": 0,
+      "secondProjectileSeed": 1,
+      "probability": 0.125,
+      "rawDamage": 1,
+      "cappedDamage": 1
+    },
+    {
+      "firstProjectileSeed": 0,
+      "secondProjectileSeed": 2,
+      "probability": 0.125,
+      "rawDamage": 2,
+      "cappedDamage": 1.5
+    },
+    {
+      "firstProjectileSeed": 1,
+      "secondProjectileSeed": 0,
+      "probability": 0.125,
+      "rawDamage": 1,
+      "cappedDamage": 1
+    },
+    {
+      "firstProjectileSeed": 1,
+      "secondProjectileSeed": 1,
+      "probability": 0.0625,
+      "rawDamage": 2,
+      "cappedDamage": 1.5
+    },
+    {
+      "firstProjectileSeed": 1,
+      "secondProjectileSeed": 2,
+      "probability": 0.0625,
+      "rawDamage": 3,
+      "cappedDamage": 1.5
+    },
+    {
+      "firstProjectileSeed": 2,
+      "secondProjectileSeed": 0,
+      "probability": 0.125,
+      "rawDamage": 2,
+      "cappedDamage": 1.5
+    },
+    {
+      "firstProjectileSeed": 2,
+      "secondProjectileSeed": 1,
+      "probability": 0.0625,
+      "rawDamage": 3,
+      "cappedDamage": 1.5
+    },
+    {
+      "firstProjectileSeed": 2,
+      "secondProjectileSeed": 2,
+      "probability": 0.0625,
+      "rawDamage": 4,
+      "cappedDamage": 1.5
+    }
+  ],
+  "exactSingleProjectileDamage": 0.625,
+  "modeledSingleProjectileDamage": 0.625,
+  "exactOneVolleyDamage": 1,
+  "modeledOneVolleyDamage": 1,
+  "meanOneVolleyDamage": 1.125,
+  "rawTwoVolleyProjectileSeedHistories": 81,
+  "aggregatedTwoVolleySeedOutcomes": 25,
+  "volleySeedOutcomes": [
+    {
+      "seedDamage": 0,
+      "probability": 0.25
+    },
+    {
+      "seedDamage": 1,
+      "probability": 0.25
+    },
+    {
+      "seedDamage": 2,
+      "probability": 0.3125
+    },
+    {
+      "seedDamage": 3,
+      "probability": 0.125
+    },
+    {
+      "seedDamage": 4,
+      "probability": 0.0625
+    }
+  ],
+  "twoVolleyOutcomes": [
+    {
+      "firstVolleySeed": 0,
+      "secondVolleySeed": 0,
+      "probability": 0.0625,
+      "rawDamage": 0,
+      "cappedDamage": 0
+    },
+    {
+      "firstVolleySeed": 0,
+      "secondVolleySeed": 1,
+      "probability": 0.0625,
+      "rawDamage": 1,
+      "cappedDamage": 1
+    },
+    {
+      "firstVolleySeed": 0,
+      "secondVolleySeed": 2,
+      "probability": 0.078125,
+      "rawDamage": 2,
+      "cappedDamage": 2
+    },
+    {
+      "firstVolleySeed": 0,
+      "secondVolleySeed": 3,
+      "probability": 0.03125,
+      "rawDamage": 3,
+      "cappedDamage": 3
+    },
+    {
+      "firstVolleySeed": 0,
+      "secondVolleySeed": 4,
+      "probability": 0.015625,
+      "rawDamage": 4,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 1,
+      "secondVolleySeed": 0,
+      "probability": 0.0625,
+      "rawDamage": 1,
+      "cappedDamage": 1
+    },
+    {
+      "firstVolleySeed": 1,
+      "secondVolleySeed": 1.5,
+      "probability": 0.0625,
+      "rawDamage": 2.5,
+      "cappedDamage": 2.5
+    },
+    {
+      "firstVolleySeed": 1,
+      "secondVolleySeed": 3,
+      "probability": 0.078125,
+      "rawDamage": 4,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 1,
+      "secondVolleySeed": 4.5,
+      "probability": 0.03125,
+      "rawDamage": 5.5,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 1,
+      "secondVolleySeed": 6,
+      "probability": 0.015625,
+      "rawDamage": 7,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 2,
+      "secondVolleySeed": 0,
+      "probability": 0.078125,
+      "rawDamage": 2,
+      "cappedDamage": 2
+    },
+    {
+      "firstVolleySeed": 2,
+      "secondVolleySeed": 1.5,
+      "probability": 0.078125,
+      "rawDamage": 3.5,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 2,
+      "secondVolleySeed": 3,
+      "probability": 0.09765625,
+      "rawDamage": 5,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 2,
+      "secondVolleySeed": 4.5,
+      "probability": 0.0390625,
+      "rawDamage": 6.5,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 2,
+      "secondVolleySeed": 6,
+      "probability": 0.01953125,
+      "rawDamage": 8,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 3,
+      "secondVolleySeed": 0,
+      "probability": 0.03125,
+      "rawDamage": 3,
+      "cappedDamage": 3
+    },
+    {
+      "firstVolleySeed": 3,
+      "secondVolleySeed": 1.5,
+      "probability": 0.03125,
+      "rawDamage": 4.5,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 3,
+      "secondVolleySeed": 3,
+      "probability": 0.0390625,
+      "rawDamage": 6,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 3,
+      "secondVolleySeed": 4.5,
+      "probability": 0.015625,
+      "rawDamage": 7.5,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 3,
+      "secondVolleySeed": 6,
+      "probability": 0.0078125,
+      "rawDamage": 9,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 4,
+      "secondVolleySeed": 0,
+      "probability": 0.015625,
+      "rawDamage": 4,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 4,
+      "secondVolleySeed": 1.5,
+      "probability": 0.015625,
+      "rawDamage": 5.5,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 4,
+      "secondVolleySeed": 3,
+      "probability": 0.01953125,
+      "rawDamage": 7,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 4,
+      "secondVolleySeed": 4.5,
+      "probability": 0.0078125,
+      "rawDamage": 8.5,
+      "cappedDamage": 3.5
+    },
+    {
+      "firstVolleySeed": 4,
+      "secondVolleySeed": 6,
+      "probability": 0.00390625,
+      "rawDamage": 10,
+      "cappedDamage": 3.5
+    }
+  ],
+  "exactTwoVolleyUncappedDamage": 3.5625,
+  "exactTwoVolleyCappedDamage": 2.640625,
+  "modeledTwoVolleyDamage": 2.640625,
+  "meanTwoVolleyCappedDamage": 2.71875,
+  "expectedTwoVolleyHeatApplications": 2,
+  "matchesExactOracle": true
+}
