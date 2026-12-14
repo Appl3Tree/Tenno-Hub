@@ -1,0 +1,357 @@
+{
+  "id": "D224-CROSS-CLASS-EXPECTED-TTK-FOUR-PROFILE-PAIR-REPLACEMENT-HOLDOUT-20261213",
+  "extendsFixture": "scripts/fixtures/tennohubD223CrossClassExpectedTtkPairReplacementHoldout20261213.json",
+  "baselineFixture": "scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkCurrentSourceD21520261213.json",
+  "objective": "Realistic finite Expected TTK",
+  "method": {
+    "sampleMethod": "Seeded two-mod out/two-mod in raw proposal sampling; exact legality, capacity, Forma, and Expected TTK are checked for each accepted pair.",
+    "search": "Eight standard slots, Catalyst, max-rank builds, at most three Forma, no Arcane search; each worker regenerates the Auto Optimize baseline.",
+    "comparison": "Every generated baseline candidate is checked against the D215 mod set and exact Expected TTK before its pair sample is included.",
+    "limits": [
+      "The holdout covers one target profile each for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime.",
+      "The sampler examines a small fraction of all raw pairs; the result is not exhaustive or global-optimality evidence.",
+      "The same-model build comparison does not establish native Underframe parity or superiority, or live-game accuracy.",
+      "Optimizer elapsed times are uncontrolled local Node measurements, not browser Worker timing."
+    ]
+  },
+  "summary": {
+    "profiles": 4,
+    "sampledLegalPairs": 512.0,
+    "improvingPairs": 0.0,
+    "rawProposalUniverse": 203392.0,
+    "rawProposalsExamined": 900.0,
+    "rawProposalCoveragePercent": 0.442,
+    "allBaselinesMatchD215": true,
+    "allSampledBuildsCapacityLegal": true
+  },
+  "profiles": [
+    {
+      "weapon": "Lex Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Grineer custom target: 100,000 Health / 3,000 Armor",
+        "health": 100000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000,
+        "toxinBypassesShields": true
+      },
+      "seed": 20261213,
+      "conditionalState": "realistic",
+      "underframeCapturedTtkSeconds": 1.9230769230769222,
+      "candidateTtkSeconds": 1.3461538461538458,
+      "sameModelTtkReductionPercent": 29.99999999999999,
+      "candidateMatchesD215BuildAndTtk": true,
+      "candidateMods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Fortuity",
+          "rank": 3
+        },
+        {
+          "name": "Anemic Agility",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Lethal Torrent",
+          "rank": 5
+        }
+      ],
+      "candidateFormaUsed": 2,
+      "sampledLegalPairs": 128,
+      "rawProposalUniverse": 54684,
+      "rawProposalsExamined": 194,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 1.8028846153846154,
+      "bestSampledRemovedMods": [
+        "Scorch",
+        "Anemic Agility"
+      ],
+      "bestSampledAddedMods": [
+        "Jugulus Spines",
+        "Primed Heated Charge"
+      ],
+      "bestSampledFormaUsed": 3,
+      "bestSampledCapacityLegal": true,
+      "eligibleFullPoolCandidates": 63,
+      "candidatePool": 113,
+      "optimizerElapsedMs": 44825.1
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Grineer common finite target: 2,000,000 Health / 2,700 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 2700,
+        "toxinBypassesShields": true
+      },
+      "seed": 20261214,
+      "conditionalState": "realistic",
+      "underframeCapturedTtkSeconds": 46.20420114486034,
+      "candidateTtkSeconds": 26.99999999999999,
+      "sameModelTtkReductionPercent": 41.563755392395926,
+      "candidateMatchesD215BuildAndTtk": true,
+      "candidateMods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        }
+      ],
+      "candidateFormaUsed": 3,
+      "sampledLegalPairs": 128,
+      "rawProposalUniverse": 47908,
+      "rawProposalsExamined": 222,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 34.999999999999986,
+      "bestSampledRemovedMods": [
+        "Primed Fury",
+        "Primed Smite Grineer"
+      ],
+      "bestSampledAddedMods": [
+        "Molten Impact",
+        "Smite Grineer"
+      ],
+      "bestSampledFormaUsed": 3,
+      "bestSampledCapacityLegal": true,
+      "eligibleFullPoolCandidates": 59,
+      "candidatePool": 112,
+      "optimizerElapsedMs": 50082.9
+    },
+    {
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "faction": "Corpus",
+      "target": {
+        "description": "Corpus mixed-defense target: 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor",
+        "health": 2000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300,
+        "toxinBypassesShields": true
+      },
+      "seed": 20261215,
+      "conditionalState": "realistic",
+      "underframeCapturedTtkSeconds": 6.100000000000002,
+      "candidateTtkSeconds": 3.473684210526312,
+      "sameModelTtkReductionPercent": 43.054357204486706,
+      "candidateMatchesD215BuildAndTtk": true,
+      "candidateMods": [
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Rifle Elementalist",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        }
+      ],
+      "candidateFormaUsed": 2,
+      "sampledLegalPairs": 128,
+      "rawProposalUniverse": 51240,
+      "rawProposalsExamined": 206,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 7.000000000000006,
+      "bestSampledRemovedMods": [
+        "Vile Acceleration",
+        "Primed Bane Of Corpus"
+      ],
+      "bestSampledAddedMods": [
+        "High Voltage",
+        "Hunter Munitions"
+      ],
+      "bestSampledFormaUsed": 3,
+      "bestSampledCapacityLegal": true,
+      "eligibleFullPoolCandidates": 61,
+      "candidatePool": 110,
+      "optimizerElapsedMs": 56079.5
+    },
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Grineer common finite target: 2,000,000 Health / 3,000 Armor",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000,
+        "toxinBypassesShields": true
+      },
+      "seed": 20261216,
+      "conditionalState": "realistic",
+      "underframeCapturedTtkSeconds": 42.99999999999997,
+      "candidateTtkSeconds": 11.171771647867578,
+      "sameModelTtkReductionPercent": 74.01913570263352,
+      "candidateMatchesD215BuildAndTtk": true,
+      "candidateMods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        }
+      ],
+      "candidateFormaUsed": 3,
+      "sampledLegalPairs": 128,
+      "rawProposalUniverse": 49560,
+      "rawProposalsExamined": 278,
+      "improvementsFound": 0,
+      "bestSampledTtkSeconds": 27.99786788127052,
+      "bestSampledRemovedMods": [
+        "Thermite Rounds",
+        "Primed Bane Of Grineer"
+      ],
+      "bestSampledAddedMods": [
+        "Hammer Shot",
+        "Wildfire"
+      ],
+      "bestSampledBuildMods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Wildfire",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Galvanized Chamber",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Aptitude",
+          "rank": 10
+        },
+        {
+          "name": "Hammer Shot",
+          "rank": 3
+        }
+      ],
+      "bestSampledFormaUsed": 3,
+      "bestSampledCapacityLegal": true,
+      "eligibleFullPoolCandidates": 60,
+      "candidatePool": 110,
+      "optimizerElapsedMs": 291745.3
+    }
+  ],
+  "reproduction": [
+    "node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=128 --swap-size=2 --seed=20261213",
+    "node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Braton Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=128 --swap-size=2 --seed=20261216",
+    "node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --samples=128 --swap-size=2 --seed=20261214",
+    "node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=128 --swap-size=2 --seed=20261215"
+  ]
+}

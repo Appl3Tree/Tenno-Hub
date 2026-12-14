@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D224 four-profile Expected TTK pair holdout)
+
+- **Four-profile coverage:** added Braton Prime to the D223 seeded pair holdout, using the same Grineer / 2,000,000 Health / 3,000 Armor / Realistic profile as D215.
+- **Braton result:** sampled **128 exact legal pairs**, found **no improvement**, and reproduced the D215 build and **11.172s** TTK. The best sampled pair (Thermite Rounds + Primed Bane of Grineer → Hammer Shot + Wildfire) scored **27.998s**.
+- **Combined result:** across Lex, Braton, Gram, and Acceltra, **512 legal pairs** were sampled with **zero improvements**. The generated baselines match D215 builds and scores for all four profiles.
+- **Coverage:** **900 of 203,392 raw pair proposals (0.442%)** were examined; accepted samples remained capacity-legal within three Forma.
+- **Fixture:** `scripts/fixtures/tennohubD224CrossClassExpectedTtkFourProfilePairHoldout20261213.json` (extends D223).
+- **Limits:** this is sparse two-mod local-search evidence across four target profiles, not exhaustive/global-optimality evidence. The D215 Underframe-list comparison is same-model only. No optimizer code changed.
+- **Next:** continue shared-model optimizer quality checks and exact encounter math validation; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D223 cross-class Expected TTK pair holdout)
 
 - **Seeded coordinated replacements:** sampled 128 exact legal two-mod replacements around each D215 Realistic Expected TTK candidate for Lex Prime / Secondary, Gram Prime / Melee, and Acceltra Prime / Primary.
