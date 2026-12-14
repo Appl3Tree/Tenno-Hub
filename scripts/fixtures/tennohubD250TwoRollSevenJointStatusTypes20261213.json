@@ -1,0 +1,27 @@
+{
+  "id": "D250-TWO-ROLL-SEVEN-JOINT-STATUS-TYPES-20261213",
+  "method": {
+    "target": "One Impact damage leaves 15 Health; Shields, Overguard, and Armor are zero.",
+    "rolls": "Two independent ordered rolls each choose uniformly among seven status types.",
+    "damage": "Slash, Electricity, and Toxin each cap the remaining 15 Health on their first tick; multiple damaging rolls cannot exceed the pool.",
+    "exactOracle": "Enumerate all 49 ordered roll pairs. The chance of no DoT is (4/7)^2; expected status damage is 15 * (1 - (4/7)^2) = 495/49.",
+    "previousSixTypeFallback": "With a six-type joint-history bound, the same profile scored 15 status damage instead of 495/49.",
+    "boundedState": "Seven status types and two rolls fit the existing per-event outcome and 65,536-state limits."
+  },
+  "exactOutcomes": 49,
+  "exactExpectedStatusDamage": 10.102040816326525,
+  "previousSixTypeFallbackStatusDamage": 15,
+  "modeledStatusDamage": 10.102040816326529,
+  "remainingHealth": 4.897959183673471,
+  "timeToKillSeconds": null,
+  "statusApplicationsByType": {
+    "cold": 0.2857142857142857,
+    "puncture": 0.2857142857142857,
+    "corrosive": 0.2857142857142857,
+    "heat": 0.2857142857142857,
+    "slash": 0.2857142857142857,
+    "electricity": 0.2857142857142857,
+    "toxin": 0.2857142857142857
+  },
+  "matchesExactOracle": true
+}

@@ -11310,3 +11310,13 @@ Replayed four saved Underframe Auto Build lists and the current Tenno-Hub Realis
 The four optimizer calls totaled **431.901s** in local Node. This is one uncontrolled run, not browser Worker latency. Reproduce with `node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkPostD24820261213.json`.
 
 This is a bounded shared-model candidate replay only. No exact-neighbor scan was run; Underframe's native ranking objective is not matched, so the result does not establish native parity, global optimality, broad superiority, or live-game accuracy. No production optimizer code changed.
+
+# D250-TWO-ROLL-SEVEN-JOINT-STATUS-ORACLE-20261213
+
+The D248 single-roll joint-status oracle now has a two-roll companion. One direct Impact hit leaves **15 Health**; each of two independent rolls chooses uniformly among seven status types. Slash, Electricity, and Toxin each deal enough damage on their first tick to consume the remaining Health. The other four status outcomes have no configured DoT.
+
+An independent enumeration checks all **49 ordered roll pairs**. A pair deals DoT when either roll selects one of the three damaging types, giving `15 × (1 − (4/7)^2) = 495/49 = 10.102041` expected status damage. The simulator matches within floating-point precision and leaves **4.897959** expected Health. Reverting the joint-type bound to six reproduced the fallback's **15** status damage.
+
+Run `node --import tsx/esm scripts/diagnoseD250TwoRollSevenJointStatusTypes.ts`; fixture: `scripts/fixtures/tennohubD250TwoRollSevenJointStatusTypes20261213.json`. Regression: `keeps seven status types joint across two rolls before applying pool caps` in `targetDamage.test.ts`.
+
+This is a single-target first-tick oracle, not full encounter-history or Underframe-superiority evidence. Existing per-event outcome/state budgets remain in effect.

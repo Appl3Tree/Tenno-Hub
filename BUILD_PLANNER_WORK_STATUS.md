@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D249 post-D248 cross-class Expected TTK replay)
+## CURRENT CHECKPOINT — 2026-12-13 (D250 two-roll seven-type status oracle)
+
+- **Shared finite-encounter validation:** extended the D248 joint-status oracle from one to two independent rolls over seven equally weighted status types. Slash, Electricity, and Toxin consume all 15 Health remaining after Impact when selected; the other four types have no configured DoT.
+- **Independent result:** exhaustive enumeration of all **49 ordered roll pairs** gives **495/49 = 10.102041** expected status damage and **4.897959** expected Health remaining. The simulator matches within floating-point precision. The prior six-type fallback returned **15** damage on this profile.
+- **Validation:** all **290** `targetDamage.test.ts` tests pass; the two-roll oracle and fixture JSON parse pass; `npx tsc -b`, focused ESLint, and `git diff --check` pass. No production scoring code changed; the D248 production build remains the latest and passed with the existing large-chunk warning.
+- **Fixture and script:** `scripts/fixtures/tennohubD250TwoRollSevenJointStatusTypes20261213.json`, `scripts/diagnoseD250TwoRollSevenJointStatusTypes.ts`.
+- **Limits:** one target, one Impact hit, two status rolls, and first ticks only; the bounded seven-type change does not remove existing outcome/state fallback limits or establish Underframe superiority.
+
+## Historical checkpoint — 2026-12-13 (D249 post-D248 cross-class Expected TTK replay)
 
 - **Shared optimizer holdout:** replayed the same saved Underframe lists and Tenno-Hub Realistic finite Expected TTK candidates for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime after D248. All four candidate mod sets, exact TTK scores, legal-capacity checks, and Forma counts reproduce the prior D245 run. The new seven-type status bound changed none of these four current candidate results.
 - **Scores:** Lex **1.923077→1.346154s** (30.00%, 679 candidates); Braton **43.000000→11.171772s** (74.02%, 510); Gram **46.204201→27.000000s** (41.56%, 510); Acceltra **6.100000→3.473684s** (43.05%, 1,227). Both captured and optimized builds are capacity-legal; optimizer builds use **2 / 3 / 3 / 2 Forma**.
