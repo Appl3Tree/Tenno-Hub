@@ -1,0 +1,124 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "swapSize": 3,
+  "selectionSeed": 20261452,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 59,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Might",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Barrel Diffusion",
+      "rank": 5
+    },
+    {
+      "name": "Creeping Bullseye",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 58,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 320619.351356804,
+  "optimizerDamageInWindow": 1603096.7567840202,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Might",
+        "rank": 3
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Barrel Diffusion",
+        "rank": 5
+      },
+      {
+        "name": "Creeping Bullseye",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 320619.351356804,
+    "damageInWindow": 1603096.7567840202,
+    "capacity": {
+      "used": 58,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 1448,
+  "optimizerElapsedMs": 69785.1,
+  "rawProposalUniverse": 1820504,
+  "rawProposalsExamined": 132,
+  "rawProposalCoveragePercent": 0.007,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 48.485,
+  "scoringElapsedMs": 4429.1,
+  "improvementsFound": 0,
+  "bestSampledDps": 93816.68715003166,
+  "bestSampledDamageInWindow": 469083.4357501583,
+  "bestSampledRemovedMods": [
+    "Primed Expel Corpus",
+    "Pistol Elementalist",
+    "Creeping Bullseye"
+  ],
+  "bestSampledAddedMods": [
+    "Merciless Gunfight",
+    "Slip Magazine",
+    "Sure Shot"
+  ],
+  "topImprovements": []
+}

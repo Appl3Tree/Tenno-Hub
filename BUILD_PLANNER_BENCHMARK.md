@@ -1,3 +1,25 @@
+# D293-MIXED-POOL-TRIPLE-SWAP-SAMPLES-20261214
+
+Sampled **64 exact legal three-mod replacements** around each D290 mixed-pool optimizer candidate for Braton Prime, Lex Prime, and Gram Prime. Each Realistic strict `[0,5s)` optimizer baseline reproduces D290 and is legal within eight slots, a Catalyst, and up to three Forma.
+
+| Weapon / attack | Candidate DPS | Best sampled triple DPS | Legal triples | Raw proposals examined / universe | Seed | Optimizer time | Triple scoring |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime / Normal Attack | 235,143.75 | 80,345.02 | 64 | 183 / 1,552,320 (0.012%) | 20261451 | 79.026s | 8.723s |
+| Lex Prime / Normal Attack | 320,619.35 | 93,816.69 | 64 | 132 / 1,820,504 (0.007%) | 20261452 | 69.785s | 4.429s |
+| Gram Prime / Normal Attack | 49,469.73 | 25,255.48 | 64 | 110 / 1,311,856 (0.008%) | 20261453 | 51.058s | 5.305s |
+
+No sampled triple improved its optimizer baseline across **192 legal builds**. Only **425 of 4,684,680 raw tuples (0.009%)** were examined, so this is an extremely sparse miss check, not exhaustive triple search or global-optimality evidence. Optimizer runs totaled **199.869s** and sample scoring **18.457s** in uncontrolled desktop Node measurements, not browser Worker latency. No production code changed.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=64 --seed=20261451 --swap-size=3 > scripts/fixtures/tennohubD293BratonPrimeMixedPoolTripleSample20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=64 --seed=20261452 --swap-size=3 > scripts/fixtures/tennohubD293LexPrimeMixedPoolTripleSample20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker --weapon="Gram Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=64 --seed=20261453 --swap-size=3 > scripts/fixtures/tennohubD293GramPrimeMixedPoolTripleSample20261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD293BratonPrimeMixedPoolTripleSample20261214.json`, `scripts/fixtures/tennohubD293LexPrimeMixedPoolTripleSample20261214.json`, and `scripts/fixtures/tennohubD293GramPrimeMixedPoolTripleSample20261214.json`.
+
 # D292-MIXED-POOL-PAIR-SWAP-SAMPLES-20261214
 
 Sampled **128 exact legal two-mod replacements** around each D290 mixed-pool optimizer candidate for Braton Prime, Lex Prime, and Gram Prime. All three Realistic strict `[0,5s)` optimizer builds reproduce D290 and remain legal within eight slots, a Catalyst, and three Forma.

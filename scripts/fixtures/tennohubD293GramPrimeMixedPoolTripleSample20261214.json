@@ -1,0 +1,124 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "swapSize": 3,
+  "selectionSeed": 20261453,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 53,
+  "optimizerBuild": [
+    {
+      "name": "True Steel",
+      "rank": 5
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 57,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 49469.72542195684,
+  "optimizerDamageInWindow": 247348.62710978423,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "True Steel",
+        "rank": 5
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 49469.72542195684,
+    "damageInWindow": 247348.62710978423,
+    "capacity": {
+      "used": 57,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 995,
+  "optimizerElapsedMs": 51057.7,
+  "rawProposalUniverse": 1311856,
+  "rawProposalsExamined": 110,
+  "rawProposalCoveragePercent": 0.008,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 58.182,
+  "scoringElapsedMs": 5305.2,
+  "improvementsFound": 0,
+  "bestSampledDps": 25255.478424745124,
+  "bestSampledDamageInWindow": 126277.39212372561,
+  "bestSampledRemovedMods": [
+    "Primed Fever Strike",
+    "Virulent Scourge",
+    "Magnetic Rush"
+  ],
+  "bestSampledAddedMods": [
+    "Buzz Kill",
+    "Heavy Trauma",
+    "Volcanic Edge"
+  ],
+  "topImprovements": []
+}

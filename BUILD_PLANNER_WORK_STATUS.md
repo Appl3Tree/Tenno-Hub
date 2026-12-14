@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D292 mixed-pool pair-swap samples)
+## CURRENT CHECKPOINT — 2026-12-14 (D293 mixed-pool triple-swap samples)
+
+- **Coordinated optimizer check:** sampled 64 exact legal three-mod replacements around each D290 Braton Prime, Lex Prime, and Gram Prime Corpus mixed-pool candidate. All three Realistic strict-window optimizer baselines reproduce D290.
+- **Results:** no improvement across **192 legal triples**. Best samples score Braton **80,345.02**, Lex **93,816.69**, and Gram **25,255.48 DPS**, below their **235,143.75 / 320,619.35 / 49,469.73 DPS** baselines. The sampler examined **425 of 4,684,680 raw tuples (0.009%)**, an extremely sparse miss check.
+- **Cost / boundary:** optimizer runs took **199.869s** total and sample scoring took **18.457s** in uncontrolled desktop Node runs; these are not browser Worker timings. This is not exhaustive triple search, global-optimality evidence, or native Underframe superiority. No production code changed.
+- **Fixtures:** `scripts/fixtures/tennohubD293{BratonPrime,LexPrime,GramPrime}MixedPoolTripleSample20261214.json`; seeds, commands, and details are in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D292 mixed-pool pair-swap samples)
 
 - **Coordinated optimizer check:** sampled 128 exact legal two-mod replacements around each D290 Braton Prime, Lex Prime, and Gram Prime candidate on the Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict-window profile. Each optimizer baseline reproduces D290.
 - **Results:** no improving pair across **384 legal samples**. Best sampled scores are Braton **199,981.91**, Lex **215,688.45**, and Gram **34,539.77 DPS**, all below their respective **235,143.75 / 320,619.35 / 49,469.73 DPS** baselines. The sampler examined **769 of 129,612 raw proposals (0.593%)**, so this is a sparse miss check, not exhaustive pair search.
