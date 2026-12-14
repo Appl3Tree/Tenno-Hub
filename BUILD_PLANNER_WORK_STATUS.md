@@ -10,10 +10,6 @@ Last updated: 2026-12-13
 - **Fixture:** `scripts/fixtures/tennohubD227CrossClassExpectedTtkPostD226Replay20261213.json`.
 - **Limits:** optimizer times are uncontrolled desktop Node measurements, not browser Worker latency. Native Underframe UI comparison and visual testing were not performed because no usable in-app browser controls are available.
 - **Next:** refresh exact legal one-mod neighborhoods under the corrected scorer, then continue shared timestamp and pool/status/kill-history audits; weapon-specific mechanics remain paused.
-# Build Planner Work Status
-
-Last updated: 2026-12-13
-
 ## CURRENT CHECKPOINT — 2026-12-13 (D226 simultaneous DoT ticks at Viral expiry)
 
 - **Shared event-order correction:** scheduled event cleanup now waits until the last event at a timestamp before expiring status stacks. This keeps simultaneous DoT types on the same status snapshot.
