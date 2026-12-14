@@ -5061,7 +5061,14 @@ export function simulateExpectedWeaponEncounter(
                     statusInput.dotAccumulatorDamagePerApplicationByType?.[type] === undefined &&
                     targetCap === undefined;
             });
-            const jointTypes = activeDotTypes;
+            const canTrackViralWithDotHistory = exactViralStackHistoryEnabled &&
+                activeDotTypes.length < maxTrackedDotStatusTypesPerEvent &&
+                finiteNonNegative(ordinaryApplications.viral ?? 0) > 1e-9 &&
+                !immuneTypes.has("viral");
+            const jointTypes = [
+                ...activeDotTypes,
+                ...(canTrackViralWithDotHistory ? ["viral" as const] : []),
+            ];
             const magneticEligibilityIsStable =
                 finiteNonNegative(statusInput.statusProcWeightsByType?.magnetic ?? 0) <= 0 ||
                 statusImmuneTypes.has("magnetic") ||

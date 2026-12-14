@@ -7888,6 +7888,102 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBeCloseTo(1_000 - 73 / 36, 10);
     });
 
+    it("keeps Toxin and Viral rolls correlated when Tau changes the status-roll path", () => {
+        const statusTypes = [
+            "impact", "puncture", "slash", "heat", "cold", "electricity", "toxin",
+            "blast", "radiation", "gas", "corrosive", "viral", "void", "tau",
+        ] as const;
+        const rollsPerProjectile = 3;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: {},
+            health: 15,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: Object.fromEntries(statusTypes.map((type) => [type, 1])),
+            statusRollsPerAttack: rollsPerProjectile * 2,
+            statusImmuneTypes: ["magnetic"],
+            dotDamagePerAttackByType: { toxin: 5 },
+            dotDamagePerApplicationByType: { toxin: 5 },
+            toxinBypassesShields: true,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            attackCountLimit: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        const factorial = (value: number) => {
+            let product = 1;
+            for (let factor = 2; factor <= value; factor++) product *= factor;
+            return product;
+        };
+        const typeProbability = 1 / statusTypes.length;
+        const baseOutcomes: Array<{
+            toxin: number;
+            viral: number;
+            tau: number;
+            probability: number;
+        }> = [];
+        for (let toxin = 0; toxin <= rollsPerProjectile; toxin++) {
+            for (let viral = 0; viral <= rollsPerProjectile - toxin; viral++) {
+                for (let tau = 0; tau <= rollsPerProjectile - toxin - viral; tau++) {
+                    const other = rollsPerProjectile - toxin - viral - tau;
+                    baseOutcomes.push({
+                        toxin,
+                        viral,
+                        tau,
+                        probability: factorial(rollsPerProjectile) /
+                            (factorial(toxin) * factorial(viral) * factorial(tau) * factorial(other)) *
+                            typeProbability ** (toxin + viral + tau) *
+                            ((statusTypes.length - 3) / statusTypes.length) ** other,
+                    });
+                }
+            }
+        }
+        let expectedFirstTickDamage = 0;
+        let expectedToxinApplications = 0;
+        let expectedViralApplications = 0;
+        let expectedTauApplications = 0;
+        for (const firstProjectile of baseOutcomes) {
+            // Three base rolls gain 10% status chance per Tau stack from the
+            // first projectile; the fractional bonus cannot add Tau itself.
+            const fractionalBonusRoll = rollsPerProjectile * 0.1 * firstProjectile.tau;
+            const bonusOutcomes = [
+                { toxin: 0, viral: 0, probability: 1 - 2 * fractionalBonusRoll * typeProbability },
+                { toxin: 1, viral: 0, probability: fractionalBonusRoll * typeProbability },
+                { toxin: 0, viral: 1, probability: fractionalBonusRoll * typeProbability },
+            ];
+            for (const secondProjectile of baseOutcomes) {
+                for (const bonus of bonusOutcomes) {
+                    const probability = firstProjectile.probability *
+                        secondProjectile.probability * bonus.probability;
+                    const toxin = firstProjectile.toxin + secondProjectile.toxin + bonus.toxin;
+                    const viral = firstProjectile.viral + secondProjectile.viral + bonus.viral;
+                    const tau = firstProjectile.tau + secondProjectile.tau;
+                    const viralMultiplier = viral > 0 ? 2 + 0.25 * (viral - 1) : 1;
+                    expectedFirstTickDamage += (5 / 6) * toxin * viralMultiplier * probability;
+                    expectedToxinApplications += toxin * probability;
+                    expectedViralApplications += viral * probability;
+                    expectedTauApplications += tau * probability;
+                }
+            }
+        }
+
+        // Each projectile has three base rolls among 14 non-Magnetic status
+        // weights. Tau on projectile one adds up to 0.9 fractional rolls to
+        // projectile two. Enumerate those histories so the first Toxin tick
+        // uses the Viral count from the same history, not independent means.
+        expect(result.statusApplicationsByType.toxin).toBeCloseTo(expectedToxinApplications, 12);
+        expect(result.statusApplicationsByType.viral).toBeCloseTo(expectedViralApplications, 12);
+        expect(result.statusApplicationsByType.tau).toBeCloseTo(expectedTauApplications, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(expectedFirstTickDamage, 12);
+    });
+
     it("retains each projectile's critical seed across multiple DoT types and pool caps", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },

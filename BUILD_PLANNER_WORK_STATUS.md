@@ -2,12 +2,20 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D258 finite-encounter optimizer profiling)
+## CURRENT CHECKPOINT — 2026-12-14 (D259 Tau/Viral/DoT correlation)
+
+- **Shared math correction:** the bounded Tau-sequenced status branch tracked damaging status counts but omitted Viral from the same event vector. When Toxin damage was scheduled, its tick could therefore be combined with a marginal Viral estimate. The branch now includes Viral alongside the tracked DoT types when it fits the existing three-status, 512-outcome bound.
+- **Exact oracle:** an independent 1,200-outcome two-projectile enumeration includes three base rolls per projectile and fractional extra rolls from Tau stacks on the first projectile. First Toxin tick damage is **0.478129984181154** by enumeration and **0.478129984181154** in the model; Toxin, Viral, and Tau applications also match. The initial one-projectile reproducer fell from **0.491555486572195** to its exact **0.471969487894075** result.
+- **Cross-class regression replay:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime keep their D255 candidate mod sets and finite Expected TTKs (**1.346154s / 11.171772s / 27.000000s / 3.473684s**). All candidates remain capacity-legal within three Forma. The four optimizer calls evaluated **2,926** candidates in **442.455s** of uncontrolled desktop Node time; this is not browser Worker latency.
+- **Validation:** all **293/293** `targetDamage.test.ts` tests pass; D259 diagnostic and fixture match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing large-chunk warning remains.
+- **Limits / next work:** Viral is added only when the bounded Tau event can retain it with the damaging types. Histories exceeding the joint-type/state budgets still use existing fallbacks. The cross-class replay is a regression guard; it does not test every Tau/Toxin/Viral combination or establish native Underframe parity or superiority.
+
+## Historical checkpoint — 2026-12-14 (D258 finite-encounter optimizer profiling)
 
 - **Measured bottleneck:** profiled a full Braton Prime / Realistic / 2,000,000 Health / 3,000 Armor Expected TTK search. V8 self-time samples placed about **21.7s** in garbage collection, **20.9s** in encounter pool-state key construction, **19.6s** in the encounter simulator itself, and **9.4s** in `calculateBuild`. These are instrumented desktop Node samples, not browser Worker timings.
 - **Discarded experiment:** a temporary rewrite removed intermediate arrays from state-key formatting and preserved the exact optimizer result: same eight mods, **11.171772s** TTK, and 510 reported candidate evaluations. Its unprofiled run took **310.101s**, versus **291.803s** for the preceding D256 Braton run. These are uncontrolled single runs, so they do not establish a regression, but they show no speedup; the code change was reverted.
-- **Validation:** the temporary representation passed all **292/292** `targetDamage.test.ts` tests, reproduced the D257 exact oracle, and passed TypeScript, focused ESLint, and diff checks. The current production source is unchanged from D257; no search budget or encounter math was modified.
-- **Limits / next work:** the profiler is one weapon/profile and its timings include instrumentation. State-key allocation and encounter transitions remain potential shared-model performance work; exact math coverage and optimizer behavior remain the priority, and browser latency is still unmeasured.
+- **Validation:** the temporary representation passed all **292/292** `targetDamage.test.ts` tests, reproduced the D257 exact oracle, and passed TypeScript, focused ESLint, and diff checks. No production change was retained.
+- **Limits:** the profiler is one weapon/profile and its timings include instrumentation. Browser Worker latency is still unmeasured.
 
 ## Historical checkpoint — 2026-12-14 (D257 cross-attack status/pool oracle)
 

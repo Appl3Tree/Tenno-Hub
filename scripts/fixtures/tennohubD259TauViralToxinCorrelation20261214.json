@@ -1,0 +1,36 @@
+{
+  "id": "D259-TAU-VIRAL-TOXIN-CORRELATION-20261214",
+  "method": {
+    "target": "15 Health with no Shields, Overguard, Armor, or direct damage; only the first Toxin tick lands within the 1.1-second window.",
+    "statuses": "Two projectiles each make three base rolls among fourteen equally weighted non-Magnetic types, including Toxin, Viral, and Tau.",
+    "tauSequence": "Tau stacks from projectile one add 10% status chance per stack to projectile two's three base rolls; its fractional bonus cannot select Tau.",
+    "exactOracle": "Enumerate all paired base-proc count vectors and the second projectile's no-extra/Toxin/Viral fractional-roll outcomes. Toxin's first tick is 5/6 per proc and uses Viral count from the same history.",
+    "bound": "The Tau-sequenced joint distribution retains at most three requested status types and 512 outcomes; Viral is included when space remains alongside the tracked DoT types."
+  },
+  "exactOutcomeCount": 1200,
+  "exactExpectedFirstTickDamage": 0.47812998418115416,
+  "exactStatusApplications": {
+    "toxin": 0.43316326530612165,
+    "viral": 0.43316326530612187,
+    "tau": 0.42857142857142877
+  },
+  "modeledFirstTickDamage": 0.4781299841811539,
+  "remainingHealth": 14.521870015818848,
+  "statusApplications": {
+    "impact": 0.43316326530612237,
+    "puncture": 0.43316326530612237,
+    "slash": 0.43316326530612237,
+    "heat": 0.43316326530612237,
+    "cold": 0.43316326530612237,
+    "electricity": 0.43316326530612237,
+    "toxin": 0.4331632653061222,
+    "blast": 0,
+    "radiation": 0.43316326530612237,
+    "gas": 0.43316326530612237,
+    "corrosive": 0.43316326530612237,
+    "viral": 0.43316326530612237,
+    "void": 0.43316326530612237,
+    "tau": 0.42857142857142855
+  },
+  "matchesExactOracle": true
+}

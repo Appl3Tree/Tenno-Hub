@@ -11482,3 +11482,24 @@ node --cpu-prof --cpu-prof-dir=.tmp-D258-full-profile --import tsx/esm scripts/c
 ```
 
 The comparison result is already recorded in `scripts/fixtures/tennohubD255CrossClassExpectedTtkPostD25420261214.json`; the temporary profile files and timing-only output were not retained. This is a single-weapon profiling experiment, not a controlled performance result, exact-neighborhood audit, browser Worker measurement, or Underframe superiority claim.
+
+# D259-TAU-VIRAL-TOXIN-CORRELATION-20261214
+
+The Tau-sequenced status path retained up to three damaging status types but did not put Viral in that same bounded outcome vector. Toxin DoT histories could therefore be paired with the marginal Viral estimate, overstating their joint first-tick damage. The correction adds Viral when the existing three-type and 512-outcome limits leave room.
+
+The independent oracle enumerates **1,200** outcomes: each of two projectiles makes three base rolls among fourteen equally weighted non-Magnetic status weights, then Tau stacks from projectile one add fractional extra rolls to projectile two. With 15 Health, no direct damage or defenses, and only the first Toxin tick inside the 1.1-second window, exact Toxin damage is **0.478129984181154**; the simulator returns **0.478129984181154**. Toxin, Viral, and Tau application counts also match. The initial one-projectile probe measured **0.491555486572195** before the fix against an exact **0.471969487894075** oracle.
+
+The post-fix cross-class Realistic finite Expected TTK replay reproduces all D255 candidates: Lex Prime **1.346154s** (captured list **1.923077s**), Braton Prime **11.171772s** (**43.000000s**), Gram Prime **27.000000s** (**46.204201s**), and Acceltra Prime **3.473684s** (**6.100000s**). Candidate builds remain legal within three Forma. The four optimizer calls evaluated **2,926** candidates in **442.455s** of uncontrolled local Node time. These profiles did not exercise every Tau/Toxin/Viral combination; this is a cross-class regression replay, not native Underframe parity or superiority evidence.
+
+Validation: all **293/293** `targetDamage.test.ts` tests pass; the exact diagnostic and JSON fixture match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The build retains the existing large-chunk warning.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/diagnoseD259TauViralDotCorrelation.ts
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD259CrossClassExpectedTtkAfterTauViral20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts
+npm run build
+```
+
+Fixtures: `scripts/fixtures/tennohubD259TauViralToxinCorrelation20261214.json` and `scripts/fixtures/tennohubD259CrossClassExpectedTtkAfterTauViral20261214.json`. Regression: `keeps Toxin and Viral rolls correlated when Tau changes the status-roll path` in `src/domain/logic/__tests__/targetDamage.test.ts`.
