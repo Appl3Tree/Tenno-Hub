@@ -11273,3 +11273,15 @@ An independent Binomial(n, 0.5) oracle covers one 5-damage Impact hit against 35
 Reproduce the math oracle with `node --import tsx/esm scripts/diagnoseD246FifteenProcDotBudget.ts`; fixture: `scripts/fixtures/tennohubD246FifteenProcDotBudget20261213.json`. All **287** `targetDamage.test.ts` tests, test-project TypeScript, focused ESLint, `git diff --check`, and the production build passed. A single Cedo Realistic Expected TTK optimizer smoke evaluated 548 Glaive-radial and 883 direct-attack candidates in 23.586s and 18.905s; both builds were legal within three Forma. Reproduce with `node --import tsx/esm scripts/benchmarkBuildOptimizer.ts --weapon=Cedo --goal=timeToKill --runs=1 --realistic --no-exilus --no-arcane`. This is one smoke run, not a controlled timing comparison.
 
 This is a one-hit, one-tick, two-status boundary check. It does not validate projectile-specific DoT seeds, kill-history branches, 16-plus-roll accuracy, broader optimizer quality, or Underframe superiority.
+
+# D247-THIRTY-ONE-PROC-STATUS-COUNT-BOUNDARY-20261213
+
+D246's four-bit packed status-count slot retained counts through 15. D247 widens the slot to five bits, retaining counts **0–31**, while keeping the encounter-state ceiling at **65,536**. A status vector is still exact only when it fits the existing outcome and state budgets; 32-roll events can exceed the per-type slot and remain on the bounded mean-field path.
+
+An independent Binomial(n, 0.5) oracle covers one 5-damage Impact hit against 65 Health, leaving 60 Health for a first Slash tick. Each Slash proc contributes four damage on that tick, and each roll selects Slash or Radiation equally. Exact enumeration of `min(60, 4 × Slash count)` gives **55.666067 / 56.521602** expected Health damage for 30 / 31 rolls, matching the model exactly. At 31 rolls this reduces the prior mean-count overstatement by **3.478398** damage. At 32 rolls, the mean-field path remains at **60** versus **57.241702** exact (2.758298 difference).
+
+Reproduce with `node --import tsx/esm scripts/diagnoseD247ThirtyOneProcDotBudget.ts`; fixture: `scripts/fixtures/tennohubD247ThirtyOneProcDotBudget20261213.json`. All **288** `targetDamage.test.ts` tests, test-project TypeScript, focused ESLint, `git diff --check`, and production build passed.
+
+A single Cedo Realistic Expected TTK optimizer smoke reproduced the D246 three-Forma builds and scores: Glaive radial, 548 candidates / 23.523s / 4.631579s; direct Normal Attack, 883 / 17.910s / 1.032473s. Reproduce with `node --import tsx/esm scripts/benchmarkBuildOptimizer.ts --weapon=Cedo --goal=timeToKill --runs=1 --realistic --no-exilus --no-arcane`. D246's corresponding single-run times were 23.586s and 18.905s; neither pair is a controlled latency comparison or browser Worker measurement.
+
+These are bounded shared-math oracles and optimizer smokes. They do not validate 32-plus-roll sequences, projectile-specific DoT seeds, kill histories, broad optimizer quality, Underframe superiority, or live-game parity.

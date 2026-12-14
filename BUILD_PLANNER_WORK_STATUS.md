@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D246 fifteen-proc DoT count boundary)
+## CURRENT CHECKPOINT — 2026-12-13 (D247 thirty-one-proc status-count boundary)
+
+- **Shared finite-encounter correction:** packed status-count slots now use five bits and retain counts **0–31**, with the existing **65,536-state** ceiling unchanged. Eligible 31-roll status vectors remain discrete; 32-roll vectors that can exceed the slot use the bounded fallback.
+- **Independent oracle:** for a first Slash tick against 60 remaining Health, the exact 30- and 31-roll results match the binomial oracle with zero observed error. At 31 rolls, exact damage is **56.521602** versus **60** on the prior mean-count path. At 32 rolls, the fallback scores **60** versus **57.241702** exact (2.758298 difference).
+- **Validation:** all **288** `targetDamage.test.ts` tests pass; test-project TypeScript, focused ESLint, diff check, and production build pass. A one-run Cedo Realistic TTK smoke reproduced the D246 legal three-Forma builds/scores: Glaive radial, 548 candidates / **23.523s** / **4.632s TTK**; Normal Attack, 883 / **17.910s** / **1.032s TTK**. These single-run timings are uncontrolled.
+- **Fixture and script:** `scripts/fixtures/tennohubD247ThirtyOneProcDotBudget20261213.json`, `scripts/diagnoseD247ThirtyOneProcDotBudget.ts`.
+- **Limits:** synthetic one-hit, one-Slash-tick, two-status checks; no claim that all 32-plus-roll and multi-target histories are exact, and no Underframe-superiority claim.
+
+## Historical checkpoint — 2026-12-13 (D246 fifteen-proc DoT count boundary)
 
 - **Shared finite-encounter correction:** DoT status-count slots now use four bits and retain counts **0–15**, bounded by the existing **65,536-state** ceiling. Eligible 15-roll status vectors can stay discrete through capped first-tick damage; 16-roll vectors that may exceed the slot remain on the bounded fallback.
 - **Independent oracle:** against 30 Health remaining after a direct hit, equal Slash/Radiation odds, and four first-tick damage per Slash proc, 14- and 15-roll results match exact binomial enumeration with zero observed error. At 15 rolls the model gives **26.857910**, versus **30** on the previous mean-count path. Sixteen rolls remain bounded: **30** modeled versus **27.661530** exact (2.338470 difference).

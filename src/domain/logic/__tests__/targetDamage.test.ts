@@ -562,7 +562,7 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
-    it("retains fifteen same-type DoT procs at the four-bit count boundary", () => {
+    it("retains sixteen same-type DoT procs after widening to five-bit counts", () => {
         const evaluate = (statusRollsPerAttack: number) => simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },
             health: 35,
@@ -598,17 +598,64 @@ describe("target damage progress across defense pools", () => {
         const fifteenRolls = evaluate(15);
         const sixteenRolls = evaluate(16);
 
-        // Each of 15 rolls selects Slash or Radiation equally. Fifteen fits the
-        // four-bit status-count slot exactly; sixteen can produce a count that
-        // does not fit, so it stays on the bounded mean-field path.
+        // Each roll selects Slash or Radiation equally. Fifteen and sixteen
+        // both fit the widened five-bit slot, and the oracle includes the
+        // 30-Health pool cap.
         expect(fifteenRolls.statusApplicationsByType.slash).toBeCloseTo(7.5, 10);
         expect(fifteenRolls.statusApplicationsByType.radiation).toBeCloseTo(7.5, 10);
         expect(fifteenRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(15), 10);
         expect(fifteenRolls.statusDamageByPool.health).toBeCloseTo(26.85791015625, 10);
         expect(fifteenRolls.remainingPools.health).toBeCloseTo(35 - 5 - exactDamage(15), 10);
         expect(sixteenRolls.statusApplicationsByType.slash).toBeCloseTo(8, 10);
-        expect(sixteenRolls.statusDamageByPool.health).toBeCloseTo(30, 10);
+        expect(sixteenRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(16), 10);
         expect(exactDamage(16)).toBeCloseTo(27.661529541015625, 10);
+    });
+
+    it("retains thirty-one same-type DoT procs at the five-bit count boundary", () => {
+        const evaluate = (statusRollsPerAttack: number) => simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 65,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 1,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+        const binomialProbability = (rolls: number, successes: number) => {
+            let coefficient = 1;
+            for (let index = 1; index <= successes; index++) {
+                coefficient *= (rolls - successes + index) / index;
+            }
+            return coefficient / 2 ** rolls;
+        };
+        const exactDamage = (rolls: number) => Array.from({ length: rolls + 1 }, (_, slashProcs) =>
+            binomialProbability(rolls, slashProcs) * Math.min(60, slashProcs * 4),
+        ).reduce((sum, damage) => sum + damage, 0);
+
+        const thirtyOneRolls = evaluate(31);
+        const thirtyTwoRolls = evaluate(32);
+
+        // Thirty-one fits a five-bit status-count slot; 32 may overflow it.
+        // The independent binomial oracle includes the 60-Health pool cap.
+        expect(thirtyOneRolls.statusApplicationsByType.slash).toBeCloseTo(15.5, 10);
+        expect(thirtyOneRolls.statusApplicationsByType.radiation).toBeCloseTo(15.5, 10);
+        expect(thirtyOneRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(31), 10);
+        expect(thirtyOneRolls.statusDamageByPool.health).toBeCloseTo(56.52160210907459, 10);
+        expect(thirtyOneRolls.remainingPools.health).toBeCloseTo(65 - 5 - exactDamage(31), 10);
+        expect(thirtyTwoRolls.statusApplicationsByType.slash).toBeCloseTo(16, 10);
+        expect(thirtyTwoRolls.statusDamageByPool.health).toBeCloseTo(60, 10);
+        expect(exactDamage(32)).toBeCloseTo(57.241702240891755, 10);
     });
 
     it("keeps fractional projectile count and DoT crit seeds in the same history", () => {

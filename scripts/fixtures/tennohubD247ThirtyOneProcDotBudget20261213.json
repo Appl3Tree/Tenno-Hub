@@ -1,0 +1,54 @@
+{
+  "id": "D247-THIRTY-ONE-PROC-DOT-COUNT-BOUNDARY-20261213",
+  "method": {
+    "target": "One 5-damage Impact hit leaves 60 Health; pools and armor are zero.",
+    "statusRolls": "Each status roll selects Slash or Radiation with equal probability; only Slash deals damage.",
+    "slashTick": "Each Slash application deals 4 damage on the first tick (24 per application across six one-second ticks).",
+    "exactOracle": "Use the Binomial(n, 0.5) distribution over Slash counts and apply min(60, 4 * count).",
+    "newBoundary": "Five-bit proc-count slots retain values 0 through 31; 32 rolls may exceed the per-type bound and stay on the mean-field fallback."
+  },
+  "profiles": 3,
+  "maximumExactOracleError": 0,
+  "everyProfileMatchesSelectedPath": true,
+  "results": [
+    {
+      "statusRollsPerAttack": 30,
+      "path": "exact-joint-status-history",
+      "exactCountOutcomes": 31,
+      "exactExpectedStatusDamage": 55.66606655716896,
+      "meanFieldExpectedStatusDamage": 60,
+      "modeledStatusDamage": 55.66606655716896,
+      "absoluteErrorFromExact": 0,
+      "modeledSlashApplications": 15,
+      "expectedSlashApplications": 15,
+      "remainingHealth": 4.333933442831039,
+      "matchesSelectedPath": true
+    },
+    {
+      "statusRollsPerAttack": 31,
+      "path": "exact-joint-status-history",
+      "exactCountOutcomes": 32,
+      "exactExpectedStatusDamage": 56.52160210907459,
+      "meanFieldExpectedStatusDamage": 60,
+      "modeledStatusDamage": 56.52160210907459,
+      "absoluteErrorFromExact": 0,
+      "modeledSlashApplications": 15.5,
+      "expectedSlashApplications": 15.5,
+      "remainingHealth": 3.4783978909254074,
+      "matchesSelectedPath": true
+    },
+    {
+      "statusRollsPerAttack": 32,
+      "path": "bounded-mean-field-fallback",
+      "exactCountOutcomes": 33,
+      "exactExpectedStatusDamage": 57.241702240891755,
+      "meanFieldExpectedStatusDamage": 60,
+      "modeledStatusDamage": 60,
+      "absoluteErrorFromExact": 2.7582977591082454,
+      "modeledSlashApplications": 16,
+      "expectedSlashApplications": 16,
+      "remainingHealth": 0,
+      "matchesSelectedPath": true
+    }
+  ]
+}
