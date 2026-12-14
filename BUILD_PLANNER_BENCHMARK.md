@@ -1,3 +1,22 @@
+# D268-MULTISHOT-CONDITION-OVERLOAD-HEAT-SEEDS-20261214
+
+D266 corrected Heat proc seeds to use each retained pre-attack Condition Overload history, but initially limited that correction to single-projectile attacks. Exact joint status branches already retain the volley-wide pre-attack snapshot for supported multishot outcomes, so the single-projectile restriction was unnecessary. The seed callback now applies the same exact snapshot to every Heat proc in a supported volley. It still requires complete joint histories, supported projectile-count distributions, matching Heat-stream seed totals, and excludes the inherited-proc diagnostic path; unsupported or collapsed histories keep the bounded fallback.
+
+The oracle uses two independent pellets per volley, each with a 50% Heat chance, across two volleys. The first volley receives +50% magazine damage. If either first-volley pellet procs Heat, both Heat seeds from the second volley receive +50% Condition Overload from that pre-volley snapshot. Exact enumeration of all nine per-volley proc-count pairs gives **2.875** uncapped Heat damage and **2.625** damage against 4 Health. Averaging the Condition Overload multiplier before applying the Health cap gives **2.6875**, so the oracle distinguishes the correlated path. The simulator matches both capped and uncapped results and **2.000000** expected Heat applications.
+
+Validation: `targetDamage.test.ts` passes **300/300**; the exact D268 oracle matches; `npx tsc -b`, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing Vite large-chunk warning remains.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/diagnoseD268MultishotConditionOverloadHeatSeeds.ts --output=scripts/fixtures/tennohubD268MultishotConditionOverloadHeatSeeds20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b
+npm run build
+```
+
+Fixture: `scripts/fixtures/tennohubD268MultishotConditionOverloadHeatSeeds20261214.json`. Regression: `uses the pre-volley Condition Overload history for multishot Heat seeds` in `src/domain/logic/__tests__/targetDamage.test.ts`. This is a bounded shared-model correction, not native Underframe parity, global optimizer quality, or gameplay-accuracy evidence. Existing per-pellet crit/proc correlation, overflow, and unsupported-history limitations remain.
+
 # D267-POST-D266-GRAM-PRIME-NEIGHBORHOODS-20261214
 
 Rechecked the D266 Gram Prime / Normal Attack Realistic Expected TTK candidate after the Condition Overload / Heat-seed math correction. The candidate scores **27.000000s** and remains within the three-Forma limit. An exact full-catalog one-mod scan found no improvement across **363** legal add/remove/replacement neighbors; the best neighbor ties at 27.000000s.

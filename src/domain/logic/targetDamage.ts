@@ -6315,11 +6315,12 @@ export function simulateExpectedWeaponEncounter(
         const conditionOverloadDamagePerStatusBonus = finiteNonNegative(
             input.conditionOverloadDamagePerStatusBonus ?? 0,
         );
+        // Joint volley outcomes apply Heat procs after the volley, so every
+        // seed in that attack shares the same retained pre-attack CO snapshot.
         const heatTickDamagePerProcForState =
             exactJointStatusHistoryEnabled &&
             exactStatusCountDamageBonusHistoryEnabled &&
             conditionOverloadDamagePerStatusBonus > 1e-9 &&
-            Math.abs(exactViralProjectileCount - 1) <= 1e-9 &&
             !input.diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication &&
             jointTypesMatchTrackableDots &&
             encounterPoolStates.length > 0 &&

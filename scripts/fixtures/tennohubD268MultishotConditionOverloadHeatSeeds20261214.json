@@ -1,0 +1,98 @@
+{
+  "id": "D268-MULTISHOT-CONDITION-OVERLOAD-HEAT-SEEDS-20261214",
+  "method": {
+    "history": "Each of two pellets independently has a 50% Heat chance in each of two volleys. The first volley has a +50% magazine damage bonus. Before volley two, any Heat status from volley one contributes +50% Condition Overload to every Heat seed in that volley.",
+    "target": "Health-only target with 4 Health, zero direct damage, and no Armor. Both volleys resolve before the shared Heat tick at t=1.",
+    "meanConditionOverloadMultiplier": 1.375,
+    "meanSeedCappedDamage": 2.6875
+  },
+  "outcomes": [
+    {
+      "firstVolleyHeatProcs": 0,
+      "secondVolleyHeatProcs": 0,
+      "probability": 0.0625,
+      "firstVolleySeedDamage": 0,
+      "secondVolleySeedDamage": 0,
+      "totalTickDamage": 0,
+      "cappedTickDamage": 0
+    },
+    {
+      "firstVolleyHeatProcs": 0,
+      "secondVolleyHeatProcs": 1,
+      "probability": 0.125,
+      "firstVolleySeedDamage": 0,
+      "secondVolleySeedDamage": 1,
+      "totalTickDamage": 1,
+      "cappedTickDamage": 1
+    },
+    {
+      "firstVolleyHeatProcs": 0,
+      "secondVolleyHeatProcs": 2,
+      "probability": 0.0625,
+      "firstVolleySeedDamage": 0,
+      "secondVolleySeedDamage": 2,
+      "totalTickDamage": 2,
+      "cappedTickDamage": 2
+    },
+    {
+      "firstVolleyHeatProcs": 1,
+      "secondVolleyHeatProcs": 0,
+      "probability": 0.125,
+      "firstVolleySeedDamage": 1.5,
+      "secondVolleySeedDamage": 0,
+      "totalTickDamage": 1.5,
+      "cappedTickDamage": 1.5
+    },
+    {
+      "firstVolleyHeatProcs": 1,
+      "secondVolleyHeatProcs": 1,
+      "probability": 0.25,
+      "firstVolleySeedDamage": 1.5,
+      "secondVolleySeedDamage": 1.5,
+      "totalTickDamage": 3,
+      "cappedTickDamage": 3
+    },
+    {
+      "firstVolleyHeatProcs": 1,
+      "secondVolleyHeatProcs": 2,
+      "probability": 0.125,
+      "firstVolleySeedDamage": 1.5,
+      "secondVolleySeedDamage": 3,
+      "totalTickDamage": 4.5,
+      "cappedTickDamage": 4
+    },
+    {
+      "firstVolleyHeatProcs": 2,
+      "secondVolleyHeatProcs": 0,
+      "probability": 0.0625,
+      "firstVolleySeedDamage": 3,
+      "secondVolleySeedDamage": 0,
+      "totalTickDamage": 3,
+      "cappedTickDamage": 3
+    },
+    {
+      "firstVolleyHeatProcs": 2,
+      "secondVolleyHeatProcs": 1,
+      "probability": 0.125,
+      "firstVolleySeedDamage": 3,
+      "secondVolleySeedDamage": 1.5,
+      "totalTickDamage": 4.5,
+      "cappedTickDamage": 4
+    },
+    {
+      "firstVolleyHeatProcs": 2,
+      "secondVolleyHeatProcs": 2,
+      "probability": 0.0625,
+      "firstVolleySeedDamage": 3,
+      "secondVolleySeedDamage": 3,
+      "totalTickDamage": 6,
+      "cappedTickDamage": 4
+    }
+  ],
+  "exactUncappedDamage": 2.875,
+  "modeledUncappedDamage": 2.875,
+  "exactCappedDamage": 2.625,
+  "modeledCappedDamage": 2.625,
+  "expectedHeatApplications": 2,
+  "matchesExactOracle": true
+}

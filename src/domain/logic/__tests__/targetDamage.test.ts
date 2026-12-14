@@ -5069,6 +5069,41 @@ describe("finite expected-value weapon encounters", () => {
         expect(bracketed.statusDamageByPool.health).toBeCloseTo(bracketedExactDamage, 12);
     });
 
+    it("uses the pre-volley Condition Overload history for multishot Heat seeds", () => {
+        const input = {
+            damageByType: { impact: 0 },
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { heat: 1 },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { heat: 6 },
+            dotDamagePerApplicationByType: { heat: 6 },
+            conditionOverloadDamagePerStatusBonus: 0.5,
+            attackIntervalSeconds: 1,
+            shotsPerMagazine: 2,
+            firstShotMagazineDamageBonus: 0.5,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.1,
+        };
+        const result = simulateExpectedWeaponEncounter({ ...input, health: 4 });
+        const uncapped = simulateExpectedWeaponEncounter({ ...input, health: 1_000_000 });
+
+        // Each pellet independently has a 50% Heat chance. Every second-volley
+        // Heat seed uses the same pre-volley snapshot: +50% CO if either first-
+        // volley pellet proc'd, otherwise no CO bonus. Capping each exact seed
+        // history at 4 Health yields 2.625 expected damage; the uncapped result
+        // is 2.875. Averaging CO before applying the cap yields 2.6875.
+        expect(uncapped.statusDamageByPool.health).toBeCloseTo(2.875, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.625, 12);
+        expect(result.remainingPools.health).toBeCloseTo(1.375, 12);
+        expect(result.statusApplicationsByType.heat).toBeCloseTo(2, 12);
+    });
+
     it("keeps mutually exclusive Heat and Corrosive histories separate for armor mitigation", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },
