@@ -11149,3 +11149,15 @@ Repeated the D229 seeded four-profile Realistic finite Expected TTK pair holdout
 | Acceltra Prime / Rocket Explosion | 20261215 | 3.4736842105s | 128 | 206 | 7.0000000000s | 0 |
 
 Across all profiles, **512 exact legal pairs** yielded no improvement. The sample examined **900 of 203,392 raw proposals (0.442%)**. Seeds, proposal counts, accepted sample counts, best sampled TTKs, and regenerated baseline mod sets/scores/Forma match D229; baselines and best sampled builds are capacity-legal. This is sparse local search evidence, not exhaustive/global-optimality, native Underframe parity/superiority, or live-game accuracy evidence. Optimizer timings are local Node measurements for the optimizer stage only, not browser Worker latency. Full sample results and reproduction commands: `scripts/fixtures/tennohubD234CrossClassExpectedTtkPostD231PairHoldout20261213.json`.
+# D235-CROSS-CLASS-EXPECTED-TTK-POST-D231-FOUR-MOD-HOLDOUT-20261213
+
+Repeated D230's seeded four-profile Realistic finite Expected TTK four-mod holdout after D231 added the deterministic simultaneous status-tick ordering convention. Each profile regenerated its optimizer baseline and scored 64 exact legal four-mod replacements with the same seed as D230.
+
+| Profile | Seed | Baseline TTK | Legal builds | Raw proposals examined | Best sampled TTK | Improvements |
+|---|---:|---:|---:|---:|---:|---:|
+| Lex Prime | 20261217 | 1.3461538462s | 64 | 127 | 11.5302196374s | 0 |
+| Braton Prime | 20261220 | 11.1717716479s | 64 | 293 | 99.0000000000s | 0 |
+| Gram Prime | 20261218 | 27.0000000000s | 64 | 143 | 62.9989969876s | 0 |
+| Acceltra Prime / Rocket Explosion | 20261219 | 3.4736842105s | 64 | 138 | 14.2000000000s | 0 |
+
+Across all profiles, **256 exact legal builds** yielded no improvement. The sampler examined **701 of 144,219,670 raw proposals (0.000486%)**. Seeds, proposal counts, accepted samples, best sampled TTKs, and regenerated baseline mod sets/scores/Forma match D230; candidates also match D215 and D232. All baselines and retained best samples are capacity-legal. This is sparse local evidence, not exhaustive/global-optimality, native Underframe parity/superiority, or live-game accuracy evidence. Optimizer timings are local Node measurements for the optimizer stage only, not browser Worker latency. Full results and reproduction commands: `scripts/fixtures/tennohubD235CrossClassExpectedTtkPostD231FourModHoldout20261213.json`.

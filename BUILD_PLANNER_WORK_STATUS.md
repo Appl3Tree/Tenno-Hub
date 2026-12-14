@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D235 four-mod holdout after D231)
+
+- **Seeded four-mod audit:** repeated D230's four-profile Realistic finite Expected TTK sample after D231 with the same seeds and 64 samples per profile.
+- **Results:** **256 exact legal four-mod builds, zero improvements.** The sample examined **701 of 144,219,670 raw proposals (0.000486%)**. Baseline builds/scores/Forma, sample seeds/proposals, and best sampled TTKs match D215, D230, and D232; all baselines and retained samples are capacity-legal.
+- **Interpretation:** no change to sampled outcomes under D231; these remain sparse four-mod samples.
+- **Fixture:** `scripts/fixtures/tennohubD235CrossClassExpectedTtkPostD231FourModHoldout20261213.json`.
+- **Limits:** four profiles and 64 samples each; not exhaustive/global-optimality, native Underframe parity/superiority, or live-game accuracy evidence. Timings are optimizer-stage local Node measurements, not browser Worker latency.
+- **Next:** audit other shared status and defense transition order dependencies, then add a cross-class regression if a reproducible scorer issue appears; weapon-specific mechanics remain paused.
 ## CURRENT CHECKPOINT — 2026-12-13 (D234 pair holdout after D231)
 
 - **Seeded pair audit:** repeated the D229 four-profile Realistic finite Expected TTK holdout after D231 using the same seeds and 128 samples per profile.
