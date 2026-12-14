@@ -1,0 +1,62 @@
+{
+  "id": "D236-FIVE-STATUS-OBJECT-ORDER-PERMUTATION-SWEEP-20261213",
+  "method": {
+    "purpose": "Check that input object property insertion order cannot change finite Expected TTK output after D231.",
+    "permutations": "All 120 permutations of Slash, Heat, Electricity, Toxin, and Gas. Forced-status and DoT maps follow each permutation; direct damage entry order alternates.",
+    "profileGrid": {
+      "health": [
+        10,
+        200
+      ],
+      "shields": [
+        0,
+        10,
+        40
+      ],
+      "overguard": [
+        0,
+        5,
+        20
+      ],
+      "armor": [
+        0,
+        300,
+        2700
+      ],
+      "faction": "Grineer",
+      "attackIntervalSeconds": 1,
+      "maxAttacks": 3,
+      "maxDurationSeconds": 10
+    },
+    "forcedStatuses": "One each of Viral, Magnetic, Slash, Heat, Electricity, Toxin, and Gas per attack.",
+    "damageValues": {
+      "slash": 7,
+      "heat": 5,
+      "electricity": 3,
+      "toxin": 11,
+      "gas": 4,
+      "impact": 1,
+      "puncture": 0.5
+    },
+    "comparison": "Compare TTK, direct/status/Magnetic-break damage by pool, remaining pools, status applications, total damage, and DPS after recursively sorting object keys; arrays and numeric values remain exact.",
+    "limits": [
+      "This tests insertion-order invariance under the deterministic D231 model convention; it does not verify in-game simultaneous tick ordering.",
+      "Only these 54 defense profiles and five status types are covered.",
+      "Status/defense/kill histories remain bounded by the encounter model and may collapse to mean-field under existing limits."
+    ]
+  },
+  "result": {
+    "dotTypes": [
+      "slash",
+      "heat",
+      "electricity",
+      "toxin",
+      "gas"
+    ],
+    "permutationsPerProfile": 120,
+    "defenseProfiles": 54,
+    "orderingsScored": 6480,
+    "orderMismatches": 0,
+    "examples": []
+  }
+}

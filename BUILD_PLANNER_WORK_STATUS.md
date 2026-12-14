@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D236 five-status input-order audit)
+
+- **Shared scorer determinism audit:** expanded beyond D231's two-status pairs to all **120 property orders** of Slash, Heat, Electricity, Toxin, and Gas across 54 Grineer Health/Shield/Overguard/Armor profiles.
+- **Results:** **6,480 orderings scored, zero output mismatches** in TTK, direct/status/Magnetic-break damage by pool, remaining pools, status application counts, total damage, or DPS. The direct damage map, forced status map, and both DoT maps varied insertion order.
+- **Validation:** `node --import tsx/esm scripts/diagnoseD236EncounterObjectOrder.ts`, `npx tsc -b`, focused ESLint on the diagnostic, and `git diff --check` pass.
+- **Fixture and script:** `scripts/fixtures/tennohubD236FiveStatusObjectOrderPermutationSweep20261213.json`, `scripts/diagnoseD236EncounterObjectOrder.ts`.
+- **Limits:** this establishes object-order invariance under the deterministic model convention, not verified engine event ordering. The tested grid is bounded, and mean-field fallback limits remain.
+- **Next:** review remaining known shared-model bounds and select any fix that can be checked with cross-class exact oracles without expanding into weapon-specific mechanics.
 ## CURRENT CHECKPOINT — 2026-12-13 (D235 four-mod holdout after D231)
 
 - **Seeded four-mod audit:** repeated D230's four-profile Realistic finite Expected TTK sample after D231 with the same seeds and 64 samples per profile.
