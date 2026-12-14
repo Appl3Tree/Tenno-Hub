@@ -1,0 +1,124 @@
+{
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "swapSize": 3,
+  "selectionSeed": 20261357,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 57,
+  "optimizerBuild": [
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Amalgam Serration",
+      "rank": 10
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Split Chamber",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 58,
+    "limit": 60,
+    "formaUsed": 2,
+    "legal": true
+  },
+  "optimizerDps": 593246.5466696093,
+  "optimizerDamageInWindow": 2966232.7333480464,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Amalgam Serration",
+        "rank": 10
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 593246.5466696093,
+    "damageInWindow": 2966232.7333480464,
+    "capacity": {
+      "used": 58,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 2
+    }
+  },
+  "optimizerCandidatesEvaluated": 856,
+  "optimizerElapsedMs": 44416.9,
+  "rawProposalUniverse": 1638560,
+  "rawProposalsExamined": 121,
+  "rawProposalCoveragePercent": 0.007,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 52.893,
+  "scoringElapsedMs": 5610,
+  "improvementsFound": 0,
+  "bestSampledDps": 291229.1507936325,
+  "bestSampledDamageInWindow": 1456145.7539681625,
+  "bestSampledRemovedMods": [
+    "Vile Acceleration",
+    "Rime Rounds",
+    "Malignant Force"
+  ],
+  "bestSampledAddedMods": [
+    "Crash Course",
+    "Speed Trigger",
+    "Stormbringer"
+  ],
+  "topImprovements": []
+}

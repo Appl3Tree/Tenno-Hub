@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D285 strict-window cross-class pair samples)
+## CURRENT CHECKPOINT — 2026-12-14 (D286 strict-window cross-class triple samples)
+
+- **Higher-order optimizer check:** sampled **64 exact legal three-mod replacements** around each D284 strict `[0,5s)` Realistic candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. Candidate builds and scores reproduce D284; all best sampled builds are legal within three Forma.
+- **Results:** no improvement across **256 legal triples**. Best sampled DPS was Lex **15,131.61**, Braton **23,509.05**, Gram **5,265.71**, and Acceltra **291,229.15**, below the respective D284 baselines.
+- **Coverage / runtime:** the sampler examined **569 of 6,323,240 raw proposals (0.00900%)**. Optimizer calls totaled **142.691s** and triple scoring took **15.872s** in uncontrolled desktop Node runs; sample coverage is sparse and these are not browser Worker timings or global-optimality evidence.
+- **Fixtures / next:** `scripts/fixtures/tennohubD286{LexPrime,BratonPrime,GramPrime,AcceltraPrime}FixedWindowTripleSamplePostD28420261214.json`; commands and profile counts are in `BUILD_PLANNER_BENCHMARK.md`. Continue shared encounter-math and optimizer validation; detailed weapon-specific mechanics remain paused.
+
+## Historical checkpoint — 2026-12-14 (D285 strict-window cross-class pair samples)
 
 - **Coordinated optimizer check:** sampled **128 exact legal two-mod replacements** around each D284 strict `[0,5s)` Realistic candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. All candidate builds and baseline scores reproduce D284, and each baseline remains capacity-legal.
 - **Results:** no improving pair in **512 legal samples**. Best sampled DPS was Lex **17,846.28**, Braton **47,317.48**, Gram **7,958.78**, and Acceltra **579,114.72**, each below its optimizer baseline.
