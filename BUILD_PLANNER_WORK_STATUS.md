@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D240 thirteen-projectile Corrosive history boundary)
+
+- **Shared finite-encounter correction:** canonical joint projectile histories now support up to 13 projectiles. The Corrosive same-volley path has a guarded 16,384-transition budget, which covers the 16,382 transitions required by 13 binary proc rolls. Larger events retain their bounded fallback.
+- **Independent oracle:** enumerated every Corrosive proc mask for 12–15 Impact projectiles against 100 Armor. The 12- and 13-projectile histories match exact sequential armor calculations within **2.14e-10 damage**; the 14- and 15-projectile histories continue to use the mean-field fallback, with exact-oracle gaps of **51.667** and **58.391** damage respectively.
+- **Validation:** all **285** `targetDamage.test.ts` tests pass; test-project TypeScript, focused ESLint, diff check, and production build pass. The focused boundary tests verify exact 12/13 behavior and fallback at 14/15.
+- **Fixture and script:** `scripts/fixtures/tennohubD240CorrosiveProjectileBudget20261213.json`, `scripts/diagnoseD240CorrosiveProjectileBudget.ts`.
+- **Limits:** one same-volley Corrosive shape with no pool transitions or kill branching. It does not remove the fallback for 14+ projectiles, validate other mixed-status overflow paths, or establish optimizer superiority over Underframe.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D239 analytic Slash Expected TTK oracle)
 
 - **Reduced finite-encounter oracle:** with 130 Health, two 60-damage direct hits by t=1, and a 10-damage first Slash tick at t=1, the target dies at 1s if the first attack applies Slash; otherwise the t=2 direct attack kills. For proc probability `p`, exact Expected TTK is `p*1 + (1-p)*2 = 2-p` seconds.
@@ -9,7 +17,7 @@ Last updated: 2026-12-13
 - **Interpretation:** the bounded single-DoT proc-count branch and weighted kill-time accumulation reproduce this reduced expected-TTK case. No production formula change was indicated.
 - **Fixture and script:** `scripts/fixtures/tennohubD239AnalyticSlashExpectedTtkOracle20261213.json`, `scripts/diagnoseD239ExpectedTtkSlashOracle.ts`.
 - **Limits:** one target/status shape; attack-before-tick is the current model convention and is not verified engine semantics. This does not validate state-budget overflow or unsupported mixtures that use mean-field fallback.
-- **Scope status:** the planned post-D231 replay, neighborhoods, pair/four-mod samples, and input-order checks are complete. Remaining shared-model boundaries are joint-history mean-field fallback and unverified game event semantics; no cross-class oracle has identified a concrete correction in this continuation.
+- **Scope status at D239:** the planned post-D231 replay, neighborhoods, pair/four-mod samples, and input-order checks were complete. D240 later identified and narrowed one high-multishot Corrosive fallback boundary; other joint-history mean-field fallbacks and unverified game event semantics remain open.
 ## CURRENT CHECKPOINT — 2026-12-13 (D238 saved Underframe baseline replay after D231)
 
 - **Comparison baseline audit:** explicitly compared the four saved Underframe Auto Build lists in the D232 post-D231 replay with their D215 records.

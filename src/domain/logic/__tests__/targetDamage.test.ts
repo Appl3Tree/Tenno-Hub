@@ -6216,76 +6216,81 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBeCloseTo(6.0000000005, 9);
     });
 
-    it("keeps twelve-pellet single-target Corrosive histories exact within the extended budget", () => {
-        const projectileCount = 12;
-        const result = simulateExpectedWeaponEncounter({
-            damageByType: { impact: 100 },
-            rawDamageByType: { impact: 100 },
-            baseDamageTotal: 100,
-            health: 10_000,
-            shields: 0,
-            overguard: 0,
-            armor: 100,
-            faction: "",
-            attackIntervalSeconds: 1,
-            maxAttacks: 1,
-            maxDurationSeconds: 1,
-            expectedProjectiles: projectileCount,
-            expectedDamageMultiplier: projectileCount,
-            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
-            statusProcWeightsByType: { corrosive: 1 },
-            statusRollsPerAttack: projectileCount / 2,
-        });
+    it("keeps twelve-to-thirteen-pellet single-target Corrosive histories exact within the extended budget", () => {
+        for (const projectileCount of [12, 13]) {
+            const result = simulateExpectedWeaponEncounter({
+                damageByType: { impact: 100 },
+                rawDamageByType: { impact: 100 },
+                baseDamageTotal: 100,
+                health: 10_000,
+                shields: 0,
+                overguard: 0,
+                armor: 100,
+                faction: "",
+                attackIntervalSeconds: 1,
+                maxAttacks: 1,
+                maxDurationSeconds: 1,
+                expectedProjectiles: projectileCount,
+                expectedDamageMultiplier: projectileCount,
+                projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+                statusProcWeightsByType: { corrosive: 1 },
+                statusRollsPerAttack: projectileCount / 2,
+            });
 
-        let independentlyEnumeratedDamage = 0;
-        for (let procMask = 0; procMask < 2 ** projectileCount; procMask++) {
-            let corrosiveStacks = 0;
-            let damage = 0;
-            for (let pellet = 0; pellet < projectileCount; pellet++) {
-                const armorStrip = corrosiveStacks <= 0
-                    ? 0
-                    : Math.min(0.8, 0.26 + 0.06 * (corrosiveStacks - 1));
-                damage += 100 * enemyArmorDamageMultiplier(100 * (1 - armorStrip));
-                if ((procMask & (1 << pellet)) !== 0) corrosiveStacks++;
+            let independentlyEnumeratedDamage = 0;
+            for (let procMask = 0; procMask < 2 ** projectileCount; procMask++) {
+                let corrosiveStacks = 0;
+                let damage = 0;
+                for (let pellet = 0; pellet < projectileCount; pellet++) {
+                    const armorStrip = corrosiveStacks <= 0
+                        ? 0
+                        : Math.min(0.8, 0.26 + 0.06 * (corrosiveStacks - 1));
+                    damage += 100 * enemyArmorDamageMultiplier(100 * (1 - armorStrip));
+                    if ((procMask & (1 << pellet)) !== 0) corrosiveStacks++;
+                }
+                independentlyEnumeratedDamage += damage / (2 ** projectileCount);
             }
-            independentlyEnumeratedDamage += damage / (2 ** projectileCount);
-        }
 
-        // 2 + 4 + ... + 4,096 = 8,190 cumulative transitions. Independent
-        // enumeration verifies the full order-sensitive armor history.
-        expect(result.directDamageByPool.health).toBeCloseTo(independentlyEnumeratedDamage, 10);
-        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(projectileCount / 2, 10);
+            // Every projectile makes one binary proc roll. Independent mask
+            // enumeration verifies order-sensitive armor changes, including
+            // the 16,382-transition thirteen-pellet budget boundary.
+            expect(
+                result.directDamageByPool.health,
+                `projectileCount=${projectileCount}`,
+            ).toBeCloseTo(independentlyEnumeratedDamage, 9);
+            expect(result.statusApplicationsByType.corrosive).toBeCloseTo(projectileCount / 2, 10);
+        }
     });
 
-    it("falls back cleanly when thirteen-pellet Corrosive histories exceed the extended transition budget", () => {
-        const projectileCount = 13;
-        const result = simulateExpectedWeaponEncounter({
-            damageByType: { impact: 100 },
-            rawDamageByType: { impact: 100 },
-            baseDamageTotal: 100,
-            health: 10_000,
-            shields: 0,
-            overguard: 0,
-            armor: 100,
-            faction: "",
-            attackIntervalSeconds: 1,
-            maxAttacks: 1,
-            maxDurationSeconds: 1,
-            expectedProjectiles: projectileCount,
-            expectedDamageMultiplier: projectileCount,
-            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
-            statusProcWeightsByType: { corrosive: 1 },
-            statusRollsPerAttack: projectileCount / 2,
-        });
+    it("keeps the bounded fallback for fourteen-and-fifteen-pellet Corrosive histories beyond the extended bound", () => {
+        for (const projectileCount of [14, 15]) {
+            const result = simulateExpectedWeaponEncounter({
+                damageByType: { impact: 100 },
+                rawDamageByType: { impact: 100 },
+                baseDamageTotal: 100,
+                health: 10_000,
+                shields: 0,
+                overguard: 0,
+                armor: 100,
+                faction: "",
+                attackIntervalSeconds: 1,
+                maxAttacks: 1,
+                maxDurationSeconds: 1,
+                expectedProjectiles: projectileCount,
+                expectedDamageMultiplier: projectileCount,
+                projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+                statusProcWeightsByType: { corrosive: 1 },
+                statusRollsPerAttack: projectileCount / 2,
+            });
 
-        // Thirteen binary proc rolls require 16,382 cumulative transitions,
-        // so this case retains the established all-pellets-at-initial-armor
-        // fallback rather than accepting a partial exact history.
-        expect(result.directDamageByPool.health).toBeCloseTo(
-            projectileCount * 100 * enemyArmorDamageMultiplier(100),
-            10,
-        );
-        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(projectileCount / 2, 10);
+            // Fourteen binary proc rolls already require 32,766 cumulative
+            // transitions, so both profiles intentionally keep mean-field scoring.
+            expect(result.directDamageByPool.health).toBeCloseTo(
+                projectileCount * 100 * enemyArmorDamageMultiplier(100),
+                10,
+            );
+            expect(result.statusApplicationsByType.corrosive).toBeCloseTo(projectileCount / 2, 10);
+        }
     });
 
     it("applies multiple Corrosive rolls from one pellet to the next pellet", () => {

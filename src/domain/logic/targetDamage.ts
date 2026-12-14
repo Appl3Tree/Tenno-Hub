@@ -91,7 +91,8 @@ function getSupportedProjectileCountOutcomes(
         !Number.isFinite(expectedProjectileCount) || expectedProjectileCount < 0 ||
         outcomes.length === 0 ||
         outcomes.some((outcome) =>
-            !Number.isInteger(outcome.count) || outcome.count < 0 || outcome.count > 12 ||
+            !Number.isInteger(outcome.count) || outcome.count < 0 ||
+                outcome.count > MAX_EXACT_JOINT_PROJECTILE_COUNT ||
             !Number.isFinite(outcome.probability) || outcome.probability < 0,
         )
     ) return null;
@@ -219,6 +220,7 @@ const DOT_STATUS_COUNT_BITS = 3;
 // Twelve three-bit cohort slots span 36 bits, beyond JavaScript Number bitwise width.
 const DOT_STATUS_COUNT_MASK = (1n << BigInt(DOT_STATUS_COUNT_BITS)) - 1n;
 const MAX_EXACT_DOT_PROCS_PER_TYPE = 6;
+const MAX_EXACT_JOINT_PROJECTILE_COUNT = 13;
 const MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT = 6;
 // These proc effects do not change later single-target hit damage in the same
 // trigger. Damage-changing, pool-changing, and immediate-DoT types stay out.
@@ -1244,7 +1246,7 @@ export function simulateExpectedWeaponEncounter(
     const exactJointProjectileCountDistributionSupported =
         exactViralProjectileOutcomes !== null &&
         exactViralProjectileCount > 0 &&
-        exactViralProjectileCount <= 12 &&
+        exactViralProjectileCount <= MAX_EXACT_JOINT_PROJECTILE_COUNT &&
         Math.abs(exactViralDamageMultiplier - exactViralProjectileCount) <= 1e-9 &&
         exactViralProjectileOutcomes.length === canonicalProjectileCountOutcomes.length &&
         canonicalProjectileCountOutcomes.every((canonicalOutcome) =>
@@ -1451,6 +1453,7 @@ export function simulateExpectedWeaponEncounter(
     // keep that more expensive joint branch inside a smaller per-event budget.
     const maxViralDotHistoryStates = 512;
     const maxPoolTransitionsPerEvent = 1_024;
+    const maxExtendedCorrosiveTransitionsPerEvent = 16_384;
     const maxTrackedDotStatusTypesPerEvent = 3;
     const maxJointStatusTypesPerEvent = MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT;
     const maxTrackedDotStatusCohorts = 24;
@@ -3240,7 +3243,7 @@ export function simulateExpectedWeaponEncounter(
                 for (let projectileIndex = 0; projectileIndex < singleProjectileCount.count; projectileIndex++) {
                     branchesAtProjectile *= branchCountPerProjectile;
                     fullTreeTransitionUpperBound += branchesAtProjectile;
-                    if (fullTreeTransitionUpperBound > 8_192) break;
+                    if (fullTreeTransitionUpperBound > maxExtendedCorrosiveTransitionsPerEvent) break;
                 }
             }
             const completeEncounterTransitionUpperBound =
@@ -3255,13 +3258,13 @@ export function simulateExpectedWeaponEncounter(
                 !magneticWithinVolleyPathEnabled &&
                 startingPoolStateCount > 0 &&
                 singleProjectileCount !== undefined &&
-                singleProjectileCount.count <= 12 &&
+                singleProjectileCount.count <= MAX_EXACT_JOINT_PROJECTILE_COUNT &&
                 Math.abs(singleProjectileCount.count - Math.round(singleProjectileCount.count)) <= 1e-9 &&
                 Math.abs(projectileCount - singleProjectileCount.count) <= 1e-9 &&
                 completeEncounterTransitionUpperBound > maxPoolTransitionsPerEvent &&
-                completeEncounterTransitionUpperBound <= 8_192;
+                completeEncounterTransitionUpperBound <= maxExtendedCorrosiveTransitionsPerEvent;
             const statusTransitionBudget = useExtendedCorrosiveTransitionBudget
-                ? 8_192
+                ? maxExtendedCorrosiveTransitionsPerEvent
                 : maxPoolTransitionsPerEvent;
 
             const typeBits = new Map(types.map((type, index) => [type, 1 << index]));

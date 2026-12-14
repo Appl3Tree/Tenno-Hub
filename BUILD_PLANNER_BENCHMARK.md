@@ -11194,3 +11194,13 @@ This reduced finite-encounter case checks expected kill-time weighting through o
 The analytic and modeled results match for all **11** proc probabilities from 0.0 to 1.0 in 0.1 steps; maximum absolute error is **2.22e-16s**. The diagnostic, test-project TypeScript, focused ESLint, and `git diff --check` pass. Reproduce with `node --import tsx/esm scripts/diagnoseD239ExpectedTtkSlashOracle.ts`. Inputs and exact results: `scripts/fixtures/tennohubD239AnalyticSlashExpectedTtkOracle20261213.json`.
 
 This validates one bounded DoT count history and kill-time weighting path. It does not verify the attack/tick tie against game semantics or the state-budget/unsupported-shape mean-field fallback.
+
+# D240-CORROSIVE-PROJECTILE-TRANSITION-BUDGET-20261213
+
+The same-volley sequential status scorer previously capped canonical joint projectile histories at 12 projectiles. Its special Corrosive transition path now admits up to 13 projectiles and widens the guarded event budget from 8,192 to **16,384** transitions. Thirteen binary proc rolls require **16,382** cumulative transitions (`2 + 4 + ... + 8,192`), so the complete armor-changing sequence fits without a partial branch commit. Fourteen projectiles require **32,766** transitions and remain on the bounded fallback.
+
+The diagnostic independently enumerates every binary Corrosive proc mask for 12–15 projectiles, applying each projectile against armor after the preceding proc. At 12 and 13 projectiles, the modeled direct Health damage matches the independent sequence oracle within **2.14e-10**. At 14 and 15, the retained fallback scores **1,157.513 / 1,240.192** against exact sequence expectations of **1,209.180 / 1,298.583**; these quantify the remaining fallback gap rather than claiming exactness.
+
+The focused boundary tests verify the exact 12/13 paths and that 14/15 remain bounded. All **285** shared encounter tests pass, along with TypeScript, focused ESLint, `git diff --check`, and the production build. Reproduce with `node --import tsx/esm scripts/diagnoseD240CorrosiveProjectileBudget.ts`; fixture: `scripts/fixtures/tennohubD240CorrosiveProjectileBudget20261213.json`.
+
+This is a synthetic same-volley Corrosive/armor oracle for shared mathematics. It has no defense-pool transitions, DoT ticks, or kill-history branching; other overflowing status shapes remain unverified and can still use mean-field fallback. It is not optimizer-global-optimality or Underframe-superiority evidence.
