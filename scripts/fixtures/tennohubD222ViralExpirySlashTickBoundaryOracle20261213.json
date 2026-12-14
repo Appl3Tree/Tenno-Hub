@@ -1,0 +1,64 @@
+{
+  "id": "D222-VIRAL-EXPIRY-SLASH-TICK-BOUNDARY-ORACLE-20261213",
+  "question": "Does a Viral stack amplify a Slash tick that lands exactly at the stack's expiration time?",
+  "objective": "Exact single-target finite encounter event-order oracle",
+  "input": {
+    "damageByType": {
+      "impact": 1
+    },
+    "health": 100,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 0,
+    "attackIntervalSeconds": 1,
+    "maxAttacks": 1,
+    "maxDurationSeconds": 6,
+    "viralDurationSeconds": 6,
+    "viralStacks": 1,
+    "slashApplications": 1,
+    "slashFullLifetimeDamage": 6,
+    "slashTickCount": 6,
+    "slashTickTimesSeconds": [1, 2, 3, 4, 5, 6]
+  },
+  "independentEventEnumeration": {
+    "t0": "The Impact hit deals 1 Health damage, then one Viral and one Slash application are added.",
+    "ticks": "Each Slash tick is 1 base damage. The active one-stack Viral multiplier is 2 for ticks at t=1,2,3,4,5,6; each tick therefore deals 2 Health damage.",
+    "t6Ordering": "The Slash tick at t=6 resolves before Viral stack expiration, so it is still doubled. The Viral stack expires after that tick.",
+    "expectedDirectHealthDamage": 1,
+    "expectedSlashHealthDamage": 12,
+    "expectedTotalHealthDamage": 13,
+    "expectedRemainingHealth": 87,
+    "expectedTimeToKillSeconds": null
+  },
+  "simulatorResult": {
+    "attacks": 1,
+    "directDamageByPool": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 1
+    },
+    "statusDamageByPool": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 12
+    },
+    "statusApplicationsByType": {
+      "viral": 1,
+      "slash": 1
+    },
+    "remainingPools": {
+      "overguard": 0,
+      "shields": 0,
+      "health": 87
+    },
+    "timeToKillSeconds": null
+  },
+  "validation": {
+    "focusedTest": "keeps Viral active through a Slash tick exactly at its expiry",
+    "targetDamageTestFile": "281/281 passed"
+  },
+  "limits": [
+    "One deterministic single-projectile attack against Health only, with one forced Viral and one forced Slash application.",
+    "This validates the exact tie between a status stack's expiry and a scheduled DoT tick; it does not generalize to other tick types or joint defense-pool histories."
+  ]
+}

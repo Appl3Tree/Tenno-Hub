@@ -3401,6 +3401,34 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps Viral active through a Slash tick exactly at its expiry", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 100,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 6,
+            statusStackCaps: { viral: 1 },
+            forcedStatusApplicationsPerAttackByType: { viral: 1, slash: 1 },
+            dotDamagePerAttackByType: { slash: 6 },
+            dotDamagePerApplicationByType: { slash: 6 },
+        });
+
+        // Slash ticks at t=1 through t=6. Viral lasts six seconds; its stack
+        // still amplifies the tick landing exactly at expiry, then expires.
+        expect(result.attacks).toBe(1);
+        expect(result.directDamageByPool.health).toBe(1);
+        expect(result.statusDamageByPool.health).toBe(12);
+        expect(result.statusApplicationsByType.viral).toBe(1);
+        expect(result.statusApplicationsByType.slash).toBe(1);
+        expect(result.timeToKillSeconds).toBeNull();
+        expect(result.remainingPools.health).toBe(87);
+    });
+
     it("averages the first Viral stack bonus across active-stack probability", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

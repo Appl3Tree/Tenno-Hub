@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D222 Viral expiry and Slash tick boundary)
+
+- **Tie-time event oracle:** one attack deals 1 Impact and applies one Viral and one Slash stack to a 100-Health target. Slash has six 1-damage base ticks at t=1 through t=6; Viral expires at t=6.
+- **Exact result:** all six ticks, including the one at t=6, receive Viral's ×2 multiplier because the tick resolves before Viral stack cleanup. Slash deals **12 Health damage**, direct Impact deals **1**, the target has **87 Health** left, and TTK remains null. The simulator matches the hand enumeration.
+- **Validation:** full `targetDamage.test.ts` passes **281/281**; the focused boundary test passes. Fixture: `scripts/fixtures/tennohubD222ViralExpirySlashTickBoundaryOracle20261213.json`.
+- **Limits:** one deterministic single-projectile attack, one forced Viral and Slash stack, and Health only. This validates the exact expiry/tick tie; it does not generalize to other tick types or joint defense-pool histories. D218 separately verifies that Viral expires before a direct hit at the same boundary.
+- **Code:** no production scoring code changed.
+- **Next:** continue extending exact shared event-order oracles across status, pool, and kill histories; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D221 cross-class Expected TTK exact neighborhoods)
 
 - **Exact candidate neighborhoods:** checked every legal one-mod add, remove, and replacement around the current Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime candidates under their D215 Realistic finite Expected TTK profiles.

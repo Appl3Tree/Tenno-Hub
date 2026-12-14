@@ -10698,6 +10698,18 @@ Fixture: `scripts/fixtures/tennohubD201FractionalStatusCountRadixBoundary2026121
 
 This is a narrow encoding-boundary fix; it does not widen the exact path to Shields, Overguard, DoT timelines, or general encounter histories.
 
+# D222-VIRAL-EXPIRY-SLASH-TICK-BOUNDARY-ORACLE-20261213
+
+One deterministic Impact attack deals **1** damage to a 100-Health target and applies one Viral and one Slash stack. Slash has six 1-damage base ticks at t=1 through t=6, while the Viral stack duration is six seconds. Independent event enumeration predicts six Viral-amplified ticks: at t=6 the Slash tick resolves before stack cleanup, so the tick is still doubled. Expected results are **1 direct Health damage**, **12 Slash Health damage**, **87 Health remaining**, and null TTK. The simulator matches.
+
+The focused boundary test passes, and the full `targetDamage.test.ts` file passes **281/281**. Fixture: `scripts/fixtures/tennohubD222ViralExpirySlashTickBoundaryOracle20261213.json`. This is one deterministic single-projectile Health-only trace. It validates the tie between Viral expiry and Slash ticks, but not other tick types or joint pool histories. D218 covers the separate ordering at which Viral expires before a direct hit at the exact boundary. No production scoring code changed.
+
+Reproduce with:
+
+```sh
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts -t "keeps Viral active through a Slash tick exactly at its expiry"
+```
+
 # D221-CROSS-CLASS-EXPECTED-TTK-EXACT-ONE-MOD-AUDIT-20261213
 
 The four current D215 Realistic finite Expected TTK candidates were checked against every exact legal one-mod add, remove, and replacement in the supported damage-effect pool. The search uses eight standard mod slots, a Catalyst, maximum-rank optimizer builds, at most three Forma, and no Arcane search. Each proposed build is checked for duplicate and incompatibility constraints, slot placement, capacity, and Forma limit before exact scoring.
