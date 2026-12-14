@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D234 pair holdout after D231)
+
+- **Seeded pair audit:** repeated the D229 four-profile Realistic finite Expected TTK holdout after D231 using the same seeds and 128 samples per profile.
+- **Results:** **512 exact legal pairs, zero improvements.** The sample examined **900 of 203,392 raw proposals (0.442%)**. Seeds, proposal counts, sampled sets, best sampled TTKs, and regenerated baseline builds/scores/Forma match D229 and D215; all baselines and retained samples are capacity-legal.
+- **Interpretation:** no change to sampled outcomes under D231 for these four profiles; this remains sparse pair-sample evidence.
+- **Fixture:** `scripts/fixtures/tennohubD234CrossClassExpectedTtkPostD231PairHoldout20261213.json`.
+- **Limits:** four profiles and 128 pairs each; not exhaustive/global-optimality, native Underframe parity/superiority, or live-game accuracy evidence. Timings are optimizer-stage local Node measurements, not browser Worker latency.
+- **Next:** refresh the D230 four-mod holdout after D231, then continue auditing shared status/defense event ordering; weapon-specific mechanics remain paused.
 ## CURRENT CHECKPOINT — 2026-12-13 (D233 exact one-mod neighborhoods after D231)
 
 - **Exact optimizer neighborhood audit:** reran the full legal add/remove/replace scan around the Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK candidates after D231.
