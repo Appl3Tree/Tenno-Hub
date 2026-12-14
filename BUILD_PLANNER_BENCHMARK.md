@@ -11571,3 +11571,28 @@ npm run build
 ```
 
 Fixtures: `scripts/fixtures/tennohubD262ExactHeatTickHistories20261214.json` and `scripts/fixtures/tennohubD262CrossClassExpectedTtkAfterHeatHistories20261214.json`. Regression: `keeps Heat proc presence, armor, and the minimum tick damage on the same history` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+# D263-HEAT-SEED-COHORTS-20261214
+
+D262 retained active Heat proc counts alongside armor history and distributed the mean tick seed evenly across each active proc. That reproduces uncapped mean damage, but can change expected damage after a target Health cap when different attacks contribute different per-proc seeds.
+
+The independent oracle has two attacks, each with an independent 50% Heat proc roll. The first shot has a 50% damage bonus, making the first Heat seed **1.5**; the second seed is **1.0**. At the shared first tick (t=1), the four equally likely histories deal **0 / 1 / 1.5 / 2.5** damage before the cap. Expected damage is **1.25** without a cap and **0.85** against 1.2 Health. The prior mean-per-proc path returns **0.90** against that target.
+
+Bounded Heat histories now retain each branch's accumulated per-proc tick seed and current shared accumulator tick. The simulator uses those values only when their weighted seed damage, active proc count, accumulator contribution, and presence match the existing mean Heat stream. Otherwise it keeps the D262 bounded per-proc mean fallback. This preserves shared expected values while carrying attack-specific Heat damage cohorts through armor and pool caps where the retained history is sufficient.
+
+The post-fix four-class Realistic finite Expected TTK replay reproduces the D262 candidates and captured-list scores: Lex Prime **1.346154s / 1.923077s**, Braton Prime **11.171772s / 43.000000s**, Gram Prime **27.000000s / 46.204201s**, and Acceltra Prime **3.473684s / 6.100000s**. Candidate sets are unchanged and legal within three Forma. The four optimizer calls evaluated **2,926** candidates in **407.497s** of uncontrolled local Node time. This is a regression replay, not native Underframe parity or superiority evidence.
+
+Validation: all **297/297** `targetDamage.test.ts` tests pass; the D262 and D263 exact diagnostics and fixtures match; TypeScript, focused ESLint, diff check, and the **999-module** production build pass. The existing Vite large-chunk warning remains.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/diagnoseD262ExactHeatTickHistories.ts
+npx tsx scripts/diagnoseD263HeatSeedCohorts.ts
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD263CrossClassExpectedTtkAfterHeatSeedCohorts20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b
+npm run build
+```
+
+Fixtures: `scripts/fixtures/tennohubD263HeatSeedCohorts20261214.json` and `scripts/fixtures/tennohubD263CrossClassExpectedTtkAfterHeatSeedCohorts20261214.json`. Regression: `keeps different Heat proc seeds attached to their capped histories` in `src/domain/logic/__tests__/targetDamage.test.ts`.

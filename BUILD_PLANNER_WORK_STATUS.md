@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D262 bounded Heat DoT histories)
+## CURRENT CHECKPOINT — 2026-12-14 (D263 Heat proc seed cohorts)
+
+- **Shared math correction:** D262 retained exact Heat proc counts but distributed the shared mean tick seed evenly over every active proc. When different attacks gave Heat procs different seeds, this preserved uncapped mean damage but changed expected damage after a Health cap. Bounded Heat branches now carry their accumulated per-proc tick seeds and active accumulator value; the exact branch path is used only when the weighted seed/count/presence histories reproduce the existing shared Heat stream.
+- **Exact oracle:** two independent 50% Heat rolls resolve before the first t=1 tick. A 50% first-shot bonus makes the first proc seed **1.5** and the next seed **1.0**. Four equally likely outcomes give **1.25** uncapped expected tick damage and **0.85** expected damage against 1.2 Health. Evenly distributing the mean seed returned **0.90** after the cap.
+- **Cross-class replay:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce the D262 candidate sets and captured-list scores at **1.346154s / 1.923077s**, **11.171772s / 43.000000s**, **27.000000s / 46.204201s**, and **3.473684s / 6.100000s**. All candidates remain legal within three Forma. The searches evaluated **2,926** candidates in **407.497s** of uncontrolled desktop Node time; this is not browser Worker latency.
+- **Validation:** all **297/297** `targetDamage.test.ts` tests pass; the D262 and D263 diagnostics/fixtures match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing Vite large-chunk warning remains.
+- **Limits / next work:** exact Heat seed cohorts are used only while their bounded branch means reproduce the shared seed and accumulator. Cases with unsupported histories, state-budget collapse, or per-proc modifiers not retained in the joint history continue through the bounded fallback. The four optimizer profiles are regression checks, not Underframe parity or superiority evidence.
+
+## Historical checkpoint — 2026-12-14 (D262 bounded Heat DoT histories)
 
 - **Shared math correction:** dynamic Heat ticks previously averaged active Heat damage and armor strip separately, then applied the minimum one-damage tick. This could combine armor from a no-Heat branch with damage from a Heat branch. Bounded encounter histories now retain active Heat proc counts beside their armor state. The exact tick path is used only when its active-count and presence marginals match the existing Heat queue; it applies each history's armor and target-pool cap before averaging.
 - **Exact oracle:** with a 50% chance of one Heat proc and 3,000 Armor, the previous result was **1.044643464776708** first-tick damage; exact absent/present outcomes and the corrected model give **1.718955055671857**. Proc probabilities **0.25 / 0.5 / 0.75 / 1.0** all match exact enumeration. A two-projectile, four-type Heat/Corrosive/Toxin/Viral oracle matches the exact **3.760882656253746** uncapped combined tick and **2.307581337923221** expected damage after a 3.1-Health cap.

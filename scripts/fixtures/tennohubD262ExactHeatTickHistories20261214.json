@@ -6,10 +6,30 @@
     "priorMeanFieldAtHalfProc": 1.0446434647767078
   },
   "singleHeatResults": [
-    { "procProbability": 0.25, "exactDamage": 0.8594775278359285, "modeledDamage": 0.8594775278359285 },
-    { "procProbability": 0.5, "exactDamage": 1.718955055671857, "modeledDamage": 1.718955055671857 },
-    { "procProbability": 0.75, "exactDamage": 2.5784325835077855, "modeledDamage": 2.5784325835077855 },
-    { "procProbability": 1, "exactDamage": 3.437910111343714, "modeledDamage": 3.437910111343714 }
+    {
+      "procProbability": 0.25,
+      "exactDamage": 0.8594775278359285,
+      "modeledDamage": 0.8594775278359285,
+      "statusApplications": 0.25
+    },
+    {
+      "procProbability": 0.5,
+      "exactDamage": 1.718955055671857,
+      "modeledDamage": 1.718955055671857,
+      "statusApplications": 0.5
+    },
+    {
+      "procProbability": 0.75,
+      "exactDamage": 2.5784325835077855,
+      "modeledDamage": 2.5784325835077855,
+      "statusApplications": 0.75
+    },
+    {
+      "procProbability": 1,
+      "exactDamage": 3.437910111343714,
+      "modeledDamage": 3.437910111343714,
+      "statusApplications": 1
+    }
   ],
   "exactMixedOutcomeCount": 16,
   "exactMixedTickDamage": 3.760882656253746,

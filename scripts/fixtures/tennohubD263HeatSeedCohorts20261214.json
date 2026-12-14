@@ -1,0 +1,48 @@
+{
+  "id": "D263-HEAT-SEED-COHORTS-20261214",
+  "method": {
+    "history": "Two independent 50% Heat rolls resolve before the first t=1 Heat tick. A 50% first-shot damage bonus makes the first proc seed 1.5; the second proc seed is 1.0.",
+    "target": "Health-only target with 1.2 Health, zero direct damage, and no Armor. Each proc's full-lifetime Heat damage is 6 across six ticks.",
+    "priorMeanSeedCappedDamage": 0.9
+  },
+  "exactOutcomes": [
+    {
+      "firstHeat": 0,
+      "secondHeat": 0,
+      "probability": 0.25,
+      "rawTickDamage": 0,
+      "tickDamage": 0,
+      "cappedDamage": 0
+    },
+    {
+      "firstHeat": 0,
+      "secondHeat": 1,
+      "probability": 0.25,
+      "rawTickDamage": 1,
+      "tickDamage": 1,
+      "cappedDamage": 1
+    },
+    {
+      "firstHeat": 1,
+      "secondHeat": 0,
+      "probability": 0.25,
+      "rawTickDamage": 1.5,
+      "tickDamage": 1.5,
+      "cappedDamage": 1.2
+    },
+    {
+      "firstHeat": 1,
+      "secondHeat": 1,
+      "probability": 0.25,
+      "rawTickDamage": 2.5,
+      "tickDamage": 2.5,
+      "cappedDamage": 1.2
+    }
+  ],
+  "exactUncappedDamage": 1.25,
+  "modeledUncappedDamage": 1.25,
+  "exactCappedDamage": 0.8500000000000001,
+  "modeledCappedDamage": 0.8500000000000001,
+  "statusApplications": 1,
+  "matchesExactOracle": true
+}

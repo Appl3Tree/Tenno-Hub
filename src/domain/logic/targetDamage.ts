@@ -1115,6 +1115,10 @@ interface HeatArmorStripState {
     activeWeight: number;
     /** Exact active Heat DoT proc count while a bounded encounter history is retained. */
     activeProcStacks?: number;
+    /** Exact sum of per-proc Heat tick seeds while the same history is retained. */
+    activeProcTickDamage?: number;
+    /** Exact shared Heat accumulator tick for the active history. */
+    activeAccumulatorDamage?: number;
 }
 
 interface HeatDotState {
@@ -1625,7 +1629,17 @@ export function simulateExpectedWeaponEncounter(
                     : `heat:${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.firstAppliedAt, 12)},` +
                         `${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.lastAppliedAt, 12)},` +
                         `${encounterStateNumberToPrecision(state.armorStatusHistory.heatArmorStripState.durationSeconds, 12)},` +
-                        `${state.armorStatusHistory.heatArmorStripState.activeProcStacks ?? "mean"}`,
+                        `${state.armorStatusHistory.heatArmorStripState.activeProcStacks ?? "mean"},` +
+                        `${optionalEncounterStateNumberToPrecision(
+                            state.armorStatusHistory.heatArmorStripState.activeProcTickDamage,
+                            12,
+                            "mean",
+                        )},` +
+                        `${optionalEncounterStateNumberToPrecision(
+                            state.armorStatusHistory.heatArmorStripState.activeAccumulatorDamage,
+                            12,
+                            "mean",
+                        )}`,
             ].join("|"),
         state.criticalStatusHistory === undefined
             ? "critical-status-untracked"
@@ -1822,6 +1836,8 @@ export function simulateExpectedWeaponEncounter(
         armorStatusTypesToTrack: readonly StatusDamageType[] = [],
         criticalStatusTypesToTrack: readonly StatusDamageType[] = [],
         statusCountTypesToTrack: readonly StatusDamageType[] = [],
+        heatTickDamagePerProc?: number,
+        heatAccumulatorDamagePerTick?: number,
     ): Partial<Record<StatusDamageType, StatusProcCountSlot>> | undefined => {
         const uniqueTypes = [...new Set(types)];
         const trackedDotTypes = [...new Set(dotTypesToTrack)];
@@ -2149,6 +2165,14 @@ export function simulateExpectedWeaponEncounter(
                                         activeHeatState.durationSeconds >= statusTime - 1e-9
                                         ? activeHeatState.activeProcStacks ?? 0
                                         : 0,
+                                    activeProcTickDamage: activeHeatState.lastAppliedAt +
+                                        activeHeatState.durationSeconds >= statusTime - 1e-9
+                                        ? activeHeatState.activeProcTickDamage ?? 0
+                                        : 0,
+                                    activeAccumulatorDamage: activeHeatState.lastAppliedAt +
+                                        activeHeatState.durationSeconds >= statusTime - 1e-9
+                                        ? activeHeatState.activeAccumulatorDamage ?? 0
+                                        : 0,
                                 }
                             : null,
                     };
@@ -2277,7 +2301,8 @@ export function simulateExpectedWeaponEncounter(
                             };
                         } else if (type === "heat") {
                             const previousHeatState = armorStatusHistory.heatArmorStripState;
-                            if ((outcome.counts.heat ?? 0) > 0) {
+                            const addedStacks = Math.max(0, Math.floor(outcome.counts.heat ?? 0));
+                            if (addedStacks > 0) {
                                 const canRefresh = previousHeatState !== null &&
                                     attackTime! < previousHeatState.lastAppliedAt +
                                         previousHeatState.durationSeconds - 1e-9;
@@ -2293,7 +2318,11 @@ export function simulateExpectedWeaponEncounter(
                                         activeWeight: 1,
                                         activeProcStacks: (canRefresh
                                             ? previousHeatState?.activeProcStacks ?? 0
-                                            : 0) + Math.max(0, Math.floor(outcome.counts.heat ?? 0)),
+                                            : 0) + addedStacks,
+                                        activeProcTickDamage: (canRefresh
+                                            ? previousHeatState?.activeProcTickDamage ?? 0
+                                            : 0) + addedStacks * finiteNonNegative(heatTickDamagePerProc ?? 0),
+                                        activeAccumulatorDamage: finiteNonNegative(heatAccumulatorDamagePerTick ?? 0),
                                     },
                                 };
                             }
@@ -4234,7 +4263,11 @@ export function simulateExpectedWeaponEncounter(
         magneticBreakProcActive = false,
         magneticBreakEventId = nextMagneticBreakEventId++,
         statusDamageContributions?: readonly ScheduledStatusDamageContribution[],
-        heatDotTickHistory?: { damagePerProc: number; accumulatorDamage: number },
+        heatDotTickHistory?: {
+            damagePerProc: number;
+            accumulatorDamage: number;
+            exactBranchDamage: boolean;
+        },
     ) => {
         const dealt = zeroPools();
         const poolBreakProbability = zeroPools();
@@ -4334,8 +4367,11 @@ export function simulateExpectedWeaponEncounter(
                 ? Math.max(0, Math.floor(heatState.activeProcStacks ?? 0))
                 : 0;
             const exactHeatTickDamage = heatDotTickHistory !== undefined
-                ? activeHeatProcStacks * heatDotTickHistory.damagePerProc +
-                    (activeHeatProcStacks > 0 ? heatDotTickHistory.accumulatorDamage : 0)
+                ? heatDotTickHistory.exactBranchDamage
+                    ? (activeHeatProcStacks > 0 ? heatState?.activeProcTickDamage ?? 0 : 0) +
+                        (activeHeatProcStacks > 0 ? heatState?.activeAccumulatorDamage ?? 0 : 0)
+                    : activeHeatProcStacks * heatDotTickHistory.damagePerProc +
+                        (activeHeatProcStacks > 0 ? heatDotTickHistory.accumulatorDamage : 0)
                 : tickDamage;
             const eventDamage = calculateStatusTickToTargetPools(
                 { ...input, ...stateStatusModifiers },
@@ -4493,6 +4529,47 @@ export function simulateExpectedWeaponEncounter(
         targetStatusDamageVulnerabilityActiveProbability = clampProbability(
             targetStatusDamageVulnerabilityActiveProbability,
         );
+    };
+
+    const getHeatApplicationTickDamage = (
+        applicationDuration: number,
+        externalHeatInheritanceProbability: number,
+        attackDamageRampMultiplier: number,
+        conditionOverloadDamageMultiplier: number,
+        statusDamageMultiplier: number,
+        directDamagePerStatusMultiplierAtApplication: number,
+        heatStatusOverride?: HeatStatusApplicationOverride,
+        statusInput: ExpectedWeaponEncounterInput = input,
+    ) => {
+        const perApplicationDamage = finiteNonNegative(statusInput.dotDamagePerApplicationByType?.heat ?? 0);
+        const tickCount = countStatusDamageTicks("heat", applicationDuration);
+        const ordinarySeedTickDamage = finiteNonNegative(heatStatusOverride?.tickDamagePerProc ??
+            statusInput.heatDotTickDamagePerProc ?? (tickCount > 0 ? perApplicationDamage / tickCount : 0));
+        const inheritedSeedTickDamage = finiteNonNegative(
+            heatStatusOverride?.tickDamagePerProcWhenExternallyInherited ??
+            statusInput.heatDotTickDamagePerProcWhenExternallyInherited ?? ordinarySeedTickDamage,
+        );
+        const seedTickDamage = ordinarySeedTickDamage * (1 - externalHeatInheritanceProbability) +
+            inheritedSeedTickDamage * externalHeatInheritanceProbability;
+        const ordinaryAccumulatorTickDamage = finiteNonNegative(
+            heatStatusOverride?.accumulatorDamagePerTick ?? statusInput.heatDotAccumulatorDamagePerTick ?? 0,
+        );
+        const inheritedAccumulatorTickDamage = finiteNonNegative(
+            heatStatusOverride?.accumulatorDamagePerTickWhenExternallyInherited ??
+            statusInput.heatDotAccumulatorDamagePerTickWhenExternallyInherited ?? ordinaryAccumulatorTickDamage,
+        );
+        const accumulatorTickDamage = ordinaryAccumulatorTickDamage *
+            (1 - externalHeatInheritanceProbability) +
+            inheritedAccumulatorTickDamage * externalHeatInheritanceProbability;
+        const inheritedDirectDamageMultiplier =
+            statusInput.diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication
+                ? finiteNonNegative(directDamagePerStatusMultiplierAtApplication)
+                : 1;
+        return {
+            tickDamagePerProc: seedTickDamage * conditionOverloadDamageMultiplier *
+                attackDamageRampMultiplier * statusDamageMultiplier * inheritedDirectDamageMultiplier,
+            accumulatorDamagePerTick: accumulatorTickDamage * statusDamageMultiplier,
+        };
     };
 
     const scheduleStatusTick = (
@@ -5812,32 +5889,19 @@ export function simulateExpectedWeaponEncounter(
             // shared damage stream and refreshes every active stack's timer.
             // Other DoTs keep their independent scheduled instances below.
             if (type === "heat") {
-                const perApplicationDamage = finiteNonNegative(statusInput.dotDamagePerApplicationByType?.heat ?? 0);
                 const tickCount = countStatusDamageTicks("heat", applicationDuration);
-                const ordinarySeedTickDamage = finiteNonNegative(heatStatusOverride?.tickDamagePerProc ??
-                    statusInput.heatDotTickDamagePerProc ?? (tickCount > 0 ? perApplicationDamage / tickCount : 0));
-                const inheritedSeedTickDamage = finiteNonNegative(
-                    heatStatusOverride?.tickDamagePerProcWhenExternallyInherited ??
-                    statusInput.heatDotTickDamagePerProcWhenExternallyInherited ?? ordinarySeedTickDamage,
+                const heatApplicationTickDamage = getHeatApplicationTickDamage(
+                    applicationDuration,
+                    externalHeatInheritanceProbability,
+                    attackDamageRampMultiplier,
+                    conditionOverloadDamageMultiplier,
+                    statusDamageMultiplier,
+                    directDamagePerStatusMultiplierAtApplication,
+                    heatStatusOverride,
+                    statusInput,
                 );
-                const seedTickDamage = ordinarySeedTickDamage * (1 - externalHeatInheritanceProbability) +
-                    inheritedSeedTickDamage * externalHeatInheritanceProbability;
-                const ordinaryAccumulatorTickDamage = finiteNonNegative(
-                    heatStatusOverride?.accumulatorDamagePerTick ?? statusInput.heatDotAccumulatorDamagePerTick ?? 0,
-                );
-                const inheritedAccumulatorTickDamage = finiteNonNegative(
-                    heatStatusOverride?.accumulatorDamagePerTickWhenExternallyInherited ??
-                    statusInput.heatDotAccumulatorDamagePerTickWhenExternallyInherited ?? ordinaryAccumulatorTickDamage,
-                );
-                const accumulatorTickDamage = ordinaryAccumulatorTickDamage * (1 - externalHeatInheritanceProbability) +
-                    inheritedAccumulatorTickDamage * externalHeatInheritanceProbability;
-                const inheritedDirectDamageMultiplier = statusInput.diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication
-                    ? finiteNonNegative(directDamagePerStatusMultiplierAtApplication)
-                    : 1;
-                const adjustedSeedTickDamage = seedTickDamage *
-                    conditionOverloadDamageMultiplier * attackDamageRampMultiplier * statusDamageMultiplier *
-                    inheritedDirectDamageMultiplier;
-                const adjustedAccumulatorTickDamage = accumulatorTickDamage * statusDamageMultiplier;
+                const adjustedSeedTickDamage = heatApplicationTickDamage.tickDamagePerProc;
+                const adjustedAccumulatorTickDamage = heatApplicationTickDamage.accumulatorDamagePerTick;
                 if ((adjustedSeedTickDamage > 0 || adjustedAccumulatorTickDamage > 0) && tickCount > 0) {
                     const previousHeatDot = heatDotState.current;
                     const remainsActive = previousHeatDot !== null && attackTime <= previousHeatDot.expiresAt + 1e-9;
@@ -6153,6 +6217,26 @@ export function simulateExpectedWeaponEncounter(
                 jointDistributionForBranching.types.includes(type),
             ) &&
             [...expectedJointStatusTypes].every((type) => jointDistributionForBranching.types.includes(type));
+        const previousHeatInheritanceState = heatInheritanceState.current;
+        const heatInheritanceIsActive = previousHeatInheritanceState !== null &&
+            attackTime <= previousHeatInheritanceState.expiresAt + 1e-9;
+        const externalHeatInheritanceProbability = heatInheritanceIsActive
+            ? previousHeatInheritanceState?.externalSourceProbability ?? 0
+            : 0;
+        const heatApplicationDuration = Math.max(
+            STATUS_EFFECT_RULES.heat.durationSeconds * durationMultiplier,
+            heatInheritanceIsActive ? previousHeatInheritanceState?.durationSeconds ?? 0 : 0,
+        );
+        const heatApplicationTickDamage = applicationsByType.heat !== undefined
+            ? getHeatApplicationTickDamage(
+                heatApplicationDuration,
+                externalHeatInheritanceProbability,
+                attackDamageRampMultiplier,
+                conditionOverloadDamageMultiplier,
+                statusDamageMultiplier,
+                directDamagePerStatusMultiplierAtApplication,
+            )
+            : undefined;
         const jointStatusCountSlots = jointTypesMatchTrackableDots
             ? branchDotStatusCountVector(
                 jointDistributionForBranching!.outcomes,
@@ -6170,6 +6254,8 @@ export function simulateExpectedWeaponEncounter(
                 armorStatusTypesForBranching,
                 criticalStatusTypesForBranching,
                 statusCountTypesForBranching,
+                heatApplicationTickDamage?.tickDamagePerProc,
+                heatApplicationTickDamage?.accumulatorDamagePerTick,
             )
             : undefined;
         if (exactTauStackHistoryEnabled && (!jointHasTauHistory || jointStatusCountSlots === undefined)) {
@@ -7054,7 +7140,11 @@ export function simulateExpectedWeaponEncounter(
             }
             let tickDamage = tick.damage;
             let statusDamageContributions = tick.statusDamageContributions;
-            let heatDotTickHistory: { damagePerProc: number; accumulatorDamage: number } | undefined;
+            let heatDotTickHistory: {
+                damagePerProc: number;
+                accumulatorDamage: number;
+                exactBranchDamage: boolean;
+            } | undefined;
             if (tick.dynamicHeat) {
                 const activeHeatDot = heatDotState.current;
                 if (!activeHeatDot || now > activeHeatDot.expiresAt + 1e-9) {
@@ -7088,17 +7178,43 @@ export function simulateExpectedWeaponEncounter(
                             (heatState.activeProcStacks ?? 0) > 0,
                         );
                     }, 0);
+                    const exactHeatSeedDamage = encounterPoolStates.reduce((sum, state) => {
+                        const heatState = state.armorStatusHistory?.heatArmorStripState;
+                        const isActive = heatState !== null && heatState !== undefined &&
+                            now <= heatState.lastAppliedAt + heatState.durationSeconds + 1e-9;
+                        return sum + state.probability * (isActive ? heatState.activeProcTickDamage ?? 0 : 0);
+                    }, 0);
+                    const exactHeatAccumulatorDamage = encounterPoolStates.reduce((sum, state) => {
+                        const heatState = state.armorStatusHistory?.heatArmorStripState;
+                        const isActive = heatState !== null && heatState !== undefined &&
+                            now <= heatState.lastAppliedAt + heatState.durationSeconds + 1e-9 &&
+                            (heatState.activeProcStacks ?? 0) > 0;
+                        return sum + state.probability * (
+                            isActive ? heatState.activeAccumulatorDamage ?? 0 : 0
+                        );
+                    }, 0);
+                    const hasExactHeatSeedHistory = encounterPoolStates.every((state) => {
+                        const heatState = state.armorStatusHistory?.heatArmorStripState;
+                        return heatState === null || heatState === undefined ||
+                            (heatState.activeProcTickDamage !== undefined &&
+                                heatState.activeAccumulatorDamage !== undefined);
+                    });
+                    const expectedHeatAccumulatorDamage =
+                        (heatArmorStripState.current?.activeWeight ?? 0) * activeHeatDot.accumulatorDamage;
                     if (
                         Math.abs(exactHeatStacks - expectedHeatStacks) <= 1e-9 &&
                         Math.abs(exactHeatPresence - expectedStatusPresence(heatQueue)) <= 1e-9
                     ) {
-                        // Heat's shared stream stores its marginal per-tick
-                        // seed. Spread that mean over the retained exact stack
-                        // counts only when both count and presence marginals
-                        // agree, so armor and pool caps see the same proc history.
+                        // Heat's shared stream is still the mean-field source
+                        // of truth. Use branch seed cohorts only when their
+                        // weighted damage and accumulator reproduce that same
+                        // stream; otherwise retain the bounded per-proc mean.
                         heatDotTickHistory = {
                             damagePerProc: activeHeatDot.tickDamage / expectedHeatStacks,
                             accumulatorDamage: activeHeatDot.accumulatorDamage,
+                            exactBranchDamage: hasExactHeatSeedHistory &&
+                                Math.abs(exactHeatSeedDamage - activeHeatDot.tickDamage) <= 1e-9 &&
+                                Math.abs(exactHeatAccumulatorDamage - expectedHeatAccumulatorDamage) <= 1e-9,
                         };
                     }
                 }

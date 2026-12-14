@@ -4974,6 +4974,37 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.heat).toBeCloseTo(0.5, 12);
     });
 
+    it("keeps different Heat proc seeds attached to their capped histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 },
+            health: 1.2,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { heat: 1 },
+            statusRollsPerAttack: 0.5,
+            dotDamagePerAttackByType: { heat: 6 },
+            dotDamagePerApplicationByType: { heat: 6 },
+            attackIntervalSeconds: 1,
+            shotsPerMagazine: 2,
+            firstShotMagazineDamageBonus: 0.5,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.1,
+        });
+
+        // Independent attack rolls yield four equally likely Heat histories.
+        // The first and second seeds are 1.5 and 1.0, so capped expected damage
+        // is (1.2 + 1.0 + 1.2) / 4 = 0.85. Replacing both seeds by their 1.25
+        // average before the Health cap returned 0.90.
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.85, 12);
+        expect(result.remainingPools.health).toBeCloseTo(0.35, 12);
+        expect(result.statusApplicationsByType.heat).toBeCloseTo(1, 12);
+    });
+
     it("keeps mutually exclusive Heat and Corrosive histories separate for armor mitigation", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },
