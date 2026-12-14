@@ -401,6 +401,15 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         chapterIndex: 3,
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Eris_Mortem", verifiedOn: "2026-11-17", classification: "required", note: "The current quest page identifies Eris Mortem as a replayable Main Quest and the final Prologue to Tau act, introduced October 28, 2026; completed Vessel is its direct requirement." }]
     },
+    {
+        id: PR.TAU_QUEST,
+        label: "Tau",
+        category: "Quests",
+        description: "Main quest that opens the Tau System. Requires completing the three Prologue to Tau chapters.",
+        prerequisites: [PR.TAU_PROLOGUE_ERIS_MORTEM],
+        introducedIn: "Update 45 (December 9, 2026)",
+        evidence: [{ kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/45-0-0", verifiedOn: "2026-12-13", classification: "required", note: "Update 45 requires Lua, Vessel, and Eris Mortem before starting the Tau quest, and says completing the quest unlocks access to the Tau System." }]
+    },
 
     // =========================================================================
     // SIDE QUESTS — Feature Gates
@@ -1744,6 +1753,7 @@ const ENTRY_EVIDENCE_PAGES = new Map<PrereqId, string>([
     [PR.TAU_PROLOGUE_LUA, "https://wiki.warframe.com/w/Lua_(Quest)"],
     [PR.TAU_PROLOGUE_VESSEL, "https://wiki.warframe.com/w/Vessel_(Quest)"],
     [PR.TAU_PROLOGUE_ERIS_MORTEM, "https://wiki.warframe.com/w/Eris_Mortem"],
+    [PR.TAU_QUEST, "https://www.warframe.com/en/patch-notes/pc/45-0-0"],
     [PR.A_MAN_FEW_WORDS, "https://wiki.warframe.com/w/A_Man_of_Few_Words"],
     [PR.HOWL_KUBROW, "https://wiki.warframe.com/w/Howl_of_the_Kubrow"],
     [PR.STOLEN_DREAMS, "https://wiki.warframe.com/w/Stolen_Dreams"],

@@ -275,7 +275,7 @@ function DuviriArchway({
   );
 }
 
-function StarChartDuviriView({ onBack }: { onBack: () => void }) {
+function StarChartDuviriView({ onBack, isUnlocked }: { onBack: () => void; isUnlocked: boolean }) {
   const setNodeCompleted = useTrackerStore((s) => s.setNodeCompleted);
   const nodeCompletedMap = useTrackerStore(
     (s) => s.state.missions?.nodeCompleted ?? EMPTY_NODE_COMPLETED,
@@ -285,6 +285,8 @@ function StarChartDuviriView({ onBack }: { onBack: () => void }) {
   const completedCount = DUVIRI_EXPERIENCES.filter(
     (e) => nodeCompletedMap[e.nodeId],
   ).length;
+
+  if (!isUnlocked) return null;
 
   return (
     <div className="flex h-[72vh] min-h-[560px] flex-col">

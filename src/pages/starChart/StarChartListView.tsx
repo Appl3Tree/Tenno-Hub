@@ -3,12 +3,13 @@
 
 import { useMemo, useState } from "react";
 import { STAR_CHART_DATA } from "../../domain/catalog/starChart";
-import type { StarChartNode } from "../../domain/models/starChart";
 import { PR } from "../../domain/ids/prereqIds";
+import type { StarChartNode } from "../../domain/models/starChart";
 import { getUnlockedStarChartDestinationIds } from "../../domain/logic/starChartUnlocks";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import { useTrackerStore } from "../../store/store";
-import { EMPTY_NODE_COMPLETED, VORS_PRIZE_IMPLIES_COMPLETED, isInMainMap, displayNameFromBase } from "./starChartMapData";
+import { EMPTY_NODE_COMPLETED, VORS_PRIZE_IMPLIES_COMPLETED, isInMainMap, isInTauMap, displayNameFromBase } from "./starChartMapData";
+import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChartAccess";
 
 const EMPTY_INTRINSICS: Record<string, number> = {};
 
@@ -17,7 +18,7 @@ const EMPTY_INTRINSICS: Record<string, number> = {};
 // ─────────────────────────────────────────────────────────────────────────────
 type SCListProps = {
     steelPathMode: boolean;
-    mapMode?: "normal" | "proxima" | "duviri";
+    mapMode?: "normal" | "proxima" | "duviri" | "tau";
 };
 
 function isProximaRegion(planetId: string): boolean {
@@ -43,6 +44,10 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
         () => deriveCompletedMap(baseCompletedPrereqs, [], masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts),
         [baseCompletedPrereqs, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts],
     );
+    // Keep the spoiler gate tied to the manually marked quest itself rather
+    // than any completion that may be inferred from other profile data.
+    const canViewDuviri = canAccessDuviriStarChart(completedPrereqs);
+    const canViewTau = canAccessTauStarChart(completedPrereqs);
 
     const activeMap        = steelPathMode ? spNodeCompletedMap   : nodeCompletedMap;
     const activeSetOne     = steelPathMode ? setSteelPathNodeCompleted : setNodeCompleted;
@@ -75,10 +80,17 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
             return all.filter(p => isProximaRegion(p.id)).sort((a, b) => a.name.localeCompare(b.name));
         }
         if (mapMode === "duviri") {
-            return all.filter(p => isDuviriRegion(p.id)).sort((a, b) => a.name.localeCompare(b.name));
+            return canViewDuviri
+                ? all.filter(p => isDuviriRegion(p.id)).sort((a, b) => a.name.localeCompare(b.name))
+                : [];
+        }
+        if (mapMode === "tau") {
+            return canViewTau
+                ? all.filter((planet) => isInTauMap(planet) && planet.selectable !== false).sort((a, b) => a.name.localeCompare(b.name))
+                : [];
         }
         return all.filter(isInMainMap).sort((a, b) => a.name.localeCompare(b.name));
-    }, [mapMode]);
+    }, [mapMode, canViewDuviri, canViewTau]);
 
     // Nodes grouped by planet — deduplicate variant nodes (Caches/Extra suffixes)
     const groupedByPlanet = useMemo(() => {
