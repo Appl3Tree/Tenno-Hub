@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D260 status tick expiry ordering)
+## CURRENT CHECKPOINT — 2026-12-14 (D261 joint armor and DoT histories)
+
+- **Shared math correction:** when an already branch-tracked status tick resolves, its armor mitigation now uses the same retained Heat and Corrosive history as that tick before applying the target Health cap. This avoids combining a Toxin proc branch with a marginal mean armor value. The exact override is limited to ticks whose status damage contributions are all branch-tracked; other supported fallbacks remain unchanged.
+- **Exact oracle:** exhaustive enumeration of **9** two-projectile histories, each choosing Heat, Corrosive, or Toxin, gives **1.781835063205878** first-tick Toxin damage; the previous mean-armor path gave **2.245400589936425**. With a 3.1-Health cap, exact per-history expected damage is **1.706743927351720**, which the simulator matches.
+- **Cross-class replay:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce the D255/D260 candidates and captured-list scores at **1.346154s / 1.923077s**, **11.171772s / 43.000000s**, **27.000000s / 46.204201s**, and **3.473684s / 6.100000s**. Candidates remain legal within three Forma. The four searches evaluated **2,926** candidates in **443.162s** of uncontrolled desktop Node time; this is not browser Worker latency.
+- **Validation:** all **295/295** `targetDamage.test.ts` tests pass; the exact diagnostic and fixture match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing large-chunk warning remains.
+- **Limits / next work:** the correction uses retained exact armor states only for fully branch-tracked status ticks. Heat/Gas and other averaged or unsupported tick streams still use their current bounded fallback. The optimizer replay is a regression guard, not native Underframe parity or superiority evidence.
+
+## Historical checkpoint — 2026-12-14 (D260 status tick expiry ordering)
 
 - **Shared math correction:** exact per-history Viral and Magnetic multipliers now remain active for a scheduled DoT tick at the same timestamp as their expiry. The encounter processes those ticks before expiring the status queues; the exact stack-history multiplier now follows that order.
 - **Exact oracle:** exhaustive enumeration of **1,200** Tau/Toxin/Viral outcomes gives **0.478129984181154** damage per Toxin tick and **2.868779905086925** over six ticks. The old tick-time check returned **2.751619308660871** because it removed Viral before the final tick. On a 10-Health target, the exact per-history capped result is **2.628006303632601** damage with a **16.3481%** kill probability; the old result was **2.558173884438943**.

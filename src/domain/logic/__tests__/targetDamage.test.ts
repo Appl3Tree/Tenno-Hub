@@ -4964,6 +4964,72 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(expectedFirstHit + expectedSecondHit, 10);
     });
 
+    it("uses each retained Heat and Corrosive armor history for a correlated Toxin tick", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 },
+            health: 1_000_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { heat: 1, corrosive: 1, toxin: 1 },
+            statusRollsPerAttack: 2,
+            dotDamagePerAttackByType: { toxin: 100 },
+            dotDamagePerApplicationByType: { toxin: 100 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+        const damagePerToxinProcAtFirstTick = 100 / 6;
+        const exactDamage = damagePerToxinProcAtFirstTick * (
+            (2 / 9) * enemyArmorDamageMultiplier(2_100) +
+            (2 / 9) * enemyArmorDamageMultiplier(2_220) +
+            (2 / 9) * enemyArmorDamageMultiplier(3_000)
+        );
+
+        // Each of two projectiles independently selects Heat, Corrosive, or
+        // Toxin. Among the nine histories, one Heat+Toxin ordering pair has
+        // 30% Heat strip, one Corrosive+Toxin pair has 26% Corrosive strip,
+        // and the double-Toxin history contributes two procs at full armor.
+        // The prior mean-armor path returned 2.245400589936425 damage here.
+        expect(result.statusDamageByPool.health).toBeCloseTo(exactDamage, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(1.781835063205878, 12);
+        expect(result.statusApplicationsByType.heat).toBeCloseTo(2 / 3, 12);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(2 / 3, 12);
+        expect(result.statusApplicationsByType.toxin).toBeCloseTo(2 / 3, 12);
+
+        const healthCap = 3.1;
+        const cappedResult = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 },
+            health: healthCap,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { heat: 1, corrosive: 1, toxin: 1 },
+            statusRollsPerAttack: 2,
+            dotDamagePerAttackByType: { toxin: 100 },
+            dotDamagePerApplicationByType: { toxin: 100 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+        const exactCappedDamage = (
+            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(2_100)) +
+            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(2_220)) +
+            Math.min(healthCap, 2 * damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(3_000))
+        ) / 9;
+
+        expect(cappedResult.statusDamageByPool.health).toBeCloseTo(exactCappedDamage, 12);
+        expect(cappedResult.remainingPools.health).toBeCloseTo(healthCap - exactCappedDamage, 12);
+    });
+
     it("keeps Viral, Heat, and Corrosive histories joint when scoring later armored hits", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },

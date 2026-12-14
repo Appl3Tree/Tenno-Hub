@@ -1,0 +1,22 @@
+{
+  "id": "D261-CORRELATED-ARMOR-STATUS-DOT-20261214",
+  "method": {
+    "outcomes": "Enumerate two independent projectile status rolls, each selecting Heat, Corrosive, or Toxin with probability 1/3.",
+    "timing": "One Toxin proc schedules a 100-damage six-tick stream; score its first tick at t=1, when Heat has ramped to 30% armor strip.",
+    "armor": "Each outcome applies its own Corrosive stack count and Heat presence before the Toxin tick's armor multiplier and Health cap.",
+    "healthCap": 3.1,
+    "priorMeanFieldDamage": 2.245400589936425
+  },
+  "exactOutcomeCount": 9,
+  "exactFirstTickDamage": 1.7818350632058784,
+  "modeledFirstTickDamage": 1.781835063205878,
+  "exactCappedFirstTickDamage": 1.7067439273517198,
+  "modeledCappedFirstTickDamage": 1.7067439273517193,
+  "cappedRemainingHealth": 1.3932560726482806,
+  "statusApplications": {
+    "heat": 0.6666666666666666,
+    "corrosive": 0.6666666666666666,
+    "toxin": 0.6666666666666666
+  },
+  "matchesExactOracle": true
+}

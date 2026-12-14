@@ -11524,3 +11524,26 @@ npm run build
 ```
 
 Fixtures: `scripts/fixtures/tennohubD260ViralExpiryTick20261214.json` and `scripts/fixtures/tennohubD260CrossClassExpectedTtkAfterViralExpiry20261214.json`. Regression: `applies Viral to Toxin's final tick at their shared expiry time` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+# D261-CORRELATED-ARMOR-STATUS-DOT-20261214
+
+The bounded joint status path retained exact Heat/Corrosive armor histories alongside Toxin proc histories, but status ticks still used armor from the marginal expected status queue. That paired Toxin damage with an averaged armor value instead of the armor state from the same proc outcome.
+
+The independent oracle enumerates **9** equally likely outcomes from two projectile rolls, each selecting Heat, Corrosive, or Toxin. A single Toxin proc contributes `100 / 6` damage on its first tick at t=1. Heat has reached 30% armor strip; one Corrosive stack strips 26%. Applying each outcome's armor before the target Health cap gives **1.781835063205878** expected first-tick damage. The previous mean-armor path returned **2.245400589936425**. On a 3.1-Health target, the exact expected capped damage is **1.706743927351720**; the simulator matches both values.
+
+Status ticks now substitute exact Heat/Corrosive armor only when every damage contribution on that tick is already branch-tracked in the retained joint history. This avoids applying exact armor history to unrelated mean-field damage contributions. The correction does not expand the supported history limits.
+
+The post-fix four-class Realistic finite Expected TTK replay reproduces the D255/D260 candidates and captured-list scores: Lex Prime **1.346154s / 1.923077s**, Braton Prime **11.171772s / 43.000000s**, Gram Prime **27.000000s / 46.204201s**, and Acceltra Prime **3.473684s / 6.100000s**. All candidates remain legal within three Forma. The optimizer evaluated **2,926** candidates in **443.162s** of uncontrolled local Node time. This is shared-model regression evidence, not native Underframe parity or superiority evidence.
+
+Validation: all **295/295** `targetDamage.test.ts` tests pass; the D261 exact diagnostic and fixture match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing Vite large-chunk warning remains.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/diagnoseD261CorrelatedArmorStatusDot.ts
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD261CrossClassExpectedTtkAfterCorrelatedArmor20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npm run build
+```
+
+Fixtures: `scripts/fixtures/tennohubD261CorrelatedArmorStatusDot20261214.json` and `scripts/fixtures/tennohubD261CrossClassExpectedTtkAfterCorrelatedArmor20261214.json`. Regression: `uses each retained Heat and Corrosive armor history for a correlated Toxin tick` in `src/domain/logic/__tests__/targetDamage.test.ts`.

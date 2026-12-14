@@ -4282,6 +4282,32 @@ export function simulateExpectedWeaponEncounter(
                         expectedQueueMagneticBonus + exactMagneticBonus,
                 };
             }
+            if (
+                exactJointStatusHistoryEnabled &&
+                state.armorStatusHistory !== undefined &&
+                statusDamageContributions !== undefined &&
+                statusDamageContributions.length > 0 &&
+                statusDamageContributions.every((contribution) => contribution.branchTracked)
+            ) {
+                // Bounded DoT proc histories already share these exact Heat /
+                // Corrosive states. Apply their armor strip on each same history
+                // before the Health cap instead of reusing the marginal mean
+                // armor value from currentStatusModifiers(). A tick at an exact
+                // stack-expiry timestamp still uses the status snapshot retained
+                // by the event loop until that scheduled tick finishes.
+                const activeCorrosiveStacks = state.armorStatusHistory.corrosiveStackExpiries
+                    .filter((expiresAt) => expiresAt > eventTime - 1e-9).length;
+                const corrosiveStrip = scaleStatusStacks(activeCorrosiveStacks, 0.26, 0.06, 0.8);
+                const heatArmorStrip = getHeatArmorStripAtTime(
+                    eventTime,
+                    state.armorStatusHistory.heatArmorStripState,
+                    durationMultiplier,
+                );
+                stateStatusModifiers = {
+                    ...stateStatusModifiers,
+                    armor: armorAfterBaseStrip * (1 - corrosiveStrip) * (1 - heatArmorStrip),
+                };
+            }
             const eventDamage = calculateStatusTickToTargetPools(
                 { ...input, ...stateStatusModifiers },
                 targetPools,
