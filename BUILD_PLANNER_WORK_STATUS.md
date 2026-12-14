@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D278 Braton optimizer profile and cache-cap trial)
+## CURRENT CHECKPOINT — 2026-12-14 (D279 post-D276 cross-class exact neighborhoods)
+
+- **Candidate stability:** regenerated the Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK builds. All four match D277 exactly in candidate mod list, TTK/DPS, and Forma count. Exact legal one-mod add/remove/replacement audits found no improvement across **420 / 308 / 363 / 404** neighbors (**1,495 total**).
+- **Scores:** candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; each best one-mod neighbor ties its baseline. Builds fit the same eight-slot, Catalyst, up-to-three-Forma search constraints.
+- **Runtime / limits:** optimizer calls took **44.892s / 423.001s / 49.797s / 56.614s** (**574.304s total**) in uncontrolled desktop Node runs; exact neighbor rescoring time is additional. The Braton run varied substantially from D277, so these are not controlled performance results or browser Worker timings. One-mod stability does not establish coordinated/global optimality or native Underframe superiority.
+- **Fixtures / reproduction:** four full audit outputs are `scripts/fixtures/tennohubD279{LexPrime,BratonPrime,GramPrime,AcceltraPrime}ExpectedTtkExactOneModNeighborhood20261214.json`; commands and details are in `BUILD_PLANNER_BENCHMARK.md`. No production code changed.
+
+## Historical checkpoint — 2026-12-14 (D278 Braton optimizer profile and cache-cap trial)
 
 - **Profile:** a V8 CPU-profiled Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic / eight-slot, three-Forma finite Expected TTK search took **284.296s** in desktop Node. The largest sampled self-cost was the encounter-state number formatter (**64.389s**); garbage collection sampled **30.160s**, and `simulateExpectedWeaponEncounter` sampled **25.476s**. This is one instrumented run, not browser Worker latency.
 - **Cache-cap trial:** temporarily raising the per-precision number-format cache from **4,096 to 16,384** retained the exact D277 candidate, capacity, captured-list score, and TTK, but took **273.915s** versus D277's **268.443s** in single uncontrolled runs (**2.04% higher**). The trial was reverted; it did not demonstrate a speedup, and no production code changed.

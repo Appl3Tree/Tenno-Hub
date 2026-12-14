@@ -1,3 +1,27 @@
+# D279-POST-D276-CROSS-CLASS-EXACT-ONE-MOD-NEIGHBORHOODS-20261214
+
+Regenerated the four D277 Realistic finite Expected TTK optimizer candidates after D276 widened exact per-event DoT count histories through 255. The optimizer reproduced each D277 candidate mod list, TTK/DPS, and Forma count exactly. All builds are capacity-valid within eight slots, a Catalyst, and up to three Forma.
+
+| Weapon / attack | Candidate TTK | Best one-mod TTK | Exact legal neighbors | Forma | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.346154s | 1.346154s | 420 | 2 | 44.892s |
+| Braton Prime / Normal Attack | 11.171772s | 11.171772s | 308 | 3 | 423.001s |
+| Gram Prime / Normal Attack | 27.000000s | 27.000000s | 363 | 3 | 49.797s |
+| Acceltra Prime / Rocket Explosion | 3.473684s | 3.473684s | 404 | 2 | 56.614s |
+
+No improving exact legal one-mod add/remove/replacement was found across **1,495 neighbors**. Candidate builds, TTK, DPS, and Forma counts exactly match D277. Optimizer calls totaled **574.304s** in this uncontrolled desktop Node run; the Braton runtime varied substantially from D277, and these are not browser Worker measurements. Exact neighbor rescoring is additional and is not included in the table.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Braton Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3
+```
+
+Fixtures: `scripts/fixtures/tennohubD279LexPrimeExpectedTtkExactOneModNeighborhood20261214.json`, `scripts/fixtures/tennohubD279BratonPrimeExpectedTtkExactOneModNeighborhood20261214.json`, `scripts/fixtures/tennohubD279GramPrimeExpectedTtkExactOneModNeighborhood20261214.json`, and `scripts/fixtures/tennohubD279AcceltraPrimeExpectedTtkExactOneModNeighborhood20261214.json`. This is bounded one-mod evidence only; it does not establish coordinated/global optimality, native Underframe parity/superiority, or live-game accuracy. No production code changed.
+
 # D278-BRATON-EXPECTED-TTK-OPTIMIZER-PROFILE-AND-CACHE-CAP-TRIAL-20261214
 
 Profiled the D277 Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic / eight-slot, three-Forma finite Expected TTK search. The V8-instrumented optimizer call took **284.296s**; the full CPU-profile sample span was **287.466s**. The largest sampled self-cost mapped to `encounterStateNumberToPrecision` at **64.389s**. Garbage collection sampled **30.160s**, and `simulateExpectedWeaponEncounter` sampled **25.476s**. These figures come from one instrumented desktop Node run; they are not browser Worker timings.
