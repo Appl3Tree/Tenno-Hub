@@ -1,3 +1,29 @@
+# D295-EXACT-DOT-PROC-COUNT-HISTORIES-THROUGH-511-20261214
+
+Widened each packed DoT proc-count cohort slot from **8 to 9 bits**, raising the exact per-type range from **0–255 to 0–511**. The 24 bounded cohort slots now occupy **216 bits**. A supported 256-roll status event previously fell back to mean-field even though its two-type binomial count vector has only 257 outcomes.
+
+The synthetic attack deals 5 Impact damage, then each of `n` independent rolls selects Slash or Radiation with probability 0.5. A first Slash tick deals one damage per Slash proc and is capped by the remaining `n/2` Health. The independent oracle enumerates `K ~ Binomial(n, 0.5)` and computes `E[min(n/2, K)]`.
+
+| Status rolls | Exact oracle damage | Modeled Health damage | Result |
+| ---: | ---: | ---: | --- |
+| 255 | 124.311577 | 124.311577 | Exact |
+| 256 | 124.811577 | 124.811577 | Exact; prior fallback returned 128 |
+| 511 | 250.988687 | 250.988687 | Exact at the new bound |
+| 512 | 251.488687 | 256.000000 | Existing bounded fallback |
+
+The regression and diagnostic cover the former 255/256 boundary and the new 511/512 boundary. `targetDamage.test.ts` passes **303/303**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The build retains its existing large-chunk warning. Counts above 511 remain bounded mean-field; this does not establish live-game accuracy or Underframe parity.
+
+Reproduce the diagnostic and regression with:
+
+```powershell
+node --import tsx/esm scripts/diagnoseD295DotProcCountBoundary.ts > scripts/fixtures/tennohubD295DotProcCountBoundary20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b --pretty false
+npx eslint src/domain/logic/targetDamage.ts src/domain/logic/__tests__/targetDamage.test.ts scripts/diagnoseD295DotProcCountBoundary.ts
+```
+
+Fixture: `scripts/fixtures/tennohubD295DotProcCountBoundary20261214.json`. Regression: `tracks up to 511 same-type DoT procs in a nine-bit count slot` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 # D294-MIXED-POOL-FOUR-MOD-SAMPLES-20261214
 
 Sampled **64 exact legal four-mod replacements** around each D290 mixed-pool optimizer candidate for Braton Prime, Lex Prime, and Gram Prime. All Realistic strict `[0,5s)` optimizer baselines reproduce D290 and are legal within eight slots, a Catalyst, and up to three Forma.

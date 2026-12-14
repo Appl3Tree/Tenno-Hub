@@ -562,7 +562,7 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
-    it("retains sixteen same-type DoT procs after widening to eight-bit counts", () => {
+    it("retains sixteen same-type DoT procs after widening to nine-bit counts", () => {
         const evaluate = (statusRollsPerAttack: number) => simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },
             health: 35,
@@ -599,7 +599,7 @@ describe("target damage progress across defense pools", () => {
         const sixteenRolls = evaluate(16);
 
         // Each roll selects Slash or Radiation equally. Fifteen and sixteen
-        // both fit the eight-bit status-count slot, and the oracle includes the
+        // both fit the nine-bit status-count slot, and the oracle includes the
         // 30-Health pool cap.
         expect(fifteenRolls.statusApplicationsByType.slash).toBeCloseTo(7.5, 10);
         expect(fifteenRolls.statusApplicationsByType.radiation).toBeCloseTo(7.5, 10);
@@ -611,7 +611,7 @@ describe("target damage progress across defense pools", () => {
         expect(exactDamage(16)).toBeCloseTo(27.661529541015625, 10);
     });
 
-    it("tracks up to 255 same-type DoT procs in an eight-bit count slot", () => {
+    it("tracks up to 511 same-type DoT procs in a nine-bit count slot", () => {
         const evaluate = (statusRollsPerAttack: number) => simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },
             health: 5 + statusRollsPerAttack / 2,
@@ -648,11 +648,13 @@ describe("target damage progress across defense pools", () => {
         const sixtyFourRolls = evaluate(64);
         const twoFiftyFiveRolls = evaluate(255);
         const twoFiftySixRolls = evaluate(256);
+        const fiveHundredElevenRolls = evaluate(511);
+        const fiveHundredTwelveRolls = evaluate(512);
 
-        // Each roll selects Slash or Radiation equally. An independent
-        // binomial oracle caps first-tick damage at remaining Health, placing
-        // the cap at the mean so the bounded fallback is observably different.
-        // 255 rolls fit one eight-bit slot; 256 may exceed it and falls back.
+        // Each roll selects Slash or Radiation equally. The independent
+        // binomial oracle caps first-tick damage at remaining Health (n / 2),
+        // making the bounded mean-field fallback observably different. Counts
+        // through 511 fit one nine-bit slot; 512 exceeds it and falls back.
         expect(thirtyTwoRolls.statusApplicationsByType.slash).toBeCloseTo(16, 10);
         expect(thirtyTwoRolls.statusApplicationsByType.radiation).toBeCloseTo(16, 10);
         expect(thirtyTwoRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(32), 10);
@@ -665,8 +667,17 @@ describe("target damage progress across defense pools", () => {
         expect(twoFiftyFiveRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(255), 10);
         expect(twoFiftySixRolls.statusApplicationsByType.slash).toBeCloseTo(128, 10);
         expect(twoFiftySixRolls.statusApplicationsByType.radiation).toBeCloseTo(128, 10);
-        expect(twoFiftySixRolls.statusDamageByPool.health).toBeCloseTo(128, 10);
+        expect(twoFiftySixRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(256), 10);
+        expect(twoFiftySixRolls.statusDamageByPool.health).toBeCloseTo(124.811576964087, 10);
+        expect(fiveHundredElevenRolls.statusApplicationsByType.slash).toBeCloseTo(255.5, 10);
+        expect(fiveHundredElevenRolls.statusApplicationsByType.radiation).toBeCloseTo(255.5, 10);
+        expect(fiveHundredElevenRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(511), 10);
+        expect(fiveHundredElevenRolls.statusDamageByPool.health).toBeCloseTo(250.9886866578125, 10);
+        expect(fiveHundredTwelveRolls.statusApplicationsByType.slash).toBeCloseTo(256, 10);
+        expect(fiveHundredTwelveRolls.statusApplicationsByType.radiation).toBeCloseTo(256, 10);
+        expect(fiveHundredTwelveRolls.statusDamageByPool.health).toBeCloseTo(256, 10);
         expect(twoFiftyFiveRolls.statusDamageByPool.health).toBeLessThan(127.5);
+        expect(fiveHundredElevenRolls.statusDamageByPool.health).toBeLessThan(255.5);
     });
 
     it("keeps seven mutually exclusive status types joint through pool caps", () => {

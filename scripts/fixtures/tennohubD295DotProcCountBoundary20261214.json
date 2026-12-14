@@ -1,0 +1,39 @@
+{
+  "method": "Independent Binomial(n, 0.5) Slash/Radiation proc-count oracle with first-tick Health capping",
+  "exactCountSlotBits": 9,
+  "exactProcCountLimit": 511,
+  "cases": [
+    {
+      "statusRollsPerAttack": 255,
+      "statusApplicationsPerType": 127.5,
+      "exactBinomialCappedHealthDamage": 124.31157696408707,
+      "modeledHealthDamage": 124.31157696408698,
+      "remainingHealth": 3.1884230359129684,
+      "modelMatchesExact": true
+    },
+    {
+      "statusRollsPerAttack": 256,
+      "statusApplicationsPerType": 128,
+      "exactBinomialCappedHealthDamage": 124.81157696408697,
+      "modeledHealthDamage": 124.81157696408702,
+      "remainingHealth": 3.1884230359129706,
+      "modelMatchesExact": true
+    },
+    {
+      "statusRollsPerAttack": 511,
+      "statusApplicationsPerType": 255.5,
+      "exactBinomialCappedHealthDamage": 250.9886866578125,
+      "modeledHealthDamage": 250.98868665781268,
+      "remainingHealth": 4.511313342187361,
+      "modelMatchesExact": true
+    },
+    {
+      "statusRollsPerAttack": 512,
+      "statusApplicationsPerType": 256,
+      "exactBinomialCappedHealthDamage": 251.4886866578124,
+      "modeledHealthDamage": 256,
+      "remainingHealth": 0,
+      "modelMatchesExact": false
+    }
+  ]
+}
