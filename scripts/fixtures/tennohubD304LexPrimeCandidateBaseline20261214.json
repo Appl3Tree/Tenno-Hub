@@ -1,0 +1,38 @@
+{
+  "weaponName": "Lex Prime",
+  "attackName": "Normal Attack",
+  "underframeMods": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Pressurized Magazine",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    }
+  ]
+}

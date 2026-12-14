@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D304 current-source Lex Fully Stacked replay)
+
+- **Matched capture:** replayed the verified Underframe Lex Prime Auto Build on Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor. The capture used no Arcane and reported Galvanized Diffusion 4/4 and Galvanized Shot 3/3. Tenno-Hub used the same eight-slot, Catalyst, three-Forma maximum and strict `[0,5s)` objective with Fully Stacked conditionals.
+- **Build-choice results:** the captured list scores **228,228.17 DPS** in Tenno-Hub; its best exact legal one-mod neighbor scores **245,341.82 DPS** across **270** moves; the current optimizer candidate scores **931,315.16 DPS**. The candidate is **308.06%** above the saved list in the same local model. The local placement uses three Forma; the native captured list used two.
+- **Candidate exact neighborhood:** the candidate reproduced at **931,315.16 DPS**. Across **279** exact legal one-mod moves, none improved it; the best neighbor is **930,309.36 DPS**, 1,005.80 lower. The current optimizer marked its search refined and evaluated **2,403** candidates in **88.20s** of local Node time, not browser Worker latency.
+- **Comparison limit:** the captured native Luck Averaged score was **323,266 DPS**, 29.40% above Tenno-Hub's strict-window score for the saved list. Luck Averaged and strict `[0,5s)` status timelines remain unreconciled, and local/native Forma spend differs. This is a target-matched common-model build-choice signal, not native parity, broad Underframe superiority, or global optimality. No production code changed.
+- **Fixtures / reproduction:** `scripts/fixtures/tennohubD304LexPrimeFullyStackedTargetMatchedReplay20261214.json`, `scripts/fixtures/tennohubD304LexPrimeCandidateBaseline20261214.json`, and `scripts/fixtures/tennohubD304LexPrimeFullyStackedCandidateNeighborhood20261214.json`; commands are in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D303 Braton Fully Stacked pair holdout)
 
 - **Optimizer holdout:** sampled **128 legal two-mod replacements** around the target-matched D302 Fully Stacked Braton optimizer candidate on Grineer / 2,000,000 Health / 3,000 Armor / no Shields or Overguard. The same **289,360.12 DPS** candidate reproduced; no sampled pair improved it.

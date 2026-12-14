@@ -1,3 +1,32 @@
+# D304-CURRENT-SOURCE-LEX-FULLY-STACKED-REPLAY-20261214
+
+Replayed the verified Underframe Lex Prime Auto Build from `scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json` on its recorded Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target. The native capture disabled Arcanes and reported Galvanized Diffusion **4/4** and Galvanized Shot **3/3**. Tenno-Hub used eight slots, a Catalyst, up to three Forma, Fully Stacked conditionals, no Arcane optimization, and strict **[0,5s)** DPS.
+
+| Build / check | Tenno-Hub DPS | Exact legal one-mod moves | Capacity / result |
+| --- | ---: | ---: | --- |
+| Captured Underframe Auto Build list | 228,228.17 | 270 | 60/60, legal at 3 Forma in local placement; native list used 2 Forma. |
+| Best exact neighbor of captured list | 245,341.82 | 270 | Replaces Primed Heated Charge with Primed Expel Corpus. |
+| Current Tenno-Hub optimizer candidate | 931,315.16 | — | 60/60, legal at 3 Forma; 2,403 candidates evaluated; refined. |
+| Best exact neighbor of optimizer candidate | 930,309.36 | 279 | Replaces Pressurized Magazine with Anemic Agility; no improving candidate neighbor. |
+
+The current optimizer candidate is **308.06%** above the captured list in Tenno-Hub's same deterministic model. Its one-mod neighborhood has no improvement; the best neighbor is **1,005.80 DPS** lower. This candidate reproduces the earlier Fully Stacked replay. Its optimizer run took **88.20s** in local Node, not browser Worker latency.
+
+Underframe's native captured Luck Averaged result is **323,266 DPS**, **29.40%** above Tenno-Hub's strict-window score for the saved list. The objectives resolve status damage on different timelines, and the local placement uses one more Forma than the native list. The score gap remains unresolved. This is a target-matched common-model build-choice signal, not native simulator parity, broad Underframe superiority, or global optimality. No production formula changed.
+
+Reproduce the captured-list replay with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=fullyStacked --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json | Set-Content -LiteralPath scripts/fixtures/tennohubD304LexPrimeFullyStackedTargetMatchedReplay20261214.json -Encoding utf8NoBOM
+```
+
+Reproduce the optimizer candidate neighborhood with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=fullyStacked --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/tennohubD304LexPrimeCandidateBaseline20261214.json | Set-Content -LiteralPath scripts/fixtures/tennohubD304LexPrimeFullyStackedCandidateNeighborhood20261214.json -Encoding utf8NoBOM
+```
+
+The exact candidate input is `scripts/fixtures/tennohubD304LexPrimeCandidateBaseline20261214.json`.
+
 # D303-BRATON-FULLY-STACKED-PAIR-HOLDOUT-20261214
 
 Sampled **128 legal two-mod replacements** around the D302 Fully Stacked Braton Prime optimizer candidate on Grineer / **2,000,000 Health / 3,000 Armor / no Shields or Overguard**, using eight slots, a Catalyst, up to three Forma, no Arcane optimization, and strict **[0,5s)** DPS. The optimizer reproduced the D302 candidate at **289,360.12 DPS**.
