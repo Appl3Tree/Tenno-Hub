@@ -11263,3 +11263,13 @@ node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --
 ```
 
 This is same-model build-choice evidence. Underframe's native objective is not matched, and it does not establish native parity, broad superiority, or live-game accuracy. No scoring code changed in this replay.
+
+# D246-FIFTEEN-PROC-DOT-COUNT-BOUNDARY-20261213
+
+D244 raised the three-bit DoT count slot through seven. D246 widens each packed cohort slot to four bits, retaining counts **0–15** while leaving the encounter-state ceiling at **65,536**. The higher count is exact only when the complete eligible status vector fits the existing bounded outcome/state path; 16-roll events remain on the mean-field fallback because a type can receive all 16 procs.
+
+An independent Binomial(n, 0.5) oracle covers one 5-damage Impact hit against 35 Health, leaving 30 Health for a first Slash tick. Each Slash application contributes four damage on that tick, and each roll selects Slash or Radiation equally. Exact enumeration of `min(30, 4 × Slash count)` gives **25.857910 / 26.857910** expected Health damage for 14 / 15 rolls; the model matches both with zero observed error. At 15 rolls this removes **3.142090** damage of mean-field overstatement. Sixteen rolls remain bounded at **30** versus **27.661530** exact.
+
+Reproduce the math oracle with `node --import tsx/esm scripts/diagnoseD246FifteenProcDotBudget.ts`; fixture: `scripts/fixtures/tennohubD246FifteenProcDotBudget20261213.json`. All **287** `targetDamage.test.ts` tests, test-project TypeScript, focused ESLint, `git diff --check`, and the production build passed. A single Cedo Realistic Expected TTK optimizer smoke evaluated 548 Glaive-radial and 883 direct-attack candidates in 23.586s and 18.905s; both builds were legal within three Forma. Reproduce with `node --import tsx/esm scripts/benchmarkBuildOptimizer.ts --weapon=Cedo --goal=timeToKill --runs=1 --realistic --no-exilus --no-arcane`. This is one smoke run, not a controlled timing comparison.
+
+This is a one-hit, one-tick, two-status boundary check. It does not validate projectile-specific DoT seeds, kill-history branches, 16-plus-roll accuracy, broader optimizer quality, or Underframe superiority.

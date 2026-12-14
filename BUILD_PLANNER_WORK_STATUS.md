@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D245 post-D244 cross-class Underframe replay)
+## CURRENT CHECKPOINT — 2026-12-13 (D246 fifteen-proc DoT count boundary)
+
+- **Shared finite-encounter correction:** DoT status-count slots now use four bits and retain counts **0–15**, bounded by the existing **65,536-state** ceiling. Eligible 15-roll status vectors can stay discrete through capped first-tick damage; 16-roll vectors that may exceed the slot remain on the bounded fallback.
+- **Independent oracle:** against 30 Health remaining after a direct hit, equal Slash/Radiation odds, and four first-tick damage per Slash proc, 14- and 15-roll results match exact binomial enumeration with zero observed error. At 15 rolls the model gives **26.857910**, versus **30** on the previous mean-count path. Sixteen rolls remain bounded: **30** modeled versus **27.661530** exact (2.338470 difference).
+- **Validation:** all **287** `targetDamage.test.ts` tests pass; test-project TypeScript, focused ESLint, diff check, and production build pass. One Cedo Realistic Expected TTK optimizer smoke returned legal three-Forma builds: Glaive radial, 548 evaluations / **23.586s** / **4.632s TTK**; direct Normal Attack, 883 evaluations / **18.905s** / **1.032s TTK**. These single runs are not controlled latency evidence.
+- **Fixture and script:** `scripts/fixtures/tennohubD246FifteenProcDotBudget20261213.json`, `scripts/diagnoseD246FifteenProcDotBudget.ts`.
+- **Limits:** one direct hit, one Slash first tick, and two status types. This does not extend other over-budget histories, projectile-seed/kill-history branches, or establish Underframe superiority.
+
+## Historical checkpoint — 2026-12-13 (D245 post-D244 cross-class Underframe replay)
 
 - **Shared-model comparison:** replayed four saved Underframe Auto Build lists and the current optimizer candidates on the same Realistic finite Expected TTK targets and equal eight-slot/Catalyst/three-Forma limits. The post-D244 run reproduced D215's exact candidate mod lists and TTK scores: Lex **1.923→1.346s** (30.00% lower), Braton **43.000→11.172s** (74.02%), Gram **46.204→27.000s** (41.56%), and Acceltra **6.100→3.474s** (43.05%).
 - **Search cost:** 2,926 candidate evaluations took **433.961s** in local Node (Braton 287.327s). This is one run, not a controlled latency comparison or browser Worker measurement.

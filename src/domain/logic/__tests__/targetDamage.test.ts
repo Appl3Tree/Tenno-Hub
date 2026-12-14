@@ -562,6 +562,55 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("retains fifteen same-type DoT procs at the four-bit count boundary", () => {
+        const evaluate = (statusRollsPerAttack: number) => simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 35,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 1,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+        const binomialProbability = (rolls: number, successes: number) => {
+            let coefficient = 1;
+            for (let index = 1; index <= successes; index++) {
+                coefficient *= (rolls - successes + index) / index;
+            }
+            return coefficient / 2 ** rolls;
+        };
+        const exactDamage = (rolls: number) => Array.from({ length: rolls + 1 }, (_, slashProcs) => {
+            const probability = binomialProbability(rolls, slashProcs);
+            return probability * Math.min(30, slashProcs * 4);
+        }).reduce((sum, damage) => sum + damage, 0);
+
+        const fifteenRolls = evaluate(15);
+        const sixteenRolls = evaluate(16);
+
+        // Each of 15 rolls selects Slash or Radiation equally. Fifteen fits the
+        // four-bit status-count slot exactly; sixteen can produce a count that
+        // does not fit, so it stays on the bounded mean-field path.
+        expect(fifteenRolls.statusApplicationsByType.slash).toBeCloseTo(7.5, 10);
+        expect(fifteenRolls.statusApplicationsByType.radiation).toBeCloseTo(7.5, 10);
+        expect(fifteenRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(15), 10);
+        expect(fifteenRolls.statusDamageByPool.health).toBeCloseTo(26.85791015625, 10);
+        expect(fifteenRolls.remainingPools.health).toBeCloseTo(35 - 5 - exactDamage(15), 10);
+        expect(sixteenRolls.statusApplicationsByType.slash).toBeCloseTo(8, 10);
+        expect(sixteenRolls.statusDamageByPool.health).toBeCloseTo(30, 10);
+        expect(exactDamage(16)).toBeCloseTo(27.661529541015625, 10);
+    });
+
     it("keeps fractional projectile count and DoT crit seeds in the same history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },
