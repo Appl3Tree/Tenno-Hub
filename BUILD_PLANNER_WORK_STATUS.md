@@ -2,6 +2,18 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D227 cross-class replay after simultaneous-tick correction)
+
+- **Revalidation:** reran the four D215 Realistic finite Expected TTK optimizer profiles after D226 changed shared scheduled-event expiry ordering.
+- **Results:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduced the same candidate mod sets, exact Expected TTK scores (**1.346154s / 11.171772s / 27.000000s / 3.473684s**), and capacity/Forma use as D215. The four optimizers evaluated 679 / 510 / 510 / 1,227 candidates; total measured optimizer time was **441.7s** in local Node.
+- **Interpretation:** this correction did not move these four winners. D221 neighborhoods and D223–D225 replacement samples predate D226; post-fix exact neighborhoods are the next check. The replay is one bounded set of target profiles, not global-optimality or Underframe-superiority evidence.
+- **Fixture:** `scripts/fixtures/tennohubD227CrossClassExpectedTtkPostD226Replay20261213.json`.
+- **Limits:** optimizer times are uncontrolled desktop Node measurements, not browser Worker latency. Native Underframe UI comparison and visual testing were not performed because no usable in-app browser controls are available.
+- **Next:** refresh exact legal one-mod neighborhoods under the corrected scorer, then continue shared timestamp and pool/status/kill-history audits; weapon-specific mechanics remain paused.
+# Build Planner Work Status
+
+Last updated: 2026-12-13
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D226 simultaneous DoT ticks at Viral expiry)
 
 - **Shared event-order correction:** scheduled event cleanup now waits until the last event at a timestamp before expiring status stacks. This keeps simultaneous DoT types on the same status snapshot.

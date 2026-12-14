@@ -11056,3 +11056,16 @@ Fixture: `scripts/fixtures/tennohubD202ShieldBreakMultiRollViralCorrosiveTransit
 This remains limited to one starting state, deterministic projectile counts, and the supported Corrosive/neutral/Viral mix. It does not join DoT ticks or multiple attack histories to the pool transitions.
 
 # D190-SAVED-UNDERFRAME-BRATON-PRIME-CURRENT-SOURCE-20261213
+
+# D227-CROSS-CLASS-EXPECTED-TTK-POST-D226-REPLAY-20261213
+
+Replayed the four D215 Realistic finite Expected TTK optimizer profiles after D226 changed shared scheduled-event expiry ordering. Each regenerated candidate was compared to D215 by sorted mod name/rank, exact Expected TTK, used capacity, and Forma count.
+
+| Profile | Post-D226 optimizer TTK | D215 candidate match | Capacity / Forma match | Candidate evaluations | Optimizer time |
+|---|---:|---|---|---:|---:|
+| Lex Prime | 1.3461538462s | exact | exact | 679 | 45.9s |
+| Braton Prime | 11.1717716479s | exact | exact | 510 | 290.8s |
+| Gram Prime | 27.0000000000s | exact | exact | 510 | 49.8s |
+| Acceltra Prime / Rocket Explosion | 3.4736842105s | exact | exact | 1,227 | 55.2s |
+
+All four candidate builds and scores are unchanged from D215. This revalidates only the optimizer winners on these four profiles; the D221 exact neighborhoods and D223–D225 sampled replacements were scored before D226 and require separate post-fix checks. Timings are uncontrolled local Node optimizer time, not browser Worker latency. This is bounded same-model evidence, not global optimality, native Underframe parity, or superiority evidence. Full replay and exact comparison data: `scripts/fixtures/tennohubD227CrossClassExpectedTtkPostD226Replay20261213.json`.
