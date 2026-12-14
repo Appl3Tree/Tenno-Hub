@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D264 post-D263 exact one-mod neighborhoods)
+## CURRENT CHECKPOINT — 2026-12-14 (D265 post-D263 coordinated pair samples)
+
+- **Optimizer audit:** sampled **128 exact legal two-mod replacements** around each D263 Realistic Expected TTK build for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. None of **512** samples improved the optimizer baseline; every baseline exactly matches D263/D264 by build and TTK, and every sampled build fits within three Forma.
+- **Results:** candidate → best sampled TTK was Lex **1.346154s → 2.103365s**, Braton **11.171772s → 27.997868s**, Gram **27.000000s → 38.750000s**, and Acceltra **3.473684s → 6.900000s**. These are same-model finite Expected TTK samples, not native Underframe comparisons.
+- **Sampling coverage:** the sampler examined **910 of 203,392 raw proposals (0.448%)** to collect 128 legal pairs per profile. This is sparse coordinated-change evidence, not exhaustive pair search.
+- **Search time:** optimizer calls totaled **543.537s** of uncontrolled desktop Node time; this excludes exact pair scoring and is not browser Worker latency.
+- **Fixtures / limits:** four `scripts/fixtures/tennohubD265*PairSamplePostD26320261214.json` fixtures record seeds, proposal counts, legal candidates, and best samples. Reproduction commands are under D265 in `BUILD_PLANNER_BENCHMARK.md`. No production code changed. Continue with targeted multi-mod samples and shared encounter math; no global-optimality or Underframe-superiority claim follows.
+
+## Historical checkpoint — 2026-12-14 (D264 post-D263 exact one-mod neighborhoods)
 
 - **Optimizer audit:** regenerated the four D263 Realistic finite Expected TTK candidates and scored every exact legal one-mod add/remove/replacement from the supported full pool. Across **1,495** neighbors (**420 / 308 / 363 / 404**), none improves its baseline. All four candidates reproduce D263 by mod set, exact TTK, capacity legality, and Forma count.
 - **Scores:** Lex Prime **1.346154s / 2 Forma**, Braton Prime **11.171772s / 3**, Gram Prime **27.000000s / 3**, and Acceltra Prime **3.473684s / 2**. Each best exact neighbor ties its candidate. Captured-list replay scores remain **1.923077s**, **43.000000s**, **46.204201s**, and **6.100000s**, respectively.

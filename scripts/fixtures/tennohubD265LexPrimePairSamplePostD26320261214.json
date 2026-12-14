@@ -1,0 +1,114 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 100000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 100000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261215,
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 63,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Caustic Fortuity",
+      "rank": 3
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Lethal Torrent",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 1.3461538461538458,
+  "optimizerDps": 74285.71428571428,
+  "optimizerFormaUsed": 2,
+  "optimizerElapsedMs": 53141.5,
+  "rawProposalUniverse": 54684,
+  "rawProposalsExamined": 195,
+  "rawProposalCoveragePercent": 0.357,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 65.641,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 2.1033653846153837,
+  "bestSampledDps": 47542.8571428571,
+  "maximumSampledDps": 47542.85714285718,
+  "maximumDpsSampleTtkSeconds": 2.1033653846153837,
+  "bestSampledRemovedMods": [
+    "Scorch",
+    "Anemic Agility"
+  ],
+  "bestSampledAddedMods": [
+    "Primed Heated Charge",
+    "Primed Slip Magazine"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Caustic Fortuity",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Lethal Torrent",
+        "rank": 5
+      },
+      {
+        "name": "Primed Slip Magazine",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

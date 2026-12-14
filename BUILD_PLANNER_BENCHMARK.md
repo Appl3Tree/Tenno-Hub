@@ -11620,3 +11620,27 @@ node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Acceltra Pri
 ```
 
 Fixtures: `scripts/fixtures/tennohubD264LexPrimeExactOneModPostD26320261214.json`, `scripts/fixtures/tennohubD264BratonPrimeExactOneModPostD26320261214.json`, `scripts/fixtures/tennohubD264GramPrimeExactOneModPostD26320261214.json`, and `scripts/fixtures/tennohubD264AcceltraPrimeExactOneModPostD26320261214.json`. These are bounded local one-mod checks only; they do not establish coordinated/global optimality, native Underframe parity/superiority, or live-game accuracy.
+
+# D265-POST-D263-CROSS-CLASS-EXPECTED-TTK-PAIR-SAMPLES-20261214
+
+Sampled **128 exact legal two-mod replacements** around each D263 Realistic finite Expected TTK candidate. Profiles use the same eight-slot/Catalyst/three-Forma limits and target settings as D264. Every regenerated optimizer build and TTK exactly matches D263/D264; all best sampled builds are capacity-legal within three Forma.
+
+| Weapon / attack | Candidate TTK | Best sampled TTK | Legal pairs | Raw proposals examined / universe | Seed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.346154s | 2.103365s | 128 | 195 / 54,684 | 20261215 |
+| Braton Prime / Normal Attack | 11.171772s | 27.997868s | 128 | 278 / 49,560 | 20261216 |
+| Gram Prime / Normal Attack | 27.000000s | 38.750000s | 128 | 229 / 47,908 | 20261217 |
+| Acceltra Prime / Rocket Explosion | 3.473684s | 6.900000s | 128 | 208 / 51,240 | 20261218 |
+
+No sample improved the candidate across **512 legal pairs**. The sampler examined **910 of 203,392 raw proposals (0.448%)**, so it is sparse local evidence and not exhaustive pair search. Optimizer calls totaled **543.537s** of uncontrolled desktop Node time, excluding pair scoring; this is not browser Worker latency.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=100000 --armor=3000 --state=realistic --samples=128 --seed=20261215 --swap-size=2 --output=scripts/fixtures/tennohubD265LexPrimePairSamplePostD26320261214.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=3000 --state=realistic --samples=128 --seed=20261216 --swap-size=2 --output=scripts/fixtures/tennohubD265BratonPrimePairSamplePostD26320261214.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=2700 --state=realistic --samples=128 --seed=20261217 --swap-size=2 --output=scripts/fixtures/tennohubD265GramPrimePairSamplePostD26320261214.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=128 --seed=20261218 --swap-size=2 --output=scripts/fixtures/tennohubD265AcceltraPrimePairSamplePostD26320261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD265LexPrimePairSamplePostD26320261214.json`, `scripts/fixtures/tennohubD265BratonPrimePairSamplePostD26320261214.json`, `scripts/fixtures/tennohubD265GramPrimePairSamplePostD26320261214.json`, and `scripts/fixtures/tennohubD265AcceltraPrimePairSamplePostD26320261214.json`. The samples do not prove global optimality, native Underframe parity/superiority, or live-game accuracy.

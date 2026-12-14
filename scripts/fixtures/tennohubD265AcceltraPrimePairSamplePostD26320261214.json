@@ -1,0 +1,114 @@
+{
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261218,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 61,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 3.473684210526312,
+  "optimizerDps": 863636.3636363643,
+  "optimizerFormaUsed": 2,
+  "optimizerElapsedMs": 60243.8,
+  "rawProposalUniverse": 51240,
+  "rawProposalsExamined": 208,
+  "rawProposalCoveragePercent": 0.406,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 61.538,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 6.899999999999993,
+  "bestSampledDps": 434782.6086956523,
+  "maximumSampledDps": 434782.6086956523,
+  "maximumDpsSampleTtkSeconds": 6.899999999999993,
+  "bestSampledRemovedMods": [
+    "Vile Acceleration",
+    "Primed Bane Of Corpus"
+  ],
+  "bestSampledAddedMods": [
+    "High Voltage",
+    "Thermite Rounds"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}
