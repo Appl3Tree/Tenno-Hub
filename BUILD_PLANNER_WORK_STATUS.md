@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D296 joint same-volley histories beyond six rolls)
+## CURRENT CHECKPOINT — 2026-12-14 (D297 per-projectile DoT seeds beyond six rolls)
+
+- **Shared math correction:** removed the remaining six-roll ceiling from per-projectile DoT seed histories. These histories now allow up to **511 rolls per projectile**, while the existing 512-vector outcome bound and encounter transition limits still reject oversized combinations. This keeps each projectile's Slash/DoT proc counts attached to its critical seed when the complete vector fits.
+- **Independent oracle:** two projectiles each make seven rolls split equally between Slash and Radiation, with independent 50% critical chance. On a 25-Health target, direct damage is **18.75** and the capped first Slash tick is **5.7308044434**. The independent binomial/crit enumeration matches the model exactly; the former six-roll fallback scored **6.2204589844**. Expected applications remain 7 of each status.
+- **Validation / limits:** all **305/305** `targetDamage.test.ts` tests pass; the D297 diagnostic fixture matches; TypeScript, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The build retains its existing large-chunk warning. Only histories within the existing count-vector and transition bounds remain exact; unsupported combinations retain the bounded fallback. This synthetic oracle is not live-game accuracy or Underframe parity evidence.
+- **Fixture / reproduction:** `scripts/fixtures/tennohubD297ProjectileDotSeedBoundary20261214.json`; exact oracle command and regression are documented in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D296 joint same-volley histories beyond six rolls)
 
 - **Shared math correction:** removed the six-roll-per-projectile guard from exact joint same-volley Corrosive/Viral status histories. A separate **511 rolls per projectile** ceiling now bounds the path; the existing 65,536-outcome ceiling and complete hit/status transition budget still determine whether each event remains exact or falls back.
 - **Independent oracle:** for two sequential projectiles with seven status rolls each, an independent `Binomial(7, 0.5)` enumeration applies the first projectile's Corrosive strip and Viral stacks to the second. Exact and modeled direct damage both equal **309.4651909822**, with **7** expected applications of each type. This covers the first integer case that was unnecessarily falling back above six.

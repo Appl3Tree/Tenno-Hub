@@ -1,0 +1,17 @@
+{
+  "method": "Independent Binomial(7, 0.5) Slash counts on each projectile, crossed with independent 0.5 critical outcomes and capped first-tick Health damage",
+  "projectiles": 2,
+  "rollsPerProjectile": 7,
+  "zeroCritFirstTickDamage": 12.928955078125,
+  "oneCritFirstTickDamage": 4.99713134765625,
+  "exactFirstTickDamage": 5.730804443359375,
+  "modeledFirstTickDamage": 5.730804443359375,
+  "exactDirectDamage": 18.75,
+  "modeledDirectDamage": 18.75,
+  "statusApplicationsByType": {
+    "slash": 7,
+    "radiation": 7
+  },
+  "remainingHealth": 0.519195556640625,
+  "exactMatches": true
+}

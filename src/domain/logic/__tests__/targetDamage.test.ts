@@ -899,6 +899,67 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps seven-roll projectile Slash crit seeds within the vector outcome budget", () => {
+        const projectileCount = 2;
+        const rollsPerProjectile = 7;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 25,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack: projectileCount * rollsPerProjectile,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        const binomialCoefficient = (trials: number, selected: number) => {
+            let coefficient = 1;
+            for (let index = 1; index <= selected; index++) {
+                coefficient = coefficient * (trials - index + 1) / index;
+            }
+            return coefficient;
+        };
+        let zeroCritTickDamage = 0;
+        let oneCritTickDamage = 0;
+        for (let firstSlashProcs = 0; firstSlashProcs <= rollsPerProjectile; firstSlashProcs++) {
+            const firstProbability = binomialCoefficient(rollsPerProjectile, firstSlashProcs) /
+                (2 ** rollsPerProjectile);
+            for (let secondSlashProcs = 0; secondSlashProcs <= rollsPerProjectile; secondSlashProcs++) {
+                const secondProbability = binomialCoefficient(rollsPerProjectile, secondSlashProcs) /
+                    (2 ** rollsPerProjectile);
+                zeroCritTickDamage += firstProbability * secondProbability *
+                    Math.min(15, 2 * (firstSlashProcs + secondSlashProcs));
+                oneCritTickDamage += firstProbability * secondProbability *
+                    Math.min(5, 6 * firstSlashProcs + 2 * secondSlashProcs);
+            }
+        }
+        // Two noncritical hits leave 15 Health; each Slash proc's first tick is
+        // 2 damage after normalizing its 1x seed against the 2x mean. With one
+        // critical hit, its normalized 3x seed deals 6 and the other deals 2;
+        // the target has 5 Health left. Two critical hits kill before the tick.
+        const exactFirstTickDamage = 0.25 * zeroCritTickDamage + 0.5 * oneCritTickDamage;
+        const exactDirectDamage = 0.25 * 10 + 0.5 * 20 + 0.25 * 25;
+
+        expect(zeroCritTickDamage).toBeCloseTo(12.928955078125, 12);
+        expect(oneCritTickDamage).toBeCloseTo(4.99713134765625, 12);
+        expect(exactFirstTickDamage).toBeCloseTo(5.730804443359375, 12);
+        expect(result.directDamageByPool.health).toBeCloseTo(exactDirectDamage, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(7, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(7, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(exactFirstTickDamage, 10);
+    });
+
     it("matches exact floor and ceiling pool-conditioned projectile histories", () => {
         const evaluate = (expectedProjectiles: number, statusRollsPerAttack: number) =>
             simulateExpectedWeaponEncounter({

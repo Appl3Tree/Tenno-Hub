@@ -1,3 +1,23 @@
+# D297-PER-PROJECTILE-DOT-SEED-HISTORIES-THROUGH-511-20261214
+
+Removed the last six-roll-per-projectile ceiling from per-projectile DoT seed histories. The exact seed-vector path now permits up to **511 rolls per projectile**, subject to the existing **512-vector outcome limit**, per-type count bound, and encounter transition budgets. Unsupported or over-budget attacks still use the bounded aggregate path.
+
+The synthetic profile has two projectiles, each making seven rolls split equally between Slash and Radiation, with independent 50% critical chance. Each Slash proc has 24 total DoT damage over six ticks. The independent oracle enumerates each projectile's `Binomial(7, 0.5)` Slash count and all four critical combinations, then caps the first tick against the Health remaining after direct damage. Direct damage is **18.75** and expected first-tick Slash damage is **5.7308044434**; the model matches both exactly. The prior six-roll fallback returned **6.2204589844** for that first tick. Expected applications are seven Slash and seven Radiation.
+
+`targetDamage.test.ts` passes **305/305**; TypeScript, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The build retains its existing large-chunk warning. This is an independent synthetic shared-math oracle, not live-game accuracy or Underframe parity evidence.
+
+Reproduce the oracle and regression with:
+
+```powershell
+node --import tsx/esm scripts/diagnoseD297ProjectileDotSeedBoundary.ts > scripts/fixtures/tennohubD297ProjectileDotSeedBoundary20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b --pretty false
+npx eslint src/domain/logic/targetDamage.ts src/domain/logic/__tests__/targetDamage.test.ts scripts/diagnoseD297ProjectileDotSeedBoundary.ts
+git diff --check
+```
+
+Fixture: `scripts/fixtures/tennohubD297ProjectileDotSeedBoundary20261214.json`. Regression: `keeps seven-roll projectile Slash crit seeds within the vector outcome budget` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 # D296-JOINT-SAME-VOLLEY-STATUS-HISTORIES-THROUGH-511-20261214
 
 Removed the old six-roll-per-projectile guard for exact joint same-volley status outcomes. The path now permits up to **511 rolls per projectile**, with the existing **65,536 outcome limit** and complete hit/status transition budget continuing to choose exact history versus bounded fallback. The separate per-projectile DoT-seed history cap is unchanged.

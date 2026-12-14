@@ -6892,7 +6892,8 @@ export function simulateExpectedWeaponEncounter(
                     finiteNonNegative(attackInput.singleProjectileDamageBonus ?? input.singleProjectileDamageBonus ?? 0) <= 1e-9 &&
                     !attackInput.autoSpoolShotSequenceRule &&
                     !input.autoSpoolShotSequenceRule &&
-                    finiteNonNegative(input.statusRollsPerAttack ?? 0) / attackExpectedProjectiles <= 6 + 1e-9 &&
+                    finiteNonNegative(input.statusRollsPerAttack ?? 0) / attackExpectedProjectiles <=
+                        MAX_EXACT_JOINT_STATUS_ROLLS_PER_PROJECTILE + 1e-9 &&
                     input.statusProcWeightsByType !== undefined &&
                     finiteNonNegative(statusWeightsForDotCritHistory.tau ?? 0) <= 0 &&
                     expectedTauStackCount() <= 1e-9 &&
@@ -8878,7 +8879,7 @@ function weightedTauSequencedProjectileStatusDistribution(
 
 /**
  * Bounded joint status outcomes retaining which projectile applied each proc.
- * It retains each projectile's full status-count vector, including up to six
+ * It retains each projectile's full status-count vector, including up to 511
  * ordinary rolls and a fractional final roll per projectile. Unsupported or
  * over-budget attacks keep the aggregate status-count path.
  */
@@ -8898,7 +8899,10 @@ function weightedProjectileStatusProcCountVectorDistribution(
     ) return null;
 
     const statusRollsPerProjectile = finiteNonNegative(statusRollsPerAttackRaw) / projectileCount;
-    if (statusRollsPerProjectile <= 0 || statusRollsPerProjectile > 6 + 1e-9) return null;
+    if (
+        statusRollsPerProjectile <= 0 ||
+        statusRollsPerProjectile > MAX_EXACT_JOINT_STATUS_ROLLS_PER_PROJECTILE + 1e-9
+    ) return null;
     const typeProbabilities = uniqueTypes.map((type) => clampProbability(typeProbabilitiesByType[type] ?? 0));
     const selectedProbability = typeProbabilities.reduce((sum, probability) => sum + probability, 0);
     if (selectedProbability > 1 + 1e-9) return null;
