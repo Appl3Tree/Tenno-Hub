@@ -1,3 +1,24 @@
+# D270-CROSS-CLASS-UNDERFRAME-REPLAY-AFTER-HEAT-CRITICAL-SEEDS-20261214
+
+Replayed saved Underframe mod lists and Tenno-Hub's current Realistic finite Expected TTK optimizer candidates for four weapon classes after D269. Both lists are rescored by the same current Tenno-Hub model on each target shown below. The captured Underframe list may have been generated for a different target; its native optimizer objective is not assumed to match this finite Expected TTK objective.
+
+| Weapon / attack | Target | Captured-list TTK | Tenno-Hub TTK | Reduction | Forma | Candidates |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | Grineer, 100,000 Health / 3,000 Armor | 1.923077s | 1.346154s | 30.00% | 2 | 679 |
+| Braton Prime / Normal Attack | Grineer, 2,000,000 Health / 3,000 Armor | 43.000000s | 11.171772s | 74.02% | 3 | 510 |
+| Gram Prime / Normal Attack | Grineer, 2,000,000 Health / 2,700 Armor | 46.204201s | 27.000000s | 41.56% | 3 | 510 |
+| Acceltra Prime / Rocket Explosion | Corpus, 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor | 6.100000s | 3.473684s | 43.05% | 2 | 1,227 |
+
+All four candidate builds and scores exactly match D266, so this replay found no optimizer-choice or TTK change in these profiles from the D269 Heat critical-seed correction. All builds fit within the three-Forma cap. The calls evaluated **2,926** candidates and took **504.846s** total in uncontrolled desktop Node time; this is not browser Worker latency. These same-model comparisons are bounded build-choice signals, not native Underframe parity, broad superiority, or global-optimality evidence.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD270CrossClassExpectedTtkAfterHeatCriticalSeeds20261214.json
+```
+
+Fixture: `scripts/fixtures/tennohubD270CrossClassExpectedTtkAfterHeatCriticalSeeds20261214.json`. This is an optimizer replay, not a production code change; its unchanged discrete scores apply to these four profiles only.
+
 # D269-MULTISHOT-HEAT-CRITICAL-SEEDS-20261214
 
 The shared encounter scorer already carried critical DoT seed multipliers for supported projectile histories, but excluded Heat because Heat uses a separate accumulating tick stream. This left Heat proc damage averaged across critical outcomes before Health caps, even when the exact projectile and status histories were retained. The [WARFRAME Wiki damage calculation](https://wiki.warframe.com/w/Damage/Calculation) states that critical DoTs use the effective critical multiplier of their inducing hit.

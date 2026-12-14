@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D269 Heat critical-seed histories)
+## CURRENT CHECKPOINT — 2026-12-14 (D270 cross-class replay after Heat critical seeds)
+
+- **Same-model comparison:** re-scored saved Underframe mod lists and current Tenno-Hub Realistic finite Expected TTK candidates for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime on the captured target profiles. Candidate TTK remains **1.346154s / 11.171772s / 27.000000s / 3.473684s**, against captured-list **1.923077s / 43.000000s / 46.204201s / 6.100000s**. The corresponding same-model reductions are **30.00% / 74.02% / 41.56% / 43.05%**.
+- **Stability / capacity:** all four candidate builds exactly match the D266 build lists and scores; none of these four finite TTK profiles changed after D269. Candidates use **2 / 3 / 3 / 2 Forma** and evaluated **679 / 510 / 510 / 1,227** candidates.
+- **Runtime / boundary:** optimizer calls totaled **504.846s** uncontrolled desktop Node time. This is not browser Worker latency. Same-model finite TTK comparisons are bounded build-choice signals; Underframe's native objective and status snapshots are not matched, so they do not establish native parity, broad superiority, or global optimality.
+- **Fixture / reproduction:** `scripts/fixtures/tennohubD270CrossClassExpectedTtkAfterHeatCriticalSeeds20261214.json`; reproduction is under D270 in `BUILD_PLANNER_BENCHMARK.md`. Continue with shared-math accuracy and broader optimizer-quality checks.
+
+## Historical checkpoint — 2026-12-14 (D269 Heat critical-seed histories)
 
 - **Shared math correction:** weapon Heat tick seeds now keep the inducing projectile's critical multiplier through supported bounded projectile and status histories. The Heat seed is joined with that projectile's Heat proc and the exact pre-volley Condition Overload snapshot; seed totals are combined before Health caps. Unsupported distributions and collapsed histories retain the existing fallback.
 - **Exact oracles:** a single 50%-chance Heat proc with 50% critical chance / 2× crit multiplier scores **0.625** capped damage instead of the prior **0.75** mean-seed result. Two projectiles at 50% Heat / 50% critical score **1.000000** against 1.5 Health instead of **1.125000**. Two such volleys with +50% Condition Overload after a first-volley Heat proc score **2.640625** against 3.5 Health (3.5625 uncapped), versus **2.71875** when critical seeds are averaged.
