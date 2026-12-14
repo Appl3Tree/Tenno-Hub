@@ -1,6 +1,6 @@
 // src/pages/relics/RelicFarming.tsx
 import React, { useMemo, useState } from "react";
-import { getAllRelics, getRelicByKey, type RelicEntry } from "../../domain/catalog/relicCatalog";
+import { getAllRelics, getRelicByKey, type RelicEntry, type RelicRarity } from "../../domain/catalog/relicCatalog";
 import { getRelicAvailabilityStatus, type RelicAvailabilityStatus } from "../../domain/catalog/relicAvailability";
 import { useWorldStateData } from "../../lib/useWorldStateData";
 import { isWorldStateEntryActive } from "../../lib/worldStateCache";
@@ -33,6 +33,21 @@ const TIER_COLOR: Record<string, string> = {
     Neo:  "text-purple-300 border-purple-700/50 bg-purple-950/30",
     Axi:  "text-amber-300 border-amber-700/50 bg-amber-950/30",
 };
+
+const REWARD_RARITY_ORDER: readonly RelicRarity[] = ["Common", "Uncommon", "Rare"];
+
+function getRelicRewardTooltip(relic: RelicEntry): string {
+    const lines = ["Intact relic rewards and drop chances"];
+    for (const rarity of REWARD_RARITY_ORDER) {
+        const rewards = relic.rewards.filter((reward) => reward.rarity === rarity);
+        if (rewards.length === 0) continue;
+        lines.push(`${rarity}:`);
+        for (const reward of rewards) {
+            lines.push(`  ${reward.itemName} — ${reward.chance.toFixed(2)}%`);
+        }
+    }
+    return lines.join("\\n");
+}
 
 type FarmingMode = "max-drops" | "coverage" | "total-chance";
 
@@ -338,7 +353,10 @@ function NodeCard({
                                 return (
                                     <div key={relic.key} className="flex items-center gap-2 text-[11px]">
                                         <TierBadge tier={relic.tier} />
-                                        <span className={avail === "vaulted" ? "text-slate-500" : "text-slate-300"}>
+                                        <span
+                                            className={`${avail === "vaulted" ? "text-slate-500" : "text-slate-300"} cursor-help`}
+                                            title={getRelicRewardTooltip(relic)}
+                                        >
                                             {relic.displayName}
                                         </span>
                                         <AvailBadge avail={avail} />
@@ -636,7 +654,12 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                                     onChange={() => toggleRelic(relic.key)}
                                                     className="rounded border-slate-600 bg-slate-900 accent-slate-400 shrink-0"
                                                 />
-                                                <span className="flex-1 min-w-0 truncate">{relic.displayName}</span>
+                                                <span
+                                                    className="flex-1 min-w-0 truncate cursor-help"
+                                                    title={getRelicRewardTooltip(relic)}
+                                                >
+                                                    {relic.displayName}
+                                                </span>
                                                 <AvailBadge avail={avail} />
                                             </label>
                                         );
