@@ -11285,3 +11285,13 @@ Reproduce with `node --import tsx/esm scripts/diagnoseD247ThirtyOneProcDotBudget
 A single Cedo Realistic Expected TTK optimizer smoke reproduced the D246 three-Forma builds and scores: Glaive radial, 548 candidates / 23.523s / 4.631579s; direct Normal Attack, 883 / 17.910s / 1.032473s. Reproduce with `node --import tsx/esm scripts/benchmarkBuildOptimizer.ts --weapon=Cedo --goal=timeToKill --runs=1 --realistic --no-exilus --no-arcane`. D246's corresponding single-run times were 23.586s and 18.905s; neither pair is a controlled latency comparison or browser Worker measurement.
 
 These are bounded shared-math oracles and optimizer smokes. They do not validate 32-plus-roll sequences, projectile-specific DoT seeds, kill histories, broad optimizer quality, Underframe superiority, or live-game parity.
+
+# D248-SEVEN-JOINT-STATUS-TYPES-20261213
+
+The shared encounter model now admits **seven** status types in one bounded joint event history, up from six. The existing **65,536-state** ceiling and five-bit **0–31** per-type proc-count slots are unchanged; larger type vectors or distributions that exceed their existing outcome/state limits continue to use the bounded fallback.
+
+The synthetic oracle starts with 16 Health and a 1-damage Impact hit. One status roll selects exactly one of seven equally weighted statuses; Slash, Electricity, and Toxin each have a first tick large enough to consume all 15 remaining Health, while the other four outcomes have no configured DoT. Exact enumeration therefore gives **45/7 = 6.428571** expected status damage. The prior six-type fallback returned **15**, overestimating by **8.571429** and treating the target as fully depleted. The expanded joint history matches the oracle within floating-point precision and leaves **8.571429** expected Health.
+
+Reproduce with `node --import tsx/esm scripts/diagnoseD248SevenJointStatusTypes.ts`; fixture: `scripts/fixtures/tennohubD248SevenJointStatusTypes20261213.json`. The regression is `keeps seven mutually exclusive status types joint through pool caps` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+This is a bounded single-target, one-hit, one-roll, first-tick oracle. It does not establish accuracy for larger status vectors, histories that exceed the existing state/outcome limits, Underframe superiority, or live-game parity. No weapon-specific mechanics changed.

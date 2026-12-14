@@ -221,7 +221,7 @@ const DOT_STATUS_COUNT_BITS = 5;
 const DOT_STATUS_COUNT_MASK = (1n << BigInt(DOT_STATUS_COUNT_BITS)) - 1n;
 const MAX_EXACT_DOT_PROCS_PER_TYPE = 31;
 const MAX_EXACT_JOINT_PROJECTILE_COUNT = 16;
-const MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT = 6;
+const MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT = 7;
 // These proc effects do not change later single-target hit damage in the same
 // trigger. Damage-changing, pool-changing, and immediate-DoT types stay out.
 const NEUTRAL_SAME_VOLLEY_STATUS_TYPES = new Set<StatusDamageType>([

@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D247 thirty-one-proc status-count boundary)
+## CURRENT CHECKPOINT — 2026-12-13 (D248 seven-type joint status boundary)
+
+- **Shared finite-encounter correction:** joint event history now admits seven participating status types instead of six. The existing 65,536 encounter-state ceiling and five-bit 0–31 per-type proc-count slots are unchanged; events beyond the joint-type or state/outcome bounds retain their fallback.
+- **Independent oracle:** one roll selects among seven equal status types; three possible DoTs each consume all 15 Health left after a 1-damage Impact hit. Exact enumeration gives **45/7 = 6.428571** expected status damage. The previous six-type fallback returned **15**, an **8.571429** overstatement that incorrectly removed all expected remaining Health. The new model matches the oracle within floating-point precision and leaves **8.571429** expected Health.
+- **Validation:** all **289** `targetDamage.test.ts` tests pass; the D248 diagnostic/oracle and fixture JSON parse pass; focused ESLint and `git diff --check` pass; `npm run build` passes TypeScript and transforms **999** modules (with the existing large-chunk warning).
+- **Fixture and script:** `scripts/fixtures/tennohubD248SevenJointStatusTypes20261213.json`, `scripts/diagnoseD248SevenJointStatusTypes.ts`.
+- **Limits:** synthetic single-target, one-impact, one-status-roll, first-tick oracle; it does not extend larger status vectors or histories that exceed existing state/outcome limits, and it makes no Underframe-superiority claim.
+
+## Historical checkpoint — 2026-12-13 (D247 thirty-one-proc status-count boundary)
 
 - **Shared finite-encounter correction:** packed status-count slots now use five bits and retain counts **0–31**, with the existing **65,536-state** ceiling unchanged. Eligible 31-roll status vectors remain discrete; 32-roll vectors that can exceed the slot use the bounded fallback.
 - **Independent oracle:** for a first Slash tick against 60 remaining Health, the exact 30- and 31-roll results match the binomial oracle with zero observed error. At 31 rolls, exact damage is **56.521602** versus **60** on the prior mean-count path. At 32 rolls, the fallback scores **60** versus **57.241702** exact (2.758298 difference).

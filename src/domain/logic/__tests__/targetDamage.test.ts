@@ -658,6 +658,62 @@ describe("target damage progress across defense pools", () => {
         expect(exactDamage(32)).toBeCloseTo(57.241702240891755, 10);
     });
 
+    it("keeps seven mutually exclusive status types joint through pool caps", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 16,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 1,
+            directDamagePerStatusBonus: 0.1,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: {
+                cold: 1,
+                puncture: 1,
+                corrosive: 1,
+                heat: 1,
+                slash: 1,
+                electricity: 1,
+                toxin: 1,
+            },
+            statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: {
+                slash: 600,
+                electricity: 600,
+                toxin: 600,
+            },
+            dotDamagePerApplicationByType: {
+                slash: 600,
+                electricity: 600,
+                toxin: 600,
+            },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // One status roll selects exactly one of seven types. The configured
+        // direct per-status bonus makes all seven count histories part of the
+        // joint event. A selected DoT type consumes the remaining 15 Health at
+        // its first tick. Exactly three of the seven possible rolls deal DoT,
+        // so the exact capped mean is 45/7.
+        expect(result.statusApplicationsByType.cold).toBeCloseTo(1 / 7, 10);
+        expect(result.statusApplicationsByType.puncture).toBeCloseTo(1 / 7, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(1 / 7, 10);
+        expect(result.statusApplicationsByType.heat).toBeCloseTo(1 / 7, 10);
+        expect(result.statusApplicationsByType.electricity).toBeCloseTo(1 / 7, 10);
+        expect(result.statusApplicationsByType.toxin).toBeCloseTo(1 / 7, 10);
+        expect(result.statusApplicationsByType.corrosive).toBeCloseTo(1 / 7, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(45 / 7, 10);
+        expect(result.remainingPools.health).toBeCloseTo(16 - 1 - 45 / 7, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("keeps fractional projectile count and DoT crit seeds in the same history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },
