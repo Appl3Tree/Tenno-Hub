@@ -1,0 +1,126 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "swapSize": 4,
+  "selectionSeed": 20261461,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 56,
+  "optimizerBuild": [
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Caustic Induction",
+      "rank": 3
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Split Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 235143.74786222642,
+  "optimizerDamageInWindow": 1175718.739311132,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 235143.74786222642,
+    "damageInWindow": 1175718.739311132,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 1091,
+  "optimizerElapsedMs": 77885.7,
+  "rawProposalUniverse": 25710300,
+  "rawProposalsExamined": 223,
+  "rawProposalCoveragePercent": 0.001,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 28.7,
+  "scoringElapsedMs": 9101.5,
+  "improvementsFound": 0,
+  "bestSampledDps": 57442.88466763793,
+  "bestSampledDamageInWindow": 287214.42333818966,
+  "bestSampledRemovedMods": [
+    "Rime Rounds",
+    "High Voltage",
+    "Caustic Induction",
+    "Split Chamber"
+  ],
+  "bestSampledAddedMods": [
+    "Fast Hands",
+    "Hammer Shot",
+    "Vigilante Fervor",
+    "Vital Sense"
+  ],
+  "topImprovements": []
+}
