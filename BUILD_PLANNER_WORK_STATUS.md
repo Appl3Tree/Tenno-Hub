@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D250 two-roll seven-type status oracle)
+## CURRENT CHECKPOINT — 2026-12-13 (D251 post-D248 cross-class exact one-mod neighborhoods)
+
+- **Optimizer audit:** rescored every exact legal one-mod add, remove, and replacement around the D249 Realistic finite Expected TTK candidates for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. Across **1,495** neighbors (420 / 308 / 363 / 404), no profile has an improving one-mod move. Candidate builds, TTKs, capacity legality, and Forma counts reproduce D249.
+- **Scores:** **1.346154s / 2 Forma**, **11.171772s / 3**, **27.000000s / 3**, and **3.473684s / 2**, respectively. Optimizer search evaluated **2,926** candidates and took **437.853s** total in local Node; this excludes exact-neighbor rescoring and is not controlled/browser latency.
+- **Fixture and reproduction:** `scripts/fixtures/tennohubD251CrossClassExactOneModNeighborhoodPostD24820261213.json`; commands are listed under D251 in `BUILD_PLANNER_BENCHMARK.md`.
+- **Limits:** this is a full-catalog single-mod neighborhood check, not coordinated multi-mod or global search. D249's same-model Underframe replay remains non-native comparison evidence; no broad superiority claim follows.
+
+## Historical checkpoint — 2026-12-13 (D250 two-roll seven-type status oracle)
 
 - **Shared finite-encounter validation:** extended the D248 joint-status oracle from one to two independent rolls over seven equally weighted status types. Slash, Electricity, and Toxin consume all 15 Health remaining after Impact when selected; the other four types have no configured DoT.
 - **Independent result:** exhaustive enumeration of all **49 ordered roll pairs** gives **495/49 = 10.102041** expected status damage and **4.897959** expected Health remaining. The simulator matches within floating-point precision. The prior six-type fallback returned **15** damage on this profile.

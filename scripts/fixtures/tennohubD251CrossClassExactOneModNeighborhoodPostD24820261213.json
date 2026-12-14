@@ -1,0 +1,77 @@
+{
+  "id": "D251-CROSS-CLASS-EXACT-ONE-MOD-NEIGHBORHOODS-POST-D248-20261213",
+  "method": {
+    "objective": "Tenno-Hub finite Expected TTK",
+    "conditionalState": "Realistic",
+    "capacity": "Eight standard slots, Catalyst, max-rank search, up to three Forma; Exilus and Arcanes off.",
+    "comparison": "Each candidate and every exact legal one-mod add/remove/replacement is scored by the same current model. Candidate builds and scores reproduce the D249 cross-class replay.",
+    "limits": "A no-improving-one-mod result is a local neighborhood check, not exhaustive multi-mod/global-optimality, native Underframe parity, or live-game evidence. Optimizer elapsed times exclude neighbor rescoring and are uncontrolled local Node timings."
+  },
+  "profiles": [
+    {
+      "weapon": "Lex Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": { "health": 100000, "shields": 0, "overguard": 0, "armor": 3000 },
+      "candidatePool": 113,
+      "eligibleFullPoolCandidates": 63,
+      "optimizerTtkSeconds": 1.3461538461538458,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 43473,
+      "exactLegalOneModNeighbors": 420,
+      "bestOneModNeighborTtkSeconds": 1.3461538461538458,
+      "bestOneModNeighborImprovement": false,
+      "candidateMatchesD249Replay": true
+    },
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": { "health": 2000000, "shields": 0, "overguard": 0, "armor": 3000 },
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 60,
+      "optimizerTtkSeconds": 11.171771647867578,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 291560,
+      "exactLegalOneModNeighbors": 308,
+      "bestOneModNeighborTtkSeconds": 11.171771647867578,
+      "bestOneModNeighborImprovement": false,
+      "candidateMatchesD249Replay": true
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": { "health": 2000000, "shields": 0, "overguard": 0, "armor": 2700 },
+      "candidatePool": 112,
+      "eligibleFullPoolCandidates": 59,
+      "optimizerTtkSeconds": 26.99999999999999,
+      "optimizerFormaUsed": 3,
+      "optimizerElapsedMs": 49004.9,
+      "exactLegalOneModNeighbors": 363,
+      "bestOneModNeighborTtkSeconds": 26.99999999999999,
+      "bestOneModNeighborImprovement": false,
+      "candidateMatchesD249Replay": true
+    },
+    {
+      "weapon": "Acceltra Prime",
+      "attack": "Rocket Explosion",
+      "faction": "Corpus",
+      "target": { "health": 2000000, "shields": 500000, "overguard": 500000, "armor": 300 },
+      "candidatePool": 110,
+      "eligibleFullPoolCandidates": 61,
+      "optimizerTtkSeconds": 3.473684210526312,
+      "optimizerFormaUsed": 2,
+      "optimizerElapsedMs": 53815.5,
+      "exactLegalOneModNeighbors": 404,
+      "bestOneModNeighborTtkSeconds": 3.473684210526312,
+      "bestOneModNeighborImprovement": false,
+      "candidateMatchesD249Replay": true
+    }
+  ],
+  "totalExactLegalOneModNeighbors": 1495,
+  "totalOptimizerCandidateEvaluations": 2926,
+  "totalOptimizerElapsedMs": 437853.4,
+  "profilesHaveNoImprovingOneModMove": true,
+  "allCandidatesMatchD249Replay": true
+}
