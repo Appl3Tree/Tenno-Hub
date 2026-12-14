@@ -562,7 +562,7 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
-    it("retains sixteen same-type DoT procs after widening to five-bit counts", () => {
+    it("retains sixteen same-type DoT procs after widening to six-bit counts", () => {
         const evaluate = (statusRollsPerAttack: number) => simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },
             health: 35,
@@ -599,7 +599,7 @@ describe("target damage progress across defense pools", () => {
         const sixteenRolls = evaluate(16);
 
         // Each roll selects Slash or Radiation equally. Fifteen and sixteen
-        // both fit the widened five-bit slot, and the oracle includes the
+        // both fit the six-bit status-count slot, and the oracle includes the
         // 30-Health pool cap.
         expect(fifteenRolls.statusApplicationsByType.slash).toBeCloseTo(7.5, 10);
         expect(fifteenRolls.statusApplicationsByType.radiation).toBeCloseTo(7.5, 10);
@@ -611,7 +611,7 @@ describe("target damage progress across defense pools", () => {
         expect(exactDamage(16)).toBeCloseTo(27.661529541015625, 10);
     });
 
-    it("retains thirty-one same-type DoT procs at the five-bit count boundary", () => {
+    it("tracks up to sixty-three same-type DoT procs in a six-bit count slot", () => {
         const evaluate = (statusRollsPerAttack: number) => simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },
             health: 65,
@@ -643,19 +643,25 @@ describe("target damage progress across defense pools", () => {
             binomialProbability(rolls, slashProcs) * Math.min(60, slashProcs * 4),
         ).reduce((sum, damage) => sum + damage, 0);
 
-        const thirtyOneRolls = evaluate(31);
         const thirtyTwoRolls = evaluate(32);
+        const sixtyThreeRolls = evaluate(63);
+        const sixtyFourRolls = evaluate(64);
 
-        // Thirty-one fits a five-bit status-count slot; 32 may overflow it.
-        // The independent binomial oracle includes the 60-Health pool cap.
-        expect(thirtyOneRolls.statusApplicationsByType.slash).toBeCloseTo(15.5, 10);
-        expect(thirtyOneRolls.statusApplicationsByType.radiation).toBeCloseTo(15.5, 10);
-        expect(thirtyOneRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(31), 10);
-        expect(thirtyOneRolls.statusDamageByPool.health).toBeCloseTo(56.52160210907459, 10);
-        expect(thirtyOneRolls.remainingPools.health).toBeCloseTo(65 - 5 - exactDamage(31), 10);
+        // 63 rolls fit one six-bit status-count slot and retain all 64 possible
+        // Slash/Radiation count pairs. The independent oracle includes the
+        // 60-Health pool cap. A 64-roll outcome can exceed the packed range and
+        // stays on the bounded mean-field fallback.
         expect(thirtyTwoRolls.statusApplicationsByType.slash).toBeCloseTo(16, 10);
-        expect(thirtyTwoRolls.statusDamageByPool.health).toBeCloseTo(60, 10);
-        expect(exactDamage(32)).toBeCloseTo(57.241702240891755, 10);
+        expect(thirtyTwoRolls.statusApplicationsByType.radiation).toBeCloseTo(16, 10);
+        expect(thirtyTwoRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(32), 10);
+        expect(thirtyTwoRolls.statusDamageByPool.health).toBeCloseTo(57.241702240891755, 10);
+        expect(thirtyTwoRolls.remainingPools.health).toBeCloseTo(65 - 5 - exactDamage(32), 10);
+        expect(sixtyThreeRolls.statusApplicationsByType.slash).toBeCloseTo(31.5, 10);
+        expect(sixtyThreeRolls.statusApplicationsByType.radiation).toBeCloseTo(31.5, 10);
+        expect(sixtyThreeRolls.statusDamageByPool.health).toBeCloseTo(exactDamage(63), 10);
+        expect(sixtyThreeRolls.statusDamageByPool.health).toBeCloseTo(59.9999698132841, 10);
+        expect(sixtyThreeRolls.remainingPools.health).toBeCloseTo(65 - 5 - exactDamage(63), 10);
+        expect(sixtyFourRolls.statusDamageByPool.health).toBeCloseTo(60, 10);
     });
 
     it("keeps seven mutually exclusive status types joint through pool caps", () => {

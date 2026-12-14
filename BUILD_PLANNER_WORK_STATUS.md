@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D274 exact DoT proc-count boundary)
+
+- **Shared math correction:** weighted status events now retain exact per-type DoT counts through 63 rolls in each packed history slot (six bits). The previous five-bit boundary sent 32-roll events to mean-field despite only 33 joint Slash/Radiation count outcomes; for a capped synthetic Slash oracle, this overstated expected Health damage from **57.241702** to **60**.
+- **Exact boundary checks:** 32- and 63-roll Slash/Radiation cases now match independent binomial expectations (**57.241702240892** and **59.999969813284** Health damage). A 64-roll event can exceed the packed range and remains on the bounded fallback (**60** in the capped oracle).
+- **Validation / limits:** `targetDamage.test.ts` passes **303/303**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The synchronized port-80 checkout also passes the **303-test** file and TypeScript build. The widened slots increase packed state-key width but do not change damage formulas; histories beyond 63 same-type procs per event remain bounded mean-field.
+- **Fixture:** `scripts/fixtures/tennohubD274SixtyThreeDotProcs20261214.json`; reproduction is under D274 in `BUILD_PLANNER_BENCHMARK.md`. This synthetic oracle validates the shared cap-and-count transition only; it is not a live-game or Underframe-parity result.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D273 cross-class replay after active DoT slot-index cache)
 
 - **Cross-class parity:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D270's exact optimizer builds, finite Expected TTK scores, captured-list scores, Forma counts, and candidate-evaluation counts. Candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; Underframe-list TTKs remain **1.923077s / 43.000000s / 46.204201s / 6.100000s**.

@@ -1,0 +1,52 @@
+{
+  "id": "D274-EXACT-DOT-PROC-COUNT-BOUNDARY-20261214",
+  "date": "2026-12-14",
+  "scope": "shared finite-encounter DoT count and Health-cap math",
+  "oracle": {
+    "directImpactDamage": 5,
+    "healthBeforeAttack": 65,
+    "healthCapForSlashFirstTick": 60,
+    "weightedStatuses": ["slash", "radiation"],
+    "probabilityPerStatus": 0.5,
+    "slashDamagePerProc": 4,
+    "exactSlashDamage": "sum_{k=0..n} Binomial(n,k,0.5) * min(60,4k)"
+  },
+  "results": [
+    {
+      "statusRolls": 32,
+      "exactCountsRetained": true,
+      "expectedSlashApplications": 16,
+      "expectedRadiationApplications": 16,
+      "expectedCappedSlashHealthDamage": 57.2417022408918,
+      "previousFiveBitFallbackDamage": 60
+    },
+    {
+      "statusRolls": 63,
+      "exactCountsRetained": true,
+      "expectedSlashApplications": 31.5,
+      "expectedRadiationApplications": 31.5,
+      "expectedCappedSlashHealthDamage": 59.9999698132841
+    },
+    {
+      "statusRolls": 64,
+      "exactCountsRetained": false,
+      "fallback": "bounded mean-field",
+      "expectedSlashApplications": 32,
+      "expectedRadiationApplications": 32,
+      "expectedCappedSlashHealthDamage": 60
+    }
+  ],
+  "packing": {
+    "bitsPerStatusTypePerAttack": 6,
+    "maximumExactProcsPerTypePerEvent": 63,
+    "trackedCohortSlots": 24,
+    "packedKeyBits": 144,
+    "encoding": "BigInt"
+  },
+  "reproduction": "npx vitest run src/domain/logic/__tests__/targetDamage.test.ts",
+  "limitations": [
+    "Synthetic shared-math oracle; not live-game validation.",
+    "Status counts above the packed boundary and other distribution overflow continue through bounded fallback.",
+    "No Underframe parity or optimizer superiority claim is made."
+  ]
+}

@@ -1,3 +1,21 @@
+# D274-EXACT-DOT-PROC-COUNT-BOUNDARY-20261214
+
+The weighted same-event DoT history packed each status-type count into five bits, so it represented 0–31 procs per type. A 32-roll event choosing Slash or Radiation equally has only 33 joint count outcomes, within the existing 65,536-outcome bound, but exceeded the packed count range and fell back to mean-field. Against a 65-Health target with 5 direct Impact damage, a 60-damage cap on first-tick Slash damage, and 4 damage per Slash proc, the fallback reported 60 expected Health damage from status. Exact binomial enumeration gives **57.2417022408918**.
+
+Each packed count slot now uses six bits (0–63); the 32-roll event is retained exactly. At 63 rolls, all 64 possible Slash/Radiation count pairs fit and the same independent capped binomial oracle gives **59.9999698132841**. At 64 rolls, a possible per-type count can be 64, outside the packed range; the event retains the bounded mean-field fallback, which reports 60 in this capped oracle. The six-bit counts occupy 144 bits across 24 cohort slots, so the existing BigInt state key remains required. Damage formulas and the fallback policy are unchanged.
+
+Validation: `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts` passes **303/303**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The synchronized port-80 checkout also passes the focused **303-test** file and TypeScript build. The regression is `tracks up to sixty-three same-type DoT procs in a six-bit count slot` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+This is a synthetic shared-history boundary oracle, not a live-game or Underframe parity result. Counts that exceed the packed range or other existing distribution bounds continue through the bounded fallback.
+
+Reproduce the regression with:
+
+```powershell
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts
+```
+
+Fixture: `scripts/fixtures/tennohubD274SixtyThreeDotProcs20261214.json`.
+
 # D273-CROSS-CLASS-REPLAY-AFTER-ACTIVE-DOT-SLOT-INDEX-CACHE-20261214
 
 Replayed the D270 saved Underframe mod lists and current Tenno-Hub candidates through the same Realistic finite Expected TTK model after D272. All optimizer candidate builds, candidate counts, Forma counts, candidate TTKs/DPS, and captured-list TTKs/DPS reproduce D270 exactly.
