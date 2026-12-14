@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D257 cross-attack status/pool oracle)
+## CURRENT CHECKPOINT — 2026-12-14 (D258 finite-encounter optimizer profiling)
+
+- **Measured bottleneck:** profiled a full Braton Prime / Realistic / 2,000,000 Health / 3,000 Armor Expected TTK search. V8 self-time samples placed about **21.7s** in garbage collection, **20.9s** in encounter pool-state key construction, **19.6s** in the encounter simulator itself, and **9.4s** in `calculateBuild`. These are instrumented desktop Node samples, not browser Worker timings.
+- **Discarded experiment:** a temporary rewrite removed intermediate arrays from state-key formatting and preserved the exact optimizer result: same eight mods, **11.171772s** TTK, and 510 reported candidate evaluations. Its unprofiled run took **310.101s**, versus **291.803s** for the preceding D256 Braton run. These are uncontrolled single runs, so they do not establish a regression, but they show no speedup; the code change was reverted.
+- **Validation:** the temporary representation passed all **292/292** `targetDamage.test.ts` tests, reproduced the D257 exact oracle, and passed TypeScript, focused ESLint, and diff checks. The current production source is unchanged from D257; no search budget or encounter math was modified.
+- **Limits / next work:** the profiler is one weapon/profile and its timings include instrumentation. State-key allocation and encounter transitions remain potential shared-model performance work; exact math coverage and optimizer behavior remain the priority, and browser latency is still unmeasured.
+
+## Historical checkpoint — 2026-12-14 (D257 cross-attack status/pool oracle)
 
 - **Shared encounter validation:** added a two-hit independent oracle for a 50% status roll over twelve equally weighted types. The first proc can boost the next hit, whose damage is capped by the remaining Health.
 - **Result:** exhaustive 13-branch accounting gives **2.0375** expected direct damage and **0.0375** Health remaining. The D254 model matches; the prior seven-type fallback scored **2.050009**, overcounting damage by applying the mean status bonus before the Health cap.

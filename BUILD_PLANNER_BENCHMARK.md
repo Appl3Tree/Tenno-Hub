@@ -11468,3 +11468,17 @@ npx tsc -b
 ```
 
 Fixture: `scripts/fixtures/tennohubD257TwelveTypeStatusAcrossHits20261214.json`. To reproduce the prior-cutoff control, temporarily set `MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT` to 7 in `targetDamage.ts` and rerun the diagnostic. This synthetic two-hit oracle does not establish optimizer improvement, full event-history accuracy, Underframe parity, or live-game behavior.
+
+# D258-BRATON-FINITE-ENCOUNTER-PROFILE-20261214
+
+A V8 CPU profile of one Braton Prime / Normal Attack / Grineer / Realistic finite Expected TTK optimization reported **272.575s** from the optimizer and reproduced the D255/D256 eight-mod candidate at **11.171772s** TTK with **510** reported candidate evaluations. The profile sampled approximately **21.7s** in garbage collection, **20.9s** in encounter pool-state key construction, **19.6s** in `simulateExpectedWeaponEncounter` self time, and **9.4s** in `calculateBuild`. Those self-time samples are instrumented desktop Node measurements and should not be added as inclusive stage durations or interpreted as browser latency.
+
+A temporary state-key formatting rewrite removed intermediate arrays and passed the 292-test target-damage suite and D257 oracle, with matching TypeScript and lint checks. The unprofiled optimizer replay still selected the same candidate and TTK, but reported **310.101s**. The preceding D256 Braton run reported **291.803s**. Because these are uncontrolled single runs, they do not establish that the rewrite caused a slowdown; they provide no evidence of a speedup, so the rewrite was reverted and no production change was retained.
+
+Profile command:
+
+```powershell
+node --cpu-prof --cpu-prof-dir=.tmp-D258-full-profile --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts "--weapon=Braton Prime" --output=scripts/fixtures/tennohubD258BratonOptimizerProfileReplay20261214.json
+```
+
+The comparison result is already recorded in `scripts/fixtures/tennohubD255CrossClassExpectedTtkPostD25420261214.json`; the temporary profile files and timing-only output were not retained. This is a single-weapon profiling experiment, not a controlled performance result, exact-neighborhood audit, browser Worker measurement, or Underframe superiority claim.
