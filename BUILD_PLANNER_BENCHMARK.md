@@ -11244,3 +11244,22 @@ An independent Binomial(n, 0.5) oracle covers one 5-damage Impact hit against 25
 Reproduce with `node --import tsx/esm scripts/diagnoseD244SevenProcDotBudget.ts`; fixture: `scripts/fixtures/tennohubD244SevenProcDotBudget20261213.json`. All **286** `targetDamage.test.ts` tests, test-project TypeScript, focused ESLint, `git diff --check`, and the production build passed.
 
 This is a one-hit, one-tick, two-status synthetic boundary check. It does not validate projectile-specific DoT seeds, kill-history branches, eight-plus-roll accuracy, broader optimizer quality, or Underframe superiority.
+
+# D245-POST-D244-CROSS-CLASS-UNDERFRAME-REPLAY-20261213
+
+Replayed the four saved Underframe Auto Build lists and Tenno-Hub optimizer candidates on the same Realistic finite Expected TTK targets and equal eight-slot/Catalyst/three-Forma limits after D244. The optimizer reproduced the same candidate mod lists and scores recorded at D215:
+
+- Lex Prime, Grineer / 100,000 Health / 3,000 Armor: **1.923077 → 1.346154s** (30.00% lower).
+- Braton Prime, Grineer / 2,000,000 Health / 3,000 Armor: **43.000000 → 11.171772s** (74.02% lower).
+- Gram Prime, Grineer / 2,000,000 Health / 2,700 Armor: **46.204201 → 27.000000s** (41.56% lower).
+- Acceltra Prime Rocket Explosion, Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor: **6.100000 → 3.473684s** (43.05% lower).
+
+All lists fit the shared three-Forma budget. The 2,926 optimizer evaluations totaled **433.961s** in local Node, with Braton taking 287.327s. The prior D215 run totaled 671.709s; these are uncontrolled single-run timings and do not establish a performance change or browser Worker latency.
+
+Fixture: `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkPostD24420261213.json`. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkPostD24420261213.json
+```
+
+This is same-model build-choice evidence. Underframe's native objective is not matched, and it does not establish native parity, broad superiority, or live-game accuracy. No scoring code changed in this replay.

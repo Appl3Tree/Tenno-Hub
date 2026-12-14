@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D244 seven-proc DoT count boundary)
+## CURRENT CHECKPOINT — 2026-12-13 (D245 post-D244 cross-class Underframe replay)
+
+- **Shared-model comparison:** replayed four saved Underframe Auto Build lists and the current optimizer candidates on the same Realistic finite Expected TTK targets and equal eight-slot/Catalyst/three-Forma limits. The post-D244 run reproduced D215's exact candidate mod lists and TTK scores: Lex **1.923→1.346s** (30.00% lower), Braton **43.000→11.172s** (74.02%), Gram **46.204→27.000s** (41.56%), and Acceltra **6.100→3.474s** (43.05%).
+- **Search cost:** 2,926 candidate evaluations took **433.961s** in local Node (Braton 287.327s). This is one run, not a controlled latency comparison or browser Worker measurement.
+- **Fixture:** `scripts/fixtures/tennohubUnderframeCrossClassExpectedTtkPostD24420261213.json`; reproduction command and limits are recorded under D245 in `BUILD_PLANNER_BENCHMARK.md`.
+- **Limits:** same-model build-choice evidence only. Underframe's native objective is not matched; these results do not establish native parity, broad superiority, or live-game accuracy.
+
+## Historical checkpoint — 2026-12-13 (D244 seven-proc DoT count boundary)
 
 - **Shared finite-encounter correction:** three-bit per-type DoT history slots now retain counts **0–7**. This lets eligible seven-roll status vectors remain discrete through capped first-tick damage instead of collapsing to mean applications.
 - **Independent oracle:** with one 5-damage hit leaving 20 Health, equal Slash/Radiation odds, and four first-tick damage per Slash proc, exact binomial enumeration and the simulator both give **13.71875** expected damage at seven rolls; the prior mean-count result was **14**. Six rolls also match exactly. Eight rolls remain bounded: **16** modeled versus **15.265625** exact (0.734375 difference).
