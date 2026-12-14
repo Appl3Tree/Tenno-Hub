@@ -11409,3 +11409,22 @@ npm run build
 ```
 
 Fixture: `scripts/fixtures/tennohubD254TwelveJointStatusTypes20261214.json`. This one-hit oracle validates bounded pool capping only; no optimizer audit or Underframe comparison was run specifically for D254. No global optimality, native parity, or live-game accuracy claim follows.
+
+# D255-POST-D254-CROSS-CLASS-EXPECTED-TTK-REPLAY-20261214
+
+Replayed the four D249 Realistic finite Expected TTK profiles after widening the joint status-type bound from seven to all 15 catalog types. All candidate mod sets, captured-list scores, candidate scores, capacity checks, and Forma counts reproduce D249 exactly.
+
+| Weapon / attack | Captured-list TTK | Candidate TTK | Reduction | Candidates evaluated | Forma |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.923077s | 1.346154s | 30.00% | 679 | 2 |
+| Braton Prime / Normal Attack | 43.000000s | 11.171772s | 74.02% | 510 | 3 |
+| Gram Prime / Normal Attack | 46.204201s | 27.000000s | 41.56% | 510 | 3 |
+| Acceltra Prime / Rocket Explosion | 6.100000s | 3.473684s | 43.05% | 1,227 | 2 |
+
+The four optimizer calls totaled **435.100s** in this uncontrolled local Node run; it is not browser Worker latency. Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD255CrossClassExpectedTtkPostD25420261214.json
+```
+
+Fixture: `scripts/fixtures/tennohubD255CrossClassExpectedTtkPostD25420261214.json`. This confirms candidate replay only; no new exact-neighbor scan was run. The objective and captured target histories are shared-model comparisons, not native Underframe parity, global optimality, broad superiority, or live-game accuracy evidence.
