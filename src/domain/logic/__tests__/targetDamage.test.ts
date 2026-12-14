@@ -960,6 +960,88 @@ describe("target damage progress across defense pools", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(exactFirstTickDamage, 10);
     });
 
+    it("keeps seven-roll Slash crit seeds exact for fractional projectile counts", () => {
+        const rollsPerProjectile = 7;
+        const evaluate = (projectileCount: number) => simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 25,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            expectedProjectiles: projectileCount,
+            expectedDamageMultiplier: projectileCount,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(projectileCount),
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack: projectileCount * rollsPerProjectile,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+        const exactOracle = (projectileCount: number) => {
+            let directDamage = 0;
+            let firstTickDamage = 0;
+            const criticalOutcomeProbability = 1 / (2 ** projectileCount);
+            for (let criticalMask = 0; criticalMask < 2 ** projectileCount; criticalMask++) {
+                const criticalCount = Array.from(
+                    { length: projectileCount },
+                    (_, index) => Number((criticalMask & (1 << index)) !== 0),
+                );
+                const rawDirectDamage = criticalCount.reduce(
+                    (sum, isCritical) => sum + 5 * (isCritical ? 3 : 1),
+                    0,
+                );
+                const remainingHealth = Math.max(0, 25 - rawDirectDamage);
+                directDamage += criticalOutcomeProbability * Math.min(25, rawDirectDamage);
+                const enumerateStatusCounts = (projectileIndex: number, probability: number, tickDamage: number) => {
+                    if (projectileIndex >= projectileCount) {
+                        firstTickDamage += criticalOutcomeProbability * probability *
+                            Math.min(remainingHealth, tickDamage);
+                        return;
+                    }
+                    for (let slashProcs = 0; slashProcs <= rollsPerProjectile; slashProcs++) {
+                        const binomial = (() => {
+                            let coefficient = 1;
+                            for (let index = 1; index <= slashProcs; index++) {
+                                coefficient = coefficient * (rollsPerProjectile - index + 1) / index;
+                            }
+                            return coefficient / (2 ** rollsPerProjectile);
+                        })();
+                        const normalizedCritSeed = criticalCount[projectileIndex] === 1 ? 1.5 : 0.5;
+                        enumerateStatusCounts(
+                            projectileIndex + 1,
+                            probability * binomial,
+                            tickDamage + slashProcs * (24 / 6) * normalizedCritSeed,
+                        );
+                    }
+                };
+                enumerateStatusCounts(0, 1, 0);
+            }
+            return { directDamage, firstTickDamage };
+        };
+
+        const floorOracle = exactOracle(1);
+        const ceilingOracle = exactOracle(2);
+        const fractionalOracle = {
+            directDamage: (floorOracle.directDamage + ceilingOracle.directDamage) / 2,
+            firstTickDamage: (floorOracle.firstTickDamage + ceilingOracle.firstTickDamage) / 2,
+        };
+        const result = evaluate(1.5);
+
+        expect(floorOracle.firstTickDamage).toBeCloseTo(8.3515625, 12);
+        expect(ceilingOracle.firstTickDamage).toBeCloseTo(5.730804443359375, 12);
+        expect(fractionalOracle.firstTickDamage).toBeCloseTo(7.0411834716796875, 12);
+        expect(result.directDamageByPool.health).toBeCloseTo(fractionalOracle.directDamage, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(fractionalOracle.firstTickDamage, 10);
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(5.25, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(5.25, 10);
+    });
+
     it("matches exact floor and ceiling pool-conditioned projectile histories", () => {
         const evaluate = (expectedProjectiles: number, statusRollsPerAttack: number) =>
             simulateExpectedWeaponEncounter({

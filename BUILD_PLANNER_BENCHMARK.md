@@ -1,3 +1,23 @@
+# D298-FRACTIONAL-PROJECTILE-DOT-SEED-HISTORIES-THROUGH-511-20261214
+
+Raised the fractional-projectile presence gate to the same **511 rolls per projectile** limit as the exact joint status/DoT seed-vector paths. Fractional multishot still branches over its canonical floor/ceiling projectile counts, and the existing per-vector outcome and encounter-state budgets remain in force.
+
+The synthetic profile uses 1.5 expected projectiles, seven status rolls per projectile, Slash/Radiation weights of 1:1, a 50% critical chance, and 25 Health. The independent oracle enumerates one- and two-projectile critical masks and `Binomial(7, 0.5)` Slash counts, then averages the exact floor/ceiling results. Direct damage is **14.375** and first-tick Slash damage is **7.0411834717**; the model matches both. The old fractional fallback returned **10.625** Slash damage. Expected status applications are **5.25 Slash + 5.25 Radiation**.
+
+`targetDamage.test.ts` passes **306/306**; TypeScript, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The build retains its existing large-chunk warning. This is an independent synthetic boundary oracle, not live-game accuracy or Underframe parity evidence.
+
+Reproduce the oracle and regression with:
+
+```powershell
+node --import tsx/esm scripts/diagnoseD298FractionalProjectileDotSeedBoundary.ts > scripts/fixtures/tennohubD298FractionalProjectileDotSeedBoundary20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b --pretty false
+npx eslint src/domain/logic/targetDamage.ts src/domain/logic/__tests__/targetDamage.test.ts scripts/diagnoseD298FractionalProjectileDotSeedBoundary.ts
+git diff --check
+```
+
+Fixture: `scripts/fixtures/tennohubD298FractionalProjectileDotSeedBoundary20261214.json`. Regression: `keeps seven-roll Slash crit seeds exact for fractional projectile counts` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 # D297-PER-PROJECTILE-DOT-SEED-HISTORIES-THROUGH-511-20261214
 
 Removed the last six-roll-per-projectile ceiling from per-projectile DoT seed histories. The exact seed-vector path now permits up to **511 rolls per projectile**, subject to the existing **512-vector outcome limit**, per-type count bound, and encounter transition budgets. Unsupported or over-budget attacks still use the bounded aggregate path.

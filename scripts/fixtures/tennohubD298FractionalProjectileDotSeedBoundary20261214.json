@@ -1,0 +1,25 @@
+{
+  "method": "Independent per-projectile Binomial(7, 0.5) Slash-count and critical-mask oracle, averaged across the canonical one/two-projectile branches for expected multishot 1.5",
+  "expectedProjectiles": 1.5,
+  "rollsPerProjectile": 7,
+  "floorOracle": {
+    "directDamage": 10,
+    "firstTickDamage": 8.3515625
+  },
+  "ceilingOracle": {
+    "directDamage": 18.75,
+    "firstTickDamage": 5.730804443359375
+  },
+  "exactFractionalOracle": {
+    "directDamage": 14.375,
+    "firstTickDamage": 7.0411834716796875
+  },
+  "modeledDirectDamage": 14.375,
+  "modeledFirstTickDamage": 7.0411834716796875,
+  "statusApplicationsByType": {
+    "slash": 5.25,
+    "radiation": 5.25
+  },
+  "remainingHealth": 3.5838165283203125,
+  "exactMatches": true
+}

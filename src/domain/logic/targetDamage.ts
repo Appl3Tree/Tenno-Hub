@@ -6740,7 +6740,8 @@ export function simulateExpectedWeaponEncounter(
                 finiteNonNegative(attackInput.singleProjectileDamageBonus ?? input.singleProjectileDamageBonus ?? 0) <= 1e-9 &&
                 !attackInput.autoSpoolShotSequenceRule &&
                 !input.autoSpoolShotSequenceRule &&
-                finiteNonNegative(input.statusRollsPerAttack ?? 0) / attackExpectedProjectiles <= 6 + 1e-9 &&
+                finiteNonNegative(input.statusRollsPerAttack ?? 0) / attackExpectedProjectiles <=
+                    MAX_EXACT_JOINT_STATUS_ROLLS_PER_PROJECTILE + 1e-9 &&
                 (attackInput.statusProcWeightsByType ?? input.statusProcWeightsByType) !== undefined &&
                 (finiteNonNegative((attackInput.statusProcWeightsByType ?? input.statusProcWeightsByType)?.tau ?? 0) <= 0 ||
                     exactTauHistoryAvailableForFractionalAttack) &&
