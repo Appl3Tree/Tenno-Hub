@@ -1,0 +1,123 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261441,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 56,
+  "optimizerBuild": [
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "High Voltage",
+      "rank": 3
+    },
+    {
+      "name": "Caustic Induction",
+      "rank": 3
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Split Chamber",
+      "rank": 5
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 235143.74786222642,
+  "optimizerDamageInWindow": 1175718.739311132,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 235143.74786222642,
+    "damageInWindow": 1175718.739311132,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 1091,
+  "optimizerElapsedMs": 76768.3,
+  "rawProposalUniverse": 43120,
+  "rawProposalsExamined": 312,
+  "rawProposalCoveragePercent": 0.724,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 41.026,
+  "scoringElapsedMs": 15412.5,
+  "improvementsFound": 0,
+  "bestSampledDps": 199981.90525511233,
+  "bestSampledDamageInWindow": 999909.5262755617,
+  "bestSampledRemovedMods": [
+    "Caustic Induction",
+    "Primed Bane Of Corpus"
+  ],
+  "bestSampledAddedMods": [
+    "Bane Of Corpus",
+    "Stormbringer"
+  ],
+  "topImprovements": []
+}

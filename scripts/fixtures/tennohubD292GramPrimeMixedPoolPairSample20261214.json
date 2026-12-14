@@ -1,0 +1,123 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "swapSize": 2,
+  "selectionSeed": 20261443,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 53,
+  "optimizerBuild": [
+    {
+      "name": "True Steel",
+      "rank": 5
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fever Strike",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Magnetic Rush",
+      "rank": 3
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 57,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 49469.72542195684,
+  "optimizerDamageInWindow": 247348.62710978423,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "True Steel",
+        "rank": 5
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Magnetic Rush",
+        "rank": 3
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 49469.72542195684,
+    "damageInWindow": 247348.62710978423,
+    "capacity": {
+      "used": 57,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 995,
+  "optimizerElapsedMs": 49753.7,
+  "rawProposalUniverse": 38584,
+  "rawProposalsExamined": 201,
+  "rawProposalCoveragePercent": 0.521,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 63.682,
+  "scoringElapsedMs": 8324.3,
+  "improvementsFound": 0,
+  "bestSampledDps": 34539.770335427806,
+  "bestSampledDamageInWindow": 172698.85167713903,
+  "bestSampledRemovedMods": [
+    "True Steel",
+    "Organ Shatter"
+  ],
+  "bestSampledAddedMods": [
+    "Gladiator Might",
+    "Spoiled Strike"
+  ],
+  "topImprovements": []
+}

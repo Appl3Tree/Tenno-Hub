@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D291 mixed-pool candidate one-mod neighborhoods)
+## CURRENT CHECKPOINT — 2026-12-14 (D292 mixed-pool pair-swap samples)
+
+- **Coordinated optimizer check:** sampled 128 exact legal two-mod replacements around each D290 Braton Prime, Lex Prime, and Gram Prime candidate on the Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict-window profile. Each optimizer baseline reproduces D290.
+- **Results:** no improving pair across **384 legal samples**. Best sampled scores are Braton **199,981.91**, Lex **215,688.45**, and Gram **34,539.77 DPS**, all below their respective **235,143.75 / 320,619.35 / 49,469.73 DPS** baselines. The sampler examined **769 of 129,612 raw proposals (0.593%)**, so this is a sparse miss check, not exhaustive pair search.
+- **Cost / boundary:** optimizer runs took **193.851s** total and pair scoring took **29.423s** in uncontrolled desktop Node runs; these are not browser Worker timings. This does not establish global optimality or native Underframe superiority. No production code changed.
+- **Fixtures:** `scripts/fixtures/tennohubD292{BratonPrime,LexPrime,GramPrime}MixedPoolPairSample20261214.json`; seeds, commands, and details are in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D291 mixed-pool candidate one-mod neighborhoods)
 
 - **Exact candidate scans:** reran the three D290 Corpus mixed-pool profiles and scored every exact legal one-mod add/remove/replacement around each optimizer candidate. The candidates reproduce D290 and remain capacity-legal with three Forma.
 - **Results:** no improving neighbor across **933 legal moves**: Braton **235,143.75 → 234,237.46 DPS** (223 moves), Lex **320,619.35 → 320,615.31 DPS** (353 moves), and Gram **49,469.73 → 48,269.60 DPS** (357 moves). The arrows show candidate → best neighbor; Lex's closest neighbor is only **4.05 DPS** lower.
