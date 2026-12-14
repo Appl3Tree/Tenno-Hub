@@ -1,0 +1,126 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "swapSize": 4,
+  "selectionSeed": 20261358,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 59,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Pestilence",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Heated Charge",
+      "rank": 10
+    },
+    {
+      "name": "Scorch",
+      "rank": 3
+    },
+    {
+      "name": "Semi-Pistol Cannonade",
+      "rank": 5
+    },
+    {
+      "name": "Expel Grineer",
+      "rank": 5
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 2,
+    "legal": true
+  },
+  "optimizerDps": 19999.999999999993,
+  "optimizerDamageInWindow": 99999.99999999997,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Pestilence",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Heated Charge",
+        "rank": 10
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Expel Grineer",
+        "rank": 5
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 19999.999999999993,
+    "damageInWindow": 99999.99999999997,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 2
+    }
+  },
+  "optimizerCandidatesEvaluated": 638,
+  "optimizerElapsedMs": 28784.3,
+  "rawProposalUniverse": 31858820,
+  "rawProposalsExamined": 144,
+  "rawProposalCoveragePercent": 0,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 44.444,
+  "scoringElapsedMs": 3314,
+  "improvementsFound": 0,
+  "bestSampledDps": 4735.102072461445,
+  "bestSampledDamageInWindow": 23675.51036230722,
+  "bestSampledRemovedMods": [
+    "Primed Heated Charge",
+    "Semi-Pistol Cannonade",
+    "Expel Grineer",
+    "Pistol Elementalist"
+  ],
+  "bestSampledAddedMods": [
+    "Gunslinger",
+    "Heated Charge",
+    "Quickdraw",
+    "Sure Shot"
+  ],
+  "topImprovements": []
+}

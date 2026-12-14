@@ -1,0 +1,126 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "swapSize": 4,
+  "selectionSeed": 20261359,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 56,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Caustic Induction",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Split Chamber",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 59,
+    "limit": 60,
+    "formaUsed": 3,
+    "legal": true
+  },
+  "optimizerDps": 72455.86876475812,
+  "optimizerDamageInWindow": 362279.3438237906,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 72455.86876475812,
+    "damageInWindow": 362279.3438237906,
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 3
+    }
+  },
+  "optimizerCandidatesEvaluated": 431,
+  "optimizerElapsedMs": 27665.4,
+  "rawProposalUniverse": 25710300,
+  "rawProposalsExamined": 265,
+  "rawProposalCoveragePercent": 0.001,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 24.151,
+  "scoringElapsedMs": 6058.7,
+  "improvementsFound": 0,
+  "bestSampledDps": 14202.291024846569,
+  "bestSampledDamageInWindow": 71011.45512423285,
+  "bestSampledRemovedMods": [
+    "Primed Bane Of Grineer",
+    "Vital Sense",
+    "Serration",
+    "Split Chamber"
+  ],
+  "bestSampledAddedMods": [
+    "Amalgam Serration",
+    "Continuous Misery",
+    "Crash Course",
+    "Shred"
+  ],
+  "topImprovements": []
+}

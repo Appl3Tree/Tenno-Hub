@@ -1,3 +1,27 @@
+# D287-POST-D284-STRICT-FIVE-SECOND-CROSS-CLASS-FOUR-MOD-SAMPLES-20261214
+
+Sampled **64 exact legal four-mod replacements** around each D284 Realistic strict `[0,5s)` Average DPS candidate. All four optimizer builds and baseline scores reproduce D284; all sampled builds remain legal within eight slots, a Catalyst, and up to three Forma.
+
+| Weapon / attack | Baseline 5s DPS | Best sampled DPS | Legal four-mod builds | Raw proposals examined / universe | Seed | Optimizer time | Sample scoring time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 20,000.000 | 4,735.102 | 64 | 144 / 31,858,820 | 20261358 | 28.784s | 3.314s |
+| Braton Prime / Normal Attack | 72,455.869 | 14,202.291 | 64 | 265 / 25,710,300 | 20261359 | 27.665s | 6.059s |
+| Gram Prime / Normal Attack | 12,015.058 | 4,257.397 | 64 | 157 / 20,497,750 | 20261360 | 42.266s | 2.885s |
+| Acceltra Prime / Rocket Explosion | 593,246.547 | 215,995.033 | 64 | 155 / 27,650,700 | 20261361 | 40.314s | 7.289s |
+
+No sampled four-mod replacement improved the optimizer baseline across **256 legal builds**. The sampler examined **721 of 105,717,570 raw tuples (0.000682%)**; this is an extremely sparse coordinated-change miss check. Optimizer calls totaled **139.029s** and sample scoring took **19.547s** in uncontrolled desktop Node runs, not browser Worker measurements.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --seed=20261358 --swap-size=4 > scripts/fixtures/tennohubD287LexPrimeFixedWindowFourModSamplePostD28420261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker '--weapon=Braton Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --seed=20261359 --swap-size=4 > scripts/fixtures/tennohubD287BratonPrimeFixedWindowFourModSamplePostD28420261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --samples=64 --seed=20261360 --swap-size=4 > scripts/fixtures/tennohubD287GramPrimeFixedWindowFourModSamplePostD28420261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --worker '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=64 --seed=20261361 --swap-size=4 > scripts/fixtures/tennohubD287AcceltraPrimeFixedWindowFourModSamplePostD28420261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD287LexPrimeFixedWindowFourModSamplePostD28420261214.json`, `scripts/fixtures/tennohubD287BratonPrimeFixedWindowFourModSamplePostD28420261214.json`, `scripts/fixtures/tennohubD287GramPrimeFixedWindowFourModSamplePostD28420261214.json`, and `scripts/fixtures/tennohubD287AcceltraPrimeFixedWindowFourModSamplePostD28420261214.json`. This sample does not establish global optimality, native Underframe parity/superiority, or live-game accuracy.
+
 # D286-POST-D284-STRICT-FIVE-SECOND-CROSS-CLASS-TRIPLE-SAMPLES-20261214
 
 Sampled **64 exact legal three-mod replacements** around each D284 Realistic strict `[0,5s)` Average DPS candidate. All four optimizer builds and baseline scores reproduce D284; sampled builds are legal within eight slots, a Catalyst, and up to three Forma.

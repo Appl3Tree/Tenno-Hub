@@ -1,0 +1,126 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "swapSize": 4,
+  "selectionSeed": 20261360,
+  "targetDistanceMeters": null,
+  "conditionalState": {
+    "mode": "realistic",
+    "externalStacks": null
+  },
+  "scoringWindowSeconds": 5,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 53,
+  "optimizerBuild": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "True Steel",
+      "rank": 5
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    }
+  ],
+  "optimizerCapacity": {
+    "used": 60,
+    "limit": 60,
+    "formaUsed": 1,
+    "legal": true
+  },
+  "optimizerDps": 12015.058410252383,
+  "optimizerDamageInWindow": 60075.29205126192,
+  "comparisonBaseline": {
+    "source": "tennoHubOptimizer",
+    "mods": [
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "True Steel",
+        "rank": 5
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      }
+    ],
+    "damagePerSecond": 12015.058410252383,
+    "damageInWindow": 60075.29205126192,
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaUsed": 1
+    }
+  },
+  "optimizerCandidatesEvaluated": 1070,
+  "optimizerElapsedMs": 42265.6,
+  "rawProposalUniverse": 20497750,
+  "rawProposalsExamined": 157,
+  "rawProposalCoveragePercent": 0.001,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 40.764,
+  "scoringElapsedMs": 2885.3,
+  "improvementsFound": 0,
+  "bestSampledDps": 4257.397220285993,
+  "bestSampledDamageInWindow": 21286.986101429964,
+  "bestSampledRemovedMods": [
+    "Primed Fury",
+    "Primed Smite Grineer",
+    "Volcanic Edge",
+    "True Steel"
+  ],
+  "bestSampledAddedMods": [
+    "Fury",
+    "Gladiator Vice",
+    "Molten Impact",
+    "Spoiled Strike"
+  ],
+  "topImprovements": []
+}
