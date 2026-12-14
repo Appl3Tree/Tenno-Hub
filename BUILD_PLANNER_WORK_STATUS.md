@@ -2,7 +2,13 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D274 exact DoT proc-count boundary)
+## CURRENT CHECKPOINT — 2026-12-14 (D275 cross-class replay after exact DoT proc-count widening)
+
+- **Cross-class parity:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D273's exact candidate builds, scores, candidate-evaluation counts, Forma/capacity results, and captured-list scores after D274. Candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; captured-list TTKs remain **1.923077s / 43.000000s / 46.204201s / 6.100000s**.
+- **Runtime:** optimizer calls took **42.367s / 269.555s / 46.407s / 51.433s**, totaling **409.762s**, versus D273's **405.542s** (**1.04% higher**) in these uncontrolled desktop Node runs. This is not browser Worker latency or a controlled performance comparison.
+- **Fixture / limits:** `scripts/fixtures/tennohubD275CrossClassExpectedTtkAfterDotCountWidening20261214.json`; reproduction is under D275 in `BUILD_PLANNER_BENCHMARK.md`. This four-profile replay found no candidate or score changes and is not native Underframe parity, broad superiority, or global-optimality evidence. No production code changed for D275.
+
+## Historical checkpoint — 2026-12-14 (D274 exact DoT proc-count boundary)
 
 - **Shared math correction:** weighted status events now retain exact per-type DoT counts through 63 rolls in each packed history slot (six bits). The previous five-bit boundary sent 32-roll events to mean-field despite only 33 joint Slash/Radiation count outcomes; for a capped synthetic Slash oracle, this overstated expected Health damage from **57.241702** to **60**.
 - **Exact boundary checks:** 32- and 63-roll Slash/Radiation cases now match independent binomial expectations (**57.241702240892** and **59.999969813284** Health damage). A 64-roll event can exceed the packed range and remains on the bounded fallback (**60** in the capped oracle).

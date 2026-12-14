@@ -1,3 +1,26 @@
+# D275-CROSS-CLASS-REPLAY-AFTER-EXACT-DOT-PROC-COUNT-WIDENING-20261214
+
+Replayed the same four Realistic finite Expected TTK profiles after D274 widened the packed DoT proc-count slots. All candidate mod lists, exact candidate TTKs/DPS, candidate-evaluation counts, Forma/capacity results, and captured Underframe-list TTKs/DPS reproduce D273 exactly.
+
+| Weapon / attack | Captured-list TTK | Candidate TTK | Candidate evaluations | Optimizer time D273 | Optimizer time D275 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.923077s | 1.346154s | 679 | 41.588s | 42.367s |
+| Braton Prime / Normal Attack | 43.000000s | 11.171772s | 510 | 266.721s | 269.555s |
+| Gram Prime / Normal Attack | 46.204201s | 27.000000s | 510 | 46.554s | 46.407s |
+| Acceltra Prime / Rocket Explosion | 6.100000s | 3.473684s | 1,227 | 50.679s | 51.433s |
+
+The four optimizer calls totaled **405.542s** in D273 and **409.762s** after D274 (**1.04% higher**) in these single uncontrolled desktop Node runs. The run shows no candidate or score change and does not establish a performance regression; it is not browser Worker latency or a repeated controlled benchmark.
+
+These are bounded shared-model build-choice results. Underframe's native objective/state is not matched, so they do not establish native parity, broad superiority, or global optimality.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD275CrossClassExpectedTtkAfterDotCountWidening20261214.json
+```
+
+Fixture: `scripts/fixtures/tennohubD275CrossClassExpectedTtkAfterDotCountWidening20261214.json`.
+
 # D274-EXACT-DOT-PROC-COUNT-BOUNDARY-20261214
 
 The weighted same-event DoT history packed each status-type count into five bits, so it represented 0–31 procs per type. A 32-roll event choosing Slash or Radiation equally has only 33 joint count outcomes, within the existing 65,536-outcome bound, but exceeded the packed count range and fell back to mean-field. Against a 65-Health target with 5 direct Impact damage, a 60-damage cap on first-tick Slash damage, and 4 damage per Slash proc, the fallback reported 60 expected Health damage from status. Exact binomial enumeration gives **57.2417022408918**.
