@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D229 post-D226 pair holdout)
+
+- **Pair replacement revalidation:** reran the four D224 seeded Realistic finite Expected TTK two-mod samples after D226 changed simultaneous scheduled-event status expiry.
+- **Results:** **512 legal pairs, zero improvements**. Lex, Braton, Gram, and Acceltra Prime each scored 128 legal pairs and regenerated the exact D215 candidate set, exact TTK, and Forma count. The sampler examined **900 of 203,392 raw proposals (0.442%)**.
+- **Best sampled TTKs:** Lex **1.802885s**, Braton **27.997868s**, Gram **35.000000s**, and Acceltra **7.000000s**; each remains slower than its optimizer baseline.
+- **Fixture:** `scripts/fixtures/tennohubD229CrossClassExpectedTtkPostD226PairHoldout20261213.json`.
+- **Limits:** sparse coordinated-pair samples across four profiles; not exhaustive or global-optimality evidence. No production code changed. Optimizer times are uncontrolled desktop Node measurements, not browser Worker latency.
+- **Next:** refresh the four-mod sample, then continue shared simultaneous pool/status/death math audits; weapon-specific mechanics remain paused.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D228 post-D226 exact neighborhoods)
 
 - **Post-fix full-pool checks:** reran the exact legal one-mod add/remove/replace audit for the four D215 Realistic finite Expected TTK candidates under the D226 simultaneous-event correction.

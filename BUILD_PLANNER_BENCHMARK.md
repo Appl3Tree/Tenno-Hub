@@ -11081,3 +11081,15 @@ After the D226 simultaneous scheduled-event status-expiry correction, reran the 
 | Acceltra Prime / Rocket Explosion | 3.4736842105s | 404 | 3.4736842105s | 0 |
 
 The **1,495** post-fix legal neighbors contain no improvement. All four regenerated candidate mod sets, exact scores, and Forma counts match D215; each baseline build is capacity-legal. These exhaustive one-mod neighborhoods do not test coordinated multi-mod changes or prove global optimality. The D223–D225 pair/four-mod samples still predate D226. Same-model comparisons are not native Underframe parity/superiority or live-game accuracy evidence. Optimizer times are uncontrolled local Node measurements, not browser Worker latency. Full profiles, exact best-neighbor records, and reproduction commands: `scripts/fixtures/tennohubD228CrossClassExpectedTtkPostD226ExactOneMod20261213.json`.
+# D229-CROSS-CLASS-EXPECTED-TTK-POST-D226-PAIR-HOLDOUT-20261213
+
+Repeated the D224 seeded four-profile Realistic finite Expected TTK pair holdout after D226 changed shared simultaneous scheduled-event status expiry. Each profile regenerated its Auto Optimize baseline, then scored 128 exact legal two-mod replacements with the same saved seed.
+
+| Profile | Seed | Baseline TTK | Legal pairs | Raw proposals examined | Best sampled TTK | Improvements |
+|---|---:|---:|---:|---:|---:|---:|
+| Lex Prime | 20261213 | 1.3461538462s | 128 | 194 | 1.8028846154s | 0 |
+| Braton Prime | 20261216 | 11.1717716479s | 128 | 278 | 27.9978678813s | 0 |
+| Gram Prime | 20261214 | 27.0000000000s | 128 | 222 | 35.0000000000s | 0 |
+| Acceltra Prime / Rocket Explosion | 20261215 | 3.4736842105s | 128 | 206 | 7.0000000000s | 0 |
+
+Across all four profiles, **512 exact legal pairs** scored with no improvement. The sampler examined **900 of 203,392 raw proposals (0.442%)**. All regenerated baselines match D215 by mod set, exact score, and Forma count; all sampled builds are capacity-legal. This is sparse local search evidence, not exhaustive or global-optimality evidence, native Underframe parity/superiority, or live-game accuracy. Optimizer timing is uncontrolled local Node time, not browser Worker latency. Per-profile seeds, candidate details, and best samples: `scripts/fixtures/tennohubD229CrossClassExpectedTtkPostD226PairHoldout20261213.json`.
