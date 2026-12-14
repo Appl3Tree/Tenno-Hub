@@ -4249,8 +4249,11 @@ export function simulateExpectedWeaponEncounter(
                 : state.pools;
             let stateStatusModifiers = statusModifiers;
             if (exactViralStackHistoryEnabled && state.viralStackExpiries !== undefined) {
+                // The event loop expires queues after the final scheduled event
+                // at a timestamp, so a tick at the exact expiry still gets the
+                // stack's damage bonus.
                 const activeViralStacks = state.viralStackExpiries.filter(
-                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                    (expiresAt) => expiresAt > eventTime - 1e-9,
                 ).length;
                 const configuredViralBonus = finiteNonNegative(statusModifiers.viralHealthDamageBonus ?? 0);
                 const baseViralBonus = Math.max(
@@ -4268,7 +4271,7 @@ export function simulateExpectedWeaponEncounter(
             if (exactMagneticBreakStackHistoryEnabled && state.statusCountStackExpiriesByType !== undefined) {
                 const expectedQueueMagneticBonus = expectedLinearStackBonus("magnetic", 1, 0.25);
                 const activeMagneticStacks = (state.statusCountStackExpiriesByType.magnetic ?? [])
-                    .filter((expiresAt) => expiresAt > eventTime + 1e-9).length;
+                    .filter((expiresAt) => expiresAt > eventTime - 1e-9).length;
                 const exactMagneticBonus = activeMagneticStacks > 0
                     ? 1 + 0.25 * (activeMagneticStacks - 1)
                     : 0;

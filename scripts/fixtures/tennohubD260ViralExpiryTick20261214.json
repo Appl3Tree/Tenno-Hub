@@ -1,0 +1,33 @@
+{
+  "id": "D260-VIRAL-STACKS-THROUGH-EXPIRY-TICK-20261214",
+  "method": {
+    "target": "100 Health without defenses or direct damage; a second 10-Health run checks per-history caps and DoT kills. One two-projectile attack schedules six Toxin ticks at t=1 through t=6.",
+    "statuses": "Enumerate the same fourteen equally weighted non-Magnetic status weights and Tau-generated fractional rolls as D259.",
+    "expiryOrder": "Viral and Toxin statuses both expire at t=6. The encounter processes scheduled ticks before expiring statuses at that timestamp, so Viral applies to the final Toxin tick.",
+    "exactOracle": "The 1,200 mutually exclusive proc histories give 0.478129984181154 damage per Toxin tick and 2.868779905086925 across six ticks."
+  },
+  "exactOutcomeCount": 1200,
+  "exactFirstTickDamage": 0.47812998418115416,
+  "exactSixTickDamage": 2.868779905086925,
+  "exactCappedDamage": 2.628006303632601,
+  "exactCappedKillProbability": 0.16348122627628445,
+  "priorObservedSixTickDamage": 2.7516193086608713,
+  "priorObservedCappedDamage": 2.5581738844389426,
+  "modeledFirstFiveTicks": 2.390649920905769,
+  "modeledSixthTick": 0.47812998418115393,
+  "modeledSixTickDamage": 2.868779905086923,
+  "remainingHealth": 97.1312200949131,
+  "modeledCappedDamage": 2.6280063036325974,
+  "cappedRemainingHealth": 7.371993696367405,
+  "exactStatusApplications": {
+    "toxin": 0.43316326530612165,
+    "viral": 0.43316326530612187,
+    "tau": 0.42857142857142877
+  },
+  "statusApplications": {
+    "toxin": 0.4331632653061222,
+    "viral": 0.43316326530612237,
+    "tau": 0.42857142857142855
+  },
+  "matchesExactOracle": true
+}

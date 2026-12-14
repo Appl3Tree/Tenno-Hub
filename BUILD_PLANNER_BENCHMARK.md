@@ -11503,3 +11503,24 @@ npm run build
 ```
 
 Fixtures: `scripts/fixtures/tennohubD259TauViralToxinCorrelation20261214.json` and `scripts/fixtures/tennohubD259CrossClassExpectedTtkAfterTauViral20261214.json`. Regression: `keeps Toxin and Viral rolls correlated when Tau changes the status-roll path` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+# D260-VIRAL-STACKS-THROUGH-EXPIRY-TICK-20261214
+
+The outer encounter processes scheduled ticks before expiring status stacks at that timestamp, but the exact Viral stack history filtered out stacks whose expiry equaled the tick time. This made Toxin's sixth tick at **t=6** lose the Viral multiplier even though both statuses expire at t=6. The per-tick exact Viral and Magnetic stack checks now use the same tick-before-expiry order as the encounter loop.
+
+An independent enumeration of **1,200** Tau/Toxin/Viral outcome histories gives **0.478129984181154** Health damage per Toxin tick and **2.868779905086925** over six ticks. The old model returned **2.751619308660871**, missing the final tick's Viral bonus. With a 10-Health cap, exact per-history damage is **2.628006303632601** and the target dies on **16.3481%** of histories; the old mean damage was **2.558173884438943**. The corrected model matches both unbounded and capped results.
+
+After this expiry correction, the same four cross-class Realistic finite Expected TTK candidates reproduce their D255/D259 mod sets and scores: Lex Prime **1.346154s**, Braton Prime **11.171772s**, Gram Prime **27.000000s**, and Acceltra Prime **3.473684s**. Captured-list scores, Forma counts, and capacity legality also match. The four optimizer calls evaluated **2,926** candidates in **439.767s** of uncontrolled local Node time. These are shared-model regression results, not native Underframe parity or superiority evidence.
+
+Validation: all **294/294** `targetDamage.test.ts` tests pass; the D260 diagnostic and fixture match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing large-chunk warning remains.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/diagnoseD260ExpiryTickViralStacks.ts
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD260CrossClassExpectedTtkAfterViralExpiry20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts
+npm run build
+```
+
+Fixtures: `scripts/fixtures/tennohubD260ViralExpiryTick20261214.json` and `scripts/fixtures/tennohubD260CrossClassExpectedTtkAfterViralExpiry20261214.json`. Regression: `applies Viral to Toxin's final tick at their shared expiry time` in `src/domain/logic/__tests__/targetDamage.test.ts`.

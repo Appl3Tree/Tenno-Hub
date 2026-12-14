@@ -7984,6 +7984,57 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(expectedFirstTickDamage, 12);
     });
 
+    it("applies Viral to Toxin's final tick at their shared expiry time", () => {
+        const statusTypes = [
+            "impact", "puncture", "slash", "heat", "cold", "electricity", "toxin",
+            "blast", "radiation", "gas", "corrosive", "viral", "void", "tau",
+        ] as const;
+        const input = {
+            damageByType: {},
+            health: 100,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 1,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: Object.fromEntries(statusTypes.map((type) => [type, 1])),
+            statusRollsPerAttack: 6,
+            statusImmuneTypes: ["magnetic"],
+            dotDamagePerAttackByType: { toxin: 5 },
+            dotDamagePerApplicationByType: { toxin: 5 },
+            toxinBypassesShields: true,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+            attackCountLimit: 1,
+        } as const;
+        const fiveTicks = simulateExpectedWeaponEncounter({ ...input, maxDurationSeconds: 5.1 });
+        const sixTicks = simulateExpectedWeaponEncounter({ ...input, maxDurationSeconds: 6.1 });
+        const cappedTarget = simulateExpectedWeaponEncounter({
+            ...input,
+            health: 10,
+            maxDurationSeconds: 6.1,
+        });
+        // Independent enumeration of the 1,200 Tau/Toxin/Viral status outcomes
+        // gives 0.478129984181154 damage per Toxin tick. Viral and Toxin both
+        // expire at t=6, so the sixth tick must still receive that multiplier.
+        const exactFirstTickDamage = 0.47812998418115416;
+
+        expect(fiveTicks.statusDamageByPool.health).toBeCloseTo(exactFirstTickDamage * 5, 10);
+        expect(sixTicks.statusDamageByPool.health).toBeCloseTo(exactFirstTickDamage * 6, 10);
+        expect(
+            sixTicks.statusDamageByPool.health - fiveTicks.statusDamageByPool.health,
+        ).toBeCloseTo(exactFirstTickDamage, 10);
+        expect(sixTicks.remainingPools.health).toBeCloseTo(100 - exactFirstTickDamage * 6, 10);
+        expect(sixTicks.timeToKillSeconds).toBeNull();
+        // The same 1,200 histories with a 10-Health target cap produce
+        // 2.628006303632601 expected damage, including branches killed by DoT.
+        expect(cappedTarget.statusDamageByPool.health).toBeCloseTo(2.628006303632601, 10);
+        expect(cappedTarget.remainingPools.health).toBeCloseTo(7.371993696367399, 10);
+    });
+
     it("retains each projectile's critical seed across multiple DoT types and pool caps", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 25 },

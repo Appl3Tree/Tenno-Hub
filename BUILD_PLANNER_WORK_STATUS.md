@@ -2,13 +2,21 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D259 Tau/Viral/DoT correlation)
+## CURRENT CHECKPOINT — 2026-12-14 (D260 status tick expiry ordering)
 
-- **Shared math correction:** the bounded Tau-sequenced status branch tracked damaging status counts but omitted Viral from the same event vector. When Toxin damage was scheduled, its tick could therefore be combined with a marginal Viral estimate. The branch now includes Viral alongside the tracked DoT types when it fits the existing three-status, 512-outcome bound.
-- **Exact oracle:** an independent 1,200-outcome two-projectile enumeration includes three base rolls per projectile and fractional extra rolls from Tau stacks on the first projectile. First Toxin tick damage is **0.478129984181154** by enumeration and **0.478129984181154** in the model; Toxin, Viral, and Tau applications also match. The initial one-projectile reproducer fell from **0.491555486572195** to its exact **0.471969487894075** result.
-- **Cross-class regression replay:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime keep their D255 candidate mod sets and finite Expected TTKs (**1.346154s / 11.171772s / 27.000000s / 3.473684s**). All candidates remain capacity-legal within three Forma. The four optimizer calls evaluated **2,926** candidates in **442.455s** of uncontrolled desktop Node time; this is not browser Worker latency.
-- **Validation:** all **293/293** `targetDamage.test.ts` tests pass; D259 diagnostic and fixture match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing large-chunk warning remains.
-- **Limits / next work:** Viral is added only when the bounded Tau event can retain it with the damaging types. Histories exceeding the joint-type/state budgets still use existing fallbacks. The cross-class replay is a regression guard; it does not test every Tau/Toxin/Viral combination or establish native Underframe parity or superiority.
+- **Shared math correction:** exact per-history Viral and Magnetic multipliers now remain active for a scheduled DoT tick at the same timestamp as their expiry. The encounter processes those ticks before expiring the status queues; the exact stack-history multiplier now follows that order.
+- **Exact oracle:** exhaustive enumeration of **1,200** Tau/Toxin/Viral outcomes gives **0.478129984181154** damage per Toxin tick and **2.868779905086925** over six ticks. The old tick-time check returned **2.751619308660871** because it removed Viral before the final tick. On a 10-Health target, the exact per-history capped result is **2.628006303632601** damage with a **16.3481%** kill probability; the old result was **2.558173884438943**.
+- **Cross-class replay:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce the D259 candidate sets, captured-list scores, and finite Expected TTK results. Candidates remain legal within three Forma. The four optimizer calls evaluated **2,926** candidates in **439.767s** of uncontrolled local Node time; this is not browser Worker latency.
+- **Validation:** all **294/294** `targetDamage.test.ts` tests pass; D260 diagnostic and fixture match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing large-chunk warning remains.
+- **Limits / next work:** the regression covers same-time Viral/Toxin expiry and a bounded Tau status path; other histories that exceed existing joint-state limits continue to use their current fallback. The cross-class replay is a regression guard, not native Underframe parity or superiority evidence.
+
+## Historical checkpoint — 2026-12-14 (D259 Tau/Viral/DoT correlation)
+
+- **Shared math correction:** the bounded Tau-sequenced status branch tracked damaging status counts but omitted Viral from the same event vector. When Toxin damage was scheduled, its tick could therefore be paired with a marginal Viral estimate. The branch now includes Viral alongside tracked DoT types when it fits the existing three-status, 512-outcome bound.
+- **Exact oracle:** an independent 1,200-outcome two-projectile enumeration includes three base rolls per projectile and fractional extra rolls from Tau stacks on the first projectile. First Toxin tick damage is **0.478129984181154** by enumeration and in the model; Toxin, Viral, and Tau applications also match. The initial one-projectile reproducer fell from **0.491555486572195** to its exact **0.471969487894075** result.
+- **Cross-class regression replay:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D255 candidates at **1.346154s / 11.171772s / 27.000000s / 3.473684s**. All candidates are legal within three Forma. Search took **442.455s** across 2,926 candidates in uncontrolled desktop Node time.
+- **Validation:** all **293/293** `targetDamage.test.ts` tests pass; D259 diagnostic and fixture match; TypeScript, focused ESLint, diff check, and the **999-module** production build pass.
+- **Limits:** Viral is added only when the bounded Tau event can retain it with the damaging types. This is not native Underframe parity or superiority evidence.
 
 ## Historical checkpoint — 2026-12-14 (D258 finite-encounter optimizer profiling)
 
