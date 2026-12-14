@@ -1,0 +1,114 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 2700 Armor",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 2700
+  },
+  "conditionalState": "realistic",
+  "seed": 20261221,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Condition Overload",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 26.99999999999999,
+  "optimizerDps": 74074.0740740741,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 68756.7,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 208,
+  "rawProposalCoveragePercent": 0.434,
+  "requestedSample": 128,
+  "sampledLegalMoves": 128,
+  "sampledLegalPairs": 128,
+  "legalAcceptanceRatePercent": 61.538,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 36.00000000000001,
+  "bestSampledDps": 55555.555555555606,
+  "maximumSampledDps": 55555.555555555606,
+  "maximumDpsSampleTtkSeconds": 36.00000000000001,
+  "bestSampledRemovedMods": [
+    "Primed Smite Grineer",
+    "Galvanized Steel"
+  ],
+  "bestSampledAddedMods": [
+    "Molten Impact",
+    "Organ Shatter"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Condition Overload",
+        "rank": 5
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Molten Impact",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

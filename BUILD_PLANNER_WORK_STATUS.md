@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D270 cross-class replay after Heat critical seeds)
+## CURRENT CHECKPOINT — 2026-12-14 (D271 Braton and Gram optimizer neighborhoods after Heat critical seeds)
+
+- **Exact one-mod neighborhoods:** Braton Prime / Normal Attack on Grineer / 2,000,000 Health / 3,000 Armor has no improving legal one-mod move across **308** neighbors; baseline and best neighbor are **11.171772s**. Gram Prime / Normal Attack on Grineer / 2,000,000 Health / 2,700 Armor has no improving legal one-mod move across **363** neighbors; baseline and best neighbor are **27.000000s**. Both optimizer builds match D270 and use three Forma.
+- **Two-mod samples:** seed **20261220** sampled **128** legal Braton pairs with no improvement; best sampled TTK was **20.181301s**, and the sampler examined **306/49,560** raw proposals (**0.617%**). Seed **20261221** sampled **128** legal Gram pairs with no improvement; best sampled TTK was **36.000000s**, and the sampler examined **208/47,908** raw proposals (**0.434%**).
+- **Runtime / limits:** recorded optimizer calls took **360.747s / 73.009s** for Braton / Gram full-pool audits and **424.838s / 68.757s** for pair-sample calls in uncontrolled desktop Node time. Pair rescoring and exact-neighbor scoring time is not included in those optimizer-call values; these are not browser Worker timings. These bounded local checks do not establish global optimality or native Underframe superiority.
+- **Fixtures / reproduction:** the four D271 exact-neighbor and pair-sample fixtures are listed under D271 in `BUILD_PLANNER_BENCHMARK.md`. Continue with shared-math accuracy, practical optimizer latency, and broader benchmark checks.
+
+## Historical checkpoint — 2026-12-14 (D270 cross-class replay after Heat critical seeds)
 
 - **Same-model comparison:** re-scored saved Underframe mod lists and current Tenno-Hub Realistic finite Expected TTK candidates for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime on the captured target profiles. Candidate TTK remains **1.346154s / 11.171772s / 27.000000s / 3.473684s**, against captured-list **1.923077s / 43.000000s / 46.204201s / 6.100000s**. The corresponding same-model reductions are **30.00% / 74.02% / 41.56% / 43.05%**.
 - **Stability / capacity:** all four candidate builds exactly match the D266 build lists and scores; none of these four finite TTK profiles changed after D269. Candidates use **2 / 3 / 3 / 2 Forma** and evaluated **679 / 510 / 510 / 1,227** candidates.

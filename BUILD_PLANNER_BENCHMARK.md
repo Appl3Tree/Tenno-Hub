@@ -1,3 +1,27 @@
+# D271-BRATON-GRAM-OPTIMIZER-NEIGHBORHOODS-AFTER-HEAT-CRITICAL-SEEDS-20261214
+
+Rechecked exact one-mod neighborhoods and seeded two-mod replacements for the Braton Prime and Gram Prime candidates from D270 after D269's bounded Heat critical-seed correction. Targets, Realistic condition state, and three-Forma capacity limits match D270.
+
+| Weapon / attack | Exact legal one-mod neighbors | Baseline TTK | Best one-mod TTK | Exact improvement | Pair seed / legal sample | Best sampled TTK | Raw proposal coverage |
+| --- | ---: | ---: | ---: | --- | --- | ---: | ---: |
+| Braton Prime / Normal Attack | 308 | 11.171772s | 11.171772s | No | 20261220 / 128 | 20.181301s | 306 / 49,560 (0.617%) |
+| Gram Prime / Normal Attack | 363 | 27.000000s | 27.000000s | No | 20261221 / 128 | 36.000000s | 208 / 47,908 (0.434%) |
+
+All sampled pairs were legal within three Forma. Neither exact one-mod scan nor pair sample found an improvement. The samples are sparse and do not establish multi-mod global optimality. The saved optimizer builds and scores exactly match D270.
+
+The recorded optimizer calls took **360.747s** (Braton) and **73.009s** (Gram) in the full-pool audits, and **424.838s** / **68.757s** in the pair-sample calls. These values measure optimizer calls only; exact-neighbor and pair rescoring time is excluded. All timings are uncontrolled desktop Node, not browser Worker latency. No native Underframe replay is included.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=3000 --state=realistic --slots=8 --forma=3 | Set-Content -Path scripts/fixtures/tennohubD271BratonPrimeExactOneModAfterHeatCrit20261214.json -Encoding utf8NoBOM
+npx tsx scripts/auditExpectedTtkPairSample.ts --worker --weapon="Braton Prime" --attack="Normal Attack" --samples=128 --seed=20261220 --swap-size=2 --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --output=scripts/fixtures/tennohubD271BratonPrimePairSampleAfterHeatCrit20261214.json
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=2700 --state=realistic --slots=8 --forma=3 | Set-Content -Path scripts/fixtures/tennohubD271GramPrimeExactOneModAfterHeatCrit20261214.json -Encoding utf8NoBOM
+npx tsx scripts/auditExpectedTtkPairSample.ts --worker --weapon="Gram Prime" --attack="Normal Attack" --samples=128 --seed=20261221 --swap-size=2 --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --output=scripts/fixtures/tennohubD271GramPrimePairSampleAfterHeatCrit20261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD271BratonPrimeExactOneModAfterHeatCrit20261214.json`, `scripts/fixtures/tennohubD271BratonPrimePairSampleAfterHeatCrit20261214.json`, `scripts/fixtures/tennohubD271GramPrimeExactOneModAfterHeatCrit20261214.json`, and `scripts/fixtures/tennohubD271GramPrimePairSampleAfterHeatCrit20261214.json`.
+
 # D270-CROSS-CLASS-UNDERFRAME-REPLAY-AFTER-HEAT-CRITICAL-SEEDS-20261214
 
 Replayed saved Underframe mod lists and Tenno-Hub's current Realistic finite Expected TTK optimizer candidates for four weapon classes after D269. Both lists are rescored by the same current Tenno-Hub model on each target shown below. The captured Underframe list may have been generated for a different target; its native optimizer objective is not assumed to match this finite Expected TTK objective.
