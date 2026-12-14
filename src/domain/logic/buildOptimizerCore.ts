@@ -2777,6 +2777,9 @@ const WINDOW_DPS_BEAM_WIDTH = 512;
 const WINDOW_DPS_BEAM_WIDTH_PER_FILLED_COUNT = 128;
 const WINDOW_DPS_BEAM_WIDTH_PER_THEME = 48;
 const EXPECTED_ENCOUNTER_SEED_LIMIT = 12;
+// Fixed-window scoring depends on finite status timing more than its fast proxy
+// captures. Exact-score more proxy-diverse finalists without widening the beam.
+const WINDOW_DPS_ENCOUNTER_SEED_LIMIT = 24;
 const COMBO_REFINE_SHORTLIST = 10;
 const COMBO_REFINE_MAX_SWAPS = 3;
 
@@ -3229,6 +3232,9 @@ function beamSearch(
         }
     }
     if (isFiniteEncounterGoal(goal) && !lockedSlots.some(Boolean) && beam.length > 1) {
+        const encounterSeedLimit = goal === "windowDps"
+            ? WINDOW_DPS_ENCOUNTER_SEED_LIMIT
+            : EXPECTED_ENCOUNTER_SEED_LIMIT;
         const maxFilledCount = Math.max(...beam.map((state) => state.filledCount));
         const finalists = beam.filter((state) => state.filledCount === maxFilledCount);
         const seenBuilds = new Set<string>();
@@ -3249,12 +3255,12 @@ function beamSearch(
             if (seenThemes.has(theme)) continue;
             seenThemes.add(theme);
             takeFinalist(state);
-            if (expectedEncounterSeeds.length >= EXPECTED_ENCOUNTER_SEED_LIMIT) break;
+            if (expectedEncounterSeeds.length >= encounterSeedLimit) break;
         }
-        if (expectedEncounterSeeds.length < EXPECTED_ENCOUNTER_SEED_LIMIT) {
+        if (expectedEncounterSeeds.length < encounterSeedLimit) {
             for (const state of finalists) {
                 takeFinalist(state);
-                if (expectedEncounterSeeds.length >= EXPECTED_ENCOUNTER_SEED_LIMIT) break;
+                if (expectedEncounterSeeds.length >= encounterSeedLimit) break;
             }
         }
     }
@@ -3469,6 +3475,7 @@ const ENCOUNTER_WINDOW_DPS_REFINE_PASSES = 9;
 // After proxy-led refinement, exact-scan the full legal one-mod neighborhood
 // until it stalls. The small cap bounds latency if successive swaps keep moving.
 const WINDOW_DPS_EXACT_NEIGHBOR_PASSES = 4;
+const WINDOW_DPS_ALTERNATE_SEED_REFINE_PASSES = ENCOUNTER_WINDOW_DPS_REFINE_PASSES - 1;
 const ENCOUNTER_PAIR_ELEMENTAL_STATUS_TEMPO_RESERVE = 1;
 const ENCOUNTER_PAIR_TTK_ELEMENTAL_STATUS_CRITICAL_RESERVE = 8;
 const ENCOUNTER_TTK_FACTION_BASE_TRANSITION_RESERVE = 2;
@@ -4140,6 +4147,13 @@ function refineBuildByExpectedEncounter(
     arcaneEffect: Partial<ModEffect> | null,
     capacitySlots: Array<{ mod: ModEntry; rank: number; polarity: string }>,
     expectedEncounterSeeds: Array<{ mods: ModEntry[]; ranks: number[] }> = [],
+    passLimitOverride?: number,
+    refineAlternateWindowSeeds = true,
+    sharedExactCache?: Map<string, {
+        score: number;
+        timeToKillSeconds: number | null;
+        encounter: ExpectedWeaponEncounterResult | null;
+    }>,
 ): {
     slots: (ModEntry | null)[];
     ranks: number[];
@@ -4158,6 +4172,12 @@ function refineBuildByExpectedEncounter(
         capacityConfig,
         lockedSlots = [],
     } = opts;
+    const alternateSearchTarget = getTargetProfileAssumptions(targetFaction, opts.targetProfileOverride);
+    const hasMixedFiniteDefensePools = [
+        alternateSearchTarget.health,
+        alternateSearchTarget.shields,
+        alternateSearchTarget.overguard,
+    ].filter((pool) => pool > 0).length > 1;
     let slots = [...initialSlots];
     let ranks = [...initialRanks];
     let polarities = [...initialPolarities];
@@ -4179,7 +4199,7 @@ function refineBuildByExpectedEncounter(
         ...extraEffects,
         ...(scoringArcaneEffect ? [normalizeArcaneEffect(scoringArcaneEffect)] : []),
     ];
-    const exactCache = new Map<string, {
+    const exactCache = sharedExactCache ?? new Map<string, {
         score: number;
         timeToKillSeconds: number | null;
         encounter: ExpectedWeaponEncounterResult | null;
@@ -4248,7 +4268,10 @@ function refineBuildByExpectedEncounter(
     }
 
     const seedAssignments = new Set<string>();
-    for (const seed of expectedEncounterSeeds) {
+    const primaryEncounterSeeds = goal === "windowDps"
+        ? expectedEncounterSeeds.slice(0, EXPECTED_ENCOUNTER_SEED_LIMIT)
+        : expectedEncounterSeeds;
+    for (const seed of primaryEncounterSeeds) {
         const assigned = assignModsToSlots(
             seed.mods,
             seed.ranks,
@@ -4294,9 +4317,9 @@ function refineBuildByExpectedEncounter(
         }
     }
 
-    const refinePassLimit = goal === "windowDps"
+    const refinePassLimit = passLimitOverride ?? (goal === "windowDps"
         ? ENCOUNTER_WINDOW_DPS_REFINE_PASSES + WINDOW_DPS_EXACT_NEIGHBOR_PASSES
-        : goal === "timeToKill" ? ENCOUNTER_TTK_REFINE_PASSES : ENCOUNTER_REFINE_PASSES;
+        : goal === "timeToKill" ? ENCOUNTER_TTK_REFINE_PASSES : ENCOUNTER_REFINE_PASSES);
     let highOrderTtkSearchUsed = false;
     for (let pass = 0; pass < refinePassLimit; pass++) {
         const hasMagneticDefenseTargetPool = hasMagneticDefensePool(targetFaction, opts.targetProfileOverride);
@@ -6662,6 +6685,49 @@ function refineBuildByExpectedEncounter(
             current = bestScore;
             refined = true;
         }
+    }
+
+    if (
+        goal === "windowDps" &&
+        hasMixedFiniteDefensePools &&
+        refineAlternateWindowSeeds &&
+        expectedEncounterSeeds.length > EXPECTED_ENCOUNTER_SEED_LIMIT
+    ) {
+        // Mixed pools make strict-window value especially sensitive to finite
+        // status timing. Keep the legacy top-seed basin fully refined, then
+        // independently refine the next proxy-diverse seed group. Selecting
+        // the best raw seed from all 24 before descent can enter a weaker basin
+        // and discard a stronger result found from the original 12.
+        const alternateOptions = { ...opts, optimizeArcane: false };
+        const alternate = refineBuildByExpectedEncounter(
+            weapon,
+            initialSlots,
+            initialRanks,
+            initialPolarities,
+            candidates,
+            goal,
+            alternateOptions,
+            extraEffects,
+            currentArcaneEffect,
+            capacitySlots,
+            expectedEncounterSeeds.slice(EXPECTED_ENCOUNTER_SEED_LIMIT, WINDOW_DPS_ENCOUNTER_SEED_LIMIT),
+            WINDOW_DPS_ALTERNATE_SEED_REFINE_PASSES,
+            false,
+            exactCache,
+        );
+        candidatesEvaluated += alternate.candidatesEvaluated;
+        if (isFiniteObjectiveBetter(goal, alternate, current)) {
+            slots = alternate.slots;
+            ranks = alternate.ranks;
+            polarities = alternate.polarities;
+            current = {
+                score: alternate.score,
+                timeToKillSeconds: alternate.timeToKillSeconds,
+                encounter: null,
+            };
+            refined = true;
+        }
+        refined = refined || alternate.refined;
     }
 
     return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };

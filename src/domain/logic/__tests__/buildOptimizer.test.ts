@@ -2101,6 +2101,23 @@ describe("fixed-window DPS objective", () => {
         });
     });
 
+    it("finds the fixed-window damage ceiling for Acceltra Prime on mixed Corpus pools", { timeout: 120_000 }, () => {
+        const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
+        const { result, weapon } = optimizeCatalogWindowFixture(
+            "Acceltra Prime",
+            "Rocket Explosion",
+            "Corpus",
+            target,
+        );
+
+        expect(result.capacityValid).toBe(true);
+        // The starting pools total 3,000,000 damage, so 600,000 DPS is the
+        // exact upper bound for a five-second single-target window.
+        expect(result.windowDpsScore).toBeCloseTo(600_000, 6);
+        expect(result.encounterTimeToKillSeconds).toBeLessThan(5);
+        expectStrictWindowRescore(result, weapon, "Corpus", target);
+    });
+
     it("runs the exact fixed-window closeout after mixed-pool proxy convergence", { timeout: 90000 }, () => {
         const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(

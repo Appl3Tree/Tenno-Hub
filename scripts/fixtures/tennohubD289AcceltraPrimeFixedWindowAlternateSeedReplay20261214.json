@@ -1,0 +1,391 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Acceltra Prime",
+    "category": "Primary",
+    "attack": "Rocket Explosion",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 61,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "scripts/fixtures/underframeAcceltraPrimeStrictAutoBuild20261201.json",
+    "requestedMods": [
+      {
+        "name": "Vigilante Armaments",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Point Strike",
+        "rank": 5
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Bane of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Hammer Shot",
+        "rank": 3
+      }
+    ],
+    "mods": [
+      {
+        "name": "Vigilante Armaments",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Point Strike",
+        "rank": 5
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Hammer Shot",
+        "rank": 3
+      }
+    ],
+    "slotPolarities": [
+      "naramon",
+      "madurai",
+      "vazarin",
+      "",
+      "",
+      "",
+      "madurai",
+      "vazarin"
+    ],
+    "capacity": {
+      "used": 57,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 476458.2784342248,
+      "damageInWindow": 2382291.392171124,
+      "windowSeconds": 5,
+      "timeToKillSeconds": 6.100000000000002,
+      "encounter": {
+        "attacks": 48,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": 6.100000000000002,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 498247.5859977474,
+          "shields": 0,
+          "health": 162382.42004179832
+        },
+        "statusDamageByPool": {
+          "overguard": 1752.414002252066,
+          "shields": 500000.0000000001,
+          "health": 1837617.5799582042
+        },
+        "statusApplicationsByType": {
+          "puncture": 5,
+          "slash": 4.246892307692306,
+          "magnetic": 10,
+          "electricity": 20.000000000000007
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 3000000.000000002,
+        "damagePerAttack": 62500.00000000004,
+        "damagePerSecond": 600000.0000000003
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 2382291.392171124,
+        "damagePerSecond": 476458.2784342248,
+        "directDamageByPool": {
+          "overguard": 498247.5859977474,
+          "shields": 0,
+          "health": 162382.42004179832
+        },
+        "statusDamageByPool": {
+          "overguard": 1752.414002252066,
+          "shields": 500000.0000000001,
+          "health": 1219908.972129326
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 84058.5,
+        "score": {
+          "damagePerSecond": 600000,
+          "damageInWindow": 3000000,
+          "timeToKillSeconds": 4.842105263157896,
+          "candidatesEvaluated": 1317,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 1317
+  },
+  "tennoHubOptimizerBaseline": {
+    "mods": [
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      },
+      {
+        "name": "Primed Cryo Rounds",
+        "rank": 10
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      }
+    ],
+    "slotPolarities": [
+      "naramon",
+      "madurai",
+      "vazarin",
+      "",
+      "",
+      "madurai",
+      "",
+      "madurai"
+    ],
+    "capacity": {
+      "used": 58,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 600000,
+      "damageInWindow": 3000000,
+      "timeToKillSeconds": 4.842105263157896,
+      "candidatesEvaluated": 1317,
+      "refined": true
+    },
+    "runs": [
+      84058.5
+    ]
+  },
+  "exactLegalOneModNeighbors": 371,
+  "exactScoresComputed": 371,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 599809.5917241595,
+    "damageInWindow": 2999047.958620798,
+    "timeToKillSeconds": 5.5,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Point Strike",
+      "incoming": "Stormbringer"
+    }
+  },
+  "improvesBaseline": true,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 599809.5917241595,
+      "damageInWindow": 2999047.958620798,
+      "timeToKillSeconds": 5.5,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Point Strike",
+        "incoming": "Stormbringer"
+      }
+    },
+    {
+      "damagePerSecond": 595180.0319329891,
+      "damageInWindow": 2975900.1596649457,
+      "timeToKillSeconds": 5.799999999999994,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Hammer Shot",
+        "incoming": "Stormbringer"
+      }
+    },
+    {
+      "damagePerSecond": 590457.2519915209,
+      "damageInWindow": 2952286.259957604,
+      "timeToKillSeconds": 5.899999928996621,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vigilante Armaments",
+        "incoming": "Stormbringer"
+      }
+    },
+    {
+      "damagePerSecond": 562998.3488847873,
+      "damageInWindow": 2814991.7444239366,
+      "timeToKillSeconds": 5.7368421052631495,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Point Strike",
+        "incoming": "Vile Acceleration"
+      }
+    },
+    {
+      "damagePerSecond": 560945.2068256981,
+      "damageInWindow": 2804726.034128491,
+      "timeToKillSeconds": 5.842105263157896,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Hammer Shot",
+        "incoming": "Vile Acceleration"
+      }
+    },
+    {
+      "damagePerSecond": 560058.4893575134,
+      "damageInWindow": 2800292.446787567,
+      "timeToKillSeconds": 5.894728995672017,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vigilante Armaments",
+        "incoming": "Vile Acceleration"
+      }
+    },
+    {
+      "damagePerSecond": 558075.1707240862,
+      "damageInWindow": 2790375.853620431,
+      "timeToKillSeconds": 5.937499999999992,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Point Strike",
+        "incoming": "Speed Trigger"
+      }
+    },
+    {
+      "damagePerSecond": 496146.6870725073,
+      "damageInWindow": 2480733.4353625365,
+      "timeToKillSeconds": 5.214285714285717,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Point Strike",
+        "incoming": "Caustic Induction"
+      }
+    },
+    {
+      "damagePerSecond": 495186.7608775186,
+      "damageInWindow": 2475933.804387593,
+      "timeToKillSeconds": 5.9,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Point Strike",
+        "incoming": "Hellfire"
+      }
+    },
+    {
+      "damagePerSecond": 494713.9244127131,
+      "damageInWindow": 2473569.6220635655,
+      "timeToKillSeconds": 5.8,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Point Strike",
+        "incoming": "Thermite Rounds"
+      }
+    }
+  ]
+}

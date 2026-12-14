@@ -1,3 +1,31 @@
+# D289-MIXED-POOL-STRICT-WINDOW-ALTERNATE-SEED-REFINEMENT-20261214
+
+The fixed-window beam now preserves the original 12-seed exact-refinement path and retains 12 additional proxy-diverse finalist seeds. When the target has more than one active Health / Shields / Overguard pool, the optimizer independently refines this alternate seed group for up to eight passes, then compares the exact result with the original path. The primary path remains the fallback, so an alternate seed that leads to a weaker local basin cannot lower the returned score. The alternate path holds the primary path's current Arcane fixed; the existing outer Arcane refinement reselects the final rank. Expected TTK and single-pool fixed-window searches keep the original 12-seed path.
+
+This addresses D288's Acceltra miss. The old candidate's exact legal one-mod neighborhood was stable at **593,246.55 DPS**, but a different saved-list start reached **599,809.59 DPS** with one replacement. The alternate seed group now finds a legal build at **600,000 DPS**, the strict-window ceiling because the configured initial pools total 3,000,000 damage and the objective divides applied damage by five seconds. The resulting modeled TTK is **4.842105s**.
+
+| Weapon / attack | Captured list DPS | Best captured-list one-mod neighbor | Current candidate DPS | Candidate evaluations | Search time |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 6,607.21 | 20,000.00 (`Anemic Agility → Semi-Pistol Cannonade`) | 20,000.00 | 638 | 46.984s |
+| Braton Prime / Normal Attack | 5,960.71 | 18,174.60 (`High Voltage → Caustic Induction`) | 72,455.87 | 431 | 47.751s |
+| Gram Prime / Normal Attack | 3,779.66 | 6,783.91 (`Berserker Fury → Primed Pressure Point`) | 12,015.06 | 1,070 | 71.006s |
+| Acceltra Prime / Rocket Explosion | 476,458.28 | 599,809.59 (`Point Strike → Stormbringer`) | **600,000.00** | 1,317 | 84.059s |
+
+The Acceltra candidate is legal at **58/60 with three Forma** and improves **1.138%** over D288's optimizer result and **190.41 DPS (0.032%)** over the saved-list neighborhood maximum. Lex is capped at 20,000 DPS because its configured Health pool is 100,000; its result is unchanged. Braton and Gram also reproduce the D288 candidates, with no alternate search invoked for these single-pool profiles.
+
+The D289 timings are single uncontrolled desktop Node measurements, not browser Worker timings. Acceltra took about **51.7% longer** than its D288 single-start run; the quality/runtime tradeoff is limited here to targets with multiple active defense pools. These four common-model replay signals do not establish global optimality, native Underframe parity/superiority, or live-game accuracy. They remain subject to the target profiles, finite event model, and search bounds.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeFixedWindowCapture.json > scripts/fixtures/tennohubD289LexPrimeFixedWindowAlternateSeedReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeBratonFixedWindowCapture.json > scripts/fixtures/tennohubD289BratonPrimeFixedWindowAlternateSeedReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeGramPrimeAutoBuild20261128.json > scripts/fixtures/tennohubD289GramPrimeFixedWindowAlternateSeedReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeAcceltraPrimeStrictAutoBuild20261201.json > scripts/fixtures/tennohubD289AcceltraPrimeFixedWindowAlternateSeedReplay20261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD289LexPrimeFixedWindowAlternateSeedReplay20261214.json`, `scripts/fixtures/tennohubD289BratonPrimeFixedWindowAlternateSeedReplay20261214.json`, `scripts/fixtures/tennohubD289GramPrimeFixedWindowAlternateSeedReplay20261214.json`, and `scripts/fixtures/tennohubD289AcceltraPrimeFixedWindowAlternateSeedReplay20261214.json`.
+
 # D288-STRICT-FIVE-SECOND-CROSS-CLASS-UNDERFRAME-LIST-REPLAY-20261214
 
 Replayed four saved Auto Build mod lists against the same Realistic strict `[0,5s)` Tenno-Hub scorer and target profiles used by D284. Each result compares the captured list, the best exact legal one-mod neighbor of that list, and the current optimizer candidate. The legal neighborhood contains additions, removals, and replacements, respects unique/incompatible mods and capacity, uses eight slots and up to three Forma, and has Arcanes disabled.
