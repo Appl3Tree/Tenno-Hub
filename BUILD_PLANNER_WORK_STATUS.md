@@ -1,8 +1,15 @@
 # Build Planner Work Status
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-13 (D252 post-D248 cross-class coordinated pairs)
+## CURRENT CHECKPOINT — 2026-12-14 (D253 post-D248 cross-class four-mod samples)
+
+- **Optimizer audit:** sampled **64 exact legal four-mod replacements** around each of the D251 Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK candidates. Across **256 legal sampled builds**, no profile improved on its D251 candidate; all samples stayed within the three-Forma budget.
+- **Coverage:** **696** raw proposals were examined from **144,219,670** possible four-mod replacement tuples (**0.0004826%**). Best sampled TTKs were Lex **7.908654s**, Braton **81.100609s**, Gram **41.995886s**, and Acceltra **12.000000s** against candidates at **1.346154s**, **11.171772s**, **27.000000s**, and **3.473684s**.
+- **Fixture and reproduction:** `scripts/fixtures/tennohubD253CrossClassExpectedTtkFourModSamplePostD24820261214.json`; commands are under D253 in `BUILD_PLANNER_BENCHMARK.md`.
+- **Limits:** this is sparse seeded four-mod search evidence; it is not exhaustive/global optimality, native Underframe parity, or a superiority claim.
+
+## Historical checkpoint — 2026-12-13 (D252 post-D248 cross-class coordinated pairs)
 
 - **Optimizer audit:** sampled **128 exact legal two-mod replacements** around each of the D251 Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK candidates. There were **512 sampled legal pairs**, with **zero improvements**; each profile's candidate TTK and Forma use reproduced D251, and each sampled best build was capacity-legal.
 - **Coverage:** **883** raw proposals were examined from **203,392** combinations (**0.4341%**). Best sampled TTKs were Lex **2.103365s**, Braton **33.050940s**, Gram **34.845846s**, and Acceltra **4.947368s** versus candidate scores **1.346154s**, **11.171772s**, **27.000000s**, and **3.473684s**.
