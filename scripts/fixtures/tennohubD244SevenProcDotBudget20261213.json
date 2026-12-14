@@ -1,0 +1,54 @@
+{
+  "id": "D244-SEVEN-PROC-DOT-COUNT-BOUNDARY-20261213",
+  "method": {
+    "target": "One 5-damage Impact hit leaves 20 Health; pools and armor are zero.",
+    "statusRolls": "Each status roll selects Slash or Radiation with equal probability; only Slash deals damage.",
+    "slashTick": "Each Slash application deals 4 damage on the first tick (24 per application across six ticks).",
+    "exactOracle": "Enumerate the Binomial(n, 0.5) Slash count and apply min(20, 4 * count) damage.",
+    "newBoundary": "Three-bit proc-count slots retain values 0 through 7; 8 rolls exceed the per-type bound and keep the mean-field fallback."
+  },
+  "profiles": 3,
+  "maximumExactOracleError": 0,
+  "everyProfileMatchesSelectedPath": true,
+  "results": [
+    {
+      "statusRollsPerAttack": 6,
+      "path": "exact-joint-status-history",
+      "exactOutcomes": 64,
+      "exactExpectedStatusDamage": 11.9375,
+      "meanFieldExpectedStatusDamage": 12,
+      "modeledStatusDamage": 11.9375,
+      "absoluteErrorFromExact": 0,
+      "modeledSlashApplications": 3,
+      "expectedSlashApplications": 3,
+      "remainingHealth": 8.0625,
+      "matchesSelectedPath": true
+    },
+    {
+      "statusRollsPerAttack": 7,
+      "path": "exact-joint-status-history",
+      "exactOutcomes": 128,
+      "exactExpectedStatusDamage": 13.71875,
+      "meanFieldExpectedStatusDamage": 14,
+      "modeledStatusDamage": 13.71875,
+      "absoluteErrorFromExact": 0,
+      "modeledSlashApplications": 3.5,
+      "expectedSlashApplications": 3.5,
+      "remainingHealth": 6.28125,
+      "matchesSelectedPath": true
+    },
+    {
+      "statusRollsPerAttack": 8,
+      "path": "bounded-mean-field-fallback",
+      "exactOutcomes": 256,
+      "exactExpectedStatusDamage": 15.265625,
+      "meanFieldExpectedStatusDamage": 16,
+      "modeledStatusDamage": 16,
+      "absoluteErrorFromExact": 0.734375,
+      "modeledSlashApplications": 4,
+      "expectedSlashApplications": 4,
+      "remainingHealth": 4,
+      "matchesSelectedPath": true
+    }
+  ]
+}

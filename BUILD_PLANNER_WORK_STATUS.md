@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D243 sixteen-projectile Corrosive state boundary)
+## CURRENT CHECKPOINT — 2026-12-13 (D244 seven-proc DoT count boundary)
+
+- **Shared finite-encounter correction:** three-bit per-type DoT history slots now retain counts **0–7**. This lets eligible seven-roll status vectors remain discrete through capped first-tick damage instead of collapsing to mean applications.
+- **Independent oracle:** with one 5-damage hit leaving 20 Health, equal Slash/Radiation odds, and four first-tick damage per Slash proc, exact binomial enumeration and the simulator both give **13.71875** expected damage at seven rolls; the prior mean-count result was **14**. Six rolls also match exactly. Eight rolls remain bounded: **16** modeled versus **15.265625** exact (0.734375 difference).
+- **Validation:** all **286** `targetDamage.test.ts` tests pass; test-project TypeScript, focused ESLint, diff check, and production build pass.
+- **Fixture and script:** `scripts/fixtures/tennohubD244SevenProcDotBudget20261213.json`, `scripts/diagnoseD244SevenProcDotBudget.ts`.
+- **Limits:** this oracle covers one direct hit, one Slash first tick, and a two-type status vector. It does not extend other over-budget histories, add projectile-seed/kill-history branches, or establish Underframe superiority.
+
+## Historical checkpoint — 2026-12-13 (D243 sixteen-projectile Corrosive state boundary)
 
 - **Shared finite-encounter correction:** retained up to 65,536 encounter states and allowed up to 131,072 guarded same-volley Corrosive transitions. Sixteen binary proc rolls require 65,536 masks and 131,070 cumulative branch transitions, preserving the full event history.
 - **Independent oracle:** 14–16-projectile results match sequential armor enumeration within **9.57e-10 damage**. Sixteen-pellet expected damage is **1,388.385**, eliminating the prior fallback gap of **65.513**. Seventeen projectiles remain bounded: **1,405.551** modeled versus **1,478.568** exact.

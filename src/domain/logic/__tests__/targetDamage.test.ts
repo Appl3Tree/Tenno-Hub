@@ -528,6 +528,40 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("retains seven same-type DoT procs in a bounded status history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 5 },
+            health: 25,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 1,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1, radiation: 1 },
+            statusRollsPerAttack: 7,
+            dotDamagePerAttackByType: { slash: 24 },
+            dotDamagePerApplicationByType: { slash: 24 },
+            attackIntervalSeconds: 10,
+            attackCountLimit: 1,
+            maxAttacks: 1,
+            maxDurationSeconds: 1.1,
+        });
+
+        // Seven independent binary Slash/Radiation rolls produce a binomial
+        // Slash count. Six Slash ticks divide each 24-damage application into
+        // four damage per proc on the first tick, capped against the 20 Health
+        // left by the direct hit. Exact enumeration gives
+        // 1,756/128 expected status damage; the mean-count path gives 14.
+        expect(result.statusApplicationsByType.slash).toBeCloseTo(3.5, 10);
+        expect(result.statusApplicationsByType.radiation).toBeCloseTo(3.5, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(1756 / 128, 10);
+        expect(result.remainingPools.health).toBeCloseTo(25 - 5 - 1756 / 128, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("keeps fractional projectile count and DoT crit seeds in the same history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },

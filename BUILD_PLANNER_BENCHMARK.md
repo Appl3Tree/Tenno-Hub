@@ -11234,3 +11234,13 @@ Independent enumeration gives expected Health damage **1,298.583 / 1,388.385** f
 All **285** shared encounter tests, test-project TypeScript, focused ESLint, diff check, and production build pass. One optimizer smoke across 599 candidates returned the same legal build, score, and Expected TTK as D242; elapsed times were 22.694s and 23.185s. This is not a controlled latency comparison.
 
 The oracle remains a synthetic same-volley Corrosive/armor shape without defense pools, DoT ticks, or kill-history branching. It does not validate 17+ projectiles, other overflow shapes, or Underframe superiority.
+
+# D244-SEVEN-PROC-DOT-COUNT-BOUNDARY-20261213
+
+The DoT status-count slot uses three bits, which can represent counts 0–7. The previous exact per-type cap stopped at six, so an eligible seven-roll event fell back to expected-value status counts before exhausting its storage. D244 raises only that count cap to **seven**; eight-roll events remain on the bounded fallback.
+
+An independent Binomial(n, 0.5) oracle covers one 5-damage Impact hit against 25 Health, leaving 20 Health for a first Slash tick. Each Slash application deals four damage on that tick, and each of seven rolls selects Slash or Radiation equally. Exact enumeration of `min(20, 4 × Slash count)` gives **13.71875** expected Health damage at seven rolls; the prior mean-count path gave **14**. The model matches at six and seven rolls with zero observed error. At eight rolls, the path remains mean-field and scores **16** against **15.265625** exact (0.734375 absolute gap).
+
+Reproduce with `node --import tsx/esm scripts/diagnoseD244SevenProcDotBudget.ts`; fixture: `scripts/fixtures/tennohubD244SevenProcDotBudget20261213.json`. All **286** `targetDamage.test.ts` tests, test-project TypeScript, focused ESLint, `git diff --check`, and the production build passed.
+
+This is a one-hit, one-tick, two-status synthetic boundary check. It does not validate projectile-specific DoT seeds, kill-history branches, eight-plus-roll accuracy, broader optimizer quality, or Underframe superiority.
