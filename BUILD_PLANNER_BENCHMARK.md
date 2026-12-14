@@ -1,3 +1,26 @@
+# D273-CROSS-CLASS-REPLAY-AFTER-ACTIVE-DOT-SLOT-INDEX-CACHE-20261214
+
+Replayed the D270 saved Underframe mod lists and current Tenno-Hub candidates through the same Realistic finite Expected TTK model after D272. All optimizer candidate builds, candidate counts, Forma counts, candidate TTKs/DPS, and captured-list TTKs/DPS reproduce D270 exactly.
+
+| Weapon / attack | Captured-list TTK | Candidate TTK | Candidate evaluations | Optimizer time D270 | Optimizer time D273 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.923077s | 1.346154s | 679 | 52.899s | 41.588s |
+| Braton Prime / Normal Attack | 43.000000s | 11.171772s | 510 | 333.277s | 266.721s |
+| Gram Prime / Normal Attack | 46.204201s | 27.000000s | 510 | 56.314s | 46.554s |
+| Acceltra Prime / Rocket Explosion | 6.100000s | 3.473684s | 1,227 | 62.356s | 50.679s |
+
+The four optimizer calls totaled **504.846s** in D270 and **405.542s** after D272 (**19.67% lower**). Each individual call was faster in this before/after run. Timings are uncontrolled desktop Node observations, not browser Worker latency or a repeated controlled performance study. The D272 cache changes only reuse of sorted active DoT slot indexes; this replay found no build or score change in these four profiles.
+
+These are bounded same-model build-choice results. Underframe's native objective/state is not matched, so they do not establish native parity, broad superiority, or global optimality.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD273CrossClassExpectedTtkAfterActiveDotCache20261214.json
+```
+
+Fixture: `scripts/fixtures/tennohubD273CrossClassExpectedTtkAfterActiveDotCache20261214.json`.
+
 # D272-ACTIVE-DOT-SLOT-INDEX-CACHE-20261214
 
 The finite encounter state merger rebuilt and sorted the same active DoT slot-index list on every merge, including merges where the set was unchanged. It now reuses a sorted list keyed by a mutation version, invalidating it only when tracked slots are added or expire. A merge that first introduces a slot still includes it before the active set is updated. State-key contents and ordering, numeric rounding, probabilities, and damage math are unchanged.

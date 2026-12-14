@@ -2,7 +2,13 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D272 active DoT slot-index cache)
+## CURRENT CHECKPOINT — 2026-12-14 (D273 cross-class replay after active DoT slot-index cache)
+
+- **Cross-class parity:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D270's exact optimizer builds, finite Expected TTK scores, captured-list scores, Forma counts, and candidate-evaluation counts. Candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; Underframe-list TTKs remain **1.923077s / 43.000000s / 46.204201s / 6.100000s**.
+- **Runtime:** the four optimizer calls changed from **52.899s / 333.277s / 56.314s / 62.356s** in D270 to **41.588s / 266.721s / 46.554s / 50.679s** after D272. The aggregate changed **504.846s → 405.542s** (**19.67% lower**) in these uncontrolled desktop Node runs. This is not browser Worker latency.
+- **Limits / fixture:** `scripts/fixtures/tennohubD273CrossClassExpectedTtkAfterActiveDotCache20261214.json`; reproduction is in `BUILD_PLANNER_BENCHMARK.md`. This is a four-profile shared-model regression and local runtime signal, not native Underframe parity or broad superiority evidence. No code changed for D273.
+
+## Historical checkpoint — 2026-12-14 (D272 active DoT slot-index cache)
 
 - **Shared runtime change:** encounter state merging now reuses the sorted active DoT slot-index list until a slot is first tracked or expires. Newly activated slots are still included in the merge that introduces them. State-key contents, rounding, probabilities, and damage transitions are unchanged.
 - **Eight-slot replay:** Braton Prime / Normal Attack on Grineer / 2,000,000 Health / 3,000 Armor / Realistic / eight slots / up to three Forma returns the exact D271 build and score: **11.171772s**, **179,022.635 DPS**, **510** candidate evaluations, and three Forma. The measured optimizer call fell from **360.747s** in D271 to **300.755s** (**16.63% lower**) in this uncontrolled local Node comparison.
