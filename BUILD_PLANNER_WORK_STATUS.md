@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D305 Viral/DoT history bound and cross-class replay)
+
+- **Shared math correction:** increased the dedicated Viral/Tau plus DoT history guard from **512** to **4,096** states. This retains seven repeated three-outcome histories (**2,187** projected states) exactly; the broader **65,536** pool-state cap and **1,024** generic per-event transition cap still bound later events.
+- **Independent finite-tick oracle:** one projectile has a 50% status roll split evenly between Toxin and Viral, followed over seven attacks at 0.2-second intervals. Exhaustive enumeration of all **2,187** mutually exclusive attack histories gives **1.75** expected applications of each type and **20.1130065918** cumulative uncapped Toxin damage after six ticks per Toxin proc. A 10-Health per-history cap gives **8.5557861328** expected damage and **1.4442138672** Health remaining. The former 512-state fallback scored **21.2292861938** uncapped damage (**5.55%** above the oracle); the updated branch matches both independent results.
+- **Cross-class optimizer replay:** Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic / strict `[0,5s)` produced legal three-Forma candidates of **235,143.75 DPS** Braton Prime, **295,871.78 DPS** Lex Prime, and **59,862.38 DPS** Gram Prime. Lex returned the same candidate twice at **295,871.78 DPS** (39.01s / 38.52s); no exact neighborhood scan was run for these optimizer-only replays.
+- **Open optimizer-quality signal:** the prior D300 Lex candidate directly re-scores at **320,619.35 DPS** under the current scorer, above D305's repeated optimizer result. This is a known-build search miss that needs follow-up; it is not evidence of an improvement from this math correction or an Underframe comparison. The D305 Braton and Gram replays are current optimizer outputs, not global-optimality checks.
+- **Remaining bound:** an eighth direct event in the synthetic repeated-status shape reaches the existing 1,024-transition event limit and falls back. Larger joint histories remain bounded by that limit and the general pool-state guard.
+- **Validation:** `targetDamage.test.ts` passes **308/308** tests. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The full repository suite remains open; the latest recorded one-worker attempt still has unrelated catalog and timing failures.
+- **Fixtures:** `scripts/fixtures/tennohubD305{BratonPrime,LexPrime,GramPrime}ViralDotBoundOptimizerReplay20261214.json`; exact and capped-history oracle is in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D304 current-source Lex Fully Stacked replay)
 
 - **Matched capture:** replayed the verified Underframe Lex Prime Auto Build on Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor. The capture used no Arcane and reported Galvanized Diffusion 4/4 and Galvanized Shot 3/3. Tenno-Hub used the same eight-slot, Catalyst, three-Forma maximum and strict `[0,5s)` objective with Fully Stacked conditionals.

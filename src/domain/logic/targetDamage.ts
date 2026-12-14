@@ -1457,9 +1457,11 @@ export function simulateExpectedWeaponEncounter(
     // Keep up to sixteen binary projectile-status outcomes (2^16 = 65,536)
     // exact; per-event transition budgets still bound the work that can create them.
     const maxEncounterPoolStates = MAX_EXACT_JOINT_STATUS_OUTCOMES;
-    // Viral plus DoT correlations can multiply state identity across attacks;
-    // keep that more expensive joint branch inside a smaller per-event budget.
-    const maxViralDotHistoryStates = 512;
+    // Viral/Tau plus DoT correlations can multiply state identity across
+    // attacks. Keep a dedicated bound for that joint branch, while allowing
+    // seven three-way histories (2,187 states) to remain exact before the
+    // broader pool and per-event transition guards apply.
+    const maxViralDotHistoryStates = 4_096;
     const maxPoolTransitionsPerEvent = 1_024;
     const maxExtendedCorrosiveTransitionsPerEvent = 131_072;
     const maxTrackedDotStatusTypesPerEvent = 3;

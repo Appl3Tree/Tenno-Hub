@@ -1,3 +1,50 @@
+# D305-VIRAL-DOT-JOINT-HISTORY-BOUND-20261214
+
+The finite encounter scorer previously limited Viral/Tau plus DoT history branching to **512** states. A seventh repeated three-way status event could therefore lose the relationship between Viral stacks and Toxin tick damage even though the exact transition remained small enough for the broader encounter state budget. The dedicated joint-history guard is now **4,096** states. The separate **65,536** pool-state limit and **1,024** generic per-event transition limit remain in force.
+
+The independent oracle uses one projectile, a **50%** status roll, and equal Toxin/Viral weights. Each of seven attacks fires **0.2s** apart. On each attack, the oracle enumerates no proc / Toxin / Viral with probabilities **0.5 / 0.25 / 0.25**; each Toxin proc deals one damage per tick for six ticks, and every tick uses the active Viral stack multiplier at that timestamp. This enumerates **2,187** complete histories.
+
+| Measure | Independent oracle | Tenno-Hub after bound change | Old 512-state fallback |
+| --- | ---: | ---: | ---: |
+| Expected Toxin applications | 1.75 | 1.75 | 1.75 |
+| Expected Viral applications | 1.75 | 1.75 | 1.75 |
+| Cumulative damage with 100,000 Health | 20.1130065918 | 20.1130065918 | 21.2292861938 |
+| Expected damage against 10 Health, capped per history | 8.5557861328 | 8.5557861328 | — |
+| Expected remaining Health in capped run | 1.4442138672 | 1.4442138672 | — |
+
+The old fallback was **5.55%** above the uncapped oracle. The capped result independently applies each tick in timestamp order and stops damage after a history reaches zero Health. The oracle and regression are in `src/domain/logic/__tests__/targetDamage.test.ts` under “keeps Viral and Toxin tick histories exact beyond the former 512-state bound.”
+
+## Cross-class optimizer replay
+
+Replayed the current optimizer on Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor**, Realistic state, strict `[0,5s)` DPS, eight slots, Catalyst, and up to three Forma. Arcanes were off. Each row is a current optimizer candidate; these runs do not include an exact candidate-neighborhood scan.
+
+| Class | Weapon | Candidate DPS | Candidates evaluated | Search time |
+| --- | --- | ---: | ---: | ---: |
+| Primary | Braton Prime | 235,143.75 | 1,035 | 68.03s |
+| Secondary | Lex Prime | 295,871.78 | 1,452 | 39.01s / 38.52s, same result twice |
+| Melee | Gram Prime | 59,862.38 | 1,292 | 62.37s |
+
+The old D300 Lex optimizer build scores **320,619.35 DPS** when directly replayed by the current scorer, **7.72%** above the D305 Lex result. That exposes a known-build search miss. The D305 runs do not explain its cause or establish that this math correction caused it; the candidate-search gap remains open. These results are current-source build-choice signals, not Underframe parity, superiority, or global-optimality evidence. Fixtures:
+
+- `scripts/fixtures/tennohubD305BratonPrimeViralDotBoundOptimizerReplay20261214.json`
+- `scripts/fixtures/tennohubD305LexPrimeViralDotBoundOptimizerReplay20261214.json` (two identical optimizer runs)
+- `scripts/fixtures/tennohubD305GramPrimeViralDotBoundOptimizerReplay20261214.json`
+
+The existing 1,024 generic per-event transition limit still causes fallback on an eighth direct event in the synthetic status shape. This checkpoint improves the Viral/DoT state guard only; it does not remove that separate bound.
+
+Reproduce Braton and Gram with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --optimizer-only | Set-Content -LiteralPath scripts/fixtures/tennohubD305BratonPrimeViralDotBoundOptimizerReplay20261214.json -Encoding utf8NoBOM
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --optimizer-only | Set-Content -LiteralPath scripts/fixtures/tennohubD305GramPrimeViralDotBoundOptimizerReplay20261214.json -Encoding utf8NoBOM
+```
+
+Reproduce the repeated Lex run with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=2 --optimizer-only | Set-Content -LiteralPath scripts/fixtures/tennohubD305LexPrimeViralDotBoundOptimizerReplay20261214.json -Encoding utf8NoBOM
+```
+
 # D304-CURRENT-SOURCE-LEX-FULLY-STACKED-REPLAY-20261214
 
 Replayed the verified Underframe Lex Prime Auto Build from `scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json` on its recorded Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target. The native capture disabled Arcanes and reported Galvanized Diffusion **4/4** and Galvanized Shot **3/3**. Tenno-Hub used eight slots, a Catalyst, up to three Forma, Fully Stacked conditionals, no Arcane optimization, and strict **[0,5s)** DPS.

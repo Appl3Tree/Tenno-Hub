@@ -3070,6 +3070,96 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBeCloseTo(21_432 / 6_561, 11);
     });
 
+    it("keeps Viral and Toxin tick histories exact beyond the former 512-state bound", () => {
+        const attackCount = 7;
+        const attackIntervalSeconds = 0.2;
+        const toxinAttackTimes: number[] = [];
+        const viralAttackTimes: number[] = [];
+        let exactStatusDamage = 0;
+        let exactCappedStatusDamage = 0;
+        let exactToxinApplications = 0;
+        let exactViralApplications = 0;
+
+        const enumerateAttack = (attackIndex: number, probability: number) => {
+            if (attackIndex >= attackCount) {
+                const tickEvents: Array<{ time: number; damage: number }> = [];
+                for (const toxinTime of toxinAttackTimes) {
+                    for (let tickIndex = 1; tickIndex <= 6; tickIndex++) {
+                        const tickTime = toxinTime + tickIndex;
+                        const activeViralStacks = viralAttackTimes.filter((viralTime) =>
+                            viralTime <= tickTime + 1e-9 && viralTime + 6 >= tickTime - 1e-9,
+                        ).length;
+                        const viralMultiplier = activeViralStacks > 0
+                            ? 2 + 0.25 * (activeViralStacks - 1)
+                            : 1;
+                        tickEvents.push({ time: tickTime, damage: viralMultiplier });
+                    }
+                }
+                exactStatusDamage += probability * tickEvents.reduce((sum, tick) => sum + tick.damage, 0);
+                let remainingHealth = 10;
+                let cappedDamage = 0;
+                for (const tick of tickEvents.sort((left, right) => left.time - right.time)) {
+                    if (remainingHealth <= 0) break;
+                    const appliedDamage = Math.min(remainingHealth, tick.damage);
+                    cappedDamage += appliedDamage;
+                    remainingHealth -= appliedDamage;
+                }
+                exactCappedStatusDamage += probability * cappedDamage;
+                return;
+            }
+
+            const attackTime = attackIndex * attackIntervalSeconds;
+            enumerateAttack(attackIndex + 1, probability * 0.5);
+
+            toxinAttackTimes.push(attackTime);
+            exactToxinApplications += probability * 0.25;
+            enumerateAttack(attackIndex + 1, probability * 0.25);
+            toxinAttackTimes.pop();
+
+            viralAttackTimes.push(attackTime);
+            exactViralApplications += probability * 0.25;
+            enumerateAttack(attackIndex + 1, probability * 0.25);
+            viralAttackTimes.pop();
+        };
+        enumerateAttack(0, 1);
+
+        const encounterInput = {
+            damageByType: {},
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { toxin: 1, viral: 1 },
+            statusRollsPerAttack: 0.5,
+            attackIntervalSeconds,
+            attackCountLimit: attackCount,
+            maxAttacks: attackCount,
+            maxDurationSeconds: attackCount * attackIntervalSeconds + 6.01,
+            dotDamagePerAttackByType: { toxin: 6 },
+            dotDamagePerApplicationByType: { toxin: 6 },
+        };
+        const uncappedResult = simulateExpectedWeaponEncounter({
+            ...encounterInput,
+            health: 100_000,
+        });
+        const cappedResult = simulateExpectedWeaponEncounter({
+            ...encounterInput,
+            health: 10,
+        });
+
+        expect(exactStatusDamage).toBeCloseTo(20.113006591796875, 10);
+        expect(exactCappedStatusDamage).toBeCloseTo(8.5557861328125, 10);
+        expect(uncappedResult.attacks).toBe(attackCount);
+        expect(uncappedResult.statusDamageByPool.health).toBeCloseTo(exactStatusDamage, 10);
+        expect(uncappedResult.statusApplicationsByType.toxin).toBeCloseTo(exactToxinApplications, 10);
+        expect(uncappedResult.statusApplicationsByType.viral).toBeCloseTo(exactViralApplications, 10);
+        expect(uncappedResult.remainingPools.health).toBeCloseTo(100_000 - exactStatusDamage, 10);
+        expect(cappedResult.statusDamageByPool.health).toBeCloseTo(exactCappedStatusDamage, 10);
+        expect(cappedResult.remainingPools.health).toBeCloseTo(10 - exactCappedStatusDamage, 10);
+    });
+
     it("reuses the bounded history slots for nonoverlapping DoT cohorts", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},
