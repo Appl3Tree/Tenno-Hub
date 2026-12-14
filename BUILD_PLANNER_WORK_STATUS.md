@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D255 post-D254 cross-class Expected TTK replay)
+## CURRENT CHECKPOINT — 2026-12-14 (D256 post-D254 cross-class exact one-mod neighborhoods)
+
+- **Optimizer audit:** rescored every exact legal one-mod add/remove/replacement around the D255 Realistic finite Expected TTK candidates for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. Across **1,495** neighbors (**420 / 308 / 363 / 404**), none improves its candidate; each regenerated mod set and TTK exactly matches D255, and every candidate is within three Forma.
+- **Scores:** Lex **1.346154s / 2 Forma**, Braton **11.171772s / 3**, Gram **27.000000s / 3**, Acceltra **3.473684s / 2**. Each best neighbor ties its candidate.
+- **Search time:** optimizer calls totaled **444.230s** local Node time, excluding exact-neighbor rescoring; uncontrolled and not browser Worker latency.
+- **Fixtures and reproduction:** `scripts/fixtures/tennohubD256LexPrimeExactOneModPostD25420261214.json`, `...BratonPrime...`, `...GramPrime...`, and `...AcceltraPrime...`. Commands are under D256 in `BUILD_PLANNER_BENCHMARK.md`.
+- **Limits:** exact one-mod neighborhoods are local checks, not coordinated/global optimality. The Underframe lists are scored in the shared Tenno-Hub model, not their native objective.
+
+## Historical checkpoint — 2026-12-14 (D255 post-D254 cross-class Expected TTK replay)
 
 - **Shared optimizer replay:** reran the D249 Realistic finite Expected TTK profiles for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime after widening joint status histories to all 15 catalog types. All four optimizer candidate mod sets, TTK scores, captured-list scores, capacity legality, and Forma counts exactly reproduce D249.
 - **Scores:** candidates remain at **1.346154s / 2 Forma**, **11.171772s / 3**, **27.000000s / 3**, and **3.473684s / 2**. Captured lists remain at **1.923077s**, **43.000000s**, **46.204201s**, and **6.100000s**, respectively. All eight-slot/Catalyst builds are legal.
