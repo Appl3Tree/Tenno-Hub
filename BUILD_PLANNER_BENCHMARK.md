@@ -1,5 +1,7 @@
 # D300-POST-MATH-FIX-CROSS-CLASS-MIXED-POOL-REPLAY-20261214
 
+> **D301 correction:** D300's three saved-list scores are not target-matched Underframe Auto Build baselines. Braton's fixture has no target metadata and includes Primed Bane of Grineer; the Lex fixture is an unverified list-only capture, while the verified Corpus Auto Build fixture uses a different list on a 2,000,000,000-Health target; Gram's verified Auto Build was captured on Grineer / 2,100,000,000 Health / 2,700 Armor without defense pools and then replayed by D300 on Corpus / 2,000,000 Health / 300 Armor with 500,000 Shields and Overguard. Keep the D300 list scores as local diagnostics, not Underframe comparison evidence. The Tenno-Hub candidates and their candidate-neighborhood checks remain valid for the specified local objective.
+
 Reran the D290 Braton Prime, Lex Prime, and Gram Prime Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)` optimizer profiles after the D296–D299 shared math changes. Each candidate remains legal within the same eight slots, Catalyst, and three-Forma limit. Saved-list, candidate, and best exact one-mod neighbor scores reproduce D290 exactly:
 
 | Weapon | Saved list DPS | Optimizer candidate DPS | Best exact one-mod neighbor DPS | Exact legal neighbors | Optimizer time |
@@ -19,6 +21,28 @@ node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prim
 ```
 
 Fixtures: `scripts/fixtures/tennohubD300BratonPrimeMixedPoolReplay20261214.json`, `scripts/fixtures/tennohubD300LexPrimeMixedPoolReplay20261214.json`, and `scripts/fixtures/tennohubD300GramPrimeMixedPoolReplay20261214.json`.
+
+# D301-TARGET-MATCHED-LEX-REPLAY-AND-D300-BASELINE-CORRECTION-20261214
+
+Replayed the verified Underframe Lex Prime Auto Build capture against its recorded Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** target. Tenno-Hub's current optimizer and every scored list use the same eight-slot, Catalyst, three-Forma maximum, no-Arcane, Realistic strict **[0,5s)** objective.
+
+| Build | Tenno-Hub DPS | Capacity | Notes |
+| --- | ---: | --- | --- |
+| Verified Underframe Auto Build list | 99,561.30 | 60/60, legal at 3 Forma in local placement | The captured native list used 2 Forma; the local placement needed 3. |
+| Best exact legal one-mod neighbor of captured list | 108,312.68 | Legal at 3 Forma | 270 legal one-mod moves checked. |
+| Current Tenno-Hub optimizer candidate | 295,871.78 | 59/60, legal at 3 Forma | Current candidate for this exact profile. |
+
+The current candidate is **197.18%** above the captured Auto Build list in Tenno-Hub's shared deterministic model. The captured list's best one-mod neighbor is **8.79%** above that list, so the captured list is not locally optimal under this model. This is a single target-matched, common-model build-choice signal: Underframe's native Luck Averaged objective and private simulator differ, and the local capacity placement uses one more Forma than the native captured list. It does not establish native parity, broad Underframe superiority, global optimality, or live-game accuracy.
+
+The repository has no target-matched Corpus Underframe Auto Build captures for Braton Prime or Gram Prime. The in-app browser was unavailable for fresh captures, so those comparisons remain open. No production formula changed.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json | Set-Content -LiteralPath scripts/fixtures/tennohubD301LexPrimeTargetMatchedReplay20261214.json -Encoding utf8NoBOM
+```
+
+Fixture: `scripts/fixtures/tennohubD301LexPrimeTargetMatchedReplay20261214.json`. The one-mod neighbor is around the captured list, not around the optimizer candidate.
 
 # D299-BOUNDED-NONCRITICAL-PROC-OUTCOMES-20261214
 

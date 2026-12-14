@@ -2,12 +2,20 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D301 target-matched Lex replay and D300 baseline correction)
+
+- **D300 evidence correction:** its Braton, Lex, and Gram saved-list scores are not target-matched Underframe baselines. The Braton list has no saved target provenance and includes Primed Bane of Grineer; the Lex fixture is only an unverified mod-list capture, while the available verified Corpus Auto Build uses a different list and 2,000,000,000 Health; the Gram Auto Build was captured on Grineer / 2,100,000,000 Health / 2,700 Armor without defense pools, then scored by D300 on Corpus / 2,000,000 Health / 300 Armor with 500,000 Shields and Overguard. Treat D300's three list scores as local diagnostics only. The candidate replay and later candidate-neighborhood checks remain valid for their Tenno-Hub objective.
+- **Matched Lex replay:** rescored the verified Underframe Corpus Auto Build and ran the current optimizer on the same Corpus / 2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic strict `[0,5s)` Tenno-Hub objective. The captured list scores **99,561.30 DPS**; its best exact legal one-mod neighbor scores **108,312.68 DPS** across **270** moves; the current candidate scores **295,871.78 DPS**. All are legal within the same three-Forma budget in Tenno-Hub's placement model, although the captured native list used two Forma and the local placement uses three. This is one common-model build-choice result, not native Underframe parity/superiority or live-game validation.
+- **Remaining comparison blocker:** the repository has no target-matched Corpus Underframe Auto Build captures for Braton Prime or Gram Prime. The in-app browser was not available to capture fresh Underframe results, so those two native build-choice comparisons remain open. No production formula changed.
+- **Fixture / reproduction:** `scripts/fixtures/tennohubD301LexPrimeTargetMatchedReplay20261214.json`; command and caveats are in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D300 post-math-fix cross-class mixed-pool replay)
 
 - **Regression replay:** reran the D290 Braton Prime, Lex Prime, and Gram Prime Corpus mixed-pool Realistic strict `[0,5s)` optimizer and saved-list profiles after D296–D299. Candidate, captured-list, and best exact one-mod neighbor scores reproduce D290 exactly for all three weapons; each candidate remains legal within three Forma.
 - **Results:** Braton saved list / candidate / best neighbor = **5,407.30 / 235,143.75 / 34,212.48 DPS**; Lex = **8,994.70 / 320,619.35 / 31,409.23**; Gram = **6,179.50 / 49,469.73 / 12,497.50**. Exact-neighbor counts are **230 / 293 / 392**.
 - **Cost / boundary:** three optimizer calls ran concurrently and took **79.81 / 70.23 / 51.33s**; this is not a controlled timing comparison or browser Worker measurement. Reproduction confirms these profiles are unchanged by the high-roll edge-case corrections, not that the corrections broadly improve common builds. It is not a global-optimality, native Underframe parity/superiority, or live-game claim. No production code changed.
 - **Fixtures:** `scripts/fixtures/tennohubD300{BratonPrime,LexPrime,GramPrime}MixedPoolReplay20261214.json`; reproduction commands are in `BUILD_PLANNER_BENCHMARK.md`.
+- **Baseline qualification (added D301):** the saved-list scores above are not target-matched Underframe baselines. See D301 for the corrected Lex replay and the Braton/Gram capture gaps.
 
 ## Historical checkpoint — 2026-12-14 (D299 bounded noncritical-proc outcome histories)
 
