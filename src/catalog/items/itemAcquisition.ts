@@ -88,11 +88,22 @@ export function loadNormalizedAcquisitionRouteDataset(): Promise<NormalizedAcqui
                 : `${import.meta.env.BASE_URL}/`;
             const response = await fetch(`${baseUrl}data/acquisition-routes.v2.auto.json.gz`);
             if (!response.ok) throw new Error(`Failed to load normalized acquisition routes (${response.status}).`);
-            if (typeof DecompressionStream === "undefined" || !response.body) {
-                throw new Error("This browser cannot decompress the normalized acquisition data snapshot.");
-            }
-            const decompressed = response.body.pipeThrough(new DecompressionStream("gzip"));
-            const payload: unknown = await new Response(decompressed).json();
+            const body = response.body;
+            if (!body) throw new Error("Normalized acquisition route snapshot has no response body.");
+
+            // Fetch transparently decodes HTTP Content-Encoding. Some static hosts serve the
+            // .gz asset as an opaque file instead, so only inflate when the response has no
+            // transport encoding and the body is still the raw gzip payload.
+            const contentEncoding = response.headers.get("content-encoding")?.trim().toLowerCase();
+            const payload: unknown = contentEncoding && contentEncoding !== "identity"
+                ? await response.json()
+                : await (async () => {
+                    if (typeof DecompressionStream === "undefined") {
+                        throw new Error("This browser cannot decompress the normalized acquisition data snapshot.");
+                    }
+                    const decompressed = body.pipeThrough(new DecompressionStream("gzip"));
+                    return new Response(decompressed).json();
+                })();
             if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
                 throw new Error("Normalized acquisition route snapshot has an invalid root.");
             }

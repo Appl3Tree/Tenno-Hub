@@ -9,6 +9,7 @@ const RHINO_PRIME_CHASSIS_BLUEPRINT = "items:/Lotus/Types/Recipes/WarframeRecipe
 const RHINO_PRIME_SYSTEMS_BLUEPRINT = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeSystemsBlueprint";
 const AKLEX = "items:/Lotus/Weapons/Tenno/Akimbo/AkLexPistols";
 const LEX = "items:/Lotus/Weapons/Tenno/Pistol/HeavyPistol";
+const TAU_PERITA_RESOURCE = "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon";
 
 type ChildNode = { itemId: string; children: ChildNode[] };
 
@@ -81,5 +82,26 @@ describe("canonical shared requirement adapter", () => {
             remaining: 2,
             goalIds: ["aklex"],
         }));
+    });
+
+    it("does not let ignore-prerequisites bypass spoiler protection for Tau item paths", () => {
+        const protectedPlan = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "tau-resource", type: "item", catalogId: TAU_PERITA_RESOURCE, qty: 1, isActive: true }],
+            inventory: { counts: {} },
+            completedPrereqs: {},
+            accessibilityMode: "ignore-prerequisites",
+            spoilerProtection: true,
+        });
+        expect(protectedPlan.goals[0]?.root.name).toBe("Spoiler-protected item");
+        expect(protectedPlan.acquisitionNeeds).toEqual([]);
+
+        const revealedPlan = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "tau-resource", type: "item", catalogId: TAU_PERITA_RESOURCE, qty: 1, isActive: true }],
+            inventory: { counts: {} },
+            completedPrereqs: {},
+            accessibilityMode: "ignore-prerequisites",
+            spoilerProtection: false,
+        });
+        expect(revealedPlan.goals[0]?.root.name).toBe("Distilled Lashali");
     });
 });

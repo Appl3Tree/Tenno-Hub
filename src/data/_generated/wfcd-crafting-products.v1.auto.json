@@ -5,6 +5,8 @@
   "observedDate": "2026-12-13",
   "sha256": "0d72083c15db8a85b006399753a7e90224c2000816c60823d5447ffc701f2b51",
   "sourceUrl": "https://github.com/WFCD/warframe-items",
+  "maintainerOverrideRevision": "2026-12-14",
+  "appliedOverrideCount": 0,
   "recipes": [
     {
       "id": "wfcd:/Lotus/Powersuits/Alchemist/Alchemist",

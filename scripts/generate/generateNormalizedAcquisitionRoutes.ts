@@ -3,19 +3,25 @@ import { readFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FULL_CATALOG } from "../../src/domain/catalog/loadFullCatalog";
+import { FULL_CATALOG_BASE, rebuildFullCatalogFromRecords } from "../../src/domain/catalog/loadFullCatalog";
 import {
+    AcquisitionRouteSchema,
     NormalizedAcquisitionRoutesSchema,
     type FarmingSource,
     type SourceEvidence,
 } from "../../src/domain/items/normalizedFarmingData";
-import { SOURCE_INDEX } from "../../src/catalog/sources/sourceCatalog";
+import { SOURCE_INDEX_BASE } from "../../src/catalog/sources/sourceCatalog";
 import { MANUAL_ACQUISITION_BY_CATALOG_ID } from "../../src/catalog/items/manualAcquisitionByCatalogId";
 import publicExportItems from "../../src/data/_generated/public-export-items.auto.json";
 import publicExportMods from "../../src/data/_generated/public-export-mods.auto.json";
 import overframeItems from "../../src/data/_generated/items-lean.auto.json";
 import legacyAcquisitionIndex from "../../src/data/_generated/item-acquisition.byCatalogId.auto.json";
 import { writeFileAtomically } from "../lib/warframeItemsData";
+import {
+    applyFarmingPlannerOverrides,
+    FARMING_OVERRIDE_ENTITY_KINDS,
+    FarmingPlannerOverrideSetSchema,
+} from "../lib/farmingPlannerOverrides";
 import {
     buildExactCatalogAliasIndex,
     buildNormalizedMarketRoutes,
@@ -35,6 +41,9 @@ const OUTPUT = path.join(ROOT, "public/data/acquisition-routes.v2.auto.json.gz")
 const RELIC_REWARD_IDS_OUTPUT = path.join(ROOT, "src/data/_generated/relic-reward-identities.v2.auto.json");
 const ROUTE_SOURCE_INDEX_OUTPUT = path.join(ROOT, "src/data/_generated/acquisition-route-sources.v2.auto.json");
 const ROUTE_AUDIT_OUTPUT = path.join(ROOT, "src/data/_generated/acquisition-route-audit.v2.auto.json");
+const FARMING_OVERRIDE_FILE = path.join(ROOT, "scripts/data/farmingPlannerOverrides.v1.json");
+const FARMING_SOURCE_OVERRIDES_OUTPUT = path.join(ROOT, "src/data/_generated/farming-source-overrides.v1.auto.json");
+const FARMING_ITEM_OVERRIDES_OUTPUT = path.join(ROOT, "src/data/_generated/farming-item-overrides.v1.auto.json");
 
 const DROP_FILES = [
     "missionRewards.json",
@@ -90,10 +99,11 @@ function sourceEvidence(source: FarmingSource, dataset: string, pathKey: string,
 function catalogAliases(
     wfcdCatalogFiles: Array<{ name: string; records: unknown }>,
     publicExportMaps: Array<{ name: string; value: unknown }>,
+    catalog: typeof FULL_CATALOG_BASE,
 ): CatalogAliasCandidate[] {
     const candidates: CatalogAliasCandidate[] = [];
-    const catalogIds = new Set(Object.keys(FULL_CATALOG.recordsById));
-    for (const [catalogId, rawRecord] of Object.entries(FULL_CATALOG.recordsById)) {
+    const catalogIds = new Set(Object.keys(catalog.recordsById));
+    for (const [catalogId, rawRecord] of Object.entries(catalog.recordsById)) {
         if (!isRecord(rawRecord)) continue;
         const lotusPath = catalogId.slice(catalogId.indexOf(":") + 1);
         if (!lotusPath.startsWith("/Lotus/")) continue;
@@ -266,6 +276,7 @@ async function main(): Promise<void> {
     for (const name of [
         "src/catalog/items/manualAcquisitionByCatalogId.ts",
         "src/catalog/sources/curatedSources.ts",
+        "scripts/data/farmingPlannerOverrides.v1.json",
     ]) {
         sourceManifests.push({
             source: "maintainer" as const,
@@ -284,38 +295,125 @@ async function main(): Promise<void> {
         licenseDisposition: "permitted" as const,
     });
 
+    const overrideSet = FarmingPlannerOverrideSetSchema.parse(JSON.parse(await readFile(FARMING_OVERRIDE_FILE, "utf8")));
+    for (const override of overrideSet.overrides.filter((entry) => entry.entity === "item")) {
+        if (!override.targetKey.startsWith("items:/Lotus/")) {
+            throw new Error(`Item override ${override.id} must target an exact Lotus item catalog ID.`);
+        }
+    }
+    const itemOverrideResult = applyFarmingPlannerOverrides({
+        item: FULL_CATALOG_BASE.recordsById as Record<string, unknown>,
+    }, overrideSet, { onlyEntities: ["item"] });
+    const itemOverrideDiagnostics = itemOverrideResult.diagnostics;
+    const staleItemOverrides = itemOverrideDiagnostics.filter((entry) => entry.status === "stale");
+    if (staleItemOverrides.length > 0) {
+        for (const diagnostic of staleItemOverrides) {
+            console.error(`Stale Farming Planner override ${diagnostic.id}: ${diagnostic.message}`);
+        }
+        throw new Error(`${staleItemOverrides.length} item override(s) are stale; review the versioned override file before regenerating planner data.`);
+    }
+    const effectiveCatalog = rebuildFullCatalogFromRecords(itemOverrideResult.collections.item ?? {});
     const aliasIndex = buildExactCatalogAliasIndex(catalogAliases(wfcdCatalogFiles, [
         { name: "src/data/_generated/public-export-items.auto.json", value: publicExportItems },
         { name: "src/data/_generated/public-export-mods.auto.json", value: publicExportMods },
-    ]));
+    ], effectiveCatalog));
     const built = buildNormalizedAcquisitionRoutes(rawFiles, aliasIndex);
-    const marketRoutes = buildNormalizedMarketRoutes(overframeItems, new Set(Object.keys(FULL_CATALOG.recordsById)));
+    const marketRoutes = buildNormalizedMarketRoutes(overframeItems, new Set(Object.keys(effectiveCatalog.recordsById)));
     const existingRewardSources = new Set(built.acquisitionRoutes.map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
     const uniqueMarketRoutes = marketRoutes.filter((route) => !existingRewardSources.has(`${route.rewardItemId}\u0000${route.sourceId}`));
     const routesBeforeMaintainer = [...built.acquisitionRoutes, ...uniqueMarketRoutes];
     const exactRewardSources = new Set(routesBeforeMaintainer.map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
     const sourceLabelsByReward = new Set(routesBeforeMaintainer.flatMap((route) => {
-        const label = SOURCE_INDEX[route.sourceId as keyof typeof SOURCE_INDEX]?.label;
+        const label = SOURCE_INDEX_BASE[route.sourceId as keyof typeof SOURCE_INDEX_BASE]?.label;
         return label ? [`${route.rewardItemId}\u0000${label.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase()}`] : [];
     }));
     const maintainerRoutes = buildMaintainerSourceRoutes(
         MANUAL_ACQUISITION_BY_CATALOG_ID,
-        SOURCE_INDEX,
-        FULL_CATALOG.recordsById,
+        SOURCE_INDEX_BASE,
+        effectiveCatalog.recordsById,
     );
     const uniqueMaintainerRoutes = maintainerRoutes.filter((route) => {
         if (exactRewardSources.has(`${route.rewardItemId}\u0000${route.sourceId}`)) return false;
-        const label = SOURCE_INDEX[route.sourceId as keyof typeof SOURCE_INDEX]?.label;
+        const label = SOURCE_INDEX_BASE[route.sourceId as keyof typeof SOURCE_INDEX_BASE]?.label;
         const labelKey = label
             ? `${route.rewardItemId}\u0000${label.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase()}`
             : "";
         return !labelKey || !sourceLabelsByReward.has(labelKey);
     });
     const reconciliation = reconcileSemanticRouteDuplicates([...routesBeforeMaintainer, ...uniqueMaintainerRoutes]);
-    const publishableRoutes = reconciliation.acquisitionRoutes;
+    const prerequisiteRecords: Record<string, unknown> = {};
+    for (const route of reconciliation.acquisitionRoutes) {
+        route.prerequisites.forEach((prerequisite, order) => {
+            prerequisiteRecords[`${route.id}#${order}`] = { routeId: route.id, order, ...prerequisite };
+        });
+    }
+    const aliasRecords = Object.fromEntries(reconciliation.acquisitionRoutes.map((route) => [
+        `${route.id}#rewardAlias`,
+        { routeId: route.id, ...route.rewardAlias },
+    ]));
+    const sourcePrerequisiteOverrideResult = applyFarmingPlannerOverrides({
+        source: SOURCE_INDEX_BASE,
+        prerequisite: prerequisiteRecords,
+        alias: aliasRecords,
+    }, overrideSet, { onlyEntities: ["source", "prerequisite", "alias"] });
+    const effectiveSourceIndex = sourcePrerequisiteOverrideResult.collections.source as typeof SOURCE_INDEX_BASE;
+    const prerequisitesByRoute = new Map<string, Array<{ order: number; value: Record<string, unknown> }>>();
+    for (const value of Object.values(sourcePrerequisiteOverrideResult.collections.prerequisite ?? {})) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) continue;
+        const record = value as Record<string, unknown>;
+        if (typeof record.routeId !== "string" || typeof record.order !== "number") continue;
+        const rows = prerequisitesByRoute.get(record.routeId) ?? [];
+        rows.push({ order: record.order, value: record });
+        prerequisitesByRoute.set(record.routeId, rows);
+    }
+    const routesWithPrerequisiteOverrides = reconciliation.acquisitionRoutes.map((route) => ({
+        ...route,
+        prerequisites: (prerequisitesByRoute.get(route.id) ?? [])
+            .sort((a, b) => a.order - b.order)
+            .map(({ value }) => ({ kind: value.kind, id: value.id, ...(value.minimum !== undefined ? { minimum: value.minimum } : {}) })),
+    }));
+    const aliasesByRoute = new Map<string, Record<string, unknown>>();
+    for (const value of Object.values(sourcePrerequisiteOverrideResult.collections.alias ?? {})) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) continue;
+        const record = value as Record<string, unknown>;
+        if (typeof record.routeId !== "string") continue;
+        aliasesByRoute.set(record.routeId, record);
+    }
+    const routesWithAliasOverrides = routesWithPrerequisiteOverrides.map((route) => {
+        const alias = aliasesByRoute.get(route.id);
+        if (!alias) return { ...route, rewardAlias: undefined };
+        return {
+            ...route,
+            rewardAlias: {
+                value: alias.value,
+                scope: alias.scope,
+                sourceDataset: alias.sourceDataset,
+                rationale: alias.rationale,
+                evidence: alias.evidence,
+            },
+        };
+    });
+    const routeOverrideResult = applyFarmingPlannerOverrides({
+        route: Object.fromEntries(routesWithAliasOverrides.map((route) => [route.id, route])),
+    }, overrideSet, { onlyEntities: ["route"] });
+    const overrideDiagnostics = [
+        ...itemOverrideDiagnostics,
+        ...sourcePrerequisiteOverrideResult.diagnostics,
+        ...routeOverrideResult.diagnostics,
+    ];
+    const staleOverrides = overrideDiagnostics.filter((entry) => entry.status === "stale");
+    if (staleOverrides.length > 0) {
+        for (const diagnostic of staleOverrides) {
+            console.error(`Stale Farming Planner override ${diagnostic.id}: ${diagnostic.message}`);
+        }
+        throw new Error(`${staleOverrides.length} Farming Planner override(s) are stale; review the versioned override file before regenerating planner data.`);
+    }
+    const publishableRoutes = Object.values(routeOverrideResult.collections.route ?? {})
+        .map((route) => AcquisitionRouteSchema.parse(route))
+        .sort((a, b) => a.id.localeCompare(b.id));
 
-    const catalogIds = new Set(Object.keys(FULL_CATALOG.recordsById));
-    const sourceIds = new Set(Object.keys(SOURCE_INDEX));
+    const catalogIds = new Set(Object.keys(effectiveCatalog.recordsById));
+    const sourceIds = new Set(Object.keys(effectiveSourceIndex));
     const routeIds = new Set<string>();
     const rewardCategories = new Map<string, Set<string>>();
     const routeCountsByKind = new Map<string, number>();
@@ -342,7 +440,7 @@ async function main(): Promise<void> {
             throw new Error(`Duplicate normalized route ID ${route.id}: ${JSON.stringify({ rewardItemId: route.rewardItemId, sourceId: route.sourceId, context: route.context, evidence: route.evidence[0] })}`);
         }
         routeIds.add(route.id);
-        const record = FULL_CATALOG.recordsById[route.rewardItemId];
+        const record = effectiveCatalog.recordsById[route.rewardItemId];
         const categories = record && Array.isArray(record.categories)
             ? record.categories.filter(nonEmptyString)
             : [];
@@ -366,11 +464,11 @@ async function main(): Promise<void> {
         ambiguous: totals.ambiguous + stats.ambiguous,
     }), { rows: 0, resolved: 0, missing: 0, ambiguous: 0 });
     const routedCatalogIds = new Set(publishableRoutes.map((route) => route.rewardItemId));
-    const displayableCatalogIds = FULL_CATALOG.displayableInventoryItemIds;
+    const displayableCatalogIds = effectiveCatalog.displayableInventoryItemIds;
     const routedDisplayableCatalogIds = new Set(displayableCatalogIds.filter((catalogId) => routedCatalogIds.has(catalogId)));
     const displayableByCategory = new Map<string, Set<string>>();
     for (const catalogId of displayableCatalogIds) {
-        const record = FULL_CATALOG.recordsById[catalogId];
+        const record = effectiveCatalog.recordsById[catalogId];
         const categories = record && Array.isArray(record.categories)
             ? record.categories.filter(nonEmptyString)
             : [catalogId.startsWith("mods:") ? "Mods" : "unclassified"];
@@ -469,6 +567,18 @@ async function main(): Promise<void> {
             byCostKnowledge: Object.fromEntries([...routeCountsByCostKnowledge.entries()].sort(([a], [b]) => a.localeCompare(b))),
             byPrerequisiteKnowledge: Object.fromEntries([...routeCountsByPrerequisiteKnowledge.entries()].sort(([a], [b]) => a.localeCompare(b))),
             byAvailability: Object.fromEntries([...routeCountsByAvailability.entries()].sort(([a], [b]) => a.localeCompare(b))),
+            maintainerOverrides: {
+                schemaVersion: overrideSet.schemaVersion,
+                revision: overrideSet.revision,
+                configuredCount: overrideSet.overrides.length,
+                appliedInAcquisitionGenerator: overrideDiagnostics.filter((entry) => entry.status === "applied").length,
+                staleCount: staleOverrides.length,
+                staleIds: staleOverrides.map((entry) => entry.id),
+                byEntity: Object.fromEntries(FARMING_OVERRIDE_ENTITY_KINDS.map((entity) => [
+                    entity,
+                    overrideSet.overrides.filter((entry) => entry.entity === entity).length,
+                ])),
+            },
             conflicts: {
                 probability: reconciliation.probabilityConflicts,
                 probabilityResolvedByPriority: reconciliation.probabilityConflictsResolvedByPriority,
@@ -517,6 +627,16 @@ async function main(): Promise<void> {
     const routeSourceIndex = { sourcePool, byCatalogId: compactSourcesByCatalogId };
     await writeFileAtomically(ROUTE_SOURCE_INDEX_OUTPUT, JSON.stringify(routeSourceIndex));
     await writeFileAtomically(ROUTE_AUDIT_OUTPUT, JSON.stringify(routeAudit, null, 2));
+    await writeFileAtomically(FARMING_SOURCE_OVERRIDES_OUTPUT, JSON.stringify({
+        schemaVersion: 1,
+        revision: overrideSet.revision,
+        overrides: overrideSet.overrides.filter((entry) => entry.entity === "source"),
+    }));
+    await writeFileAtomically(FARMING_ITEM_OVERRIDES_OUTPUT, JSON.stringify({
+        schemaVersion: 1,
+        revision: overrideSet.revision,
+        overrides: overrideSet.overrides.filter((entry) => entry.entity === "item"),
+    }));
 
     console.log(`Normalized acquisition routes: ${publishableRoutes.length} exact-ID routes written.`);
     console.log(`Compressed route snapshot: ${compressed.byteLength} bytes; exact intact-relic reward identities: ${relicRewardIdentityRows.length}.`);

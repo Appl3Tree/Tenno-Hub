@@ -7,6 +7,8 @@ import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
 import { WfcdCraftingProductsSchema } from "../items/normalizedFarmingData";
 import { evaluateSourcePrerequisiteAccess } from "./sourcePrerequisiteAccess";
+import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
+import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
 import {
     buildSharedRequirementPlan,
     type PendingCraft,
@@ -39,6 +41,9 @@ export type SharedCatalogPlanArgs = {
     completedPrereqs: Record<string, boolean>;
     pendingCrafts?: PendingCraft[];
     planPreferenceByItem?: Record<string, "acquire" | "craft">;
+    accessibilityMode?: FarmingAccessibilityMode;
+    spoilerProtection?: boolean;
+    explicitCompletedPrereqs?: Record<string, boolean>;
     maxDepth?: number;
     maxWork?: number;
 };
@@ -67,18 +72,30 @@ function asCatalogId(value: string): CatalogId {
 function sourceOptionsForCatalogId(
     catalogId: string,
     completedPrereqs: Record<string, boolean>,
-): RequirementAcquisitionOption[] {
+    explicitCompletedPrereqs: Record<string, boolean>,
+    spoilerProtection: boolean,
+): { options: RequirementAcquisitionOption[]; hiddenBySpoiler: boolean } {
+    if (!canShowFarmingCatalogItem(catalogId, explicitCompletedPrereqs, spoilerProtection)) {
+        return { options: [], hiddenBySpoiler: true };
+    }
     const sourceIndexes = ROUTE_SOURCE_IDS_BY_CATALOG_ID[catalogId];
     const sourceIds = Array.isArray(sourceIndexes)
         ? sourceIndexes.map((value) => typeof value === "number" ? ROUTE_SOURCE_POOL[value] : null).filter((value): value is string => Boolean(value))
         : [];
     const output: RequirementAcquisitionOption[] = [];
+    let spoilerHiddenSourceCount = 0;
+    let nonSpoilerSourceCount = 0;
 
     for (const sourceId of sourceIds) {
         // This legacy marker means the source is not known. It must never be
         // presented to the planner as a real route.
         if (sourceId === "data:blueprint/unclassified" || sourceId === "data:crafting") continue;
         const source = SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX];
+        if (!canShowFarmingSource(sourceId, source?.label ?? sourceId, explicitCompletedPrereqs, spoilerProtection)) {
+            spoilerHiddenSourceCount += 1;
+            continue;
+        }
+        nonSpoilerSourceCount += 1;
         const access = evaluateSourcePrerequisiteAccess(sourceId as never, completedPrereqs);
         const state: RequirementAcquisitionOption["state"] = !access.known
             ? "unknown"
@@ -93,7 +110,10 @@ function sourceOptionsForCatalogId(
         });
     }
 
-    return output.sort((a, b) => a.sourceId.localeCompare(b.sourceId));
+    return {
+        options: output.sort((a, b) => a.sourceId.localeCompare(b.sourceId)),
+        hiddenBySpoiler: spoilerHiddenSourceCount > 0 && nonSpoilerSourceCount === 0,
+    };
 }
 
 function buildCatalogRecipeIndex(): CatalogRecipeIndex {
@@ -212,12 +232,15 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
     for (const goal of args.goals) itemIds.add(goal.catalogId);
 
     const items: Record<string, RequirementItemDefinition> = Object.create(null) as Record<string, RequirementItemDefinition>;
+    const spoilerProtection = args.spoilerProtection !== false;
+    const explicitCompletedPrereqs = args.explicitCompletedPrereqs ?? args.completedPrereqs;
     for (const itemId of itemIds) {
+        const sourceResolution = sourceOptionsForCatalogId(itemId, args.completedPrereqs, explicitCompletedPrereqs, spoilerProtection);
         items[itemId] = {
             itemId,
-            name: catalogItemName(itemId),
+            name: sourceResolution.hiddenBySpoiler ? "Spoiler-protected item" : catalogItemName(itemId),
             isBlueprint: index.blueprintIds.has(itemId),
-            acquisitions: sourceOptionsForCatalogId(itemId, args.completedPrereqs),
+            acquisitions: sourceResolution.options,
         };
     }
 
@@ -244,6 +267,7 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
         },
         pendingCrafts: args.pendingCrafts,
         planPreferenceByItem: args.planPreferenceByItem,
+        accessibilityMode: args.accessibilityMode,
         maxDepth: args.maxDepth,
         maxWork: args.maxWork,
     };

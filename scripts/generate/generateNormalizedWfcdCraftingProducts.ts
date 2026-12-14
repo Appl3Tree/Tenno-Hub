@@ -8,11 +8,16 @@ import {
     readWarframeItemsFiles,
     writeFileAtomically,
 } from "../lib/warframeItemsData";
+import {
+    applyFarmingPlannerOverrides,
+    FarmingPlannerOverrideSetSchema,
+} from "../lib/farmingPlannerOverrides";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, "../..");
 const RAW_DIR = path.join(ROOT, "external/warframe-items/raw");
 const OUTPUT = path.join(ROOT, "src/data/_generated/wfcd-crafting-products.v1.auto.json");
+const OVERRIDES = path.join(ROOT, "scripts/data/farmingPlannerOverrides.v1.json");
 const OBSERVED_DATE = "2026-12-13";
 const SOURCE_URL = "https://github.com/WFCD/warframe-items";
 
@@ -32,6 +37,18 @@ async function sourceSnapshotSha256(): Promise<string> {
 
 async function main(): Promise<void> {
     const files = await readWarframeItemsFiles(RAW_DIR);
+    const overrideSet = FarmingPlannerOverrideSetSchema.parse(JSON.parse(await readFile(OVERRIDES, "utf8")));
+    const baseRecipes = buildWfcdCraftingProducts(files);
+    const overrideResult = applyFarmingPlannerOverrides({
+        recipe: Object.fromEntries(baseRecipes.map((recipe) => [recipe.id, recipe])),
+    }, overrideSet, { onlyEntities: ["recipe"] });
+    const staleOverrides = overrideResult.diagnostics.filter((entry) => entry.status === "stale");
+    if (staleOverrides.length > 0) {
+        for (const diagnostic of staleOverrides) {
+            console.error(`Stale Farming Planner override ${diagnostic.id}: ${diagnostic.message}`);
+        }
+        throw new Error(`${staleOverrides.length} recipe override(s) are stale; review the versioned override file before regenerating recipes.`);
+    }
     const raw = {
         schemaVersion: 1 as const,
         source: "wfcd" as const,
@@ -39,7 +56,10 @@ async function main(): Promise<void> {
         observedDate: OBSERVED_DATE,
         sha256: await sourceSnapshotSha256(),
         sourceUrl: SOURCE_URL,
-        recipes: buildWfcdCraftingProducts(files),
+        maintainerOverrideRevision: overrideSet.revision,
+        appliedOverrideCount: overrideResult.diagnostics.filter((entry) => entry.status === "applied").length,
+        recipes: Object.values(overrideResult.collections.recipe ?? {})
+            .sort((a, b) => String((a as Record<string, unknown>).id).localeCompare(String((b as Record<string, unknown>).id))),
     };
     const parsed = WfcdCraftingProductsSchema.parse(raw);
     const json = JSON.stringify(parsed, null, 2);

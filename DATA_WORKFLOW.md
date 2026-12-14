@@ -151,6 +151,63 @@ The Farming Planner's normalized acquisition routes use a separate generator:
   before/after resolution, no-route classifications and all 76 catalog-category
   coverage counts; local AlecaFrame data is not an input.
 
+## Versioned Farming Planner corrections
+
+Maintainer corrections live in `scripts/data/farmingPlannerOverrides.v1.json`.
+The current versioned set is intentionally empty. Supported entities are
+`item`, `alias`, `recipe`, `source`, `prerequisite`, and `route`; supported
+operations are `add`, `remove`, and `replace`.
+
+Each entry requires a unique ID, an exact `targetKey`, a nonempty `scope` of
+exact field-path/value matches, a specific rationale of at least 16 characters,
+and one or more evidence records (`source`, `dataset`, `recordKey`, `field`,
+`confidence`, and optional `sourceUrl`). Add operations require an absent
+target and a `value` that matches the declared scope. Replace and remove
+operations require `expectedBeforeSha256`, computed from the current target
+with `farmingOverrideValueSha256` in `scripts/lib/farmingPlannerOverrides.ts`.
+This detects drift: if the record disappears, changes, or leaves its exact
+scope, generation prints a stale diagnostic and stops instead of applying the
+correction to a changed record.
+
+Illustrative replace skeleton (replace the angle-bracket placeholders and
+provide a complete schema-valid replacement record before using it):
+
+```json
+{
+  "id": "maintainer.correct-known-route",
+  "entity": "route",
+  "operation": "replace",
+  "targetKey": "<exact stable route ID>",
+  "scope": { "rewardItemId": "items:/Lotus/<exact reward path>" },
+  "rationale": "Correct the documented reward identity for this exact route.",
+  "evidence": [{
+    "source": "wiki",
+    "dataset": "wiki-drop-table-snapshot",
+    "recordKey": "<exact source record key>",
+    "field": "rewardItemId",
+    "sourceUrl": "https://wiki.warframe.com/w/<page>",
+    "confidence": "verified"
+  }],
+  "expectedBeforeSha256": "<64 hex characters from farmingOverrideValueSha256>",
+  "value": { "<route field>": "<corrected value>" }
+}
+```
+
+The normalized-crafting generator applies recipe entries. The normalized
+acquisition generator applies item identity corrections before alias matching,
+then source/prerequisite/alias and route operations at their post-reconciliation
+stages. It writes versioned item/source overlay artifacts and records the
+override revision/count in generated snapshots. `npm run generate:data` runs
+both normalized generators; run `npm run generate:normalized-crafting` and
+`npm run generate:normalized-acquisition` directly to review only those
+outputs. Any stale entry blocks regeneration.
+
+On 2026-12-14 the user explicitly confirmed permission to publish derived
+routes from Overframe, Public Export Plus, and Wiki supplements. Keep source
+provenance in every route and limit that permission to these derived routes.
+AlecaFrame archives, personal saves, and AlecaFrame-derived runtime data remain
+local-only; do not use local archive data to create publishable overrides.
+
 WFCD drop-data rows are attributed to the WFCD snapshot that Tenno Hub actually
 reads. The Digital Extremes drop-table URL is retained as a reference; the
 generator does not claim that every mirrored row has been individually compared

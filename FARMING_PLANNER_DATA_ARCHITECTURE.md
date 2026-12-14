@@ -1,9 +1,9 @@
 # Farming Planner data architecture
 
 Updated: 2026-12-14
-Status: Milestones 1–3 complete with documented source/coverage gaps; Milestone 4 planner UX active.
+Status: Milestones 1–4 complete with documented source/coverage gaps; Milestone 5 acceptance is active and the full-suite baseline remains inconclusive.
 
-The feature branch is based on `origin/main` at `eaaafe20`. The M0 baseline build is green at `fd9ed145`; the inherited full-suite run is inconclusive. See `FARMING_PLANNER_VALIDATION.md`.
+M4 was implemented on `eaaafe20`; current `origin/main` is `e0795430`, and the branch is awaiting rebase. The M0 baseline build is green at `fd9ed145`; the inherited full-suite run is inconclusive. See `FARMING_PLANNER_VALIDATION.md`.
 
 ## Intended canonical model
 
@@ -46,11 +46,27 @@ The feature branch is based on `origin/main` at `eaaafe20`. The M0 baseline buil
 - Relic Planner filters the same shared plan to exact reward IDs from intact relic tables. It receives the same effective derived prerequisite state as Requirements and Inventory; vaulted acquisition state remains separate from opening an owned relic.
 - The M3 correctness check exhaustively enumerates the tiny two-recipe stock-allocation case; larger workloads remain bounded deterministic planner results, not a claim of globally optimal recipe strategy. Current production build emits a 2,079.48 kB (144.65 kB gzip) `sharedRequirementCatalog` chunk. No user-facing response-time or mobile performance claim has been measured.
 
+## Milestone 4 farming UX, access and preferences
+
+- Farming defaults to overlap-first ranking. Route groups are ordered by accessible needed-item coverage, active goals served, distinct items, then remaining quantity. The interface exposes each rank reason and preserves source chance semantics, rotation/context, costs, source evidence and unknown states; it does not invent mission durations.
+- Targeted mode remains available when one item is the focus. Mission, relic, vendor, quest/clan and crafting-ready work are identifiable as separate source families. Route evidence expands to the exact source datasets and identity references used by reconciliation. Hidden goal items remain attributed to goals and require explicit reveal.
+- Preferences are versioned at `tnh.farmingPlanner.preferences.v1` in browser local storage, separate from profile progress. Defaults are `prioritize-accessible` and spoiler protection enabled. The three access modes are Accessible only, Prioritize accessible and Ignore prerequisites. Spoiler protection gates Tau/Duviri chart and route details until existing quest prerequisites are complete; disabling it never modifies those prerequisites.
+- The same effective prerequisite state feeds the shared requirements/acquisition views. Accessibility changes route ordering/visibility and does not rewrite quest completion, source availability evidence or the underlying progression graph. Unknown access stays explicitly unknown.
+- The normalized route loader accepts standards-compliant fetch responses already decoded by the browser when `Content-Encoding` has been applied, and recognizes raw gzip streams with `DecompressionStream`; it validates the decoded route schema before caching.
+- Latest route data is 6,276,677 bytes compressed and 84,531,990 bytes decoded. The 2026-12-14 Vite build emits `sharedRequirementCatalog` at 2,080.46 kB (144.98 kB gzip), source catalog at 7,152.18 kB (919.19 kB gzip), and full catalog at 13,754.54 kB (1,162.54 kB gzip). These sizes do not establish browser heap or mobile response time; see `FARMING_PLANNER_BENCHMARK.md`.
+
+## Versioned maintainer overrides
+
+- The canonical file is `scripts/data/farmingPlannerOverrides.v1.json`; it currently contains no overrides. Entities are item, alias, recipe, source, prerequisite and route. Operations are add, remove and replace.
+- Each record has a unique ID, exact target key, at least one scope field compared by exact equality, a specific rationale, and source evidence with dataset, source record key and field. Replace/remove also carry the SHA-256 of the exact pre-change target computed with `farmingOverrideValueSha256`; add requires an absent target and a value that matches its declared scope.
+- Generation applies item identity corrections before reward-label matching, recipes during normalized crafting generation, and source/prerequisite/alias/route corrections after the relevant reconciliation stage. Item overrides trigger a full catalog reindex so IDs, paths, categories and inventory indices stay synchronized.
+- Any target that no longer exists, changed hash, moved outside its scope, or already exists for an add produces a stale diagnostic and aborts generation. Override revision and applied counts are recorded in generated outputs. Instructions and the illustrative schema are in `DATA_WORKFLOW.md`.
+
 ## Licensing and update boundary
 
 AlecaFrame archive and personal save remain local-only pending permission. The optional `refresh:alecaframe` command accepts a file override, discovers the documented installation path, validates required archive paths and JSON schemas, stages fixed members, hashes the source, writes atomically, is idempotent, preserves last-known-good output and supports validated rollback. Its generated file is ignored under `.local-data/alecaframe/` and is never imported by the public runtime. The public deployment must use permitted source data only. No private endpoint or undocumented retrieval will be used.
 
-The official [AlecaFrame FAQ](https://docs.alecaframe.com/faq.html) says the application is not open-source, and its [About page](https://docs.alecaframe.com/about) reserves rights. The [documentation site](https://docs.alecaframe.com/) is MIT-licensed, which does not establish redistribution rights for the app archive or derived data. Keep those data local until rights are established.
+The official [AlecaFrame FAQ](https://docs.alecaframe.com/faq.html) says the application is not open-source, and its [About page](https://docs.alecaframe.com/about) reserves rights. The [documentation site](https://docs.alecaframe.com/) is MIT-licensed, which does not establish redistribution rights for the app archive or derived data. Keep the archive, personal save and archive-derived data local-only.
 
 For the public acquisition-route adapter only, the user explicitly confirmed permission to publish derived routes using Overframe, Public Export Plus, and Wiki supplements after the initial auto-review block. Generated manifests retain each route source and dataset provenance. This confirmation does not cover AlecaFrame and is not a blanket license reclassification for unrelated catalogs.
 
@@ -83,6 +99,8 @@ Store persistence remains schema v2 / persistence version 9 because this milesto
 - 2026-12-14 — Include exact enemy source-record context and row-level rotation fields after the audit showed that repeated labels and flat reward arrays otherwise collide and erase route distinctions.
 - 2026-12-14 — Apply source priority to field-level route conflicts; same-priority conflicts remain unknown. The current corpus has no cross-source field conflict resolved by priority, so the branch does not claim that source-priority reconciliation changed a current route value.
 - 2026-12-14 — Build shared allocation from public normalized `All.json` recipes plus exact output-blueprint edges and permitted Wiki gaps; keep the AlecaFrame recipe archive local-only.
-- 2026-12-14 — Prefer direct acquisition over optional crafting by default. Expose forced craft only for the explicit item-detail tree until M4 adds planning controls.
+- 2026-12-14 — Prefer direct acquisition over optional crafting by default. Expose explicit craft detail separately from overlap-first route recommendations.
 - 2026-12-14 — Mark sparse stock as unrecorded and keep pending Foundry quantities as a distinct engine input. The current profile model does not expose reliable pending job state.
 - 2026-12-14 — Preserve weapon-use alternative recipes as a quantity range and distinguish potential use from active shared-plan demand; do not sum mutually exclusive recipe choices.
+- 2026-12-14 — Persist Farming access/spoiler preferences separately from profile progress; leave quest gates as the source of progression truth.
+- 2026-12-14 — Keep versioned exact-scope overrides stale-safe; fail refresh rather than silently carrying a correction onto a changed record.

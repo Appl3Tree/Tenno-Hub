@@ -4,6 +4,7 @@ import { normalizeSourceId, type SourceId } from "../../domain/ids/sourceIds";
 import { PR } from "../../domain/ids/prereqIds";
 import wfcdSourceLabels from "../../data/_generated/wfcd-source-label-map.auto.json";
 import itemAcquisitionJson from "../../data/_generated/item-acquisition.byCatalogId.auto.json";
+import farmingSourceOverrides from "../../data/_generated/farming-source-overrides.v1.auto.json";
 import { canonicalizeWfItemsLocation } from "./wfItemsLocCanonical";
 import { CURATED_SOURCES } from "./curatedSources";
 
@@ -2760,7 +2761,7 @@ export const SOURCE_CATALOG: RawSource[] = [
     ...buildDropDataRuntimeSrcSources(),
 ].map(supplementSourcePrerequisites);
 
-export const SOURCE_INDEX: Record<SourceId, Source> = (() => {
+export const SOURCE_INDEX_BASE: Record<SourceId, Source> = (() => {
     const index = {} as Record<SourceId, Source>;
 
     for (const raw of SOURCE_CATALOG) {
@@ -2780,5 +2781,62 @@ export const SOURCE_INDEX: Record<SourceId, Source> = (() => {
 
     return index;
 })();
+
+type GeneratedSourceOverride = {
+    id: string;
+    operation: "add" | "remove" | "replace";
+    targetKey: string;
+    value?: unknown;
+};
+
+function applyGeneratedSourceOverrides(
+    base: Record<SourceId, Source>,
+    raw: unknown,
+): Record<SourceId, Source> {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+        throw new Error("Generated Farming Planner source overrides have an invalid root.");
+    }
+    const document = raw as { schemaVersion?: unknown; overrides?: unknown };
+    if (document.schemaVersion !== 1 || !Array.isArray(document.overrides)) {
+        throw new Error("Generated Farming Planner source overrides have an unsupported schema.");
+    }
+    const index = { ...base };
+    for (const rawOverride of document.overrides) {
+        if (!rawOverride || typeof rawOverride !== "object" || Array.isArray(rawOverride)) {
+            throw new Error("Generated Farming Planner source override is not an object.");
+        }
+        const override = rawOverride as GeneratedSourceOverride;
+        const targetKey = normalizeSourceId(override.targetKey);
+        const current = index[targetKey];
+        if (override.operation === "add" && current) {
+            throw new Error(`Generated source override ${override.id} adds an existing source: ${targetKey}`);
+        }
+        if (override.operation !== "add" && !current) {
+            throw new Error(`Generated source override ${override.id} targets a missing source: ${targetKey}`);
+        }
+        if (override.operation === "remove") {
+            delete index[targetKey];
+            continue;
+        }
+        const value = override.value;
+        if (!value || typeof value !== "object" || Array.isArray(value)) {
+            throw new Error(`Generated source override ${override.id} has no source record value.`);
+        }
+        const source = value as Partial<Source>;
+        if (source.id !== targetKey || typeof source.label !== "string" || !source.label.trim()) {
+            throw new Error(`Generated source override ${override.id} has an invalid source record.`);
+        }
+        if (!["drop", "crafting", "vendor", "other"].includes(source.type ?? "")) {
+            throw new Error(`Generated source override ${override.id} has an invalid source type.`);
+        }
+        index[targetKey] = source as Source;
+    }
+    return index;
+}
+
+export const SOURCE_INDEX: Record<SourceId, Source> = applyGeneratedSourceOverrides(
+    SOURCE_INDEX_BASE,
+    farmingSourceOverrides,
+);
 
 export const SOURCES: Source[] = Object.values(SOURCE_INDEX);

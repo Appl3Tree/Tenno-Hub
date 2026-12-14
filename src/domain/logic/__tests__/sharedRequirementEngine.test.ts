@@ -63,6 +63,33 @@ describe("shared global requirement allocation", () => {
         }));
     });
 
+    it("includes a known locked route only when prerequisite filters are ignored", () => {
+        const lockedSource: RequirementAcquisitionOption = {
+            sourceId: "node:locked",
+            label: "Locked mission",
+            state: "progression-locked",
+            missingPrereqs: ["quest:required"],
+        };
+        const input: SharedRequirementInput = {
+            goals: [{ id: "goal", itemId: "part", quantity: 1 }],
+            items: { part: item("part", { acquisitions: [lockedSource] }) },
+            recipesByOutput: {},
+        };
+
+        const defaultPlan = buildSharedRequirementPlan(input);
+        expect(defaultPlan.acquisitionNeeds).toEqual([]);
+        expect(defaultPlan.goals[0]?.status).toBe("progression-locked");
+
+        const ignorePrerequisitesPlan = buildSharedRequirementPlan({
+            ...input,
+            accessibilityMode: "ignore-prerequisites",
+        });
+        expect(ignorePrerequisitesPlan.acquisitionNeeds).toEqual([
+            expect.objectContaining({ itemId: "part", quantity: 1, sources: [lockedSource] }),
+        ]);
+        expect(ignorePrerequisitesPlan.goals[0]?.root.missingPrereqs).toEqual(["quest:required"]);
+    });
+
     it("does not expand a fully owned output recipe", () => {
         const input: SharedRequirementInput = {
             goals: [{ id: "built", itemId: "weapon", quantity: 1 }],

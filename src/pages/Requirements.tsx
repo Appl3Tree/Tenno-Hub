@@ -15,9 +15,16 @@ import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
-import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
+import { getAcquisitionByCatalogId, getAcquisitionRoutesByCatalogId } from "../catalog/items/itemAcquisition";
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../domain/goals/catalogGoals";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
+import { PREREQ_REGISTRY } from "../catalog/prereqs/prereqRegistry";
+import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
+import { canShowFarmingCatalogItem, canShowFarmingSource } from "../domain/logic/farmingPlannerAccess";
+import { getVisibleFarmingGoalLabelsById } from "../domain/logic/farmingGoalLabels";
+import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
+import type { CatalogId } from "../domain/catalog/loadFullCatalog";
 
 function normalize(s: string): string {
     return s.trim().toLowerCase();
@@ -38,6 +45,7 @@ const EMPTY_BOOLEAN_MAP: Record<string, boolean> = {};
 const EMPTY_NUMBER_MAP: Record<string, number> = {};
 
 type SourceFilterGranularity = "category" | "source";
+type FarmingRouteFamily = "all" | "direct" | "relic" | "vendor-quest";
 type SourceFilterOption = {
     key: string;
     label: string;
@@ -108,6 +116,24 @@ function sourceMatchesHiddenFilter(sourceId: string, sourceLabel: string, hidden
     );
 }
 
+function getFarmingRouteFamily(sourceId: string, sourceLabel: string): Exclude<FarmingRouteFamily, "all"> {
+    const id = sourceId.toLowerCase();
+    const label = sourceLabel.toLowerCase();
+    if (id.includes("relic") || label.includes("relic") || label.includes("void fissure")) return "relic";
+    if (id.includes("vendor") || id.includes("market") || id.includes("store") || id.includes("quest")
+        || /vendor|market|store|baro|varzia|quest|syndicate/.test(label)) return "vendor-quest";
+    return "direct";
+}
+
+function getSourceNavigationTarget(sourceId: string, sourceLabel: string): "relic_planner" | "prereqs" | "syndicates" | null {
+    const id = sourceId.toLowerCase();
+    const label = sourceLabel.toLowerCase();
+    if (getFarmingRouteFamily(sourceId, sourceLabel) === "relic") return "relic_planner";
+    if (id.includes("quest") || /quest/.test(label)) return "prereqs";
+    if (id.includes("vendor") && /syndicate/.test(label)) return "syndicates";
+    return null;
+}
+
 function MiniStat(props: { label: string; value: string }) {
     return <WorkspaceStat label={props.label} value={props.value} className="p-3 [&>div:nth-child(2)]:mt-0.5 [&>div:nth-child(2)]:text-sm" />;
 }
@@ -119,6 +145,221 @@ const HIDDEN_REASON_LABEL: Record<string, string> = {
     "missing-prereqs": "Missing prerequisites",
     "no-accessible-sources": "No accessible sources",
 };
+
+const PREREQUISITE_LABEL_BY_ID = new Map<string, string>(PREREQ_REGISTRY.map((definition) => [definition.id, definition.label]));
+
+function getSourceLockSummary(missingPrereqs: string[] | undefined): string {
+    if (!missingPrereqs?.length) return "Progression-locked";
+    const labels = missingPrereqs.map((id) => PREREQUISITE_LABEL_BY_ID.get(id) ?? id);
+    return `Locked until ${labels.join(", ")}`;
+}
+
+function getVisibleHiddenSourceDetails(
+    sourceIds: string[] | undefined,
+    completedPrereqs: Record<string, boolean>,
+    spoilerProtection: boolean,
+): { labels: string[]; canShowPrerequisites: boolean } {
+    const ids = sourceIds ?? [];
+    const visible = ids.filter((sourceId) => {
+        const label = SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX]?.label ?? sourceId;
+        return canShowFarmingSource(sourceId, label, completedPrereqs, spoilerProtection);
+    });
+    return {
+        labels: visible.map((sourceId) => SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX]?.label ?? sourceId),
+        canShowPrerequisites: ids.length === 0 || visible.length === ids.length,
+    };
+}
+
+function formatRouteChance(chance: AcquisitionRoute["chance"]): string {
+    if (chance.kind === "unknown") return `Chance unknown: ${chance.reason}`;
+    const percent = `${(chance.value * 100).toLocaleString(undefined, { maximumFractionDigits: 3 })}%`;
+    if (chance.kind === "conditional") {
+        const trigger = chance.trigger.kind === "known"
+            ? ` Trigger: ${(chance.trigger.value * 100).toLocaleString(undefined, { maximumFractionDigits: 3 })}%.`
+            : ` Trigger chance unknown: ${chance.trigger.reason}`;
+        return `${percent} ${chance.semantics}; ${chance.condition}.${trigger}`;
+    }
+    if (chance.semantics === "guaranteed") return "Guaranteed reward";
+    if (chance.semantics === "independent-roll") return `${percent} per independent roll`;
+    return `${percent} of this reward table`;
+}
+
+function formatRouteContext(route: AcquisitionRoute): string[] {
+    const context = route.context;
+    return [
+        context.locationLabel,
+        context.rotation ? `Rotation ${context.rotation.replace(/^rotation\s*/i, "")}` : undefined,
+        context.stageLabel ?? (context.bountyStage ? `Stage ${context.bountyStage}` : undefined),
+        context.bountyTier,
+        context.difficulty,
+        context.variant,
+        context.gameMode,
+        context.refinement ? `${context.refinement[0].toUpperCase()}${context.refinement.slice(1)} refinement` : undefined,
+        context.availabilityWindow,
+    ].filter((value): value is string => Boolean(value));
+}
+
+function SourceRouteDetails(props: { catalogId: string; sourceIds: string[] }) {
+    const [expanded, setExpanded] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [routes, setRoutes] = useState<AcquisitionRoute[] | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
+    async function toggle() {
+        const nextExpanded = !expanded;
+        setExpanded(nextExpanded);
+        if (!nextExpanded || routes || loading) return;
+        setLoading(true);
+        setError(null);
+        try {
+            const itemRoutes = await getAcquisitionRoutesByCatalogId(props.catalogId as CatalogId);
+            const sourceIds = new Set(props.sourceIds);
+            setRoutes(itemRoutes.filter((route) => sourceIds.has(route.sourceId)));
+        } catch (error) {
+            console.error("Failed to load item route evidence.", error);
+            setError("Route evidence could not be loaded.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    return (
+        <div className="mt-2">
+            <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={toggle}
+                className="text-[11px] text-cyan-300 underline decoration-cyan-700 underline-offset-2 hover:text-cyan-200"
+            >
+                {expanded ? "Hide route evidence" : "Show route evidence, drop chance, and context"}
+            </button>
+            {expanded && (
+                <div className="mt-2 space-y-2">
+                    {loading && <div className="text-xs text-slate-400">Loading route evidence…</div>}
+                    {error && <div className="text-xs text-rose-300">{error}</div>}
+                    {routes?.length === 0 && !loading && <div className="text-xs text-slate-400">No detailed route record is available for these sources.</div>}
+                    {routes?.slice(0, 8).map((route) => {
+                        const context = formatRouteContext(route);
+                        const evidence = route.evidence.slice(0, 3);
+                        return (
+                            <div key={route.id} className="rounded-lg border border-slate-700/80 bg-slate-900/50 px-3 py-2 text-xs">
+                                <div className="font-medium text-slate-100">{route.sourceKind[0].toUpperCase() + route.sourceKind.slice(1)}</div>
+                                {context.length > 0 && <div className="mt-1 text-slate-300">{context.join(" · ")}</div>}
+                                <div className="mt-1 text-slate-300">{formatRouteChance(route.chance)}</div>
+                                {(route.quantityMin !== null || route.quantityMax !== null) && (
+                                    <div className="mt-1 text-slate-400">
+                                        Quantity: {route.quantityMin ?? "?"}{route.quantityMax !== null && route.quantityMax !== route.quantityMin ? `–${route.quantityMax}` : ""}
+                                    </div>
+                                )}
+                                <div className="mt-1 text-slate-400">Availability: {route.availability.replaceAll("-", " ")}</div>
+                                {route.prerequisitesDisposition !== "none" && (
+                                    <div className="mt-1 text-amber-200/90">
+                                        Prerequisite details: {route.prerequisitesDisposition === "known" ? "see source route gates" : route.prerequisitesDisposition}
+                                    </div>
+                                )}
+                                {(route.sourceKind === "vendor" || route.sourceKind === "market") && (
+                                    <div className="mt-1 text-slate-400">
+                                        {route.costsDisposition === "known" || route.costsDisposition === "partially-known"
+                                            ? route.costs.length > 0
+                                                ? route.costs.map((cost) => `${cost.amount === null ? "?" : cost.amount.toLocaleString()} ${cost.currencyId ?? "currency unknown"}`).join(" · ")
+                                                : "Vendor cost details are incomplete."
+                                            : route.costsDisposition === "unknown" ? "Vendor cost unknown." : "No price is recorded in this source row."}
+                                    </div>
+                                )}
+                                {evidence.length > 0 && (
+                                    <div className="mt-1 text-[10px] text-slate-500">
+                                        Evidence: {evidence.map((entry, index) => (
+                                            <span key={`${entry.source}:${entry.dataset}:${index}`} className="mr-2 inline-block">
+                                                {entry.source} · {entry.dataset} · {entry.confidence}
+                                                {entry.sourceUrl && <a className="ml-1 text-cyan-300 underline" href={entry.sourceUrl} target="_blank" rel="noreferrer">Open</a>}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
+                    {routes && routes.length > 8 && <div className="text-[10px] text-slate-500">Showing 8 of {routes.length} route records.</div>}
+                </div>
+            )}
+        </div>
+    );
+}
+
+function OverlapRouteDetails(props: {
+    sourceId: string;
+    items: Array<{ catalogId: string; name: string }>;
+}) {
+    const [expanded, setExpanded] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [routes, setRoutes] = useState<Array<{ itemName: string; route: AcquisitionRoute }> | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
+    async function toggle() {
+        const nextExpanded = !expanded;
+        setExpanded(nextExpanded);
+        if (!nextExpanded || routes || loading) return;
+        setLoading(true);
+        setError(null);
+        try {
+            const byItem = await Promise.all(props.items.map(async (item) => ({
+                item,
+                routes: await getAcquisitionRoutesByCatalogId(item.catalogId as CatalogId),
+            })));
+            setRoutes(byItem.flatMap(({ item, routes: itemRoutes }) => itemRoutes
+                .filter((route) => route.sourceId === props.sourceId)
+                .map((route) => ({ itemName: item.name, route }))));
+        } catch (error) {
+            console.error("Failed to load overlapping route evidence.", error);
+            setError("Route evidence could not be loaded.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    return (
+        <div className="mt-2">
+            <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={toggle}
+                className="text-[11px] text-cyan-300 underline decoration-cyan-700 underline-offset-2 hover:text-cyan-200"
+            >
+                {expanded ? "Hide route evidence" : "Show drop chance, rotation, and evidence"}
+            </button>
+            {expanded && (
+                <div className="mt-2 space-y-1.5">
+                    {loading && <div className="text-xs text-slate-400">Loading route evidence…</div>}
+                    {error && <div className="text-xs text-rose-300">{error}</div>}
+                    {routes?.length === 0 && !loading && <div className="text-xs text-slate-400">No detailed route records are available for this source.</div>}
+                    {routes?.slice(0, 12).map(({ itemName, route }) => {
+                        const context = formatRouteContext(route);
+                        const evidence = route.evidence.slice(0, 3);
+                        return (
+                            <div key={`${route.id}:${itemName}`} className="rounded-lg border border-slate-700/80 bg-slate-900/50 px-3 py-2 text-xs">
+                                <div className="font-medium text-slate-100">{itemName}</div>
+                                <div className="mt-1 text-slate-300">{formatRouteChance(route.chance)}</div>
+                                {context.length > 0 && <div className="mt-1 text-slate-400">{context.join(" · ")}</div>}
+                                <div className="mt-1 text-slate-500">Availability: {route.availability.replaceAll("-", " ")}</div>
+                                {evidence.length > 0 && (
+                                    <div className="mt-1 text-[10px] text-slate-500">
+                                        {evidence.map((entry, index) => (
+                                            <span key={`${entry.source}:${entry.dataset}:${index}`} className="mr-2 inline-block">
+                                                {entry.source} · {entry.dataset} · {entry.confidence}
+                                                {entry.sourceUrl && <a className="ml-1 text-cyan-300 underline" href={entry.sourceUrl} target="_blank" rel="noreferrer">Evidence</a>}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
+                    {routes && routes.length > 12 && <div className="text-[10px] text-slate-500">Showing 12 of {routes.length} route records.</div>}
+                </div>
+            )}
+        </div>
+    );
+}
 
 // Inline count editor for farming items
 function InlineCountEditor(props: {
@@ -212,6 +453,7 @@ function CurrencyCostChip(props: { line: CurrencyRequirementLine }) {
 
 export default function Requirements() {
     const setActivePage = useTrackerStore((s) => s.setActivePage);
+    const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
 
     const { syndicates, goals, completedPrereqs, inventory, masteryRank, nodeCompletedMap, railjackIntrinsics } = useTrackerStore(
         useShallow((s) => ({
@@ -228,14 +470,19 @@ export default function Requirements() {
         () => deriveCompletedMap(completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory.counts ?? {}),
         [completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory.counts],
     );
+    const visibleGoalLabelsById = useMemo(
+        () => getVisibleFarmingGoalLabelsById(goals, completedPrereqs, spoilerProtection),
+        [goals, completedPrereqs, spoilerProtection],
+    );
 
-    const [mode, setMode] = useState<RequirementViewMode>("targeted");
+    const [mode, setMode] = useState<RequirementViewMode>("overlap");
     const [query, setQuery] = useState("");
     const [showHidden, setShowHidden] = useState(false);
     const worldState = useWorldStateData();
     const [hiddenSourceFilters, setHiddenSourceFilters] = useState<Set<string>>(() => loadHiddenSourceFilters());
     const [sourceMenuOpen, setSourceMenuOpen] = useState(false);
     const [sourceFilterGranularity, setSourceFilterGranularity] = useState<SourceFilterGranularity>(() => loadSourceFilterGranularity());
+    const [targetFamily, setTargetFamily] = useState<FarmingRouteFamily>("all");
     // "farming" = default farming view (platinum excluded from overlap/targeted display)
     // "platinum" = platinum cost summary view
     const [platView, setPlatView] = useState<"farming" | "platinum">("farming");
@@ -262,18 +509,24 @@ export default function Requirements() {
             goals,
             completedPrereqs: effectiveCompletedPrereqs,
             inventory,
+            accessibilityMode,
+            spoilerProtection,
+            explicitCompletedPrereqs: completedPrereqs,
             // Farming page always shows all remaining rank requirements so players can
             // plan their full farming runs, not just the immediate next rank.
             syndicateScope: "allRemaining"
         });
-    }, [syndicates, goals, effectiveCompletedPrereqs, inventory]);
+    }, [syndicates, goals, effectiveCompletedPrereqs, completedPrereqs, inventory, accessibilityMode, spoilerProtection]);
 
     const farming = useMemo(() => {
         return buildFarmingSnapshot({
             requirements,
-            completedPrereqs: effectiveCompletedPrereqs
+            completedPrereqs: effectiveCompletedPrereqs,
+            explicitCompletedPrereqs: completedPrereqs,
+            accessibilityMode,
+            spoilerProtection,
         });
-    }, [requirements, effectiveCompletedPrereqs]);
+    }, [requirements, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection]);
 
     const sourceOptions = useMemo(() => {
         const seen = new Map<string, SourceFilterOption>();
@@ -364,7 +617,10 @@ export default function Requirements() {
             const cid = String(goal.catalogId);
             const name = FULL_CATALOG.recordsById[cid as keyof typeof FULL_CATALOG.recordsById]?.displayName ?? cid;
             const acquisition = getAcquisitionByCatalogId(cid as never);
+            if (!canShowFarmingCatalogItem(cid, completedPrereqs, spoilerProtection)) continue;
             for (const sourceId of acquisition?.sources ?? []) {
+                const sourceLabel = SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX]?.label ?? String(sourceId);
+                if (!canShowFarmingSource(String(sourceId), sourceLabel, completedPrereqs, spoilerProtection)) continue;
                 const key = String(sourceId);
                 const rows = map.get(key) ?? [];
                 rows.push({ key: cid, name, type: goalKind, remaining });
@@ -385,7 +641,7 @@ export default function Requirements() {
         }
 
         return map;
-    }, [goals, inventory]);
+    }, [goals, inventory, completedPrereqs, spoilerProtection]);
 
     const filteredTargeted = useMemo(() => {
         const q = normalize(query);
@@ -400,6 +656,24 @@ export default function Requirements() {
             );
         });
     }, [sourceFilteredTargeted, query]);
+
+    const visibleTargeted = useMemo(() => {
+        if (targetFamily === "all") return filteredTargeted;
+        return filteredTargeted.flatMap((line) => {
+            const sources = line.sources.filter((source) => getFarmingRouteFamily(String(source.sourceId), source.sourceLabel) === targetFamily);
+            return sources.length > 0 ? [{ ...line, sources }] : [];
+        });
+    }, [filteredTargeted, targetFamily]);
+
+    const routeFamilyCounts = useMemo(() => {
+        const counts: Record<FarmingRouteFamily, number> = { all: 0, direct: 0, relic: 0, "vendor-quest": 0 };
+        for (const line of sourceFilteredTargeted) {
+            if (line.sources.length > 0) counts.all += 1;
+            const families = new Set(line.sources.map((source) => getFarmingRouteFamily(String(source.sourceId), source.sourceLabel)));
+            for (const family of families) counts[family] += 1;
+        }
+        return counts;
+    }, [sourceFilteredTargeted]);
 
     const filteredOverlap = useMemo(() => {
         const q = normalize(query);
@@ -433,7 +707,7 @@ export default function Requirements() {
             <WorkspaceHero
                 eyebrow="Planning Workspace"
                 title="Farming Planner"
-                description="Convert goals and rank-up needs into an actionable farming route. Use targeted mode when you need a specific item and overlap mode when efficiency matters more."
+                description="Start with shared missions that advance several active goals. Accessible routes rank first; progression locks and source uncertainty stay visible."
                 actions={
                     <>
                         <WorkspaceAction onClick={() => setActivePage("goals")}>Open Goals</WorkspaceAction>
@@ -446,7 +720,7 @@ export default function Requirements() {
                         <MiniStat label="Active goals" value={activeGoals.toLocaleString()} />
                         <MiniStat label="Items needed" value={requirements.stats.actionableItemCount.toLocaleString()} />
                         <MiniStat label="Targeted sources" value={sourceFilteredTargeted.length.toLocaleString()} />
-                        <MiniStat label="Overlap sources" value={sourceFilteredOverlap.length.toLocaleString()} />
+                        <MiniStat label="Top route groups" value={sourceFilteredOverlap.length.toLocaleString()} />
                         <MiniStat
                             label="Plat gap"
                             value={platinumLine && (platinumLine.remaining ?? platinumLine.totalNeed) > 0
@@ -459,7 +733,7 @@ export default function Requirements() {
 
             <Section
                 title="Farming"
-                subtitle="Targeted shows actionable sources for each needed item. Overlap groups items by a shared acquisition source."
+                subtitle="Overlap is the default: sources rank by accessible item needs, active goals served, distinct items, then remaining quantity. Targeted separates mission, relic, and vendor or quest routes."
             >
                 {/* Targeting and overlap views use the same shared recursive plan. */}
                 <WorkspaceFilterBar>
@@ -470,7 +744,7 @@ export default function Requirements() {
                             onClick={() => setMode("targeted")}
                         />
                         <PillButton
-                            label="Overlap Farming"
+                            label="Overlap & Top Routes"
                             active={mode === "overlap"}
                             onClick={() => setMode("overlap")}
                         />
@@ -575,7 +849,7 @@ export default function Requirements() {
                 <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
                     <MiniStat label="Items needed" value={requirements.stats.actionableItemCount.toLocaleString()} />
                     <MiniStat label="Targeted sources" value={sourceFilteredTargeted.length.toLocaleString()} />
-                    <MiniStat label="Overlap sources" value={sourceFilteredOverlap.length.toLocaleString()} />
+                    <MiniStat label="Top route groups" value={sourceFilteredOverlap.length.toLocaleString()} />
                     <MiniStat label="Hidden items" value={farming.hidden.length.toLocaleString()} />
                 </div>
 
@@ -685,33 +959,70 @@ export default function Requirements() {
 
             {/* Hidden items */}
             {showHidden && (
-                <Section title="Hidden Items" subtitle="Items excluded from farming view">
+                <Section title="Locked, unavailable & unknown" subtitle="These needs have no currently selected route or the source data is incomplete; they are not mission recommendations.">
                     {filteredHidden.length === 0 ? (
                         <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
                             No hidden items match the search.
                         </div>
                     ) : (
                         <div className="space-y-1.5">
-                            {filteredHidden.map((h) => (
-                                <div key={String(h.key)} className="rounded-xl border border-slate-800 bg-slate-950/30 px-3 py-2 flex flex-wrap items-start justify-between gap-2">
-                                    <div className="min-w-0">
-                                        <div className="text-sm font-semibold break-words">{h.name}</div>
-                                        {(h as any).blockedByRecipeComponents?.length > 0 && (
-                                            <div className="text-[11px] text-slate-500 mt-0.5 break-words">
-                                                Blocked components: {((h as any).blockedByRecipeComponents as string[]).join(", ")}
-                                            </div>
-                                        )}
+                            {filteredHidden.map((h) => {
+                                const sourceDetails = getVisibleHiddenSourceDetails(h.blockedBySources?.map(String), completedPrereqs, spoilerProtection);
+                                return (
+                                    <div key={String(h.key)} className="rounded-xl border border-slate-800 bg-slate-950/30 px-3 py-2 flex flex-wrap items-start justify-between gap-2">
+                                        <div className="min-w-0">
+                                            <div className="text-sm font-semibold break-words">{h.name}</div>
+                                            {!spoilerProtection && (h.blockedByRecipeComponents?.length ?? 0) > 0 && (
+                                                <div className="text-[11px] text-slate-500 mt-0.5 break-words">
+                                                    Blocked components: {h.blockedByRecipeComponents?.map((component) => component.name).join(", ")}
+                                                </div>
+                                            )}
+                                            {sourceDetails.labels.length > 0 && (
+                                                <div className="mt-1 text-[11px] text-slate-500">Possible routes: {sourceDetails.labels.join(", ")}</div>
+                                            )}
+                                            {sourceDetails.canShowPrerequisites && (h.missingPrereqs?.length ?? 0) > 0 && (
+                                                <div className="mt-1 text-[11px] text-amber-200/80">
+                                                    Missing: {h.missingPrereqs?.map((id) => PREREQUISITE_LABEL_BY_ID.get(String(id)) ?? String(id)).join(", ")}
+                                                </div>
+                                            )}
+                                        </div>
+                                        <div className="flex items-center gap-2 shrink-0">
+                                            <span className="text-xs text-slate-400">Need {h.remaining.toLocaleString()}</span>
+                                            <span className="text-[10px] rounded-full border border-slate-700 bg-slate-900 px-2 py-0.5 text-slate-400 font-mono">
+                                                {HIDDEN_REASON_LABEL[h.reason] ?? h.reason}
+                                            </span>
+                                        </div>
                                     </div>
-                                    <div className="flex items-center gap-2 shrink-0">
-                                        <span className="text-xs text-slate-400">Need {h.remaining.toLocaleString()}</span>
-                                        <span className="text-[10px] rounded-full border border-slate-700 bg-slate-900 px-2 py-0.5 text-slate-400 font-mono">
-                                            {HIDDEN_REASON_LABEL[h.reason] ?? h.reason}
-                                        </span>
-                                    </div>
-                                </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     )}
+                </Section>
+            )}
+
+            {platView === "farming" && farming.craftableNow.length > 0 && (
+                <Section title="Crafting Ready" subtitle="These goal outputs can be assembled from the inventory allocation shown in their Crafting Tree.">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {farming.craftableNow.map((task) => (
+                            <div key={`${task.goalId}:${String(task.key)}`} className="rounded-xl border border-emerald-800/50 bg-emerald-950/20 px-3 py-2">
+                                <div className="text-sm font-semibold text-emerald-100">{task.name}</div>
+                                <div className="mt-1 text-xs text-emerald-200/80">Craft {task.quantity.toLocaleString()} · all planned inputs are in recorded inventory</div>
+                            </div>
+                        ))}
+                    </div>
+                </Section>
+            )}
+
+            {platView === "farming" && farming.pending.length > 0 && (
+                <Section title="Foundry In Progress" subtitle="Reported pending output is tracked separately from owned inventory.">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {farming.pending.map((task) => (
+                            <div key={`${task.goalId}:${String(task.key)}`} className="rounded-xl border border-sky-800/50 bg-sky-950/20 px-3 py-2">
+                                <div className="text-sm font-semibold text-sky-100">{task.name}</div>
+                                <div className="mt-1 text-xs text-sky-200/80">{task.quantity.toLocaleString()} pending · not counted as owned</div>
+                            </div>
+                        ))}
+                    </div>
                 </Section>
             )}
 
@@ -719,21 +1030,39 @@ export default function Requirements() {
             {platView === "farming" && mode === "targeted" && (
                 <Section
                     title="Targeted Farming"
-                    subtitle={`${filteredTargeted.length.toLocaleString()} item${filteredTargeted.length !== 1 ? "s" : ""} with known acquisition sources`}
+                    subtitle={`${visibleTargeted.length.toLocaleString()} item${visibleTargeted.length !== 1 ? "s" : ""} in ${targetFamily === "all" ? "all source types" : targetFamily === "direct" ? "direct farming" : targetFamily === "relic" ? "relic opening" : "vendors and quests"}`}
                 >
-                    {filteredTargeted.length === 0 ? (
+                    <WorkspaceFilterGroup className="mb-3">
+                        {([
+                            ["all", "All sources"],
+                            ["direct", "Direct farming"],
+                            ["relic", "Relic opening"],
+                            ["vendor-quest", "Vendors & quests"],
+                        ] as Array<[FarmingRouteFamily, string]>).map(([family, label]) => (
+                            <PillButton
+                                key={family}
+                                label={`${label} (${routeFamilyCounts[family]})`}
+                                active={targetFamily === family}
+                                onClick={() => setTargetFamily(family)}
+                            />
+                        ))}
+                    </WorkspaceFilterGroup>
+                    {visibleTargeted.length === 0 ? (
                         <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
-                            {query ? "No items match the search." : "No actionable items. Add goals or syndicate rank-ups to get started."}
+                            {query ? "No items match the search." : targetFamily !== "all" ? "No items have sources in this group." : "No actionable items. Add goals or syndicate rank-ups to get started."}
                         </div>
                     ) : (
                         <div className="space-y-2">
-                            {filteredTargeted.map((l) => {
+                            {visibleTargeted.map((l) => {
                                 const detail = reqLineByKey.get(String(l.key));
                                 const have = detail?.have ?? 0;
                                 const totalNeed = detail?.totalNeed ?? l.remaining;
                                 const pct = totalNeed > 0 ? Math.min(100, Math.round((have / totalNeed) * 100)) : 0;
                                 const catalogId = String(l.key);
                                 const primeAvailability = getPrimeAvailabilityStatus(catalogId, worldState);
+                                const beneficiaryGoalNames = (l.goalIds ?? [])
+                                    .map((goalId) => visibleGoalLabelsById.get(goalId))
+                                    .filter((name): name is string => Boolean(name));
 
                                 return (
                                     <div key={String(l.key)} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
@@ -773,23 +1102,44 @@ export default function Requirements() {
                                                         totalNeed={totalNeed}
                                                     />
                                                 </div>
+                                                {beneficiaryGoalNames.length > 0 && (
+                                                    <div className="mt-1 text-[10px] text-cyan-200/80">
+                                                        Advances: {beneficiaryGoalNames.join(", ")}
+                                                    </div>
+                                                )}
 
                                                 {/* Sources */}
                                                 <div className="mt-2 flex flex-wrap gap-1">
                                                     {(l.sources ?? []).map((s) => {
                                                         const nodeId = sourceIdToStarChartNodeId(String(s.sourceId));
+                                                        const navigationTarget = getSourceNavigationTarget(String(s.sourceId), s.sourceLabel);
+                                                        const lockSummary = s.progressionLocked ? getSourceLockSummary(s.missingPrereqs) : "";
+                                                        const sourceTitle = lockSummary || "Open in Star Chart";
                                                         if (nodeId) {
                                                             return (
                                                                 <button
                                                                     key={String(s.sourceId)}
                                                                     className="text-[10px] rounded-full border border-slate-700 bg-slate-900/60 px-2 py-0.5 text-slate-300 hover:border-cyan-700 hover:text-cyan-300 hover:bg-cyan-950/30 transition-colors cursor-pointer"
-                                                                    title="Open in Star Chart"
+                                                                    title={sourceTitle}
                                                                     onClick={() => {
                                                                         setPendingStarChartNodeId(nodeId);
                                                                         setActivePage("starchart");
                                                                     }}
                                                                 >
-                                                                    {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))} ↗
+                                                                    {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{s.progressionLocked ? " · Locked" : " ↗"}
+                                                                </button>
+                                                            );
+                                                        }
+                                                        if (navigationTarget) {
+                                                            return (
+                                                                <button
+                                                                    key={String(s.sourceId)}
+                                                                    type="button"
+                                                                    className="text-[10px] rounded-full border border-slate-700 bg-slate-900/60 px-2 py-0.5 text-slate-300 hover:border-cyan-700 hover:text-cyan-300 hover:bg-cyan-950/30 transition-colors"
+                                                                    title={lockSummary || `Open ${navigationTarget === "relic_planner" ? "Relic Planner" : navigationTarget === "prereqs" ? "Prerequisites" : "Syndicates"}`}
+                                                                    onClick={() => setActivePage(navigationTarget)}
+                                                                >
+                                                                    {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{s.progressionLocked ? " · Locked" : " ↗"}
                                                                 </button>
                                                             );
                                                         }
@@ -797,12 +1147,24 @@ export default function Requirements() {
                                                             <span
                                                                 key={String(s.sourceId)}
                                                                 className="text-[10px] rounded-full border border-slate-700 bg-slate-900/60 px-2 py-0.5 text-slate-300"
+                                                                title={sourceTitle}
                                                             >
-                                                                {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}
+                                                                {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{s.progressionLocked ? " · Locked" : ""}
                                                             </span>
                                                         );
                                                     })}
+                                                    {l.sources.some((source) => source.progressionLocked) && (
+                                                        <span className="basis-full text-[10px] text-amber-300/80">
+                                                            {Array.from(new Set(l.sources.flatMap((source) => source.missingPrereqs ?? [])))
+                                                                .map((id) => PREREQUISITE_LABEL_BY_ID.get(id) ?? id)
+                                                                .join(" · ") || "Progression gate not met"}
+                                                        </span>
+                                                    )}
                                                 </div>
+                                                <SourceRouteDetails
+                                                    catalogId={catalogId}
+                                                    sourceIds={l.sources.map((source) => String(source.sourceId))}
+                                                />
                                                 {(() => {
                                                     const seen = new Map<string, WantedSideGoal>();
                                                     for (const source of l.sources ?? []) {
@@ -862,20 +1224,37 @@ export default function Requirements() {
             {/* Overlap farming */}
             {platView === "farming" && mode === "overlap" && (
                 <Section
-                    title="Overlap Farming"
-                    subtitle={`${filteredOverlap.length.toLocaleString()} source${filteredOverlap.length !== 1 ? "s" : ""} covering 2+ needed items`}
+                    title="Overlap & Top Routes"
+                    subtitle={`${filteredOverlap.length.toLocaleString()} source groups · ${filteredOverlap.filter((group) => group.itemCount >= 2).length.toLocaleString()} cover 2+ needed items; single-item fallback routes follow them`}
                 >
+                    <div className="mb-3 rounded-lg border border-slate-700/70 bg-slate-900/35 px-3 py-2 text-xs text-slate-400">
+                        Rank reason: accessible item needs, active goals served, distinct items, then total quantity. Mission times are not estimated; each reward’s chance and roll semantics stay attached to its source evidence.
+                    </div>
                     {filteredOverlap.length === 0 ? (
                         <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-slate-400">
-                            {query ? "No sources match the search." : "No overlap sources found."}
+                            {query ? "No sources match the search." : "No known direct farming routes yet. Try Targeted Farming to review relic, vendor, and quest routes, or inspect the unknown and locked requirements."}
                         </div>
                     ) : (
                         <div className="space-y-2">
-                            {filteredOverlap.map((g) => (
+                            {filteredOverlap.map((g) => {
+                                const visibleGoalCount = new Set((g.items ?? []).flatMap((item) => item.goalIds ?? [])
+                                    .filter((goalId) => visibleGoalLabelsById.has(goalId))).size;
+                                return (
                                 <div key={g.sourceId} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
-                                            <div className="text-sm font-semibold">{g.sourceLabel}</div>
+                                            {sourceIdToStarChartNodeId(String(g.sourceId)) ? (
+                                                <button
+                                                    type="button"
+                                                    className="text-left text-sm font-semibold text-cyan-200 underline decoration-cyan-800 underline-offset-2 hover:text-cyan-100"
+                                                    onClick={() => {
+                                                        setPendingStarChartNodeId(sourceIdToStarChartNodeId(String(g.sourceId))!);
+                                                        setActivePage("starchart");
+                                                    }}
+                                                >
+                                                    {formatSourceDisplayLabel(g.sourceLabel)} ↗
+                                                </button>
+                                            ) : <div className="text-sm font-semibold">{g.sourceLabel}</div>}
                                             {(() => {
                                                 const wanted = (wantedSideGoalsBySource.get(String(g.sourceId)) ?? []).filter((row) =>
                                                     !(g.items ?? []).some((it) => String(it.key) === row.key),
@@ -897,6 +1276,11 @@ export default function Requirements() {
                                             <div className="text-xs font-mono text-slate-300 font-semibold">
                                                 {g.totalRemaining.toLocaleString()} total remaining
                                             </div>
+                                            <div className="text-[10px] text-slate-500">
+                                                {g.accessibleItemCount} accessible now
+                                                {g.lockedItemCount > 0 ? ` · ${g.lockedItemCount} locked` : ""}
+                                                {visibleGoalCount > 0 ? ` · ${visibleGoalCount} active goal${visibleGoalCount === 1 ? "" : "s"}` : ""}
+                                            </div>
                                         </div>
                                     </div>
                                     <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1">
@@ -904,13 +1288,26 @@ export default function Requirements() {
                                             const detail = reqLineByKey.get(String(it.key));
                                             const have = detail?.have ?? 0;
                                             const totalNeed = detail?.totalNeed ?? it.remaining;
+                                            const beneficiaryGoalNames = (it.goalIds ?? [])
+                                                .map((goalId) => visibleGoalLabelsById.get(goalId))
+                                                .filter((name): name is string => Boolean(name));
 
                                             return (
                                                 <div
                                                     key={String(it.key)}
                                                     className="rounded-lg border border-slate-800 bg-slate-950/40 px-2.5 py-1.5 flex items-center justify-between gap-2"
                                                 >
-                                                    <div className="text-xs text-slate-200 truncate">{it.name}</div>
+                                                    <div className="min-w-0 flex-1">
+                                                        <div className="truncate text-xs text-slate-200">
+                                                            {it.name}
+                                                            {it.progressionLocked && <span className="ml-1 text-[10px] text-amber-300">· locked</span>}
+                                                        </div>
+                                                        {beneficiaryGoalNames.length > 0 && (
+                                                            <div className="mt-0.5 truncate text-[10px] text-cyan-200/75">
+                                                                For: {beneficiaryGoalNames.join(", ")}
+                                                            </div>
+                                                        )}
+                                                    </div>
                                                     <InlineCountEditor
                                                         catalogId={String(it.key)}
                                                         have={have}
@@ -920,8 +1317,13 @@ export default function Requirements() {
                                             );
                                         })}
                                     </div>
+                                    <OverlapRouteDetails
+                                        sourceId={String(g.sourceId)}
+                                        items={g.items.map((item) => ({ catalogId: String(item.key), name: item.name }))}
+                                    />
                                 </div>
-                            ))}
+                                );
+                            })}
                         </div>
                     )}
                 </Section>

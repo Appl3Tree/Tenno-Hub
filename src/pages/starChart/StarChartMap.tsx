@@ -9,6 +9,7 @@ import { getRegionResourcesForPlanet } from "../../domain/catalog/starChart/regi
 import { describePrereqCondition, PREREQ_REGISTRY } from "../../catalog/prereqs/prereqRegistry";
 import { PR } from "../../domain/ids/prereqIds";
 import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChartAccess";
+import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { getUnlockedStarChartDestinationIds } from "../../domain/logic/starChartUnlocks";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
@@ -189,6 +190,7 @@ export default function StarChartMap(props: {
     /** Optional filter controlling which planets appear — defaults to isInMainMap */
     planetFilter?: (p: StarChartPlanet) => boolean;
 }) {
+    const { spoilerProtection } = useFarmingPlannerPreferences();
     const {
         isInModal,
         vb,
@@ -260,8 +262,8 @@ export default function StarChartMap(props: {
     );
     // Spoiler-gated maps require their explicit quest marks. Progress derived
     // from other profile data must not reveal a chart the user has not marked.
-    const canViewDuviriMap = canAccessDuviriStarChart(completedPrereqs);
-    const canViewTauMap = canAccessTauStarChart(completedPrereqs);
+    const canViewDuviriMap = canAccessDuviriStarChart(completedPrereqs, spoilerProtection);
+    const canViewTauMap = canAccessTauStarChart(completedPrereqs, spoilerProtection);
 
     // When in Steel Path mode, setters and raw map point to the SP tracking store.
     const activeSetNodeCompleted      = steelPathMode ? setSteelPathNodeCompleted      : setNodeCompleted;

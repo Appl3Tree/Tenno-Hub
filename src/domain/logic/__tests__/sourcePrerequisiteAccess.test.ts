@@ -317,11 +317,24 @@ describe("source prerequisite access", () => {
         const locked = buildFarmingSnapshot({ requirements, completedPrereqs: {} });
         expect(locked.targeted).toHaveLength(0);
         expect(locked.hidden).toEqual(expect.arrayContaining([
-            expect.objectContaining({ key: aggristone, reason: "missing-prereqs" }),
+            expect.objectContaining({ key: aggristone, name: "Spoiler-protected item", reason: "unknown-acquisition" }),
         ]));
 
-        const unlocked = buildFarmingSnapshot({ requirements, completedPrereqs: { [PR.DUVIRI_PARADOX]: true } });
+        const questOnly = buildFarmingSnapshot({ requirements, completedPrereqs: { [PR.DUVIRI_PARADOX]: true } });
+        expect(questOnly.targeted).toHaveLength(0);
+
+        const unlocked = buildFarmingSnapshot({ requirements, completedPrereqs: {
+            [PR.DUVIRI_PARADOX]: true,
+            [PR.JUNCTION_SATURN_URANUS]: true,
+        } });
         expect(unlocked.targeted).toHaveLength(1);
         expect(unlocked.targeted[0]?.sources.length).toBeGreaterThan(0);
+
+        const spoilersDisabled = buildFarmingSnapshot({
+            requirements,
+            completedPrereqs: { [PR.DUVIRI_PARADOX]: true },
+            spoilerProtection: false,
+        });
+        expect(spoilersDisabled.targeted).toHaveLength(1);
     });
 });

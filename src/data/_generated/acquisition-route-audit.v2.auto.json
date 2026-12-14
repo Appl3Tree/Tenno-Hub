@@ -224,6 +224,13 @@
       "licenseDisposition": "permitted"
     },
     {
+      "source": "maintainer",
+      "dataset": "scripts/data/farmingPlannerOverrides.v1.json",
+      "sha256": "9bb9af61a019829abd2fc84a112c17819c1b89c32dce0e8969c4fb37984b0f98",
+      "observedDate": "2026-12-14",
+      "licenseDisposition": "permitted"
+    },
+    {
       "source": "official",
       "dataset": "Digital Extremes published drop tables (reference only; not directly ingested)",
       "sha256": null,
@@ -689,6 +696,22 @@
     "byAvailability": {
       "retired": 23,
       "unknown": 42723
+    },
+    "maintainerOverrides": {
+      "schemaVersion": 1,
+      "revision": "2026-12-14",
+      "configuredCount": 0,
+      "appliedInAcquisitionGenerator": 0,
+      "staleCount": 0,
+      "staleIds": [],
+      "byEntity": {
+        "item": 0,
+        "alias": 0,
+        "recipe": 0,
+        "source": 0,
+        "prerequisite": 0,
+        "route": 0
+      }
     },
     "conflicts": {
       "probability": 68,

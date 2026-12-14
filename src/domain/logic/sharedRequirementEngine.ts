@@ -1,3 +1,5 @@
+import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
+
 export type RequirementAcquisitionState = "available" | "progression-locked" | "unavailable" | "unknown";
 export type RequirementStatus =
     | "complete"
@@ -62,6 +64,7 @@ export type SharedRequirementInput = {
     };
     pendingCrafts?: PendingCraft[];
     planPreferenceByItem?: Record<string, "acquire" | "craft">;
+    accessibilityMode?: FarmingAccessibilityMode;
     maxDepth?: number;
     maxWork?: number;
 };
@@ -313,8 +316,20 @@ function addAcquisitionNeed(args: {
     state.acquisitionNeeds.set(itemId, existing);
 }
 
-function acquisitionFallbackStatus(item: RequirementItemDefinition | undefined): RequirementStatus {
+function selectableAcquisitions(
+    item: RequirementItemDefinition | undefined,
+    input: SharedRequirementInput,
+): RequirementAcquisitionOption[] {
+    const sources = item?.acquisitions ?? [];
+    if (input.accessibilityMode === "ignore-prerequisites") {
+        return sources.filter((source) => source.state === "available" || source.state === "progression-locked");
+    }
+    return sources.filter((source) => source.state === "available");
+}
+
+function acquisitionFallbackStatus(item: RequirementItemDefinition | undefined, input: SharedRequirementInput): RequirementStatus {
     const states = new Set((item?.acquisitions ?? []).map((source) => source.state));
+    if (input.accessibilityMode === "ignore-prerequisites" && states.has("progression-locked")) return "missing-inputs";
     if (states.size === 0 || states.has("unknown")) return "acquisition-unknown";
     if (states.has("progression-locked")) return "progression-locked";
     if (states.size === 1 && states.has("unavailable")) return "unavailable";
@@ -367,7 +382,7 @@ function classifyLeaf(args: {
     const { input, state, goalId, itemId, quantity, owned, pending, planned } = args;
     const remaining = Math.max(0, quantity - owned - pending - planned);
     const item = input.items[itemId];
-    const knownSources = (item?.acquisitions ?? []).filter((source) => source.state === "available");
+    const knownSources = selectableAcquisitions(item, input);
 
     if (remaining === 0) {
         const status: RequirementStatus = owned >= quantity ? "complete" : pending > 0 ? "pending" : planned > 0 ? "craftable-now" : "complete";
@@ -392,7 +407,7 @@ function classifyLeaf(args: {
         };
     }
 
-    const fallbackStatus = acquisitionFallbackStatus(item);
+    const fallbackStatus = acquisitionFallbackStatus(item, input);
     const locked = (item?.acquisitions ?? []).filter((source) => source.state === "progression-locked");
     const missingPrereqs = Array.from(new Set(locked.flatMap((source) => source.missingPrereqs ?? []))).sort();
     const sources = item?.acquisitions ?? [];
@@ -500,7 +515,7 @@ function planReusableBlueprint(args: {
     const remaining = Math.max(0, needed - alreadyAvailable);
     const item = input.items[itemId];
     const sources = item?.acquisitions ?? [];
-    const accessible = sources.filter((source) => source.state === "available");
+    const accessible = selectableAcquisitions(item, input);
 
     if (additionalNeeded === 0) {
         state.acquisitionNeeds.get(itemId)?.goalIds.add(goalId);
@@ -510,7 +525,7 @@ function planReusableBlueprint(args: {
                 ? "pending"
                 : accessible.length > 0
                     ? "missing-inputs"
-                    : acquisitionFallbackStatus(item);
+                : acquisitionFallbackStatus(item, input);
         return {
             state,
             node: makeNode({
@@ -536,10 +551,11 @@ function planReusableBlueprint(args: {
         node = makeNode({ input, itemId, requested: needed, owned, planned: 0, pending: needed - owned, inventoryRecorded: state.inventoryRecorded.has(itemId), status: "pending", action: "none", sources });
     } else if (accessible.length > 0) {
         const acquisitionQuantity = Math.max(0, remaining);
+        const missingPrereqs = Array.from(new Set(accessible.flatMap((source) => source.missingPrereqs ?? []))).sort();
         addAcquisitionNeed({ state, input, goalId, itemId, quantity: acquisitionQuantity, sources: accessible });
-        node = makeNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), planned: Math.min(needed - owned, planned), pending: Math.min(needed - owned, pending), inventoryRecorded: state.inventoryRecorded.has(itemId), status: "missing-inputs", action: "acquire", sources: accessible });
+        node = makeNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), planned: Math.min(needed - owned, planned), pending: Math.min(needed - owned, pending), inventoryRecorded: state.inventoryRecorded.has(itemId), status: "missing-inputs", action: "acquire", sources: accessible, missingPrereqs });
     } else {
-        node = blockedNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), pending: Math.min(needed - Math.min(needed, owned), pending), status: acquisitionFallbackStatus(item), sources });
+        node = blockedNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), pending: Math.min(needed - Math.min(needed, owned), pending), status: acquisitionFallbackStatus(item, input), sources });
         node.inventoryRecorded = state.inventoryRecorded.has(itemId);
     }
 
@@ -785,7 +801,7 @@ function planItem(args: {
         };
     }
 
-    const availableSources = (item?.acquisitions ?? []).filter((source) => source.state === "available");
+    const availableSources = selectableAcquisitions(item, input);
     const priorUnknownBlueprintCrafts = item?.isBlueprint ? state.unknownBlueprintCraftRuns.get(itemId) ?? 0 : 0;
     const blueprintGoalHasConsumptionUncertainty = usage === "goal" && priorUnknownBlueprintCrafts > 0;
     const preference = input.planPreferenceByItem?.[itemId] ?? "acquire";
@@ -795,6 +811,7 @@ function planItem(args: {
         .sort((a, b) => a.id.localeCompare(b.id));
 
     if (availableSources.length > 0 && preference !== "craft") {
+        const missingPrereqs = Array.from(new Set(availableSources.flatMap((source) => source.missingPrereqs ?? []))).sort();
         addAcquisitionNeed({ state, input, goalId, itemId, quantity: remainingToPlan, sources: availableSources });
         recordDemand({ state, input, goalId, itemId, requested: quantity, owned, planned, pending, remainingToPlan });
         return {
@@ -810,6 +827,7 @@ function planItem(args: {
                 status: blueprintGoalHasConsumptionUncertainty ? "acquisition-unknown" : "missing-inputs",
                 action: "acquire",
                 sources: availableSources,
+                missingPrereqs,
                 uncertainties: blueprintGoalHasConsumptionUncertainty
                     ? [`Prior planned crafts use ${itemId} with unknown blueprint consumption.`]
                     : [],

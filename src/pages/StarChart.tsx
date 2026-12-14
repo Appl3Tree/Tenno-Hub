@@ -38,12 +38,14 @@ import { StarChartTauView } from "./starChart/StarChartTauView";
 import { StarChartDuviriView } from "./starChart/StarChartDuviriView";
 import { StarChartModalStyles, StarChartModal } from "./starChart/StarChartModal";
 import { WorkspaceAction, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 
 function Section(props: { title: string; subtitle?: string; children: ReactNode; actions?: ReactNode }) {
     return <WorkspaceSection title={props.title} subtitle={props.subtitle} actions={props.actions}>{props.children}</WorkspaceSection>;
 }
 
 export default function StarChart() {
+    const { spoilerProtection } = useFarmingPlannerPreferences();
     const nodeCompleted = useTrackerStore((s) => s.state.missions?.nodeCompleted ?? EMPTY_NODE_COMPLETED);
     const steelPathNodeCompleted = useTrackerStore((s) => s.state.missions?.steelPathNodeCompleted ?? EMPTY_NODE_COMPLETED);
     const baseCompletedPrereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_NODE_COMPLETED);
@@ -52,8 +54,8 @@ export default function StarChart() {
         [baseCompletedPrereqs, nodeCompleted],
     );
     const tauQuestMarkedComplete = baseCompletedPrereqs[PR.TAU_QUEST] === true;
-    const canViewDuviri = canAccessDuviriStarChart(completedPrereqs);
-    const canViewTau = canAccessTauStarChart(completedPrereqs);
+    const canViewDuviri = canAccessDuviriStarChart(completedPrereqs, spoilerProtection);
+    const canViewTau = canAccessTauStarChart(completedPrereqs, spoilerProtection);
     const tauPrologueComplete = hasTauProloguePrerequisites(completedPrereqs);
     const setPrereqCompleted = useTrackerStore((s) => s.setPrereqCompleted);
     const [selectedPlanetId, setSelectedPlanetId] = useState<PlanetId | null>(null);

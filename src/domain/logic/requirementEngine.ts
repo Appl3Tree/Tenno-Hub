@@ -22,7 +22,9 @@ import { SYNDICATE_VENDOR_CATALOG } from "../catalog/syndicates/syndicateVendorC
 import { getSyndicateDisplayName } from "../ids/syndicateIds";
 import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan } from "./sharedRequirementCatalog";
-import type { RequirementStatus, SharedRequirementPlan } from "./sharedRequirementEngine";
+import type { RequirementAcquisitionOption, RequirementStatus, SharedRequirementPlan } from "./sharedRequirementEngine";
+import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
+import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
 
 const PROGRESSION_ITEM_ID_SET = new Set<CatalogId>(PROGRESSION_ITEM_IDS);
 
@@ -161,11 +163,19 @@ export function buildRequirementsSnapshot(args: {
     completedPrereqs: Record<string, boolean>;
     inventory: InventoryLike;
     syndicateScope?: SyndicateScopeMode;
+    accessibilityMode?: FarmingAccessibilityMode;
+    spoilerProtection?: boolean;
+    explicitCompletedPrereqs?: Record<string, boolean>;
 }): RequirementsResult {
     const { syndicates, goals, inventory } = args;
     const syndicateScope: SyndicateScopeMode = args.syndicateScope ?? "nextOnly";
+    const explicitCompletedPrereqs = args.explicitCompletedPrereqs ?? args.completedPrereqs ?? {};
+    const spoilerProtection = args.spoilerProtection !== false;
+    const plannerGoals = (goals ?? []).filter((goal) =>
+        goal && canShowFarmingCatalogItem(goal.catalogId, explicitCompletedPrereqs, spoilerProtection),
+    );
     const sharedPlan = buildCatalogSharedRequirementPlan({
-        goals: (goals ?? [])
+        goals: plannerGoals
             .filter((goal) => goal && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"))
             .map((goal) => ({
                 id: goal.id,
@@ -176,6 +186,9 @@ export function buildRequirementsSnapshot(args: {
             })),
         inventory,
         completedPrereqs: args.completedPrereqs ?? {},
+        explicitCompletedPrereqs,
+        spoilerProtection: args.spoilerProtection,
+        accessibilityMode: args.accessibilityMode,
     });
 
     const itemAgg: Record<
@@ -271,7 +284,7 @@ export function buildRequirementsSnapshot(args: {
         }
     }
 
-    const goalById = new Map((goals ?? []).filter((goal) => goal && goal.isActive !== false).map((goal) => [goal.id, goal]));
+    const goalById = new Map(plannerGoals.filter((goal) => goal && goal.isActive !== false).map((goal) => [goal.id, goal]));
     for (const need of sharedPlan.itemNeeds) {
         for (const contribution of need.contributions) {
             const goal = goalById.get(contribution.goalId);
@@ -296,7 +309,7 @@ export function buildRequirementsSnapshot(args: {
         }
     }
 
-    for (const g of goals ?? []) {
+    for (const g of plannerGoals) {
         if (!g || g.isActive === false || g.type !== "item") continue;
         const cid = String(g.catalogId) as CatalogId;
         const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
@@ -410,6 +423,8 @@ export function buildRequirementsSnapshot(args: {
 export type FarmingItemSource = {
     sourceId: SourceId;
     sourceLabel: string;
+    progressionLocked?: boolean;
+    missingPrereqs?: string[];
 };
 
 export type FarmingItemLine = {
@@ -424,11 +439,16 @@ export type FarmingOverlapItem = {
     key: CatalogId;
     name: string;
     remaining: number;
+    goalIds?: string[];
+    progressionLocked?: boolean;
 };
 
 export type FarmingSourceGroup = OverlapGroup<FarmingOverlapItem> & {
     itemCount: number;
     totalRemaining: number;
+    accessibleItemCount: number;
+    lockedItemCount: number;
+    goalCount: number;
 };
 
 export type HiddenFarmingItem = {
@@ -483,7 +503,7 @@ function isDirectGoalFarmScope(catalogId: CatalogId): boolean {
     return isInProgressionScope(catalogId);
 }
 
-function canAccessSource(sourceId: SourceId, completedPrereqs: Record<string, boolean>): boolean {
+function canAccessSource(sourceId: SourceId, completedPrereqs: Record<string, boolean>, accessibilityMode: FarmingAccessibilityMode): boolean {
     const sidStr = String(sourceId);
 
 
@@ -492,14 +512,16 @@ function canAccessSource(sourceId: SourceId, completedPrereqs: Record<string, bo
         const def = SOURCE_INDEX[sourceId];
         if (!def) return true;
 
-        return evaluateSourcePrerequisiteAccess(sourceId, completedPrereqs).accessible;
+        const access = evaluateSourcePrerequisiteAccess(sourceId, completedPrereqs);
+        return access.accessible || (accessibilityMode === "ignore-prerequisites" && access.known);
     }
 
     // Curated sources: fail-closed if missing from SOURCE_INDEX.
     const def = SOURCE_INDEX[sourceId];
     if (!def) return false;
 
-    return evaluateSourcePrerequisiteAccess(sourceId, completedPrereqs).accessible;
+    const access = evaluateSourcePrerequisiteAccess(sourceId, completedPrereqs);
+    return access.accessible || (accessibilityMode === "ignore-prerequisites" && access.known);
 }
 
 function getMissingPrereqsForSources(args: {
@@ -624,8 +646,11 @@ function analyzeCatalogIdForFarming(args: {
     completedPrereqs: Record<string, boolean>;
     visited: Set<string>;
     depth: number;
+    accessibilityMode: FarmingAccessibilityMode;
+    spoilerProtection: boolean;
+    explicitCompletedPrereqs: Record<string, boolean>;
 }): AcquireAnalysis {
-    const { catalogId, name, remaining, completedPrereqs, visited, depth } = args;
+    const { catalogId, name, remaining, completedPrereqs, visited, depth, accessibilityMode, spoilerProtection, explicitCompletedPrereqs } = args;
 
     const BLUEPRINT_UNCLASSIFIED = "data:blueprint/unclassified" as SourceId;
 
@@ -636,6 +661,13 @@ function analyzeCatalogIdForFarming(args: {
         return {
             kind: "hidden",
             hidden: { key: catalogId, name, remaining, reason: "out-of-scope" }
+        };
+    }
+
+    if (!canShowFarmingCatalogItem(String(catalogId), explicitCompletedPrereqs, spoilerProtection)) {
+        return {
+            kind: "hidden",
+            hidden: { key: catalogId, name: "Spoiler-protected item", remaining, reason: "unknown-acquisition" },
         };
     }
 
@@ -684,12 +716,22 @@ function analyzeCatalogIdForFarming(args: {
             };
         }
 
-        const accessible = realSources
-            .filter((sid) => canAccessSource(sid, completedPrereqs))
-            .map((sid) => ({
-                sourceId: sid,
-                sourceLabel: SOURCE_INDEX[sid]?.label ?? String(sid)
-            }));
+        const accessible = realSources.flatMap((sid) => {
+            const source = SOURCE_INDEX[sid];
+            const sourceLabel = source?.label ?? String(sid);
+            if (!canShowFarmingSource(String(sid), sourceLabel, explicitCompletedPrereqs, spoilerProtection)) return [];
+            if (canAccessSource(sid, completedPrereqs, accessibilityMode)) {
+                const access = evaluateSourcePrerequisiteAccess(sid, completedPrereqs);
+                return [{
+                    sourceId: sid,
+                    sourceLabel,
+                    ...(access.missingPrereqs.length > 0 ? { progressionLocked: true, missingPrereqs: access.missingPrereqs } : {}),
+                }];
+            }
+            const access = evaluateSourcePrerequisiteAccess(sid, completedPrereqs);
+            if (!access.known || accessibilityMode === "accessible-only") return [];
+            return [{ sourceId: sid, sourceLabel, progressionLocked: true, missingPrereqs: access.missingPrereqs }];
+        });
 
         if (accessible.length > 0) {
             return { kind: "ok", sources: accessible };
@@ -774,7 +816,10 @@ function analyzeCatalogIdForFarming(args: {
             remaining: 1,
             completedPrereqs,
             visited,
-            depth: depth + 1
+            depth: depth + 1,
+            accessibilityMode,
+            spoilerProtection,
+            explicitCompletedPrereqs,
         });
 
         if (r.kind === "ok") continue;
@@ -890,14 +935,21 @@ export function isFarmableOverlapSource(sourceId: string): boolean {
     if (sid.startsWith("src:store") || sid.startsWith("data:store")) return false;
     if (sid.startsWith("src:vendor") || sid.startsWith("data:vendor")) return false;
     if (sid === "data:blueprint/unclassified") return false;
+    if (sid.includes("relic") || sid.startsWith("data:relic")) return false;
     return true;
 }
 
 export function buildFarmingSnapshot(args: {
     requirements: RequirementsResult;
     completedPrereqs: Record<string, boolean>;
+    explicitCompletedPrereqs?: Record<string, boolean>;
+    accessibilityMode?: FarmingAccessibilityMode;
+    spoilerProtection?: boolean;
 }): FarmingSnapshot {
     const { requirements, completedPrereqs } = args;
+    const accessibilityMode = args.accessibilityMode ?? "accessible-only";
+    const spoilerProtection = args.spoilerProtection !== false;
+    const explicitCompletedPrereqs = args.explicitCompletedPrereqs ?? completedPrereqs;
 
     const targeted: FarmingItemLine[] = [];
     const hidden: HiddenFarmingItem[] = [];
@@ -905,7 +957,6 @@ export function buildFarmingSnapshot(args: {
     const pending: FarmingSnapshot["pending"] = [];
 
     if (requirements.sharedPlan) {
-        const linesById = new Map(requirements.itemLines.map((line) => [String(line.key), line]));
         const sharedNeedById = new Map(requirements.sharedPlan.itemNeeds.map((need) => [need.itemId, need]));
         const targetedById = new Map<string, FarmingItemLine>();
         const addTargeted = (line: FarmingItemLine) => {
@@ -923,14 +974,17 @@ export function buildFarmingSnapshot(args: {
         };
 
         for (const need of requirements.sharedPlan.acquisitionNeeds) {
-            const line = linesById.get(need.itemId);
             const sources = need.sources
-                .filter((source) => source.state === "available")
-                .map((source) => ({ sourceId: source.sourceId as SourceId, sourceLabel: source.label }));
+                .filter((source) => source.state === "available" || (accessibilityMode === "ignore-prerequisites" && source.state === "progression-locked"))
+                .map((source) => ({
+                    sourceId: source.sourceId as SourceId,
+                    sourceLabel: source.label,
+                    ...(source.state === "progression-locked" ? { progressionLocked: true, missingPrereqs: source.missingPrereqs } : {}),
+                }));
             if (sources.length === 0) continue;
             addTargeted({
                 key: need.itemId as CatalogId,
-                name: line?.name ?? need.name,
+                name: need.name,
                 remaining: need.quantity,
                 sources,
                 goalIds: need.goalIds,
@@ -938,6 +992,7 @@ export function buildFarmingSnapshot(args: {
         }
 
         const hiddenByItemId = new Map<string, HiddenFarmingItem>();
+        const lockedSourcesByItemId = new Map<string, { name: string; sources: RequirementAcquisitionOption[] }>();
         const addHidden = (item: HiddenFarmingItem) => {
             const key = String(item.key);
             const existing = hiddenByItemId.get(key);
@@ -956,6 +1011,17 @@ export function buildFarmingSnapshot(args: {
         };
         const walkPlanNode = (node: SharedRequirementPlan["goals"][number]["root"]): void => {
             if (node.remainingToPlan > 0 && node.action === "blocked") {
+                const lockedSources = node.sources.filter((source) =>
+                    source.state === "progression-locked" && canShowFarmingSource(source.sourceId, source.label, explicitCompletedPrereqs, spoilerProtection),
+                );
+                if (accessibilityMode === "prioritize-accessible" && node.status === "progression-locked" && lockedSources.length > 0) {
+                    const existing = lockedSourcesByItemId.get(node.itemId) ?? { name: node.name, sources: [] };
+                    const seen = new Set(existing.sources.map((source) => source.sourceId));
+                    for (const source of lockedSources) if (!seen.has(source.sourceId)) existing.sources.push(source);
+                    lockedSourcesByItemId.set(node.itemId, existing);
+                    for (const child of node.children) walkPlanNode(child);
+                    return;
+                }
                 const reason: HiddenFarmingItem["reason"] = node.status === "progression-locked"
                     ? "missing-prereqs"
                     : node.status === "unavailable"
@@ -980,6 +1046,24 @@ export function buildFarmingSnapshot(args: {
             walkPlanNode(goal.root);
         }
 
+        for (const [itemId, locked] of lockedSourcesByItemId) {
+            const itemNeed = sharedNeedById.get(itemId);
+            const quantity = itemNeed?.remainingToPlan ?? 0;
+            if (quantity <= 0) continue;
+            addTargeted({
+                key: itemId as CatalogId,
+                name: locked.name,
+                remaining: quantity,
+                sources: locked.sources.map((source) => ({
+                    sourceId: source.sourceId as SourceId,
+                    sourceLabel: source.label,
+                    progressionLocked: true,
+                    ...(source.missingPrereqs?.length ? { missingPrereqs: source.missingPrereqs } : {}),
+                })),
+                goalIds: itemNeed?.goalIds,
+            });
+        }
+
         // Syndicate rank-up demands live beside goal requirements. The shared plan
         // allocates inventory for goal recipes, so add only the still-uncovered
         // vendor demand here and never subtract the same owned stock twice.
@@ -995,6 +1079,9 @@ export function buildFarmingSnapshot(args: {
                 completedPrereqs,
                 visited: new Set<string>(),
                 depth: 0,
+                accessibilityMode,
+                spoilerProtection,
+                explicitCompletedPrereqs,
             });
             if (analysis.kind === "ok") {
                 addTargeted({ key: line.key, name: line.name, remaining: externalRemaining, sources: analysis.sources });
@@ -1013,7 +1100,10 @@ export function buildFarmingSnapshot(args: {
                 remaining: line.remaining,
                 completedPrereqs,
                 visited: new Set<string>(),
-                depth: 0
+                depth: 0,
+                accessibilityMode,
+                spoilerProtection,
+                explicitCompletedPrereqs,
             });
 
             if (analysis.kind === "ok") {
@@ -1051,7 +1141,7 @@ export function buildFarmingSnapshot(args: {
             overlapInputs.push({
                 sourceId: String(s.sourceId),
                 sourceLabel: s.sourceLabel,
-                item: { key: l.key, name: l.name, remaining: l.remaining }
+                item: { key: l.key, name: l.name, remaining: l.remaining, goalIds: l.goalIds, progressionLocked: s.progressionLocked === true }
             });
         }
     }
@@ -1071,16 +1161,24 @@ export function buildFarmingSnapshot(args: {
                 return a.name.localeCompare(b.name);
             });
 
+            const goalIds = new Set(items.flatMap((item) => item.goalIds ?? []));
+            const accessibleItemCount = items.filter((item) => !item.progressionLocked).length;
+            const lockedItemCount = items.filter((item) => item.progressionLocked).length;
+
             return {
                 sourceId: g.sourceId,
                 sourceLabel: g.sourceLabel,
                 items,
                 itemCount: items.length,
+                accessibleItemCount,
+                lockedItemCount,
+                goalCount: goalIds.size,
                 totalRemaining: items.reduce((sum, x) => sum + Math.max(0, Math.floor(x.remaining ?? 0)), 0)
             };
         })
-        .filter((g) => g.itemCount >= 2)
         .sort((a, b) => {
+            if (a.accessibleItemCount !== b.accessibleItemCount) return b.accessibleItemCount - a.accessibleItemCount;
+            if (a.goalCount !== b.goalCount) return b.goalCount - a.goalCount;
             if (a.itemCount !== b.itemCount) return b.itemCount - a.itemCount;
             if (a.totalRemaining !== b.totalRemaining) return b.totalRemaining - a.totalRemaining;
             return a.sourceLabel.localeCompare(b.sourceLabel);

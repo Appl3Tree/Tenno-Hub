@@ -10,6 +10,7 @@ import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import { useTrackerStore } from "../../store/store";
 import { EMPTY_NODE_COMPLETED, VORS_PRIZE_IMPLIES_COMPLETED, isInMainMap, isInTauMap, displayNameFromBase } from "./starChartMapData";
 import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChartAccess";
+import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 
 const EMPTY_INTRINSICS: Record<string, number> = {};
 
@@ -30,6 +31,7 @@ function isDuviriRegion(planetId: string): boolean {
 }
 
 function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
+    const { spoilerProtection } = useFarmingPlannerPreferences();
     const setNodeCompleted          = useTrackerStore((s) => s.setNodeCompleted);
     const setSteelPathNodeCompleted = useTrackerStore((s) => s.setSteelPathNodeCompleted);
     const setBulkNodesCompleted          = useTrackerStore((s) => s.setBulkNodesCompleted);
@@ -46,8 +48,8 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
     );
     // Keep the spoiler gate tied to the manually marked quest itself rather
     // than any completion that may be inferred from other profile data.
-    const canViewDuviri = canAccessDuviriStarChart(completedPrereqs);
-    const canViewTau = canAccessTauStarChart(completedPrereqs);
+    const canViewDuviri = canAccessDuviriStarChart(completedPrereqs, spoilerProtection);
+    const canViewTau = canAccessTauStarChart(completedPrereqs, spoilerProtection);
 
     const activeMap        = steelPathMode ? spNodeCompletedMap   : nodeCompletedMap;
     const activeSetOne     = steelPathMode ? setSteelPathNodeCompleted : setNodeCompleted;

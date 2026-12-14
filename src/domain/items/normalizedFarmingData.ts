@@ -106,6 +106,8 @@ export const WfcdCraftingProductsSchema = z.object({
     observedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     sha256: z.string().regex(/^[a-f0-9]{64}$/i),
     sourceUrl: z.string().url(),
+    maintainerOverrideRevision: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    appliedOverrideCount: z.number().int().nonnegative().optional(),
     recipes: z.array(WfcdCraftingProductSchema),
 }).strict();
 

@@ -14,11 +14,11 @@ Current branch base: `origin/main` at `eaaafe20` (latest commit adds benchmark f
 | Multi-goal inventory allocation, shared stock, batches and pending crafts | Pure-engine tests | Pass: shared stock, deterministic allocation, reusable/consumed/unknown blueprint rules, batch surplus, pending separation, limits/cycles and exhaustive tiny recipe-choice oracle |
 | Official/AlecaFrame/Wiki conflict and semantic deduplication | Synthetic source fixtures and integrity audit | Exact-context dedup, probability conflict-to-unknown, vendor price conflict, local heterogeneous rows, synthetic source-priority resolution and four bounded official/WFCD context comparisons pass; full-corpus mirror parity remains unproven |
 | Exact-ID relic matching, refinement and vaulted-but-owned relics | Relic catalog tests | Exact intact relic reward IDs, refinement routes and shared outstanding exact reward IDs pass; vaulted acquisition remains separate from opening owned relics |
-| Progression access, accessibility and spoiler independence | Settings persistence and recommendation tests | Effective prerequisites feed M3 source states consistently; persisted M4 accessibility/spoiler controls pending |
+| Progression access, accessibility and spoiler independence | Settings persistence and recommendation tests | Pass: three persisted access modes and Tau/Duviri spoiler protection affect source ranking/navigation without changing quest prerequisites; reload persistence and defaults verified in the isolated browser. |
 | AlecaFrame import coverage, idempotence and migration | Synthetic tests plus local-only aggregate replay | Existing user-save importer replay remains partial; local exact-path model replay passed; output/blueprint IDs survive migration and backup round-trip |
 | Refresh with/without archive, idempotence, corrupt input and rollback | CLI integration tests | M1 synthetic path/schema/corruption/idempotence/rollback tests pass; M2 local replay now writes 20,260 items, 1,326 recipes and 61,172 local routes with 38,250 unresolved-label warnings; rerun unchanged and absent-archive checks after M2 |
-| Responsive browser journeys, light/dark, mobile | In-app browser session | Pending |
-| Full regression, build, lint and dataset integrity | Clean branch release checks | Pending |
+| Responsive browser journeys, light/dark, mobile | In-app browser session | Pass: earlier M4 visual review covered responsive, light and dark layouts; 2026-12-14 isolated build journey verified goal → shared plan → route evidence → exact relic rewards → selected relic farming and cleaned up all test state. |
+| Full regression, build, lint and dataset integrity | Clean branch release checks | Partial: focused cross-milestone checks, build and data audits pass; the full-suite run remains inconclusive because existing baseline test failures and an optimizer-heavy shard timeout prevented a complete summary. |
 
 ## Milestone 0 command log
 
@@ -34,7 +34,7 @@ Current branch base: `origin/main` at `eaaafe20` (latest commit adds benchmark f
 | `npm run audit:prerequisites` | Pass | 162 entries; no unresolved references or cycles. |
 | `npm run audit:unknown-sources` | Pass with generated output | Aggregate coverage: 24,528 catalog rows; 21,831 displayable; 14,229 with acquisition; 10,299 without; 9,895 displayable without; 342 placeholder blueprints; 6 zero-source recipes; 24 coarse mappings. The command wrote two generated audit files; both were restored. |
 | Focused ESLint (18 related files) | Fail (existing baseline) | 288 errors and 3 warnings, mainly `@typescript-eslint/no-explicit-any`. |
-| `git -c core.whitespace=cr-at-eol diff --check` | Pending | Run after checkpoint files are staged. |
+| `git -c core.whitespace=cr-at-eol diff --check` | Pending | Run after documentation, rebase and final staging. |
 
 The first `npm test -- --reporter=dot` attempt was invalid because npm treated the option as configuration and Vite could not create `.vite-temp` in the sandbox. A plain full run overlapped a writing audit and was inconclusive. A later clean direct Vitest run consumed substantial CPU/memory without reaching a summary and was stopped. Milestone 0 is blocked on obtaining a complete report; do not call either run a pass.
 
@@ -82,10 +82,31 @@ M2 provenance limits: route evidence is attributed to the WFCD data snapshot act
 | Cross-feature agreement | Pass | Requirements/Farming, Goals, Inventory active-goal weapon reservations, item detail/Crafting Trees and Relic goal selection consume the same exact-ID plan. Syndicate materials remain visible beside goal demands. Aklex uses two Lex; potential weapon use is distinct from active-goal demand. |
 | Pending Foundry runtime feed | Partial / unavailable | The pure engine supports distinct `pendingCrafts`, but current tracker store and imported profile do not provide a reliable pending-job field. Runtime planner does not infer jobs from missing materials or mastery. |
 
+## Milestone 4 and final acceptance validation
+
+| Command / check | Result | Notes |
+| --- | --- | --- |
+| Cross-milestone focused regression | Pass, 153 tests / 22 files | Bounded Vitest run covering archive/profile migration, exact recipes and route identities, shared requirements, relic reward IDs, source prerequisites, M4 accessibility, preference persistence, route loading and versioned overrides. Run with `--configLoader runner --pool=forks --maxWorkers=1 --no-file-parallelism --reporter=dot`. |
+| Override-focused regressions | Pass, 5 tests / 2 files | `scripts/__tests__/farmingPlannerOverrides.test.ts` and `src/domain/catalog/__tests__/farmingCatalogOverrideIndex.test.ts`; cover add/remove/replace, stale pre-change hash/scope checks, exact reindex and invalid identity rejection. |
+| `npm run build` | Pass | 1,012 Vite modules; Vite phase 15.84s; existing large chunks remain (`sharedRequirementCatalog` 2,080.46 kB / 144.98 kB gzip; `sourceCatalog` 7,152.18 kB / 919.19 kB gzip; `loadFullCatalog` 13,754.54 kB / 1,162.54 kB gzip). |
+| `npm run validate:sources` | Pass | No source validation errors. |
+| `npm run validate:data-snapshot` | Pass | 28 generated JSON snapshots, including empty versioned item/source override artifacts. |
+| `npm run audit:prerequisites` | Pass | 163 prerequisite entries and 16,812 source entries; no unresolved references or cycles. |
+| `npm run validate:external-data` | Fail (known upstream data) | 13 upstream `NaN` drop chances and one relic record missing `relicName`; thresholds were not changed. |
+| `npm run generate:normalized-crafting` | Pass | 1,357 normalized recipes; snapshot SHA-256 `0d72083c15db8a85b006399753a7e90224c2000816c60823d5447ffc701f2b51`; configured override count is zero. |
+| `npm run generate:normalized-acquisition` | Pass / deterministic | 42,746 routes, 42,246/55,840 rows resolved, 510 duplicate rows removed, 68 same-priority chance conflicts retained as unknown. Repeated route, relic-ID, source-index, audit and empty override outputs are byte-identical. Latest gzip asset is 6,276,677 bytes. |
+| `npm run benchmark:farming-planner` | Pass / bounded Node benchmark | 25-goal synthetic workload; exact timing and memory limits are in `FARMING_PLANNER_BENCHMARK.md`. No pre-overhaul or browser Worker baseline exists. |
+| Browser workflow on `http://127.0.0.1:4180/Tenno-Hub/?qa=isolated` | Pass / isolated test origin | Added Rhino Prime as a test goal; the shared plan showed 17 item needs, 13 targeted sources and 110 overlap groups, with three groups covering multiple needs. Expanded route evidence, verified four exact Prime part blueprint rewards (including Neo R8 at 2%), selected Neo R8 for Relic Farming, then cleared the selected relic and removed the goal. No inventory counts changed. |
+| Preference persistence | Pass / isolated test origin | Changed progression access to Accessible only and disabled spoiler protection, reloaded to confirm both values persisted, then restored Prioritize accessible and spoiler protection on. No test quest completion or profile data was written. |
+| Full test suite | Inconclusive / blocked by baseline and runtime | The deterministic suite shards are not a full pass. One sorted shard reported the existing `questCatalog.test.ts` expected registry missing `quest_tau`; an earlier shard showed the `worldStateCache.test.ts` “older snapshot” order failure. The optimizer-heavy shard exceeded three minutes without a summary and was interrupted. Earlier whole-suite runs also failed to produce a bounded report; no thresholds were changed. |
+| Focused ESLint | Partial / existing rule debt | Earlier focused lint reported explicit-`any` and hook-dependency violations in touched legacy UI/tests; newly added override/preference helpers passed. Final exact command/result will be recorded after rebase. |
+
+The source publishability question is resolved for derived routes from Overframe, Public Export Plus and Wiki supplements: the user explicitly confirmed permission on 2026-12-14. The AlecaFrame archive, personal save and archive-derived runtime data remain local-only.
+
 ## Baseline run policy
 
 Do not alter existing validation thresholds to hide baseline defects. Keep upstream data failures separate from generated-data integrity. Re-run all checks after implementation and report inherited failures separately from regressions.
 
 ## Final acceptance evidence
 
-Add exact commands, pass/fail status, elapsed time and known limits for the final clean suite, build, lint, source and data audits, generator idempotence/rollback, migration fixtures, small-case allocation oracle, and desktop/mobile UI review. A stopped or partial run is never recorded as a pass.
+After rebase, record exact commands, pass/fail status and known limits for the focused rerun, build, lint, source and data audits, generator determinism, migration fixtures, small-case allocation oracle and browser review. A stopped or partial run is never recorded as a pass. The full suite remains inconclusive until a bounded complete report is obtained.

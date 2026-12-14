@@ -6,6 +6,7 @@ import lotusItemsJson from "../../data/_generated/items-lean.auto.json";
 import publicExportItemsJson from "../../data/_generated/public-export-items.auto.json";
 import publicExportUpgradesJson from "../../data/_generated/public-export-mods.auto.json";
 import legacyUpgradesJson from "../../data/_generated/legacy-upgrades.auto.json";
+import farmingItemOverrides from "../../data/_generated/farming-item-overrides.v1.auto.json";
 
 import modsJson from "../../data/_generated/mods-lean.auto.json";
 
@@ -42,6 +43,7 @@ export interface CatalogRecordBase {
     path: string;
     displayName: string;
     isDisplayable: boolean;
+    isInventoryItem?: boolean;
     categories: string[];
     raw: unknown;
 }
@@ -71,6 +73,90 @@ export interface FullCatalog {
         inventoryAllowCount: number;
         inventoryItemCount: number;
         displayableInventoryItemCount: number;
+    };
+}
+
+const CATALOG_SOURCES: CatalogSource[] = ["items", "mods", "modsets", "rivens", "moddescriptions"];
+
+/** Rebuild all derived catalog indexes after a validated maintainer item patch. */
+export function rebuildFullCatalogFromRecords(input: Record<string, unknown>): FullCatalog {
+    const recordsById: Record<CatalogId, CatalogRecordBase> = {} as Record<CatalogId, CatalogRecordBase>;
+    const idsBySource: Record<CatalogSource, CatalogId[]> = {
+        items: [], mods: [], modsets: [], rivens: [], moddescriptions: [],
+    };
+    const displayableIdsBySource: Record<CatalogSource, CatalogId[]> = {
+        items: [], mods: [], modsets: [], rivens: [], moddescriptions: [],
+    };
+    const nameIndex: Record<string, CatalogId[]> = {};
+    const categoryIndex: Record<string, CatalogId[]> = {};
+    const missingNameBySource: Record<CatalogSource, number> = {
+        items: 0, mods: 0, modsets: 0, rivens: 0, moddescriptions: 0,
+    };
+
+    for (const [key, value] of Object.entries(input)) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) {
+            throw new Error(`Maintainer catalog override ${key} must be a catalog record.`);
+        }
+        const record = value as CatalogRecordBase;
+        if (record.id !== key || !CATALOG_SOURCES.includes(record.source) || record.path !== key.slice(key.indexOf(":") + 1)) {
+            throw new Error(`Maintainer catalog override ${key} has inconsistent id, source, or path fields.`);
+        }
+        if (key !== `${record.source}:${record.path}`
+            || typeof record.displayName !== "string"
+            || typeof record.isDisplayable !== "boolean"
+            || !Array.isArray(record.categories)
+            || !record.categories.every((category) => typeof category === "string")
+            || record.isDisplayable !== (record.displayName !== record.path)
+            || (record.source === "items" && typeof record.isInventoryItem !== "boolean")) {
+            throw new Error(`Maintainer catalog override ${key} has an invalid catalog record shape.`);
+        }
+        recordsById[key as CatalogId] = record;
+    }
+
+    for (const record of Object.values(recordsById)) {
+        const { id, source, displayName, categories } = record;
+        idsBySource[source].push(id);
+        if (record.isDisplayable) displayableIdsBySource[source].push(id);
+        else missingNameBySource[source] += 1;
+        if (displayName.trim()) pushIndex(nameIndex, normalizeName(displayName), id);
+        for (const category of categories) {
+            if (typeof category === "string" && category.trim()) pushIndex(categoryIndex, category, id);
+        }
+    }
+    for (const source of CATALOG_SOURCES) {
+        idsBySource[source].sort((a, b) => recordsById[a].displayName.localeCompare(recordsById[b].displayName));
+        displayableIdsBySource[source].sort((a, b) => recordsById[a].displayName.localeCompare(recordsById[b].displayName));
+    }
+
+    const itemIds = idsBySource.items.slice();
+    const inventoryItemIds = itemIds.filter((id) => recordsById[id].isInventoryItem === true);
+    const displayableItemIds = displayableIdsBySource.items.slice();
+    const displayableInventoryItemIds = displayableItemIds.filter((id) => recordsById[id].isInventoryItem === true);
+    const countsBySource = Object.fromEntries(CATALOG_SOURCES.map((source) => [source, idsBySource[source].length])) as Record<CatalogSource, number>;
+    const displayableCountsBySource = Object.fromEntries(CATALOG_SOURCES.map((source) => [source, displayableIdsBySource[source].length])) as Record<CatalogSource, number>;
+    const totalCount = Object.values(countsBySource).reduce((total, count) => total + count, 0);
+    const totalDisplayableCount = Object.values(displayableCountsBySource).reduce((total, count) => total + count, 0);
+
+    return {
+        recordsById,
+        idsBySource,
+        displayableIdsBySource,
+        itemIds,
+        inventoryItemIds,
+        displayableItemIds,
+        displayableInventoryItemIds,
+        nameIndex,
+        categoryIndex,
+        stats: {
+            countsBySource,
+            displayableCountsBySource,
+            missingNameBySource,
+            totalCount,
+            totalDisplayableCount,
+            inventoryAllowCount: inventoryItemIds.length,
+            inventoryItemCount: inventoryItemIds.length,
+            displayableInventoryItemCount: displayableInventoryItemIds.length,
+        },
     };
 }
 
@@ -617,6 +703,7 @@ export function buildFullCatalog(): FullCatalog {
                 path: pathKey,
                 displayName,
                 isDisplayable,
+                isInventoryItem: source === "items" && inventoryAllow.has(pathKey),
                 categories,
                 raw: rec
             };
@@ -719,5 +806,50 @@ export function buildFullCatalog(): FullCatalog {
     };
 }
 
-export const FULL_CATALOG: FullCatalog = buildFullCatalog();
+function applyGeneratedItemOverrides(base: FullCatalog, rawOverrides: unknown): FullCatalog {
+    if (!rawOverrides || typeof rawOverrides !== "object" || Array.isArray(rawOverrides)) {
+        throw new Error("Generated Farming Planner item overrides must be an object.");
+    }
+    const document = rawOverrides as Record<string, unknown>;
+    if (document.schemaVersion !== 1 || typeof document.revision !== "string" || !Array.isArray(document.overrides)) {
+        throw new Error("Generated Farming Planner item overrides have an unsupported schema.");
+    }
+    const records: Record<string, unknown> = { ...base.recordsById };
+    for (const rawOverride of document.overrides) {
+        if (!rawOverride || typeof rawOverride !== "object" || Array.isArray(rawOverride)) {
+            throw new Error("Generated Farming Planner item override is not an object.");
+        }
+        const override = rawOverride as Record<string, unknown>;
+        const targetKey = typeof override.targetKey === "string" ? override.targetKey : "";
+        const operation = override.operation;
+        const current = records[targetKey];
+        if (override.entity !== "item" || !targetKey.startsWith("items:")
+            || !["add", "remove", "replace"].includes(String(operation))) {
+            throw new Error(`Generated item override ${String(override.id)} has an invalid entity, target, or operation.`);
+        }
+        if (operation === "add" && current !== undefined) {
+            throw new Error(`Generated item override ${String(override.id)} adds an existing item: ${targetKey}`);
+        }
+        if (operation !== "add" && current === undefined) {
+            throw new Error(`Generated item override ${String(override.id)} targets a missing item: ${targetKey}`);
+        }
+        if (operation === "remove") {
+            delete records[targetKey];
+            continue;
+        }
+        const value = override.value;
+        if (!value || typeof value !== "object" || Array.isArray(value)) {
+            throw new Error(`Generated item override ${String(override.id)} has no catalog record value.`);
+        }
+        const record = value as CatalogRecordBase;
+        if (record.id !== targetKey || record.source !== "items" || record.path !== targetKey.slice("items:".length)) {
+            throw new Error(`Generated item override ${String(override.id)} has an inconsistent canonical identity.`);
+        }
+        records[targetKey] = record;
+    }
+    return rebuildFullCatalogFromRecords(records);
+}
+
+export const FULL_CATALOG_BASE: FullCatalog = buildFullCatalog();
+export const FULL_CATALOG: FullCatalog = applyGeneratedItemOverrides(FULL_CATALOG_BASE, farmingItemOverrides);
 

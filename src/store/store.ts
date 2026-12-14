@@ -25,6 +25,7 @@ import type { ProfileImportResult } from "../utils/profileImport";
 import { SY } from "../domain/ids/syndicateIds";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { PERSIST_KEY, PERSIST_VERSION } from "./persistence";
+import { resetFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import {
     nowIso, uid,
     getCurrentPrimaryDailyResetKey,
@@ -857,6 +858,7 @@ export const useTrackerStore = create<TrackerStore>()(
                 } catch (_e) {
                     // ignore storage errors
                 }
+                resetFarmingPlannerPreferences();
                 set(() => ({ state: makeDefaultState() }));
             },
 
