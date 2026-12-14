@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14
 Baseline commit: `fd9ed14507fffdf05e1a8122ea4a36a42b3db426`
-Current branch base: `origin/main` at `57427705`
+Current branch base: `origin/main` at `eaaafe20` (latest commit adds benchmark fixtures only)
 
 ## Acceptance matrix
 

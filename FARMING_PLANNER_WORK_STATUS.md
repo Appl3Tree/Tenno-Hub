@@ -4,7 +4,7 @@ Updated: 2026-12-14
 
 ## Current checkpoint
 
-- Branch: `codex/farming-planner-overhaul`, rebased onto `origin/main` at `57427705`.
+- Branch: `codex/farming-planner-overhaul`, rebased onto `origin/main` at `eaaafe20`.
 - Working directory: isolated Codex worktree. The original checkout has extensive pre-existing changes and was left untouched.
 - Current milestone: **Milestone 0 — blocked; Milestone 1 — complete; Milestone 2 — active**.
 - Exact task: normalize acquisition routes from official tables, local AlecaFrame evidence, relic rewards and verified supplements with exact reward IDs and source context.
@@ -24,7 +24,7 @@ Updated: 2026-12-14
 ## Baseline evidence
 
 - The supplied audit and goal documents were read in full before implementation.
-- The original M0 baseline ran at `fd9ed145`; the active branch now includes current `origin/main` through `57427705`.
+- The original M0 baseline ran at `fd9ed145`; the active branch now includes current `origin/main` through `eaaafe20`.
 - Local AlecaFrame archive integrity/schema results and deterministic Rhino Prime reproduction are in `FARMING_PLANNER_DATA_AUDIT.md`.
 - The personal save was replayed only in memory. Only aggregate privacy-safe counts are retained; no per-item identity, ownership quantity, rank, identifier or fingerprint is recorded.
 - `npm ci --no-audit --no-fund`: passed (311 packages).
@@ -35,7 +35,7 @@ Updated: 2026-12-14
 - Focused ESLint over 18 catalog/requirements/relic/store files: failed on 288 errors and 3 warnings, mainly existing explicit-`any` violations.
 - Two full-suite attempts did not produce a final Vitest summary. The first showed early failures in `worldStateCache.test.ts`, `damageCalc.test.ts` (4) and `targetDamage.test.ts`, then was interrupted while a generated audit wrote files. The clean `npx vitest run --reporter=dot` attempt progressed with failure markers but ran for about 20 minutes of CPU time with a 1.8 GB worker and no summary; it was stopped to bound resource use. Both are inconclusive, not complete suite results. Final validation must retry with a bounded worker strategy.
 - Milestone 1 local archive refresh is idempotent at 20,260 exact-path items, 1,326 recipes and zero warnings. Its output is ignored under `.local-data/alecaframe/`; no archive-derived dataset is committed.
-- Rebased Milestone 1 checks: 23 focused tests passed; strict script TypeScript passed; production build passed (Vite 16.24s, 1,002 modules; existing large-chunk warning); source validation, 22 generated snapshots and prerequisite audit passed.
+- Rebased Milestone 1 checks on code-identical `57427705` (latest base adds benchmark fixtures only): 23 focused tests passed; strict script TypeScript passed; production build passed (Vite 16.24s, 1,002 modules; existing large-chunk warning); source validation, 22 generated snapshots and prerequisite audit passed.
 - The Rhino exact component/blueprint graph is now covered by positive expectations. Exact relic reward-ID matching remains Milestone 2 work; the shared allocation resolver remains Milestone 3 work.
 
 ## Privacy and source-rights boundary

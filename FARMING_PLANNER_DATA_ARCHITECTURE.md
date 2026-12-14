@@ -3,7 +3,7 @@
 Updated: 2026-12-14
 Status: Milestone 1 model and local refresh complete; Milestone 2 route normalization active.
 
-The feature branch is based on `origin/main` at `57427705`. The M0 baseline build is green at `fd9ed145`; the inherited full-suite run is inconclusive. See `FARMING_PLANNER_VALIDATION.md`.
+The feature branch is based on `origin/main` at `eaaafe20`. The M0 baseline build is green at `fd9ed145`; the inherited full-suite run is inconclusive. See `FARMING_PLANNER_VALIDATION.md`.
 
 ## Intended canonical model
 

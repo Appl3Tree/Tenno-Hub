@@ -1,7 +1,7 @@
 # Farming Planner data audit
 
 Updated: 2026-12-14
-M0 baseline: `fd9ed14507fffdf05e1a8122ea4a36a42b3db426`; current branch base: `57427705`.
+M0 baseline: `fd9ed14507fffdf05e1a8122ea4a36a42b3db426`; current branch base: `eaaafe20`.
 
 ## Source archive and integrity
 
