@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-13
 
-## CURRENT CHECKPOINT — 2026-12-13 (D251 post-D248 cross-class exact one-mod neighborhoods)
+## CURRENT CHECKPOINT — 2026-12-13 (D252 post-D248 cross-class coordinated pairs)
+
+- **Optimizer audit:** sampled **128 exact legal two-mod replacements** around each of the D251 Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime Realistic finite Expected TTK candidates. There were **512 sampled legal pairs**, with **zero improvements**; each profile's candidate TTK and Forma use reproduced D251, and each sampled best build was capacity-legal.
+- **Coverage:** **883** raw proposals were examined from **203,392** combinations (**0.4341%**). Best sampled TTKs were Lex **2.103365s**, Braton **33.050940s**, Gram **34.845846s**, and Acceltra **4.947368s** versus candidate scores **1.346154s**, **11.171772s**, **27.000000s**, and **3.473684s**.
+- **Fixture and reproduction:** `scripts/fixtures/tennohubD252CrossClassExpectedTtkPairSamplePostD24820261213.json`; commands are under D252 in `BUILD_PLANNER_BENCHMARK.md`.
+- **Limits:** seeded pair samples remain sparse local-search evidence, not exhaustive/global optimality or Underframe-superiority evidence. The D251 exact one-mod scans are separate and exhaustive only for their one-mod neighborhoods.
+
+## Historical checkpoint — 2026-12-13 (D251 post-D248 cross-class exact one-mod neighborhoods)
 
 - **Optimizer audit:** rescored every exact legal one-mod add, remove, and replacement around the D249 Realistic finite Expected TTK candidates for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. Across **1,495** neighbors (420 / 308 / 363 / 404), no profile has an improving one-mod move. Candidate builds, TTKs, capacity legality, and Forma counts reproduce D249.
 - **Scores:** **1.346154s / 2 Forma**, **11.171772s / 3**, **27.000000s / 3**, and **3.473684s / 2**, respectively. Optimizer search evaluated **2,926** candidates and took **437.853s** total in local Node; this excludes exact-neighbor rescoring and is not controlled/browser latency.

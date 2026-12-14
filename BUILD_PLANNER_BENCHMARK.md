@@ -11342,3 +11342,27 @@ node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Acceltra Pri
 ```
 
 Fixture: `scripts/fixtures/tennohubD251CrossClassExactOneModNeighborhoodPostD24820261213.json`. These are local one-mod checks only; they do not test coordinated replacements/global optimality or establish native Underframe parity, broad superiority, or live-game accuracy.
+
+# D252-POST-D248-CROSS-CLASS-EXPECTED-TTK-PAIR-SAMPLES-20261213
+
+Seeded **128 exact legal two-mod replacement samples** around each D251 candidate: Lex Prime / Normal Attack, Braton Prime / Normal Attack, Gram Prime / Normal Attack, and Acceltra Prime / Rocket Explosion. All use the same Realistic finite Expected TTK profiles and eight-slot/Catalyst/three-Forma limits recorded in D251. The candidate TTK and Forma count reproduced for every profile; all retained sampled builds were capacity-legal.
+
+| Weapon / attack | Candidate TTK | Best sampled TTK | Legal pairs | Raw proposals examined / universe | Seed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.346154s | 2.103365s | 128 | 195 / 54,684 | 20261270 |
+| Braton Prime / Normal Attack | 11.171772s | 33.050940s | 128 | 292 / 49,560 | 20261271 |
+| Gram Prime / Normal Attack | 27.000000s | 34.845846s | 128 | 198 / 47,908 | 20261272 |
+| Acceltra Prime / Rocket Explosion | 3.473684s | 4.947368s | 128 | 198 / 51,240 | 20261273 |
+
+No sample improved the candidate across **512 legal pairs**. The sampler examined **883 of 203,392 raw proposals (0.4341%)**, so the result is sparse bounded evidence, not exhaustive coordinated search. Best-sample Forma counts were within the three-Forma limit for all profiles.
+
+Reproduce each sample with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Lex Prime" --attack="Normal Attack" --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=128 --swap-size=2 --seed=20261270
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=128 --swap-size=2 --seed=20261271
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Gram Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --samples=128 --swap-size=2 --seed=20261272
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=128 --swap-size=2 --seed=20261273
+```
+
+Fixture: `scripts/fixtures/tennohubD252CrossClassExpectedTtkPairSamplePostD24820261213.json`. No broad Underframe superiority, native parity, or live-game accuracy claim follows.
