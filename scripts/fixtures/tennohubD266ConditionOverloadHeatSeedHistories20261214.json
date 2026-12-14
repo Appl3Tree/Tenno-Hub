@@ -1,0 +1,52 @@
+{
+  "id": "D266-CONDITION-OVERLOAD-HEAT-SEED-HISTORIES-20261214",
+  "method": {
+    "history": "Two independent 50% Heat rolls resolve at t=0 and t=1. The first shot has a 50% magazine damage bonus. On the second attack, the first Heat status is active only in histories where its first roll succeeded, so its +50% Condition Overload contribution stays attached to that history's second proc seed.",
+    "target": "Health-only target with 2.2 Health, zero direct damage, and no Armor. Both proc histories reach the first shared Heat tick at t=1.",
+    "priorMeanSeedCappedDamage": 1.2375
+  },
+  "exactOutcomes": [
+    {
+      "firstHeat": 0,
+      "secondHeat": 0,
+      "probability": 0.25,
+      "firstSeed": 0,
+      "secondSeed": 0,
+      "uncappedDamage": 0,
+      "cappedDamage": 0
+    },
+    {
+      "firstHeat": 0,
+      "secondHeat": 1,
+      "probability": 0.25,
+      "firstSeed": 0,
+      "secondSeed": 1,
+      "uncappedDamage": 1,
+      "cappedDamage": 1
+    },
+    {
+      "firstHeat": 1,
+      "secondHeat": 0,
+      "probability": 0.25,
+      "firstSeed": 1.5,
+      "secondSeed": 0,
+      "uncappedDamage": 1.5,
+      "cappedDamage": 1.5
+    },
+    {
+      "firstHeat": 1,
+      "secondHeat": 1,
+      "probability": 0.25,
+      "firstSeed": 1.5,
+      "secondSeed": 1.5,
+      "uncappedDamage": 3,
+      "cappedDamage": 2.2
+    }
+  ],
+  "exactUncappedDamage": 1.375,
+  "modeledUncappedDamage": 1.375,
+  "exactCappedDamage": 1.175,
+  "modeledCappedDamage": 1.175,
+  "statusApplications": 1,
+  "matchesExactOracle": true
+}

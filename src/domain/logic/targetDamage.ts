@@ -1825,6 +1825,72 @@ export function simulateExpectedWeaponEncounter(
         killed = encounterPoolStates.length === 0;
         if (killed && primaryKilledAt === null) primaryKilledAt = expectedKillTimeWeightedSum;
     };
+    const exactConditionOverloadHistoryCoversState = (state: EncounterPoolState) =>
+        STATUS_DAMAGE_TYPES.every((type) => {
+            if (statusImmuneTypes.has(type) ||
+                finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9 ||
+                (Number.isFinite(input.statusStackCaps?.[type]) &&
+                    finiteNonNegative(input.statusStackCaps?.[type] ?? 0) <= 0)) return true;
+            if (type === "tau") return state.tauStackExpiries !== undefined;
+            if (type === "cold" || type === "puncture") return state.criticalStatusHistory !== undefined;
+            if (type === "heat" || type === "corrosive") return state.armorStatusHistory !== undefined;
+            if (type === "viral") return state.viralStackExpiries !== undefined;
+            return state.statusCountStackExpiriesByType !== undefined;
+        });
+    const exactConditionOverloadStatusTypeCountForState = (
+        state: EncounterPoolState,
+        eventTime: number,
+    ) => {
+        let coldStatusActive = false;
+        const coldHistory = state.criticalStatusHistory;
+        if (coldHistory !== undefined) {
+            if (coldHistory.coldFreezeUntil !== null) {
+                if (eventTime < coldHistory.coldFreezeUntil - 1e-9) {
+                    coldStatusActive = true;
+                } else {
+                    const residualExpiry = coldHistory.coldFreezeUntil +
+                        STATUS_EFFECT_RULES.cold.durationSeconds * durationMultiplier;
+                    coldStatusActive = (STATUS_EFFECT_RULES.cold.residualStacksAfterFreeze ?? 3) > 0 &&
+                        eventTime < residualExpiry - 1e-9;
+                }
+            } else {
+                coldStatusActive = coldHistory.coldStackExpiries.some(
+                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                );
+            }
+        }
+        return Math.min(16, STATUS_DAMAGE_TYPES.filter((type) => {
+            if (type === "tau") {
+                return (state.tauStackExpiries ?? []).some(
+                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                );
+            }
+            if (type === "cold") return coldStatusActive;
+            if (type === "corrosive") {
+                return (state.armorStatusHistory?.corrosiveStackExpiries ?? []).some(
+                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                );
+            }
+            if (type === "heat") {
+                const heatState = state.armorStatusHistory?.heatArmorStripState;
+                return heatState !== null && heatState !== undefined &&
+                    eventTime <= heatState.lastAppliedAt + heatState.durationSeconds + 1e-9;
+            }
+            if (type === "puncture") {
+                return (state.criticalStatusHistory?.punctureStackExpiries ?? []).some(
+                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                );
+            }
+            if (type === "viral") {
+                return (state.viralStackExpiries ?? []).some(
+                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                );
+            }
+            return (state.statusCountStackExpiriesByType?.[type] ?? []).some(
+                (expiresAt) => expiresAt > eventTime + 1e-9,
+            );
+        }).length);
+    };
     const branchDotStatusCountVector = (
         outcomes: readonly StatusProcCountVectorOutcome[],
         types: readonly StatusDamageType[],
@@ -1838,6 +1904,7 @@ export function simulateExpectedWeaponEncounter(
         statusCountTypesToTrack: readonly StatusDamageType[] = [],
         heatTickDamagePerProc?: number,
         heatAccumulatorDamagePerTick?: number,
+        heatTickDamagePerProcForState?: (state: EncounterPoolState) => number,
     ): Partial<Record<StatusDamageType, StatusProcCountSlot>> | undefined => {
         const uniqueTypes = [...new Set(types)];
         const trackedDotTypes = [...new Set(dotTypesToTrack)];
@@ -2321,7 +2388,9 @@ export function simulateExpectedWeaponEncounter(
                                             : 0) + addedStacks,
                                         activeProcTickDamage: (canRefresh
                                             ? previousHeatState?.activeProcTickDamage ?? 0
-                                            : 0) + addedStacks * finiteNonNegative(heatTickDamagePerProc ?? 0),
+                                            : 0) + addedStacks * finiteNonNegative(
+                                                heatTickDamagePerProcForState?.(state) ?? heatTickDamagePerProc ?? 0,
+                                            ),
                                         activeAccumulatorDamage: finiteNonNegative(heatAccumulatorDamagePerTick ?? 0),
                                     },
                                 };
@@ -2653,6 +2722,11 @@ export function simulateExpectedWeaponEncounter(
                     }
                 }
                 const activeStatusTypes = STATUS_DAMAGE_TYPES.filter((type) => {
+                    if (type === "tau") {
+                        return (state.tauStackExpiries ?? []).some(
+                            (expiresAt) => expiresAt > eventTime + 1e-9,
+                        );
+                    }
                     if (type === "cold") return coldStatusActive;
                     if (type === "corrosive") {
                         return (state.armorStatusHistory?.corrosiveStackExpiries ?? []).some(
@@ -6139,6 +6213,7 @@ export function simulateExpectedWeaponEncounter(
         jointProcCountDistribution?: JointStatusProcCountDistribution,
         fractionalProjectileJointProcCountDistribution?: FractionalProjectileJointStatusProcCountDistribution,
         poolConditionedJointProcCountDistributions?: readonly PoolConditionedJointStatusProcCountDistribution[],
+        damageBracket = Math.max(0.0001, 1 + finiteSigned(input.totalDamageBonus ?? 0)),
     ): GasCloudTickGroup | undefined => {
         let gasCloudGroup: GasCloudTickGroup | undefined;
         const trackableDotTypes = STATUS_DAMAGE_TYPES.filter((type) => {
@@ -6237,6 +6312,27 @@ export function simulateExpectedWeaponEncounter(
                 directDamagePerStatusMultiplierAtApplication,
             )
             : undefined;
+        const conditionOverloadDamagePerStatusBonus = finiteNonNegative(
+            input.conditionOverloadDamagePerStatusBonus ?? 0,
+        );
+        const heatTickDamagePerProcForState =
+            exactJointStatusHistoryEnabled &&
+            exactStatusCountDamageBonusHistoryEnabled &&
+            conditionOverloadDamagePerStatusBonus > 1e-9 &&
+            Math.abs(exactViralProjectileCount - 1) <= 1e-9 &&
+            !input.diagnosticStatusProcsInheritDirectDamagePerStatusBonusAtApplication &&
+            jointTypesMatchTrackableDots &&
+            encounterPoolStates.length > 0 &&
+            encounterPoolStates.every(exactConditionOverloadHistoryCoversState)
+                ? (state: EncounterPoolState) => {
+                    const statusTypeCount = exactConditionOverloadStatusTypeCountForState(state, attackTime);
+                    const exactConditionOverloadMultiplier = 1 +
+                        conditionOverloadDamagePerStatusBonus * statusTypeCount / damageBracket;
+                    return finiteNonNegative(heatApplicationTickDamage?.tickDamagePerProc ?? 0) *
+                        exactConditionOverloadMultiplier /
+                        Math.max(0.0001, conditionOverloadDamageMultiplier);
+                }
+                : undefined;
         const jointStatusCountSlots = jointTypesMatchTrackableDots
             ? branchDotStatusCountVector(
                 jointDistributionForBranching!.outcomes,
@@ -6256,6 +6352,7 @@ export function simulateExpectedWeaponEncounter(
                 statusCountTypesForBranching,
                 heatApplicationTickDamage?.tickDamagePerProc,
                 heatApplicationTickDamage?.accumulatorDamagePerTick,
+                heatTickDamagePerProcForState,
             )
             : undefined;
         if (exactTauStackHistoryEnabled && (!jointHasTauHistory || jointStatusCountSlots === undefined)) {
@@ -6852,6 +6949,7 @@ export function simulateExpectedWeaponEncounter(
                 exactSameVolleyStatusHistoryBranchedByDirectAttack
                     ? undefined
                     : attackStatusState.poolConditionedJointProcCountDistributions,
+                attackDamageBracket,
             );
             for (const state of encounterPoolStates) delete state.fractionalProjectilePresence;
             encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);

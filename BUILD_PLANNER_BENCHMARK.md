@@ -1,3 +1,35 @@
+# D266-CONDITION-OVERLOAD-HEAT-SEED-HISTORIES-20261214
+
+D263 retained attack-specific Heat proc seeds through Health caps, but the per-proc seed still used the mean Condition Overload multiplier across status histories. That pairs a high expected multiplier with branches where the triggering status is absent. The bounded single-projectile path now derives each Heat seed from that retained pre-attack status history. It uses the result only when the exact joint history is complete and its weighted seeds still reproduce the shared Heat stream; unsupported shapes and history overflow retain the existing mean fallback. Exact direct-hit Condition Overload history also now reads retained Tau expirations.
+
+The exact oracle makes two independent 50% Heat rolls at t=0 and t=1. A 50% first-shot damage bonus gives the first proc a 1.5 seed. Condition Overload contributes +50% from Heat only in histories where the first proc landed, making the second seed 1.5 on that branch and 1.0 otherwise. The four equally likely outcomes produce **1.375** expected uncapped damage and **1.175** expected damage against 2.2 Health; applying the mean 1.25 Condition Overload multiplier to every history gives **1.2375** capped damage. With a +100% base damage bracket, the exact capped oracle is **1.275** against 2.6 Health. A separate retained Tau / Condition Overload direct-hit oracle gives **250** Overguard damage across two hits (100, then 150).
+
+The prior D263 different-seed oracle still matches at **0.85** capped damage. A four-class Realistic finite Expected TTK replay reproduces the D263 candidate builds and captured-list scores exactly:
+
+| Weapon / attack | Candidate TTK | Captured-list TTK | Forma | Candidates |
+| --- | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.346154s | 1.923077s | 2 | 679 |
+| Braton Prime / Normal Attack | 11.171772s | 43.000000s | 3 | 510 |
+| Gram Prime / Normal Attack | 27.000000s | 46.204201s | 3 | 510 |
+| Acceltra Prime / Rocket Explosion | 3.473684s | 6.100000s | 2 | 1,227 |
+
+All candidates fit within the three-Forma limit. The optimizer calls totaled **688.492s** of uncontrolled desktop Node time, including one 466.817s Braton call; this is not browser Worker latency. These same-model replays do not establish native Underframe parity/superiority or global optimality.
+
+Validation: all **299/299** `targetDamage.test.ts` tests pass; D263 and D266 exact diagnostics match; TypeScript, focused ESLint, `git diff --check`, and the **999-module** production build pass. The existing Vite large-chunk warning remains.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/diagnoseD263HeatSeedCohorts.ts
+npx tsx scripts/diagnoseD266ConditionOverloadHeatSeeds.ts --output=scripts/fixtures/tennohubD266ConditionOverloadHeatSeedHistories20261214.json
+node --import tsx/esm scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=scripts/fixtures/tennohubD266CrossClassExpectedTtkAfterConditionOverloadHeatSeeds20261214.json
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b
+npm run build
+```
+
+Fixtures: `scripts/fixtures/tennohubD266ConditionOverloadHeatSeedHistories20261214.json` and `scripts/fixtures/tennohubD266CrossClassExpectedTtkAfterConditionOverloadHeatSeeds20261214.json`. Regressions: `keeps Condition Overload Heat seeds attached to their prior-status histories` and `counts retained Tau status in exact Condition Overload histories` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
 # D193-BOUNDED-CRITICAL-CORROSIVE-VOLLEY-HISTORIES-20261213
 
 The scoped D192 8,192-transition budget now uses the actual per-pellet hit-outcome × status-outcome branch count. This admits bounded critical/status combinations while retaining the single-pool, no-Shields/no-Overguard, Corrosive-only, deterministic-projectile-count guard. The six-pellet regression has two critical outcomes and two Corrosive outcomes per pellet, so its full tree requires **5,460 cumulative transitions**.

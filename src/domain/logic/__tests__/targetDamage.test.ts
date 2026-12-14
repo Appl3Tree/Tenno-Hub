@@ -5005,6 +5005,70 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.heat).toBeCloseTo(1, 12);
     });
 
+    it("keeps Condition Overload Heat seeds attached to their prior-status histories", () => {
+        const input = {
+            damageByType: { impact: 0 },
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { heat: 1 },
+            statusRollsPerAttack: 0.5,
+            dotDamagePerAttackByType: { heat: 6 },
+            dotDamagePerApplicationByType: { heat: 6 },
+            conditionOverloadDamagePerStatusBonus: 0.5,
+            attackIntervalSeconds: 1,
+            shotsPerMagazine: 2,
+            firstShotMagazineDamageBonus: 0.5,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.1,
+        };
+        const exactOutcomes = [0, 1].flatMap((firstHeat) => [0, 1].map((secondHeat) => {
+            const firstSeed = firstHeat * 1.5;
+            const secondSeed = secondHeat * (firstHeat ? 1.5 : 1);
+            return {
+                probability: 0.25,
+                damage: firstHeat + secondHeat > 0 ? Math.max(1, firstSeed + secondSeed) : 0,
+            };
+        }));
+        const expectedUncappedDamage = exactOutcomes.reduce(
+            (sum, outcome) => sum + outcome.probability * outcome.damage,
+            0,
+        );
+        const expectedCappedDamage = exactOutcomes.reduce(
+            (sum, outcome) => sum + outcome.probability * Math.min(2.2, outcome.damage),
+            0,
+        );
+        const bracketedExactDamage = [0, 1].flatMap((firstHeat) => [0, 1].map((secondHeat) => {
+            const firstSeed = firstHeat * 1.5;
+            const secondSeed = secondHeat * (firstHeat ? 1.25 : 1);
+            const damage = firstHeat + secondHeat > 0 ? Math.max(1, firstSeed + secondSeed) : 0;
+            return Math.min(2.6, damage) * 0.25;
+        })).reduce((sum, damage) => sum + damage, 0);
+        const uncapped = simulateExpectedWeaponEncounter({ ...input, health: 1_000_000 });
+        const capped = simulateExpectedWeaponEncounter({ ...input, health: 2.2 });
+        const bracketed = simulateExpectedWeaponEncounter({
+            ...input,
+            health: 2.6,
+            totalDamageBonus: 1,
+        });
+
+        // On the second attack, Heat from the first attack is active with
+        // probability 1/2. Condition Overload therefore gives the second Heat
+        // seed 1.5 on the first-Heat branch and 1.0 otherwise. The four exact
+        // histories total 1.375 uncapped and 1.175 after the Health cap; using
+        // the mean 1.25 CO multiplier in each branch returned 1.2375 capped.
+        expect(expectedUncappedDamage).toBeCloseTo(1.375, 12);
+        expect(expectedCappedDamage).toBeCloseTo(1.175, 12);
+        expect(bracketedExactDamage).toBeCloseTo(1.275, 12);
+        expect(uncapped.statusDamageByPool.health).toBeCloseTo(expectedUncappedDamage, 12);
+        expect(capped.statusDamageByPool.health).toBeCloseTo(expectedCappedDamage, 12);
+        expect(bracketed.statusDamageByPool.health).toBeCloseTo(bracketedExactDamage, 12);
+    });
+
     it("keeps mutually exclusive Heat and Corrosive histories separate for armor mitigation", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },
@@ -5152,6 +5216,30 @@ describe("finite expected-value weapon encounters", () => {
 
         expect(result.attacks).toBe(2);
         expect(result.directDamageByPool.health).toBeCloseTo(firstHit + secondHit, 10);
+    });
+
+    it("counts retained Tau status in exact Condition Overload histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 0,
+            shields: 0,
+            overguard: 10_000,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { tau: 1 },
+            statusRollsPerAttack: 1,
+            conditionOverloadDamagePerStatusBonus: 0.5,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.1,
+        });
+
+        // The first hit applies Tau; its one active type contributes +50% to
+        // the second hit. The expected damage is 100 + 150.
+        expect(result.directDamageByPool.overguard).toBeCloseTo(250, 12);
+        expect(result.statusApplicationsByType.tau).toBeCloseTo(2, 12);
     });
 
     it("uses the pre-attack Condition Overload snapshot for a multishot volley", () => {

@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D265 post-D263 coordinated pair samples)
+## CURRENT CHECKPOINT — 2026-12-14 (D266 Condition Overload Heat seed histories)
+
+- **Shared math correction:** Heat seeds now use each retained pre-attack status history's Condition Overload multiplier when a single-projectile joint history is complete. The weighted exact seeds must still reproduce the shared Heat stream before branch damage is used; unsupported or collapsed histories keep the existing mean fallback. Exact direct-hit Condition Overload histories also count retained Tau stacks.
+- **Exact oracle:** two independent 50% Heat rolls at t=0 and t=1, first-shot damage bonus 50%, and Condition Overload +50% per active status produce second-proc seeds of **1.0 / 1.5** depending on the first roll. Exact expected damage is **1.375** uncapped and **1.175** against 2.2 Health; the former mean-seed result was **1.2375** after the cap. A +100% base-damage-bracket case matches **1.275** against 2.6 Health. A separate two-hit Tau/Condition Overload oracle matches **250** direct Overguard damage.
+- **Cross-class replay:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime exactly reproduce D263 candidate builds and captured-list scores at candidate/captured TTK **1.346154/1.923077s**, **11.171772/43.000000s**, **27.000000/46.204201s**, and **3.473684/6.100000s**. Candidates remain legal within three Forma. The four searches evaluated **2,926** candidates in **688.492s** of uncontrolled desktop Node time; this is not browser Worker latency.
+- **Validation:** all **299/299** `targetDamage.test.ts` tests pass; the D263 and D266 exact diagnostics match; TypeScript, focused ESLint, diff check, and the **999-module** production build pass. The existing Vite large-chunk warning remains.
+- **Fixtures / limits:** `scripts/fixtures/tennohubD266ConditionOverloadHeatSeedHistories20261214.json` and `scripts/fixtures/tennohubD266CrossClassExpectedTtkAfterConditionOverloadHeatSeeds20261214.json`. Reproduction commands are under D266 in `BUILD_PLANNER_BENCHMARK.md`. This is a bounded single-projectile history correction; multi-projectile seed ordering and status-history overflow continue through existing supported paths/fallbacks. The cross-class replay is a regression check, not native Underframe parity or superiority evidence. Continue with shared status/pool accuracy and coordinated optimizer-quality audits.
+
+## Historical checkpoint — 2026-12-14 (D265 post-D263 coordinated pair samples)
 
 - **Optimizer audit:** sampled **128 exact legal two-mod replacements** around each D263 Realistic Expected TTK build for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. None of **512** samples improved the optimizer baseline; every baseline exactly matches D263/D264 by build and TTK, and every sampled build fits within three Forma.
 - **Results:** candidate → best sampled TTK was Lex **1.346154s → 2.103365s**, Braton **11.171772s → 27.997868s**, Gram **27.000000s → 38.750000s**, and Acceltra **3.473684s → 6.900000s**. These are same-model finite Expected TTK samples, not native Underframe comparisons.
