@@ -1,3 +1,27 @@
+# D283-POST-D280-CROSS-CLASS-EXPECTED-TTK-TRIPLE-SAMPLES-20261214
+
+Sampled **64 exact legal three-mod replacements** around each D280 Realistic finite Expected TTK candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. The optimizer reproduced all four D280 candidate builds and TTKs; each best sampled build remained capacity-legal within eight slots, a Catalyst, and up to three Forma.
+
+| Weapon / attack | Candidate TTK | Best sampled TTK | Legal triples | Raw proposals examined / universe | Seed | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lex Prime / Normal Attack | 1.346154s | 4.000000s | 64 | 110 / 2,223,816 | 20261232 | 46.682s |
+| Braton Prime / Normal Attack | 11.171772s | 48.775649s | 64 | 217 / 1,916,320 | 20261233 | 307.604s |
+| Gram Prime / Normal Attack | 27.000000s | 47.446749s | 64 | 159 / 1,820,504 | 20261234 | 51.431s |
+| Acceltra Prime / Rocket Explosion | 3.473684s | 8.100000s | 64 | 117 / 2,015,440 | 20261235 | 56.963s |
+
+No sampled triple improved its optimizer baseline across **256 legal builds**. The sampler examined **603 of 7,976,080 raw proposals (0.00756%)**, so this remains sparse bounded evidence, not exhaustive triple search. Optimizer calls totaled **462.680s** in uncontrolled desktop Node runs; sample-scoring time is additional and these are not browser Worker timings.
+
+Reproduce each profile with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Lex Prime' '--attack=Normal Attack' --faction=Grineer --health=100000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --seed=20261232 --swap-size=3 --output=scripts/fixtures/tennohubD283LexPrimeExpectedTtkTripleSamplePostD28020261214.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Braton Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=3000 --state=realistic --samples=64 --seed=20261233 --swap-size=3 --output=scripts/fixtures/tennohubD283BratonPrimeExpectedTtkTripleSamplePostD28020261214.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Gram Prime' '--attack=Normal Attack' --faction=Grineer --health=2000000 --shields=0 --overguard=0 --armor=2700 --state=realistic --samples=64 --seed=20261234 --swap-size=3 --output=scripts/fixtures/tennohubD283GramPrimeExpectedTtkTripleSamplePostD28020261214.json
+node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker '--weapon=Acceltra Prime' '--attack=Rocket Explosion' --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --samples=64 --seed=20261235 --swap-size=3 --output=scripts/fixtures/tennohubD283AcceltraPrimeExpectedTtkTripleSamplePostD28020261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD283LexPrimeExpectedTtkTripleSamplePostD28020261214.json`, `scripts/fixtures/tennohubD283BratonPrimeExpectedTtkTripleSamplePostD28020261214.json`, `scripts/fixtures/tennohubD283GramPrimeExpectedTtkTripleSamplePostD28020261214.json`, and `scripts/fixtures/tennohubD283AcceltraPrimeExpectedTtkTripleSamplePostD28020261214.json`. The sample does not establish global optimality, native Underframe parity/superiority, or live-game accuracy.
+
 # D282-ENCOUNTER-STATE-FORMATTER-CACHE-COUNTERS-20261214
 
 Instrumented the same Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic pair-sample command and seed as D280. The optimizer build and **11.171772s** TTK match D280; all **128** sampled legal pairs and the zero-improvement result also match. The instrumentation run's **331.762s** optimizer time is not comparable to D280's clean **318.256s** because the diagnostic hook wraps hot Map and number-format operations.

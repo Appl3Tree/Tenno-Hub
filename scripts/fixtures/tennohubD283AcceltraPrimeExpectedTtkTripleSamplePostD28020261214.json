@@ -1,0 +1,115 @@
+{
+  "weapon": "Acceltra Prime",
+  "attack": "Rocket Explosion",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 3-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261235,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 61,
+  "swapSize": 3,
+  "optimizerBuild": [
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    },
+    {
+      "name": "Serration",
+      "rank": 10
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 3.473684210526312,
+  "optimizerDps": 863636.3636363643,
+  "optimizerFormaUsed": 2,
+  "optimizerElapsedMs": 56963,
+  "rawProposalUniverse": 2015440,
+  "rawProposalsExamined": 117,
+  "rawProposalCoveragePercent": 0.006,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 54.701,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 8.100000000000001,
+  "bestSampledDps": 370370.37037037,
+  "maximumSampledDps": 370370.37037037,
+  "maximumDpsSampleTtkSeconds": 8.100000000000001,
+  "bestSampledRemovedMods": [
+    "Vile Acceleration",
+    "Serration",
+    "Rime Rounds"
+  ],
+  "bestSampledAddedMods": [
+    "Cryo Rounds",
+    "Radiated Reload",
+    "Vital Sense"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Cryo Rounds",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Radiated Reload",
+        "rank": 3
+      },
+      {
+        "name": "Vital Sense",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

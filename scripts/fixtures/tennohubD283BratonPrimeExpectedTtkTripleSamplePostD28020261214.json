@@ -1,0 +1,115 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 3-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 3000 Armor",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 3000
+  },
+  "conditionalState": "realistic",
+  "seed": 20261233,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 60,
+  "swapSize": 3,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Thermite Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Caustic Induction",
+      "rank": 3
+    },
+    {
+      "name": "Vital Sense",
+      "rank": 5
+    },
+    {
+      "name": "Primed Bane Of Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 11.171771647867578,
+  "optimizerDps": 179022.63517727217,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 307604.2,
+  "rawProposalUniverse": 1916320,
+  "rawProposalsExamined": 217,
+  "rawProposalCoveragePercent": 0.011,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 29.493,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 48.775649172830335,
+  "bestSampledDps": 41004.06727367787,
+  "maximumSampledDps": 41004.06727367787,
+  "maximumDpsSampleTtkSeconds": 48.775649172830335,
+  "bestSampledRemovedMods": [
+    "Vital Sense",
+    "Primed Bane Of Grineer",
+    "Galvanized Chamber"
+  ],
+  "bestSampledAddedMods": [
+    "Internal Bleeding",
+    "Serration",
+    "Wildfire"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Thermite Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Wildfire",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Internal Bleeding",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

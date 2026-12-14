@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D282 formatter-cache diagnostic)
+## CURRENT CHECKPOINT — 2026-12-14 (D283 cross-class legal triple samples)
+
+- **Optimizer search:** sampled 64 exact legal three-mod replacements around each D280 finite Expected TTK candidate for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. All four candidate builds and TTKs reproduce D280; all best sampled builds remain within three Forma.
+- **Results:** no improvement across **256 legal triples**. Candidate → best sampled TTKs are Lex **1.346154s → 4.000000s**, Braton **11.171772s → 48.775649s**, Gram **27.000000s → 47.446749s**, and Acceltra **3.473684s → 8.100000s**.
+- **Coverage / runtime:** the sampler examined **603 of 7,976,080 raw tuples (0.00756%)**. Optimizer calls totaled **462.680s** in uncontrolled desktop Node runs; sample rescoring is additional. This is sparse local evidence, not exhaustive search, global optimality, native Underframe superiority, or browser Worker latency.
+- **Fixtures / next:** `scripts/fixtures/tennohubD283{LexPrime,BratonPrime,GramPrime,AcceltraPrime}ExpectedTtkTripleSamplePostD28020261214.json`; commands and per-profile counts are in `BUILD_PLANNER_BENCHMARK.md`. Continue shared encounter correctness and optimizer-quality work; detailed weapon-specific mechanics remain paused.
+
+## Historical checkpoint — 2026-12-14 (D282 formatter-cache diagnostic)
 
 - **Search correctness / cache profile:** the instrumented Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic pair-sample run reproduces D280's optimizer build, **11.171772s** TTK, 128 sampled legal pairs, and zero improvements. Its diagnostic hook counted **76,784,683** `toPrecision` calls, **299,130,075** numeric-format cache hits, **74,030,645** misses/sets, and **16,845** cache clears. The observed hit rate among counted lookups is about **80.2%**; the counter run's time is instrumented and must not be compared as a clean benchmark.
 - **Prior cache experiments:** D281's same-cap FIFO eviction run took **319.811s** versus D280's **318.256s** single-run baseline (+0.49%); the expiry-array `WeakMap` serialization cache took **366.589s** (+15.19%). Both preserved the output but did not show a speedup and were reverted. D278's larger cache-cap trial was also inconclusive. No cache implementation change is accepted.

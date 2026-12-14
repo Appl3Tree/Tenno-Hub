@@ -1,0 +1,115 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Grineer",
+  "target": {
+    "description": "Seeded full-pool legal 3-mod replacement sample: Grineer, 2000000 Health / 0 Shields / 0 Overguard / 2700 Armor",
+    "health": 2000000,
+    "shields": 0,
+    "overguard": 0,
+    "armor": 2700
+  },
+  "conditionalState": "realistic",
+  "seed": 20261234,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 3,
+  "optimizerBuild": [
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    },
+    {
+      "name": "Primed Smite Grineer",
+      "rank": 10
+    },
+    {
+      "name": "Virulent Scourge",
+      "rank": 3
+    },
+    {
+      "name": "Vicious Frost",
+      "rank": 3
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Condition Overload",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 26.99999999999999,
+  "optimizerDps": 74074.0740740741,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 51431.2,
+  "rawProposalUniverse": 1820504,
+  "rawProposalsExamined": 159,
+  "rawProposalCoveragePercent": 0.009,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 40.252,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 47.446749355948064,
+  "bestSampledDps": 42152.51892170507,
+  "maximumSampledDps": 42152.51892170507,
+  "maximumDpsSampleTtkSeconds": 47.446749355948064,
+  "bestSampledRemovedMods": [
+    "Virulent Scourge",
+    "Vicious Frost",
+    "Galvanized Steel"
+  ],
+  "bestSampledAddedMods": [
+    "Killing Blow",
+    "Melee Prowess",
+    "Primed Pressure Point"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Condition Overload",
+        "rank": 5
+      },
+      {
+        "name": "Killing Blow",
+        "rank": 5
+      },
+      {
+        "name": "Melee Prowess",
+        "rank": 5
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}
