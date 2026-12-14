@@ -24,7 +24,7 @@ Replayed the current optimizer on Corpus / **2,000,000,000 Health / 500,000 Shie
 | Secondary | Lex Prime | 295,871.78 | 1,452 | 39.01s / 38.52s, same result twice |
 | Melee | Gram Prime | 59,862.38 | 1,292 | 62.37s |
 
-The old D300 Lex optimizer build scores **320,619.35 DPS** when directly replayed by the current scorer, **7.72%** above the D305 Lex result. That exposes a known-build search miss. The D305 runs do not explain its cause or establish that this math correction caused it; the candidate-search gap remains open. These results are current-source build-choice signals, not Underframe parity, superiority, or global-optimality evidence. Fixtures:
+The earlier D300 Lex replay used **2,000,000 Health**, while this D305 replay uses **2,000,000,000 Health**; the D300 score of **320,619.35 DPS** is not comparable to D305's result. On the D305-matched 2B-Health profile, the same optimizer candidate scores **295,871.78 DPS**, exactly matching the repeated D305 result in `scripts/fixtures/tennohubD301LexPrimeTargetMatchedReplay20261214.json`. The apparent search miss was a target mismatch, not evidence of a search regression. D305 is still optimizer-only and has no exact candidate-neighborhood audit, so it does not establish local or global optimality. These results are current-source build-choice signals, not Underframe parity or superiority. Fixtures:
 
 - `scripts/fixtures/tennohubD305BratonPrimeViralDotBoundOptimizerReplay20261214.json`
 - `scripts/fixtures/tennohubD305LexPrimeViralDotBoundOptimizerReplay20261214.json` (two identical optimizer runs)
