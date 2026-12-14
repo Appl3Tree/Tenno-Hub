@@ -1,0 +1,62 @@
+{
+  "checkpoint": "D272",
+  "date": "2026-12-14",
+  "change": "Reuse the sorted active DoT slot-index list until tracked slots are added or expire.",
+  "mathSemanticsChanged": false,
+  "fullProfile": {
+    "weapon": "Braton Prime",
+    "attack": "Normal Attack",
+    "faction": "Grineer",
+    "target": { "health": 2000000, "shields": 0, "overguard": 0, "armor": 3000 },
+    "conditionalState": "realistic",
+    "slots": 8,
+    "formaLimit": 3,
+    "before": {
+      "sourceFixture": "tennohubD271BratonPrimeExactOneModAfterHeatCrit20261214.json",
+      "optimizerElapsedMs": 360747,
+      "timeToKillSeconds": 11.171771647867578,
+      "damagePerSecond": 179022.63517727217,
+      "candidateEvaluations": 510,
+      "formaUsed": 3
+    },
+    "after": {
+      "optimizerElapsedMs": 300755.4,
+      "timeToKillSeconds": 11.171771647867578,
+      "damagePerSecond": 179022.63517727217,
+      "candidateEvaluations": 510,
+      "formaUsed": 3
+    },
+    "elapsedReductionPercent": 16.63,
+    "sameBuild": true,
+    "build": [
+      { "name": "Malignant Force", "rank": 3 },
+      { "name": "Rime Rounds", "rank": 3 },
+      { "name": "Thermite Rounds", "rank": 3 },
+      { "name": "Caustic Induction", "rank": 3 },
+      { "name": "Vital Sense", "rank": 5 },
+      { "name": "Primed Bane Of Grineer", "rank": 10 },
+      { "name": "Galvanized Chamber", "rank": 10 },
+      { "name": "Galvanized Aptitude", "rank": 10 }
+    ],
+    "timingLimit": "One uncontrolled desktop Node before/after comparison; not browser Worker latency."
+  },
+  "reducedProfile": {
+    "weapon": "Braton Prime",
+    "attack": "Normal Attack",
+    "target": { "health": 2000000, "shields": 0, "overguard": 0, "armor": 3000 },
+    "conditionalState": "realistic",
+    "slots": 2,
+    "formaLimit": 0,
+    "candidateEvaluations": 219,
+    "timeToKillSeconds": 330,
+    "damagePerSecond": 6060.606060605938,
+    "build": [
+      { "name": "Thermite Rounds", "rank": 3 },
+      { "name": "Serration", "rank": 10 }
+    ],
+    "beforeOptimizerElapsedMs": 202217.2,
+    "afterOptimizerElapsedMs": 198299.2,
+    "elapsedReductionPercent": 1.94
+  },
+  "reproductionCommand": "node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon=\"Braton Prime\" --attack=\"Normal Attack\" --faction=Grineer --health=2000000 --armor=3000 --state=realistic --slots=8 --forma=3"
+}

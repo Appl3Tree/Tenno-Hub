@@ -1529,6 +1529,25 @@ export function simulateExpectedWeaponEncounter(
     let nextMagneticBreakEventId = 1;
     let nextDotStatusEventId = 1;
     const activeDotStatusSlots = new Set<number>();
+    let activeDotStatusSlotsVersion = 0;
+    let cachedActiveDotStatusSlotsVersion = -1;
+    let cachedSortedActiveDotStatusSlots: number[] = [];
+    const getSortedActiveDotStatusSlots = (): number[] => {
+        if (cachedActiveDotStatusSlotsVersion !== activeDotStatusSlotsVersion) {
+            cachedSortedActiveDotStatusSlots = [...activeDotStatusSlots].sort((left, right) => left - right);
+            cachedActiveDotStatusSlotsVersion = activeDotStatusSlotsVersion;
+        }
+        return cachedSortedActiveDotStatusSlots;
+    };
+    const addActiveDotStatusSlots = (slots: readonly number[]) => {
+        let changed = false;
+        for (const slot of slots) {
+            if (activeDotStatusSlots.has(slot)) continue;
+            activeDotStatusSlots.add(slot);
+            changed = true;
+        }
+        if (changed) activeDotStatusSlotsVersion++;
+    };
     let exactViralHistoryBranchedAtAttack = false;
     let exactViralHistoryBranchedByDirectAttack = false;
     let exactSameVolleyStatusHistoryBranchedByDirectAttack = false;
@@ -1693,10 +1712,14 @@ export function simulateExpectedWeaponEncounter(
         states: EncounterPoolState[],
         newlyActiveDotStatusSlots: readonly number[] = [],
     ): EncounterPoolState[] => {
-        const activeDotStatusSlotIndexes = [...new Set([
-            ...activeDotStatusSlots,
-            ...newlyActiveDotStatusSlots,
-        ])].sort((left, right) => left - right);
+        const sortedActiveDotStatusSlots = getSortedActiveDotStatusSlots();
+        const hasAdditionalActiveDotStatusSlot = newlyActiveDotStatusSlots.some((slot) =>
+            !activeDotStatusSlots.has(slot),
+        );
+        const activeDotStatusSlotIndexes = hasAdditionalActiveDotStatusSlot
+            ? [...new Set([...sortedActiveDotStatusSlots, ...newlyActiveDotStatusSlots])]
+                .sort((left, right) => left - right)
+            : sortedActiveDotStatusSlots;
         const merged = new Map<string, EncounterPoolState>();
         for (const state of states) {
             if (state.probability <= 0 || isEncounterTargetDefeated(initialHealth, state.pools)) continue;
@@ -2523,7 +2546,7 @@ export function simulateExpectedWeaponEncounter(
             encounterPoolStates = nextStates;
             finishEncounterPoolTransition(availableSlots);
         }
-        for (const slot of availableSlots) activeDotStatusSlots.add(slot);
+        addActiveDotStatusSlots(availableSlots);
         if (branchesViralStacks) exactViralHistoryBranchedAtAttack = true;
         return slotsByType;
     };
@@ -4555,7 +4578,9 @@ export function simulateExpectedWeaponEncounter(
         }
         for (const contribution of statusDamageContributions ?? []) {
             if (contribution.branchTracked && contribution.expiresAfterTick) {
-                activeDotStatusSlots.delete(contribution.statusCountShift / DOT_STATUS_COUNT_BITS);
+                if (activeDotStatusSlots.delete(contribution.statusCountShift / DOT_STATUS_COUNT_BITS)) {
+                    activeDotStatusSlotsVersion++;
+                }
             }
         }
         encounterPoolStates = nextStates;

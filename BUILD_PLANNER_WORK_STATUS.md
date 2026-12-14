@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D271 Braton and Gram optimizer neighborhoods after Heat critical seeds)
+## CURRENT CHECKPOINT — 2026-12-14 (D272 active DoT slot-index cache)
+
+- **Shared runtime change:** encounter state merging now reuses the sorted active DoT slot-index list until a slot is first tracked or expires. Newly activated slots are still included in the merge that introduces them. State-key contents, rounding, probabilities, and damage transitions are unchanged.
+- **Eight-slot replay:** Braton Prime / Normal Attack on Grineer / 2,000,000 Health / 3,000 Armor / Realistic / eight slots / up to three Forma returns the exact D271 build and score: **11.171772s**, **179,022.635 DPS**, **510** candidate evaluations, and three Forma. The measured optimizer call fell from **360.747s** in D271 to **300.755s** (**16.63% lower**) in this uncontrolled local Node comparison.
+- **Reduced-profile check:** a two-slot / zero-Forma Braton search reproduced **330.000000s**, **6,060.606 DPS**, and **219** candidates; timing changed **202.217s → 198.299s**. This smaller profile showed a more modest **1.94%** reduction.
+- **Validation:** `targetDamage.test.ts` passes **303/303**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. Vite retains its existing large-chunk warning.
+- **Fixture / limits:** `scripts/fixtures/tennohubD272BratonPrimeActiveDotSlotCache20261214.json`; reproduction command is under D272 in `BUILD_PLANNER_BENCHMARK.md`. This is one uncontrolled before/after desktop comparison, not browser Worker latency or a universal speedup claim. No scoring formula changed.
+
+## Historical checkpoint — 2026-12-14 (D271 Braton and Gram optimizer neighborhoods after Heat critical seeds)
 
 - **Exact one-mod neighborhoods:** Braton Prime / Normal Attack on Grineer / 2,000,000 Health / 3,000 Armor has no improving legal one-mod move across **308** neighbors; baseline and best neighbor are **11.171772s**. Gram Prime / Normal Attack on Grineer / 2,000,000 Health / 2,700 Armor has no improving legal one-mod move across **363** neighbors; baseline and best neighbor are **27.000000s**. Both optimizer builds match D270 and use three Forma.
 - **Two-mod samples:** seed **20261220** sampled **128** legal Braton pairs with no improvement; best sampled TTK was **20.181301s**, and the sampler examined **306/49,560** raw proposals (**0.617%**). Seed **20261221** sampled **128** legal Gram pairs with no improvement; best sampled TTK was **36.000000s**, and the sampler examined **208/47,908** raw proposals (**0.434%**).

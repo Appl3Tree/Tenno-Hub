@@ -1,3 +1,21 @@
+# D272-ACTIVE-DOT-SLOT-INDEX-CACHE-20261214
+
+The finite encounter state merger rebuilt and sorted the same active DoT slot-index list on every merge, including merges where the set was unchanged. It now reuses a sorted list keyed by a mutation version, invalidating it only when tracked slots are added or expire. A merge that first introduces a slot still includes it before the active set is updated. State-key contents and ordering, numeric rounding, probabilities, and damage math are unchanged.
+
+On the same eight-slot Braton Prime / Normal Attack / Grineer / 2,000,000 Health / 3,000 Armor / Realistic Expected TTK setup, the returned build, Forma count, score, and **510** candidate evaluations exactly match D271. The optimizer call changed from **360.747s** to **300.755s**, a **16.63%** reduction in this uncontrolled desktop Node comparison. The smaller two-slot / zero-Forma Braton check also matched exactly at **330.000000s / 6,060.606 DPS / 219** candidates; its time changed from **202.217s** to **198.299s** (**1.94%** lower). The full-profile result is one before/after comparison, not a controlled repeated benchmark or a browser Worker measurement.
+
+Validation: `targetDamage.test.ts` **303/303**, `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The build emits the existing large-chunk warning. No optimizer score or encounter formula changed.
+
+Reproduce the full-profile optimizer timing and exact-neighbor record with:
+
+```powershell
+node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --health=2000000 --armor=3000 --state=realistic --slots=8 --forma=3 | Set-Content -Path scripts/fixtures/tennohubD272BratonPrimeActiveDotSlotCache20261214-reproduced.json -Encoding utf8NoBOM
+```
+
+The fixture records the D271 baseline, post-change optimizer output, exact build/score parity, and the supplementary two-slot run. Total command time also includes its separate exact-neighbor scan; the reported optimizer timing covers `optimizeBuild` only.
+
+Fixture: `scripts/fixtures/tennohubD272BratonPrimeActiveDotSlotCache20261214.json`.
+
 # D271-BRATON-GRAM-OPTIMIZER-NEIGHBORHOODS-AFTER-HEAT-CRITICAL-SEEDS-20261214
 
 Rechecked exact one-mod neighborhoods and seeded two-mod replacements for the Braton Prime and Gram Prime candidates from D270 after D269's bounded Heat critical-seed correction. Targets, Realistic condition state, and three-Forma capacity limits match D270.
