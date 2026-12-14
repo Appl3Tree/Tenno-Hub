@@ -2,7 +2,14 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D299 bounded noncritical-proc outcome histories)
+## CURRENT CHECKPOINT — 2026-12-14 (D300 post-math-fix cross-class mixed-pool replay)
+
+- **Regression replay:** reran the D290 Braton Prime, Lex Prime, and Gram Prime Corpus mixed-pool Realistic strict `[0,5s)` optimizer and saved-list profiles after D296–D299. Candidate, captured-list, and best exact one-mod neighbor scores reproduce D290 exactly for all three weapons; each candidate remains legal within three Forma.
+- **Results:** Braton saved list / candidate / best neighbor = **5,407.30 / 235,143.75 / 34,212.48 DPS**; Lex = **8,994.70 / 320,619.35 / 31,409.23**; Gram = **6,179.50 / 49,469.73 / 12,497.50**. Exact-neighbor counts are **230 / 293 / 392**.
+- **Cost / boundary:** three optimizer calls ran concurrently and took **79.81 / 70.23 / 51.33s**; this is not a controlled timing comparison or browser Worker measurement. Reproduction confirms these profiles are unchanged by the high-roll edge-case corrections, not that the corrections broadly improve common builds. It is not a global-optimality, native Underframe parity/superiority, or live-game claim. No production code changed.
+- **Fixtures:** `scripts/fixtures/tennohubD300{BratonPrime,LexPrime,GramPrime}MixedPoolReplay20261214.json`; reproduction commands are in `BUILD_PLANNER_BENCHMARK.md`.
+
+## Historical checkpoint — 2026-12-14 (D299 bounded noncritical-proc outcome histories)
 
 - **Shared math correction:** independent noncritical hit-proc outcomes no longer collapse to one mean multiplier solely because there are more than six configured procs. The scorer now coalesces exact multiplier states incrementally up to **4,096 outcomes**, then retains the explicit mean fallback if the bound is exceeded.
 - **Capped-hit oracle:** seven independent 50% procs each double a 10-damage hit against 30 Health. An independent `Binomial(7, 0.5)` oracle gives **29.296875** expected applied damage and **0.703125** remaining Health. The old mean-hit path returned 30; the bounded exact distribution matches the oracle.

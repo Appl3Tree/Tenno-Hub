@@ -1,3 +1,25 @@
+# D300-POST-MATH-FIX-CROSS-CLASS-MIXED-POOL-REPLAY-20261214
+
+Reran the D290 Braton Prime, Lex Prime, and Gram Prime Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)` optimizer profiles after the D296–D299 shared math changes. Each candidate remains legal within the same eight slots, Catalyst, and three-Forma limit. Saved-list, candidate, and best exact one-mod neighbor scores reproduce D290 exactly:
+
+| Weapon | Saved list DPS | Optimizer candidate DPS | Best exact one-mod neighbor DPS | Exact legal neighbors | Optimizer time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Braton Prime | 5,407.30 | 235,143.75 | 34,212.48 | 230 | 79.81s |
+| Lex Prime | 8,994.70 | 320,619.35 | 31,409.23 | 293 | 70.23s |
+| Gram Prime | 6,179.50 | 49,469.73 | 12,497.50 | 392 | 51.33s |
+
+The three optimizer calls ran concurrently, so these desktop Node timings are uncontrolled and are not comparable to D290 or browser Worker latency. This replay confirms these profiles are unchanged by the high-roll boundary fixes; it does not show a broad uplift from those fixes, global optimality, native Underframe parity/superiority, or live-game accuracy. No production code changed.
+
+Reproduce with:
+
+```powershell
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeBratonFixedWindowCapture.json > scripts/fixtures/tennohubD300BratonPrimeMixedPoolReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeLexPrimeFixedWindowCapture.json > scripts/fixtures/tennohubD300LexPrimeMixedPoolReplay20261214.json
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --baseline-file=scripts/fixtures/underframeGramPrimeAutoBuild20261128.json > scripts/fixtures/tennohubD300GramPrimeMixedPoolReplay20261214.json
+```
+
+Fixtures: `scripts/fixtures/tennohubD300BratonPrimeMixedPoolReplay20261214.json`, `scripts/fixtures/tennohubD300LexPrimeMixedPoolReplay20261214.json`, and `scripts/fixtures/tennohubD300GramPrimeMixedPoolReplay20261214.json`.
+
 # D299-BOUNDED-NONCRITICAL-PROC-OUTCOMES-20261214
 
 Removed the shortcut that replaced all noncritical hit-proc outcomes with one mean multiplier whenever the build contained more than six such procs. The scorer now coalesces exact independent outcomes incrementally up to **4,096 distinct multiplier states**; only distributions exceeding that bound use the existing mean fallback. The incremental coalescing keeps memory and work bounded while allowing repeated/equivalent proc results to merge.
