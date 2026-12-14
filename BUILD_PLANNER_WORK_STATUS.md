@@ -2,13 +2,21 @@
 
 Last updated: 2026-12-13
 
+## CURRENT CHECKPOINT — 2026-12-13 (D241 fourteen-projectile Corrosive state boundary)
+
+- **Shared finite-encounter correction:** raised the retained encounter-state ceiling from 8,192 to 16,384 and the guarded same-volley Corrosive transition budget from 16,384 to 32,768. This preserves the full 14-projectile binary status distribution: 16,384 possible proc masks and 32,766 cumulative branch transitions.
+- **Independent oracle:** 12-, 13-, and 14-projectile histories now match sequential armor enumeration within **2.30e-11 damage**. Fourteen-pellet fallback damage improved from **1,157.513** to **1,209.180**, matching the exact oracle; 15 projectiles still use the fallback (**1,240.192** modeled versus **1,298.583** exact).
+- **Validation:** all **285** `targetDamage.test.ts` tests pass; test-project TypeScript, focused ESLint, and diff check pass. The one-run high-multishot optimizer smoke completed **599** candidate evaluations in **23.23s** and returned a legal build. This is not a controlled before/after timing comparison.
+- **Fixture and script:** `scripts/fixtures/tennohubD241CorrosiveProjectileBudget20261213.json`, `scripts/diagnoseD241CorrosiveProjectileBudget.ts`.
+- **Limits:** the oracle covers one same-volley Corrosive/armor shape, without defense pools, DoT ticks, or kill-history branching. Fifteen-plus projectile histories and other status-overflow shapes remain bounded by mean-field fallbacks. No Underframe-superiority claim follows.
+
 ## CURRENT CHECKPOINT — 2026-12-13 (D240 thirteen-projectile Corrosive history boundary)
 
 - **Shared finite-encounter correction:** canonical joint projectile histories now support up to 13 projectiles. The Corrosive same-volley path has a guarded 16,384-transition budget, which covers the 16,382 transitions required by 13 binary proc rolls. Larger events retain their bounded fallback.
 - **Independent oracle:** enumerated every Corrosive proc mask for 12–15 Impact projectiles against 100 Armor. The 12- and 13-projectile histories match exact sequential armor calculations within **2.14e-10 damage**; the 14- and 15-projectile histories continue to use the mean-field fallback, with exact-oracle gaps of **51.667** and **58.391** damage respectively.
 - **Validation:** all **285** `targetDamage.test.ts` tests pass; test-project TypeScript, focused ESLint, diff check, and production build pass. The focused boundary tests verify exact 12/13 behavior and fallback at 14/15.
 - **Fixture and script:** `scripts/fixtures/tennohubD240CorrosiveProjectileBudget20261213.json`, `scripts/diagnoseD240CorrosiveProjectileBudget.ts`.
-- **Limits:** one same-volley Corrosive shape with no pool transitions or kill branching. It does not remove the fallback for 14+ projectiles, validate other mixed-status overflow paths, or establish optimizer superiority over Underframe.
+- **Historical boundary:** this checkpoint records the D240 baseline at commit `a500ed6c`; D241 subsequently extended the exact range through 14 projectiles. The other same-volley, pool, kill-history, and Underframe comparison limits remain.
 
 ## CURRENT CHECKPOINT — 2026-12-13 (D239 analytic Slash Expected TTK oracle)
 
