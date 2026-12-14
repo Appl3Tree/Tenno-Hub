@@ -805,6 +805,46 @@ describe("target damage progress across defense pools", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it("keeps a twelve-type status roll correlated with the next capped direct hit", () => {
+        const statusTypes = [
+            "impact", "puncture", "slash", "heat", "cold", "electricity",
+            "toxin", "blast", "radiation", "gas", "corrosive", "void",
+        ] as const;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { true: 1 },
+            health: 2.075,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 1,
+            directDamagePerStatusBonus: 0.1,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            statusProcWeightsByType: Object.fromEntries(statusTypes.map((type) => [type, 1])),
+            statusRollsPerAttack: 0.5,
+            // Blast's expiry is outside the 1.1-second encounter window.
+            blastStackHitDamagePerProc: 1,
+            attackIntervalSeconds: 1,
+            attackCountLimit: 2,
+            maxAttacks: 2,
+            maxDurationSeconds: 1.1,
+        });
+
+        // The first hit leaves 1.075 Health. A status roll occurs with 50%
+        // probability; if it does, any one of the twelve statuses boosts the
+        // second hit from 1 to 1.1, capped at 1.075. Otherwise the second hit
+        // deals 1. Expected total direct damage is 1 + (0.5 * 1.075 + 0.5).
+        for (const type of statusTypes) {
+            expect(result.statusApplicationsByType[type] ?? 0).toBeCloseTo(1 / 12, 10);
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(2.0375, 10);
+        expect(result.statusDamageByPool.health).toBe(0);
+        expect(result.remainingPools.health).toBeCloseTo(0.0375, 10);
+        expect(result.timeToKillSeconds).toBeNull();
+    });
+
     it("keeps fractional projectile count and DoT crit seeds in the same history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 5 },

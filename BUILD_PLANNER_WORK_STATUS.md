@@ -2,7 +2,15 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D256 post-D254 cross-class exact one-mod neighborhoods)
+## CURRENT CHECKPOINT — 2026-12-14 (D257 cross-attack status/pool oracle)
+
+- **Shared encounter validation:** added a two-hit independent oracle for a 50% status roll over twelve equally weighted types. The first proc can boost the next hit, whose damage is capped by the remaining Health.
+- **Result:** exhaustive 13-branch accounting gives **2.0375** expected direct damage and **0.0375** Health remaining. The D254 model matches; the prior seven-type fallback scored **2.050009**, overcounting damage by applying the mean status bonus before the Health cap.
+- **Validation:** `targetDamage.test.ts` passes **292/292**; the D257 diagnostic and fixture match, `npx tsc -b`, focused ESLint, fixture parse, and `git diff --check` pass. No production code changed; D254's production build remains current.
+- **Fixture and reproduction:** `scripts/fixtures/tennohubD257TwelveTypeStatusAcrossHits20261214.json`; run `npx tsx scripts/diagnoseD257TwelveTypeStatusAcrossHits.ts`. Regression: `keeps a twelve-type status roll correlated with the next capped direct hit` in `targetDamage.test.ts`.
+- **Limits:** synthetic single-target two-hit validation only. It does not establish optimizer improvement, complete event-history coverage, Underframe parity, or live-game accuracy.
+
+## Historical checkpoint — 2026-12-14 (D256 post-D254 cross-class exact one-mod neighborhoods)
 
 - **Optimizer audit:** rescored every exact legal one-mod add/remove/replacement around the D255 Realistic finite Expected TTK candidates for Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime. Across **1,495** neighbors (**420 / 308 / 363 / 404**), none improves its candidate; each regenerated mod set and TTK exactly matches D255, and every candidate is within three Forma.
 - **Scores:** Lex **1.346154s / 2 Forma**, Braton **11.171772s / 3**, Gram **27.000000s / 3**, Acceltra **3.473684s / 2**. Each best neighbor ties its candidate.

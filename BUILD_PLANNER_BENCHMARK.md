@@ -11450,3 +11450,21 @@ node --import tsx/esm scripts/auditExpectedTtkFullPool.ts --weapon="Acceltra Pri
 ```
 
 Fixtures: `scripts/fixtures/tennohubD256LexPrimeExactOneModPostD25420261214.json`, `scripts/fixtures/tennohubD256BratonPrimeExactOneModPostD25420261214.json`, `scripts/fixtures/tennohubD256GramPrimeExactOneModPostD25420261214.json`, and `scripts/fixtures/tennohubD256AcceltraPrimeExactOneModPostD25420261214.json`. This is a full one-mod neighborhood check only; it does not establish coordinated/global optimality, native Underframe parity, broad superiority, or live-game accuracy.
+
+# D257-TWELVE-TYPE-CROSS-ATTACK-STATUS-POOL-ORACLE-20261214
+
+This two-hit oracle checks whether a status proc from one attack remains correlated with the next direct hit through the target Health cap. The target has **2.075 Health** and no Shields, Overguard, Armor, or configured DoT. Each attack deals **1** true damage and has a **50%** chance to select one of twelve equally weighted status types. Any status from the first hit increases the next hit by 10%; the first hit leaves **1.075 Health**.
+
+The independent enumeration has thirteen branches: one no-proc branch and twelve equally likely status-type branches. The no-proc branch's second hit deals 1; each proc branch deals 1.1 but is capped at 1.075. Expected total direct damage is `1 + (0.5 × 1 + 0.5 × 1.075) = 2.0375`, leaving **0.0375 Health**. The D254 model matches. The former seven-type fallback scores **2.050009**, because averaging the status bonus before the Health cap loses this correlation.
+
+Validation: `targetDamage.test.ts` passes **292/292**; the oracle diagnostic and fixture match, `npx tsc -b`, focused ESLint, fixture parsing, and `git diff --check` pass. No production code changed; the latest production build is D254.
+
+Reproduce with:
+
+```powershell
+npx tsx scripts/diagnoseD257TwelveTypeStatusAcrossHits.ts
+npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --pool=threads --maxWorkers=1
+npx tsc -b
+```
+
+Fixture: `scripts/fixtures/tennohubD257TwelveTypeStatusAcrossHits20261214.json`. To reproduce the prior-cutoff control, temporarily set `MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT` to 7 in `targetDamage.ts` and rerun the diagnostic. This synthetic two-hit oracle does not establish optimizer improvement, full event-history accuracy, Underframe parity, or live-game behavior.

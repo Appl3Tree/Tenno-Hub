@@ -1,0 +1,32 @@
+{
+  "id": "D257-TWELVE-TYPE-STATUS-ACROSS-HITS-20261214",
+  "method": {
+    "target": "Two one-damage direct hits against 2.075 Health; no Shields, Overguard, Armor, or DoT damage.",
+    "status": "Each attack has a 50% chance to select one of twelve equally weighted status types; the first status remains active for the second hit.",
+    "cap": "The first hit leaves 1.075 Health. If it applied any status, the second hit's 1.1 damage is capped at 1.075; otherwise the second hit deals 1.",
+    "exactOracle": "One no-proc branch and twelve equally likely proc-type branches yield 1 + (0.5 × 1 + 0.5 × 1.075) = 2.0375 expected direct damage.",
+    "previousSevenTypeFallback": "With the prior seven-type bound, the same encounter scored 2.0500091145833332 expected direct damage after averaging the status count before the target Health cap."
+  },
+  "statusRollBranches": 13,
+  "exactExpectedDirectDamage": 2.0375,
+  "previousSevenTypeFallbackDirectDamage": 2.0500091145833332,
+  "modeledDirectDamage": 2.0374999999999996,
+  "statusDamage": 0,
+  "remainingHealth": 0.03750000000000004,
+  "statusApplications": {
+    "impact": 0.08333333333333333,
+    "puncture": 0.08333333333333333,
+    "slash": 0.08333333333333333,
+    "heat": 0.08333333333333333,
+    "cold": 0.08333333333333333,
+    "electricity": 0.08333333333333333,
+    "toxin": 0.08333333333333333,
+    "blast": 0.08333333333333333,
+    "radiation": 0.08333333333333333,
+    "gas": 0.08333333333333333,
+    "corrosive": 0.08333333333333333,
+    "void": 0.08333333333333333
+  },
+  "timeToKillSeconds": null,
+  "matchesExactOracle": true
+}
