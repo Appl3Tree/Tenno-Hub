@@ -2,12 +2,6 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — 2026-12-14 (D275 cross-class replay after exact DoT proc-count widening)
-
-- **Cross-class parity:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D273's exact candidate builds, scores, candidate-evaluation counts, Forma/capacity results, and captured-list scores after D274. Candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; captured-list TTKs remain **1.923077s / 43.000000s / 46.204201s / 6.100000s**.
-- **Runtime:** optimizer calls took **42.367s / 269.555s / 46.407s / 51.433s**, totaling **409.762s**, versus D273's **405.542s** (**1.04% higher**) in these uncontrolled desktop Node runs. This is not browser Worker latency or a controlled performance comparison.
-- **Fixture / limits:** `scripts/fixtures/tennohubD275CrossClassExpectedTtkAfterDotCountWidening20261214.json`; reproduction is under D275 in `BUILD_PLANNER_BENCHMARK.md`. This four-profile replay found no candidate or score changes and is not native Underframe parity, broad superiority, or global-optimality evidence. No production code changed for D275.
-
 ## CURRENT CHECKPOINT — 2026-12-14 (D277 cross-class replay after eight-bit DoT counts)
 
 - **Cross-class parity:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D275's exact candidate builds/scores, captured-list scores, candidate-evaluation counts, Forma, and capacity. Candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; captured-list TTKs remain **1.923077s / 43.000000s / 46.204201s / 6.100000s**.
@@ -21,6 +15,12 @@ Last updated: 2026-12-14
 - **Validation / limits:** `targetDamage.test.ts` passes **303/303**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. D277 confirms the same four optimizer builds and scores, with no meaningful aggregate runtime change in one uncontrolled run. The synchronized port-80 checkout also passes the **303-test** file and TypeScript build. Counts beyond 255 remain on bounded fallback; the cap keeps per-roll dynamic-program work finite.
 - **Fixture:** `scripts/fixtures/tennohubD276TwoHundredFiftyFiveDotProcs20261214.json`; reproduction is under D276 in `BUILD_PLANNER_BENCHMARK.md`. Synthetic shared-math oracle only; no live-game or Underframe-parity claim.
 
+## Historical checkpoint — 2026-12-14 (D275 cross-class replay after exact DoT proc-count widening)
+
+- **Cross-class parity:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D273's exact candidate builds, scores, candidate-evaluation counts, Forma/capacity results, and captured-list scores after D274. Candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; captured-list TTKs remain **1.923077s / 43.000000s / 46.204201s / 6.100000s**.
+- **Runtime:** optimizer calls took **42.367s / 269.555s / 46.407s / 51.433s**, totaling **409.762s**, versus D273's **405.542s** (**1.04% higher**) in these uncontrolled desktop Node runs. This is not browser Worker latency or a controlled performance comparison.
+- **Fixture / limits:** `scripts/fixtures/tennohubD275CrossClassExpectedTtkAfterDotCountWidening20261214.json`; reproduction is under D275 in `BUILD_PLANNER_BENCHMARK.md`. This four-profile replay found no candidate or score changes and is not native Underframe parity, broad superiority, or global-optimality evidence. No production code changed for D275.
+
 ## Historical checkpoint — 2026-12-14 (D274 exact DoT proc-count boundary)
 
 - **Shared math correction:** weighted status events now retain exact per-type DoT counts through 63 rolls in each packed history slot (six bits). The previous five-bit boundary sent 32-roll events to mean-field despite only 33 joint Slash/Radiation count outcomes; for a capped synthetic Slash oracle, this overstated expected Health damage from **57.241702** to **60**.
@@ -28,7 +28,7 @@ Last updated: 2026-12-14
 - **Validation / limits:** `targetDamage.test.ts` passes **303/303**; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The synchronized port-80 checkout also passes the **303-test** file and TypeScript build. The widened slots increase packed state-key width but do not change damage formulas; histories beyond 63 same-type procs per event remain bounded mean-field.
 - **Fixture:** `scripts/fixtures/tennohubD274SixtyThreeDotProcs20261214.json`; reproduction is under D274 in `BUILD_PLANNER_BENCHMARK.md`. This synthetic oracle validates the shared cap-and-count transition only; it is not a live-game or Underframe-parity result.
 
-## CURRENT CHECKPOINT — 2026-12-14 (D273 cross-class replay after active DoT slot-index cache)
+## Historical checkpoint — 2026-12-14 (D273 cross-class replay after active DoT slot-index cache)
 
 - **Cross-class parity:** Lex Prime, Braton Prime, Gram Prime, and Acceltra Prime reproduce D270's exact optimizer builds, finite Expected TTK scores, captured-list scores, Forma counts, and candidate-evaluation counts. Candidate TTKs remain **1.346154s / 11.171772s / 27.000000s / 3.473684s**; Underframe-list TTKs remain **1.923077s / 43.000000s / 46.204201s / 6.100000s**.
 - **Runtime:** the four optimizer calls changed from **52.899s / 333.277s / 56.314s / 62.356s** in D270 to **41.588s / 266.721s / 46.554s / 50.679s** after D272. The aggregate changed **504.846s → 405.542s** (**19.67% lower**) in these uncontrolled desktop Node runs. This is not browser Worker latency.
