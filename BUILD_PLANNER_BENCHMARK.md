@@ -12957,3 +12957,7 @@ A synthetic 1,000 attacks/s encounter exhausts the default 20,000-attack budget 
 # D386-SIMULATION-CAP-REPORTING-20261215
 
 An explicit result flag distinguishes a default simulation attack cap from finite ammunition and a completed requested window. Tests cover a delayed attack sequence and the exact window boundary. The planner displays the observed duration for a capped encounter.
+
+# D387-LOCKED-SLOT-FINITE-REFINEMENT-20261215
+
+An exhaustive three-class oracle checks two open slots around a locked mod for both finite objectives. Locked positions remain fixed and the search checks legal open-slot changes and swaps. The shared rank and Exilus oracle suite passes eight tests.

@@ -4274,16 +4274,65 @@ function refineBuildByExpectedEncounter(
     let current = exactScore(slots, ranks);
     let candidatesEvaluated = 1;
     let refined = false;
+    if (goal === "timeToKill" && current.timeToKillSeconds !== null && current.timeToKillSeconds <= 1e-9) {
+        return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
+    }
     if (lockedSlots.some(Boolean)) {
+        // Locked mods retain their physical positions. Refine only the open
+        // slots so finite scoring can still improve a Fill Empty Slots build.
+        const lockedMask = opts.lockedSlotMask ?? lockedSlots.map(Boolean);
+        const passes = goal === "timeToKill" ? ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES : WINDOW_DPS_EXACT_NEIGHBOR_PASSES;
+        for (let pass = 0; pass < passes; pass++) {
+            const selection: { best: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[]; result: CachedEncounterScore } | null } = { best: null };
+            const consider = (trialSlots: (ModEntry | null)[], trialRanks: number[]) => {
+                const trialPolarities = allowForma
+                    ? minimizePolaritiesByCapacity(defaultPolarities, trialSlots, trialRanks, capacityConfig,
+                        capacitySlots, undefined, opts.maxFormaCount, lockedMask).mainPolarities
+                    : polarities;
+                if (capacityConfig && !fitsCapacity(trialSlots, trialRanks, capacityConfig, trialPolarities, capacitySlots)) return;
+                const result = exactScore(trialSlots, trialRanks);
+                candidatesEvaluated++;
+                if (isFiniteObjectiveBetter(goal, result, selection.best?.result ?? current)) {
+                    selection.best = { slots: trialSlots, ranks: trialRanks, polarities: [...trialPolarities], result };
+                }
+            };
+            for (let index = 0; index < slots.length; index++) {
+                if (lockedSlots[index] || lockedMask[index]) continue;
+                for (let other = index + 1; other < slots.length; other++) {
+                    if (lockedSlots[other] || lockedMask[other] || (!slots[index] && !slots[other])) continue;
+                    const trialSlots = [...slots];
+                    const trialRanks = [...ranks];
+                    [trialSlots[index], trialSlots[other]] = [trialSlots[other], trialSlots[index]];
+                    [trialRanks[index], trialRanks[other]] = [trialRanks[other], trialRanks[index]];
+                    consider(trialSlots, trialRanks);
+                }
+                for (const candidate of [null, ...candidates]) {
+                    const mod = candidate?.mod ?? null;
+                    const rank = candidate?.rank ?? 0;
+                    if (slots[index]?.uniqueName === mod?.uniqueName && (!mod || ranks[index] === rank)) continue;
+                    if (mod && slots.some((other, otherIndex) => otherIndex !== index && other &&
+                        (other.uniqueName === mod.uniqueName || other.incompatibilityGroup === mod.incompatibilityGroup))) continue;
+                    const trialSlots = [...slots];
+                    const trialRanks = [...ranks];
+                    trialSlots[index] = mod;
+                    trialRanks[index] = rank;
+                    consider(trialSlots, trialRanks);
+                }
+            }
+            const best = selection.best;
+            if (!best) break;
+            slots = best.slots;
+            ranks = best.ranks;
+            polarities = best.polarities;
+            current = best.result;
+            refined = true;
+        }
         return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
     }
     // Expected TTK has no secondary damage-rate tie-break between builds that
     // kill at the same instant. A time-zero kill is its lower bound, so no
     // replacement can improve it. The window-DPS objective always compares its
     // exact applied-damage rate over the full fixed horizon.
-    if (goal === "timeToKill" && current.timeToKillSeconds !== null && current.timeToKillSeconds <= 1e-9) {
-        return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
-    }
 
     const seedAssignments = new Set<string>();
     const primaryEncounterSeeds = goal === "windowDps"

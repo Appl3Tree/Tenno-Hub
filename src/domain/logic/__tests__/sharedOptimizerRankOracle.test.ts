@@ -11,6 +11,57 @@ import {
 import { computeCapacity } from "../capacityCalc";
 
 describe("shared optimizer sparse owned-rank oracle", () => {
+    it("refines open slots around a locked mod against an exhaustive finite oracle", { timeout: 300_000 }, () => {
+        for (const [name, lockedName, options] of [
+            ["Braton Prime", "Serration", ["Split Chamber", "Point Strike", "Malignant Force"]],
+            ["Lex Prime", "Hornet Strike", ["Barrel Diffusion", "Pistol Gambit", "Pistol Pestilence"]],
+            ["Gram Prime", "Pressure Point", ["Organ Shatter", "True Steel", "Fever Strike"]],
+        ] as const) {
+            const weapon = getWeaponCatalog().find((entry) => entry.name === name)!;
+            const available = getModsForWeapon(weapon);
+            const locked = available.find((mod) => mod.name === lockedName)!;
+            const candidates = options.map((label) => available.find((mod) => mod.name === label)!);
+            expect([locked, ...candidates].every(Boolean)).toBe(true);
+            const target = { health: 12_000, shields: 5_000, overguard: 2_000, armor: 600 };
+            const conditionalState = { mode: "realistic" as const };
+            const capacityConfig = { weaponRank: 30, hasCatalyst: true, masteryRank: 30, canOverLevel: false };
+            const polarities = ["madurai", "", ""];
+            for (const goal of ["timeToKill", "windowDps"] as const) {
+                const result = optimizeBuildCore(weapon, candidates, goal, 3, {
+                    targetFaction: "Corpus", targetProfileOverride: target, conditionalState, capacityConfig,
+                    slotPolarities: polarities, defaultSlotPolarities: polarities, allowForma: false,
+                    lockedSlots: [locked, null, null], lockedSlotRanks: [locked.fusionLimit, 0, 0],
+                    lockedSlotMask: [true, false, false], optimizeExilus: false, optimizeArcane: false,
+                });
+                expect(result.slots[0]?.uniqueName).toBe(locked.uniqueName);
+                expect(result.capacityValid).toBe(true);
+                let bestTtk = Infinity;
+                let bestDps = 0;
+                for (const first of [null, ...candidates]) for (const second of [null, ...candidates]) {
+                    if (first && second && first.incompatibilityGroup === second.incompatibilityGroup) continue;
+                    const mods = [locked, first, second];
+                    const ranks = mods.map((mod) => mod?.fusionLimit ?? 0);
+                    if (computeCapacity(capacityConfig, polarities.map((polarity) => ({ polarity })), mods, ranks).overCapacity) continue;
+                    const effects = mods.map((mod) => mod?.effect ?? null);
+                    if (goal === "timeToKill") {
+                        bestTtk = Math.min(bestTtk, debugEvaluateExpectedEncounter(weapon, effects, "Corpus", target, conditionalState).timeToKillSeconds ?? Infinity);
+                    } else {
+                        bestDps = Math.max(bestDps, debugEvaluateFixedWindowDps(weapon, effects, "Corpus", target, conditionalState, null,
+                            { includeStrictWindowBreakdown: true }).strictWindowBreakdown?.damagePerSecond ?? 0);
+                    }
+                }
+                const effects = result.slots.map((mod, index) => mod ? mod.effectsByRank[result.slotRanks[index]] ?? mod.effect : null);
+                if (goal === "timeToKill") {
+                    expect(debugEvaluateExpectedEncounter(weapon, effects, "Corpus", target, conditionalState).timeToKillSeconds)
+                        .toBeCloseTo(bestTtk, 8);
+                } else {
+                    expect(debugEvaluateFixedWindowDps(weapon, effects, "Corpus", target, conditionalState, null,
+                        { includeStrictWindowBreakdown: true }).strictWindowBreakdown?.damagePerSecond).toBeCloseTo(bestDps, 7);
+                }
+            }
+        }
+    });
+
     it("matches exhaustive Expected TTK across three weapon classes", { timeout: 300_000 }, () => {
         const scenarios = [
             { weapon: "Braton Prime", mods: ["Serration", "Split Chamber", "Malignant Force"] },
