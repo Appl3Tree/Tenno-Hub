@@ -1,0 +1,51 @@
+{
+  "base": "e6dff85cee677fa33dfbfac6fd1a67cd09856cce",
+  "comparisons": {
+    "damage": [
+      {
+        "name": "Eximus Advantage Wiki effect parses all ranks and applies only to sustained headshots against an Eximus target",
+        "messages": [
+          "AssertionError: expected undefined to be defined"
+        ]
+      },
+      {
+        "name": "Combat Reload active-buff snapshot parses every rank and leaves pellet-trigger probability inactive in Realistic",
+        "messages": [
+          "AssertionError: expected undefined to be defined"
+        ]
+      },
+      {
+        "name": "Range Advantage Wiki modeling parses all six Wiki ranks for Akjagara variants",
+        "messages": [
+          "AssertionError: expected undefined to be defined"
+        ]
+      },
+      {
+        "name": "Range Advantage Wiki modeling activates only beyond 10m and applies the additive bonus in Initial state",
+        "messages": [
+          "TypeError: Cannot read properties of undefined (reading 'effectsByRank')"
+        ]
+      }
+    ],
+    "optimizer-detail": [
+      {
+        "name": "fixed-window DPS objective runs the exact fixed-window closeout after mixed-pool proxy convergence",
+        "messages": [
+          "AssertionError: expected 295147.46665174887 to be close to 266381.7673871528, received difference is 28765.69926459604, but expected 5e-7"
+        ]
+      },
+      {
+        "name": "fixed-window DPS objective returns a legal strict-window build for shielded Nataruk Perfect Shot",
+        "messages": [
+          "Error: STACK_TRACE_ERROR"
+        ]
+      },
+      {
+        "name": "build optimizer scoring keeps slot alternatives across outgoing effect families in melee Expected TTK refinement",
+        "messages": [
+          "AssertionError: expected false to be true // Object.is equality"
+        ]
+      }
+    ]
+  }
+}

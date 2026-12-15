@@ -7,20 +7,20 @@ Updated: 2026-12-14
 - Branch: `codex/farming-planner-overhaul`; six implementation/milestone commits plus the final acceptance commit are based on `origin/main` at `e6dff85c`.
 - Draft pull request: [#473](https://github.com/Appl3Tree/Tenno-Hub/pull/473) is open; it has not been merged or deployed.
 - Working directory: isolated Codex worktree. The original checkout has extensive pre-existing changes and was left untouched.
-- Current milestone: **M0, M1, M2, M4 and M5 reopened; M3 implemented with focused validation**.
-- Next exact task: finish the bounded optimizer comparisons, rerun timed-out cases individually against the base, then validate the browser file-selection journey with a user-selected archive. Continue resolving evidence-backed gaps from the deterministic reports. Keep PR #473 in draft; do not merge or deploy.
-- Checkpoint: work continues from PR head `667da7de` on base `e6dff85c` in the isolated worktree. The original checkout remains untouched.
+- Current milestone: **M0, M1, M2, M4 and M5 remain open; M3 implemented with focused validation**.
+- Next exact task: validate the real archive through the browser file chooser and reload, then investigate remaining optimizer timeouts and unresolved acquisition records using the reports. Keep PR #473 in draft; do not merge or deploy.
+- Implementation checkpoint: `166f3614` on base `e6dff85c`, pushed to the draft branch. The original checkout remains untouched. The evidence checkpoint follows this commit.
 
 ## Milestones
 
 | Milestone | Status | Evidence / next step |
 | --- | --- | --- |
-| 0. Reproduce failures and establish baseline | Partial | Bounded shards and equivalent base commands reproduce several failures. Tau and response ordering were corrected; optimizer cases still need full comparison. |
+| 0. Reproduce failures and establish baseline | Partial | Seven file shards and 96 optimizer shards were attempted. Four damage failures and three isolated optimizer failures have matching base error messages. Three longer paired retries completed: two failed by name on both revisions and one passed on both. Other timed-out shards remain inconclusive. |
 | 1. Canonical items, recipes and inventory migration | Partial | Local archive import, IndexedDB persistence, replacement, removal, diagnostics and runtime overlays are implemented. Local validator passes; real file selection in the browser remains unverified. |
 | 2. Acquisition ingestion and reconciliation | Partial | Official reconciliation spans 44,169 rows, corrects 1,927 routes and adds 59 exact mission routes. The public report has 2,676 direct, 582 craftable only, 36 inherent, 49 internal, 12 unavailable and 2,643 unresolved of 5,998. Local enrichment has 2,684 direct IDs through exact mission matching. |
 | 3. Shared inventory-aware requirements engine | Implemented | Requirements/Farming, Goals, Inventory, item trees and Relic Planner use the shared allocator. Local validation covers seven scenarios; pending jobs still lack a trustworthy persisted feed. |
 | 4. Farming Planner and progression UX | Partial | Source availability, explicit vault status, live Varzia and prerequisite checks are integrated. Event and rotation windows without evidence remain unknown; broader availability coverage is open. |
-| 5. Acceptance, regression and delivery | Active | Browser measurements and bounded regression runner exist. Full optimizer comparison and browser import acceptance remain open. Draft PR stays unmerged and undeployed. |
+| 5. Acceptance, regression and delivery | Partial | Production build and lint comparison pass. Browser measurements and synthetic decoding pass. Optimizer timeouts and real browser file selection remain open. Draft PR stays unmerged and undeployed. |
 
 ## Baseline evidence
 

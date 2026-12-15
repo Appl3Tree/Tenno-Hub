@@ -27,11 +27,12 @@ describe("acquisition availability evidence", () => {
     });
     it("distinguishes retired, event, rotational, and unknown sources", () => {
         expect(classifyRouteAvailability(route({ sourceKind: "event" }))).toBe("event-limited");
-        expect(classifyRouteAvailability(route({ sourceKind: "nightwave" }))).toBe("rotational");
+        expect(classifyRouteAvailability(route({ sourceKind: "nightwave" }))).toBe("unknown");
+        expect(classifyRouteAvailability(route({ sourceKind: "invasion" }))).toBe("rotational");
         expect(classifyRouteAvailability(route({ availability: "retired" }))).toBe("retired");
         expect(getAcquisitionSourceAvailability("data:node/ceres/bode")).toBe("permanent");
         expect(getAcquisitionSourceAvailability("data:events/naberus")).toBe("event-limited");
-        expect(getAcquisitionSourceAvailability("data:nightwave/cred-offerings")).toBe("rotational");
+        expect(getAcquisitionSourceAvailability("data:nightwave/cred-offerings")).toBe("unknown");
         expect(getAcquisitionSourceAvailability("data:missing")).toBe("unknown");
     });
     it("recognizes an active offer without making vaulted relics permanently available", () => {

@@ -1,0 +1,1324 @@
+[
+  {
+    "shard": 7,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 8,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 9,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 10,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 11,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 5 passed | 296 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > Tennokai Cycle DPS objective > keeps a Tennokai enabler in a legal full-pool eight-slot result"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  2 failed | 4 passed | 296 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > Tennokai Cycle DPS objective > keeps a Tennokai enabler in a legal full-pool eight-slot result",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > Strain Infection optimizer scope > uses cysts for Burst while excluding them from Scaling, finite TTK, and 5s Avg DPS"
+      ]
+    }
+  },
+  {
+    "shard": 12,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 13,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 14,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 15,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 16,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 17,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 18,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 19,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 5 passed | 296 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > drops a rank-zero Cedo mod when its removal improves finite Expected TTK"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 5 passed | 296 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > drops a rank-zero Cedo mod when its removal improves finite Expected TTK"
+      ]
+    }
+  },
+  {
+    "shard": 20,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 21,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 4 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > finds a coordinated mod-and-Arcane move exposed by the full-pool audit"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 4 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > finds a coordinated mod-and-Arcane move exposed by the full-pool audit"
+      ]
+    }
+  },
+  {
+    "shard": 22,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 23,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 24,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  2 failed | 3 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps Combat Reload out of Auto Optimize despite a manual active-buff snapshot",
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps Exilus-assisted Expected TTK builds within capacity and the total Forma cap"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  2 failed | 3 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps Combat Reload out of Auto Optimize despite a manual active-buff snapshot",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps Exilus-assisted Expected TTK builds within capacity and the total Forma cap"
+      ]
+    }
+  },
+  {
+    "shard": 25,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 26,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  2 failed | 3 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a finite-TTK elemental and fire-rate pair with an alternate outgoing slot choice",
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  2 failed | 3 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a finite-TTK elemental and fire-rate pair with an alternate outgoing slot choice",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement"
+      ]
+    }
+  },
+  {
+    "shard": 27,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 4 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps respected-capacity acceltra builds within capacity and avoids toxin-only arcanes on viral setups"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 4 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps respected-capacity acceltra builds within capacity and avoids toxin-only arcanes on viral setups"
+      ]
+    }
+  },
+  {
+    "shard": 28,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 29,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 4 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the exact best Laetum full-pool finite-TTK score"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 4 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the exact best Laetum full-pool finite-TTK score"
+      ]
+    }
+  },
+  {
+    "shard": 30,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 31,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 32,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 33,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 34,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 35,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 4 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > reserves finite-TTK refinement for tempo candidates that the proxy undervalues"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 4 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > reserves finite-TTK refinement for tempo candidates that the proxy undervalues"
+      ]
+    }
+  },
+  {
+    "shard": 36,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  2 failed | 3 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking",
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains a long-duration multi-element DoT package in mixed-defense Expected TTK"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  2 failed | 3 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains a long-duration multi-element DoT package in mixed-defense Expected TTK"
+      ]
+    }
+  },
+  {
+    "shard": 37,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  2 failed | 3 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores Eximus Advantage only for a headshot-enabled Eximus target",
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores Larkspur charged single-target damage while disclosing unscored Knockdown control"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  2 failed | 3 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores Eximus Advantage only for a headshot-enabled Eximus target",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores Larkspur charged single-target damage while disclosing unscored Knockdown control"
+      ]
+    }
+  },
+  {
+    "shard": 38,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 39,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 4 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores alternate Incarnon paths with the finite Expected TTK objective"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 4 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores alternate Incarnon paths with the finite Expected TTK objective"
+      ]
+    }
+  },
+  {
+    "shard": 40,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 41,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 4 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > selects Range Advantage only when the modeled target is beyond the Wiki's 10m threshold"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 4 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > selects Range Advantage only when the modeled target is beyond the Wiki's 10m threshold"
+      ]
+    }
+  },
+  {
+    "shard": 42,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 43,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 44,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 45,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 46,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 4 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > uses the final Expected TTK pass for a Mausolon Archwing critical replacement"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 4 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > uses the final Expected TTK pass for a Mausolon Archwing critical replacement"
+      ]
+    }
+  },
+  {
+    "shard": 47,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 48,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 49,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 4 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > frees a slot to rank up an installed mod in the five-slot R1 window oracle"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 4 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > frees a slot to rank up an installed mod in the five-slot R1 window oracle"
+      ]
+    }
+  },
+  {
+    "shard": 50,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 51,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  2 failed | 3 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a legal strict-window build for shielded Kuva Nukor",
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a legal strict-window build for shielded Nataruk Perfect Shot"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 52,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  2 failed | 3 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a shielded heavy-slam build",
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a magnetic shield target pool"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 4 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  4 failed | 1 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score at the configured attack distance",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a baseline Laetum build",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a shielded heavy-slam build",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a magnetic shield target pool"
+      ]
+    }
+  },
+  {
+    "shard": 53,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 4 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  4 failed | 1 passed | 297 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for an explosive weapon",
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy rifle build",
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy Incarnon secondary",
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy companion weapon"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 4 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  4 failed | 1 passed | 297 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for an explosive weapon",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy rifle build",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy Incarnon secondary",
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy companion weapon"
+      ]
+    }
+  },
+  {
+    "shard": 54,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 55,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 56,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 57,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  5 passed | 297 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 58,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 59,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 60,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 61,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 62,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 63,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 64,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 65,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 66,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 67,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 68,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 69,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 70,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 71,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 72,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 73,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 74,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 75,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 76,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 77,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 78,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 79,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 80,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 81,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 82,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 83,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 84,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 85,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 86,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 87,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 88,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 89,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 90,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 91,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 92,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 93,
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 94,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > matches the exhaustive finite-encounter optimum for a five-mod legal subset"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > matches the exhaustive finite-encounter optimum for a five-mod legal subset"
+      ]
+    }
+  },
+  {
+    "shard": 95,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 96,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 97,
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > seeded Burst and Scaling optimizer oracles > matches exhaustive owned Volatile Variant ranks across randomized target snapshots"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > seeded Burst and Scaling optimizer oracles > matches exhaustive owned Volatile Variant ranks across randomized target snapshots"
+      ]
+    }
+  },
+  {
+    "shard": 98,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 99,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 100,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 101,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  },
+  {
+    "shard": 102,
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": []
+  }
+]

@@ -1,0 +1,359 @@
+[
+  {
+    "shard": 103,
+    "originalShard": 28,
+    "name": "build optimizer scoring keeps saturated Galvanized stacks exact in the realistic Expected TTK feedback loop",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 104,
+    "originalShard": 28,
+    "name": "build optimizer scoring keeps single-target Blast score independent of a target-specific cap",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 105,
+    "originalShard": 28,
+    "name": "build optimizer scoring keeps slot alternatives across outgoing effect families in melee Expected TTK refinement",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps slot alternatives across outgoing effect families in melee Expected TTK refinement"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps slot alternatives across outgoing effect families in melee Expected TTK refinement"
+      ]
+    }
+  },
+  {
+    "shard": 106,
+    "originalShard": 28,
+    "name": "build optimizer scoring keeps standard sniper mods visible beside flawed variants for Perigale Prime",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 107,
+    "originalShard": 28,
+    "name": "build optimizer scoring keeps the best Laetum evolution path in the refinement shortlist after path-specific optimization",
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 108,
+    "originalShard": 38,
+    "name": "build optimizer scoring scores Nukor Microwave independently of weapon conditional state",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 109,
+    "originalShard": 38,
+    "name": "build optimizer scoring scores Pain Points only on modeled weak-point Primary Fire hits",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 110,
+    "originalShard": 38,
+    "name": "build optimizer scoring scores Primary Deadhead's Wiki headshot bonus when the configured target can be headshot",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 111,
+    "originalShard": 38,
+    "name": "build optimizer scoring scores Quanta direct-hit cubes with the linked contact explosion",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 112,
+    "originalShard": 38,
+    "name": "build optimizer scoring scores Soma Prime finite TTK with discrete mixed-defense pool transitions",
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 113,
+    "originalShard": 51,
+    "name": "fixed-window DPS objective returns a legal strict-window build for shielded Kuva Nukor",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 114,
+    "originalShard": 51,
+    "name": "fixed-window DPS objective returns a legal strict-window build for shielded Nataruk Perfect Shot",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a legal strict-window build for shielded Nataruk Perfect Shot"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a legal strict-window build for shielded Nataruk Perfect Shot"
+      ]
+    }
+  },
+  {
+    "shard": 115,
+    "originalShard": 54,
+    "name": "fixed-window DPS objective returns strict-window scores for Overguard target pools",
+    "code": 1,
+    "timedOut": true,
+    "summary": [],
+    "failedTests": [],
+    "baseline": {
+      "code": 1,
+      "timedOut": true,
+      "summary": [],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 116,
+    "originalShard": 54,
+    "name": "fixed-window DPS objective runs the exact fixed-window closeout after mixed-pool proxy convergence",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > runs the exact fixed-window closeout after mixed-pool proxy convergence"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > runs the exact fixed-window closeout after mixed-pool proxy convergence"
+      ]
+    }
+  },
+  {
+    "shard": 117,
+    "originalShard": 54,
+    "name": "fixed-window DPS objective scores Mausolon's linked Auto radial hit on the directly struck target",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 118,
+    "originalShard": 54,
+    "name": "fixed-window DPS objective scores a strict window for a high-health armored target",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  },
+  {
+    "shard": 119,
+    "originalShard": 54,
+    "name": "fixed-window DPS objective scores status damage in strict mixed-defense windows with the discrete pool model",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  }
+]

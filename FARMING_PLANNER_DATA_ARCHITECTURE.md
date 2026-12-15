@@ -10,6 +10,8 @@ The generated internal-record index keeps hardcoded keys and explicitly internal
 
 The availability index distinguishes explicit permanent, event, rotation and retired evidence. Relic vault markers and active Varzia offers are evaluated separately. Vaulted relics require recorded ownership before their route can be treated as usable. No source window or prerequisite is inferred from a missing record. Earlier descriptions below refer to the previous implementation.
 
+Generic Nightwave offerings include permanent and rotating items. Their shared source is classified as unknown until offering-level evidence is available; treating the whole source as rotating would hide permanent offerings.
+
 Updated: 2026-12-14
 Status: M3 is implemented with focused validation. M0, M1, M2, M4 and M5 remain open against their acceptance criteria; see the work status for evidence.
 

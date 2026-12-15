@@ -44,6 +44,9 @@ if (args.includes("--list")) { console.log(JSON.stringify(shards.map((s, index) 
 const fileShardCount = Math.ceil(files.length / 12);
 // Retry inconclusive groups one test at a time on both revisions.
 const retryReport = stringOption("--retry-report");
+const retryNamePattern = stringOption("--retry-name-pattern");
+if (retryNamePattern && !retryReport) throw new Error("--retry-name-pattern requires --retry-report.");
+const retryNameFilter = retryNamePattern ? new RegExp(retryNamePattern) : null;
 const retryCases = new Map();
 if (retryReport) {
     if (!compareWorkdir) throw new Error("Retry mode requires --compare-workdir.");
@@ -53,12 +56,13 @@ if (retryReport) {
         if (!original?.pattern) throw new Error("Only optimizer cases can be retried individually.");
         const pattern = new RegExp(original.pattern);
         const failedNames = new Set(result.failedTests.map((name) => name.replace(`${optimizer} > `, "").replaceAll(" > ", " ")));
-        for (const name of names.filter((candidate) => pattern.test(candidate) && (result.timedOut || !failedNames.size || failedNames.has(candidate)))) {
+        for (const name of names.filter((candidate) => pattern.test(candidate) && (!retryNameFilter || retryNameFilter.test(candidate)) && (result.timedOut || !failedNames.size || failedNames.has(candidate)))) {
             const index = shards.length;
             shards.push({ files: original.files, pattern: `^${escape(name)}$` });
             retryCases.set(index, { originalShard: result.shard, name });
         }
     }
+    if (retryCases.size === 0) throw new Error("No inconclusive cases match the retry selection.");
 }
 const selection = retryReport ? [...retryCases.keys()] : args.includes("--shard") ? [option("--shard", -1)]
     : args.includes("--files-only") ? shards.slice(0, fileShardCount).map((_, index) => index)

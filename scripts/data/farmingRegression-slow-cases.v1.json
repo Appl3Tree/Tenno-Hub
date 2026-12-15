@@ -1,0 +1,77 @@
+[
+  {
+    "shard": 103,
+    "originalShard": 28,
+    "name": "build optimizer scoring keeps the best Laetum evolution path in the refinement shortlist after path-specific optimization",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the best Laetum evolution path in the refinement shortlist after path-specific optimization"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the best Laetum evolution path in the refinement shortlist after path-specific optimization"
+      ]
+    }
+  },
+  {
+    "shard": 104,
+    "originalShard": 38,
+    "name": "build optimizer scoring scores Soma Prime finite TTK with discrete mixed-defense pool transitions",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores Soma Prime finite TTK with discrete mixed-defense pool transitions"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores Soma Prime finite TTK with discrete mixed-defense pool transitions"
+      ]
+    }
+  },
+  {
+    "shard": 105,
+    "originalShard": 54,
+    "name": "fixed-window DPS objective returns strict-window scores for Overguard target pools",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": []
+    }
+  }
+]
