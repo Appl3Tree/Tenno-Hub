@@ -1,3 +1,29 @@
+# D307-WINDOW-DPS-ALTERNATE-SEED-EXACT-CLOSEOUT-20261214
+
+The mixed-defense fixed-window optimizer refines a primary seed basin and, when enough encounter seeds exist, a second proxy-diverse basin. The primary path ran nine proxy-led passes followed by up to four exact legal one-mod neighborhood passes. The alternate path had an eight-pass override, so it stopped before the exact passes; its result could then replace the locally closed-out primary result. D307 removes that shorter override. Both basins now receive the same bounded closeout. The extra exact work increases local search time.
+
+## Corpus mixed-defense cross-class audit
+
+All profiles use Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor**, Realistic conditional state, strict `[0,5s)` DPS, eight slots, Catalyst, up to three Forma, and no Arcane optimization. The audit independently scores every legal max-rank one-mod add, removal, or replacement around the optimizer result.
+
+| Class | Weapon | Candidate DPS | Legal neighbors | Best neighbor DPS | Improving neighbor? | Optimizer time |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| Primary | Braton Prime | 235,143.747862 | 223 | 234,237.459043 | No | 104.71s |
+| Secondary | Lex Prime | 298,696.248458 | 352 | 298,696.248458 | No | 68.08s |
+| Melee | Gram Prime | 59,862.383012 | 357 | 58,409.829128 | No | 57.79s |
+
+Lex now replaces Frostbite with Sure Shot and scores **0.95%** above the previous D306 result of **295,871.775043 DPS**. The exact audit also finds no further strictly improving legal one-mod neighbor for the returned build. Braton and Gram retain their previous candidates and scores. The unchanged results and this Lex correction provide one bounded cross-class check that the alternate path now receives exact closeout.
+
+These are single, uncontrolled local Node times, not browser Worker measurements. The audit establishes one-mod neighborhood stability for these three profiles only; it does not establish global optimality, live-game accuracy, or Underframe superiority.
+
+Fixtures:
+
+- `scripts/fixtures/tennohubD307BratonPrimeCorpusMixedPoolsFixedWindowNeighborhood20261214.json`
+- `scripts/fixtures/tennohubD307LexPrimeCorpusMixedPoolsFixedWindowNeighborhood20261214.json`
+- `scripts/fixtures/tennohubD307GramPrimeCorpusMixedPoolsFixedWindowNeighborhood20261214.json`
+
+Reproduce each row with `scripts/auditFixedWindowDpsFullPool.ts` and its weapon name, `--attack="Normal Attack"`, `--faction=Corpus`, `--health=2000000000`, `--shields=500000`, `--overguard=500000`, `--armor=300`, `--state=realistic`, `--slots=8`, `--forma=3`, and `--runs=1`.
+
 # D306-VIRAL-DOT-EIGHTH-EVENT-20261214
 
 The D305 4,096-state limit retained seven repeated three-way status histories. The eighth event also needs up to **6,561** combined transitions from the preceding **2,187** histories. D306 raises the joint Viral/DoT history state cap to **8,192** and allows an **8,192-transition** event only when the starting history has at most **4,096** states and the full projected event tree fits. The ordinary encounter transition limit remains **1,024**. Larger or unsupported histories keep using the existing bounded fallback.

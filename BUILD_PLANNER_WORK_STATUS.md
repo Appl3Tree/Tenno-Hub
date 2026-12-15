@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D307 fixed-window alternate-seed exact closeout)
+
+- **Search miss and correction:** the primary fixed-window search received nine proxy-led passes plus four exact legal one-mod closeout passes. The secondary mixed-defense seed search overrode that budget to eight passes, so its result could replace the fully closed-out primary build without receiving any exact closeout. The alternate seed now uses the same nine-plus-four budget.
+- **Lex result:** on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic / strict `[0,5s)`, Lex Prime rose from **295,871.78** to **298,696.25 DPS** by replacing Frostbite with Sure Shot (and refining the rest of the build). This is a **0.95%** gain within Tenno-Hub's local model. An exact scan of **352** legal one-mod neighbors finds no strict improvement; the candidate fits at three Forma.
+- **Cross-class exact neighborhoods:** Braton Prime remains **235,143.75 DPS** with no improvement across **223** legal moves; Gram Prime remains **59,862.38 DPS** with no improvement across **357** legal moves. Best neighbors scored 234,237.46 and 58,409.83 respectively.
+- **Runtime boundary:** single, uncontrolled local Node optimizer times were **104.71s / 68.08s / 57.79s** for Braton / Lex / Gram. These include the expanded secondary-seed closeout but are not browser Worker measurements. This is bounded local one-mod stability, not global optimality, Underframe superiority, or live-game evidence.
+- **Validation:** the full exact neighborhood audit completed for all three classes. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and `npm run build` pass; Vite transformed **1,002 modules** and emitted the existing large-chunk warning. The Vitest suite was not run for this search-pass change.
+- **Fixtures:** `scripts/fixtures/tennohubD307{BratonPrime,LexPrime,GramPrime}CorpusMixedPoolsFixedWindowNeighborhood20261214.json`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D306 eighth Viral/DoT history)
 
 - **Shared transition bound:** eligible Viral-plus-DoT encounters can preserve one additional repeated attack when the starting history set is at most 4,096 states and the complete event tree is at most 8,192 transitions. The joint history cap is now 8,192 states; ordinary encounters retain the 1,024 per-event transition guard. Larger histories still collapse to the bounded estimate.

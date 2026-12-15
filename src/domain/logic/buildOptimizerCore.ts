@@ -3475,7 +3475,6 @@ const ENCOUNTER_WINDOW_DPS_REFINE_PASSES = 9;
 // After proxy-led refinement, exact-scan the full legal one-mod neighborhood
 // until it stalls. The small cap bounds latency if successive swaps keep moving.
 const WINDOW_DPS_EXACT_NEIGHBOR_PASSES = 4;
-const WINDOW_DPS_ALTERNATE_SEED_REFINE_PASSES = ENCOUNTER_WINDOW_DPS_REFINE_PASSES - 1;
 const ENCOUNTER_PAIR_ELEMENTAL_STATUS_TEMPO_RESERVE = 1;
 const ENCOUNTER_PAIR_TTK_ELEMENTAL_STATUS_CRITICAL_RESERVE = 8;
 const ENCOUNTER_TTK_FACTION_BASE_TRANSITION_RESERVE = 2;
@@ -6711,7 +6710,7 @@ function refineBuildByExpectedEncounter(
             currentArcaneEffect,
             capacitySlots,
             expectedEncounterSeeds.slice(EXPECTED_ENCOUNTER_SEED_LIMIT, WINDOW_DPS_ENCOUNTER_SEED_LIMIT),
-            WINDOW_DPS_ALTERNATE_SEED_REFINE_PASSES,
+            undefined,
             false,
             exactCache,
         );
