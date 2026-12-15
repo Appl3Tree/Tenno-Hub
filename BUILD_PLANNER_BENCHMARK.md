@@ -1,3 +1,11 @@
+# D313–D315-GRAM-SEARCH-DIAGNOSTICS-20261214
+
+The Gram Prime / Grineer / 2.1B Health / 2,700 Armor / Realistic strict-window optimizer was interrupted after exceeding the local diagnostic window. A separate fixed-list replay completed under D311. No current optimizer result was obtained for that target.
+
+An in-process Node inspector sample of the same search for 20 seconds attributed approximately 8.69s to `calculateBuild` and 3.86s to garbage collection. Startup and profiling affect the sample. It does not measure browser Worker latency or establish a safe performance change. A separate external inspector attachment timed out. Search behavior was left unchanged.
+
+The in-app browser open for the local site returned `queued` without a rendered page. Native Underframe replay and current-source visual verification remain open.
+
 # D312-POOL-IDENTITY-PRECISION-20261214
 
 The encounter merger previously rounded pool values to 11 significant digits for its state key. Three independent 50% critical hits dealing 1 or 2 damage against 1T Health should leave 999,999,999,995.5 Health. The former merged state left 999,999,999,997; the full numeric pool key now preserves the correct expectation. The regression is in `targetDamage.test.ts`.

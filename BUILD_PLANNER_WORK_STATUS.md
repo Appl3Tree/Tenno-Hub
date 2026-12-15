@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D313–D315 search diagnostics)
+
+- The Gram Prime / Grineer / 2.1B Health / 2,700 Armor fixed-window optimizer exceeded the diagnostic window in local Node. The interrupted runs did not produce a current optimizer result. Fixed-list replay remains available under D311.
+- A 20-second in-process CPU sample attributed about **8.69s** to `calculateBuild` and **3.86s** to garbage collection. The sample includes startup and profiling overhead; it does not establish a safe speedup. No search behavior changed. The external profiler could not attach; the in-process sample was collected successfully.
+- The in-app request for `http://localhost/Tenno-Hub/` returned `queued` without a rendered page. Current-source visual verification, browser Worker latency and fresh native Underframe comparisons remain unverified. The saved-list comparisons do not establish native parity or broad superiority.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D312 pool identity precision)
 
 - Fixed the shared history merger's 11-significant-digit pool keys. Distinct numeric pool values now remain distinct, so later break and kill thresholds can use the correct history. An independent three-hit, 50% critical oracle on 1T Health previously left 1.5 too much Health; the corrected result is **4.5** expected damage and **999,999,999,995.5** remaining.
