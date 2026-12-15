@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D364 — Post-correction cross-class audits
+
+Braton Prime, Lex Prime and Gram Prime reproduced 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS and 3.922866 / 4.686813 / 23.999986 seconds Expected TTK on their respective mixed Corpus profiles. No improving legal one-mod neighbor appeared across 932 window moves or 855 TTK moves. These are bounded local checks with three Forma, without Arcanes. Current native Underframe comparison and browser Worker timing remain unverified.
+
 ## D363 — Cold freeze and residual boundaries
 
 Cold freeze and residual stacks now transition at their scheduled deadlines using the shared roundoff-aware clock. Hits immediately before 3s and 9s retain the preceding state. Shared damage tests pass 563/563, with TypeScript, focused ESLint, production build and worker parity checks passing.

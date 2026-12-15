@@ -1,3 +1,7 @@
+# D364-POST-CORRECTION-CROSS-CLASS-20261215
+
+The fixed-window and Expected TTK full-pool audit scripts were rerun on the D363 source for Braton Prime, Lex Prime and Gram Prime. The fixed-window target was Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. DPS was 235,143.747862 / 298,696.248458 / 59,862.383012, with 223 / 352 / 357 legal neighbors and no improvement. The TTK target used 2M Health with the same other settings. TTK was 3.922866 / 4.686813 / 23.999986 seconds, with 224 / 338 / 293 legal neighbors and no improvement. All runs used eight slots, three Forma and no Arcanes. These are bounded local checks. The scripts are `scripts/auditFixedWindowDpsFullPool.ts` and `scripts/auditExpectedTtkFullPool.ts`. Native Underframe ranking and browser Worker latency remain unverified.
+
 # D363-COLD-FREEZE-BOUNDARIES-20261215
 
 A deterministic two-hit regression checks Cold bonuses just before and at freeze expiration and residual expiration. The preceding implementation transitioned early and scored 420 instead of 500 immediately before the freeze ended. Shared damage tests pass 563/563.
