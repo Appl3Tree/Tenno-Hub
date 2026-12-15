@@ -1,11 +1,21 @@
 # Farming Planner data audit
 
+## Current reconciliation checkpoint
+
+- The same 5,998 displayable IDs are used throughout. The original implementation has 4,458 IDs with unverified source hints; it has no structured direct-route evidence. The current report classifies 2,676 direct, 582 craftable only, 36 inherent, 49 internal, 12 explicitly unavailable and 2,643 unresolved. Hardcoded mission keys and the exact 1999 quest base key remain in the denominator as internal. Local enrichment has 2,684 classified direct IDs after exact mission matching, adding eight covered IDs. Counting all noncrafting routes, including one inherent item, gives 2,677 public and 2,685 enriched.
+- `src/data/_generated/farming-acquisition-gaps.v1.auto.json` lists each non-direct item, its categories, recipe relationships and legacy hints. Category totals overlap. `scripts/data/officialDropGaps.v1.json` records source, reward and context mismatches or ambiguous candidates.
+- The 2,643 unresolved items split into 1,493 with legacy hints but no exact route, 951 without source evidence, 175 unclassified blueprints, 23 recipe inputs without sources and one blueprint without a source. Official gap reasons include 8,174 unmapped labels, 1,981 unmapped sources, 414 context mismatches, 641 multiple candidates and 58 conflicting table contexts.
+- Official reconciliation parsed 44,169 rows: 32,959 matched rows, 10,569 unmatched and 641 ambiguous. It corrected 1,927 unique routes and added 59 mission routes with exact canonical names and established source contexts. The 58 conflicting contexts are withheld from changes; matched row counts include those contexts. Duplicate enemy table views are reconciled only when their shared table key and remaining context agree. Absence is not evidence of unavailability.
+- Local validation: 20,260 items, 1,326 recipes, 61,172 routes, 830 relic tables and zero blocking integrity errors. The local archive and save never enter the public artifacts. The browser uses a local Worker and IndexedDB when the user selects the archive.
+
+Earlier sections below describe historical checkpoints and may refer to older counts or local-only command outputs.
+
 Updated: 2026-12-14
 M0 baseline: `fd9ed14507fffdf05e1a8122ea4a36a42b3db426`; current branch base: `origin/main` at `e6dff85cee677fa33dfbfac6fd1a67cd09856cce`.
 
 ## Source archive and integrity
 
-The locally installed AlecaFrame json.7z is 3,993,370 bytes with SHA-256 31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e. The archive listing contains 76 entries (71 files, 5 directories); no absolute, drive-qualified or parent-traversal paths and no duplicate paths were found. All 34 JSON documents parsed. The two known non-strict documents were handled only by their specific adapters: custom/shards.json has a trailing comma and custom/solNodes.json has two leading comment lines. No arbitrary input repair was used. No archive files were copied into the worktree.
+The local archive listing contains 76 entries (71 files, 5 directories); no absolute, drive-qualified or parent-traversal paths and no duplicate paths were found. All 34 JSON documents parsed. The two known non-strict documents were handled only by their specific adapters: custom/shards.json has a trailing comma and custom/solNodes.json has two leading comment lines. No arbitrary input repair was used. No archive files were copied into the worktree.
 
 The archive contains 25 category arrays with 20,105 unique category paths, 16,771 keys in `custom/basic.json`'s `items` map (16,767 exact Lotus paths and four non-Lotus keys), and 793 root recipes. The category path sets have no duplicate IDs. Category acquisition arrays contain 70,783 rows across 4,459 records and 5,656 distinct location strings. Of those rows, 20,033 have a `uniqueName` property, 19,076 values are nonempty, and none equals the enclosing record path. Rows are heterogeneous evidence: type is a reward label; the containing record need not be the reward; `uniqueName` may be a source identity. They cannot be attached wholesale to the containing item.
 

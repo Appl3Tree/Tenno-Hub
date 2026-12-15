@@ -7,20 +7,20 @@ Updated: 2026-12-14
 - Branch: `codex/farming-planner-overhaul`; six implementation/milestone commits plus the final acceptance commit are based on `origin/main` at `e6dff85c`.
 - Draft pull request: [#473](https://github.com/Appl3Tree/Tenno-Hub/pull/473) is open; it has not been merged or deployed.
 - Working directory: isolated Codex worktree. The original checkout has extensive pre-existing changes and was left untouched.
-- Current milestone: **Milestone 0 — blocked; Milestones 1–4 — complete; Milestone 5 — active / partial because the full suite remains inconclusive**.
-- Exact task: review CI and maintainer feedback on draft PR #473 and keep the full-suite limitation visible.
-- Next exact task: inspect the draft PR checks and respond to review findings; do not merge or deploy.
+- Current milestone: **M0, M1, M2, M4 and M5 reopened; M3 implemented with focused validation**.
+- Next exact task: finish the bounded optimizer comparisons, rerun timed-out cases individually against the base, then validate the browser file-selection journey with a user-selected archive. Continue resolving evidence-backed gaps from the deterministic reports. Keep PR #473 in draft; do not merge or deploy.
+- Checkpoint: work continues from PR head `667da7de` on base `e6dff85c` in the isolated worktree. The original checkout remains untouched.
 
 ## Milestones
 
 | Milestone | Status | Evidence / next step |
 | --- | --- | --- |
-| 0. Reproduce failures and establish baseline | Blocked | Baseline tests never yielded a complete suite report. Deterministic shards reproduced an existing `questCatalog.test.ts` Tau registry expectation mismatch and a flaky `worldStateCache.test.ts` snapshot-order failure; the optimizer-heavy shard was stopped after more than three minutes without a summary. No thresholds were lowered. |
-| 1. Canonical items, recipes and inventory migration | Complete | Versioned exact-path schema, full local item-category and root/nested recipe normalizer, corrected public recipe identity, unchanged persisted IDs and distinct item/blueprint migration coverage. Focused tests and build pass. |
-| 2. Acquisition ingestion and reconciliation | Complete with documented data gaps | Public exact-ID routes, source-family supplements, exact Relic reward IDs, local-only heterogeneous AlecaFrame normalization, same-context dedup, field-level priority reconciliation, provenance and dataset-wide gap reporting are implemented. The 42,746-route snapshot covers 2,697/5,998 displayable items; 3,294 displayable no-route items remain unclassified gaps and are not hidden or assigned synthetic routes. Four official-table comparisons are bounded samples, not corpus parity. |
-| 3. Shared inventory-aware requirements engine | Complete | One deterministic exact-ID allocator now drives Requirements/Farming, Goals, Inventory reservations, item detail/Crafting Trees, and Relic Planner. A tiny exhaustive choice oracle and cross-feature regressions pass. Pending Foundry jobs are supported by the pure engine but the current persisted inventory/import model has no trustworthy job feed. |
-| 4. Farming Planner and progression UX | Complete | Overlap-first routes explain ranking, goal contribution, costs, provenance, evidence and access state; targeted and relic/vendor/quest paths remain distinct. Accessibility and Tau/Duviri spoiler preferences persist and affect ranking/navigation independently of quest completion. Responsive, light/dark and mobile review passed; the isolated end-to-end goal journey passed. |
-| 5. Acceptance, regression and delivery | Active / partial | The 164-test / 22-file cross-milestone run, build, source/snapshot/prerequisite audits, deterministic generation, benchmark and isolated browser journey pass. Draft PR #473 is open with the complete-suite limitation stated. The full suite remains inconclusive for M0 baseline failures and the optimizer-shard timeout; do not merge or deploy. |
+| 0. Reproduce failures and establish baseline | Partial | Bounded shards and equivalent base commands reproduce several failures. Tau and response ordering were corrected; optimizer cases still need full comparison. |
+| 1. Canonical items, recipes and inventory migration | Partial | Local archive import, IndexedDB persistence, replacement, removal, diagnostics and runtime overlays are implemented. Local validator passes; real file selection in the browser remains unverified. |
+| 2. Acquisition ingestion and reconciliation | Partial | Official reconciliation spans 44,169 rows, corrects 1,927 routes and adds 59 exact mission routes. The public report has 2,676 direct, 582 craftable only, 36 inherent, 49 internal, 12 unavailable and 2,643 unresolved of 5,998. Local enrichment has 2,684 direct IDs through exact mission matching. |
+| 3. Shared inventory-aware requirements engine | Implemented | Requirements/Farming, Goals, Inventory, item trees and Relic Planner use the shared allocator. Local validation covers seven scenarios; pending jobs still lack a trustworthy persisted feed. |
+| 4. Farming Planner and progression UX | Partial | Source availability, explicit vault status, live Varzia and prerequisite checks are integrated. Event and rotation windows without evidence remain unknown; broader availability coverage is open. |
+| 5. Acceptance, regression and delivery | Active | Browser measurements and bounded regression runner exist. Full optimizer comparison and browser import acceptance remain open. Draft PR stays unmerged and undeployed. |
 
 ## Baseline evidence
 

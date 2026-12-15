@@ -24,6 +24,8 @@ import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan } from "./sharedRequirementCatalog";
 import type { RequirementAcquisitionOption, RequirementStatus, SharedRequirementPlan } from "./sharedRequirementEngine";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
+import type { VaultTrader } from "../../lib/worldStateCache";
+import type { AcquisitionAvailability } from "../items/routeAvailabilityClassification";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
 
 const PROGRESSION_ITEM_ID_SET = new Set<CatalogId>(PROGRESSION_ITEM_IDS);
@@ -166,6 +168,7 @@ export function buildRequirementsSnapshot(args: {
     accessibilityMode?: FarmingAccessibilityMode;
     spoilerProtection?: boolean;
     explicitCompletedPrereqs?: Record<string, boolean>;
+    vaultTrader?: VaultTrader | null;
 }): RequirementsResult {
     const { syndicates, goals, inventory } = args;
     const syndicateScope: SyndicateScopeMode = args.syndicateScope ?? "nextOnly";
@@ -189,6 +192,7 @@ export function buildRequirementsSnapshot(args: {
         explicitCompletedPrereqs,
         spoilerProtection: args.spoilerProtection,
         accessibilityMode: args.accessibilityMode,
+        vaultTrader: args.vaultTrader,
     });
 
     const itemAgg: Record<
@@ -425,6 +429,7 @@ export type FarmingItemSource = {
     sourceLabel: string;
     progressionLocked?: boolean;
     missingPrereqs?: string[];
+    availability?: AcquisitionAvailability;
 };
 
 export type FarmingItemLine = {
@@ -459,6 +464,7 @@ export type HiddenFarmingItem = {
         | "out-of-scope"
         | "unknown-acquisition"
         | "unknown-recipe-acquisition"
+        | "internal-record"
         | "missing-prereqs"
         | "no-accessible-sources";
     missingPrereqs?: PrereqId[];
@@ -470,6 +476,7 @@ export type HiddenFarmingItem = {
             | "out-of-scope"
             | "unknown-acquisition"
             | "unknown-recipe-acquisition"
+            | "internal-record"
             | "missing-prereqs"
             | "no-accessible-sources";
     }>;
@@ -979,6 +986,7 @@ export function buildFarmingSnapshot(args: {
                 .map((source) => ({
                     sourceId: source.sourceId as SourceId,
                     sourceLabel: source.label,
+                    availability: source.availability,
                     ...(source.state === "progression-locked" ? { progressionLocked: true, missingPrereqs: source.missingPrereqs } : {}),
                 }));
             if (sources.length === 0) continue;
@@ -1022,7 +1030,9 @@ export function buildFarmingSnapshot(args: {
                     for (const child of node.children) walkPlanNode(child);
                     return;
                 }
-                const reason: HiddenFarmingItem["reason"] = node.status === "progression-locked"
+                const reason: HiddenFarmingItem["reason"] = node.status === "internal"
+                    ? "internal-record"
+                    : node.status === "progression-locked"
                     ? "missing-prereqs"
                     : node.status === "unavailable"
                         ? "no-accessible-sources"
@@ -1057,6 +1067,7 @@ export function buildFarmingSnapshot(args: {
                 sources: locked.sources.map((source) => ({
                     sourceId: source.sourceId as SourceId,
                     sourceLabel: source.label,
+                    availability: source.availability,
                     progressionLocked: true,
                     ...(source.missingPrereqs?.length ? { missingPrereqs: source.missingPrereqs } : {}),
                 })),

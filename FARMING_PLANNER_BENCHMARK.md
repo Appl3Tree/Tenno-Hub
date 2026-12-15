@@ -1,5 +1,25 @@
 # Farming Planner correctness and performance benchmark
 
+## In-app browser measurement
+
+The final production build was measured in the in-app browser after the mission identity update. At 1280×720, the full response contained 91,713,296 bytes and parsed in 107.4/96.9 ms on reload/cache; one on-demand bucket contained 787,138 bytes and fetched in 6/8 ms. The 83-bucket stress case took 311.8/543.7 ms and matched 3,840 route IDs. Goal recomputation ranged from 7.0 to 12.6 ms. Maximum timer lag was 751.7 ms while retaining both representations.
+
+At 390×844, full parsing took 110/116 ms, the on-demand fetch took 6/17.5 ms, and the 83-bucket stress case took 383.7/523.1 ms. Goal recomputation ranged from 6.9 to 13.3 ms. Reported heap rose from 216 MB to 824 MB with both representations retained; this is not a production peak or a physical phone measurement. The production browser worker also decoded a synthetic archive with two items, one recipe and no blocking issues.
+
+Earlier measurements below used the prior public snapshot.
+
+Run `/Tenno-Hub/benchmarks/farming-planner.html` on the Vite dev server. The benchmark compares exact route IDs for 25 synthetic goals and their planned inputs, runs reload and cache requests, and measures goal recomputation at 1, 5, 10 and 25 goals. It records viewport, heap when available, long tasks and timer lag.
+
+In the in-app browser at 1280×720, 137 requested items matched 3,816 route IDs across the full snapshot and 83 buckets. The full response body was 89,929,953 bytes; the bucket bodies totaled 64,755,004 bytes after HTTP decoding. Full parse took 88.1 ms on reload and 76.2 ms from cache; bucket parse totals were 47.3 and 46.5 ms. Requests ran six at a time; summed fetch durations are not elapsed wall time. The full comparison retained both representations and reached about 1.02 GB reported heap, so it is not a production peak estimate.
+
+At 390×844, the same route parity passed. Full parse was 98.4/74.6 ms and bucket parse totals were 65.1/45.1 ms. Warm recomputation was 6.0–8.3 ms across 1–25 goals. Maximum timer lag was 166.3 ms; desktop comparison recorded 711.4 ms. These are local development measurements on a desktop browser at a phone viewport, not physical mobile device results. Loading every bucket is slower than the full snapshot; the application normally loads details on demand.
+
+The production benchmark build (`npx vite build --config benchmarks/vite.config.ts`) also passed exact route parity and synthetic archive decoding. At 1280×720, one on-demand bucket contained 358,375 decoded bytes and took 6.7/7.6 ms to fetch, versus 77.0/76.3 ms for the full 89,929,953-byte response. Full parsing took 115.6/76.6 ms. The 83-bucket stress case took 359.0/527.4 ms elapsed and matched 3,816 route IDs. Reported heap after retaining both representations was 968 MB; maximum timer lag was 786 ms.
+
+At 390×844, production on-demand fetch was 30.9/6.5 ms, full fetch 83.4/82.1 ms, full parse 120.6/92.7 ms, and bulk loading 391.7/562.6 ms. Goal recomputation ranged from 6.7 to 12.7 ms. This was a desktop browser with a phone viewport.
+
+Earlier Node measurements below describe previous checkpoints.
+
 Updated: 2026-12-14
 Status: correctness and M4 synthetic Node benchmark recorded; no pre-overhaul comparison or browser/mobile performance claim made. The latest validated Vite phase completed in 9.33s after TypeScript compilation and transformed 1,012 modules; this is build timing, not planner runtime.
 

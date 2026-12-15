@@ -3,6 +3,7 @@
 
 import relicsDropRaw from "../../data/_generated/relics-lean.auto.json";
 import exactRelicRewardIdentityRows from "../../data/_generated/relic-reward-identities.v2.auto.json";
+import { getAlecaFrameRuntime } from "../items/alecaFrameLocalSupplement";
 
 export type RelicTier = "Lith" | "Meso" | "Neo" | "Axi";
 export type RelicRarity = "Common" | "Uncommon" | "Rare";
@@ -36,6 +37,9 @@ export interface RelicEntry {
     missions: RelicMission[];
     /** True if this relic is currently farmable from missions */
     isActive: boolean;
+    /** A local table alone does not establish current mission availability. */
+    availabilityUnknown?: boolean;
+    localSupplement?: boolean;
 }
 
 // ---- Parse relics.json (drop data) ----
@@ -49,8 +53,6 @@ interface RawRelicEntry {
 }
 
 const _relicByKey = new Map<string, RelicEntry>();
-const _relicsByItemName = new Map<string, string[]>(); // itemName → relicKeys
-const _relicsByItemId = new Map<string, string[]>(); // exact reward catalog ID → relicKeys
 
 const relicsArr: RawRelicEntry[] = Array.isArray(relicsDropRaw)
     ? (relicsDropRaw as RawRelicEntry[])
@@ -113,34 +115,74 @@ for (const r of relicsArr) {
         isActive: Array.isArray(r.missions) && r.missions.length > 0,
     });
 
-    for (const rw of rewards) {
-        if (rw.itemName) {
-            const existing = _relicsByItemName.get(rw.itemName) ?? [];
-            if (!existing.includes(key)) existing.push(key);
-            _relicsByItemName.set(rw.itemName, existing);
+}
+
+type RelicModel = { byKey: Map<string, RelicEntry>; byName: Map<string, string[]>; byId: Map<string, string[]> };
+let relicModel: { revision: number; model: RelicModel } | null = null;
+
+function normalizeRewardName(name: string): string {
+    return name.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function getRelicModel(): RelicModel {
+    const local = getAlecaFrameRuntime();
+    if (relicModel?.revision === local.revision) return relicModel.model;
+    const byKey = new Map(_relicByKey);
+    for (const entry of local.relics) {
+        const existing = byKey.get(entry.key);
+        if (!existing) {
+            byKey.set(entry.key, {
+                key: entry.key, tier: entry.tier, relicName: entry.relicName, displayName: entry.displayName,
+                rewards: entry.rewards, missions: [], isActive: false, availabilityUnknown: true, localSupplement: true,
+            });
+            continue;
         }
-        if (rw.catalogId) {
-            const existing = _relicsByItemId.get(rw.catalogId) ?? [];
-            if (!existing.includes(key)) existing.push(key);
-            _relicsByItemId.set(rw.catalogId, existing);
+        // Public drop tables retain their probabilities and identities. A local
+        // exact identity may fill an unresolved slot only within this relic and
+        // only when both the label and slot chance agree uniquely.
+        const rewards = existing.rewards.map((reward) => {
+            if (reward.catalogId) return reward;
+            const matches = entry.rewards.filter((candidate) =>
+                normalizeRewardName(candidate.itemName) === normalizeRewardName(reward.itemName)
+                && Math.abs(candidate.chance - reward.chance) <= 0.01);
+            return matches.length === 1 ? { ...reward, catalogId: matches[0]!.catalogId } : reward;
+        });
+        byKey.set(entry.key, { ...existing, rewards, localSupplement: true });
+    }
+    const byName = new Map<string, string[]>();
+    const byId = new Map<string, string[]>();
+    for (const relic of byKey.values()) {
+        for (const reward of relic.rewards) {
+            const names = byName.get(reward.itemName) ?? [];
+            if (!names.includes(relic.key)) names.push(relic.key);
+            byName.set(reward.itemName, names);
+            if (reward.catalogId) {
+                const ids = byId.get(reward.catalogId) ?? [];
+                if (!ids.includes(relic.key)) ids.push(relic.key);
+                byId.set(reward.catalogId, ids);
+            }
         }
     }
+    const model = { byKey, byName, byId };
+    relicModel = { revision: local.revision, model };
+    return model;
 }
 
 /** Get a relic entry by its normalized key (e.g. "axi a1"). */
 export function getRelicByKey(key: string): RelicEntry | undefined {
-    return _relicByKey.get(key.toLowerCase());
+    return getRelicModel().byKey.get(key.toLowerCase());
 }
 
 /** Get all relics that contain an item with the given display name. */
 export function getRelicsContainingItem(itemName: string): RelicEntry[] {
-    const keys = _relicsByItemName.get(itemName) ?? [];
-    return keys.map((k) => _relicByKey.get(k)!).filter(Boolean);
+    const model = getRelicModel();
+    const keys = model.byName.get(itemName) ?? [];
+    return keys.map((k) => model.byKey.get(k)!).filter(Boolean);
 }
 
 /** Get all relic entries (all tiers, all relics). */
 export function getAllRelics(): RelicEntry[] {
-    return Array.from(_relicByKey.values());
+    return Array.from(getRelicModel().byKey.values());
 }
 
 /** Get relic entries for a specific tier. */
@@ -150,12 +192,12 @@ export function getRelicsByTier(tier: string): RelicEntry[] {
 
 /** Get every unique reward item name that can drop from relics. */
 export function getAllRelicRewardItemNames(): string[] {
-    return Array.from(_relicsByItemName.keys()).sort((a, b) => a.localeCompare(b));
+    return Array.from(getRelicModel().byName.keys()).sort((a, b) => a.localeCompare(b));
 }
 
 /** Get every exact catalog identity that resolves to an intact relic reward. */
 export function getAllRelicRewardItemIds(): string[] {
-    return Array.from(_relicsByItemId.keys()).sort((a, b) => a.localeCompare(b));
+    return Array.from(getRelicModel().byId.keys()).sort((a, b) => a.localeCompare(b));
 }
 
 /**
@@ -171,7 +213,7 @@ export interface ScoredRelic {
 export function scoreRelicsForItems(targetItemIds: ReadonlySet<string>): ScoredRelic[] {
     const results: ScoredRelic[] = [];
 
-    for (const relic of _relicByKey.values()) {
+    for (const relic of getRelicModel().byKey.values()) {
         const matched = relic.rewards.filter((rw) => rw.catalogId !== null && targetItemIds.has(rw.catalogId));
         if (matched.length === 0) continue;
 

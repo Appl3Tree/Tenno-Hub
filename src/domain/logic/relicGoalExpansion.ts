@@ -1,5 +1,6 @@
 import { getAllRelicRewardItemIds } from "../../domain/catalog/relicCatalog";
 import { buildCatalogSharedRequirementPlan } from "./sharedRequirementCatalog";
+import { getAlecaFrameRuntime } from "../items/alecaFrameLocalSupplement";
 
 type GoalLike = {
     id: string;
@@ -15,7 +16,15 @@ type InventoryLike = {
     arcaneRanks?: Record<string, Record<string, number>>;
 };
 
-const RELIC_REWARD_ITEM_IDS = new Set(getAllRelicRewardItemIds());
+let relicRewardIndex = { revision: -1, ids: new Set<string>() };
+
+function getRelicRewardItemIds(): ReadonlySet<string> {
+    const revision = getAlecaFrameRuntime().revision;
+    if (relicRewardIndex.revision !== revision) {
+        relicRewardIndex = { revision, ids: new Set(getAllRelicRewardItemIds()) };
+    }
+    return relicRewardIndex.ids;
+}
 
 /**
  * Return exact relic reward identities that remain outstanding in the same
@@ -38,7 +47,8 @@ export function buildRelicGoalItemIds(args: {
         maxDepth: args.maxDepth,
     });
 
+    const relicRewardItemIds = getRelicRewardItemIds();
     return new Set(plan.itemNeeds
-        .filter((need) => need.remainingToPlan > 0 && RELIC_REWARD_ITEM_IDS.has(need.itemId))
+        .filter((need) => need.remainingToPlan > 0 && relicRewardItemIds.has(need.itemId))
         .map((need) => need.itemId));
 }

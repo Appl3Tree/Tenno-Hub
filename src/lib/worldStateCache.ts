@@ -1035,6 +1035,12 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
             });
             if (!res.ok) throw new Error(`World state API returned ${res.status}`);
             const j = await res.json();
+            // Some fetch implementations can resolve after an abort. A superseded
+            // response must never validate against or replace the newer snapshot.
+            if (controller.signal.aborted || requestId !== _requestId) {
+                if (_cache) return _cache.data;
+                throw new DOMException("World state request was superseded.", "AbortError");
+            }
             if (!j || typeof j !== "object") throw new Error("World state API returned an invalid response");
             const fetchedAt = Date.now();
             const apiTimestamp = typeof j.timestamp === "string" && Number.isFinite(Date.parse(j.timestamp)) ? j.timestamp : "";

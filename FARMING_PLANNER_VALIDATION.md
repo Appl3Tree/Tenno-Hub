@@ -1,5 +1,22 @@
 # Farming Planner validation
 
+## Continuation evidence
+
+- Production in-app browser validation passed synthetic archive decoding and exact route parity for 3,840 IDs at desktop and phone viewport sizes. The local import interface rendered. The browser file chooser failed to return control when selecting the real archive, so the complete browser file selection and persistence journey remains unverified.
+- The real local validator passed with 20,260 items, 1,326 recipes, 61,172 routes and 830 relic tables. Seven account scenario groups passed. On the same 5,998 IDs, the original has 4,458 unverified hints, the public model has 2,676 classified direct IDs, and the local model has 2,684. Local source breakdown is printed only by the local validator.
+- The latest production build and TypeScript pass. Source and snapshot validation and prerequisite audit pass. Focused official, mission identity, coverage and runtime reconciliation tests pass. Changed-module lint comparison covered 94 files with zero added findings at its checkpoint.
+- Two consecutive acquisition generations matched byte for byte across 138 public artifacts. Internal records are retained in the coverage denominator and blocked from farming recommendations; a focused test verifies partial ownership is respected.
+
+- The local validator decoded the supplied archive, persisted and activated the supplement, checked integrity and parsed the supplied inventory in memory. Seven scenario groups passed, including partial Prime ownership, exact blueprint trees, weapon inputs, vendor and resource routes, reusable blueprints and vaulted owned relic scoring. Browser file selection and the complete UI import remain unverified.
+- A synthetic archive was built and decoded entirely in browser memory using the production bundle: two items, one recipe and zero blocking issues. This exercises the browser Worker and WebAssembly without sending any user data.
+- Production build, source validation, snapshot validation and prerequisite audit pass. Changed-module lint comparison found zero additional findings across 87 modules at the checkpoint.
+- The deterministic shard runner bounds each process and rejects optimizer shards that select no tests. File shards passed except four damage tests that reproduce on the base branch. The slow file shard passed with a 240-second bound. Tau fixture and World State response ordering fixes pass focused tests.
+- The Tennokai optimizer failure reproduced on the base. Additional optimizer comparisons and timeouts are tracked in the work status. No assertions or thresholds were relaxed.
+- Changed-module lint is compared with the base revision using `node scripts/compareFarmingLint.mjs e6dff85cee677fa33dfbfac6fd1a67cd09856cce`. Historical lint findings remain visible.
+- Run the local validator with `node node_modules/tsx/dist/cli.mjs scripts/validateAlecaFrameLocal.ts --archive <path> --snapshot <path>`. Keep both inputs local.
+
+Earlier results below describe previous checkpoints.
+
 Updated: 2026-12-14
 Baseline commit: `fd9ed14507fffdf05e1a8122ea4a36a42b3db426`
 Current branch base: `origin/main` at `e6dff85cee677fa33dfbfac6fd1a67cd09856cce`

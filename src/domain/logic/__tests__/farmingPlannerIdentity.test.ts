@@ -6,6 +6,7 @@ import { getAcquisitionByCatalogId, getAcquisitionRoutesByCatalogId } from "../.
 import { FULL_CATALOG } from "../../../domain/catalog/loadFullCatalog";
 import { buildRelicGoalItemIds } from "../relicGoalExpansion";
 import { getAllRelics, scoreRelicsForItems } from "../../../domain/catalog/relicCatalog";
+import { acquisitionBucketForId, acquisitionBucketPath } from "../../items/acquisitionRouteBuckets";
 
 const FRAME_ID = "items:/Lotus/Powersuits/Rhino/RhinoPrime";
 const FRAME_BLUEPRINT_ID = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeBlueprint";
@@ -30,8 +31,11 @@ const PRIME_PARTS = [
 
 describe("Rhino Prime exact component blueprint identities", () => {
     it("loads the compressed public route snapshot only when exact routes are requested", async () => {
-        const compressedSnapshot = await readFile(new URL("../../../../public/data/acquisition-routes.v2.auto.json.gz", import.meta.url));
-        const fetchMock = vi.fn(async () => new Response(compressedSnapshot));
+        const fetchMock = vi.fn(async (url: string) => {
+            const asset = url.match(/data\/acquisition-buckets\/v1\/\d{3}\.json\.gz$/)?.[0];
+            if (!asset) throw new Error(`Unexpected acquisition asset: ${url}`);
+            return new Response(await readFile(new URL(`../../../../public/${asset}`, import.meta.url)));
+        });
         vi.stubGlobal("fetch", fetchMock);
         try {
             for (const part of PRIME_PARTS) {
@@ -68,7 +72,10 @@ describe("Rhino Prime exact component blueprint identities", () => {
                     chance: { kind: "unknown", reason: expect.any(String) },
                 }),
             ]));
-            expect(fetchMock).toHaveBeenCalledTimes(1);
+            const expectedIds = [...PRIME_PARTS.map((part) => part.blueprintId), ticorPlateId, amberStarId, lavosId];
+            const expectedPaths = new Set(expectedIds.map((id) => acquisitionBucketPath(acquisitionBucketForId(id))));
+            expect(new Set(fetchMock.mock.calls.map(([url]) => url.replace(/^.*?(?=data\/acquisition-buckets)/, "")))).toEqual(expectedPaths);
+            expect(fetchMock).toHaveBeenCalledTimes(expectedPaths.size);
         } finally {
             vi.unstubAllGlobals();
         }

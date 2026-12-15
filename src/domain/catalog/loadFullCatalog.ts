@@ -373,7 +373,7 @@ const GENERIC_COMPONENT_SLOT_NAMES = new Set<string>([
 function buildFoundryOverrides(
     wfdataRaw: any,
     wfcdItemsByPath: Record<string, { name?: unknown }>,
-    lotusItemsByPath: Record<string, any>
+    lotusItemsByPath: Record<string, { name?: unknown }>
 ): FoundryOverrides {
     const byPath: Record<string, string> = {};
     const byResultItemType: Record<string, string> = {};
@@ -851,5 +851,57 @@ function applyGeneratedItemOverrides(base: FullCatalog, rawOverrides: unknown): 
 }
 
 export const FULL_CATALOG_BASE: FullCatalog = buildFullCatalog();
+const GENERATED_ITEM_OVERRIDE_DOCUMENT = farmingItemOverrides as {
+    overrides?: Array<{ targetKey?: unknown; operation?: unknown }>;
+};
+const GENERATED_ITEM_OVERRIDE_BY_ID = new Map(
+    (Array.isArray(GENERATED_ITEM_OVERRIDE_DOCUMENT.overrides) ? GENERATED_ITEM_OVERRIDE_DOCUMENT.overrides : [])
+        .filter((override): override is { targetKey: string; operation: string } =>
+            typeof override.targetKey === "string" && typeof override.operation === "string")
+        .map((override) => [override.targetKey, override.operation] as const),
+);
+
 export const FULL_CATALOG: FullCatalog = applyGeneratedItemOverrides(FULL_CATALOG_BASE, farmingItemOverrides);
+
+/**
+ * Installs or removes the local-only AlecaFrame catalog overlay. The public
+ * generated catalog remains the base; field-level maintainer patches retain
+ * precedence, while exact AlecaFrame metadata fills gaps and supersedes the
+ * lower-priority WFCD/PEP/Overframe display fields for this browser profile.
+ */
+export function installAlecaFrameCatalogOverlay(
+    items: ReadonlyArray<{ catalogId: string; lotusPath: string; displayName: string | null; categories: string[]; kind: string; evidence: unknown[] }>,
+): void {
+    const base = applyGeneratedItemOverrides(FULL_CATALOG_BASE, farmingItemOverrides);
+    const records: Record<string, unknown> = { ...base.recordsById };
+    for (const item of items) {
+        const source = item.catalogId.startsWith("mods:") ? "mods" : item.catalogId.startsWith("items:") ? "items" : null;
+        if (!source || item.catalogId !== `${source}:${item.lotusPath}`) continue;
+        if (GENERATED_ITEM_OVERRIDE_BY_ID.get(item.catalogId) === "remove") continue;
+
+        const current = records[item.catalogId] as CatalogRecordBase | undefined;
+        const rawCurrent = current?.raw && typeof current.raw === "object" && !Array.isArray(current.raw)
+            ? current.raw as Record<string, unknown>
+            : {};
+        const maintained = GENERATED_ITEM_OVERRIDE_BY_ID.has(item.catalogId);
+        const displayName = maintained
+            ? current?.displayName ?? item.displayName ?? item.lotusPath
+            : item.displayName ?? current?.displayName ?? item.lotusPath;
+        const categories = [...new Set([...(current?.categories ?? []), ...item.categories])].sort((a, b) => a.localeCompare(b));
+        records[item.catalogId] = {
+            id: item.catalogId as CatalogId,
+            source,
+            path: item.lotusPath,
+            displayName,
+            isDisplayable: displayName !== item.lotusPath,
+            // A classified archive record can still be an internal game record.
+            // Preserve the public inventory allowlist; new identities remain
+            // searchable without silently becoming inventory entries.
+            ...(source === "items" ? { isInventoryItem: current?.isInventoryItem ?? false } : {}),
+            categories,
+            raw: { ...rawCurrent, rawAlecaFrame: item },
+        } satisfies CatalogRecordBase;
+    }
+    Object.assign(FULL_CATALOG, rebuildFullCatalogFromRecords(records));
+}
 

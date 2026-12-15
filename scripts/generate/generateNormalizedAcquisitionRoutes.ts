@@ -16,6 +16,12 @@ import publicExportItems from "../../src/data/_generated/public-export-items.aut
 import publicExportMods from "../../src/data/_generated/public-export-mods.auto.json";
 import overframeItems from "../../src/data/_generated/items-lean.auto.json";
 import legacyAcquisitionIndex from "../../src/data/_generated/item-acquisition.byCatalogId.auto.json";
+import officialReconciliation from "../data/officialDropReconciliation.v1.json";
+import craftingProducts from "../../src/data/_generated/wfcd-crafting-products.v1.auto.json";
+import { buildFarmingCoverageReport } from "../lib/farmingCoverageReport";
+import { applyOfficialDropPatches, type OfficialRoutePatch, type OfficialRouteVerification } from "../lib/officialDropTables";
+import { ACQUISITION_BUCKET_COUNT, acquisitionBucketForId, acquisitionBucketPath } from "../../src/domain/items/acquisitionRouteBuckets";
+import { classifyRouteAvailability, type AcquisitionAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { writeFileAtomically } from "../lib/warframeItemsData";
 import {
     applyFarmingPlannerOverrides,
@@ -288,8 +294,8 @@ async function main(): Promise<void> {
     }
     sourceManifests.push({
         source: "official" as const,
-        dataset: "Digital Extremes published drop tables (reference only; not directly ingested)",
-        sha256: null,
+        dataset: "Digital Extremes published drop tables",
+        sha256: officialReconciliation.sha256,
         observedDate: "2026-12-14",
         sourceUrl: OFFICIAL_DROP_TABLE_URL,
         licenseDisposition: "permitted" as const,
@@ -408,9 +414,16 @@ async function main(): Promise<void> {
         }
         throw new Error(`${staleOverrides.length} Farming Planner override(s) are stale; review the versioned override file before regenerating planner data.`);
     }
-    const publishableRoutes = Object.values(routeOverrideResult.collections.route ?? {})
+    const overriddenRoutes = Object.values(routeOverrideResult.collections.route ?? {})
         .map((route) => AcquisitionRouteSchema.parse(route))
         .sort((a, b) => a.id.localeCompare(b.id));
+    // Used only to rebuild the public verification snapshot after identity changes.
+    // Run reconciliation and regenerate without this flag before committing assets.
+    const publishableRoutes = process.argv.includes("--unreconciled") ? overriddenRoutes
+        : [
+            ...applyOfficialDropPatches(overriddenRoutes, officialReconciliation.patches as OfficialRoutePatch[], officialReconciliation.verified as OfficialRouteVerification[]),
+            ...(officialReconciliation.additions ?? []).map((route) => AcquisitionRouteSchema.parse(route)),
+        ].sort((a, b) => a.id.localeCompare(b.id));
 
     const catalogIds = new Set(Object.keys(effectiveCatalog.recordsById));
     const sourceIds = new Set(Object.keys(effectiveSourceIndex));
@@ -490,6 +503,7 @@ async function main(): Promise<void> {
         }));
     const explicitlyUnavailableIds = new Set<string>();
     const internalIds = new Set<string>();
+    const legacySourcesById = new Map<string, string[]>();
     if (isRecord(legacyAcquisitionIndex)) {
         const legacySourcePool = Array.isArray(legacyAcquisitionIndex.sourcePool)
             ? legacyAcquisitionIndex.sourcePool.filter(nonEmptyString)
@@ -503,6 +517,7 @@ async function main(): Promise<void> {
                 .filter((index): index is number => typeof index === "number" && Number.isInteger(index) && index >= 0)
                 .map((index) => legacySourcePool[index])
                 .filter(nonEmptyString);
+            legacySourcesById.set(catalogId, sourceIds);
             if (sourceIds.some((sourceId) => sourceId === "data:system/set-bonus-record" || sourceId === "data:unobtainable/dev-only")) {
                 internalIds.add(catalogId);
             } else if (sourceIds.some((sourceId) => sourceId.startsWith("data:unobtainable/"))) {
@@ -511,6 +526,14 @@ async function main(): Promise<void> {
         }
     }
     const noRouteIds = displayableCatalogIds.filter((catalogId) => !routedCatalogIds.has(catalogId));
+    const coverageReport = buildFarmingCoverageReport({
+        ids: displayableCatalogIds,
+        items: effectiveCatalog.recordsById,
+        routes: publishableRoutes,
+        recipeOutputs: new Set(craftingProducts.recipes.map((recipe) => recipe.outputItemId)),
+        recipeInputs: new Set(craftingProducts.recipes.flatMap((recipe) => recipe.components.map((component) => component.itemId))),
+        legacySources: legacySourcesById,
+    });
     const noRouteClassifications = {
         internal: noRouteIds.filter((catalogId) => internalIds.has(catalogId)).length,
         explicitlyUnavailable: noRouteIds.filter((catalogId) => !internalIds.has(catalogId) && explicitlyUnavailableIds.has(catalogId)).length,
@@ -601,6 +624,33 @@ async function main(): Promise<void> {
     const serialized = JSON.stringify(normalized);
     const compressed = gzipSync(Buffer.from(serialized, "utf8"));
     await writeFileAtomically(OUTPUT, compressed);
+    const availabilityBySource = new Map<string, Set<AcquisitionAvailability>>();
+    for (const route of publishableRoutes) {
+        const states = availabilityBySource.get(route.sourceId) ?? new Set<AcquisitionAvailability>();
+        states.add(classifyRouteAvailability(route)); availabilityBySource.set(route.sourceId, states);
+    }
+    const bySource = Object.fromEntries([...availabilityBySource.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, states]) => {
+        const known = [...states].filter((state) => state !== "unknown");
+        return [id, known.length === 1 ? known[0] : "unknown"];
+    }).filter(([, state]) => state !== "unknown"));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/acquisition-source-availability.v1.auto.json"), JSON.stringify({ schemaVersion: 1, bySource }));
+    const missionModes = new Map<string, Map<string, [string, boolean]>>();
+    for (const route of publishableRoutes) {
+        const context = route.context;
+        if (route.sourceKind !== "mission" || context.nodeId !== route.sourceId || !context.gameMode || context.difficulty || context.variant) continue;
+        const modes = missionModes.get(route.sourceId) ?? new Map<string, [string, boolean]>();
+        const mode: [string, boolean] = [context.gameMode, context.isEvent ?? false];
+        modes.set(JSON.stringify(mode), mode); missionModes.set(route.sourceId, modes);
+    }
+    const byNode = Object.fromEntries([...missionModes].sort(([a], [b]) => a.localeCompare(b))
+        .map(([id, modes]) => [id, [...modes.values()].sort(([a, x], [b, y]) => a.localeCompare(b) || Number(x) - Number(y))]));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/acquisition-mission-identities.v1.auto.json"), JSON.stringify({ schemaVersion: 1, byNode }));
+    const buckets: typeof publishableRoutes[] = Array.from({ length: ACQUISITION_BUCKET_COUNT }, () => []);
+    for (const route of publishableRoutes) buckets[acquisitionBucketForId(route.rewardItemId)]!.push(route);
+    for (let bucket = 0; bucket < buckets.length; bucket++) {
+        const payload = JSON.stringify({ schemaVersion: 1, bucket, routes: buckets[bucket] });
+        await writeFileAtomically(path.join(ROOT, "public", acquisitionBucketPath(bucket)), gzipSync(Buffer.from(payload, "utf8")));
+    }
     const relicRewardIdentities = new Map<string, [string, string, string]>();
     for (const route of publishableRoutes) {
         if (route.sourceKind !== "relic" || route.context.refinement !== "intact") continue;
@@ -627,6 +677,10 @@ async function main(): Promise<void> {
     const routeSourceIndex = { sourcePool, byCatalogId: compactSourcesByCatalogId };
     await writeFileAtomically(ROUTE_SOURCE_INDEX_OUTPUT, JSON.stringify(routeSourceIndex));
     await writeFileAtomically(ROUTE_AUDIT_OUTPUT, JSON.stringify(routeAudit, null, 2));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-gaps.v1.auto.json"), JSON.stringify(coverageReport, null, 2));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/internal-farming-records.v1.auto.json"), JSON.stringify({
+        schemaVersion: 1, ids: coverageReport.gaps.filter((gap) => gap.cause === "internal").map((gap) => gap.id).sort(),
+    }));
     await writeFileAtomically(FARMING_SOURCE_OVERRIDES_OUTPUT, JSON.stringify({
         schemaVersion: 1,
         revision: overrideSet.revision,

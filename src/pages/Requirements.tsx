@@ -142,6 +142,7 @@ const HIDDEN_REASON_LABEL: Record<string, string> = {
     "out-of-scope": "Out of scope",
     "unknown-acquisition": "Unknown acquisition",
     "unknown-recipe-acquisition": "Unknown recipe acquisition",
+    "internal-record": "Internal game record",
     "missing-prereqs": "Missing prerequisites",
     "no-accessible-sources": "No accessible sources",
 };
@@ -512,11 +513,12 @@ export default function Requirements() {
             accessibilityMode,
             spoilerProtection,
             explicitCompletedPrereqs: completedPrereqs,
+            vaultTrader: worldState?.vaultTrader,
             // Farming page always shows all remaining rank requirements so players can
             // plan their full farming runs, not just the immediate next rank.
             syndicateScope: "allRemaining"
         });
-    }, [syndicates, goals, effectiveCompletedPrereqs, completedPrereqs, inventory, accessibilityMode, spoilerProtection]);
+    }, [syndicates, goals, effectiveCompletedPrereqs, completedPrereqs, inventory, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
 
     const farming = useMemo(() => {
         return buildFarmingSnapshot({
@@ -1115,6 +1117,7 @@ export default function Requirements() {
                                                         const navigationTarget = getSourceNavigationTarget(String(s.sourceId), s.sourceLabel);
                                                         const lockSummary = s.progressionLocked ? getSourceLockSummary(s.missingPrereqs) : "";
                                                         const sourceTitle = lockSummary || "Open in Star Chart";
+                                                        const availabilityLabel = s.availability && s.availability !== "permanent" ? ` · ${s.availability.replaceAll("-", " ")}` : "";
                                                         if (nodeId) {
                                                             return (
                                                                 <button
@@ -1126,7 +1129,7 @@ export default function Requirements() {
                                                                         setActivePage("starchart");
                                                                     }}
                                                                 >
-                                                                    {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{s.progressionLocked ? " · Locked" : " ↗"}
+                                                                    {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : " ↗"}
                                                                 </button>
                                                             );
                                                         }
@@ -1139,7 +1142,7 @@ export default function Requirements() {
                                                                     title={lockSummary || `Open ${navigationTarget === "relic_planner" ? "Relic Planner" : navigationTarget === "prereqs" ? "Prerequisites" : "Syndicates"}`}
                                                                     onClick={() => setActivePage(navigationTarget)}
                                                                 >
-                                                                    {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{s.progressionLocked ? " · Locked" : " ↗"}
+                                                                    {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : " ↗"}
                                                                 </button>
                                                             );
                                                         }
@@ -1147,9 +1150,9 @@ export default function Requirements() {
                                                             <span
                                                                 key={String(s.sourceId)}
                                                                 className="text-[10px] rounded-full border border-slate-700 bg-slate-900/60 px-2 py-0.5 text-slate-300"
-                                                                title={sourceTitle}
+                                                                title={lockSummary || undefined}
                                                             >
-                                                                {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{s.progressionLocked ? " · Locked" : ""}
+                                                                {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : ""}
                                                             </span>
                                                         );
                                                     })}

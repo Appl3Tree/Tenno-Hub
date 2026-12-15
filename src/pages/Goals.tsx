@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
 import { buildRequirementsSnapshot, type SyndicateScopeMode } from "../domain/logic/requirementEngine";
+import { useWorldStateData } from "../lib/useWorldStateData";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getItemRequirements } from "../catalog/items/itemRequirements";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
@@ -148,6 +149,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
 }
 
 export default function Goals() {
+    const worldState = useWorldStateData();
     const setActivePage = useTrackerStore((s) => s.setActivePage);
 
     const { goals, syndicates, completedPrereqs, inventory, masteryRank, nodeCompletedMap, railjackIntrinsics } = useTrackerStore(
@@ -187,10 +189,10 @@ export default function Goals() {
             goals: [],
             completedPrereqs: effectiveCompletedPrereqs,
             inventory,
+            vaultTrader: worldState?.vaultTrader,
             syndicateScope: reqScope
         });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [needsRequirements, syndicates, effectiveCompletedPrereqs, inventory, reqScope]);
+    }, [needsRequirements, syndicates, effectiveCompletedPrereqs, inventory, reqScope, worldState?.vaultTrader]);
 
     // Sorted + filtered goal IDs — GoalCard fetches its own data from the store
     const { sortedGoalIds, totalGoalCount } = useMemo(() => {

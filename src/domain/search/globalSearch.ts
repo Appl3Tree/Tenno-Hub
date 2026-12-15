@@ -2,6 +2,7 @@ import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
 import { FULL_CATALOG, type CatalogId, type CatalogSource } from "../catalog/loadFullCatalog";
 import { getManualReleaseDateFallback, withManualReleaseDateFallback } from "../../catalog/items/manualReleaseDates";
 import type { SearchDetailRef } from "./searchDetailHash";
+import { getAlecaFrameRuntime } from "../items/alecaFrameLocalSupplement";
 
 export { buildSearchDetailHash, buildSearchDetailHref, parseSearchDetailHash } from "./searchDetailHash";
 export type { SearchDetailRef } from "./searchDetailHash";
@@ -217,6 +218,31 @@ const ENTITY_DATA_BY_ID = new Map<string, SearchEntityRecord>(
         .map((entry) => [String(entry.uniqueName), entry]),
 );
 
+let searchOverlay: { revision: number; entities: SearchEntityResult[]; byKey: Map<string, SearchEntityResult> } | null = null;
+
+function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<string, SearchEntityResult> } {
+    const local = getAlecaFrameRuntime();
+    if (searchOverlay?.revision === local.revision) return searchOverlay;
+    const byKey = new Map(ENTITY_BY_KEY);
+    for (const item of local.items) {
+        const record = FULL_CATALOG.recordsById[item.catalogId as CatalogId];
+        if (!record?.isDisplayable || !item.displayName) continue;
+        const path = item.lotusPath;
+        const existing = (["item", "mod", "arcane"] as const)
+            .map((kind) => byKey.get(`${kind}:${path}`)).find(Boolean);
+        const kind: SearchEntityKind = existing?.kind
+            ?? (item.kind === "arcane" || record.categories.includes("Arcanes") ? "arcane" : item.catalogId.startsWith("mods:") ? "mod" : "item");
+        const subtitle = existing?.subtitle ?? (record.categories.join(" · ") || item.kind);
+        byKey.set(`${kind}:${path}`, {
+            kind, id: path, name: record.displayName, subtitle,
+            summary: existing?.summary ?? subtitle,
+            keywords: [...new Set([...(existing?.keywords ?? []), ...record.categories, ...item.aliases.map((alias) => alias.value)])],
+        });
+    }
+    searchOverlay = { revision: local.revision, entities: [...byKey.values()], byKey };
+    return searchOverlay;
+}
+
 function getCatalogRecordForPath(path: string) {
     const catalogId = getCatalogIdForPath(path);
     if (!catalogId) return null;
@@ -347,7 +373,7 @@ export function searchCatalogEntities(query: string, limit = 10): SearchEntityRe
     const trimmed = query.trim();
     if (!trimmed) return [];
 
-    return ALL_ENTITIES
+    return getSearchEntities().entities
         .map((entity) => ({ entity, score: scoreEntity(entity, trimmed) }))
         .filter((entry) => entry.score > 0)
         .sort((a, b) => {
@@ -359,7 +385,7 @@ export function searchCatalogEntities(query: string, limit = 10): SearchEntityRe
 }
 
 export function getSearchEntity(ref: SearchDetailRef): SearchEntityResult | null {
-    return ENTITY_BY_KEY.get(`${ref.kind}:${ref.id}`) ?? getFallbackSearchEntity(ref);
+    return getSearchEntities().byKey.get(`${ref.kind}:${ref.id}`) ?? getFallbackSearchEntity(ref);
 }
 
 export function getSearchEntityData(ref: SearchDetailRef): SearchEntityRecord | null {

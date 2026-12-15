@@ -23,6 +23,8 @@ import { formatSourceDisplayLabel } from "../utils/sourceLabels";
 import { getHighestOwnedArcaneRankWithFallback } from "../domain/logic/arcaneInventory";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { buildCatalogSharedRequirementPlan, getWfcdRequirementRecipes } from "../domain/logic/sharedRequirementCatalog";
+import { useWorldStateData } from "../lib/useWorldStateData";
+import type { VaultTrader } from "../lib/worldStateCache";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import type {
   RequirementItemNeed,
@@ -71,7 +73,7 @@ type CraftingNode = {
     remaining: number;
     inventoryRecorded: boolean;
     status: string;
-    acquisitionSources: Array<{ label: string; group: string; state: string; missingPrereqs?: string[] }>;
+    acquisitionSources: Array<{ label: string; group: string; state: string; availability?: string; missingPrereqs?: string[] }>;
     children: CraftingNode[];
 };
 
@@ -458,6 +460,7 @@ function toCraftingNode(node: RequirementPlanNode, counts: Record<string, number
             label: source.label,
             group: getSourceGroup(source.label),
             state: source.state,
+            availability: source.availability,
             ...(source.missingPrereqs ? { missingPrereqs: source.missingPrereqs } : {}),
         })),
         children: node.children.map((child) => toCraftingNode(child, counts)),
@@ -469,6 +472,7 @@ function buildCraftingTree(
     counts: Record<string, number>,
     credits: number,
     completedPrereqs: Record<string, boolean>,
+    vaultTrader?: VaultTrader | null,
 ): CraftingNode[] {
     const recipePreferences = Object.fromEntries(Object.keys(getWfcdRequirementRecipes()).map((itemId) => [itemId, "craft" as const]));
     const record = FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById];
@@ -489,6 +493,7 @@ function buildCraftingTree(
         goals,
         inventory: { counts, credits },
         completedPrereqs,
+        vaultTrader,
         planPreferenceByItem: recipePreferences,
     });
 
@@ -635,7 +640,7 @@ function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDeta
                                     title={source.missingPrereqs?.length ? `Requires: ${source.missingPrereqs.join(", ")}` : undefined}
                                     className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2.5 py-1 text-[10px] leading-relaxed text-[color:var(--wf-text-muted)]"
                                 >
-                                    <span className="font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{source.state === "available" ? source.group : source.state}</span>
+                                    <span className="font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{source.state === "available" ? source.group : source.state}{source.availability && source.availability !== "permanent" ? ` · ${source.availability.replaceAll("-", " ")}` : ""}</span>
                                     {" · "}
                                     <span>{source.label}</span>
                                 </div>
@@ -722,6 +727,7 @@ export default function SearchDetail(props: {
     onBack?: () => void;
     mode?: "page" | "panel";
 }) {
+    const worldState = useWorldStateData();
     const rootRef = useRef<HTMLDivElement | null>(null);
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     const addGoalCatalog = useTrackerStore((s) => s.addGoalCatalog);
@@ -759,7 +765,8 @@ export default function SearchDetail(props: {
             })),
         inventory: { counts: counts ?? {}, credits: inventoryCredits, arcaneRanks: inventoryArcaneRanks },
         completedPrereqs,
-    }), [goals, counts, inventoryCredits, inventoryArcaneRanks, completedPrereqs]);
+        vaultTrader: worldState?.vaultTrader,
+    }), [goals, counts, inventoryCredits, inventoryArcaneRanks, completedPrereqs, worldState?.vaultTrader]);
     const activeRequirementById = useMemo(() => {
         const goalNameById = new Map(activeGoalPlan.goals.map((goal) => [goal.goalId, goal.root.name]));
         const byItemId = new Map<string, { need: RequirementItemNeed; goalNames: string[] }>();
@@ -838,8 +845,8 @@ export default function SearchDetail(props: {
         [entity?.subtitle, entry?.description],
     );
     const craftingTree = useMemo(
-        () => (detailRef?.kind === "item" && catalogId ? buildCraftingTree(catalogId, counts, inventoryCredits, completedPrereqs) : []),
-        [catalogId, counts, inventoryCredits, completedPrereqs, detailRef?.kind],
+        () => (detailRef?.kind === "item" && catalogId ? buildCraftingTree(catalogId, counts, inventoryCredits, completedPrereqs, worldState?.vaultTrader) : []),
+        [catalogId, counts, inventoryCredits, completedPrereqs, detailRef?.kind, worldState?.vaultTrader],
     );
     const activeRequirement = catalogId ? activeRequirementById.get(String(catalogId)) : undefined;
     const [craftedWithEntries, setCraftedWithEntries] = useState<CraftedWithEntry[]>([]);

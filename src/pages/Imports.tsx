@@ -1,5 +1,6 @@
 import ExportImport from "../components/ExportImport";
 import AlecaFrameImport from "../components/AlecaFrameImport";
+import AlecaFrameDataSupplement from "../components/AlecaFrameDataSupplement";
 import { WorkspaceHero, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 
 export default function Imports() {
@@ -17,6 +18,7 @@ export default function Imports() {
                     />
                 }
             />
+            <AlecaFrameDataSupplement />
             <AlecaFrameImport />
             <ExportImport />
         </div>

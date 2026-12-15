@@ -5,6 +5,7 @@ import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import wfcdReqJson from "../../data/_generated/wfcd-requirements.byCatalogId.auto.json";
 import allItemsLeanJson from "../../data/_generated/warframe-items-all-lean.auto.json";
 import { getWikiBlueprintRequirements } from "./wikiBlueprintRequirements";
+import { getAlecaFrameRuntime } from "../../domain/items/alecaFrameLocalSupplement";
 
 export type ItemRequirement = {
     catalogId: CatalogId;
@@ -12,6 +13,7 @@ export type ItemRequirement = {
 };
 
 export type ItemRequirementEdgeProvenance =
+    | "alecaframe"
     | "wfcd"
     | "lotus-recipe"
     | "wiki-blueprint"
@@ -516,7 +518,28 @@ function isExplicitBlueprintForOutput(blueprintCatalogId: CatalogId, outputCatal
     return hasExplicitRecipeOutput(blueprintCatalogId)
         && getResultItemTypePath(getMergedRecordForCatalogId(blueprintCatalogId)) === catalogIdToLotusPath(outputCatalogId);
 }
+
+function getAlecaFrameRecipeForOutput(outputCatalogId: CatalogId) {
+    const recipes = getAlecaFrameRuntime().recipesByOutput.get(outputCatalogId) ?? [];
+    return recipes.length === 1 ? recipes[0]! : null;
+}
+
+function getAlecaFrameRecipeForBlueprint(blueprintCatalogId: CatalogId) {
+    const recipes = getAlecaFrameRuntime().recipesByBlueprint.get(blueprintCatalogId) ?? [];
+    return recipes.length === 1 ? recipes[0]! : null;
+}
+
 export function getCraftingBlueprintCatalogIdForOutput(outputCatalogId: CatalogId): CatalogId | null {
+    const localRecipe = getAlecaFrameRecipeForOutput(outputCatalogId);
+    if (localRecipe) {
+        return localRecipe.blueprintRequirements.length === 1
+            ? localRecipe.blueprintRequirements[0]!.itemId as CatalogId : null;
+    }
+    return getPublicCraftingBlueprintCatalogIdForOutput(outputCatalogId);
+}
+
+/** Resolve the public identity independently when reconciling local fields. */
+export function getPublicCraftingBlueprintCatalogIdForOutput(outputCatalogId: CatalogId): CatalogId | null {
     const reqMap = parseMap(wfcdReqJson);
     const candidates = new Set<CatalogId>();
 
@@ -540,6 +563,13 @@ export function getCraftingBlueprintCatalogIdForOutput(outputCatalogId: CatalogI
 }
 
 function getCraftingBlueprintEdgeForOutput(outputCatalogId: CatalogId): ItemRequirementEdge | null {
+    const localRecipe = getAlecaFrameRecipeForOutput(outputCatalogId);
+    if (localRecipe) {
+        const localBlueprints = localRecipe.blueprintRequirements;
+        return localBlueprints.length === 1
+            ? { catalogId: localBlueprints[0]!.itemId as CatalogId, count: localBlueprints[0]!.count, provenance: "alecaframe" }
+            : null;
+    }
     const raw = parseMap(wfcdReqJson);
     const uniqueBlueprint = findUniqueBlueprintRecipeCatalogIdProducingOutput(outputCatalogId);
     if (uniqueBlueprint && recipeItemHasMeaningfulRequirements(uniqueBlueprint, raw)) {
@@ -590,6 +620,14 @@ export function resolveItemRequirementGraph(outputCatalogId: CatalogId): ItemReq
     // Case 1: Output is itself a recipe item (Blueprint, component recipe, etc.)
     // =========================
     if (outputIsRecipe) {
+        const localRecipe = getAlecaFrameRecipeForBlueprint(outputCatalogId) ?? getAlecaFrameRecipeForOutput(outputCatalogId);
+        if (localRecipe) {
+            const components = [
+                ...localRecipe.ingredients.map((ingredient) => ({ catalogId: ingredient.itemId as CatalogId, count: ingredient.count })),
+                ...localRecipe.blueprintRequirements.map((blueprint) => ({ catalogId: blueprint.itemId as CatalogId, count: blueprint.count })),
+            ];
+            return { outputCatalogId, edges: toRequirementEdges(outputCatalogId, components, "alecaframe"), terminalReason: null };
+        }
         // Prefer WFCD requirements if keyed by this recipe id.
         const def = raw[String(outputCatalogId)];
         if (def && typeof def === "object") {
@@ -663,6 +701,22 @@ export function resolveItemRequirementGraph(outputCatalogId: CatalogId): ItemReq
             edges: [],
             terminalReason: "market"
         };
+    }
+
+    const localRecipe = getAlecaFrameRecipeForOutput(outputCatalogId);
+    if (localRecipe) {
+        // A blueprint expands to its ingredients. Showing those ingredients
+        // again under the output would count them twice in a crafting tree.
+        const components = localRecipe.blueprintRequirements.length > 0
+            ? localRecipe.blueprintRequirements.map((blueprint) => ({ catalogId: blueprint.itemId as CatalogId, count: blueprint.count }))
+            : localRecipe.ingredients.map((ingredient) => ({ catalogId: ingredient.itemId as CatalogId, count: ingredient.count }));
+        return { outputCatalogId, edges: toRequirementEdges(outputCatalogId, components, "alecaframe"), terminalReason: null };
+    }
+
+    const localBlueprintRecipe = getAlecaFrameRecipeForBlueprint(outputCatalogId);
+    if (localBlueprintRecipe) {
+        const components = localBlueprintRecipe.ingredients.map((ingredient) => ({ catalogId: ingredient.itemId as CatalogId, count: ingredient.count }));
+        return { outputCatalogId, edges: toRequirementEdges(outputCatalogId, components, "alecaframe"), terminalReason: null };
     }
 
     // Primary: WFCD requirements keyed by the output item itself.

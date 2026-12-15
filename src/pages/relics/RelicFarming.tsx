@@ -251,6 +251,8 @@ function TierBadge({ tier }: { tier: string }) {
 }
 
 function AvailBadge({ avail }: { avail: RelicAvailabilityStatus }) {
+    if (avail === "baro") return <span className="text-[9px] text-amber-300 font-semibold shrink-0">BARO</span>;
+    if (avail === "unknown") return <span className="text-[9px] text-slate-400 shrink-0">UNKNOWN</span>;
     if (avail === "prime_resurgence") {
         return (
             <span className="text-[9px] px-1 py-0.5 rounded border border-violet-700/50 bg-violet-950/30 text-violet-300 font-semibold shrink-0">
@@ -402,7 +404,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
     const availabilityByKey = useMemo(() => {
         const map = new Map<string, RelicAvailabilityStatus>();
         for (const relic of allRelics) {
-            map.set(relic.key, getRelicAvailabilityStatus(relic.key, relic.isActive, vaultTrader));
+            map.set(relic.key, getRelicAvailabilityStatus(relic.key, relic.isActive, vaultTrader, relic.availabilityUnknown));
         }
         return map;
     }, [allRelics, vaultTrader]);

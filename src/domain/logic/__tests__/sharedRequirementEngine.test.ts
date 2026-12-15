@@ -35,6 +35,16 @@ function recipe(
 }
 
 describe("shared global requirement allocation", () => {
+    it("blocks internal records while respecting recorded ownership", () => {
+        const plan = buildSharedRequirementPlan({
+            goals: [{ id: "internal", itemId: "key", quantity: 2 }],
+            items: { key: item("key", { isInternal: true, acquisitions: [route("invalid")] }) },
+            recipesByOutput: {}, inventory: { counts: { key: 1 } },
+        });
+        expect(plan.goals[0]).toMatchObject({ owned: 1, remaining: 1, status: "internal" });
+        expect(plan.acquisitionNeeds).toHaveLength(0);
+    });
+
     it("allocates shared stock once across active goals", () => {
         const input: SharedRequirementInput = {
             goals: [

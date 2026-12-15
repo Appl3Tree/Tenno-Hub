@@ -232,8 +232,8 @@
     },
     {
       "source": "official",
-      "dataset": "Digital Extremes published drop tables (reference only; not directly ingested)",
-      "sha256": null,
+      "dataset": "Digital Extremes published drop tables",
+      "sha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
       "observedDate": "2026-12-14",
       "sourceUrl": "https://www.warframe.com/droptables",
       "licenseDisposition": "permitted"
@@ -252,35 +252,35 @@
     "displayableCoverageNote": "The first pass compared all reward IDs to the displayable catalog denominator without checking membership; a comparable subset count is not available."
   },
   "deltaFromBaseline": {
-    "resolvedSourceRows": 7581,
+    "resolvedSourceRows": 7591,
     "unmatchedLabels": -7860,
-    "ambiguousLabels": 279,
-    "rawDropRouteCount": 7352,
-    "allRouteCount": 8362,
-    "routeRewardCatalogIds": 1941,
+    "ambiguousLabels": 269,
+    "rawDropRouteCount": 7420,
+    "allRouteCount": 8430,
+    "routeRewardCatalogIds": 1944,
     "displayableCoverage": null
   },
   "current": {
     "rawSourceRows": 55840,
-    "resolvedSourceRows": 42246,
+    "resolvedSourceRows": 42256,
     "unmatchedLabels": 4893,
-    "ambiguousLabels": 8701,
+    "ambiguousLabels": 8691,
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 429,
-    "duplicateRowsRemoved": 510,
-    "routeCount": 42746,
-    "routeRewardCatalogIds": 4533,
+    "duplicateRowsRemoved": 511,
+    "routeCount": 42814,
+    "routeRewardCatalogIds": 4536,
     "routeRewardCatalogIdsOutsideDisplayable": 1836,
     "displayableCatalogItems": 5998,
-    "catalogItemsWithRoutes": 2697,
-    "catalogItemsWithoutRoutes": 3301,
+    "catalogItemsWithRoutes": 2700,
+    "catalogItemsWithoutRoutes": 3298,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 23,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 3294
+      "unclassifiedGap": 3291
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -310,13 +310,13 @@
       },
       "blueprint": {
         "total": 565,
-        "withRoutes": 214,
-        "withoutRoutes": 351
+        "withRoutes": 215,
+        "withoutRoutes": 350
       },
       "component": {
         "total": 1376,
-        "withRoutes": 723,
-        "withoutRoutes": 653
+        "withRoutes": 725,
+        "withoutRoutes": 651
       },
       "Components": {
         "total": 1936,
@@ -490,8 +490,8 @@
       },
       "Misc": {
         "total": 1320,
-        "withRoutes": 299,
-        "withoutRoutes": 1021
+        "withRoutes": 300,
+        "withoutRoutes": 1020
       },
       "MiscItems": {
         "total": 2,
@@ -585,13 +585,13 @@
       },
       "resource": {
         "total": 323,
-        "withRoutes": 147,
-        "withoutRoutes": 176
+        "withRoutes": 149,
+        "withoutRoutes": 174
       },
       "Resources": {
         "total": 257,
-        "withRoutes": 128,
-        "withoutRoutes": 129
+        "withRoutes": 129,
+        "withoutRoutes": 128
       },
       "secondary": {
         "total": 163,
@@ -667,35 +667,35 @@
     "bySourceKind": {
       "circuit": 11,
       "clan": 53,
-      "enemy": 9385,
-      "event": 142,
+      "enemy": 9390,
+      "event": 143,
       "invasion": 83,
       "market": 581,
-      "mission": 10046,
+      "mission": 10107,
       "nightwave": 36,
       "other": 142,
       "quest": 58,
       "relic": 20124,
-      "vendor": 2085
+      "vendor": 2086
     },
     "byChanceKnowledge": {
-      "conditional": 8395,
-      "known": 31230,
-      "unknown": 3121
+      "conditional": 9209,
+      "known": 30530,
+      "unknown": 3075
     },
     "byCostKnowledge": {
       "known": 2538,
-      "none": 24846,
-      "partially-known": 35,
-      "unknown": 15327
+      "none": 24854,
+      "partially-known": 36,
+      "unknown": 15386
     },
     "byPrerequisiteKnowledge": {
       "partially-known": 386,
-      "unknown": 42360
+      "unknown": 42428
     },
     "byAvailability": {
       "retired": 23,
-      "unknown": 42723
+      "unknown": 42791
     },
     "maintainerOverrides": {
       "schemaVersion": 1,
@@ -714,7 +714,7 @@
       }
     },
     "conflicts": {
-      "probability": 68,
+      "probability": 69,
       "probabilityResolvedByPriority": 0,
       "cost": 0,
       "costResolvedByPriority": 0,
@@ -726,9 +726,9 @@
     "unresolvedByDataset": {
       "external/warframe-drop-data/raw/missionRewards.json": {
         "rows": 11186,
-        "resolved": 7803,
+        "resolved": 7804,
         "missing": 1198,
-        "ambiguous": 2185,
+        "ambiguous": 2184,
         "missingLabelCounts": {
           "2,000 Credits Cache": 38,
           "100 Endo": 132,
@@ -842,7 +842,6 @@
           "Barrel Diffusion": 11,
           "Streamline": 28,
           "Thunderbolt": 11,
-          "Forma": 1,
           "Provoked": 12,
           "Charged Shell": 12,
           "Arcane Steadfast": 1,
@@ -923,9 +922,9 @@
       },
       "external/warframe-drop-data/raw/transientRewards.json": {
         "rows": 781,
-        "resolved": 657,
+        "resolved": 658,
         "missing": 81,
-        "ambiguous": 43,
+        "ambiguous": 42,
         "missingLabelCounts": {
           "900 Endo": 3,
           "1200 Endo": 2,
@@ -984,7 +983,6 @@
           "7500X Kuva": 2,
           "17500X Kuva": 1,
           "100000X Kuva": 1,
-          "Forma": 1,
           "1750X Kuva": 1,
           "3500X Kuva": 1
         }
@@ -1180,9 +1178,9 @@
       },
       "external/warframe-drop-data/raw/sortieRewards.json": {
         "rows": 17,
-        "resolved": 4,
+        "resolved": 5,
         "missing": 5,
-        "ambiguous": 8,
+        "ambiguous": 7,
         "missingLabelCounts": {
           "4000 Endo": 1,
           "Legendary Core": 1,
@@ -1191,7 +1189,6 @@
           "Mod Drop Chance Booster": 1
         },
         "ambiguousLabelCounts": {
-          "Forma": 1,
           "6000X Kuva": 1,
           "Rifle Riven Mod": 1,
           "Pistol Riven Mod": 1,
@@ -1221,9 +1218,9 @@
       },
       "external/warframe-drop-data/raw/resourceByAvatar.json": {
         "rows": 1872,
-        "resolved": 978,
+        "resolved": 983,
         "missing": 812,
-        "ambiguous": 82,
+        "ambiguous": 77,
         "missingLabelCounts": {
           "Region Resource": 811,
           "Powercell": 1
@@ -1232,15 +1229,14 @@
           "Isos": 59,
           "Kuva": 4,
           "Steel Essence": 13,
-          "Forma": 5,
           "Coleoptera Lashalus": 1
         }
       },
       "external/warframe-drop-data/raw/additionalItemByAvatar.json": {
         "rows": 76,
-        "resolved": 51,
+        "resolved": 52,
         "missing": 22,
-        "ambiguous": 3,
+        "ambiguous": 2,
         "missingLabelCounts": {
           "Gas Can": 2,
           "Powercell": 11,
@@ -1256,7 +1252,6 @@
         },
         "ambiguousLabelCounts": {
           "Entrati Lanthorn": 1,
-          "2X Forma": 1,
           "35000X Kuva": 1
         }
       },
@@ -1579,9 +1574,9 @@
       },
       "external/warframe-drop-data/raw/syndicates.json": {
         "rows": 2277,
-        "resolved": 1994,
+        "resolved": 1995,
         "missing": 193,
-        "ambiguous": 90,
+        "ambiguous": 89,
         "missingLabelCounts": {
           "Syndicate Relic Pack (3 X Random Void Relics)": 3,
           "Surging Dash (Excalibur)": 2,
@@ -1738,7 +1733,6 @@
           "Flagellocanth Trophy Blueprint": 1,
           "Myxostomata Trophy Blueprint": 1,
           "Verd-Ie Sentinel Wings": 1,
-          "Forma": 1,
           "Snipetron Blueprint": 1
         }
       }

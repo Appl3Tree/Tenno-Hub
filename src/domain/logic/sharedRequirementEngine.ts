@@ -1,4 +1,5 @@
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
+import type { AcquisitionAvailability } from "../items/routeAvailabilityClassification";
 
 export type RequirementAcquisitionState = "available" | "progression-locked" | "unavailable" | "unknown";
 export type RequirementStatus =
@@ -8,6 +9,7 @@ export type RequirementStatus =
     | "pending"
     | "acquisition-unknown"
     | "unavailable"
+    | "internal"
     | "progression-locked"
     | "cycle"
     | "work-limit";
@@ -16,6 +18,7 @@ export type RequirementAcquisitionOption = {
     sourceId: string;
     label: string;
     state: RequirementAcquisitionState;
+    availability?: AcquisitionAvailability;
     missingPrereqs?: string[];
 };
 
@@ -23,6 +26,7 @@ export type RequirementItemDefinition = {
     itemId: string;
     name: string;
     isBlueprint?: boolean;
+    isInternal?: boolean;
     acquisitions: RequirementAcquisitionOption[];
 };
 
@@ -483,6 +487,7 @@ function makeNode(args: {
 
 function statusWeight(status: RequirementStatus): number {
     if (status === "cycle" || status === "work-limit") return 100;
+    if (status === "internal") return 50;
     if (status === "acquisition-unknown") return 40;
     if (status === "unavailable") return 30;
     if (status === "progression-locked") return 20;
@@ -686,6 +691,7 @@ function planRecipe(args: {
     const childBlockedStatuses = children.map((child) => child.status);
     let status: RequirementStatus;
     if (childBlockedStatuses.includes("cycle") || childBlockedStatuses.includes("work-limit")) status = childBlockedStatuses.includes("cycle") ? "cycle" : "work-limit";
+    else if (childBlockedStatuses.includes("internal")) status = "internal";
     else if (childBlockedStatuses.includes("acquisition-unknown")) status = "acquisition-unknown";
     else if (childBlockedStatuses.includes("unavailable")) status = "unavailable";
     else if (childBlockedStatuses.includes("progression-locked")) status = "progression-locked";
@@ -770,6 +776,12 @@ function planItem(args: {
             state,
             node: makeNode({ input, itemId, requested: quantity, owned, planned, pending, inventoryRecorded, status, action: "none" }),
         };
+    }
+
+    if (item?.isInternal) {
+        recordDemand({ state, input, goalId, itemId, requested: quantity, owned, planned, pending, remainingToPlan });
+        return { state, node: blockedNode({ input, itemId, requested: quantity, owned, planned, pending, status: "internal",
+            uncertainties: ["This is an internal game record and cannot be farmed."] }) };
     }
 
     const guardStatus: RequirementStatus | null = ancestry.has(itemId)

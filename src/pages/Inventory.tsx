@@ -29,7 +29,8 @@ import entratiLabRewardsJson from "../../external/warframe-drop-data/raw/entrati
 import hexRewardsJson from "../../external/warframe-drop-data/raw/hexRewards.json";
 import zarimanRewardsJson from "../../external/warframe-drop-data/raw/zarimanRewards.json";
 import { getRelicByKey } from "../domain/catalog/relicCatalog";
-import { getPrimeAvailabilityStatus, getRelicAvailabilityStatus } from "../domain/catalog/vaultedItems";
+import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
+import { getRelicAvailabilityStatus } from "../domain/catalog/relicAvailability";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { WorkspaceAction, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import {
@@ -579,7 +580,7 @@ export function buildInventorySourceEntries(args: {
       const baseName = drop.location.replace(/\s+\(.*?\)\s*$/, "").trim();
       const relicKey = baseName.replace(/\s+Relic\s*$/i, "").trim().toLowerCase();
       const relic = getRelicByKey(relicKey);
-      const availability = relic ? getRelicAvailabilityStatus(relic.key, relic.isActive, worldState) : "available";
+      const availability = relic ? getRelicAvailabilityStatus(relic.key, relic.isActive, worldState?.vaultTrader, relic.availabilityUnknown) : "unknown";
       const quality = drop.location.match(/\(([^)]+)\)$/)?.[1];
       title = baseName;
       href = `https://wiki.warframe.com/w/${encodeURIComponent(baseName.replace(/\s+/g, "_"))}`;
@@ -2483,7 +2484,8 @@ export default function Inventory() {
       })),
     inventory: { counts, credits: inventoryCredits, arcaneRanks },
     completedPrereqs: effectiveCompletedPrereqs,
-  }), [goals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs]);
+    vaultTrader: worldState?.vaultTrader,
+  }), [goals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs, worldState?.vaultTrader]);
 
   const activeGoalNeedsByCatalogId = useMemo(() => {
     const byItemId = new Map<string, ActiveGoalRequirement[]>();

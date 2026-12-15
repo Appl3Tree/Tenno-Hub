@@ -1,7 +1,17 @@
 # Farming Planner data architecture
 
+## Current runtime architecture
+
+The public catalog and compact source index work without an import. Imports & Backups can select a user-supplied archive for processing in a browser Worker. The normalized supplement is stored atomically in IndexedDB and can be inspected, replaced, validated or removed. The raw archive and personal save are never bundled or sent to a server. The local overlay supplies exact identities, recipes, routes and relic tables to the same shared models used by all planner features.
+
+Public acquisition details use 128 stable hash buckets and an eight-bucket cache. The complete compressed snapshot remains available for generation and validation; normal detail views fetch one bucket. A compact public index resolves local mission locations only when region, node, mode and event identity match recorded public contexts. Rotation and event state remain part of reconciliation. Maintainer overrides take priority, followed by official evidence for the same context, then the local supplement and permitted public sources. Unknown fields stay unknown.
+
+The generated internal-record index keeps hardcoded keys and explicitly internal sources out of farming recommendations while retaining them in the coverage denominator.
+
+The availability index distinguishes explicit permanent, event, rotation and retired evidence. Relic vault markers and active Varzia offers are evaluated separately. Vaulted relics require recorded ownership before their route can be treated as usable. No source window or prerequisite is inferred from a missing record. Earlier descriptions below refer to the previous implementation.
+
 Updated: 2026-12-14
-Status: Milestones 1–4 complete with documented source/coverage gaps; Milestone 5 acceptance is active and the full-suite baseline remains inconclusive.
+Status: M3 is implemented with focused validation. M0, M1, M2, M4 and M5 remain open against their acceptance criteria; see the work status for evidence.
 
 The feature branch is rebased onto `origin/main` at `e6dff85c`. The M0 baseline build is green at `fd9ed145`; the inherited full-suite run is inconclusive. See `FARMING_PLANNER_VALIDATION.md`.
 

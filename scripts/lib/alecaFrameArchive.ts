@@ -243,6 +243,7 @@ export async function refreshAlecaFrameCraftingData(options: {
             categoryItemsByDataset,
             craftsByUUID: crafting.craftsByUUID,
             sourceSha256: sha256,
+            hashText: (value) => createHash("sha256").update(value).digest("hex"),
             onProgress,
         });
         if (normalized.data.recipes.length === 0) throw new Error("No crafting recipes were normalized; source schema may have changed.");

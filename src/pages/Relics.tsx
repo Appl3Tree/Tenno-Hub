@@ -122,14 +122,6 @@ function renderHighlightedText(text: string, query: string, highlightClassName: 
 
 function MissionList({ relic, availability }: { relic: RelicEntry; availability: RelicAvailabilityStatus }) {
     const [expanded, setExpanded] = useState(false);
-    if (relic.missions.length === 0) {
-        if (availability === "prime_resurgence") {
-            return <span className="text-xs text-violet-300/80 italic">Available from Varzia (Prime Resurgence)</span>;
-        }
-        return <span className="text-xs text-red-400/80 italic">No active missions (vaulted)</span>;
-    }
-
-    // Deduplicate by pathLabel, keep highest chance per path
     const missions = useMemo(() => {
         const deduped = new Map<string, { pathLabel: string; rotation: string; chance: number }>();
         for (const m of relic.missions) {
@@ -138,6 +130,17 @@ function MissionList({ relic, availability }: { relic: RelicEntry; availability:
         }
         return Array.from(deduped.values()).sort((a, b) => b.chance - a.chance);
     }, [relic.missions]);
+    if (relic.missions.length === 0 || availability !== "available") {
+        if (availability === "prime_resurgence") {
+            return <span className="text-xs text-violet-300/80 italic">Available from Varzia (Prime Resurgence)</span>;
+        }
+        if (availability === "unknown") {
+            return <span className="text-xs text-slate-400 italic">Current mission availability is unknown</span>;
+        }
+        if (availability === "baro") return <span className="text-xs text-amber-300/80 italic">Baro Ki’Teer offers this relic on rotation</span>;
+        return <span className="text-xs text-red-400/80 italic">No active missions (vaulted)</span>;
+    }
+
     const shown = expanded ? missions : missions.slice(0, 3);
 
     return (
@@ -224,6 +227,7 @@ function RelicCard({
                         PRIME RESURGENCE
                     </span>
                 )}
+                {availability === "baro" && <span className="text-[10px] text-amber-300 font-semibold">BARO ROTATION</span>}
                 {availability === "vaulted" && (
                     <span className="text-[10px] px-1.5 py-0.5 rounded border border-red-700/50 bg-red-950/30 text-red-400 font-semibold shrink-0">
                         VAULTED
@@ -372,7 +376,7 @@ export default function RelicPlanner() {
     const availabilityByRelicKey = useMemo(() => {
         const entries = relicPool.map((sr) => [
             sr.relic.key,
-            getRelicAvailabilityStatus(sr.relic.key, sr.relic.isActive, vaultTrader),
+            getRelicAvailabilityStatus(sr.relic.key, sr.relic.isActive, vaultTrader, sr.relic.availabilityUnknown),
         ] as const);
         return new Map<string, RelicAvailabilityStatus>(entries);
     }, [relicPool, vaultTrader]);
@@ -399,7 +403,7 @@ export default function RelicPlanner() {
             const availability = availabilityByRelicKey.get(sr.relic.key) ?? "vaulted";
             if (availability === "available") active += 1;
             else if (availability === "prime_resurgence") resurgence += 1;
-            else vaulted += 1;
+            else if (availability === "vaulted") vaulted += 1;
         }
         return { active, resurgence, vaulted };
     }, [availabilityByRelicKey, relicPool]);

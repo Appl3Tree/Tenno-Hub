@@ -1,0 +1,6 @@
+/// <reference types="vite/client" />
+
+declare module "7z-wasm/7zz.wasm?url" {
+    const url: string;
+    export default url;
+}

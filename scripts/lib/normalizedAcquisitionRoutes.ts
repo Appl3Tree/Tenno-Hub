@@ -395,10 +395,16 @@ function findSourceCandidate(
     rawName: string,
     explicitCandidates?: CatalogAliasCandidate[],
 ): AliasResolution {
-    const direct = resolveExactCatalogAlias(index, rawName);
-    if (explicitCandidates === undefined) return direct;
-    const byId = new Map(explicitCandidates.map((candidate) => [candidate.catalogId, candidate]));
-    const filtered = (index.get(normalizeAlias(rawName)) ?? []).filter((candidate) => byId.has(candidate.catalogId));
+    const allowed = explicitCandidates ? new Set(explicitCandidates.map((candidate) => candidate.catalogId)) : null;
+    const candidates = (index.get(normalizeAlias(rawName)) ?? []).filter((candidate) => !allowed || allowed.has(candidate.catalogId));
+    // Store wrappers describe purchase entries, not the dropped object. If the
+    // same alias has a gameplay identity, prefer that identity. The items and
+    // mods catalogs also project the exact same mod Lotus path twice; use the
+    // mods namespace for that exact path. Distinct gameplay paths stay ambiguous.
+    const gameplay = candidates.filter((candidate) => !candidate.lotusPath.startsWith("/Lotus/StoreItems/"));
+    const scoped = gameplay.length ? gameplay : candidates;
+    const modPaths = new Set(scoped.filter((candidate) => candidate.catalogId.startsWith("mods:")).map((candidate) => candidate.lotusPath));
+    const filtered = scoped.filter((candidate) => !candidate.catalogId.startsWith("items:") || !modPaths.has(candidate.lotusPath));
     if (filtered.length === 1) return { kind: "resolved", candidate: filtered[0]! };
     if (filtered.length > 1) return { kind: "ambiguous", candidateCount: filtered.length };
     return { kind: "missing" };

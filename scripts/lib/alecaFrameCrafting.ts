@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import {
     FARMING_DATA_SCHEMA_VERSION,
     NormalizedFarmingDataSchema,
@@ -10,6 +9,7 @@ import {
     type SourceEvidence,
 } from "../../src/domain/items/normalizedFarmingData";
 import { ALECA_FRAME_ITEM_CATEGORY_DATASETS } from "./alecaFrameCatalog";
+import { resolveAlecaFrameMissionLocation } from "../../src/domain/items/alecaFrameMissionIdentity";
 
 export type AlecaCraftRole = 0 | 1 | 2;
 
@@ -46,6 +46,8 @@ export type AlecaCraftingInput = {
     basicByPath?: unknown;
     categoryItemsByDataset?: Record<string, unknown[]>;
     sourceSha256?: string | null;
+    /** Stable sync digest hook for browser Workers and the local Node adapter. */
+    hashText?: (value: string) => string;
     onProgress?: (stage: string, counts: Record<string, number>) => void;
 };
 
@@ -103,7 +105,7 @@ function isLotusPath(value: string): boolean {
     return value.startsWith("/Lotus/")
         && !value.includes("\\")
         && !/(^|\/)\.{1,2}(\/|$)/.test(value)
-        && !/[\u0000-\u001f]/.test(value);
+        && Array.from(value).every((character) => character.charCodeAt(0) >= 32);
 }
 
 function normalizeCategories(value: unknown, fallback: unknown): string[] {
@@ -185,12 +187,27 @@ function parseDropQuantity(value: string): { label: string; quantity: number | n
     return { label: match[2]!.trim(), quantity };
 }
 
-function stableLocalRouteId(key: unknown): string {
-    return `local-route:${createHash("sha256").update(JSON.stringify(key)).digest("hex").slice(0, 24)}`;
+function fallbackStableHash(value: string): string {
+    // Two independent 64-bit FNV-1a lanes give deterministic 128-bit IDs in
+    // browsers without importing Node crypto into the Worker bundle.
+    const mask = 0xffffffffffffffffn;
+    const hashLane = (seed: bigint): string => {
+        let hash = seed;
+        for (let index = 0; index < value.length; index += 1) {
+            hash ^= BigInt(value.charCodeAt(index));
+            hash = (hash * 0x100000001b3n) & mask;
+        }
+        return hash.toString(16).padStart(16, "0");
+    };
+    return hashLane(0xcbf29ce484222325n) + hashLane(0x84222325cbf29ce4n);
 }
 
-function stableLocalSourceId(kind: string, value: string): string {
-    const hash = createHash("sha256").update(`${kind}\0${value}`).digest("hex").slice(0, 20);
+function stableLocalRouteId(key: unknown, hashText: (value: string) => string): string {
+    return `local-route:${hashText(JSON.stringify(key)).slice(0, 24)}`;
+}
+
+function stableLocalSourceId(kind: string, value: string, hashText: (value: string) => string): string {
+    const hash = hashText(`${kind}\0${value}`).slice(0, 20);
     return `alecaframe:${kind}:${hash}`;
 }
 
@@ -231,6 +248,7 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
     const basicRoot = asRecord(input.basicByPath);
     const basicItems = asRecord(basicRoot?.items) ?? basicRoot;
     const categoryItems = input.categoryItemsByDataset ?? {};
+    const hashText = input.hashText ?? fallbackStableHash;
     const report = (stage: string, counts: Record<string, number>): void => input.onProgress?.(stage, counts);
     if (!roots) {
         return {
@@ -678,12 +696,14 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
                         ? itemsByPath.get([...matchingBasePaths][0]!)?.catalogId
                         : undefined;
                 const locationLabel = safeText(drop.location);
-                const sourceId = isRelicSource && sourceRelicPath
-                    ? stableLocalSourceId("relic", sourceRelicPath)
+                const mission = isRelicSource ? null : resolveAlecaFrameMissionLocation(locationLabel);
+                const sourceId = mission?.sourceId ?? (isRelicSource && sourceRelicPath
+                    ? stableLocalSourceId("relic", sourceRelicPath, hashText)
                     : locationLabel
-                        ? stableLocalSourceId("location", `${dataset}:${locationLabel}`)
-                        : "alecaframe:unknown";
+                    ? stableLocalSourceId("location", `${dataset}:${locationLabel}`, hashText)
+                        : "alecaframe:unknown");
                 const routeContext: AcquisitionRoute["context"] = {
+                    ...mission?.context,
                     tableId: isRelicSource && sourceRelicPath ? `relic-opening/${sourceRelicPath}` : `json/${dataset}.json`,
                     ...(locationLabel && !isRelicSource ? { locationLabel } : {}),
                     ...(isRelicSource && sourceRelic ? { variant: sourceRelic.displayName ?? sourceRelic.lotusPath } : {}),
@@ -707,7 +727,7 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
                     ...(sourceRelicPath ? [makeEvidence(`json/${dataset}.json`, recordEvidencePath, `drops[${dropIndex}].uniqueName`, isRelicSource ? "verified" : "unknown")] : []),
                 ];
                 const route: AcquisitionRoute = {
-                    id: stableLocalRouteId({ dataset, recordPath: recordEvidencePath, recordIndex, dropIndex, rewardItemId: rewardCandidate.catalogId, sourceId, quantity }),
+                    id: stableLocalRouteId({ dataset, recordPath: recordEvidencePath, recordIndex, dropIndex, rewardItemId: rewardCandidate.catalogId, sourceId, quantity }, hashText),
                     rewardItemId: rewardCandidate.catalogId,
                     rewardAlias: {
                         value: rawRewardLabel,
@@ -719,7 +739,7 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
                         evidence: blueprintLinkEvidence ?? rewardCandidate.evidence[0] ?? evidence[0]!,
                     },
                     sourceId,
-                    sourceKind: isRelicSource ? "relic" : "unknown",
+                    sourceKind: isRelicSource ? "relic" : mission ? "mission" : "unknown",
                     context: routeContext,
                     quantityMin: quantity,
                     quantityMax: quantity,
@@ -752,7 +772,7 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
             : matchingBasePaths?.size === 1
                 ? itemsByPath.get([...matchingBasePaths][0]!)?.catalogId
                 : undefined;
-        const sourceId = stableLocalSourceId("relic", relicPath);
+        const sourceId = stableLocalSourceId("relic", relicPath, hashText);
         const relicContext: AcquisitionRoute["context"] = {
             tableId: `relic-opening/${relicPath}`,
             variant: relicItem.displayName ?? relicPath,
@@ -778,7 +798,7 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
                 const parsed = parseDropQuantity(rewardName);
                 const rewardEvidence = makeEvidence("json/Relics.json", relicPath, `rewards[${rewardIndex}].item.uniqueName`, "verified");
                 const route: AcquisitionRoute = {
-                    id: stableLocalRouteId({ dataset: "json/Relics.json", relicPath, rewardIndex, rewardPath, sourceId, refinement }),
+                    id: stableLocalRouteId({ dataset: "json/Relics.json", relicPath, rewardIndex, rewardPath, sourceId, refinement }, hashText),
                     rewardItemId: rewardCandidate.catalogId,
                     rewardAlias: {
                         value: rewardName,
@@ -822,10 +842,10 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
                     ? safeText(locationRow)
                     : safeText(asRecord(locationRow)?.location);
                 if (!locationLabel) continue;
-                const locationSourceId = stableLocalSourceId("location", locationLabel);
+                const locationSourceId = stableLocalSourceId("location", locationLabel, hashText);
                 const locationEvidence = makeEvidence("json/Relics.json", relicPath, `locations[${locationIndex}]`, "verified");
                 acquisitionRoutes.push({
-                    id: stableLocalRouteId({ dataset: "json/Relics.json", relicPath, locationIndex, locationLabel, sourceId: locationSourceId }),
+                    id: stableLocalRouteId({ dataset: "json/Relics.json", relicPath, locationIndex, locationLabel, sourceId: locationSourceId }, hashText),
                     rewardItemId: relicItem.catalogId,
                     rewardAlias: {
                         value: relicItem.displayName ?? relicPath,
@@ -863,9 +883,9 @@ export function normalizeAlecaFrameCrafting(input: AlecaCraftingInput): AlecaCra
     const reconciledRoutes: AcquisitionRoute[] = [];
     const candidateRouteIndices = new Map<string, number[]>();
     const isExactRelicReward = (route: AcquisitionRoute): boolean => route.evidence.some((row) =>
-        row.dataset === "json/Relics.json" && row.field.startsWith("rewards["));
+        row.dataset === "json/Relics.json" && row.field?.startsWith("rewards[") === true);
     const isCategoryDrop = (route: AcquisitionRoute): boolean => route.evidence.some((row) =>
-        row.dataset.startsWith("json/") && row.field.startsWith("drops["));
+        row.dataset.startsWith("json/") && row.field?.startsWith("drops[") === true);
     for (const route of acquisitionRoutes) {
         if (route.sourceKind !== "relic" || (!isExactRelicReward(route) && !isCategoryDrop(route))) {
             reconciledRoutes.push(route);
