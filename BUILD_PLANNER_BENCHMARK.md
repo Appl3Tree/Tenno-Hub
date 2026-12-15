@@ -1,3 +1,7 @@
+# D361-HEAT-ARMOR-STAGE-BOUNDARIES-20261215
+
+The regression checks hits immediately before and at the first Heat armor ramp and recovery transitions. It compares damage against the existing 0%, 15%, 50% and 40% strip stages. Shared damage tests pass 561/561.
+
 # D360-POST-PRECISION-EXPECTED-TTK-20261215
 
 The D351 Expected TTK audit was repeated after D358 using `scripts/auditExpectedTtkFullPool.ts` and the same target and capacity settings. The three scores and neighbor counts reproduced D351 with no improving move. Local Node optimizer times were 266.48 / 60.40 / 49.32 seconds. These are not browser timings.

@@ -9025,16 +9025,23 @@ function getHeatArmorStripAtTime(
     if (!state || state.activeWeight <= 0 || statusDurationMultiplier <= 0) return 0;
     const rampStepSeconds = 0.5 * statusDurationMultiplier;
     const rampSteps = [0, 0.15, 0.3, 0.4, 0.5];
-    const rampIndex = Math.max(0, Math.min(rampSteps.length - 1,
-        Math.floor((time - state.firstAppliedAt) / rampStepSeconds + 1e-9)));
-    const stripAtExpiration = rampSteps[rampIndex];
     const statusExpiration = state.lastAppliedAt + state.durationSeconds;
-    if (time <= statusExpiration + 1e-9) return stripAtExpiration * state.activeWeight;
+    const rampTime = Math.min(time, statusExpiration);
+    let rampIndex = 0;
+    while (rampIndex + 1 < rampSteps.length &&
+        !isAfterEncounterTime(state.firstAppliedAt + (rampIndex + 1) * rampStepSeconds, rampTime)) {
+        rampIndex++;
+    }
+    const stripAtExpiration = rampSteps[rampIndex];
+    if (!isAfterEncounterTime(time, statusExpiration)) return stripAtExpiration * state.activeWeight;
 
     const recoveryStepSeconds = Math.max(0.001, state.durationSeconds / 4);
     const recoverySteps = [0.5, 0.4, 0.3, 0.15, 0];
-    const recoveryIndex = Math.max(0, Math.min(recoverySteps.length - 1,
-        Math.floor((time - statusExpiration) / recoveryStepSeconds + 1e-9)));
+    let recoveryIndex = 0;
+    while (recoveryIndex + 1 < recoverySteps.length &&
+        !isAfterEncounterTime(statusExpiration + (recoveryIndex + 1) * recoveryStepSeconds, time)) {
+        recoveryIndex++;
+    }
     return Math.min(stripAtExpiration, recoverySteps[recoveryIndex]) * state.activeWeight;
 }
 

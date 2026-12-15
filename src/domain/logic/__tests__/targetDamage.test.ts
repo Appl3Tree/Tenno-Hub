@@ -5220,6 +5220,22 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 10);
     });
 
+    it("changes Heat armor strip only at the scheduled ramp boundary", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 2_700, faction: "", attackIntervalSeconds: 0.5, maxAttacks: 2,
+            forcedStatusApplicationsPerAttackByType: { heat: 1 },
+        };
+        const unstripped = 100 * (1 - 0.9);
+        const stripped = 100 * (1 - 0.9 * Math.sqrt(0.85));
+        expect(simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 0.5 - 5e-10 })
+            .directDamageByPool.health).toBeCloseTo(2 * unstripped, 10);
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health)
+            .toBeCloseTo(unstripped + stripped, 10);
+        expect(simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 0.5 + 5e-10 })
+            .directDamageByPool.health).toBeCloseTo(unstripped + stripped, 10);
+    });
+
     it("weights Cold critical damage by the probability that a stack is active", () => {
         const expectedColdStacks = 1.5;
         const probabilityOfAnyColdStack = 1 - Math.exp(-expectedColdStacks);
@@ -7919,6 +7935,19 @@ describe("finite expected-value weapon encounters", () => {
 
         expect(result.attacks).toBe(2);
         expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 10);
+    });
+
+    it("keeps Heat armor recovery stages separate at their boundaries", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 2_700, faction: "", attackIntervalSeconds: 7.5, maxAttacks: 2,
+            forcedStatusApplicationsPerAttackByType: { heat: 1 },
+        };
+        const damage = (strip: number) => 100 * (1 - 0.9 * Math.sqrt(1 - strip));
+        expect(simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 7.5 - 5e-10 })
+            .directDamageByPool.health).toBeCloseTo(damage(0) + damage(0.5), 10);
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health)
+            .toBeCloseTo(damage(0) + damage(0.4), 10);
     });
 
     it("reduces direct body-hit damage during the 0.1-second enemy Shield Gate", () => {

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D361 — Heat armor stage boundaries
+
+Heat armor stripping and recovery now advance at their scheduled stage times with floating-point roundoff tolerance. A hit 0.5 ns before the first ramp or recovery stage no longer receives the next stage early. The shared damage tests pass 561/561.
+
 ## D360 — Post-precision Expected TTK audit
 
 On Corpus with 2M Health, 500k Shields, 500k Overguard and 300 Armor, Realistic Expected TTK scores are 3.922866 / 4.686813 / 23.999986 seconds for Braton Prime / Lex Prime / Gram Prime. No improvement appeared across 224 / 338 / 293 exact legal one-mod neighbors. The in-app Underframe request remains queued, so current native ranking is unverified.
