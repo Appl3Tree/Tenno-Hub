@@ -12939,3 +12939,7 @@ Ordinary timed on-kill effects now share the deterministic repeated-target stack
 The saved Underframe lists and current optimizer candidates were rescored with the same Tenno-Hub Realistic Expected TTK model. Lex Prime scored 1.731s versus 1.154s, Braton Prime 43.000s versus 22.000s, Gram Prime 46.129s versus 27.000s, and Acceltra Prime 6.100s versus 2.842s. Both lists were capacity-legal within three Forma. These are shared-model build-choice results with differing original capture targets and objectives. Native parity and broad Underframe superiority remain unverified. Desktop optimizer times were 109–256s per profile, which do not measure browser worker latency.
 
 Fixture `scripts/fixtures/tennohubUnderframeCrossClassKillCadenceD37920261215.json`. Reproduce with `npx tsx scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=<path>`.
+
+# D381-COMPACT-ENCOUNTER-CACHE-20261215
+
+Finite-search cache entries retain score, kill time and attack count. Shared rank and Exilus oracles pass. A full mixed-defense one-mod regression exceeded its configured timeout during the local run, leaving its result unverified. The production build and worker parity checks pass. No browser latency improvement is claimed.

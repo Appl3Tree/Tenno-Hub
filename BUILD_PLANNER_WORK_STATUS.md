@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D381 — Compact finite-search cache
+
+The finite-search cache now retains objective score, kill time and attack count without retaining each full encounter report. Shared rank and Exilus oracles, focused cadence tests, TypeScript, lint, production build and worker parity pass. The full mixed-defense neighborhood test exceeded its 120-second timeout under local load, so that test has no passing result for this change. Browser worker latency remains unmeasured.
+
 ## D378 — Shared kill cadence
 
 Realistic Expected TTK now estimates ordinary timed kill bonuses using the repeated-target cadence already used for Galvanized per-status bonuses. Headshot and weak-point kill estimates also receive that cadence. Fixed-window scoring still begins without prior kills. This is a bounded steady-state approximation across identical targets, not a simulation of individual kills or opening buff ramp. Shared damage tests, focused optimizer regressions, TypeScript, lint, production build and worker parity pass.

@@ -1692,16 +1692,14 @@ function scoreEffects(
         ).primaryScore;
     }
     const normalizedArcaneEffect = arcaneEffect ? normalizeArcaneEffect(arcaneEffect) : null;
-    const hasKillCadenceEffect = [...effects, normalizedArcaneEffect].some((effect) =>
+    const hasGalvanizedPerStatusKillEffect = weapon.selectedAttackIsAreaDamage !== true &&
+        [...effects, normalizedArcaneEffect].some((effect) =>
             effect?.conditionalEffects?.some((conditional) =>
-                goal === "timeToKill"
-                    ? ["onKill", "onHeadshotKill", "onWeakPointKill"].includes(conditional.trigger)
-                    : weapon.selectedAttackIsAreaDamage !== true && conditional.trigger === "onKill" &&
-                        (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
+                conditional.trigger === "onKill" && (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
             ) === true,
         );
     const usesRealisticState = (scoringConditionalState?.mode ?? DEFAULT_CONDITIONAL_STATE.mode) === "realistic";
-    if (!hasKillCadenceEffect || !usesRealisticState || goal === "meleeDps") {
+    if (!hasGalvanizedPerStatusKillEffect || !usesRealisticState || goal === "meleeDps") {
         return scoreEffectsCore(
             weapon, effects, goal, targetFaction, arcaneEffect, targetProfileOverride,
             scoringConditionalState, meleeStanceCombo,
@@ -4150,6 +4148,12 @@ function getEncounterBurstTiming(weapon: WeaponEntry, effectiveFireRate: number)
     };
 }
 
+type CachedEncounterScore = {
+    score: number;
+    timeToKillSeconds: number | null;
+    attacks: number;
+};
+
 function refineBuildByExpectedEncounter(
     weapon: WeaponEntry,
     initialSlots: (ModEntry | null)[],
@@ -4164,11 +4168,7 @@ function refineBuildByExpectedEncounter(
     expectedEncounterSeeds: Array<{ mods: ModEntry[]; ranks: number[] }> = [],
     passLimitOverride?: number,
     refineAlternateWindowSeeds = true,
-    sharedExactCache?: Map<string, {
-        score: number;
-        timeToKillSeconds: number | null;
-        encounter: ExpectedWeaponEncounterResult | null;
-    }>,
+    sharedExactCache?: Map<string, CachedEncounterScore>,
 ): {
     slots: (ModEntry | null)[];
     ranks: number[];
@@ -4214,11 +4214,7 @@ function refineBuildByExpectedEncounter(
         ...extraEffects,
         ...(scoringArcaneEffect ? [normalizeArcaneEffect(scoringArcaneEffect)] : []),
     ];
-    const exactCache = sharedExactCache ?? new Map<string, {
-        score: number;
-        timeToKillSeconds: number | null;
-        encounter: ExpectedWeaponEncounterResult | null;
-    }>();
+    const exactCache = sharedExactCache ?? new Map<string, CachedEncounterScore>();
     const exactScore = (
         mods: (ModEntry | null)[],
         modRanks: number[],
@@ -4240,8 +4236,15 @@ function refineBuildByExpectedEncounter(
             opts.conditionalState,
             isFiniteWindowDpsGoal(goal) ? FIXED_WINDOW_DPS_SECONDS : undefined,
         );
-        exactCache.set(key, evaluated);
-        return evaluated;
+        // Search only needs the objective and attack count. Retaining the full
+        // encounter for every proposal also retains its status and pool reports.
+        const compact = {
+            score: evaluated.score,
+            timeToKillSeconds: evaluated.timeToKillSeconds,
+            attacks: evaluated.encounter?.attacks ?? 0,
+        };
+        exactCache.set(key, compact);
+        return compact;
     };
     const selectProposalArcaneEffect = (mods: (ModEntry | null)[], modRanks: number[]) => {
         if (!opts.optimizeArcane || !opts.arcaneCandidates?.length) return currentArcaneEffect;
@@ -6211,7 +6214,7 @@ function refineBuildByExpectedEncounter(
             const mutableSlotIndexes = slots.flatMap((mod, index) => mod && !lockedSlots[index] ? [index] : []);
             if (
                 current.timeToKillSeconds !== null &&
-                (current.encounter?.attacks ?? 0) >= ENCOUNTER_TTK_MULTI_SWAP_MIN_ATTACKS &&
+                current.attacks >= ENCOUNTER_TTK_MULTI_SWAP_MIN_ATTACKS &&
                 nonEmptyPoolCount >= 2 &&
                 mutableSlotIndexes.length >= ENCOUNTER_TTK_MULTI_SWAP_SIZE
             ) {
@@ -6740,7 +6743,7 @@ function refineBuildByExpectedEncounter(
             current = {
                 score: alternate.score,
                 timeToKillSeconds: alternate.timeToKillSeconds,
-                encounter: null,
+                attacks: 0,
             };
             refined = true;
         }
