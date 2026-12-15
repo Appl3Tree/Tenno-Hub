@@ -1,3 +1,11 @@
+# D316–D318-PROXY-SCORING-OVERHEAD-20261214
+
+A search-local score cache trial had zero hits across 51,509 entries and was removed. A status-condition preview diagnostic also recorded zero calls for the mixed-defense Gram profile. The proxy scorer now prepares Acid Shells, Thermagnetic Shells and Combustion Beam only for Burst, where their existing scoring rules apply.
+
+On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)`, Braton / Lex / Gram reproduce 235,143.747862 / 298,696.248458 / 59,862.383012 DPS and the recorded builds. Local Node optimizer times were 189.24 / 129.36 / 105.81s. Braton and Lex ran concurrently. These uncontrolled timings do not establish a speedup or browser Worker latency. TypeScript, focused ESLint and four focused Burst tests pass.
+
+Reproduce the Gram run with `npx tsx scripts/auditFixedWindowDpsFullPool.ts --weapon="Gram Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --optimizer-only`.
+
 # D313–D315-GRAM-SEARCH-DIAGNOSTICS-20261214
 
 The Gram Prime / Grineer / 2.1B Health / 2,700 Armor / Realistic strict-window optimizer was interrupted after exceeding the local diagnostic window. A separate fixed-list replay completed under D311. No current optimizer result was obtained for that target.

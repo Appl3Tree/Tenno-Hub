@@ -1443,194 +1443,196 @@ function scoreEffectsCore(
     // Acid Shells is a Sobek on-kill explosion. The bounded Burst group
     // estimate emits one non-critical, non-status explosion only when the
     // expected direct Normal Attack hit kills a fresh health-only primary.
-    const acidShellsEffect = effects.reduce((total, effect) => ({
-        acidShellsCorrosiveDamage: total.acidShellsCorrosiveDamage + (effect?.acidShellsCorrosiveDamage ?? 0),
-        acidShellsMaxHealthPercent: total.acidShellsMaxHealthPercent + (effect?.acidShellsMaxHealthPercent ?? 0),
-        acidShellsRadiusMeters: Math.max(total.acidShellsRadiusMeters, effect?.acidShellsRadiusMeters ?? 0),
-    }), {
-        acidShellsCorrosiveDamage: 0,
-        acidShellsMaxHealthPercent: 0,
-        acidShellsRadiusMeters: 0,
-    });
-    const acidShellsEnemyCount = normalizeAcidShellsEnemyCount(targetProfileOverride?.nearbyAcidShellsEnemyCount);
-    const acidShellsAverageDistance = normalizeAcidShellsAverageDistanceMeters(
-        targetProfileOverride?.nearbyAcidShellsAverageDistanceMeters,
-    );
-    const acidShellsContext = {
-        selectedWeaponName: weapon.name,
-        selectedAttackName: weapon.selectedAttackName,
-        selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
-        targetHasOverguard: pools.overguard > 0,
-        targetHasShields: pools.shields > 0,
-        selectedAcidShellsEnemyCount: acidShellsEnemyCount,
-        selectedAcidShellsAverageDistanceMeters: acidShellsAverageDistance,
-        selectedGoal: goal,
-    };
-    if (isAcidShellsBurstContextSupported(acidShellsEffect, acidShellsContext)) {
-        const falloff = acidShellsEffect.acidShellsRadiusMeters > 0
-            ? Math.max(0, 1 - acidShellsAverageDistance / acidShellsEffect.acidShellsRadiusMeters)
-            : 0;
-        const expectedPrimaryHit = calculateDirectDamageToInitialPools({
-            damageByType: modded.damageBreakdown,
-            health: pools.health,
-            shields: pools.shields,
-            overguard: pools.overguard,
-            armor: pools.armor,
-            armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
-            faction: targetFaction,
-            factionDamageBonus: modded.factionDamageBonus,
-            viralHealthDamageBonus: modded.viralHealthDamageBonus,
-            magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
-            expectedHitDamageMultiplier: critMultiplier,
-            expectedDamageMultiplier: modded.damageWeightedMultishot,
-            singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
-            damageRampMultiplier,
+    if (goal === "burst") {
+        const acidShellsEffect = effects.reduce((total, effect) => ({
+            acidShellsCorrosiveDamage: total.acidShellsCorrosiveDamage + (effect?.acidShellsCorrosiveDamage ?? 0),
+            acidShellsMaxHealthPercent: total.acidShellsMaxHealthPercent + (effect?.acidShellsMaxHealthPercent ?? 0),
+            acidShellsRadiusMeters: Math.max(total.acidShellsRadiusMeters, effect?.acidShellsRadiusMeters ?? 0),
+        }), {
+            acidShellsCorrosiveDamage: 0,
+            acidShellsMaxHealthPercent: 0,
+            acidShellsRadiusMeters: 0,
         });
-        if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
-            const maxHealthProxy = Number.isFinite(targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath)
-                ? Math.max(0, targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath ?? 0)
-                : pools.health;
-            const neighborHit = calculateDirectDamageToInitialPools({
-                damageByType: {
-                    corrosive: acidShellsEffect.acidShellsCorrosiveDamage * falloff,
-                    blast: maxHealthProxy * acidShellsEffect.acidShellsMaxHealthPercent * falloff,
-                },
+        const acidShellsEnemyCount = normalizeAcidShellsEnemyCount(targetProfileOverride?.nearbyAcidShellsEnemyCount);
+        const acidShellsAverageDistance = normalizeAcidShellsAverageDistanceMeters(
+            targetProfileOverride?.nearbyAcidShellsAverageDistanceMeters,
+        );
+        const acidShellsContext = {
+            selectedWeaponName: weapon.name,
+            selectedAttackName: weapon.selectedAttackName,
+            selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
+            targetHasOverguard: pools.overguard > 0,
+            targetHasShields: pools.shields > 0,
+            selectedAcidShellsEnemyCount: acidShellsEnemyCount,
+            selectedAcidShellsAverageDistanceMeters: acidShellsAverageDistance,
+            selectedGoal: goal,
+        };
+        if (isAcidShellsBurstContextSupported(acidShellsEffect, acidShellsContext)) {
+            const falloff = acidShellsEffect.acidShellsRadiusMeters > 0
+                ? Math.max(0, 1 - acidShellsAverageDistance / acidShellsEffect.acidShellsRadiusMeters)
+                : 0;
+            const expectedPrimaryHit = calculateDirectDamageToInitialPools({
+                damageByType: modded.damageBreakdown,
                 health: pools.health,
                 shields: pools.shields,
                 overguard: pools.overguard,
                 armor: pools.armor,
+                armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
                 faction: targetFaction,
                 factionDamageBonus: modded.factionDamageBonus,
-                expectedHitDamageMultiplier: 1,
-                expectedDamageMultiplier: 1,
+                viralHealthDamageBonus: modded.viralHealthDamageBonus,
+                magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
+                expectedHitDamageMultiplier: critMultiplier,
+                expectedDamageMultiplier: modded.damageWeightedMultishot,
+                singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
+                damageRampMultiplier,
             });
-            score += neighborHit.totalDamage * acidShellsEnemyCount * modded.burstFireRate;
+            if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
+                const maxHealthProxy = Number.isFinite(targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath)
+                    ? Math.max(0, targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath ?? 0)
+                    : pools.health;
+                const neighborHit = calculateDirectDamageToInitialPools({
+                    damageByType: {
+                        corrosive: acidShellsEffect.acidShellsCorrosiveDamage * falloff,
+                        blast: maxHealthProxy * acidShellsEffect.acidShellsMaxHealthPercent * falloff,
+                    },
+                    health: pools.health,
+                    shields: pools.shields,
+                    overguard: pools.overguard,
+                    armor: pools.armor,
+                    faction: targetFaction,
+                    factionDamageBonus: modded.factionDamageBonus,
+                    expectedHitDamageMultiplier: 1,
+                    expectedDamageMultiplier: 1,
+                });
+                score += neighborHit.totalDamage * acidShellsEnemyCount * modded.burstFireRate;
+            }
         }
-    }
 
-    // Thermagnetic Shells scores one rank-scaled Magnetic/Max-Health Blast
-    // explosion for each expected direct kill in a bounded Detron Burst group.
-    const thermomagneticShellsEffect = effects.reduce((total, effect) => ({
-        thermomagneticShellsMagneticDamage: total.thermomagneticShellsMagneticDamage + (effect?.thermomagneticShellsMagneticDamage ?? 0),
-        thermomagneticShellsMaxHealthPercent: total.thermomagneticShellsMaxHealthPercent + (effect?.thermomagneticShellsMaxHealthPercent ?? 0),
-        thermomagneticShellsRadiusMeters: Math.max(total.thermomagneticShellsRadiusMeters, effect?.thermomagneticShellsRadiusMeters ?? 0),
-    }), {
-        thermomagneticShellsMagneticDamage: 0,
-        thermomagneticShellsMaxHealthPercent: 0,
-        thermomagneticShellsRadiusMeters: 0,
-    });
-    const thermomagneticShellsEnemyCount = normalizeThermomagneticShellsEnemyCount(
-        targetProfileOverride?.nearbyThermomagneticShellsEnemyCount,
-    );
-    const thermomagneticShellsAverageDistance = normalizeThermomagneticShellsAverageDistanceMeters(
-        targetProfileOverride?.nearbyThermomagneticShellsAverageDistanceMeters,
-    );
-    const thermomagneticShellsContext = {
-        selectedWeaponName: weapon.name,
-        selectedAttackName: weapon.selectedAttackName,
-        selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
-        targetHasOverguard: pools.overguard > 0,
-        targetHasShields: pools.shields > 0,
-        selectedThermomagneticShellsEnemyCount: thermomagneticShellsEnemyCount,
-        selectedThermomagneticShellsAverageDistanceMeters: thermomagneticShellsAverageDistance,
-        selectedGoal: goal,
-    };
-    if (isThermomagneticShellsBurstContextSupported(thermomagneticShellsEffect, thermomagneticShellsContext)) {
-        const falloff = thermomagneticShellsEffect.thermomagneticShellsRadiusMeters > 0
-            ? Math.max(0, 1 - thermomagneticShellsAverageDistance / thermomagneticShellsEffect.thermomagneticShellsRadiusMeters)
-            : 0;
-        const expectedPrimaryHit = calculateDirectDamageToInitialPools({
-            damageByType: modded.damageBreakdown,
-            health: pools.health,
-            shields: pools.shields,
-            overguard: pools.overguard,
-            armor: pools.armor,
-            armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
-            faction: targetFaction,
-            factionDamageBonus: modded.factionDamageBonus,
-            viralHealthDamageBonus: modded.viralHealthDamageBonus,
-            magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
-            expectedHitDamageMultiplier: critMultiplier,
-            expectedDamageMultiplier: modded.damageWeightedMultishot,
-            singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
-            damageRampMultiplier,
+        // Thermagnetic Shells scores one rank-scaled Magnetic/Max-Health Blast
+        // explosion for each expected direct kill in a bounded Detron Burst group.
+        const thermomagneticShellsEffect = effects.reduce((total, effect) => ({
+            thermomagneticShellsMagneticDamage: total.thermomagneticShellsMagneticDamage + (effect?.thermomagneticShellsMagneticDamage ?? 0),
+            thermomagneticShellsMaxHealthPercent: total.thermomagneticShellsMaxHealthPercent + (effect?.thermomagneticShellsMaxHealthPercent ?? 0),
+            thermomagneticShellsRadiusMeters: Math.max(total.thermomagneticShellsRadiusMeters, effect?.thermomagneticShellsRadiusMeters ?? 0),
+        }), {
+            thermomagneticShellsMagneticDamage: 0,
+            thermomagneticShellsMaxHealthPercent: 0,
+            thermomagneticShellsRadiusMeters: 0,
         });
-        if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
-            const maxHealthProxy = Number.isFinite(targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath)
-                ? Math.max(0, targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath ?? 0)
-                : pools.health / (targetProfileOverride?.isSteelPathTarget === true ? 2.5 : 1);
-            const neighborHit = calculateDirectDamageToInitialPools({
-                damageByType: {
-                    magnetic: thermomagneticShellsEffect.thermomagneticShellsMagneticDamage * falloff,
-                    blast: maxHealthProxy * thermomagneticShellsEffect.thermomagneticShellsMaxHealthPercent * falloff,
-                },
+        const thermomagneticShellsEnemyCount = normalizeThermomagneticShellsEnemyCount(
+            targetProfileOverride?.nearbyThermomagneticShellsEnemyCount,
+        );
+        const thermomagneticShellsAverageDistance = normalizeThermomagneticShellsAverageDistanceMeters(
+            targetProfileOverride?.nearbyThermomagneticShellsAverageDistanceMeters,
+        );
+        const thermomagneticShellsContext = {
+            selectedWeaponName: weapon.name,
+            selectedAttackName: weapon.selectedAttackName,
+            selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
+            targetHasOverguard: pools.overguard > 0,
+            targetHasShields: pools.shields > 0,
+            selectedThermomagneticShellsEnemyCount: thermomagneticShellsEnemyCount,
+            selectedThermomagneticShellsAverageDistanceMeters: thermomagneticShellsAverageDistance,
+            selectedGoal: goal,
+        };
+        if (isThermomagneticShellsBurstContextSupported(thermomagneticShellsEffect, thermomagneticShellsContext)) {
+            const falloff = thermomagneticShellsEffect.thermomagneticShellsRadiusMeters > 0
+                ? Math.max(0, 1 - thermomagneticShellsAverageDistance / thermomagneticShellsEffect.thermomagneticShellsRadiusMeters)
+                : 0;
+            const expectedPrimaryHit = calculateDirectDamageToInitialPools({
+                damageByType: modded.damageBreakdown,
                 health: pools.health,
                 shields: pools.shields,
                 overguard: pools.overguard,
                 armor: pools.armor,
+                armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
                 faction: targetFaction,
                 factionDamageBonus: modded.factionDamageBonus,
-                expectedHitDamageMultiplier: 1,
-                expectedDamageMultiplier: 1,
+                viralHealthDamageBonus: modded.viralHealthDamageBonus,
+                magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
+                expectedHitDamageMultiplier: critMultiplier,
+                expectedDamageMultiplier: modded.damageWeightedMultishot,
+                singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
+                damageRampMultiplier,
             });
-            score += neighborHit.totalDamage * thermomagneticShellsEnemyCount * modded.burstFireRate;
+            if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
+                const maxHealthProxy = Number.isFinite(targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath)
+                    ? Math.max(0, targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath ?? 0)
+                    : pools.health / (targetProfileOverride?.isSteelPathTarget === true ? 2.5 : 1);
+                const neighborHit = calculateDirectDamageToInitialPools({
+                    damageByType: {
+                        magnetic: thermomagneticShellsEffect.thermomagneticShellsMagneticDamage * falloff,
+                        blast: maxHealthProxy * thermomagneticShellsEffect.thermomagneticShellsMaxHealthPercent * falloff,
+                    },
+                    health: pools.health,
+                    shields: pools.shields,
+                    overguard: pools.overguard,
+                    armor: pools.armor,
+                    faction: targetFaction,
+                    factionDamageBonus: modded.factionDamageBonus,
+                    expectedHitDamageMultiplier: 1,
+                    expectedDamageMultiplier: 1,
+                });
+                score += neighborHit.totalDamage * thermomagneticShellsEnemyCount * modded.burstFireRate;
+            }
         }
-    }
 
-    // Combustion Beam emits one flat Blast event after a qualifying primary
-    // Beam kill. Keep it separate from weapon damage: the sourced explosion
-    // has no crit/status chance and only inherits faction damage bonuses.
-    const combustionBeamEffect = effects.reduce((total, effect) => ({
-        combustionBeamBlastDamage: total.combustionBeamBlastDamage + (effect?.combustionBeamBlastDamage ?? 0),
-        combustionBeamRadiusMeters: Math.max(total.combustionBeamRadiusMeters, effect?.combustionBeamRadiusMeters ?? 0),
-    }), { combustionBeamBlastDamage: 0, combustionBeamRadiusMeters: 0 });
-    const combustionBeamEnemyCount = normalizeCombustionBeamEnemyCount(
-        targetProfileOverride?.nearbyCombustionBeamEnemyCount,
-    );
-    const combustionBeamAverageDistance = normalizeCombustionBeamAverageDistanceMeters(
-        targetProfileOverride?.nearbyCombustionBeamAverageDistanceMeters,
-    );
-    const combustionBeamContext = {
-        selectedWeaponHasBeamCompatibility: weapon.tags.includes("BEAM"),
-        selectedAttackName: weapon.selectedAttackName,
-        selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
-        targetHasOverguard: pools.overguard > 0,
-        targetHasShields: pools.shields > 0,
-        selectedGoal: goal,
-        selectedCombustionBeamEnemyCount: combustionBeamEnemyCount,
-        selectedCombustionBeamAverageDistanceMeters: combustionBeamAverageDistance,
-    };
-    if (isCombustionBeamBurstContextSupported(combustionBeamEffect, combustionBeamContext)) {
-        const falloff = Math.max(0, 1 - combustionBeamAverageDistance / combustionBeamEffect.combustionBeamRadiusMeters);
-        const expectedPrimaryHit = calculateDirectDamageToInitialPools({
-            damageByType: modded.damageBreakdown,
-            health: pools.health,
-            shields: pools.shields,
-            overguard: pools.overguard,
-            armor: pools.armor,
-            armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
-            faction: targetFaction,
-            factionDamageBonus: modded.factionDamageBonus,
-            viralHealthDamageBonus: modded.viralHealthDamageBonus,
-            magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
-            expectedHitDamageMultiplier: critMultiplier,
-            expectedDamageMultiplier: modded.damageWeightedMultishot,
-            singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
-            damageRampMultiplier,
-        });
-        if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
-            const neighborHit = calculateDirectDamageToInitialPools({
-                damageByType: { blast: combustionBeamEffect.combustionBeamBlastDamage * falloff },
+        // Combustion Beam emits one flat Blast event after a qualifying primary
+        // Beam kill. Keep it separate from weapon damage: the sourced explosion
+        // has no crit/status chance and only inherits faction damage bonuses.
+        const combustionBeamEffect = effects.reduce((total, effect) => ({
+            combustionBeamBlastDamage: total.combustionBeamBlastDamage + (effect?.combustionBeamBlastDamage ?? 0),
+            combustionBeamRadiusMeters: Math.max(total.combustionBeamRadiusMeters, effect?.combustionBeamRadiusMeters ?? 0),
+        }), { combustionBeamBlastDamage: 0, combustionBeamRadiusMeters: 0 });
+        const combustionBeamEnemyCount = normalizeCombustionBeamEnemyCount(
+            targetProfileOverride?.nearbyCombustionBeamEnemyCount,
+        );
+        const combustionBeamAverageDistance = normalizeCombustionBeamAverageDistanceMeters(
+            targetProfileOverride?.nearbyCombustionBeamAverageDistanceMeters,
+        );
+        const combustionBeamContext = {
+            selectedWeaponHasBeamCompatibility: weapon.tags.includes("BEAM"),
+            selectedAttackName: weapon.selectedAttackName,
+            selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
+            targetHasOverguard: pools.overguard > 0,
+            targetHasShields: pools.shields > 0,
+            selectedGoal: goal,
+            selectedCombustionBeamEnemyCount: combustionBeamEnemyCount,
+            selectedCombustionBeamAverageDistanceMeters: combustionBeamAverageDistance,
+        };
+        if (isCombustionBeamBurstContextSupported(combustionBeamEffect, combustionBeamContext)) {
+            const falloff = Math.max(0, 1 - combustionBeamAverageDistance / combustionBeamEffect.combustionBeamRadiusMeters);
+            const expectedPrimaryHit = calculateDirectDamageToInitialPools({
+                damageByType: modded.damageBreakdown,
                 health: pools.health,
                 shields: pools.shields,
                 overguard: pools.overguard,
                 armor: pools.armor,
+                armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
                 faction: targetFaction,
                 factionDamageBonus: modded.factionDamageBonus,
-                expectedHitDamageMultiplier: 1,
-                expectedDamageMultiplier: 1,
+                viralHealthDamageBonus: modded.viralHealthDamageBonus,
+                magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
+                expectedHitDamageMultiplier: critMultiplier,
+                expectedDamageMultiplier: modded.damageWeightedMultishot,
+                singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
+                damageRampMultiplier,
             });
-            score += neighborHit.totalDamage * combustionBeamEnemyCount * modded.burstFireRate;
+            if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
+                const neighborHit = calculateDirectDamageToInitialPools({
+                    damageByType: { blast: combustionBeamEffect.combustionBeamBlastDamage * falloff },
+                    health: pools.health,
+                    shields: pools.shields,
+                    overguard: pools.overguard,
+                    armor: pools.armor,
+                    faction: targetFaction,
+                    factionDamageBonus: modded.factionDamageBonus,
+                    expectedHitDamageMultiplier: 1,
+                    expectedDamageMultiplier: 1,
+                });
+                score += neighborHit.totalDamage * combustionBeamEnemyCount * modded.burstFireRate;
+            }
         }
     }
 
