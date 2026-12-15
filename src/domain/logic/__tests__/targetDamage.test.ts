@@ -2767,6 +2767,22 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBe(1e12 - 4.5);
     });
 
+    it("keeps distinct pending DoT seeds at a large health threshold", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1e13 + 1, shields: 0, overguard: 0, armor: 0, faction: "",
+            expectedProjectiles: 1, attackIntervalSeconds: 2, maxAttacks: 1, maxDurationSeconds: 1,
+            trackProjectileDotCritStatus: true,
+            statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 6e13 }, dotDamagePerApplicationByType: { slash: 6e13 },
+            hitDamageMultiplierOutcomes: [
+                { multiplier: 1, probability: 0.5, dotDamageMultiplierByType: { slash: 1 } },
+                { multiplier: 1, probability: 0.5, dotDamageMultiplierByType: { slash: 1 + 1e-12 } },
+            ],
+        });
+        // The lower seed leaves about 5 Health while the higher seed kills.
+        expect(result.remainingPools.health).toBeCloseTo(2.5, 1);
+    });
+
     it("keeps a probabilistic DoT proc cohort attached to its target-death history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},

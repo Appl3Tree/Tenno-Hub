@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D358 — Pending status seed identity
+
+Encounter history keys now preserve full numeric seeds and expiry times. A synthetic large-Health threshold previously merged two distinct pending Slash seeds, leaving 5 expected Health instead of 2.5. Explicit hit outcomes are also retained by the status modifier resolver. These changes can increase the number of distinct histories and reach existing bounds sooner. The shared damage suite passes 559/559.
+
 ## D357 — Inclusive simulation limit
 
 The simulation’s inclusive maximum duration now rejects genuinely later attacks and queued damage, using the same roundoff-aware comparison as fixed windows. A regression covers an attack and a Slash tick at the limit and 0.5 ns beyond it. Shared damage tests pass 558/558.

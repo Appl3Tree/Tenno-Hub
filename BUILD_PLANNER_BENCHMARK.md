@@ -1,3 +1,7 @@
+# D358-PENDING-STATUS-SEED-IDENTITY-20261215
+
+The synthetic two-seed Slash regression uses a 10T Health threshold. Full numeric history keys preserve the two outcomes, giving 2.5 expected remaining Health. This isolates precision and does not establish a typical mission impact.
+
 # D357-INCLUSIVE-SIMULATION-LIMIT-20261215
 
 The inclusive simulation limit retains events at the endpoint and excludes events 0.5 ns later. The regression covers direct attacks and scheduled Slash ticks. Shared damage tests pass 558/558.
