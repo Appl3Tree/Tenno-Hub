@@ -39,7 +39,7 @@ import { calculateStaticDischargeCycle, DEFAULT_STATIC_DISCHARGE_FIRST_ANIMATION
 import { calculateVileDischargeTimeline } from "../../domain/logic/vileDischargeTimeline";
 import { EXTERNAL_STATUS_TYPE_OPTIONS, normalizeExternalStatusTypes, type ExternalStatusType } from "../../domain/logic/uniqueStatusRules";
 import { getWikiMeleeStanceCombo, WIKI_MELEE_STANCE_SOURCE_URL, WIKI_MELEE_STANCE_VERIFIED_AT, type WikiMeleeStanceCombo } from "../../domain/catalog/meleeStanceCombos";
-import { optimizeBuild, explainBuild, getFactionFocusOptions, getTargetProfileAssumptions, normalizeOptimizeGoal, scoreOptimizerResultForConfiguration, FIXED_WINDOW_DPS_SECONDS, type OptimizeGoal, type BuildReasoning, type LegacyOptimizeGoal, type TargetProfileOverride } from "../../domain/logic/buildOptimizer";
+import { optimizeBuild, explainBuild, getFactionFocusOptions, getTargetProfileAssumptions, isFiniteObjectiveBetter, normalizeOptimizeGoal, scoreOptimizerResultForConfiguration, FIXED_WINDOW_DPS_SECONDS, type OptimizeGoal, type BuildReasoning, type LegacyOptimizeGoal, type TargetProfileOverride } from "../../domain/logic/buildOptimizer";
 import { normalizeElectricGasNeighborCounts, STATUS_DAMAGE_TYPES, type StatusDamageType } from "../../domain/logic/damageRuleset";
 import { EXIMUS_BASE_OVERGUARD, applyEximusHealthBaseAdjustment, applyEximusShieldBaseAdjustment, applySteelPathStatMultiplier, enemyStatLevelMultiplier, getSteelPathEnemyLevel, scaleEnemyOverguard, scaleEnemyStat, type EnemyScalingFaction } from "../../domain/logic/enemyScaling";
 import { calculateDirectDamageToInitialPools, simulateDirectAttackSequence, simulateExpectedWeaponEncounter, type DirectTargetDamageInput } from "../../domain/logic/targetDamage";
@@ -6238,8 +6238,16 @@ export default function ModBuilder() {
                 await new Promise((resolve) => setTimeout(resolve, 0));
             }
 
+            const isBetterRun = (
+                run: Awaited<ReturnType<typeof runOptimizeForConfig>>,
+                best: Awaited<ReturnType<typeof runOptimizeForConfig>>,
+            ) => goal === "windowDps"
+                ? isFiniteObjectiveBetter(goal,
+                    { score: run.score, timeToKillSeconds: run.appliedResult.encounterTimeToKillSeconds ?? null },
+                    { score: best.score, timeToKillSeconds: best.appliedResult.encounterTimeToKillSeconds ?? null })
+                : run.score > best.score;
             let bestRun = baselineRuns.reduce<Awaited<ReturnType<typeof runOptimizeForConfig>> | null>(
-                (best, run) => !best || run.score > best.score ? run : best,
+                (best, run) => !best || isBetterRun(run, best) ? run : best,
                 null,
             );
             if (!bestRun) {
@@ -6307,7 +6315,7 @@ export default function ModBuilder() {
                     if (optimizerCancelledRef.current) return;
                     setOptimizerProgress(`Refining evolution path ${evaluatedConfigs + 1} of ${baselineRuns.length + selectedForRefinement.length}…`);
                     const run = await runOptimizeForConfig(candidate.valenceElement, candidate.incarnonCandidate);
-                    if (run.score > bestRun.score) bestRun = run;
+                    if (isBetterRun(run, bestRun)) bestRun = run;
                     evaluatedConfigs += 1;
                     await new Promise((resolve) => setTimeout(resolve, 0));
                 }

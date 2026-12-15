@@ -2101,7 +2101,7 @@ describe("fixed-window DPS objective", () => {
         });
     });
 
-    it("finds the fixed-window damage ceiling for Acceltra Prime on mixed Corpus pools", { timeout: 120_000 }, () => {
+    it("finds the fixed-window damage ceiling for Acceltra Prime on mixed Corpus pools", { timeout: 360_000 }, () => {
         const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Acceltra Prime",
@@ -2858,6 +2858,76 @@ describe("fixed-window DPS objective", () => {
 
         expect(result.arcane?.name).toBe("Window Fire Rate");
         expect(result.windowDpsScore).toBeCloseTo(600, 8);
+    });
+
+    it("prefers the faster kill when fixed-window damage is capped", () => {
+        const weapon = makeWeapon({
+            damage: {
+                total: 100, impact: 100, puncture: 0, slash: 0,
+                heat: 0, cold: 0, electricity: 0, toxin: 0,
+                blast: 0, radiation: 0, gas: 0, magnetic: 0,
+                viral: 0, corrosive: 0, void: 0, tau: 0, true: 0,
+            },
+            critChance: 0,
+            critMultiplier: 1,
+            statusChance: 0,
+            fireRate: 1,
+            magazineSize: 40,
+            reloadTime: 1,
+        });
+        const makeArcane = (name: string, damageBonus: number): ArcaneEntry => ({
+            uniqueName: `/Test/Arcane/${name}`,
+            name,
+            rarity: "Common",
+            weaponType: "Primary",
+            maxRank: 0,
+            statsByRank: [""],
+            statsLabel: "",
+            baseBonus: "",
+            procBonus: "",
+            permanentEffectByRank: [{ damageBonus }],
+            optimizerEffectByRank: [{ damageBonus }],
+        });
+        const result = optimizeBuild(weapon, [], "windowDps", 0, {
+            targetProfileOverride: { health: 250, shields: 0, overguard: 0, armor: 0 },
+            conditionalState: { mode: "initial" },
+            optimizeArcane: true,
+            arcaneCandidates: [makeArcane("Two hits", 1), makeArcane("One hit", 3)],
+        });
+
+        expect(result.windowDpsScore).toBe(50);
+        expect(result.arcane?.name).toBe("One hit");
+        expect(result.encounterTimeToKillSeconds).toBe(0);
+    });
+
+    it("uses kill time to break capped fixed-window mod ties", () => {
+        const weapon = makeWeapon({
+            damage: {
+                total: 100, impact: 100, puncture: 0, slash: 0,
+                heat: 0, cold: 0, electricity: 0, toxin: 0,
+                blast: 0, radiation: 0, gas: 0, magnetic: 0,
+                viral: 0, corrosive: 0, void: 0, tau: 0, true: 0,
+            },
+            critChance: 0, critMultiplier: 1, statusChance: 0,
+            fireRate: 1, magazineSize: 40, reloadTime: 1,
+        });
+        const makeMod = (name: string, damageBonus: number): ModEntry => {
+            const effect = { ...emptyEffect(), damageBonus };
+            return {
+                uniqueName: name, path: name, name, compatBucket: "Primary", rawCompatName: "Primary",
+                polarity: "madurai", rarity: "Common", drain: 0, baseDrain: 0, fusionLimit: 0,
+                statsLabel: "", statsTextByRank: [""], effectsByRank: [effect], effect,
+                hasDamageEffect: true, isAura: false, isExilus: false, isStance: false,
+                incompatibilityGroup: name, compatibilityTags: [], incompatibilityTags: [],
+            };
+        };
+        const result = optimizeBuild(weapon, [makeMod("Two hits", 1), makeMod("One hit", 3)], "windowDps", 1, {
+            targetProfileOverride: { health: 250, shields: 0, overguard: 0, armor: 0 },
+            conditionalState: { mode: "initial" },
+        });
+        expect(result.windowDpsScore).toBe(50);
+        expect(result.mods[0]?.name).toBe("One hit");
+        expect(result.encounterTimeToKillSeconds).toBe(0);
     });
 
     it("excludes configured neighboring targets from its score", () => {

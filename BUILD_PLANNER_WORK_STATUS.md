@@ -2,7 +2,12 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — D319 sequential volley pool precision
+## CURRENT CHECKPOINT — D320 capped-window tie handling
+
+- Fixed-window builds that tie on applied damage now prefer the shorter recorded kill time when both defeat the target. The same comparison applies when selecting alternate configurations. Reported five-second DPS remains unchanged.
+- Synthetic mod and Arcane regressions pass. The mixed Corpus Acceltra catalog check passed in 239s after extending its test timeout to 360s. The unchanged comparator also exceeded the former 120s limit in a diagnostic run. TypeScript and focused ESLint passed.
+
+## D319 sequential volley pool precision
 
 - Two synthetic regressions exposed rounded pool keys inside sequential Viral and status volleys. At 10 trillion pool points the old keys lost distinct critical outcomes. Both paths now retain the full numeric pool values.
 - All 311 target-damage tests, TypeScript, focused ESLint and the diff check pass. The synthetic scale isolates precision behavior. It does not establish a change in ordinary mission performance or Underframe parity.

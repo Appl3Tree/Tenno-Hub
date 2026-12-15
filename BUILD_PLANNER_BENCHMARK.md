@@ -1,3 +1,9 @@
+# D320-CAPPED-WINDOW-TIE-HANDLING-20261214
+
+Two builds can each deal the entire target pool within five seconds and receive the same applied-damage score. The optimizer now prefers the shorter recorded kill time on a tied window score, including Arcane and alternate-configuration selection. The reported window score remains unchanged. Synthetic one-slot and Arcane tests cover a 250-Health target defeated at 1s and 0s respectively.
+
+The mixed Corpus Acceltra catalog check passed in 239s with a 360s test limit. A diagnostic run with the original comparator also exceeded the former 120s limit, taking 237s. These local timings are uncontrolled. TypeScript and focused ESLint pass.
+
 # D319-SEQUENTIAL-VOLLEY-POOL-PRECISION-20261214
 
 Two synthetic two-projectile oracles use 50% critical chance, 2× critical damage and one Impact damage per projectile against 10 trillion Health or Shields. With guaranteed Viral, the Health volley deals 4.5 expected damage. With Corrosive, the Shield volley deals 3. Rounded keys inside the sequential paths previously left 9,999,999,999,997 Health and 9,999,999,999,998 Shields respectively. Full numeric pool keys restore the expected 9,999,999,999,995.5 Health and 9,999,999,999,997 Shields.
