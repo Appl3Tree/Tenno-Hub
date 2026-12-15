@@ -7032,7 +7032,9 @@ function optimizeExilusSlot(
     targetFaction: string,
     exilusPolarity: string,
     opts: OptimizerOptions,
-): { mod: ModEntry | null; rank: number; polarity: string } {
+    arcaneEffect: Partial<ModEffect> | null = null,
+    allowMoveMain = true,
+): { mod: ModEntry | null; rank: number; polarity: string; movedMainIndex?: number } {
     const eligibleExilus = allMods.filter(m =>
         m.hasDamageEffect &&
         m.isExilus &&
@@ -7042,13 +7044,41 @@ function optimizeExilusSlot(
     );
     if (!eligibleExilus.length) return { mod: null, rank: 0, polarity: exilusPolarity };
 
-    const baseScore = scoreEffects(weapon, mainBuildEffects, goal, targetFaction, null, opts.targetProfileOverride, opts.conditionalState, opts.meleeStanceCombo);
+    const evaluate = (effects: (ModEffect | null)[]) => {
+        const allEffects = [...(opts.preEquippedEffects ?? []), ...effects,
+            ...(arcaneEffect ? [normalizeArcaneEffect(arcaneEffect)] : [])];
+        if (isFiniteEncounterGoal(goal)) {
+            return expectedEncounterScoreForEffects(
+                weapon, allEffects, targetFaction, opts.targetProfileOverride, opts.conditionalState,
+                isFiniteWindowDpsGoal(goal) ? FIXED_WINDOW_DPS_SECONDS : undefined,
+            );
+        }
+        return {
+            score: scoreEffects(weapon, allEffects, goal, targetFaction, null, opts.targetProfileOverride, opts.conditionalState, opts.meleeStanceCombo),
+            timeToKillSeconds: null,
+        };
+    };
+    const baseScore = evaluate(mainBuildEffects);
     let bestImprovingMod: ModEntry | null = null;
     let bestImprovingRank = 0;
     let bestImprovingPolarity = exilusPolarity;
     let bestImprovingScore = baseScore;
+    let movedMainIndex: number | undefined;
 
     for (const mod of eligibleExilus) {
+        // Exilus mods can occupy a main slot. Move an unlocked copy to the
+        // Exilus slot before testing it, so the main slot can be refilled.
+        const installedIndex = mainSlots.findIndex((installed) => installed &&
+            (installed.uniqueName === mod.uniqueName || installed.incompatibilityGroup === mod.incompatibilityGroup));
+        if (installedIndex >= 0 && (!allowMoveMain || opts.lockedSlots?.[installedIndex])) continue;
+        const trialSlots = [...mainSlots];
+        const trialRanks = [...mainSlotRanks];
+        const trialEffects = [...mainBuildEffects];
+        if (installedIndex >= 0) {
+            trialSlots[installedIndex] = null;
+            trialRanks[installedIndex] = 0;
+            trialEffects[installedIndex] = null;
+        }
         const allowedRanks = getAllowedOwnedModRanks(mod, opts).sort((left, right) => right - left);
         for (const r of allowedRanks) {
             if (getBlockingOptimizerEffectLines(mod, r, {
@@ -7074,16 +7104,16 @@ function optimizeExilusSlot(
                 strainInfectionCystsAtImpact: opts.conditionalState?.strainInfectionCystsAtImpact,
                 selectedGoal: goal,
             }).length > 0) continue;
-            const candidatePolarity = opts.allowForma ? bestPolarity(mod) : exilusPolarity;
+            const candidatePolarity = opts.allowForma && opts.capacityConfig ? bestPolarity(mod) : exilusPolarity;
             let selectedPolarity = candidatePolarity;
             if (opts.capacityConfig) {
-                const capSlots = mainSlots;
-                const capRanks = mainSlotRanks;
+                const capSlots = trialSlots;
+                const capRanks = trialRanks;
                 const cappedPolarities = opts.allowForma
                     ? getCapacityAwarePolarities(
-                        mainSlots,
-                        mainSlotRanks,
-                        mainSlots.length,
+                        trialSlots,
+                        trialRanks,
+                        trialSlots.length,
                         opts,
                         { mod, rank: r, basePolarity: exilusPolarity },
                     )
@@ -7097,17 +7127,27 @@ function optimizeExilusSlot(
                 if (!fitsCapacity(capSlots, capRanks, opts.capacityConfig, capPols, capExtraSlots)) continue;
             }
             const e = mod.effectsByRank[r] ?? mod.effect;
-            const s = scoreEffects(weapon, [...mainBuildEffects, e], goal, targetFaction, null, opts.targetProfileOverride, opts.conditionalState, opts.meleeStanceCombo);
-            if (s > bestImprovingScore + 1e-9) {
+            const s = evaluate([...trialEffects, e]);
+            const improves = isFiniteEncounterGoal(goal)
+                ? isFiniteObjectiveBetter(goal, s, bestImprovingScore)
+                : s.score > bestImprovingScore.score + Math.max(1e-9, Math.abs(bestImprovingScore.score) * 1e-12);
+            const sameBuildMoved = installedIndex >= 0 && bestImprovingMod === null &&
+                mainSlots[installedIndex]?.uniqueName === mod.uniqueName && mainSlotRanks[installedIndex] === r &&
+                Math.abs(s.score - baseScore.score) <= Math.max(1e-9, Math.abs(baseScore.score) * 1e-12) &&
+                (s.timeToKillSeconds === baseScore.timeToKillSeconds ||
+                    (s.timeToKillSeconds !== null && baseScore.timeToKillSeconds !== null &&
+                        Math.abs(s.timeToKillSeconds - baseScore.timeToKillSeconds) <= 1e-9));
+            if (improves || sameBuildMoved) {
                 bestImprovingScore = s;
                 bestImprovingMod = mod;
                 bestImprovingRank = r;
                 bestImprovingPolarity = selectedPolarity;
+                movedMainIndex = installedIndex >= 0 ? installedIndex : undefined;
             }
 
         }
     }
-    return { mod: bestImprovingMod, rank: bestImprovingRank, polarity: bestImprovingPolarity };
+    return { mod: bestImprovingMod, rank: bestImprovingRank, polarity: bestImprovingPolarity, movedMainIndex };
 }
 
 // ── Arcane optimization ───────────────────────────────────────────────────────
@@ -7265,7 +7305,7 @@ function optimizeBuildInternal(
     const useTennokaiSearchProxy = goal === "tennokaiDps" && allCandidates.length > TENNOKAI_SEARCH_CANDIDATE_LIMIT;
     const useVileDischargeSearchProxy = goal === "vileDischargeDps" &&
         allCandidates.length > VILE_DISCHARGE_SEARCH_CANDIDATE_LIMIT;
-    const candidates = useTennokaiSearchProxy
+    let candidates = useTennokaiSearchProxy
         ? shortlistTennokaiCandidates(
             allCandidates,
             scoringWeapon,
@@ -7426,11 +7466,29 @@ function optimizeBuildInternal(
     let finalExilusPolarity = exilusPolarity;
     if (optimizeExilus) {
         const ex = optimizeExilusSlot(
-            scoringWeapon, availableMods, slotMods, slotRanks, finalPolarities, mainEffects, goal, targetFaction, exilusPolarity, effectiveOpts
+            scoringWeapon, availableMods, slotMods, slotRanks, finalPolarities, mainEffects,
+            goal, targetFaction, exilusPolarity, effectiveOpts, null, !hasLockedMainSlots,
         );
         exilusMod = ex.mod;
         exilusRank = ex.rank;
         finalExilusPolarity = ex.polarity;
+        if (exilusMod) {
+            if (ex.movedMainIndex !== undefined) {
+                const moved = slotMods[ex.movedMainIndex];
+                slotMods[ex.movedMainIndex] = null;
+                slotRanks[ex.movedMainIndex] = 0;
+                mainEffects[ex.movedMainIndex] = null;
+                const retained = mods.flatMap((mod, index) => mod.uniqueName === moved?.uniqueName ||
+                    mod.incompatibilityGroup === moved?.incompatibilityGroup ? [] : [{ mod, rank: ranks[index] }]);
+                mods = retained.map((entry) => entry.mod);
+                ranks = retained.map((entry) => entry.rank);
+            }
+            // Subsequent main-slot refinement must not install a second copy
+            // or another mod from the Exilus mod's incompatibility group.
+            const selectedExilus = exilusMod;
+            candidates = candidates.filter(({ mod }) => mod.uniqueName !== selectedExilus.uniqueName &&
+                mod.incompatibilityGroup !== selectedExilus.incompatibilityGroup);
+        }
     }
 
     let contextualCapacitySlots = exilusMod
@@ -7767,6 +7825,10 @@ function optimizeBuildInternal(
     let encounterRefined: boolean | undefined;
     let encounterCandidatesEvaluated: number | undefined;
     let windowDpsScore: number | undefined;
+    const encounterSeeds = exilusMod
+        ? initial.expectedEncounterSeeds.filter((seed) => seed.mods.every((mod) =>
+            mod.uniqueName !== exilusMod!.uniqueName && mod.incompatibilityGroup !== exilusMod!.incompatibilityGroup))
+        : initial.expectedEncounterSeeds;
     if (isFiniteEncounterGoal(goal)) {
         const encounterRefinement = refineBuildByExpectedEncounter(
             scoringWeapon,
@@ -7779,7 +7841,7 @@ function optimizeBuildInternal(
             contextualExtraEffects,
             contextualArcaneEffect,
             contextualOpts.extraCapacitySlots ?? [],
-            initial.expectedEncounterSeeds,
+            encounterSeeds,
         );
         for (let index = 0; index < slotCount; index++) {
             slotMods[index] = encounterRefinement.slots[index] ?? null;
@@ -7821,7 +7883,7 @@ function optimizeBuildInternal(
                 contextualExtraEffects,
                 contextualArcaneEffect,
                 contextualOpts.extraCapacitySlots ?? [],
-                initial.expectedEncounterSeeds,
+                encounterSeeds,
             );
             for (let index = 0; index < slotCount; index++) {
                 slotMods[index] = encounterRefinement.slots[index] ?? null;
@@ -7867,6 +7929,47 @@ function optimizeBuildInternal(
             encounterTimeToKillSeconds = finalEncounter.timeToKillSeconds;
             encounterCandidatesEvaluated = (encounterCandidatesEvaluated ?? 0) + 1;
         }
+    }
+
+    // Main-slot refinement and Arcane selection can change the value of the
+    // Exilus slot. Recheck it against the final build and the same objective.
+    if (isFiniteEncounterGoal(goal) && optimizeExilus) {
+        const finalMainEffects = slotMods.map((mod, index) => mod
+            ? mod.effectsByRank[slotRanks[index] ?? mod.fusionLimit] ?? mod.effect : null);
+        const selection = optimizeExilusSlot(
+            scoringWeapon, availableMods, slotMods, slotRanks, finalPolarities, finalMainEffects,
+            goal, targetFaction, exilusPolarity, effectiveOpts, contextualArcaneEffect, false,
+        );
+        exilusMod = selection.mod;
+        exilusRank = selection.rank;
+        finalExilusPolarity = selection.polarity;
+        if (allowForma && capCfg) {
+            const minimized = minimizePolaritiesByCapacity(
+                paddedDefaults, slotMods, slotRanks, capCfg, effectiveOpts.extraCapacitySlots ?? [],
+                exilusMod ? { mod: exilusMod, rank: exilusRank, basePolarity: exilusPolarity } : undefined,
+                effectiveOpts.maxFormaCount, effectiveOpts.lockedSlotMask ?? [],
+            );
+            finalPolarities = minimized.mainPolarities;
+            finalExilusPolarity = minimized.exilusPolarity;
+        }
+        contextualExtraEffects.length = 0;
+        if (exilusMod) contextualExtraEffects.push(exilusMod.effectsByRank[exilusRank] ?? exilusMod.effect);
+        contextualCapacitySlots = exilusMod
+            ? [...(effectiveOpts.extraCapacitySlots ?? []), { mod: exilusMod, rank: exilusRank, polarity: finalExilusPolarity }]
+            : (effectiveOpts.extraCapacitySlots ?? []);
+        contextualOpts = getContextualOptions();
+        if (optimizeArcane && !hasLockedMainSlots) {
+            setArcane(optimizeArcaneSlot(scoringWeapon, effectsForCurrentSlots(), goal, targetFaction, effectiveOpts));
+        }
+        const finalEffects = contextualArcaneEffect
+            ? [...effectsForCurrentSlots(), normalizeArcaneEffect(contextualArcaneEffect)] : effectsForCurrentSlots();
+        const finalEncounter = expectedEncounterScoreForEffects(
+            scoringWeapon, finalEffects, targetFaction, effectiveOpts.targetProfileOverride,
+            effectiveOpts.conditionalState, isFiniteWindowDpsGoal(goal) ? FIXED_WINDOW_DPS_SECONDS : undefined,
+        );
+        if (goal === "timeToKill") encounterScore = finalEncounter.score;
+        else windowDpsScore = finalEncounter.score;
+        encounterTimeToKillSeconds = finalEncounter.timeToKillSeconds;
     }
 
     const originalCapCfg = opts.capacityConfig;

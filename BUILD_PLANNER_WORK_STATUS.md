@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D372 — Exilus encounter selection
+
+Expected TTK and strict 5-second DPS now evaluate Exilus choices with the same finite encounter scorer as the main slots. Selection respects owned ranks, capacity and mod incompatibilities across slots, and is checked again after main-slot and Arcane refinement. The Exilus choice can move an unlocked mod out of a main slot for refilling. Synthetic ranking reversals and real rifle, pistol and melee comparisons cover the shared selection path. This remains a bounded search and does not establish joint global optimality or Underframe parity.
+
 ## D371 — Exhaustive Expected TTK oracle
 
 The sparse owned-rank oracle now checks Expected TTK for Braton Prime, Lex Prime and Gram Prime against exhaustive legal two-slot builds on a mixed-defense target. Both the TTK and fixed-window oracle tests pass, along with test-project TypeScript and focused ESLint.

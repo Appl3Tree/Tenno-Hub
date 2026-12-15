@@ -1,3 +1,7 @@
+# D372-EXILUS-ENCOUNTER-20261215
+
+Run `npx vitest run src/domain/logic/__tests__/exilusEncounterObjective.test.ts --maxWorkers=1`. Synthetic cases demonstrate opposite sustained-proxy and finite-objective rankings. Real Braton Prime, Lex Prime and Gram Prime Exilus options are compared with direct finite scores. The test also checks owned rank, capacity and duplicate restrictions. This is a bounded slot comparison, not a joint global search proof.
+
 # D371-EXHAUSTIVE-EXPECTED-TTK-20261215
 
 The shared optimizer oracle enumerates legal two-slot builds with owned ranks 0 and 2 for rifle, pistol and melee profiles. The optimizer matches the best Expected TTK result on each mixed-defense target. Run `npx vitest run src/domain/logic/__tests__/sharedOptimizerRankOracle.test.ts --maxWorkers=1`. This checks a small search space using the same scorer.
