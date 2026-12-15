@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — D335 published cross-class closeout audit
+
+- Braton Prime / Lex Prime / Gram Prime returned **235,143.75 / 298,696.25 / 59,862.38 DPS** on the mixed Corpus Realistic strict-window profile. No improving legal one-mod neighbor was found across **223 / 352 / 357** moves.
+- These bounded local checks use eight slots and up to three Forma. They do not establish global optimality or native Underframe superiority. The in-app Underframe request returned queued without a rendered page, leaving fresh native replay and browser Worker timing unverified.
+
 ## CURRENT CHECKPOINT — D334 exact closeout after alternate seeds
 
 - Cedo's mixed-defense winner missed a legal Magnetic Strafe replacement worth 0.23%. Fixed-window refinement now performs up to two exact one-mod passes after alternate seeds and elemental-pair checks.

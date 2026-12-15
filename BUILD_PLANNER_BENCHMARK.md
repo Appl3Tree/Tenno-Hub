@@ -1,3 +1,7 @@
+# D335-PUBLISHED-CROSS-CLASS-CLOSEOUT-20261214
+
+After D334, Braton Prime / Lex Prime / Gram Prime scored 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. No improving one-mod neighbor occurred across 223 / 352 / 357 legal moves. The in-app Underframe page returned queued, so fresh native comparison and browser Worker timing remain unverified. These are local, bounded results.
+
 # D334-EXACT-CLOSEOUT-AFTER-ALTERNATE-SEEDS-20261214
 
 The D333 Cedo result scored 261,863.38 DPS and missed Accelerated Blast → Magnetic Strafe at 262,459.90. Up to two exact one-mod passes after alternate-seed selection and elemental-pair checks recover the improvement. The final 336 legal one-mod neighbors contain no improvement. This adds bounded search work and does not prove a global optimum.
