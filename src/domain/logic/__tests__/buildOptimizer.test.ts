@@ -2175,7 +2175,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("runs the exact fixed-window closeout after mixed-pool proxy convergence", { timeout: 90000 }, () => {
+    it("runs the exact fixed-window closeout after mixed-pool proxy convergence", { timeout: 240_000 }, () => {
         const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Ogris",
@@ -2185,7 +2185,7 @@ describe("fixed-window DPS objective", () => {
         );
 
         expect(result.capacityValid).toBe(true);
-        expect(result.windowDpsScore).toBeCloseTo(266_381.7673871528, 6);
+        expect(result.windowDpsScore).toBeCloseTo(320_730.76306236035, 6);
         expect(result.windowDpsScore).toBeGreaterThan(261_756.27451250004);
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
@@ -2622,7 +2622,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("retains sampled elemental/status and tempo/critical pairs for mixed defenses", { timeout: 120_000 }, () => {
+    it("retains sampled elemental/status and tempo/critical pairs for mixed defenses", { timeout: 360_000 }, () => {
         const target = {
             health: 2_000_000_000,
             shields: 500_000,

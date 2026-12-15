@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## D336 — Final build and focused fixed-window validation
+
+- The production build passes with the existing large-chunk warning. Four affected fixed-window tests pass after updating the Kuva Ogris score to 320,730.76 and allowing more time for the two-profile mixed-defense test.
+- The repository-wide suite still has no passing result. Catalog and World State failures were reproduced separately, and the optimizer file did not finish within the previous run. Native Underframe replay and browser Worker timing remain unverified because the in-app browser request stayed queued.
+
 ## CURRENT CHECKPOINT — D335 published cross-class closeout audit
 
 - Braton Prime / Lex Prime / Gram Prime returned **235,143.75 / 298,696.25 / 59,862.38 DPS** on the mixed Corpus Realistic strict-window profile. No improving legal one-mod neighbor was found across **223 / 352 / 357** moves.
