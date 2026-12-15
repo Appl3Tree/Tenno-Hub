@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## D339 — Focused optimizer and catalog checks
+
+- Four focused optimizer tests pass, covering two-slot owned ranks, randomized target profiles and mixed-defense fixed-window closeout.
+- All 206 damage calculator tests and 41 weapon catalog tests pass. The production build passes with the existing large-chunk warning.
+- The larger seeded exhaustive oracle did not finish in the observation window. Quest inventory and World State cache tests still fail independently. Fresh native Underframe replay and browser Worker timing remain unverified because the in-app browser request stayed queued.
+
 ## D338 — Validation after restoring mod records
 
 - The production build and 547 focused damage, target and rules tests pass. All 41 weapon catalog tests pass.
