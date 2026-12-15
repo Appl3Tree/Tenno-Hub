@@ -1,3 +1,7 @@
+# D353-STATUS-TICK-BOUNDARIES-20261215
+
+`npx vitest run src/domain/logic/__tests__/damageRuleset.test.ts src/domain/logic/__tests__/damageCalc.test.ts src/domain/logic/__tests__/targetDamage.test.ts --maxWorkers=1` passes 555 tests. Boundary cases cover delayed ticks just before expiry, immediate ticks just after an integer duration, and finite-cadence ticks just before the encounter end. This checks the existing timing model without claiming native parity.
+
 # D352-ACCELTRA-COMPARISON-FRESHNESS-20261215
 
 On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, current Acceltra Prime Rocket Explosion strict-window DPS is 651,257.289. Replaying the previously native-tested candidate and captured Auto Build in the same local model yields 482,125.334 and 476,458.278 DPS. All fit within three Forma. The 404 legal one-mod neighbors contain no improvement. The current candidate has no native Underframe readout. The older paired native comparison is documented in `scripts/fixtures/underframeAcceltraPrimePairedOptimizerReplay20261202.json`.

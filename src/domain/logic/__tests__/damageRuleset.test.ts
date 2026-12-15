@@ -270,6 +270,19 @@ describe("Damage 3.0 shared rules", () => {
         expect(countFiniteEncounterStatusTicks("toxin", 6, 100, 2)).toBe(1164);
     });
 
+    it("keeps genuinely distinct tick and encounter boundaries separate", () => {
+        const delta = 5e-10;
+        expect(countStatusDamageTicks("slash", 6 - delta)).toBe(5);
+        expect(countStatusDamageTicks("slash", 6)).toBe(6);
+        expect(countStatusDamageTicks("electricity", 6)).toBe(6);
+        expect(countStatusDamageTicks("electricity", 6 + delta)).toBe(7);
+        expect(countStatusDamageTicks("gas", Number.MIN_VALUE)).toBe(1);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 2 - delta, 1)).toBe(1);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 2, 1)).toBe(3);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 0.1 + 0.2, 10 / 3)).toBe(0);
+        expect(countFiniteEncounterStatusTicks("electricity", 6, 0.1 + 0.2, 10 / 3)).toBe(2);
+    });
+
     it("normalizes faction names and exposes current faction type bonuses", () => {
         expect(factionDamageTypeModifier("  Scaldra (1999) ", "impact")).toBe(0.5);
         expect(factionDamageTypeModifier("Anarchs", "radiation")).toBe(-0.5);

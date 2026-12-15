@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-15
 
+## D353 — Shared status tick boundaries
+
+Status tick counts and finite-cadence counts now absorb only floating-point roundoff at integer boundaries. A duration or encounter ending 0.5 ns before a scheduled tick no longer includes that tick. Immediate Electricity and Gas ticks remain included for any positive duration.
+
+The shared rules, calculator and target-damage tests pass 555/555. TypeScript, focused ESLint, the production build and the whitespace check pass. This correction follows the existing tick-timing rules and does not establish native Underframe parity.
+
 ## D352 — Native comparison freshness
 
 - The current Acceltra Prime Rocket Explosion optimizer selects a different legal three-Forma build from the previously native-tested candidate. Its local strict-window score is 651,257.29 DPS, versus 482,125.33 for the earlier candidate and 476,458.28 for the captured Underframe Auto Build on the same mixed Corpus target.
