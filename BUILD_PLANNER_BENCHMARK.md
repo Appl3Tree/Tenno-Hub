@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D395-POOL-HISTORY-FALLBACK-20261215
+
+The result exposes a pool-history fallback flag. A regression checks supported critical outcomes and an unsupported damage-weighting case. The UI displays a warning when the pool-history distribution has been collapsed. Other status approximations can still apply.
+
 # D394-MIXED-DEFENSE-PROBABILITY-ORACLE-20261215
 
 The independent oracle enumerates 50% critical and 50% Viral outcomes on six mixed-defense profiles. It checks expected kill time and damage by pool for body, weakspot and blocked-area Shield Gate behavior, with and without Toxin bypass and Overguard. Run `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts -t "mixed-defense finite probability oracle" --maxWorkers=1`. These are small exact histories.

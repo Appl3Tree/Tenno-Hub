@@ -9771,6 +9771,16 @@ describe("finite expected-value weapon encounters", () => {
 });
 
 describe("mixed-defense finite probability oracle", () => {
+    it("reports when unsupported direct outcomes require mean pool history", () => {
+        const input = {
+            damageByType: { impact: 10 }, health: 1_000, shields: 100, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1, maxAttacks: 1,
+            expectedProjectiles: 1, critChance: 0.5, critMultiplier: 3,
+        };
+        expect(simulateExpectedWeaponEncounter(input).poolHistoryFallbackUsed).toBe(false);
+        expect(simulateExpectedWeaponEncounter({ ...input, expectedDamageMultiplier: 2 }).poolHistoryFallbackUsed).toBe(true);
+    });
+
     it.each([
         { overguard: 0, toxin: 0, interval: 0.05, mode: "body" },
         { overguard: 50, toxin: 0, interval: 0.05, mode: "body" },

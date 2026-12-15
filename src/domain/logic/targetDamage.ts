@@ -793,6 +793,8 @@ export interface ExpectedWeaponEncounterInput extends DirectTargetDamageInput {
 
 export interface ExpectedWeaponEncounterResult {
     attacks: number;
+    /** True when unsupported outcomes or a state budget required mean-pool fallback. */
+    poolHistoryFallbackUsed: boolean;
     /** True when the target survived after a source-defined finite attack capacity was spent. */
     attackCountLimitReached: boolean;
     /** The default simulation attack budget prevented another scheduled attack. */
@@ -7733,6 +7735,7 @@ export function simulateExpectedWeaponEncounter(
     ])) as Record<TargetDamagePool, number>;
     return {
         attacks,
+        poolHistoryFallbackUsed: !poolStateDistributionExact,
         attackCountLimitReached,
         simulationAttackLimitReached: safetyAttackBudgetEnd !== null,
         timeToKillSeconds,

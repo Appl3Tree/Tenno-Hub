@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D395 — Visible pool-history fallback
+
+Finite encounter results now report when unsupported direct outcomes or state limits force conditional average pools. The planner shows a warning for this fallback. All 360 target-damage tests, TypeScript, focused lint, production build and worker parity pass. This flag covers pool history only and does not certify every status mechanic as exact.
+
 ## D394 — Mixed-defense probability oracle
 
 Six independent finite-history checks now cover critical hits, Viral stacks, Toxin Shield bypass, Overguard and Shield Gate modes. Expected kill time and damage to each pool match the enumerated histories. These small cases retain all histories and do not validate the bounded fallback or live-game behavior.

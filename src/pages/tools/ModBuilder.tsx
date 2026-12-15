@@ -8972,6 +8972,9 @@ export default function ModBuilder() {
                                                                                         : "not defeated within " + fmt(activeTargetEncounter.evaluatedDurationSeconds, 1) + "s / " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel
                                                                                     : fmt(activeTargetEncounter.timeToKillSeconds, 2) + "s · " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel}{" "}
                                                                                 · {fmt(activeTargetEncounter.damagePerSecond)} damage/s · direct {fmt(activeTargetEncounter.directDamageByPool.health + activeTargetEncounter.directDamageByPool.shields + activeTargetEncounter.directDamageByPool.overguard)} + status {fmt(activeTargetEncounter.statusDamageByPool.health + activeTargetEncounter.statusDamageByPool.shields + activeTargetEncounter.statusDamageByPool.overguard)} damage{(encounterTargetMetrics?.modded.shatteringImpactBaseArmorPerHit ?? 0) > 0 ? ` · remaining base-stripped Armor ${fmt(activeTargetEncounter.remainingArmorAfterBaseStrip, 0)}` : ""}
+                                                                                {activeTargetEncounter.poolHistoryFallbackUsed && (
+                                                                                    <div className="text-amber-400">Pool histories exceeded the supported model or state budget. Later transitions use conditional average pools.</div>
+                                                                                )}
                                                                             </div>
                                                                         )}
                                                                         {activeTargetEncounter && activeTargetEncounter.blastCollateralEnemyCount > 0 && (
