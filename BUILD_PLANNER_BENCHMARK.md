@@ -12965,3 +12965,7 @@ An exhaustive three-class oracle checks two open slots around a locked mod for b
 # D388-LOCKED-OWNED-FORMA-ORACLE-20261215
 
 The locked-slot oracle also checks ranks 0 and 2 with one available Forma and a non-catalyzed capacity limit. Expected TTK and strict-window DPS match exhaustive legal placements for Braton Prime.
+
+# D389-LOCKED-MAIN-OPEN-ARCANE-20261215
+
+An open Arcane slot is optimized against the finite objective with locked main mods. A two-Arcane oracle checks Expected TTK and strict-window DPS against direct scoring.

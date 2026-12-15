@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D389 — Open Arcane with locked main slots
+
+Finite optimization now selects and rechecks an open Arcane even when main mods are locked. A direct finite-score oracle covers both objectives and verifies the locked mod remains installed. TypeScript and focused lint pass.
+
 ## D388 — Locked owned-rank and Forma oracle
 
 An exhaustive three-slot check covers sparse owned ranks and one available Forma around a locked mod. Both finite objectives match the legal oracle and preserve the locked polarity. TypeScript and focused lint pass.

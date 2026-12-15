@@ -7902,7 +7902,7 @@ function optimizeBuildInternal(
     // Alternate the exact finite-encounter Arcane choice with legal one-mod
     // refinement. An Arcane can change which replacement is best, and that
     // replacement can in turn change the best Arcane.
-    if (isFiniteEncounterGoal(goal) && optimizeArcane && !hasLockedMainSlots) {
+    if (isFiniteEncounterGoal(goal) && optimizeArcane) {
         for (let pass = 0; pass < ARCANE_MOD_JOINT_REFINE_PASSES; pass++) {
             const selectedArcane = optimizeArcaneSlot(
                 scoringWeapon,
@@ -8002,7 +8002,7 @@ function optimizeBuildInternal(
             ? [...(effectiveOpts.extraCapacitySlots ?? []), { mod: exilusMod, rank: exilusRank, polarity: finalExilusPolarity }]
             : (effectiveOpts.extraCapacitySlots ?? []);
         contextualOpts = getContextualOptions();
-        if (optimizeArcane && !hasLockedMainSlots) {
+        if (optimizeArcane) {
             setArcane(optimizeArcaneSlot(scoringWeapon, effectsForCurrentSlots(), goal, targetFaction, effectiveOpts));
         }
         const finalEffects = contextualArcaneEffect
