@@ -1246,7 +1246,9 @@ export function simulateExpectedWeaponEncounter(
     const maxSimulatedAttacks = Math.min(maxAttacks, attackCountLimit);
     const usesDefaultAttackSafetyLimit = !Number.isFinite(input.maxAttacks) && attackCountLimit > maxAttacks;
     const ticks: ScheduledStatusTick[] = [];
-    const groupedElectricTicks = new Map<number, ScheduledStatusTick>();
+    // Bucket nearby timestamps so mathematically simultaneous pulses share
+    // one event even when their arithmetic paths differ by a few ULPs.
+    const groupedElectricTicks = new Map<number, ScheduledStatusTick[]>();
     const statusImmuneTypes = new Set(input.statusImmuneTypes ?? []);
     const statusStackQueues = new Map<StatusDamageType, ExpectedStatusStackQueue>();
     const externalStatusTypes = filterExternalStatusTypesForTarget(
@@ -4791,7 +4793,10 @@ export function simulateExpectedWeaponEncounter(
         if (type === "electricity") {
             // The current Wiki says simultaneous Electricity instances resolve
             // as one damage pulse per second while keeping separate timers.
-            const groupedTick = groupedElectricTicks.get(time);
+            const bucket = Math.round(time * 1e9);
+            const groupedTick = [bucket, bucket - 1, bucket + 1]
+                .flatMap((key) => groupedElectricTicks.get(key) ?? [])
+                .find((tick) => !isAfterEncounterTime(tick.time, time) && !isAfterEncounterTime(time, tick.time));
             if (groupedTick) {
                 groupedTick.damage += expectedDamage;
                 if (contribution) (groupedTick.statusDamageContributions ??= []).push(contribution);
@@ -4804,7 +4809,9 @@ export function simulateExpectedWeaponEncounter(
                 damage: expectedDamage,
                 statusDamageContributions: contribution ? [contribution] : undefined,
             } satisfies ScheduledStatusTick;
-            groupedElectricTicks.set(time, tick);
+            const bucketTicks = groupedElectricTicks.get(bucket) ?? [];
+            bucketTicks.push(tick);
+            groupedElectricTicks.set(bucket, bucketTicks);
             heapPush(ticks, tick);
             return;
         }
@@ -7263,8 +7270,14 @@ export function simulateExpectedWeaponEncounter(
         } else {
             const tick = heapPop(ticks);
             if (!tick) continue;
-            if (tick.type === "electricity" && groupedElectricTicks.get(tick.time) === tick) {
-                groupedElectricTicks.delete(tick.time);
+            if (tick.type === "electricity") {
+                const bucket = Math.round(tick.time * 1e9);
+                const bucketTicks = groupedElectricTicks.get(bucket);
+                if (bucketTicks?.includes(tick)) {
+                    const remaining = bucketTicks.filter((entry) => entry !== tick);
+                    if (remaining.length) groupedElectricTicks.set(bucket, remaining);
+                    else groupedElectricTicks.delete(bucket);
+                }
             }
             now = tick.time;
             // Gas clouds keep ticking on nearby enemies after their host dies.
@@ -8442,8 +8455,8 @@ function heapPop(heap: ScheduledStatusTick[]): ScheduledStatusTick | undefined {
 }
 
 function compareTicks(left: ScheduledStatusTick, right: ScheduledStatusTick): number {
-    const timeOrder = left.time - right.time;
-    if (timeOrder !== 0) return timeOrder;
+    if (isAfterEncounterTime(left.time, right.time)) return 1;
+    if (isAfterEncounterTime(right.time, left.time)) return -1;
 
     const typeOrder = scheduledTickTypeOrder(left.type) - scheduledTickTypeOrder(right.type);
     return typeOrder || left.sequence - right.sequence;

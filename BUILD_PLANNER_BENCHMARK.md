@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D399-SIMULTANEOUS-STATUS-PULSES-20261215
+
+A 15-hit synthetic encounter with Slash and Electricity crosses an Overguard boundary. Integer-tenths enumeration checks the combined Electricity pulses and canonical status order at four start offsets. Previously, floating-point timestamps could change Health status damage from 474 to 488 for the same relative schedule. Run `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --maxWorkers=1`. This checks the shared scheduling convention.
+
 # D398-BURST-CROSS-CLASS-20261215
 
 Run `scripts/auditFixedWindowDpsFullPool.ts` with `--weapon="Burston Prime"` or `--weapon="Sicarus Prime"`, `--attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --forma=3 --runs=1`. Scores were 381,827.15 / 604,233.84 DPS, with no improvement across 253 / 395 legal one-mod neighbors. Repeat with `scripts/auditExpectedTtkFullPool.ts`, `--health=2000000`, and omit `--runs=1` for 2.68421s / 2.23750s and 268 / 347 neighbors. Neither TTK run improved. Desktop optimizer times were 598s / 427s. Both window runs used bounded pool-history fallback. These are local scorer checks.

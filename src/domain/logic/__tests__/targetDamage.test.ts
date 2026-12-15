@@ -9771,6 +9771,47 @@ describe("finite expected-value weapon encounters", () => {
 });
 
 describe("mixed-defense finite probability oracle", () => {
+    it.each([0, 0.1, 0.2, 0.3])("groups simultaneous status pulses after a %ss start delay", (delay) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 100_000, shields: 0, overguard: 273,
+            armor: 300, faction: "", initialAttackDelaySeconds: delay, attackIntervalSeconds: 0.1,
+            maxAttacks: 15, stopAtSeconds: 2.41 + delay,
+            forcedStatusApplicationsPerAttackByType: { slash: 1, electricity: 1 },
+            dotDamagePerAttackByType: { slash: 60, electricity: 120 },
+            dotDamagePerApplicationByType: { slash: 60, electricity: 120 },
+        });
+        // Independently enumerate integer tenths. Each hit seeds six ticks
+        // of each type. Simultaneous Electricity ticks form one pulse.
+        let overguard = 273;
+        let directHealth = 0;
+        let statusHealth = 0;
+        let statusOverguard = 0;
+        for (let time = 0; time <= 24; time++) {
+            if (time < 15) {
+                if (overguard > 0) overguard--;
+                else directHealth++;
+            }
+            let slash = 0;
+            let electricity = 0;
+            for (let shot = 0; shot < 15; shot++) {
+                const age = time - shot;
+                if (age >= 10 && age <= 60 && age % 10 === 0) slash += 10;
+                if (age >= 0 && age < 60 && age % 10 === 0) electricity += 20;
+            }
+            for (const [amount, armorMultiplier] of [[slash, 1], [electricity, 0.7]]) {
+                if (amount <= 0) continue;
+                if (overguard > 0) {
+                    const applied = Math.min(overguard, amount);
+                    overguard -= applied;
+                    statusOverguard += applied;
+                } else statusHealth += amount * armorMultiplier;
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(directHealth, 9);
+        expect(result.statusDamageByPool.overguard).toBeCloseTo(statusOverguard, 9);
+        expect(result.statusDamageByPool.health).toBeCloseTo(statusHealth, 9);
+    });
+
     it("reports when unsupported direct outcomes require mean pool history", () => {
         const input = {
             damageByType: { impact: 10 }, health: 1_000, shields: 100, overguard: 0,

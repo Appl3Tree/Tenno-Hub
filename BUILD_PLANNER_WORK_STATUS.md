@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D399 - Simultaneous status pulse timing
+
+The encounter now groups Electricity ticks with numerically equivalent timestamps and orders simultaneous status events consistently. An independent integer-tenths oracle checks Overguard routing and Health damage across four start offsets. All 364 target-damage tests, TypeScript, focused lint, production build and worker parity pass. The event ordering remains a model convention.
+
 ## D398 - Burst rifle and pistol optimizer audit
 
 Burston Prime and Sicarus Prime passed exact legal one-mod neighborhood checks for both finite objectives on the mixed Corpus profile. No improving neighbor was found across 253 / 395 strict-window moves and 268 / 347 Expected TTK moves, respectively. The TTK results were 2.68421s / 2.23750s. Both strict-window runs reported bounded pool-history fallback. These desktop checks do not establish global optimality, native Underframe parity, or browser latency.
