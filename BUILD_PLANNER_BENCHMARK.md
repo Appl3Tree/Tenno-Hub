@@ -1,3 +1,7 @@
+# D355-HALF-OPEN-DECIMAL-ENDPOINTS-20261215
+
+The 0.7s cadence regression previously counted four attacks in `[0,2.1s)`. It now counts three, and counts four when the endpoint is 0.5 ns later. Shared damage tests pass 557/557.
+
 # D354-HEAT-SOURCE-EXPIRY-20261215
 
 The external Heat source regression checks the exact expiry and 0.5 ns later. The latter previously inherited 252 damage and now uses the weapon-owned 66-damage group. Shared damage tests pass 556/556.

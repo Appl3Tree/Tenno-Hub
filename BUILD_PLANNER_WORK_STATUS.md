@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D355 — Half-open encounter endpoints
+
+Decimal attack cadence can produce a timestamp one ULP below the nominal endpoint. Fixed-window attacks and queued events now use the same roundoff-aware comparison as status expiry, preserving the half-open window. The regression excludes the attack at 2.1s for a 0.7s cadence and includes it when the endpoint moves 0.5 ns later. Shared damage tests pass 557/557.
+
 ## D354 — Heat source expiry
 
 An attack 0.5 ns after an external Heat source expired could still inherit its stronger damage for another full group. Heat inheritance, refresh and tick expiry now use the existing floating-point time comparison. The exact-expiry and just-after-expiry regression distinguishes 252 from 66 damage under the existing inheritance rule. Shared damage tests pass 556/556.
