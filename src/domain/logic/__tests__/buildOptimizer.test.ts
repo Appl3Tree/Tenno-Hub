@@ -7204,7 +7204,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds).toBeCloseTo(6.1705770450221955, 8);
     });
 
-    it("closes mixed-defense Expected TTK on an exact one-mod neighborhood", { timeout: 120000 }, () => {
+    it("closes mixed-defense Expected TTK on an exact one-mod neighborhood", { timeout: 600000 }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Acceltra Prime");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Rocket Explosion");

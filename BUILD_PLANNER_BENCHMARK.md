@@ -12942,4 +12942,4 @@ Fixture `scripts/fixtures/tennohubUnderframeCrossClassKillCadenceD37920261215.js
 
 # D381-COMPACT-ENCOUNTER-CACHE-20261215
 
-Finite-search cache entries retain score, kill time and attack count. Shared rank and Exilus oracles pass. A full mixed-defense one-mod regression exceeded its configured timeout during the local run, leaving its result unverified. The production build and worker parity checks pass. No browser latency improvement is claimed.
+Finite-search cache entries retain score, kill time and attack count. Shared rank and Exilus oracles pass. The full mixed-defense one-mod regression passed in 259 seconds after its timeout was raised from 120 to 600 seconds. The production build and worker parity checks pass. No browser latency improvement is claimed.
