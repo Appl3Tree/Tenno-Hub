@@ -3890,6 +3890,17 @@ describe("finite expected-value weapon encounters", () => {
         expect(encounter.evaluatedDurationSeconds).toBeCloseTo(2, 10);
     });
 
+    it("uses the observed firing interval when the default attack safety budget is exhausted", () => {
+        const encounter = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1_000_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 0.001, infiniteAmmoActive: true,
+        });
+        expect(encounter.attacks).toBe(20_000);
+        expect(encounter.timeToKillSeconds).toBeNull();
+        expect(encounter.evaluatedDurationSeconds).toBeCloseTo(20, 9);
+        expect(encounter.damagePerSecond).toBeCloseTo(1_000, 7);
+    });
+
     it("allows a target to die on the final finite Incarnon attack", () => {
         const encounter = simulateExpectedWeaponEncounter({
             damageByType: { impact: 10 },

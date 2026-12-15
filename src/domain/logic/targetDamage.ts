@@ -1240,6 +1240,7 @@ export function simulateExpectedWeaponEncounter(
         ? Math.max(0, Math.floor(input.attackCountLimit ?? 0))
         : Number.MAX_SAFE_INTEGER;
     const maxSimulatedAttacks = Math.min(maxAttacks, attackCountLimit);
+    const usesDefaultAttackSafetyLimit = !Number.isFinite(input.maxAttacks) && attackCountLimit > maxAttacks;
     const ticks: ScheduledStatusTick[] = [];
     const groupedElectricTicks = new Map<number, ScheduledStatusTick>();
     const statusImmuneTypes = new Set(input.statusImmuneTypes ?? []);
@@ -6827,6 +6828,12 @@ export function simulateExpectedWeaponEncounter(
 
     while ((!killed && attacks < maxSimulatedAttacks) || ticks.length > 0) {
         while (ticks[0] && cancelledTickSequences.delete(ticks[0].sequence)) heapPop(ticks);
+        if (usesDefaultAttackSafetyLimit && !killed && attacks >= maxSimulatedAttacks) {
+            // The next attack marks the end of the observed interval. Do not
+            // credit later ticks after the simulation has stopped firing.
+            const budgetEnd = nextAttackTime(attackIndex);
+            if (ticks.length === 0 || !isAfterEncounterTime(budgetEnd, ticks[0].time)) break;
+        }
         const nextScheduledAttackTime = !killed && attacks < maxSimulatedAttacks
             ? nextAttackTime(attackIndex)
             : Number.POSITIVE_INFINITY;
@@ -7701,11 +7708,14 @@ export function simulateExpectedWeaponEncounter(
         Number.isFinite(input.attackCountLimit) &&
         attacks >= maxSimulatedAttacks &&
         attackCountLimit < maxAttacks;
+    const safetyAttackBudgetEnd = usesDefaultAttackSafetyLimit && !killed && attacks >= maxSimulatedAttacks
+        ? Math.min(maxDurationSeconds, nextAttackTime(attackIndex))
+        : null;
     const evaluatedDurationSeconds = attackWindowSeconds !== null
         ? attackWindowSeconds
         : stopAtSeconds !== null
             ? stopAtSeconds
-            : primaryKilledAt ?? (attackCountLimitReached ? now : maxDurationSeconds);
+            : primaryKilledAt ?? safetyAttackBudgetEnd ?? (attackCountLimitReached ? now : maxDurationSeconds);
     const rateDuration = evaluatedDurationSeconds > 0
         ? evaluatedDurationSeconds
         : attacks > 0 ? attackInterval : 0;

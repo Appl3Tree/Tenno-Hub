@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D385 — Attack safety budget duration
+
+When the default 20,000-attack safety budget ends a finite encounter early, the fallback damage rate uses the observed firing interval. Later queued ticks are excluded from that truncated interval. Explicit finite ammo limits and fixed-window durations retain their existing behavior. A high-rate arithmetic regression and the shared damage suites pass.
+
 ## D383–D384 — Shared optimizer audit
 
 On the same mixed Corpus target, final-source Expected TTK audits found no improving legal one-mod neighbor across 224 / 279 / 293 moves for Braton Prime / Lex Prime / Gram Prime. Strict five-second audits found none across 223 / 352 / 357 moves. These are bounded local checks. Native Underframe comparison and browser worker latency remain unverified because the in-app browser request is queued. The saved-list shared-model comparison is recorded in D379.
