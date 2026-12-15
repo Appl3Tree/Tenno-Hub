@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5998,
     "legacyItemsWithHints": 4460,
-    "direct": 2866,
+    "direct": 2870,
     "craftableOnly": 980,
     "internal": 642,
     "inherent": 36,
     "explicitlyUnavailable": 23,
-    "unresolved": 1451
+    "unresolved": 1447
   },
   "byCategory": {
     "Arch-Gun": {
@@ -59,9 +59,9 @@
     },
     "blueprint": {
       "total": 565,
-      "direct": 211,
+      "direct": 215,
       "craftableOnly": 0,
-      "unresolved": 350,
+      "unresolved": 346,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -77,9 +77,9 @@
     },
     "Components": {
       "total": 1936,
-      "direct": 1306,
+      "direct": 1310,
       "craftableOnly": 398,
-      "unresolved": 228,
+      "unresolved": 224,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -709,11 +709,11 @@
     "other": 118,
     "quest": 58,
     "relic": 607,
-    "vendor": 615
+    "vendor": 619
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 684,
+    "legacy-source-without-exact-route": 680,
     "no-source-evidence": 577,
     "recipe-input-without-source": 20,
     "unclassified-blueprint": 169
@@ -40002,76 +40002,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:dojo/orokin-lab"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamAmmoTenPackBlueprint",
-      "name": "Squad Ammo Restore (Large) Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:drop:2704d8259c",
-        "data:vendor/syndicate/red-veil"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamEnergyTenPackBlueprint",
-      "name": "Squad Energy Restore (Large) Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:drop:2e3e6ce7ed",
-        "data:drop:8100c3b21d",
-        "data:syndicate/perrin-sequence/executive",
-        "data:vendor/syndicate/arbiters-of-hexis",
-        "data:vendor/syndicate/the-perrin-sequence"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamHealTenPackBlueprint",
-      "name": "Squad Health Restore (Large) Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:drop:0841cb5b32",
-        "data:drop:f67730c5b8",
-        "data:syndicate/steel-meridian/defender",
-        "data:vendor/syndicate/new-loka",
-        "data:vendor/syndicate/steel-meridian"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamShieldTenPackBlueprint",
-      "name": "Squad Shield Restore (Large) Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:drop:89cefdb98c",
-        "data:vendor/syndicate/cephalon-suda"
       ]
     },
     {

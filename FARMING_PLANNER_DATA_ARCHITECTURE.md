@@ -28,6 +28,18 @@ Explicit maintainer corrections apply last. Distinct acquisition methods remain
 separate. Unclassified locations and conflicting fields remain unknown and are
 reported in `farming-alecaframe-reconciliation.v1.auto.json`.
 
+Relic acquisition locations apply only to intact relics. Refined relics retain
+their reward identities and refinement probabilities without acquiring the
+intact relic's mission drop routes.
+
+Exact vendor labels resolve to existing Conclave, Holdfasts and Simaris
+identities where the named vendor and rank are supported. Other labels remain
+unresolved until their source identity can be established.
+Syndicate ten-pack identity overrides are scoped to vendor listings. The
+generator validates the target against the exact catalog alias candidates.
+Named vendor tiers use existing tracked rank milestones where a match exists.
+Partial prerequisite evidence survives duplicate-route reconciliation.
+
 Partial prerequisite evidence survives reconciliation when a higher-priority
 complete list is unavailable. Exact Overframe research ingredient fields also
 identify Clan research blueprints. The generator retains generic research when

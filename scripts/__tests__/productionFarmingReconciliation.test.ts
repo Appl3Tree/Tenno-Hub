@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AcquisitionRoute, FarmingSource } from "../../src/domain/items/normalizedFarmingData";
-import { prepareAlecaFrameRoutes, reconcileProductionAcquisition } from "../lib/reconcileProductionAcquisition";
+import { prepareAlecaFrameRoutes, reconcileProductionAcquisition, resolveAlecaFrameVendorLocation } from "../lib/reconcileProductionAcquisition";
 
 function route(id: string, source: FarmingSource, rotation = "A"): AcquisitionRoute {
     const evidence = { source, dataset: "test", confidence: "verified" as const, field: "chance" };
@@ -51,5 +51,30 @@ describe("production acquisition reconciliation", () => {
         const [resolved, unknown] = prepareAlecaFrameRoutes([input, { ...input, context: { locationLabel: "Unrecognized location" } }]);
         expect(resolved).toMatchObject({ sourceKind: "mission", sourceId: "data:node/europa/paimon", context: { rotation: "B" } });
         expect(unknown?.sourceKind).toBe("unknown");
+    });
+    it("only assigns location drops to intact base relics", () => {
+        const base = "items:/Lotus/Test/RelicBronze";
+        const location = { ...route("base", "alecaframe"), rewardItemId: base, sourceKind: "unknown" as const,
+            context: { tableId: "relic-location/test", locationLabel: "Europa/Paimon (Defense), Rotation B",
+                baseRelicId: base, refinement: "intact" as const } };
+        const refined = { ...location, id: "refined", rewardItemId: "items:/Lotus/Test/RelicGold",
+            context: { ...location.context, refinement: "radiant" as const } };
+        const prepared = prepareAlecaFrameRoutes([location, refined, { ...location, id: "invalid", rewardItemId: "items:/Lotus/Test/Other" }]);
+        expect(prepared).toHaveLength(1);
+        expect(prepared[0]).toMatchObject({ rewardItemId: base, sourceKind: "mission", sourceId: "data:node/europa/paimon" });
+    });
+    it("resolves named vendors and exact ranks without guessing other labels", () => {
+        const sources = {
+            "data:conclave/mistral": { label: "Conclave: Mistral" },
+            "data:syndicate/holdfasts/hombask/neutral": { label: "Buy from Hombask (Neutral rank)" },
+            "data:vendor/simaris": { label: "Buy from Cephalon Simaris" },
+        };
+        expect(resolveAlecaFrameVendorLocation("The Holdfasts (Hombask), Neutral", sources)).toMatchObject({
+            sourceId: "data:syndicate/holdfasts/hombask/neutral", sourceKind: "vendor",
+        });
+        expect(resolveAlecaFrameVendorLocation("Conclave, Mistral", sources)?.sourceId).toBe("data:conclave/mistral");
+        expect(resolveAlecaFrameVendorLocation("Cephalon Simaris", sources)?.sourceId).toBe("data:vendor/simaris");
+        expect(resolveAlecaFrameVendorLocation("The Holdfasts (Hombask), Angel", sources)).toBeNull();
+        expect(resolveAlecaFrameVendorLocation("The Holdfasts (Unknown), Neutral", sources)).toBeNull();
     });
 });

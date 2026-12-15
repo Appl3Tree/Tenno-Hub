@@ -22,6 +22,22 @@ function walk(children: ChildNode[], output: string[] = []): string[] {
 }
 
 describe("canonical shared requirement adapter", () => {
+    it("applies the tracked vendor rank to the same requirement across goals", () => {
+        const item = "items:/Lotus/Types/Items/MiscItems/WeaponAmpArcaneUnlocker";
+        const plan = (rank: boolean) => buildCatalogSharedRequirementPlan({
+            goals: [{ id: "adapter", type: "item", catalogId: item, qty: 1, isActive: true }],
+            inventory: { counts: {}, credits: 0 },
+            completedPrereqs: { hub_zariman: true, syndicate_holdfasts_rank5: rank },
+            spoilerProtection: false,
+        });
+        expect(plan(false).goals[0]?.root.sources).toContainEqual(expect.objectContaining({
+            sourceId: "data:vendor/syndicate/the-holdfasts", state: "progression-locked",
+            missingPrereqs: ["syndicate_holdfasts_rank5"],
+        }));
+        expect(plan(true).goals[0]?.root.sources).toContainEqual(expect.objectContaining({
+            sourceId: "data:vendor/syndicate/the-holdfasts", state: "available",
+        }));
+    });
     it("preserves Rhino Prime output, main blueprint, and all three exact nested part blueprints", () => {
         const recipes = getWfcdRequirementRecipes()[RHINO_PRIME] ?? [];
         expect(recipes).toHaveLength(1);

@@ -25,30 +25,28 @@ browser or mobile performance.
 
 ## Current in-app production measurement
 
-The compiled source catalog replaces runtime construction from the upstream
-item feed. The production benchmark matched 6,261 routes for 189 requested
+The corrected production benchmark matched 6,263 routes for 189 requested
 IDs across the full snapshot and 97 buckets. At 1280×720 the first module load
-took 1,141.5 ms and first plan 66.6 ms. A repeat in the same tab took 0.9 ms and
-50.4 ms. At 390×844 the first module load took 1,207.8 ms and first plan 60.8 ms.
-The browser reported 5,102,915 encoded script bytes across 21 requests.
+took 1,222.1 ms and first plan 71.3 ms. At 390×844 they took 1,381.7 ms and
+66.2 ms. The browser reported 5,104,106 encoded script bytes across 21 requests.
 
-Desktop reload/cache full parsing took 242.2/187.5 ms. The on-demand bucket
-fetched in 23.2/10.5 ms and contained 1,481,161 decoded bytes. The all-bucket
-stress case took 587.9/911.1 ms. Goal recomputation ranged from 34.1 to 42.4 ms.
-At phone size full parsing took 264.6/188.8 ms, on-demand fetch 20/13 ms,
-stress 619.8/909.2 ms and recomputation 33.6–39.3 ms.
+Desktop reload/cache full parsing took 214/167 ms. The on-demand bucket
+contained 1,496,606 decoded bytes and fetched in 10.6/11.6 ms. The all-bucket
+stress case took 664.4/907.7 ms. Goal recomputation ranged from 35.8 to 46.8 ms.
+At phone size full parsing took 174.8/177.4 ms, on-demand fetch 9.2/12.3 ms,
+stress 651/935.1 ms and recomputation 36.4–46 ms.
 
-The full response contains 131,978,620 decoded bytes. Desktop reported heap
-rose from about 10 MB to 325 MB after modules and 1.46 GB after the stress
-case. The phone-layout run inherited the earlier tab's heap, so its absolute
-heap values cannot isolate a cold mobile baseline. Maximum timer lag was
-527.1 ms on desktop and 562.7 ms at phone size during the combined benchmark.
-The benchmark retains both representations and does not measure production peak
-memory. These are desktop-browser viewport tests, not physical phone results.
+The full response contains 121,819,167 decoded bytes. Desktop reported heap
+rose from about 9 MB to 320 MB after modules and 1.35 GB after stress.
+The phone-layout run inherited the earlier tab's heap. Maximum timer lag was
+529.4 ms on desktop and 650.9 ms at phone size. The benchmark retains both
+representations and does not measure production peak memory. These are
+desktop-browser viewport tests, not physical phone results.
 
-Node measured 7,749,174 compressed bytes, 131,978,620 decoded bytes,
-242.96 ms decompression, 933.61 ms parsing, 258.6 MiB heap growth and
-538.27 MiB RSS growth. Other validation jobs ran concurrently. Reproduce with
+Node measured 7,241,027 compressed bytes, 121,819,167 decoded bytes,
+235.17 ms decompression, 863.57 ms parsing, 250.97 MiB heap growth and
+486.06 MiB RSS growth. Other validation jobs ran concurrently. The compact
+access index is 577,589 bytes and parsed in 3.4 ms. Reproduce with
 `npm run benchmark:farming-planner`.
 
 ## Earlier in-app browser measurement

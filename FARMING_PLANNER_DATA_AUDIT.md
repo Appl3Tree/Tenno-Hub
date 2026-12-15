@@ -10,9 +10,9 @@ archive is included.
 
 Using the same 5,998 displayable inventory IDs, the original implementation had
 4,460 unverified source hints, the previous public implementation covered 2,676
-direct IDs, and the reconciled production model covers 2,866. The current
+direct IDs, and the reconciled production model covers 2,870. The current
 classification contains 980 craftable-only, 36 inherent, 642 internal, 23
-explicitly unavailable and 1,451 unresolved IDs. These classes are exclusive.
+explicitly unavailable and 1,447 unresolved IDs. These classes are exclusive.
 Category and source-kind totals overlap.
 The generated gap report lists each remaining non-direct item and its cause.
 Source-kind counts are distinct items per kind.
@@ -25,11 +25,20 @@ Reconciliation matches 33,532, corrects 1,376 routes and adds 9. It reports
 10,628 unmatched rows, 9 ambiguous rows and 143 conflicting official contexts.
 Unmatched official rows do not establish unavailability.
 
-The deterministic gap report splits unresolved IDs into 684 legacy hints
+The deterministic gap report splits unresolved IDs into 680 legacy hints
 without an exact route, 577 without source evidence, 169 unclassified
 blueprints, 20 recipe inputs and one other blueprint without a source.
-The production model has 49,117 routes and 1,829 recipes. It withholds 17,713
+The production model has 41,844 routes and 1,829 recipes. It withholds 12,926
 unclassified AlecaFrame candidate routes and retains their diagnostic labels.
+It also excludes 12,225 refined or invalid relic-location rows. Locations for
+intact relics do not establish acquisition routes for their refined variants.
+This correction removed 7,668 invalid published routes.
+Exact named vendor and rank labels resolve 431 additional candidate rows to
+existing Conclave, Holdfasts and Simaris sources. The resulting production
+routes retain the named rank where the source identity establishes it.
+Four same-name syndicate ten-pack blueprints are distinguished from Clan
+research hundred-pack blueprints by scoped, versioned identity overrides.
+Explicit vendor rank listings also retain tracked syndicate milestones.
 The generated reports contain category, source-kind and root-cause details.
 The pinned Wiki Circuit table resolves 45 adapter identities and supplies 45
 weekly Circuit routes plus 45 Cavalero purchase alternatives at 120 Platinum.

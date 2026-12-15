@@ -7,6 +7,23 @@ const priority: Record<FarmingSource, number> = {
     maintainer: 7, official: 6, alecaframe: 5, "warframe-wiki": 4, wfcd: 3, "public-export": 2, overframe: 1,
 };
 const rank = (route: AcquisitionRoute) => Math.max(...route.evidence.map((entry) => priority[entry.source]));
+
+/** Resolve only named vendors and ranks with an existing canonical source. */
+export function resolveAlecaFrameVendorLocation(
+    label: string | null | undefined,
+    sources: Record<string, { label: string }>,
+): { sourceId: string; sourceKind: "vendor"; context: AcquisitionRoute["context"] } | null {
+    if (!label) return null;
+    const normalized = label.trim().toLowerCase();
+    let sourceId: string | undefined;
+    const conclave = normalized.match(/^conclave, (mistral|tempest|typhoon|whirlwind|hurricane)$/);
+    const holdfast = normalized.match(/^the holdfasts [(](hombask|cavalero)[)], (neutral|watcher|guardian|angel|seraph|fallen)$/);
+    if (conclave) sourceId = `data:conclave/${conclave[1]}`;
+    else if (holdfast) sourceId = `data:syndicate/holdfasts/${holdfast[1]}/${holdfast[2]}`;
+    else if (normalized === "cephalon simaris") sourceId = "data:vendor/simaris";
+    if (!sourceId || !sources[sourceId]) return null;
+    return { sourceId, sourceKind: "vendor", context: { vendorId: sourceId } };
+}
 function fieldRank(route: AcquisitionRoute, field: string): number {
     const specific = route.evidence.filter((entry) => entry.field && (
         entry.field.toLowerCase().includes(field)
@@ -18,12 +35,17 @@ function fieldRank(route: AcquisitionRoute, field: string): number {
 
 export function prepareAlecaFrameRoutes(routes: AcquisitionRoute[], sources?: Record<string, { label: string }>): AcquisitionRoute[] {
     const bounties = sources ? indexAlecaFrameBountySources(sources) : null;
-    return routes.map((route) => {
+    // Refined relic records repeat the base relic's acquisition locations.
+    // Only the intact base can be awarded by the location itself.
+    return routes.filter((route) => !route.context.tableId?.startsWith("relic-location/")
+        || (route.context.refinement === "intact" && route.rewardItemId === route.context.baseRelicId)).map((route) => {
         if (route.sourceKind === "unknown" && route.context.locationLabel) {
             const mission = resolveAlecaFrameMissionLocation(route.context.locationLabel);
             if (mission) return { ...route, sourceId: mission.sourceId, sourceKind: "mission", context: mission.context };
             const bounty = bounties && resolveAlecaFrameBountyLocation(route.context.locationLabel, bounties);
             if (bounty) return { ...route, ...bounty };
+            const vendor = sources && resolveAlecaFrameVendorLocation(route.context.locationLabel, sources);
+            if (vendor) return { ...route, ...vendor };
         }
         return { ...route, sourceId: canonicalAlecaFrameSourceId(route) };
     });

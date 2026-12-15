@@ -402,35 +402,35 @@
     "displayableCoverageNote": "The first pass compared all reward IDs to the displayable catalog denominator without checking membership; a comparable subset count is not available."
   },
   "deltaFromBaseline": {
-    "resolvedSourceRows": 7591,
+    "resolvedSourceRows": 7597,
     "unmatchedLabels": -7860,
-    "ambiguousLabels": 269,
-    "rawDropRouteCount": 13724,
-    "allRouteCount": 14733,
-    "routeRewardCatalogIds": 2289,
+    "ambiguousLabels": 263,
+    "rawDropRouteCount": 6451,
+    "allRouteCount": 7460,
+    "routeRewardCatalogIds": 2232,
     "displayableCoverage": null
   },
   "current": {
     "rawSourceRows": 55840,
-    "resolvedSourceRows": 42256,
+    "resolvedSourceRows": 42262,
     "unmatchedLabels": 4893,
-    "ambiguousLabels": 8691,
+    "ambiguousLabels": 8685,
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 428,
     "duplicateRowsRemoved": 511,
-    "routeCount": 49117,
-    "routeRewardCatalogIds": 4881,
-    "routeRewardCatalogIdsOutsideDisplayable": 1991,
+    "routeCount": 41844,
+    "routeRewardCatalogIds": 4824,
+    "routeRewardCatalogIdsOutsideDisplayable": 1930,
     "displayableCatalogItems": 5998,
-    "catalogItemsWithRoutes": 2890,
-    "catalogItemsWithoutRoutes": 3108,
+    "catalogItemsWithRoutes": 2894,
+    "catalogItemsWithoutRoutes": 3104,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 23,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 3101
+      "unclassifiedGap": 3097
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -460,8 +460,8 @@
       },
       "blueprint": {
         "total": 565,
-        "withRoutes": 215,
-        "withoutRoutes": 350
+        "withRoutes": 219,
+        "withoutRoutes": 346
       },
       "component": {
         "total": 1376,
@@ -470,8 +470,8 @@
       },
       "Components": {
         "total": 1936,
-        "withRoutes": 1316,
-        "withoutRoutes": 620
+        "withRoutes": 1320,
+        "withoutRoutes": 616
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -821,31 +821,31 @@
       "event": 143,
       "invasion": 75,
       "market": 581,
-      "mission": 20768,
+      "mission": 13100,
       "nightwave": 36,
       "other": 142,
       "quest": 58,
       "relic": 20372,
-      "vendor": 1804
+      "vendor": 2199
     },
     "byChanceKnowledge": {
       "conditional": 4646,
       "known": 30606,
-      "unknown": 13865
+      "unknown": 6592
     },
     "byCostKnowledge": {
-      "known": 2256,
+      "known": 2262,
       "none": 20328,
       "partially-known": 36,
-      "unknown": 26497
+      "unknown": 19218
     },
     "byPrerequisiteKnowledge": {
-      "partially-known": 621,
-      "unknown": 48496
+      "partially-known": 963,
+      "unknown": 40881
     },
     "byAvailability": {
       "retired": 23,
-      "unknown": 49094
+      "unknown": 41821
     },
     "maintainerOverrides": {
       "schemaVersion": 1,
@@ -1724,9 +1724,9 @@
       },
       "external/warframe-drop-data/raw/syndicates.json": {
         "rows": 2277,
-        "resolved": 1995,
+        "resolved": 2001,
         "missing": 193,
-        "ambiguous": 89,
+        "ambiguous": 83,
         "missingLabelCounts": {
           "Syndicate Relic Pack (3 X Random Void Relics)": 3,
           "Surging Dash (Excalibur)": 2,
@@ -1826,10 +1826,6 @@
           "Umbra Forma*": 1
         },
         "ambiguousLabelCounts": {
-          "Squad Health Restore (Large) Blueprint": 2,
-          "Squad Energy Restore (Large) Blueprint": 2,
-          "Squad Shield Restore (Large) Blueprint": 1,
-          "Squad Ammo Restore (Large) Blueprint": 1,
           "Twitch": 1,
           "Mag": 1,
           "Volt": 1,

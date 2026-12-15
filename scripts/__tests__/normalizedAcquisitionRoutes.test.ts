@@ -8,6 +8,8 @@ import {
     dataSourceId,
     reconcileSemanticRouteDuplicates,
     resolveExactCatalogAlias,
+    vendorListingAliasCandidates,
+    vendorListingPrerequisites,
     type CatalogAliasCandidate,
 } from "../lib/normalizedAcquisitionRoutes";
 
@@ -27,6 +29,41 @@ function alias(catalogId: string, name: string): CatalogAliasCandidate {
 }
 
 describe("normalized acquisition routes", () => {
+    it("uses tracked syndicate rank milestones for explicit vendor tiers", () => {
+        expect(vendorListingPrerequisites("The Holdfasts", "The Holdfasts (Hombask), Angel")).toEqual([
+            { kind: "syndicate-rank", id: "syndicate_holdfasts_rank5" },
+        ]);
+        expect(vendorListingPrerequisites("The Quills", "The Quills, Mote")).toEqual([
+            { kind: "syndicate-rank", id: "syndicate_quills_rank1" },
+        ]);
+        expect(vendorListingPrerequisites("The Holdfasts", "The Holdfasts (Hombask), Unknown")).toEqual([]);
+        expect(vendorListingPrerequisites("Cephalon Simaris", "Cephalon Simaris")).toEqual([]);
+    });
+    it("preserves partial rank evidence when duplicate routes reconcile", () => {
+        const index = buildExactCatalogAliasIndex([alias("items:/Lotus/Test/Reward", "Reward")]);
+        const result = buildNormalizedAcquisitionRoutes({
+            "syndicates.json": { syndicates: { "The Holdfasts": [
+                { _id: "one", item: "Reward", place: "The Holdfasts (Hombask), Angel" },
+                { _id: "two", item: "Reward", place: "The Holdfasts (Hombask), Angel" },
+            ] } },
+        }, index);
+        const reconciled = reconcileSemanticRouteDuplicates(result.acquisitionRoutes).acquisitionRoutes;
+        expect(reconciled).toHaveLength(1);
+        expect(reconciled[0]).toMatchObject({
+            prerequisitesDisposition: "partially-known",
+            prerequisites: [{ kind: "syndicate-rank", id: "syndicate_holdfasts_rank5" }],
+        });
+    });
+    it("distinguishes syndicate ten-packs from same-name Clan research blueprints", () => {
+        const name = "Squad Ammo Restore (Large) Blueprint";
+        const ten = "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamAmmoTenPackBlueprint";
+        const hundred = "items:/Lotus/Weapons/ClanTech/Chemical/LargeHundredTeamAmmoBlueprint";
+        const index = buildExactCatalogAliasIndex([alias(ten, name), alias(hundred, name)]);
+        expect(resolveExactCatalogAlias(index, name).kind).toBe("ambiguous");
+        expect(vendorListingAliasCandidates(index, name)?.map((entry) => entry.catalogId)).toEqual([ten]);
+        expect(() => vendorListingAliasCandidates(buildExactCatalogAliasIndex([alias(hundred, name)]), name)).toThrow("Stale");
+        expect(vendorListingAliasCandidates(index, "Other")).toBeUndefined();
+    });
     it("uses exact Clan research ingredients without inferring research from names or incomplete data", () => {
         const ingredient = { ItemType: "/Lotus/Test/Resource", ItemCount: 10 };
         const routes = buildNormalizedResearchRoutes({

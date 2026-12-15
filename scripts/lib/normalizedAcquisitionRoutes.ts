@@ -1,4 +1,7 @@
 import { createHash } from "node:crypto";
+import vendorIdentityOverrides from "../data/farmingPlannerVendorIdentityOverrides.v1.json";
+import { PREREQ_REGISTRY } from "../../src/catalog/prereqs/prereqRegistry";
+import { SYNDICATE_DISPLAY_NAME } from "../../src/domain/ids/syndicateIds";
 import {
     AcquisitionRouteSchema,
     type AcquisitionRoute,
@@ -17,6 +20,18 @@ export type AliasResolution =
     | { kind: "resolved"; candidate: CatalogAliasCandidate }
     | { kind: "missing" }
     | { kind: "ambiguous"; candidateCount: number };
+
+/** Scope verified same-name blueprint corrections to syndicate listings. */
+export function vendorListingAliasCandidates(
+    aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>, name: string,
+): CatalogAliasCandidate[] | undefined {
+    const target = (vendorIdentityOverrides.byLabel as Record<string, string>)[name];
+    if (!target) return undefined;
+    const candidates = aliasIndex.get(normalizeAlias(name)) ?? [];
+    const matches = candidates.filter((candidate) => candidate.catalogId === target);
+    if (matches.length !== 1) throw new Error(`Stale syndicate identity override for ${name}.`);
+    return matches;
+}
 
 export type RouteDatasetDiagnostic = {
     rows: number;
@@ -68,7 +83,21 @@ type RouteSeed = {
     source: FarmingSource;
     sourceUrl: string;
     aliasCandidates?: CatalogAliasCandidate[];
+    prerequisites?: AcquisitionRoute["prerequisites"];
 };
+
+/** Use tracked progression milestones only when the listing names their exact rank. */
+export function vendorListingPrerequisites(syndicate: string, place: string | null): AcquisitionRoute["prerequisites"] {
+    const rankName = place?.split(",").at(-1)?.trim().toLowerCase();
+    if (!rankName) return [];
+    const matches = PREREQ_REGISTRY.filter((definition) => {
+        const gate = definition.validatedBySyndicate;
+        const title = definition.label.match(/: Rank \d+ \(([^)]+)\)$/i)?.[1]?.toLowerCase();
+        return gate && SYNDICATE_DISPLAY_NAME[gate.syndicateId]?.toLowerCase() === syndicate.toLowerCase()
+            && title === rankName;
+    });
+    return matches.length === 1 ? [{ kind: "syndicate-rank", id: matches[0]!.id }] : [];
+}
 
 const OFFICIAL_DROP_TABLE_URL = "https://www.warframe.com/droptables";
 const WFCD_REPOSITORY_URL = "https://github.com/WFCD/warframe-drop-data";
@@ -229,6 +258,14 @@ export function reconcileSemanticRouteDuplicates(routes: AcquisitionRoute[]): Ro
         let prerequisitesDisposition = prerequisiteChoice.value?.disposition
             ?? (group.some((route) => route.prerequisitesDisposition === "partially-known") ? "partially-known" : "unknown");
         let prerequisites = prerequisiteChoice.value?.prerequisites ?? [];
+        if (!prerequisiteChoice.value && !prerequisiteChoice.unresolvedConflict) {
+            const partial = group.filter((route) => route.prerequisitesDisposition === "partially-known" && route.prerequisites.length);
+            const best = Math.max(-1, ...partial.map((route) => fieldSourcePriority(route, ["prerequisites", "prerequisite rank (place)"])));
+            const gates = partial.filter((route) => fieldSourcePriority(route, ["prerequisites", "prerequisite rank (place)"]) === best)
+                .flatMap((route) => route.prerequisites);
+            prerequisites = [...new Map(gates.map((gate) => [JSON.stringify(gate), gate])).values()]
+                .sort((a, b) => a.id.localeCompare(b.id));
+        }
         if (prerequisiteChoice.unresolvedConflict) {
             prerequisiteConflicts += 1;
             prerequisitesDisposition = "unknown";
@@ -530,6 +567,9 @@ function addSeed(
     for (const field of ["standing", "cost"]) {
         if (seed.row[field] !== undefined) evidence.push(evidenceFor(seed.source, seed.dataset, seed.row, seed.rowIndex, field, "verified", seed.sourceUrl));
     }
+    if (seed.prerequisites?.length) {
+        evidence.push(evidenceFor(seed.source, seed.dataset, seed.row, seed.rowIndex, "prerequisite rank (place)", "verified", seed.sourceUrl));
+    }
     if (relicLabel) {
         const intact = context.baseRelicId
             ? resolveExactCatalogAlias(aliasIndex, `${relicLabel.tier} ${relicLabel.name} intact`)
@@ -544,7 +584,9 @@ function addSeed(
             value: seed.rewardName,
             scope: "exact-source",
             sourceDataset: seed.dataset,
-            rationale: relicLabel
+            rationale: seed.sourceKind === "vendor" && seed.aliasCandidates
+                ? "The verified syndicate listing identifies the ten-pack blueprint. The same-name Clan research blueprint is a separate identity."
+                : relicLabel
                 ? "The source relic label was parsed into tier, relic name and refinement, then matched to one exact Lotus-path variant."
                 : quantityAlias
                     ? "An explicit quantity prefix from this source row was preserved; the remaining label matched one exact source-scoped Lotus-path alias."
@@ -563,8 +605,8 @@ function addSeed(
         inputs: input ? [input] : [],
         costsDisposition,
         costs,
-        prerequisitesDisposition: "unknown",
-        prerequisites: [],
+        prerequisitesDisposition: seed.prerequisites?.length ? "partially-known" : "unknown",
+        prerequisites: seed.prerequisites ?? [],
         availability: "unknown",
         evidence,
     });
@@ -1045,9 +1087,13 @@ function addVendorRoutes(
                 costs.push({ currencyId: null, amount });
                 costsDisposition = costsDisposition === "known" ? "partially-known" : "unknown";
             }
+            const aliasCandidates = vendorListingAliasCandidates(aliasIndex, resolutionAlias ?? rewardName);
+            const prerequisites = vendorListingPrerequisites(syndicate, safeString(row.place));
             return {
                 rewardName,
                 ...(resolutionAlias ? { resolutionAlias } : {}),
+                ...(aliasCandidates ? { aliasCandidates } : {}),
+                ...(prerequisites.length ? { prerequisites } : {}),
                 rewardField: "item",
                 dataset,
                 row,

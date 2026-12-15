@@ -10,23 +10,34 @@
   checked-in input without an installed AlecaFrame archive.
 - The maintainer confirmed written permission for derived global data.
   Archive and personal files remain excluded.
-- M0 remains open for bounded regression comparison. M1 and M3 have production
-  integration and focused cross-feature checks. M2 remains open with 1,451
-  unresolved IDs and 17,713 unclassified candidate routes. M4 remains open
+- M0 remains open for individual optimizer retries. The paired 96-shard run
+  passed 48, had 13 baseline-matched failing groups and 35 timeouts on both
+  revisions. M1 and M3 have production
+  integration and focused cross-feature checks. M2 remains open with 1,447
+  unresolved IDs and 12,926 unclassified candidate routes. M4 remains open
   because many availability and prerequisite states lack evidence. M5 remains
   open while regression comparison is completed.
 - Current browser benchmarks and real-account validation are recorded in the
   benchmark and validation docs.
-- Exact Clan research fields resolved 137 displayable IDs. The remaining 684
+- Exact Clan research fields resolved 137 displayable IDs. The remaining 680
   legacy-hint gaps need exact source evidence. Verify route-specific
   progression evidence and investigate the remaining gaps. Keep the pull
   request in draft.
+- The corrected relic-location reconciliation excludes 12,225 refined or
+  invalid location rows and removes 7,668 invalid published routes. Production
+  now has 41,844 routes after resolving 431 exact named vendor candidates and
+  four same-name syndicate blueprint identities.
+  Forced refresh and archive-free generation are checked against the generated
+  output hashes.
+- Next task is to finish the paired individual optimizer retries and record
+  their remaining failures and timeouts. Then investigate the 680 legacy-hint
+  gaps with exact source evidence and the remaining unknown progression gates.
 
 | Milestone | Current status | Remaining acceptance work |
 | --- | --- | --- |
 | M0 | Partial | Complete paired optimizer shards and isolate timeouts. |
 | M1 | Partial | Unified production integration passes focused checks; unresolved upstream identities remain. |
-| M2 | Partial | Resolve or classify 1,451 acquisition gaps and 17,713 unclassified candidate routes. |
+| M2 | Partial | Resolve or classify 1,447 acquisition gaps and 12,926 unclassified candidate routes. |
 | M3 | Partial | Shared allocation passes account scenarios; persisted Foundry-job evidence remains unavailable. |
 | M4 | Partial | Verify additional route-specific availability and prerequisites. |
 | M5 | Partial | Complete regression comparison and review outstanding failures before release. |

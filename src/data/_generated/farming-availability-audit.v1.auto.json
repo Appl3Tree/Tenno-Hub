@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route restrictions, existing source and relic availability, then route evidence. Prerequisite counts include only tracked gates. Live World State is excluded.",
-  "routeCount": 49117,
+  "routeCount": 41844,
   "byAvailability": {
     "event-limited": 970,
-    "permanent": 16812,
+    "permanent": 9324,
     "retired": 23,
     "rotational": 285,
-    "unknown": 12599,
+    "unknown": 12814,
     "vaulted": 18428
   },
   "byPrerequisites": {
-    "partially-known": 21480,
-    "unknown": 27637
+    "partially-known": 14993,
+    "unknown": 26851
   },
   "bySourceKind": {
     "circuit": {
@@ -36,8 +36,8 @@
     },
     "mission": {
       "event-limited": 827,
-      "permanent": 15444,
-      "unknown": 4497
+      "permanent": 7956,
+      "unknown": 4317
     },
     "nightwave": {
       "retired": 2,
@@ -58,7 +58,7 @@
     },
     "vendor": {
       "rotational": 45,
-      "unknown": 1759
+      "unknown": 2154
     }
   },
   "unknownSources": [
@@ -67,56 +67,44 @@
       "routes": 399
     },
     {
-      "sourceId": "data:bounty/deimos/level-40-50-arcana-isolation-vault",
-      "routes": 208
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-50-60-arcana-isolation-vault",
-      "routes": 199
-    },
-    {
       "sourceId": "data:vendor/syndicate/the-holdfasts",
       "routes": 187
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-30-40-arcana-isolation-vault",
-      "routes": 184
     },
     {
       "sourceId": "data:market/credits",
       "routes": 182
     },
     {
+      "sourceId": "data:bounty/deimos/level-40-50-arcana-isolation-vault",
+      "routes": 178
+    },
+    {
       "sourceId": "data:vendor/syndicate/conclave",
       "routes": 176
+    },
+    {
+      "sourceId": "data:bounty/deimos/level-50-60-arcana-isolation-vault",
+      "routes": 169
     },
     {
       "sourceId": "data:vendor/syndicate/ostron",
       "routes": 168
     },
     {
-      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
-      "routes": 128
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
-      "routes": 122
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
-      "routes": 116
+      "sourceId": "data:bounty/deimos/level-30-40-arcana-isolation-vault",
+      "routes": 154
     },
     {
       "sourceId": "data:vendor/syndicate/steel-meridian",
-      "routes": 105
+      "routes": 106
     },
     {
       "sourceId": "data:vendor/syndicate/red-veil",
-      "routes": 103
+      "routes": 104
     },
     {
       "sourceId": "data:vendor/syndicate/new-loka",
-      "routes": 102
+      "routes": 103
     },
     {
       "sourceId": "data:vendor/syndicate/solaris-united",
@@ -124,15 +112,19 @@
     },
     {
       "sourceId": "data:vendor/syndicate/cephalon-suda",
-      "routes": 99
+      "routes": 100
     },
     {
       "sourceId": "data:vendor/syndicate/arbiters-of-hexis",
+      "routes": 99
+    },
+    {
+      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
       "routes": 98
     },
     {
       "sourceId": "data:vendor/syndicate/the-perrin-sequence",
-      "routes": 96
+      "routes": 97
     },
     {
       "sourceId": "data:bounty/cetus/level-15-25-plague-star",
@@ -147,8 +139,16 @@
       "routes": 93
     },
     {
+      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
+      "routes": 92
+    },
+    {
       "sourceId": "data:vendor/syndicate/cephalon-simaris",
       "routes": 88
+    },
+    {
+      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
+      "routes": 86
     },
     {
       "sourceId": "data:vendor/syndicate/entrati",
@@ -165,6 +165,10 @@
     {
       "sourceId": "data:bounty/cetus/level-30-50-cetus-bounty",
       "routes": 66
+    },
+    {
+      "sourceId": "data:conclave/mistral",
+      "routes": 62
     },
     {
       "sourceId": "data:vendor/syndicate/ventkids",
@@ -247,20 +251,16 @@
       "routes": 44
     },
     {
+      "sourceId": "data:conclave/typhoon",
+      "routes": 43
+    },
+    {
       "sourceId": "data:bounty/solaris/level-100-100-orb-vallis-bounty",
       "routes": 42
     },
     {
       "sourceId": "data:bounty/solaris/level-40-60-orb-vallis-bounty",
       "routes": 42
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-30-50-orb-vallis-bounty",
-      "routes": 39
-    },
-    {
-      "sourceId": "data:clan/tenno-lab",
-      "routes": 39
     }
   ]
 }
