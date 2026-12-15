@@ -47,6 +47,7 @@ import {
 export { emptyEffect, getUnmodeledDamageEffectLines } from "./modEffectUtils";
 import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
 import MODS_RAW from "../../data/_generated/mods-lean.auto.json";
+import MOD_ITEM_FALLBACKS from "../../data/modItemFallbacks.json";
 import OVERFRAME_MODS_RAW from "../../../external/overframe-gg/mods.json";
 import { ITEMS_CATALOG } from "./itemsCatalog";
 import {
@@ -1654,7 +1655,15 @@ function buildCaches(): ModCaches {
     const bestGeneric = new Map<string, { item: Record<string, unknown>; fl: number; score: number }>();
     const bestAugment = new Map<string, { item: Record<string, unknown>; fl: number; score: number }>();
 
-    for (const item of ALL) {
+    // Some mod identities remain in the mod export after WFCD omits their
+    // item records. Retain their previously sourced rank data until the item
+    // feed supplies the same canonical path again.
+    const currentModPaths = new Set(ALL.filter((item) => item.category === "Mods").map((item) => String(item.uniqueName ?? "")));
+    const catalogItems = [
+        ...ALL,
+        ...(MOD_ITEM_FALLBACKS as Record<string, unknown>[]).filter((item) => !currentModPaths.has(String(item.uniqueName ?? ""))),
+    ];
+    for (const item of catalogItems) {
         if (item.category !== "Mods") continue;
         const rawCompat = String(item.compatName ?? "");
         const name = String(item.name ?? "");

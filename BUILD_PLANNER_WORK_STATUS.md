@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## D337 — Missing mod item records
+
+- Four Nightwave mods disappeared from the current WFCD item feed while their canonical identities remain in the mod export. The catalog now uses their previously sourced rank records only when the current feed lacks the same path. The fallback records come from repository snapshot `505bc66b`.
+- All 206 damage calculator tests, TypeScript and focused ESLint pass. The repository-wide suite remains unverified after the earlier interrupted run.
+
 ## D336 — Final build and focused fixed-window validation
 
 - The production build passes with the existing large-chunk warning. Four affected fixed-window tests pass after updating the Kuva Ogris score to 320,730.76 and allowing more time for the two-profile mixed-defense test.
