@@ -1,0 +1,840 @@
+[
+  {
+    "shard": 103,
+    "originalShard": 19,
+    "name": "build optimizer scoring drops a rank-zero Cedo mod when its removal improves finite Expected TTK",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > drops a rank-zero Cedo mod when its removal improves finite Expected TTK"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > drops a rank-zero Cedo mod when its removal improves finite Expected TTK"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ]
+    }
+  },
+  {
+    "shard": 104,
+    "originalShard": 26,
+    "name": "build optimizer scoring keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ]
+    }
+  },
+  {
+    "shard": 105,
+    "originalShard": 26,
+    "name": "build optimizer scoring keeps a finite-TTK elemental and fire-rate pair with an alternate outgoing slot choice",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a finite-TTK elemental and fire-rate pair with an alternate outgoing slot choice"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a finite-TTK elemental and fire-rate pair with an alternate outgoing slot choice"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ]
+    }
+  },
+  {
+    "shard": 106,
+    "originalShard": 26,
+    "name": "build optimizer scoring keeps a legal War build and avoids frozen-only arcanes when no Exilus improves its objective",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a legal War build and avoids frozen-only arcanes when no Exilus improves its objective"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a legal War build and avoids frozen-only arcanes when no Exilus improves its objective"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 107,
+    "originalShard": 27,
+    "name": "build optimizer scoring keeps respected-capacity acceltra builds within capacity and avoids toxin-only arcanes on viral setups",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps respected-capacity acceltra builds within capacity and avoids toxin-only arcanes on viral setups"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps respected-capacity acceltra builds within capacity and avoids toxin-only arcanes on viral setups"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 108,
+    "originalShard": 28,
+    "name": "build optimizer scoring keeps slot alternatives across outgoing effect families in melee Expected TTK refinement",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps slot alternatives across outgoing effect families in melee Expected TTK refinement"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps slot alternatives across outgoing effect families in melee Expected TTK refinement"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ]
+    }
+  },
+  {
+    "shard": 109,
+    "originalShard": 29,
+    "name": "build optimizer scoring keeps the exact best Laetum full-pool finite-TTK score",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the exact best Laetum full-pool finite-TTK score"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the exact best Laetum full-pool finite-TTK score"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ]
+    }
+  },
+  {
+    "shard": 110,
+    "originalShard": 29,
+    "name": "build optimizer scoring keeps the improved full-pool finite-TTK score with on-reload fire-rate candidates",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the improved full-pool finite-TTK score with on-reload fire-rate candidates"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the improved full-pool finite-TTK score with on-reload fire-rate candidates"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 111,
+    "originalShard": 32,
+    "name": "build optimizer scoring optimizes Laetum mixed-defense Expected TTK with discrete pool scoring",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > optimizes Laetum mixed-defense Expected TTK with discrete pool scoring"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > optimizes Laetum mixed-defense Expected TTK with discrete pool scoring"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 112,
+    "originalShard": 32,
+    "name": "build optimizer scoring optimizes Torid against the fixed Grineer target with its attached cloud stream",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > optimizes Torid against the fixed Grineer target with its attached cloud stream"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > optimizes Torid against the fixed Grineer target with its attached cloud stream"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 113,
+    "originalShard": 36,
+    "name": "build optimizer scoring retains a long-duration multi-element DoT package in mixed-defense Expected TTK",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains a long-duration multi-element DoT package in mixed-defense Expected TTK"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains a long-duration multi-element DoT package in mixed-defense Expected TTK"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ]
+    }
+  },
+  {
+    "shard": 114,
+    "originalShard": 36,
+    "name": "build optimizer scoring retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ]
+    }
+  },
+  {
+    "shard": 115,
+    "originalShard": 39,
+    "name": "build optimizer scoring scores alternate Incarnon paths with the finite Expected TTK objective",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores alternate Incarnon paths with the finite Expected TTK objective"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > scores alternate Incarnon paths with the finite Expected TTK objective"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 116,
+    "originalShard": 51,
+    "name": "fixed-window DPS objective returns a legal strict-window build for shielded Kuva Nukor",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a legal strict-window build for shielded Kuva Nukor"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a legal strict-window build for shielded Kuva Nukor"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 117,
+    "originalShard": 51,
+    "name": "fixed-window DPS objective returns a legal strict-window build for shielded Nataruk Perfect Shot",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a legal strict-window build for shielded Nataruk Perfect Shot"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a legal strict-window build for shielded Nataruk Perfect Shot"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 118,
+    "originalShard": 52,
+    "name": "fixed-window DPS objective returns a strict-window score for a baseline Laetum build",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a baseline Laetum build"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a baseline Laetum build"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 119,
+    "originalShard": 52,
+    "name": "fixed-window DPS objective returns a strict-window score for a magnetic shield target pool",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a magnetic shield target pool"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a magnetic shield target pool"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 120,
+    "originalShard": 52,
+    "name": "fixed-window DPS objective returns a strict-window score for a shielded heavy-slam build",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a shielded heavy-slam build"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns a strict-window score for a shielded heavy-slam build"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 121,
+    "originalShard": 52,
+    "name": "fixed-window DPS objective returns an exact strict-window score at the configured attack distance",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score at the configured attack distance"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score at the configured attack distance"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 122,
+    "originalShard": 53,
+    "name": "fixed-window DPS objective returns an exact strict-window score for a shield-heavy Incarnon secondary",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy Incarnon secondary"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy Incarnon secondary"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 123,
+    "originalShard": 53,
+    "name": "fixed-window DPS objective returns an exact strict-window score for a shield-heavy companion weapon",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy companion weapon"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy companion weapon"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 124,
+    "originalShard": 53,
+    "name": "fixed-window DPS objective returns an exact strict-window score for a shield-heavy hybrid shotgun",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "failureTypes": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": [],
+      "failureTypes": []
+    }
+  },
+  {
+    "shard": 125,
+    "originalShard": 53,
+    "name": "fixed-window DPS objective returns an exact strict-window score for a shield-heavy rifle build",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy rifle build"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for a shield-heavy rifle build"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 126,
+    "originalShard": 53,
+    "name": "fixed-window DPS objective returns an exact strict-window score for an explosive weapon",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for an explosive weapon"
+    ],
+    "failureTypes": [
+      "test timeout"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > returns an exact strict-window score for an explosive weapon"
+      ],
+      "failureTypes": [
+        "test timeout"
+      ]
+    }
+  },
+  {
+    "shard": 127,
+    "originalShard": 54,
+    "name": "fixed-window DPS objective runs the exact fixed-window closeout after mixed-pool proxy convergence",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > runs the exact fixed-window closeout after mixed-pool proxy convergence"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > runs the exact fixed-window closeout after mixed-pool proxy convergence"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ]
+    }
+  },
+  {
+    "shard": 128,
+    "originalShard": 54,
+    "name": "fixed-window DPS objective scores a strict window for a high-health armored target",
+    "code": 0,
+    "timedOut": false,
+    "summary": [
+      "Test Files  1 passed (1)",
+      "Tests  1 passed | 301 skipped (302)"
+    ],
+    "failedTests": [],
+    "failureTypes": [],
+    "baseline": {
+      "code": 0,
+      "timedOut": false,
+      "summary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed | 301 skipped (302)"
+      ],
+      "failedTests": [],
+      "failureTypes": []
+    }
+  }
+]

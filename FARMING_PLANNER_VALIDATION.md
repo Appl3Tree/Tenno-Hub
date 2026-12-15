@@ -54,9 +54,21 @@ separately because their bounded timeouts require further investigation.
 
 The paired optimizer run completed 96 shards. Forty-eight passed on the
 feature branch, 13 failed with matching test names on the base branch, and
-35 timed out on both. Individual paired retries are in progress. Results are
-recorded in `scripts/data/farmingRegression-production-optimizer.v1.json`
-and `scripts/data/farmingRegression-production-files.v1.json`.
+35 timed out on both. Individual retries covered 99 cases with a 60-second
+process budget. Both revisions passed 42, failed 8 and timed out 49, with
+one additional base timeout. Extended paired retries used a 240-second
+process budget and a 120-second default test timeout. Both revisions passed
+10, failed 26 and timed out 22. Explicit per-test timeouts remain in force.
+
+Diagnostic reruns of the 26 failures produced two passes, 16 explicit test
+timeouts and eight assertion failures on each revision. The eight assertions
+were rerun again and their messages matched on both revisions. The 22
+process timeouts remain inconclusive. These results establish matching
+observed failures, with no change to assertions or thresholds.
+
+The paired reports are in `scripts/data/farmingRegression-production-*.v1.json`.
+The runner supports `--retry-individual-report`, `--retry-failed-only`,
+`--retry-assertions-only` and `--test-timeout-ms` for repeatable diagnostics.
 
 Run `npm run validate:sources` and `npm run build` for release checks.
 Run the bounded regression shards against the base and feature revisions as

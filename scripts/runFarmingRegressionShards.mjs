@@ -10,6 +10,8 @@ const timeout = option("--timeout-ms", 120000);
 if (!Number.isSafeInteger(timeout) || timeout < 1000) throw new Error("Invalid timeout.");
 const groupSize = option("--group-size", 5);
 const jobs = option("--jobs", 1);
+const testTimeout = option("--test-timeout-ms", undefined);
+if (testTimeout !== undefined && (!Number.isSafeInteger(testTimeout) || testTimeout < 1000)) throw new Error("Invalid test timeout.");
 if (!Number.isSafeInteger(groupSize) || groupSize < 1 || groupSize > 15) throw new Error("Invalid group size.");
 if (!Number.isSafeInteger(jobs) || jobs < 1 || jobs > 3) throw new Error("Use one to three jobs.");
 const stringOption = (name) => args.includes(name) ? args[args.indexOf(name) + 1] : undefined;
@@ -44,6 +46,8 @@ if (args.includes("--list")) { console.log(JSON.stringify(shards.map((s, index) 
 const fileShardCount = Math.ceil(files.length / 12);
 // Retry inconclusive groups one test at a time on both revisions.
 const retryReport = stringOption("--retry-report");
+const retryIndividualReport = stringOption("--retry-individual-report");
+if (retryReport && retryIndividualReport) throw new Error("Choose one retry report.");
 const retryNamePattern = stringOption("--retry-name-pattern");
 if (retryNamePattern && !retryReport) throw new Error("--retry-name-pattern requires --retry-report.");
 const retryNameFilter = retryNamePattern ? new RegExp(retryNamePattern) : null;
@@ -64,7 +68,21 @@ if (retryReport) {
     }
     if (retryCases.size === 0) throw new Error("No inconclusive cases match the retry selection.");
 }
-const selection = retryReport ? [...retryCases.keys()] : args.includes("--shard") ? [option("--shard", -1)]
+if (retryIndividualReport) {
+    if (!compareWorkdir) throw new Error("Retry mode requires --compare-workdir.");
+    const previous = JSON.parse(readFileSync(retryIndividualReport, "utf8"));
+    for (const result of previous.filter((entry) => args.includes("--retry-failed-only")
+        ? (entry.code !== 0 && !entry.timedOut) || (entry.baseline?.code !== 0 && !entry.baseline?.timedOut)
+        : entry.code !== 0 || entry.timedOut || entry.baseline?.code !== 0 || entry.baseline?.timedOut)
+        .filter((entry) => !args.includes("--retry-assertions-only") || entry.failureTypes?.includes("AssertionError") || entry.baseline?.failureTypes?.includes("AssertionError"))) {
+        if (!names.includes(result.name) || !Number.isInteger(result.originalShard)) throw new Error("Invalid individual retry case.");
+        const index = shards.length;
+        shards.push({ files: [optimizer], pattern: `^${escape(result.name)}$` });
+        retryCases.set(index, { originalShard: result.originalShard, name: result.name });
+    }
+    if (retryCases.size === 0) throw new Error("No inconclusive individual cases to retry.");
+}
+const selection = retryReport || retryIndividualReport ? [...retryCases.keys()] : args.includes("--shard") ? [option("--shard", -1)]
     : args.includes("--files-only") ? shards.slice(0, fileShardCount).map((_, index) => index)
     : args.includes("--optimizer-only") ? shards.slice(fileShardCount).map((_, index) => index + fileShardCount)
     : shards.map((_, index) => index);
@@ -78,7 +96,7 @@ const results = [...previousResults];
 async function runShard(index, cwd) {
     const shard = shards[index];
     const result = await new Promise((resolve) => {
-        const child = spawn(process.execPath, [path.resolve(cwd, "node_modules/vitest/vitest.mjs"), "run", ...shard.files, ...common, ...(shard.pattern ? ["--testNamePattern", shard.pattern] : [])], { cwd, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+        const child = spawn(process.execPath, [path.resolve(cwd, "node_modules/vitest/vitest.mjs"), "run", ...shard.files, ...common, ...(testTimeout ? ["--testTimeout", String(testTimeout)] : []), ...(shard.pattern ? ["--testNamePattern", shard.pattern] : [])], { cwd, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
         let output = "", timedOut = false;
         const append = (data) => { output = (output + data.toString()).slice(-16000); };
         child.stdout.on("data", append); child.stderr.on("data", append);
@@ -96,7 +114,10 @@ async function runShard(index, cwd) {
         result.output += "\nOptimizer shard selected no tests.";
     }
     const failedTests = [...result.output.matchAll(/FAIL\s+([^\n]+)/g)].map((match) => match[1].trim());
-    return { code: result.code, timedOut: result.timedOut, summary, failedTests };
+    const failureTypes = [...new Set([...result.output.matchAll(/^\s*(AssertionError|TypeError|RangeError|Error):\s*([^\n]*)/gm)]
+        .map((match) => match[2].startsWith("Test timed out") ? "test timeout" : match[1]))];
+    const assertionMessages = [...result.output.matchAll(/^\s*AssertionError:\s*([^\n]*)/gm)].map((match) => match[1].trim().slice(0, 500));
+    return { code: result.code, timedOut: result.timedOut, summary, failedTests, failureTypes, assertionMessages };
 }
 let cursor = 0;
 async function work() {
@@ -104,7 +125,7 @@ async function work() {
         const index = selected[cursor++];
         const feature = await runShard(index, process.cwd());
         const failed = feature.code !== 0 || feature.timedOut;
-        const baseline = (failed || retryReport) && compareWorkdir ? await runShard(index, path.resolve(compareWorkdir)) : undefined;
+        const baseline = (failed || retryReport || retryIndividualReport) && compareWorkdir ? await runShard(index, path.resolve(compareWorkdir)) : undefined;
         const result = { shard: index, ...retryCases.get(index), ...feature, ...(baseline ? { baseline } : {}) };
         results.push(result);
         if (reportPath) writeFileSync(reportPath, JSON.stringify(results.sort((a, b) => a.shard - b.shard), null, 2) + "\n");
