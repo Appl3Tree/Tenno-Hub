@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D403-FOCUSED-OPTIMIZER-VALIDATION-20261215
+
+The focused optimizer run selected shared score proxy, slot-specific Forma, owned ranks and finite scoring tests and passed 9 tests. Capacity and inventory passed 8 tests separately. The combined optimizer test file did not finish within 45 minutes and was stopped. Its full result is unknown. The current production build and worker parity passed at D399.
+
 # D402-START-OFFSET-INVARIANCE-20261215
 
 The target-damage regression compares relative schedules after 0.1s, 0.3s and 1.1s start delays across eight attack intervals and six Overguard values. It checks attack count and direct and status damage for all pools. All 144 shifted cases pass. Run `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --maxWorkers=1`. The sweep checks consistency of the modeled event order.

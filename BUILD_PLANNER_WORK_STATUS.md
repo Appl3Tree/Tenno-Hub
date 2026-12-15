@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D403 - Focused optimizer validation
+
+Nine shared optimizer, owned-rank, polarity and finite-scoring tests passed, as did eight capacity and inventory tests. The combined optimizer suite was stopped after more than 45 minutes without a final report. Its aggregate result remains unverified. Five shared calculator and oracle files passed 590 tests before the D402 regression was added.
+
 ## D402 - Start-offset invariance
 
 A 144-case offset sweep checks direct and status damage by pool across eight attack intervals, six Overguard values and three start offsets. The regression passes. All five shared calculator, encounter, ramp and optimizer oracle files passed 590 tests before the new sweep was added. The final target-damage file passed 365 tests, along with TypeScript and focused lint.
