@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — D327 chronological event ordering
+
+- A status tick 0.5 nanoseconds before the next attack was processed after it. Event ordering now uses a floating-point-scale tolerance to preserve nominal simultaneous events while respecting distinct times.
+- The new regression and all 315 target-damage tests pass, as do TypeScript, focused ESLint and the diff check.
+
 ## CURRENT CHECKPOINT — D326 strict window boundary
 
 - The fixed-window clock previously excluded events in the final nanosecond before the endpoint. The attack and damage cutoffs now use the half-open interval directly.

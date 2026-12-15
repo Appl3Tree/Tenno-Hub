@@ -1,3 +1,7 @@
+# D327-CHRONOLOGICAL-EVENT-ORDER-20261214
+
+A synthetic Slash tick at 1s killed the target before an attack scheduled at 1.0000000005s. The prior one-nanosecond ordering tolerance ran the attack first. The clock now uses a scale-aware floating-point tolerance, retaining nominally simultaneous attack ordering. All 315 target-damage tests and static checks pass.
+
 # D326-STRICT-WINDOW-ENDPOINT-20261214
 
 The previous timing tolerance excluded an attack or status tick 0.5 nanoseconds before the five-second cutoff. The clock now compares directly with the endpoint. A focused regression verifies events before, at and after the cutoff. All 314 target-damage tests, TypeScript and focused ESLint pass.

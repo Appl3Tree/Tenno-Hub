@@ -129,6 +129,17 @@ describe("target damage progress across defense pools", () => {
         expect(simulateExpectedWeaponEncounter({ ...dot, initialAttackDelaySeconds: 4 }).statusDamageByPool.health).toBe(0);
     });
 
+    it("resolves a status tick before a slightly later attack", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 2, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1 + 5e-10, maxAttacks: 2,
+            maxDurationSeconds: 3, statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 10 }, dotDamagePerApplicationByType: { slash: 10 },
+        });
+        expect(result.attacks).toBe(1);
+        expect(result.timeToKillSeconds).toBe(1);
+    });
+
     it("uses a half-open fixed window for attacks and attached damage ticks", () => {
         const direct = simulateExpectedWeaponEncounter({
             damageByType: { impact: 10 },

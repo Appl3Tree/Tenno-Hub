@@ -6701,7 +6701,12 @@ export function simulateExpectedWeaponEncounter(
             now = stopAtSeconds;
             break;
         }
-        const attackComesFirst = attackTime <= nextTickTime + 1e-9;
+        // Treat only floating-point roundoff as simultaneous. Decimal attack
+        // intervals can otherwise put a nominally equal tick one ULP earlier.
+        const eventTimeRoundoff = Number.isFinite(attackTime) && Number.isFinite(nextTickTime)
+            ? 4 * Number.EPSILON * Math.max(1, Math.abs(attackTime), Math.abs(nextTickTime))
+            : 0;
+        const attackComesFirst = attackTime <= nextTickTime + eventTimeRoundoff;
         if (attackComesFirst) {
             if (!Number.isFinite(attackTime) || attackTime > maxDurationSeconds + 1e-9 || attackInterval <= 0) break;
             now = attackTime;
