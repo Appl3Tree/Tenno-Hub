@@ -12907,3 +12907,9 @@ node --import tsx/esm scripts/auditExpectedTtkPairSample.ts --worker --weapon="A
 ```
 
 Fixtures: `scripts/fixtures/tennohubD265LexPrimePairSamplePostD26320261214.json`, `scripts/fixtures/tennohubD265BratonPrimePairSamplePostD26320261214.json`, `scripts/fixtures/tennohubD265GramPrimePairSamplePostD26320261214.json`, and `scripts/fixtures/tennohubD265AcceltraPrimePairSamplePostD26320261214.json`. The samples do not prove global optimality, native Underframe parity/superiority, or live-game accuracy.
+
+# D373-GUARANTEED-INDEPENDENT-STATUS-20261215
+
+Run the three shared damage test files with one Vitest worker. The new synthetic cases enumerate Viral/no-Viral and critical/noncritical outcomes around guaranteed Slash. The catalog distinguishes guaranteed procs from expected conditional and random extras.
+
+Preliminary mixed Corpus audits of Braton Prime, Lex Prime and Gram Prime found zero improving legal one-mod neighbors in 223 / 352 / 357 fixed-window moves and 224 / 338 / 293 Expected TTK moves. The audits ran before the final restriction to catalog-guaranteed inputs. They are bounded local checks, with no native Underframe comparison.\n

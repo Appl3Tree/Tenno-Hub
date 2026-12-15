@@ -3908,6 +3908,7 @@ function expectedEncounterScoreForEffectsAtKillRate(
         statusProcWeightsByType: stats.damageBreakdownBeforePerStatus,
         statusRollsPerAttack: stats.multishot * stats.statusChance,
         forcedStatusApplicationsPerAttackByType: stats.unfilteredExtraProcsPerShot as Partial<Record<StatusDamageType, number>>,
+        guaranteedForcedStatusApplicationsPerAttackByType: stats.guaranteedForcedProcsPerShot,
         statusImmuneTypes: target.statusImmuneTypes,
         statusStackCaps: target.statusStackCaps,
         blastStackHitDamagePerProc: stats.blastStackHitDamagePerProcBeforeConditionOverload,

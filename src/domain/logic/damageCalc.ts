@@ -226,6 +226,7 @@ export interface AttachedAttackTickProfile {
     statusProcWeightsByType: Partial<Record<StatusDamageType, number>>;
     statusRollsPerAttack: number;
     forcedStatusApplicationsPerAttackByType: Partial<Record<StatusDamageType, number>>;
+    guaranteedForcedStatusApplicationsPerAttackByType?: Partial<Record<StatusDamageType, number>>;
     dotDamagePerAttackByType: Partial<Record<StatusDamageType, number>>;
     /** Full-lifetime status damage seeded by one linked component tick. */
     steadyStateDotDamageByTypePerTick?: Partial<Record<StatusDamageType, number>>;
@@ -475,6 +476,8 @@ export interface ModdedWeaponStats {
     procChanceByType: Partial<Record<DamageKey, number>>;
     averageProcsPerShot: number;
     forcedProcsPerShot: Partial<Record<DamageKey, number>>;
+    /** Guaranteed catalog procs, excluding expected conditional and random extras. */
+    guaranteedForcedProcsPerShot: Partial<Record<StatusDamageType, number>>;
     extraProcsPerShot: Partial<Record<DamageKey, number>>;
     /** Forced/status-triggered applications before target immunities are applied. */
     unfilteredExtraProcsPerShot: Partial<Record<DamageKey, number>>;
@@ -3212,6 +3215,7 @@ export function calculateBuild(
         ? impactStatusExtraProcLowFireRateMultiplier
         : 1;
     const forcedProcsPerShot: Partial<Record<DamageKey, number>> = {};
+    const guaranteedForcedProcsPerShot: Partial<Record<StatusDamageType, number>> = {};
     const extraProcsPerShot: Partial<Record<DamageKey, number>> = {};
     const unfilteredExtraProcsPerShot: Partial<Record<DamageKey, number>> = {};
     const independentRandomProcCountPerShot: Partial<Record<StatusDamageType, number>> = {};
@@ -3237,6 +3241,7 @@ export function calculateBuild(
             : 0;
         if (countPerShot <= 0 || statusImmuneTypes.has(type)) continue;
         forcedProcsPerShot[type] = countPerShot;
+        guaranteedForcedProcsPerShot[type] = countPerShot;
         addExtraProc(type, countPerShot);
     }
     const addExpectedForcedProc = (type: WeaponForcedProcType, countPerShot: number) => {
@@ -4030,6 +4035,7 @@ export function calculateBuild(
         procChanceByType,
         averageProcsPerShot,
         forcedProcsPerShot,
+        guaranteedForcedProcsPerShot,
         extraProcsPerShot,
         unfilteredExtraProcsPerShot,
         procRatePerSecondByType,
@@ -4165,6 +4171,7 @@ export function calculateBuild(
                     statusRollsPerAttack: componentStats.multishot * componentStats.statusChance,
                     forcedStatusApplicationsPerAttackByType:
                         componentStats.unfilteredExtraProcsPerShot as Partial<Record<StatusDamageType, number>>,
+                    guaranteedForcedStatusApplicationsPerAttackByType: componentStats.guaranteedForcedProcsPerShot,
                     dotDamagePerAttackByType: componentStats.dotDamagePerShotByType,
                     dotDamagePerApplicationByType,
                     dotSeedDamagePerApplicationByType: componentStats.dotDamagePerApplicationSeedByType,

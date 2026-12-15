@@ -4947,6 +4947,7 @@ describe("damage calculation status eligibility", () => {
         // One forced Slash per projectile is multiplied by two projectiles even
         // though there is no Slash damage contribution or ordinary status chance.
         expect(result.forcedProcsPerShot.slash).toBe(2);
+        expect(result.guaranteedForcedProcsPerShot).toEqual({ slash: 2 });
         expect(result.extraProcsPerShot.slash).toBe(2);
         expect(result.averageProcsPerShot).toBe(2);
         expect(result.procRatePerSecondByType.slash).toBe(2);
@@ -4976,6 +4977,7 @@ describe("damage calculation status eligibility", () => {
             cold: 0.25,
             electricity: 0.25,
         });
+        expect(result.guaranteedForcedProcsPerShot).toEqual({});
         expect(result.averageProcsPerShot).toBeCloseTo(2, 10);
 
         const heatImmune = calculateBuild(weapon, [], "", { statusImmuneTypes: ["heat"] }).modded;

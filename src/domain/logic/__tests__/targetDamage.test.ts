@@ -7363,6 +7363,89 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBe(0);
     });
 
+    it("keeps a guaranteed Slash tick joint with a random Viral proc", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 2.75,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 3,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1 },
+            dotDamagePerAttackByType: { slash: 6 },
+            dotDamagePerApplicationByType: { slash: 6 },
+        });
+
+        // The Viral half dies on the first tick. The other half needs two ticks.
+        expect(result.timeToKillSeconds).toBeCloseTo(1.5, 10);
+        expect(result.directDamageByPool.health).toBe(1);
+        expect(result.statusDamageByPool.health).toBeCloseTo(1.75, 10);
+    });
+
+    it("retains the inducing critical hit for guaranteed Slash alongside random Viral", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 4.5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1 },
+            dotDamagePerAttackByType: { slash: 9 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+
+        // The four equally likely normal/critical and Viral/no-Viral histories
+        // deliver 1, 2, 2 and 2.5 capped Slash damage at the first tick.
+        expect(result.directDamageByPool.health).toBeCloseTo(1.5, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(1.875, 10);
+    });
+
+    it("counts a guaranteed status for later Condition Overload hits", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 },
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1 },
+            conditionOverloadDamagePerStatusBonus: 0.8,
+        });
+
+        // First hit 10. The second is 26 in the Impact branch (two
+        // statuses), or 52 in the Viral branch (two statuses and ×2 Health).
+        expect(result.directDamageByPool.health).toBeCloseTo(49, 10);
+    });
+
     it("keeps correlated Viral and Slash proc outcomes through their first tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },

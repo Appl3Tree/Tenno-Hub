@@ -753,6 +753,8 @@ export interface ExpectedWeaponEncounterInput extends DirectTargetDamageInput {
     statusRollsPerAttack?: number;
     /** Forced and status-triggered applications, independent of ordinary proc weighting. */
     forcedStatusApplicationsPerAttackByType?: Partial<Record<StatusDamageType, number>>;
+    /** Source-confirmed guaranteed applications, excluding conditional or random extras. */
+    guaranteedForcedStatusApplicationsPerAttackByType?: Partial<Record<StatusDamageType, number>>;
     /** Target status immunities and encounter-specific stack caps, including the VIP Puncture limit. */
     statusImmuneTypes?: Iterable<StatusDamageType>;
     statusStackCaps?: Partial<Record<StatusDamageType, number>>;
@@ -1270,6 +1272,23 @@ export function simulateExpectedWeaponEncounter(
                 Math.abs(outcome.probability - canonicalOutcome.probability) <= 1e-9,
             ),
         );
+    // A guaranteed Slash or Toxin on a single projectile can be added to each
+    // ordinary outcome without introducing another random roll. Other forced
+    // effects retain their existing path until their timing is supported.
+    const deterministicIndependentForcedStatusesSupported =
+        Math.abs(exactViralProjectileCount - 1) <= 1e-9 &&
+        Math.abs(exactViralDamageMultiplier - 1) <= 1e-9 &&
+        STATUS_DAMAGE_TYPES.every((type) => {
+            const count = finiteNonNegative(input.forcedStatusApplicationsPerAttackByType?.[type] ?? 0);
+            return count === 0 || (
+                (type === "slash" || type === "toxin") &&
+                Math.abs(count - finiteNonNegative(input.guaranteedForcedStatusApplicationsPerAttackByType?.[type] ?? 0)) <= 1e-9 &&
+                Number.isInteger(count) && count <= MAX_EXACT_DOT_PROCS_PER_TYPE
+            );
+        });
+    const hasUnsupportedForcedStatuses =
+        hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
+        !deterministicIndependentForcedStatusesSupported;
     const hasPerStatusDamageBonus =
         finiteNonNegative(input.directDamagePerStatusBonus ?? 0) > 1e-9 ||
         finiteNonNegative(input.conditionOverloadDamagePerStatusBonus ?? 0) > 1e-9;
@@ -1296,7 +1315,7 @@ export function simulateExpectedWeaponEncounter(
         externalStatusTypes.length === 0 &&
         finiteNonNegative(input.externalConditionOverloadStatusTypeCount ?? 0) <= 1e-9 &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
-        !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
+        !hasUnsupportedForcedStatuses &&
         finiteNonNegative(input.initialHeatStatusPresenceProbability ?? 0) <= 1e-9 &&
         finiteNonNegative(input.targetStatusDamageVulnerabilityBonus ?? 0) <= 1e-9 &&
         finiteNonNegative(input.statusDurationMultiplier ?? 1) > 0 &&
@@ -1391,7 +1410,9 @@ export function simulateExpectedWeaponEncounter(
         !statusImmuneTypes.has("viral") &&
         externalStatusTypes.length === 0 &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
-        !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
+        !hasUnsupportedForcedStatuses &&
+        (!hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) ||
+            !exactTauStackHistoryEnabled && !exactMagneticBreakStackHistoryBaseEligible) &&
         input.statusStackCaps?.viral === undefined &&
         finiteNonNegative(input.statusDurationMultiplier ?? 1) > 0 &&
         exactViralProjectileCount > 0 &&
@@ -1433,10 +1454,11 @@ export function simulateExpectedWeaponEncounter(
             finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) > 1e-9 &&
             (!Number.isFinite(input.statusStackCaps?.[type]) ||
                 finiteNonNegative(input.statusStackCaps?.[type] ?? 0) > 0),
-        ) || exactStatusCountDamageBonusHistoryEnabled || exactMagneticBreakStackHistoryEnabled) &&
+        ) || exactStatusCountDamageBonusHistoryEnabled || exactMagneticBreakStackHistoryEnabled ||
+            (exactViralStackHistoryEnabled && hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType))) &&
         externalStatusTypes.length === 0 &&
         !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
-        !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) &&
+        !hasUnsupportedForcedStatuses &&
         finiteNonNegative(input.initialHeatStatusPresenceProbability ?? 0) <= 1e-9 &&
         finiteNonNegative(input.targetStatusDamageVulnerabilityBonus ?? 0) <= 1e-9 &&
         (!hasPerStatusDamageBonus || exactStatusCountDamageBonusHistoryEnabled) &&
@@ -1868,7 +1890,8 @@ export function simulateExpectedWeaponEncounter(
     const exactConditionOverloadHistoryCoversState = (state: EncounterPoolState) =>
         STATUS_DAMAGE_TYPES.every((type) => {
             if (statusImmuneTypes.has(type) ||
-                finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9 ||
+                (finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9 &&
+                    finiteNonNegative(input.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) <= 1e-9) ||
                 (Number.isFinite(input.statusStackCaps?.[type]) &&
                     finiteNonNegative(input.statusStackCaps?.[type] ?? 0) <= 0)) return true;
             if (type === "tau") return state.tauStackExpiries !== undefined;
@@ -5141,7 +5164,8 @@ export function simulateExpectedWeaponEncounter(
                     const rule = STATUS_EFFECT_RULES[type];
                     return (!exactJointStatusHistoryEnabled || (type !== "heat" && type !== "gas")) &&
                         !immuneTypes.has(type) &&
-                        finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 &&
+                        (finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 ||
+                            finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0) &&
                         rule.firstTickSeconds !== null &&
                         countStatusDamageTicks(type, rule.durationSeconds * durationMultiplier) > 0 &&
                         finiteNonNegative(statusInput.dotDamagePerAttackByType?.[type] ?? 0) > 0;
@@ -5157,7 +5181,8 @@ export function simulateExpectedWeaponEncounter(
                 const criticalStatusTypes = exactJointStatusHistoryEnabled
                     ? (["cold", "puncture"] as const).filter((type) =>
                         !immuneTypes.has(type) &&
-                        finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 &&
+                        (finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 ||
+                            finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0) &&
                         (!Number.isFinite(statusInput.statusStackCaps?.[type]) ||
                             finiteNonNegative(statusInput.statusStackCaps?.[type] ?? 0) > 0),
                     )
@@ -5166,7 +5191,8 @@ export function simulateExpectedWeaponEncounter(
                     exactMagneticBreakStackHistoryEnabled
                     ? STATUS_DAMAGE_TYPES.filter((type) =>
                         !immuneTypes.has(type) &&
-                        finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 &&
+                        (finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) > 0 ||
+                            finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0) &&
                         (!Number.isFinite(statusInput.statusStackCaps?.[type]) ||
                             finiteNonNegative(statusInput.statusStackCaps?.[type] ?? 0) > 0),
                     )
@@ -5215,7 +5241,8 @@ export function simulateExpectedWeaponEncounter(
                         exactStatusCountDamageBonusHistoryEnabled) &&
                     expectedTauStacks <= 1e-9 &&
                     !tauCanIncreaseBetweenProjectiles &&
-                    !forcedApplicationsExist &&
+                    (!forcedApplicationsExist || deterministicIndependentForcedStatusesSupported) &&
+                    (!forcedApplicationsExist || currentProjectileCount === 1) &&
                     !expectedApplicationsOverrideExists &&
                     magneticEligibilityIsStable &&
                     poolStateDistributionExact &&
@@ -5225,8 +5252,10 @@ export function simulateExpectedWeaponEncounter(
                         type !== "heat" &&
                         type !== "gas" &&
                         statusInput.dotDamagePerApplicationByType?.[type] !== undefined &&
-                        statusInput.dotSeedDamagePerApplicationByType?.[type] === undefined &&
-                        statusInput.dotAccumulatorDamagePerApplicationByType?.[type] === undefined &&
+                        (statusInput.dotSeedDamagePerApplicationByType?.[type] === undefined ||
+                            ((type === "slash" || type === "toxin") &&
+                                finiteNonNegative(statusInput.dotAccumulatorDamagePerApplicationByType?.[type] ?? 0) <= 1e-9)) &&
+                        finiteNonNegative(statusInput.dotAccumulatorDamagePerApplicationByType?.[type] ?? 0) <= 1e-9 &&
                         statusInput.statusStackCaps?.[type] === undefined,
                     );
                 if (canTrackJointCounts) {
@@ -5255,10 +5284,23 @@ export function simulateExpectedWeaponEncounter(
                             typeProbabilities,
                             jointTypes,
                         );
+                        const withForcedCounts = (outcome: StatusProcCountVectorOutcome): StatusProcCountVectorOutcome => {
+                            if (!forcedApplicationsExist) return outcome;
+                            const counts = { ...outcome.counts };
+                            for (const type of jointTypes) {
+                                counts[type] = (counts[type] ?? 0) +
+                                    finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0);
+                            }
+                            return {
+                                ...outcome,
+                                counts,
+                                ...(outcome.countsByProjectile ? { countsByProjectile: [counts] } : {}),
+                            };
+                        };
                         jointProcCountDistribution = {
                             types: jointTypes,
-                            outcomes,
-                            ...(projectileOutcomes ? { projectileOutcomes } : {}),
+                            outcomes: outcomes.map(withForcedCounts),
+                            ...(projectileOutcomes ? { projectileOutcomes: projectileOutcomes.map(withForcedCounts) } : {}),
                         };
                     }
                 }
@@ -6312,8 +6354,10 @@ export function simulateExpectedWeaponEncounter(
                 type !== "heat" &&
                 type !== "gas" &&
                 input.dotDamagePerApplicationByType?.[type] !== undefined &&
-                input.dotSeedDamagePerApplicationByType?.[type] === undefined &&
-                input.dotAccumulatorDamagePerApplicationByType?.[type] === undefined,
+                (input.dotSeedDamagePerApplicationByType?.[type] === undefined ||
+                    ((type === "slash" || type === "toxin") &&
+                        finiteNonNegative(input.dotAccumulatorDamagePerApplicationByType?.[type] ?? 0) <= 1e-9)) &&
+                finiteNonNegative(input.dotAccumulatorDamagePerApplicationByType?.[type] ?? 0) <= 1e-9,
             )
             : trackableDotTypes;
         const hasSingleTrackableDotType = trackableDotTypes.length === 1;
@@ -6550,8 +6594,9 @@ export function simulateExpectedWeaponEncounter(
                 type !== "gas" &&
                 hasExactStatusProcPresence &&
                 perApplicationDamage !== undefined &&
-                seedPerApplication === undefined &&
-                accumulatorPerApplication === undefined &&
+                (seedPerApplication === undefined ||
+                    ((type === "slash" || type === "toxin") && finiteNonNegative(accumulatorPerApplication ?? 0) <= 1e-9)) &&
+                finiteNonNegative(accumulatorPerApplication ?? 0) <= 1e-9 &&
                 (
                     jointStatusCountSlot !== undefined ||
                     (
@@ -6923,13 +6968,17 @@ export function simulateExpectedWeaponEncounter(
                 const rule = STATUS_EFFECT_RULES[type];
                 return type !== "gas" &&
                     !statusImmuneTypesForDotCritHistory.has(type) &&
-                    finiteNonNegative(statusWeightsForDotCritHistory[type] ?? 0) > 0 &&
+                    (finiteNonNegative(statusWeightsForDotCritHistory[type] ?? 0) > 0 ||
+                        (deterministicIndependentForcedStatusesSupported &&
+                            finiteNonNegative(input.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0)) &&
                     rule.firstTickSeconds !== null &&
                     countStatusDamageTicks(type, rule.durationSeconds * durationMultiplier) > 0 &&
                     finiteNonNegative(input.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
                     input.dotDamagePerApplicationByType?.[type] !== undefined &&
-                    input.dotSeedDamagePerApplicationByType?.[type] === undefined &&
-                    input.dotAccumulatorDamagePerApplicationByType?.[type] === undefined &&
+                    (input.dotSeedDamagePerApplicationByType?.[type] === undefined ||
+                        ((type === "slash" || type === "toxin") &&
+                            finiteNonNegative(input.dotAccumulatorDamagePerApplicationByType?.[type] ?? 0) <= 1e-9)) &&
+                    finiteNonNegative(input.dotAccumulatorDamagePerApplicationByType?.[type] ?? 0) <= 1e-9 &&
                     input.statusStackCaps?.[type] === undefined;
             });
             const hasForcedDotCritHistoryApplications = STATUS_DAMAGE_TYPES.some((type) =>
@@ -7255,6 +7304,8 @@ export function simulateExpectedWeaponEncounter(
                     statusProcWeightsByType: profile.statusProcWeightsByType,
                     statusRollsPerAttack: profile.statusRollsPerAttack,
                     forcedStatusApplicationsPerAttackByType: profile.forcedStatusApplicationsPerAttackByType,
+                    guaranteedForcedStatusApplicationsPerAttackByType:
+                        profile.guaranteedForcedStatusApplicationsPerAttackByType,
                     dotDamagePerAttackByType: profile.dotDamagePerAttackByType,
                     dotDamagePerApplicationByType: profile.dotDamagePerApplicationByType,
                     dotSeedDamagePerApplicationByType: profile.dotSeedDamagePerApplicationByType,
