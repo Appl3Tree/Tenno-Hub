@@ -1,3 +1,7 @@
+# D341-POOL-HISTORY-MERGE-REPLAY-20261215
+
+Braton Prime, Lex Prime, Gram Prime and Soma Prime returned identical Expected TTK and strict-window scores before and after skipping full history keys for unique exact pools. The Braton Grineer / 82k Health / 2,700 Armor replay returned 232.36025666297283s TTK and 216.82010312539643 strict-window DPS. One local Node run took 20.43s before and 14.69s after. This is a single observation, not a controlled browser benchmark. Shared scoring assumptions are unchanged.
+
 # D335-PUBLISHED-CROSS-CLASS-CLOSEOUT-20261214
 
 After D334, Braton Prime / Lex Prime / Gram Prime scored 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. No improving one-mod neighbor occurred across 223 / 352 / 357 legal moves. The in-app Underframe page returned queued, so fresh native comparison and browser Worker timing remain unverified. These are local, bounded results.

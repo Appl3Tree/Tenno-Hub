@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## D341 — Pool history merge efficiency
+
+- Exact pool values already form part of the history key. Histories with unique pools now skip formatting the remaining status key. Histories sharing pools retain the full merge logic and original order.
+- Four cross-class score replays matched exactly before and after. One slow Braton Expected TTK replay took 20.43s before and 14.69s after in local Node. These are single observations, not controlled browser timings.
+- All 315 target damage tests, TypeScript, focused ESLint and the whitespace check pass. The large exhaustive optimizer oracle and native Underframe comparison remain unverified.
+
 ## D339 — Focused optimizer and catalog checks
 
 - Four focused optimizer tests pass, covering two-slot owned ranks, randomized target profiles and mixed-defense fixed-window closeout.

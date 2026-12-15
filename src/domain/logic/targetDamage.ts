@@ -1734,18 +1734,33 @@ export function simulateExpectedWeaponEncounter(
             ? [...new Set([...sortedActiveDotStatusSlots, ...newlyActiveDotStatusSlots])]
                 .sort((left, right) => left - right)
             : sortedActiveDotStatusSlots;
+        // Histories with different exact pools cannot share a full state key.
+        // Avoid formatting the much larger status history for unique pools.
+        const poolKeys = states.length > 8
+            ? states.map((state) => `${state.pools.overguard}|${state.pools.shields}|${state.pools.health}`)
+            : undefined;
+        const poolKeyCounts = new Map<string, number>();
+        if (poolKeys) {
+            for (const key of poolKeys) poolKeyCounts.set(key, (poolKeyCounts.get(key) ?? 0) + 1);
+        }
         const merged = new Map<string, EncounterPoolState>();
-        for (const state of states) {
+        const result: EncounterPoolState[] = [];
+        for (const [index, state] of states.entries()) {
             if (state.probability <= 0 || isEncounterTargetDefeated(initialHealth, state.pools)) continue;
+            if (poolKeys && poolKeyCounts.get(poolKeys[index]) === 1) {
+                result.push({ ...state, pools: { ...state.pools } });
+                continue;
+            }
             const key = encounterPoolStateKey(state, activeDotStatusSlotIndexes);
             const existing = merged.get(key);
             if (existing) existing.probability += state.probability;
-            else merged.set(key, {
-                ...state,
-                pools: { ...state.pools },
-            });
+            else {
+                const copy = { ...state, pools: { ...state.pools } };
+                merged.set(key, copy);
+                result.push(copy);
+            }
         }
-        return [...merged.values()];
+        return result;
     };
     const disableExactJointStatusHistory = () => {
         if (!exactJointStatusHistoryEnabled) return;
