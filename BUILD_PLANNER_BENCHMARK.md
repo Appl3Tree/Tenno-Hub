@@ -12925,3 +12925,7 @@ The shared target damage tests enumerate critical and Viral outcomes for guarant
 # D376-FRACTIONAL-GUARANTEED-DOT-20261215
 
 Two independent target-damage oracles check fractional projectile presence with guaranteed Slash, critical seeds, Health caps and random Viral. Supported histories rescale guaranteed applications per floor or ceiling projectile count. The shared damage suite passes 579 tests.
+
+# D377-DECIMAL-GUARANTEED-COUNTS-20261215
+
+A 1.1-projectile Health-cap oracle checks integral guaranteed Slash counts in the floor and ceiling branches. The shared damage suite passes 580 tests.

@@ -5059,10 +5059,10 @@ export function simulateExpectedWeaponEncounter(
                 );
                 if (types.length > 0) {
                     const counts = Object.fromEntries(types.map((type) => [
-                        type, finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0),
+                        type, Math.round(finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0)),
                     ])) as Partial<Record<StatusDamageType, number>>;
                     const perProjectile = Object.fromEntries(types.map((type) => [
-                        type, (counts[type] ?? 0) / currentProjectileCount,
+                        type, Math.round((counts[type] ?? 0) / currentProjectileCount),
                     ])) as Partial<Record<StatusDamageType, number>>;
                     const countsByProjectile = Array.from({ length: currentProjectileCount }, () => perProjectile);
                     jointProcCountDistribution = {
@@ -5342,7 +5342,7 @@ export function simulateExpectedWeaponEncounter(
                             const counts = { ...outcome.counts };
                             for (const type of jointTypes) {
                                 counts[type] = (counts[type] ?? 0) +
-                                    finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0);
+                                    Math.round(finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0));
                             }
                             const countsByProjectile = outcome.countsByProjectile?.map((row) => {
                                 const projectileCounts = { ...row };
@@ -5350,6 +5350,7 @@ export function simulateExpectedWeaponEncounter(
                                     projectileCounts[type] = (projectileCounts[type] ?? 0) +
                                         finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) /
                                         currentProjectileCount;
+                                    projectileCounts[type] = Math.round(projectileCounts[type] ?? 0);
                                 }
                                 return projectileCounts;
                             });

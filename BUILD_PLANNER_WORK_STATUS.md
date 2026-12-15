@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D377 — Integral guaranteed counts in decimal multishot
+
+Guaranteed proc counts are rounded after the supported per-projectile count is established. This prevents decimal multishot roundoff from dropping a packed status count. The 1.1-projectile oracle and all 580 shared damage tests pass, along with TypeScript, focused lint, build and worker parity.
+
 ## D376 — Fractional guaranteed DoT seeds
 
 Fractional multishot now shares the floor or ceiling projectile count with guaranteed Slash and Toxin applications and critical seeds in supported histories. Independent checks cover Health caps and random Viral. All 579 shared damage tests, TypeScript, focused lint, production build and worker parity pass. The same restrictions on timing-sensitive effects remain.

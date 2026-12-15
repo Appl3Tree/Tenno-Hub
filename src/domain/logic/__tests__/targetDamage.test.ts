@@ -7402,6 +7402,36 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(expectedTick, 9);
     });
 
+    it("keeps decimal fractional guaranteed counts integral in each projectile history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1.1,
+            expectedDamageMultiplier: 1.1,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.1),
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { slash: 1.1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1.1 },
+            dotDamagePerAttackByType: { slash: 9.9 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // One projectile leaves 3 Health and deals a 1.5 tick. Two leave
+        // 1 Health, which caps their combined tick.
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.9 * 1.5 + 0.1 * 1, 9);
+    });
+
     it("keeps fractional guaranteed Slash and random Viral on the same projectile histories", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 2 },
