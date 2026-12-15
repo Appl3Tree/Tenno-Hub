@@ -1,3 +1,19 @@
+# D310-NINTH-VIRAL-DOT-ATTACK-20261214
+
+An independent enumeration of 19,683 mutually exclusive no-proc / Toxin / Viral histories (nine attacks, 0.2s interval, 50% status, equal weights) gives 27.9934501648 uncapped Toxin damage and 9.2139968872 damage with a 10-Health cap. The previous eighth-event fallback produced 29.1724891663 and 9.3058736623 respectively. Expected applications were 2.25 of each type. The new regression checks damage, remaining Health and applications against the enumeration.
+
+The dedicated history and transition limits increase from 8,192 to 32,768 only for health-only, single-projectile, at-most-one-roll cases with one configured DoT and only Viral and that DoT eligible. Other cases retain the previous limit. The bound remains finite; unsupported or larger trees can still collapse.
+
+| Profile | Strict DPS | Legal one-mod neighbors | Best neighbor | Local Node optimizer |
+| --- | ---: | ---: | ---: | ---: |
+| Braton Prime | 235,143.747862 | 223 | 234,237.459043 | 118.11s |
+| Lex Prime | 298,696.248458 | 352 | 298,696.248458 | 91.38s |
+| Gram Prime | 59,862.383012 | 357 | 58,409.829128 | 78.48s |
+
+All use Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)`, eight slots, Catalyst, three Forma, no Arcane. No neighbor improved the baseline. These are local timings, not browser Worker latency. Mixed-pool results match D307; this does not establish global optimality or native parity.
+
+Reproduce the oracle with `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts -t "keeps Viral and Toxin tick histories exact through the ninth attack" --testTimeout=30000`. For each profile run `npx tsx scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1` (substitute Lex Prime or Gram Prime).
+
 # D309-CURRENT-LEX-UNDERFRAME-SAVED-BUILD-REPLAY-20261214
 
 Replayed the saved Underframe Lex Prime Auto Build list on the captured Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** profile with Tenno-Hub's Realistic deterministic strict `[0,5s)` scorer. The saved build and current optimizer candidate use eight slots, a Catalyst, up to three Forma, no Exilus, and no Arcane optimization.

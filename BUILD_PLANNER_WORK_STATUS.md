@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D310 ninth Viral/DoT attack)
+
+- A nine-attack independent oracle found the previous fallback overestimated uncapped Toxin damage (29.172489 vs 27.993450, +4.21%) and capped damage (9.305874 vs 9.213997 on 10 Health). The dedicated history budget now allows nine attacks for health-only, single-projectile, single-DoT cases with only Viral and the configured DoT competing; mixed pools and wider volleys retain the previous budget.
+- The ninth-attack oracle passes. Braton Prime / Lex Prime / Gram Prime mixed-defense strict-window results remain 235,143.75 / 298,696.25 / 59,862.38 DPS, with no improving legal one-mod neighbor across 223 / 352 / 357 moves. Single local Node optimizer times were 118.11s / 91.38s / 78.48s; these are not browser Worker measurements.
+- TypeScript, focused ESLint and diff checks pass. This remains a bounded history model; larger histories can fall back to expected values. See D310 in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D309 current Lex vs saved Underframe build)
 
 - **Matched local-model replay:** rescored the saved Underframe Lex Prime Auto Build on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)` DPS. Its Tenno-Hub score remains **99,561.30 DPS**; the exact legal one-mod scan finds a best neighbor at **108,312.68 DPS** across **270** moves.

@@ -1459,11 +1459,19 @@ export function simulateExpectedWeaponEncounter(
     const maxEncounterPoolStates = MAX_EXACT_JOINT_STATUS_OUTCOMES;
     // Viral/Tau plus DoT correlations can multiply state identity across
     // attacks. Keep a dedicated bound for that joint branch, while allowing
-    // eight three-way histories (6,561 states) to remain exact before the
-    // broader pool and per-event transition guards apply.
-    const maxViralDotHistoryStates = 8_192;
+    // nine three-way histories only for the small, single-projectile health
+    // case. Mixed pools and wider volleys retain the smaller budget.
+    const extendedSimpleViralDotHistory = remainingPools.shields <= 0 &&
+        remainingPools.overguard <= 0 &&
+        Math.abs(exactViralProjectileCount - 1) <= 1e-9 &&
+        finiteNonNegative(input.statusRollsPerAttack ?? 0) <= 1 &&
+        STATUS_DAMAGE_TYPES.filter((type) =>
+            !statusImmuneTypes.has(type) && finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) > 1e-9,
+        ).every((type) => type === "viral" || configuredDotTypes.includes(type)) &&
+        configuredDotTypes.length === 1;
+    const maxViralDotHistoryStates = extendedSimpleViralDotHistory ? 32_768 : 8_192;
     const maxPoolTransitionsPerEvent = 1_024;
-    const maxViralDotTransitionsPerEvent = 8_192;
+    const maxViralDotTransitionsPerEvent = extendedSimpleViralDotHistory ? 32_768 : 8_192;
     const maxExtendedCorrosiveTransitionsPerEvent = 131_072;
     const maxTrackedDotStatusTypesPerEvent = 3;
     const maxJointStatusTypesPerEvent = MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT;

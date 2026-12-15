@@ -3070,8 +3070,8 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBeCloseTo(21_432 / 6_561, 11);
     });
 
-    it("keeps Viral and Toxin tick histories exact through the eighth attack", () => {
-        const attackCount = 8;
+    it("keeps Viral and Toxin tick histories exact through the ninth attack", () => {
+        const attackCount = 9;
         const attackIntervalSeconds = 0.2;
         const toxinAttackTimes: number[] = [];
         const viralAttackTimes: number[] = [];
@@ -3080,7 +3080,7 @@ describe("finite expected-value weapon encounters", () => {
         let exactToxinApplications = 0;
         let exactViralApplications = 0;
 
-        // Eight attacks create 6,561 mutually exclusive no-proc/Toxin/Viral
+        // Nine attacks create 19,683 mutually exclusive no-proc/Toxin/Viral
         // histories, independently enumerated below and checked with and
         // without a 10-Health per-history cap.
         const enumerateAttack = (attackIndex: number, probability: number) => {
@@ -3152,8 +3152,8 @@ describe("finite expected-value weapon encounters", () => {
             health: 10,
         });
 
-        expect(exactStatusDamage).toBeCloseTo(23.98708724975586, 10);
-        expect(exactCappedStatusDamage).toBeCloseTo(8.936370849609375, 10);
+        expect(exactStatusDamage).toBeCloseTo(27.993450164794922, 10);
+        expect(exactCappedStatusDamage).toBeCloseTo(9.213996887207031, 10);
         expect(uncappedResult.attacks).toBe(attackCount);
         expect(uncappedResult.statusDamageByPool.health).toBeCloseTo(exactStatusDamage, 10);
         expect(uncappedResult.statusApplicationsByType.toxin).toBeCloseTo(exactToxinApplications, 10);
@@ -3161,7 +3161,7 @@ describe("finite expected-value weapon encounters", () => {
         expect(uncappedResult.remainingPools.health).toBeCloseTo(100_000 - exactStatusDamage, 10);
         expect(cappedResult.statusDamageByPool.health).toBeCloseTo(exactCappedStatusDamage, 10);
         expect(cappedResult.remainingPools.health).toBeCloseTo(10 - exactCappedStatusDamage, 10);
-    });
+    }, 30_000);
 
     it("reuses the bounded history slots for nonoverlapping DoT cohorts", () => {
         const result = simulateExpectedWeaponEncounter({
