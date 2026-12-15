@@ -1,3 +1,7 @@
+# D352-ACCELTRA-COMPARISON-FRESHNESS-20261215
+
+On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, current Acceltra Prime Rocket Explosion strict-window DPS is 651,257.289. Replaying the previously native-tested candidate and captured Auto Build in the same local model yields 482,125.334 and 476,458.278 DPS. All fit within three Forma. The 404 legal one-mod neighbors contain no improvement. The current candidate has no native Underframe readout. The older paired native comparison is documented in `scripts/fixtures/underframeAcceltraPrimePairedOptimizerReplay20261202.json`.
+
 # D351-FINAL-EXPECTED-TTK-CROSS-CLASS-20261215
 
 On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, `scripts/auditExpectedTtkFullPool.ts` with eight slots and three Forma returned 3.922866s / 4.686813s / 23.999986s for Braton Prime / Lex Prime / Gram Prime. No improvement appeared across 224 / 338 / 293 exact legal one-mod neighbors. Run with `--attack=Normal Attack --faction=Corpus --state=realistic --health=2000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3 --runs=1` and the corresponding `--weapon` value. The production build and Node worker parity check pass. These are bounded model checks.

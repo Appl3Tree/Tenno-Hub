@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-15
 
+## D352 — Native comparison freshness
+
+- The current Acceltra Prime Rocket Explosion optimizer selects a different legal three-Forma build from the previously native-tested candidate. Its local strict-window score is 651,257.29 DPS, versus 482,125.33 for the earlier candidate and 476,458.28 for the captured Underframe Auto Build on the same mixed Corpus target.
+- No improving legal one-mod neighbor was found across 404 moves. The best neighbor scored 649,305.14 DPS.
+- The older native comparison favored the earlier candidate by 2.24%. The new candidate has not been scored in Underframe. The in-app browser request remains queued, so native ranking for the current candidate and visual timing remain unverified.
+
 ## D351 — Final validation and comparison boundary
 
 - The production build, six production-worker parity requests, 530 focused tests and TypeScript pass. The hosted checkout matches the updated planner, target math and replay files.
