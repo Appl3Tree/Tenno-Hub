@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D410 - Critical status sequencing within volleys
+
+Supported multi-projectile attacks now carry Cold and Puncture stacks into later projectiles in the same volley. Independent enumerations cover uncertain procs, mixed statuses, fractional multishot, subsequent attacks and freezing. Cold under Overguard, forced statuses, damaging status streams and oversized histories retain the existing fallback. The shared suite passes 604 tests. Braton, Lex and Gram show no improving legal one-mod neighbor across 933 checks on the mixed Corpus window. TypeScript, focused lint and production build pass. The in-app browser request remains queued, so visual and native comparison checks remain open.
+
 ## D409 - Area-hit critical status consistency
 
 Finite encounter scoring now excludes Cold and Puncture critical bonuses from area hits, matching the direct build calculator. Cold's ordinary nine-stack bonus now reaches +0.5 critical multiplier in both bounded and expected histories, before the +1.0 freeze bonus. Synthetic area/direct and nine-stack checks pass. The shared suite passes 596 tests, and focused planner regressions, TypeScript, lint and production build pass. Acceltra Prime Rocket Explosion had no improving legal one-mod neighbor across 308 checks on a mixed Corpus target. This is bounded local evidence.

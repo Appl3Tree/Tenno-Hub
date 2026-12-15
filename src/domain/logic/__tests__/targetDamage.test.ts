@@ -5530,10 +5530,8 @@ describe("finite expected-value weapon encounters", () => {
             maxAttacks: 2,
         });
 
-        // Attack one has two independently rolled critical hits. Its two status
-        // rolls produce Cold2 / Cold1+Puncture1 / Puncture2 (0.25 / 0.5 / 0.25).
-        // Each projectile in attack two therefore has an expected 5.99625x hit.
-        expect(result.directDamageByPool.health).toBeCloseTo(2_299.25, 10);
+        // Four projectiles each see the preceding status rolls.
+        expect(result.directDamageByPool.health).toBeCloseTo(enumerateCriticalStatusVolleyDamage(4), 10);
     });
 
     it("keeps fractional projectile presence attached to joint Cold/Puncture histories", () => {
@@ -5557,9 +5555,90 @@ describe("finite expected-value weapon encounters", () => {
             maxAttacks: 2,
         });
 
-        // Each attack has one guaranteed projectile and a 50% chance of the
-        // second. Status-roll count follows that same per-attack presence.
-        expect(result.directDamageByPool.health).toBeCloseTo(1_705.96875, 10);
+        // The two attacks independently fire one or two projectiles.
+        const expected = 0.25 * enumerateCriticalStatusVolleyDamage(2) +
+            0.5 * enumerateCriticalStatusVolleyDamage(3) + 0.25 * enumerateCriticalStatusVolleyDamage(4);
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    function enumerateCriticalStatusVolleyDamage(projectiles: number): number {
+        let expected = 0;
+        for (let sequence = 0; sequence < 2 ** projectiles; sequence++) {
+            let cold = 0, puncture = 0;
+            for (let projectile = 0; projectile < projectiles; projectile++) {
+                const coldBonus = cold >= 10 ? 1 : cold > 0 ? 0.1 + (cold - 1) * 0.05 : 0;
+                expected += 100 * (1 + (0.5 + Math.min(5, puncture) * 0.05) * (9 + coldBonus)) / 2 ** projectiles;
+                if (sequence & (1 << projectile)) cold++;
+                else puncture++;
+            }
+        }
+        return expected;
+    }
+
+    it.each([ ["cold", 410], ["puncture", 305] ] as const)("applies %s critical bonuses between projectiles in one volley", (type, expected) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: type === "cold" ? 1 : 0.5, critMultiplier: 2,
+            expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 2,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    it.each([ ["cold", 613.75], ["puncture", 457.5] ] as const)("weights uncertain %s procs within a volley", (type, expected) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: type === "cold" ? 1 : 0.5, critMultiplier: 2,
+            expectedProjectiles: 3, expectedDamageMultiplier: 3,
+            statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 1.5,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    it.each([ ["cold", 845], ["puncture", 630] ] as const)("carries %s volley stacks into the next attack", (type, expected) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: type === "cold" ? 1 : 0.5, critMultiplier: 2,
+            expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 2,
+            attackIntervalSeconds: 1, maxAttacks: 2,
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    it("combines Cold and Puncture rolls across projectiles without treating them as independent procs", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: 0.5, critMultiplier: 2,
+            expectedProjectiles: 3, expectedDamageMultiplier: 3,
+            statusProcWeightsByType: { cold: 1, puncture: 1 }, statusRollsPerAttack: 3,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        // Enumerate the eight mutually exclusive status sequences independently.
+        let expected = 0;
+        for (let sequence = 0; sequence < 8; sequence++) {
+            let cold = 0, puncture = 0;
+            for (let projectile = 0; projectile < 3; projectile++) {
+                const coldBonus = cold ? 0.1 + (cold - 1) * 0.05 : 0;
+                expected += 100 * (1 + (0.5 + puncture * 0.05) * (1 + coldBonus)) / 8;
+                if (sequence & (1 << projectile)) cold++;
+                else puncture++;
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    it("freezes on the tenth Cold proc before the next projectile", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: 1, critMultiplier: 2,
+            expectedProjectiles: 11, expectedDamageMultiplier: 11,
+            statusProcWeightsByType: { cold: 1 }, statusRollsPerAttack: 11,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(2570, 10);
     });
 
     it("uses the full nine-stack Cold critical bonus before freezing", () => {

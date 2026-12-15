@@ -1,3 +1,7 @@
+# D410-CRITICAL-STATUS-VOLLEYS-20261215
+
+Cold and Puncture procs now affect later projectiles in supported bounded volleys. The target-damage tests enumerate independent status sequences, including fractional projectile counts and the Cold freeze threshold. On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, Braton, Lex and Gram score 235,143.76 / 320,619.35 / 59,862.38 strict-window DPS. None of 223 / 353 / 357 legal one-mod neighbors improves the corresponding result. Reproduce with `npx tsx scripts/auditFixedWindowDpsFullPool.ts "--weapon=Braton Prime" "--attack=Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --forma=3 --runs=1` and substitute the weapon names. This is bounded local evidence.
+
 # D409-AREA-CRITICAL-STATUS-20261215
 
 Cold and Puncture critical bonuses now exclude area hits in finite scoring. Cold reaches +0.5 at nine stacks and +1.0 during freeze. The focused area/direct and Cold cap oracles pass. Four shared test files pass 596 tests. Acceltra Prime Rocket Explosion on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic scores 412,756.90 strict-window DPS with 59/60 capacity and three Forma. None of 308 legal one-mod neighbors improves it. Reproduce with `npx tsx scripts/auditFixedWindowDpsFullPool.ts "--weapon=Acceltra Prime" "--attack=Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --forma=3 --runs=1`. This is a local neighborhood check.

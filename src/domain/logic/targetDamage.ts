@@ -3266,6 +3266,17 @@ export function simulateExpectedWeaponEncounter(
                 exactMagneticBreakStackHistoryEnabled &&
                 statusRolls / Math.max(projectileCount, 1) <= 1 + 1e-9 &&
                 encounterPoolStates.every((state) => state.statusCountStackExpiriesByType !== undefined);
+            // Critical status bonuses can affect the next projectile in a volley.
+            // Keep one ordinary status roll per projectile so the presence mask
+            // also identifies its count. Cold under Overguard retains the existing
+            // fallback until its changing stack cap is tracked per projectile.
+            const criticalWithinVolleyPathEnabled =
+                statusRolls / Math.max(projectileCount, 1) <= 1 + 1e-9 &&
+                (!statusWeights?.cold || encounterPoolStates.every((state) => state.pools.overguard <= 0)) &&
+                encounterPoolStates.every((state) => state.criticalStatusHistory !== undefined) &&
+                (finiteNonNegative(statusWeights?.cold ?? 0) > 0 ||
+                    finiteNonNegative(statusWeights?.puncture ?? 0) > 0) &&
+                !hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType);
             const statusCountDamagePathEnabled = hasPerStatusDamageBonus;
             const supportedProjectileCounts = getSupportedProjectileCountOutcomes(
                 projectileCount,
@@ -3276,7 +3287,8 @@ export function simulateExpectedWeaponEncounter(
                 0,
             ) ?? 0;
             if (
-                (!statusCountDamagePathEnabled && !corrosiveArmorPathEnabled && !magneticWithinVolleyPathEnabled) ||
+                (!statusCountDamagePathEnabled && !corrosiveArmorPathEnabled && !magneticWithinVolleyPathEnabled &&
+                    !criticalWithinVolleyPathEnabled) ||
                 (statusCountDamagePathEnabled && !exactStatusCountDamageBonusHistoryEnabled) ||
                 !exactJointStatusHistoryEnabled ||
                 !poolStateDistributionExact ||
@@ -3313,12 +3325,13 @@ export function simulateExpectedWeaponEncounter(
                 const weight = finiteNonNegative(statusWeights[type] ?? 0);
                 if (weight <= 0) continue;
                 if (type === "magnetic" && !magneticWithinVolleyPathEnabled) return false;
+                if ((type === "cold" || type === "puncture") && !criticalWithinVolleyPathEnabled) return false;
                 const configuredCap = input.statusStackCaps?.[type];
                 if (Number.isFinite(configuredCap) && Math.floor(finiteNonNegative(configuredCap ?? 0)) <= 0) {
                     continue;
                 }
                 if (!NEUTRAL_SAME_VOLLEY_STATUS_TYPES.has(type) &&
-                    type !== "corrosive" && type !== "magnetic" &&
+                    type !== "corrosive" && type !== "magnetic" && type !== "cold" && type !== "puncture" &&
                     !(type === "viral" && exactViralStackHistoryEnabled)) return false;
                 types.push(type);
                 totalEligibleWeight += weight;
@@ -3538,6 +3551,44 @@ export function simulateExpectedWeaponEncounter(
                 corrosiveStacksFromVolley: number,
                 statusProcCountsFromVolley: readonly number[],
             ): EncounterPoolState => {
+                let criticalStatusHistory = state.criticalStatusHistory;
+                if (criticalWithinVolleyPathEnabled && criticalStatusHistory) {
+                    const coldCount = statusProcCountsFromVolley[types.indexOf("cold")] ?? 0;
+                    const punctureCount = statusProcCountsFromVolley[types.indexOf("puncture")] ?? 0;
+                    const capFor = (type: "cold" | "puncture", defaultCap: number) =>
+                        Number.isFinite(input.statusStackCaps?.[type])
+                            ? Math.min(defaultCap, Math.max(0, Math.floor(input.statusStackCaps?.[type] ?? 0)))
+                            : defaultCap;
+                    const coldCap = capFor("cold", 10);
+                    let coldStackExpiries = criticalStatusHistory.coldStackExpiries.filter(
+                        (expiry) => isAfterEncounterTime(expiry, eventTime),
+                    );
+                    let coldFreezeUntil = criticalStatusHistory.coldFreezeUntil;
+                    if (coldFreezeUntil !== null && !isAfterEncounterTime(coldFreezeUntil, eventTime)) {
+                        const residualExpiry = coldFreezeUntil + STATUS_EFFECT_RULES.cold.durationSeconds * durationMultiplier;
+                        coldStackExpiries = isAfterEncounterTime(residualExpiry, eventTime)
+                            ? Array.from({ length: STATUS_EFFECT_RULES.cold.residualStacksAfterFreeze ?? 3 }, () => residualExpiry)
+                            : [];
+                        coldFreezeUntil = null;
+                    }
+                    if (coldFreezeUntil === null && coldCount > 0) {
+                        const added = Math.min(coldCount, Math.max(0, coldCap - coldStackExpiries.length));
+                        coldStackExpiries.push(...Array.from({ length: added }, () =>
+                            eventTime + STATUS_EFFECT_RULES.cold.durationSeconds * durationMultiplier));
+                        if (coldCap >= 10 && coldStackExpiries.length >= 10) {
+                            coldFreezeUntil = eventTime + (STATUS_EFFECT_RULES.cold.freezeDurationSeconds ?? 3) * durationMultiplier;
+                            coldStackExpiries = Array.from({ length: 10 }, () => coldFreezeUntil!);
+                        }
+                    }
+                    criticalStatusHistory = {
+                        coldStackExpiries, coldFreezeUntil,
+                        punctureStackExpiries: applyCappedStackExpiries(
+                            criticalStatusHistory.punctureStackExpiries.filter((expiry) => isAfterEncounterTime(expiry, eventTime)),
+                            punctureCount, eventTime + STATUS_EFFECT_RULES.puncture.durationSeconds * durationMultiplier,
+                            capFor("puncture", 5),
+                        ),
+                    };
+                }
                 const expiriesByType: Partial<Record<StatusDamageType, number[]>> = Object.fromEntries(
                     Object.entries(state.statusCountStackExpiriesByType ?? {})
                         .map(([type, expiries]) => [type,
@@ -3590,6 +3641,7 @@ export function simulateExpectedWeaponEncounter(
                         : {}),
                     ...(viralStackExpiries !== undefined ? { viralStackExpiries } : {}),
                     ...(armorStatusHistory ? { armorStatusHistory } : {}),
+                    ...(criticalWithinVolleyPathEnabled && criticalStatusHistory ? { criticalStatusHistory } : {}),
                 };
             };
             const stateKey = (branch: SequentialStatusBranch) =>
@@ -3646,7 +3698,15 @@ export function simulateExpectedWeaponEncounter(
                             continue;
                         }
 
-                        const activeBeforeAttack = new Set(types.filter((type) => type === "viral"
+                        const activeBeforeAttack = new Set(types.filter((type) => type === "cold"
+                            ? (state.criticalStatusHistory?.coldStackExpiries ?? []).some(
+                                (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
+                            )
+                            : type === "puncture"
+                            ? (state.criticalStatusHistory?.punctureStackExpiries ?? []).some(
+                                (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
+                            )
+                            : type === "viral"
                             ? (state.viralStackExpiries ?? []).some(
                                 (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                             )
@@ -3796,13 +3856,13 @@ export function simulateExpectedWeaponEncounter(
                                 let nextStatusMask = branch.statusMask;
                                 nextStatusMask |= statusOutcome.statusMask;
                                 const nextStatusProcCountsFromVolley = [...branch.statusProcCountsFromVolley];
-                                if (magneticWithinVolleyPathEnabled ||
+                                if (magneticWithinVolleyPathEnabled || criticalWithinVolleyPathEnabled ||
                                     (viralTypeIndex >= 0 && exactViralStackHistoryEnabled)) {
                                     for (let typeIndex = 0; typeIndex < types.length; typeIndex++) {
                                         const type = types[typeIndex]!;
                                         const procCount = type === "viral" && exactViralStackHistoryEnabled
                                             ? statusOutcome.viralCount
-                                            : magneticWithinVolleyPathEnabled &&
+                                            : (magneticWithinVolleyPathEnabled || criticalWithinVolleyPathEnabled) &&
                                                 (statusOutcome.statusMask & (1 << typeIndex)) !== 0
                                                 ? 1
                                                 : 0;
