@@ -1,0 +1,164 @@
+[
+  {
+    "weapon": "Braton Prime",
+    "attack": "Normal Attack",
+    "target": {
+      "description": "Full-catalog exact one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "formaLimit": 3,
+    "optimizer": {
+      "ttkSeconds": 3.1426216899241695,
+      "damagePerSecond": 954616.9714345692
+    },
+    "optimizerBuild": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      }
+    ],
+    "neighbors": 224,
+    "improvement": false,
+    "optimizerElapsedMs": 368170.5
+  },
+  {
+    "weapon": "Lex Prime",
+    "attack": "Normal Attack",
+    "target": {
+      "description": "Full-catalog exact one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "formaLimit": 3,
+    "optimizer": {
+      "ttkSeconds": 3.771255060728738,
+      "damagePerSecond": 795491.1433172323
+    },
+    "optimizerBuild": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Anemic Agility",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      }
+    ],
+    "neighbors": 279,
+    "improvement": false,
+    "optimizerElapsedMs": 89558.9
+  },
+  {
+    "weapon": "Gram Prime",
+    "attack": "Normal Attack",
+    "target": {
+      "description": "Full-catalog exact one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "formaLimit": 3,
+    "optimizer": {
+      "ttkSeconds": 23.999986284274666,
+      "damagePerSecond": 125000.07143611011
+    },
+    "optimizerBuild": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Molten Impact",
+        "rank": 5
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      }
+    ],
+    "neighbors": 293,
+    "improvement": false,
+    "optimizerElapsedMs": 51506.4
+  }
+]

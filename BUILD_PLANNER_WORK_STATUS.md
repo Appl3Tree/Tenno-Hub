@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D383–D384 — Shared optimizer audit
+
+On the same mixed Corpus target, final-source Expected TTK audits found no improving legal one-mod neighbor across 224 / 279 / 293 moves for Braton Prime / Lex Prime / Gram Prime. Strict five-second audits found none across 223 / 352 / 357 moves. These are bounded local checks. Native Underframe comparison and browser worker latency remain unverified because the in-app browser request is queued. The saved-list shared-model comparison is recorded in D379.
+
 ## D381 — Compact finite-search cache
 
 The finite-search cache now retains objective score, kill time and attack count without retaining each full encounter report. Shared rank and Exilus oracles, focused cadence tests, TypeScript, lint, production build and worker parity pass. The full mixed-defense neighborhood test passed in 259 seconds after its timeout was raised from 120 to 600 seconds. Browser worker latency remains unmeasured.

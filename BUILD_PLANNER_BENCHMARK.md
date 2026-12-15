@@ -12943,3 +12943,9 @@ Fixture `scripts/fixtures/tennohubUnderframeCrossClassKillCadenceD37920261215.js
 # D381-COMPACT-ENCOUNTER-CACHE-20261215
 
 Finite-search cache entries retain score, kill time and attack count. Shared rank and Exilus oracles pass. The full mixed-defense one-mod regression passed in 259 seconds after its timeout was raised from 120 to 600 seconds. The production build and worker parity checks pass. No browser latency improvement is claimed.
+
+# D383-D384-SHARED-KILL-CADENCE-NEIGHBORHOODS-20261215
+
+Final-source Realistic audits use Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor, eight slots, Catalyst and up to three Forma, without Arcanes or Exilus. Expected TTK for Braton Prime / Lex Prime / Gram Prime was 3.142622 / 3.771255 / 23.999986 seconds, with no improvement across 224 / 279 / 293 legal one-mod neighbors. Strict-window DPS was 235,143.75 / 298,696.25 / 49,469.73, with no improvement across 223 / 352 / 357 neighbors. The window runs reproduced the same winner three times. These are bounded local checks and do not establish global optimality or native Underframe superiority.
+
+Fixtures `scripts/fixtures/tennohubSharedKillCadenceNeighborhoodD38320261215.json` and `scripts/fixtures/tennohubSharedKillCadenceWindowD38420261215.json`. Reproduce with `scripts/auditExpectedTtkFullPool.ts` and `scripts/auditFixedWindowDpsFullPool.ts` using the target above and `--state=realistic`.
