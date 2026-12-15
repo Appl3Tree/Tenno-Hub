@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D407 - Coordinated elemental and base-damage search
+
+A known legal Acceltra Prime mixed-Corpus build reached the 600,000 DPS window ceiling while the current search stopped at 593,778.94. The fixed-window search now checks a bounded, proxy-ranked set of three-element packages with an optional base-damage replacement when the target has mixed pools and the current build has three elemental slots. Locked slots are left untouched. The recovered build reaches 600,000 DPS at 59/60 with three Forma. Braton, Lex and Gram retained their prior scores with no improving legal one-mod neighbor across 933 moves. The three focused regressions and 11 optimizer oracle tests pass, along with TypeScript, focused lint and production build. These are bounded local checks.
+
 ## D405 - Braton regression time allowance
 
 The fixed-window Braton regression exceeded its 60s test timeout during a group run. It passed alone in 91.5s after the allowance was raised to 600s. The score assertion is unchanged. The group run was stopped after the timeout and has no final result.

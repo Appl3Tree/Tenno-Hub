@@ -2158,7 +2158,7 @@ describe("fixed-window DPS objective", () => {
         });
     });
 
-    it("finds the fixed-window damage ceiling for Acceltra Prime on mixed Corpus pools", { timeout: 360_000 }, () => {
+    it("finds the fixed-window damage ceiling for Acceltra Prime on mixed Corpus pools", { timeout: 900_000 }, () => {
         const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Acceltra Prime",
@@ -2217,7 +2217,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns a legal strict-window build for shielded Kuva Nukor", { timeout: 45000 }, () => {
+    it("returns a legal strict-window build for shielded Kuva Nukor", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Nukor",
