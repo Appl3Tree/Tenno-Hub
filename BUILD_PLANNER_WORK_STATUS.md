@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## D338 — Validation after restoring mod records
+
+- The production build and 547 focused damage, target and rules tests pass. All 41 weapon catalog tests pass.
+- The seeded cross-class exhaustive optimizer oracle was interrupted after more than 20 minutes without a result. A diagnostic run reached the first Braton enumeration but did not finish within its observation window. No optimizer result is claimed for that run.
+- The separate Quest inventory and World State cache tests still fail. They are outside the planner changes. In-app browser access remains queued, leaving native Underframe replay and browser timing unverified.
+
 ## D337 — Missing mod item records
 
 - Four Nightwave mods disappeared from the current WFCD item feed while their canonical identities remain in the mod export. The catalog now uses their previously sourced rank records only when the current feed lacks the same path. The fallback records come from repository snapshot `505bc66b`.
