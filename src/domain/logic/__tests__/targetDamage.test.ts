@@ -7943,6 +7943,21 @@ describe("finite expected-value weapon encounters", () => {
         expect(blockedAreaHit.timeToKillSeconds).toBeCloseTo(0.1, 10);
     });
 
+    it.each([
+        { interval: 0.1 - 5e-10, healthDamage: 5 },
+        { interval: 0.1, healthDamage: 100 },
+        { interval: 0.1 + 5e-10, healthDamage: 100 },
+    ])("resolves the enemy Shield Gate boundary at $interval seconds", ({ interval, healthDamage }) => {
+        const input = {
+            damageByType: { impact: 100 }, health: 200, shields: 100, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: interval, maxAttacks: 2,
+        };
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health).toBeCloseTo(healthDamage, 9);
+        const sequence = simulateDirectAttackSequence(input);
+        expect(sequence.attacksToKill).toBe(healthDamage === 5 ? 4 : 3);
+        expect(sequence.timeToKillSeconds).toBeCloseTo(interval * (healthDamage === 5 ? 3 : 2), 12);
+    });
+
     it("ends the enemy Shield Gate at 0.1 seconds and leaves scheduled status ticks ungated", () => {
         const atGateEnd = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

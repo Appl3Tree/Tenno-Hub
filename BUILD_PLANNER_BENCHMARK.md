@@ -1,3 +1,7 @@
+# D348-SHIELD-GATE-EXPIRY-20261215
+
+The direct sequence and finite encounter now agree on the 0.1-second enemy Shield Gate boundary. A hit 0.5 ns before expiry previously bypassed the gate. All 322 target-damage tests pass.
+
 # D347-HIT-OUTCOME-PRECISION-20261215
 
 An independent two-outcome threshold test at 10 trillion damage expects 10 trillion plus 2.5 applied damage and a 50% break probability. Rounded multiplier keys previously returned the lower hit for both outcomes. Full numeric keys pass all 319 target-damage tests.

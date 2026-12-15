@@ -2943,7 +2943,7 @@ export function simulateExpectedWeaponEncounter(
             return { ...stateInput, viralHealthDamageBonus: baseViralBonus + exactViralBonus };
         };
         const gatedDamageMultiplierFor = (state: EncounterPoolState) => {
-            const gateActive = eventTime < state.enemyShieldGateUntil - 1e-9;
+            const gateActive = isAfterEncounterTime(state.enemyShieldGateUntil, eventTime);
             const gateMode = input.enemyShieldGateHitMode ?? "body";
             return !gateActive || gateMode === "weakspot"
                 ? 1
@@ -7785,7 +7785,7 @@ export function simulateDirectAttackSequence(
                 overguard: remainingPools.overguard,
             });
             const poolsBeforeAttack = { ...remainingPools };
-            const gateActive = attackTime < enemyShieldGateUntil - 1e-9;
+            const gateActive = isAfterEncounterTime(enemyShieldGateUntil, attackTime);
             const gatedHealthMultiplier = !gateActive || enemyShieldGateHitMode === "weakspot"
                 ? 1
                 : enemyShieldGateHitMode === "blockedArea"
@@ -7936,7 +7936,7 @@ export function simulateDirectAttackSequence(
                     burstCycleRate: input.burstCycleRate,
                     autoSpoolCadenceRule: input.autoSpoolCadenceRule,
                 });
-                if (!Number.isFinite(attackTime) || attackTime >= gateEndTime - 1e-9) break;
+                if (!Number.isFinite(attackTime) || !isAfterEncounterTime(gateEndTime, attackTime)) break;
                 const appliedHealthDamage = Math.min(
                     remainingPools.health,
                     againstHealth.health * gateDamageMultiplier,

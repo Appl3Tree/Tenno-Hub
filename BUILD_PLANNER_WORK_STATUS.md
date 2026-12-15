@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-15
 
+## D348 — Shield Gate expiry boundaries
+
+- Shared encounter and direct-sequence scoring now retain the enemy Shield Gate for hits just before its end. Tests cover 0.5 ns before, at and after the boundary.
+- All 322 target-damage tests, TypeScript and focused ESLint pass.
+
 ## D347 — Hit outcome precision
 
 - Hit outcome and projectile DoT seed merging now retains full numeric multipliers. A synthetic large-pool threshold previously merged two distinct hits and lost their different break outcomes.
