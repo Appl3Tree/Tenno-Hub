@@ -4476,20 +4476,26 @@ describe("damage calculation status eligibility", () => {
             burstCycleRate: 5,
             burstDelay: 0.06,
         };
-        const noBonus = calculateBuild(weapon, []).modded.fireRate;
+        const baseline = calculateBuild(weapon, []).modded;
+        const noBonus = baseline.fireRate;
         const oneHundredPercentFireRate = calculateBuild(weapon, [{
             ...emptyEffect(),
             fireRateBonus: 1,
         }]).modded.fireRate;
-        const negativeFiftyPercentFireRate = calculateBuild(weapon, [{
+        const slowed = calculateBuild(weapon, [{
             ...emptyEffect(),
             fireRateBonus: -0.5,
-        }]).modded.fireRate;
+        }]).modded;
 
         expect(noBonus).toBeCloseTo(9.375, 8);
         expect(oneHundredPercentFireRate).toBeCloseTo(3 / (1 / 10 + 2 * 0.03), 8);
         expect(oneHundredPercentFireRate).toBeCloseTo(noBonus * 2, 8);
-        expect(negativeFiftyPercentFireRate).toBeCloseTo(3 / (1 / 2.5 + 2 * 0.06), 8);
+        expect(slowed.fireRate).toBeCloseTo(3 / (1 / 2.5 + 2 * 0.06), 8);
+        expect(baseline.burstTiming).toEqual({ burstCount: 3, burstCycleRate: 5, burstDelaySeconds: 0.06 });
+        expect(slowed.burstTiming).toEqual({ burstCount: 3, burstCycleRate: 2.5, burstDelaySeconds: 0.06 });
+        const timing = slowed.burstTiming!;
+        expect(timing.burstCount / (1 / timing.burstCycleRate + 2 * timing.burstDelaySeconds))
+            .toBeCloseTo(slowed.fireRate, 10);
     });
 
     it("caps Semi-Auto effective fire rate at 10 trigger pulls per second", () => {

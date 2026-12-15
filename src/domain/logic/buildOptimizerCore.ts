@@ -8,7 +8,7 @@
 //            placement, with capacity constraints included during candidate search.
 
 import type { WeaponEntry, WeaponAttack } from "../catalog/weaponCatalog";
-import { isBurstTriggerType, withSelectedAttack } from "../catalog/weaponRules";
+import { withSelectedAttack } from "../catalog/weaponRules";
 import type { ConditionalTrigger, ModEntry, ModEffect, PrimaryDamageElement } from "../catalog/modCatalog";
 import { emptyEffect, getUnmodeledDamageEffectLines, getUnmodeledScoringEffectLines, isAcidShellsBurstContextSupported, isCombustionBeamBurstContextSupported, isThermomagneticShellsBurstContextSupported, isVulcanBlitzBurstContextSupported, ACID_SHELLS_MOD_PATH, AMALGAM_JAVLOK_MAGAZINE_WARP_MOD_PATH, AMALGAM_RIPKAS_TRUE_STEEL_MOD_PATH, BHISAJ_BAL_MOD_PATH, COMBUSTION_BEAM_MOD_PATH, CRITICAL_MUTATION_MOD_PATH, FLUX_OVERDRIVE_MOD_PATH, PRECISION_STRIKE_MOD_PATH, SENTIENT_BARRAGE_MOD_PATH, SWIPE_MOD_PATH, THERMAGNETIC_SHELLS_MOD_PATH, VILE_DISCHARGE_MOD_PATH, VULCAN_BLITZ_MOD_PATH, NECROPHAGIC_VIGOR_MOD_PATH } from "../catalog/modEffectUtils";
 import { ENERGY_CHANNEL_MOD_PATH, isVolatileVariantDirectSequenceContextSupported, VOLATILE_VARIANT_MOD_PATH } from "../catalog/modEffectUtils";
@@ -3881,7 +3881,7 @@ function expectedEncounterScoreForEffectsAtKillRate(
         lastShotMagazineDamageBonus: stats.lastShotMagazineDamageBonus,
         reloadDurationSeconds: weapon.weaponType.trim().toLowerCase() === "bow" ? 0 : stats.reloadTimeWithoutDirectHitBuff,
         directHitReloadSpeedRule: stats.directHitReloadSpeedRule,
-        ...getEncounterBurstTiming(weapon, stats.fireRate),
+        ...stats.burstTiming,
         statusDurationMultiplier: stats.statusDurationMultiplier,
         ...(stats.nightwatchNapalm ? {
             nightwatchNapalm: {
@@ -4124,33 +4124,6 @@ export function rankExpectedEncounter(
     }
     const nonNegativeDps = Math.max(0, Number.isFinite(damagePerSecond) ? damagePerSecond : 0);
     return nonNegativeDps / (1 + nonNegativeDps);
-}
-
-function getEncounterBurstTiming(weapon: WeaponEntry, effectiveFireRate: number): {
-    burstCount?: number;
-    burstCycleRate?: number;
-    burstDelaySeconds?: number;
-} {
-    const burstCount = weapon.burstCount;
-    const burstCycleRate = weapon.burstCycleRate;
-    const burstDelay = weapon.burstDelay;
-    if (
-        !isBurstTriggerType(weapon.trigger) ||
-        !Number.isFinite(burstCount) || !Number.isFinite(burstCycleRate) ||
-        !Number.isFinite(burstDelay) || (burstCount ?? 0) <= 1 ||
-        (burstCycleRate ?? 0) <= 0 || (burstDelay ?? 0) < 0 || effectiveFireRate <= 0
-    ) return {};
-
-    const count = burstCount as number;
-    const cycleRate = burstCycleRate as number;
-    const delay = burstDelay as number;
-    const baseEffectiveRate = count / (1 / cycleRate + (count - 1) * delay);
-    const rateScale = effectiveFireRate / baseEffectiveRate;
-    return {
-        burstCount: count,
-        burstCycleRate: cycleRate * rateScale,
-        burstDelaySeconds: delay / rateScale,
-    };
 }
 
 type CachedEncounterScore = {

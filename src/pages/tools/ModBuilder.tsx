@@ -129,29 +129,6 @@ const BEAST_CLAW_ELEMENTAL_CONVERSION_WIKI_URL: Record<"heat" | "cold" | "electr
     toxin: "https://wiki.warframe.com/w/Sepsis_Claws",
 };
 
-function effectiveBurstTiming(weapon: WeaponEntry | null | undefined, effectiveFireRate: number) {
-    const burstCount = weapon?.burstCount;
-    const burstCycleRate = weapon?.burstCycleRate;
-    const burstDelay = weapon?.burstDelay;
-    if (
-        !weapon || !isBurstTriggerType(weapon.trigger) ||
-        !Number.isFinite(burstCount) || !Number.isFinite(burstCycleRate) ||
-        !Number.isFinite(burstDelay) || (burstCount ?? 0) <= 1 ||
-        (burstCycleRate ?? 0) <= 0 || (burstDelay ?? 0) < 0 || effectiveFireRate <= 0
-    ) return {};
-
-    const count = burstCount as number;
-    const cycleRate = burstCycleRate as number;
-    const delay = burstDelay as number;
-    const baseEffectiveRate = count / (1 / cycleRate + (count - 1) * delay);
-    const rateScale = effectiveFireRate / baseEffectiveRate;
-    return {
-        burstCount: count,
-        burstCycleRate: cycleRate * rateScale,
-        burstDelaySeconds: delay / rateScale,
-    };
-}
-
 type BuilderTargetEncounterOptions = {
     targetAssumptions: ReturnType<typeof getTargetProfileAssumptions>;
     targetFaction: string;
@@ -217,7 +194,7 @@ function simulateBuilderTargetEncounter(
         lastShotMagazineDamageBonus: stats.lastShotMagazineDamageBonus,
         reloadDurationSeconds: weapon.weaponType.trim().toLowerCase() === "bow" ? 0 : stats.reloadTimeWithoutDirectHitBuff,
         directHitReloadSpeedRule: stats.directHitReloadSpeedRule,
-        ...effectiveBurstTiming(weapon, stats.fireRate),
+        ...stats.burstTiming,
         statusDurationMultiplier: stats.statusDurationMultiplier,
         ...(stats.nightwatchNapalm ? {
             nightwatchNapalm: {
@@ -5765,7 +5742,7 @@ export default function ModBuilder() {
                     },
                 }
                 : {}),
-            ...effectiveBurstTiming(activeCalcWeapon, stats.fireRate),
+            ...stats.burstTiming,
         });
     }, [finiteTargetAttackInput, activeMetrics, finiteMetrics, activeCalcWeapon, targetProfileOverride, activeFiniteAttackModelLimitationBlocksScoring]);
     const activeTargetEncounter = useMemo(() => {
@@ -5815,7 +5792,7 @@ export default function ModBuilder() {
             lastShotMagazineDamageBonus: stats.lastShotMagazineDamageBonus,
             reloadDurationSeconds: activeCalcWeapon?.weaponType.trim().toLowerCase() === "bow" ? 0 : stats.reloadTimeWithoutDirectHitBuff,
             directHitReloadSpeedRule: stats.directHitReloadSpeedRule,
-            ...effectiveBurstTiming(activeCalcWeapon, stats.fireRate),
+            ...stats.burstTiming,
             statusDurationMultiplier: stats.statusDurationMultiplier,
             ...(stats.nightwatchNapalm ? {
                 nightwatchNapalm: {

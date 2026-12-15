@@ -136,6 +136,19 @@ function moddedChargeTimeSeconds(weapon: WeaponEntry, rateBonus: number, chargeR
     return weapon.chargeTime / Math.max(0.1, 1 + applicableFireRateBonus + chargeRateBonus);
 }
 
+/** Resolve burst timing from the same rate modifiers used for the displayed fire rate. */
+function getModdedBurstTiming(weapon: WeaponEntry, rateBonus: number) {
+    const { burstCount, burstCycleRate, burstDelay } = weapon;
+    if (!isBurstTriggerType(weapon.trigger) || burstCount === undefined || burstCount <= 1 ||
+        burstCycleRate === undefined || burstCycleRate <= 0 || burstDelay === undefined || burstDelay < 0) return undefined;
+    const rateScale = 1 + rateBonus;
+    return {
+        burstCount,
+        burstCycleRate: Math.max(0.05, burstCycleRate * rateScale),
+        burstDelaySeconds: burstDelay / Math.max(1, rateScale),
+    };
+}
+
 function effectiveFireRate(
     weapon: WeaponEntry,
     rateBonus: number,
@@ -154,16 +167,10 @@ function effectiveFireRate(
         const ammoChargeTime = Math.max(0.0001, ammoCostPerShot) / weapon.selectedAttackChargeAmmoPerSecond;
         return 1 / Math.max(1 / rawFireRate, ammoChargeTime);
     }
-    if (
-        isBurstTriggerType(weapon.trigger) &&
-        weapon.burstCount !== undefined &&
-        weapon.burstCycleRate !== undefined &&
-        weapon.burstDelay !== undefined
-    ) {
-        const burstCycleRate = Math.max(0.05, weapon.burstCycleRate * rateScale);
-        const burstDelay = weapon.burstDelay / Math.max(1, rateScale);
-        return weapon.burstCount / (
-            1 / burstCycleRate + (weapon.burstCount - 1) * burstDelay
+    const burstTiming = getModdedBurstTiming(weapon, rateBonus);
+    if (burstTiming) {
+        return burstTiming.burstCount / (
+            1 / burstTiming.burstCycleRate + (burstTiming.burstCount - 1) * burstTiming.burstDelaySeconds
         );
     }
     if (isBowWeapon(weapon)) {
@@ -424,6 +431,8 @@ export interface ModdedWeaponStats {
     statusDurationMultiplier: number;
     /** Effective repeating attack rate, including charge and reload cadence where applicable. */
     fireRate: number;
+    /** Modded event timing for burst triggers. */
+    burstTiming?: ReturnType<typeof getModdedBurstTiming>;
     /** True when an equipped Cannonade mod disables ranged Fire Rate modifiers. */
     fireRateLocked: boolean;
     /** True when the weapon or a selected mod prevents Multishot modifiers. */
@@ -3983,6 +3992,7 @@ export function calculateBuild(
         statusChance,
         statusDurationMultiplier,
         fireRate,
+        burstTiming: getModdedBurstTiming(weapon, rateBonus),
         fireRateLocked,
         multishotLocked,
         burstFireRate,

@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D396-SHARED-BURST-TIMING-20261215
+
+The finite clock now uses the same modded burst cycle and intra-burst delay as the displayed fire rate. For a three-shot burst at 5 Hz with 0.06s gaps and a 50% fire-rate penalty, the cycle is 2.5 Hz and the gaps remain 0.06s. Both UI and optimizer consume the calculator's timing.
+
 # D395-POOL-HISTORY-FALLBACK-20261215
 
 The result exposes a pool-history fallback flag. A regression checks supported critical outcomes and an unsupported damage-weighting case. The UI displays a warning when the pool-history distribution has been collapsed. Other status approximations can still apply.

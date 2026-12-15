@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D396 — Shared modded burst timing
+
+The calculator now supplies burst timing to both the optimizer and planner. Fire-rate penalties preserve the intra-burst delay used by the existing displayed-rate formula. The regression checks the resulting cycle rate and delay. All 567 calculator and target-damage tests, TypeScript, focused lint, production build and worker parity pass.
+
 ## D395 — Visible pool-history fallback
 
 Finite encounter results now report when unsupported direct outcomes or state limits force conditional average pools. The planner shows a warning for this fallback. All 360 target-damage tests, TypeScript, focused lint, production build and worker parity pass. This flag covers pool history only and does not certify every status mechanic as exact.
