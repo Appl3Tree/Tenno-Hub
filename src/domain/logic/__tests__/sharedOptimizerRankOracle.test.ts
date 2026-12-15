@@ -11,6 +11,57 @@ import {
 import { computeCapacity } from "../capacityCalc";
 
 describe("shared optimizer sparse owned-rank oracle", () => {
+    it("honors owned ranks and one Forma with a locked slot", { timeout: 300_000 }, () => {
+        const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime")!;
+        const available = getModsForWeapon(weapon);
+        const locked = available.find((mod) => mod.name === "Serration")!;
+        const candidates = ["Split Chamber", "Point Strike", "Malignant Force"].map((name) =>
+            available.find((mod) => mod.name === name)!);
+        const ownedModRankCountsByUniqueName = Object.fromEntries(candidates.map((mod) => [mod.uniqueName, { "0": 1, "2": 1 }]));
+        const capacityConfig = { weaponRank: 30, hasCatalyst: false, masteryRank: 30, canOverLevel: false };
+        const polarities = ["madurai", "", "naramon"];
+        const target = { health: 8_000, shields: 3_000, overguard: 1_000, armor: 300 };
+        const conditionalState = { mode: "realistic" as const };
+        for (const goal of ["timeToKill", "windowDps"] as const) {
+            const result = optimizeBuildCore(weapon, candidates, goal, 3, {
+                targetFaction: "Corpus", targetProfileOverride: target, conditionalState, capacityConfig,
+                slotPolarities: polarities, defaultSlotPolarities: polarities, allowForma: true, maxFormaCount: 1,
+                lockedSlots: [locked, null, null], lockedSlotRanks: [locked.fusionLimit, 0, 0],
+                lockedSlotMask: [true, false, false], allowNonMaxRank: true, ownedModRankCountsByUniqueName,
+                ownedModUniqueNames: new Set(candidates.map((mod) => mod.uniqueName)), optimizeExilus: false, optimizeArcane: false,
+            });
+            let bestTtk = Infinity;
+            let bestDps = 0;
+            for (const first of [null, ...candidates]) for (const second of [null, ...candidates]) {
+                if (first && second && first.incompatibilityGroup === second.incompatibilityGroup) continue;
+                for (const firstRank of first ? [0, 2] : [0]) for (const secondRank of second ? [0, 2] : [0]) {
+                    const mods = [locked, first, second];
+                    const ranks = [locked.fusionLimit, firstRank, secondRank];
+                    const layouts = [polarities, ...[1, 2].flatMap((index) => mods[index]?.polarity
+                        ? [polarities.map((polarity, slot) => slot === index ? mods[index]!.polarity : polarity)] : [])];
+                    if (!layouts.some((layout) => !computeCapacity(capacityConfig, layout.map((polarity) => ({ polarity })), mods, ranks).overCapacity)) continue;
+                    const effects = mods.map((mod, index) => mod ? mod.effectsByRank[ranks[index]] ?? mod.effect : null);
+                    if (goal === "timeToKill") bestTtk = Math.min(bestTtk,
+                        debugEvaluateExpectedEncounter(weapon, effects, "Corpus", target, conditionalState).timeToKillSeconds ?? Infinity);
+                    else bestDps = Math.max(bestDps, debugEvaluateFixedWindowDps(weapon, effects, "Corpus", target, conditionalState, null,
+                        { includeStrictWindowBreakdown: true }).strictWindowBreakdown?.damagePerSecond ?? 0);
+                }
+            }
+            expect(result.capacityValid).toBe(true);
+            expect(result.slots[0]?.uniqueName).toBe(locked.uniqueName);
+            expect(result.slotPolarities[0]).toBe(polarities[0]);
+            const effects = result.slots.map((mod, index) => {
+                if (!mod) return null;
+                if (index > 0) expect([0, 2]).toContain(result.slotRanks[index]);
+                return mod.effectsByRank[result.slotRanks[index]] ?? mod.effect;
+            });
+            if (goal === "timeToKill") expect(debugEvaluateExpectedEncounter(weapon, effects, "Corpus", target, conditionalState).timeToKillSeconds)
+                .toBeCloseTo(bestTtk, 8);
+            else expect(debugEvaluateFixedWindowDps(weapon, effects, "Corpus", target, conditionalState, null,
+                { includeStrictWindowBreakdown: true }).strictWindowBreakdown?.damagePerSecond).toBeCloseTo(bestDps, 7);
+        }
+    });
+
     it("refines open slots around a locked mod against an exhaustive finite oracle", { timeout: 300_000 }, () => {
         for (const [name, lockedName, options] of [
             ["Braton Prime", "Serration", ["Split Chamber", "Point Strike", "Malignant Force"]],

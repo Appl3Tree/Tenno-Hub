@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D388 — Locked owned-rank and Forma oracle
+
+An exhaustive three-slot check covers sparse owned ranks and one available Forma around a locked mod. Both finite objectives match the legal oracle and preserve the locked polarity. TypeScript and focused lint pass.
+
 ## D387 — Locked-slot finite refinement
 
 Fill Empty Slots now refines unlocked positions with the same finite objective while preserving locked mods and polarities. Legal replacements, removals, additions and unlocked swaps are checked within capacity and Forma limits. Exhaustive small rifle, pistol and melee oracles pass for Expected TTK and strict five-second DPS. TypeScript, focused lint, build and worker parity pass. Search remains bounded.

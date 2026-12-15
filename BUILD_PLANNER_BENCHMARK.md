@@ -12961,3 +12961,7 @@ An explicit result flag distinguishes a default simulation attack cap from finit
 # D387-LOCKED-SLOT-FINITE-REFINEMENT-20261215
 
 An exhaustive three-class oracle checks two open slots around a locked mod for both finite objectives. Locked positions remain fixed and the search checks legal open-slot changes and swaps. The shared rank and Exilus oracle suite passes eight tests.
+
+# D388-LOCKED-OWNED-FORMA-ORACLE-20261215
+
+The locked-slot oracle also checks ranks 0 and 2 with one available Forma and a non-catalyzed capacity limit. Expected TTK and strict-window DPS match exhaustive legal placements for Braton Prime.
