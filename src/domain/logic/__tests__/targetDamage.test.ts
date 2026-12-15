@@ -7402,6 +7402,69 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBeCloseTo(expectedTick, 9);
     });
 
+    it("keeps fractional guaranteed Slash and random Viral on the same projectile histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 100,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1.5,
+            forcedStatusApplicationsPerAttackByType: { slash: 1.5 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1.5 },
+            dotDamagePerAttackByType: { slash: 13.5 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // Each present projectile seeds one Slash. Its independent Viral roll
+        // contributes zero or one stack. Average over one and two projectiles.
+        const one = 1.5 * (0.5 * 1 + 0.5 * 2);
+        const two = 3 * (0.25 * 1 + 0.5 * 2 + 0.25 * 2.25);
+        expect(result.statusDamageByPool.health).toBeCloseTo((one + two) / 2, 9);
+    });
+
+    it("retains guaranteed Slash seeds with a fractional extra projectile", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { slash: 1.5 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1.5 },
+            dotDamagePerAttackByType: { slash: 13.5 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // One projectile contributes 1 tick damage after its Health cap.
+        // Two projectiles contribute 1/4 after direct-hit kills.
+        expect(result.directDamageByPool.health).toBeCloseTo(3.875, 9);
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.625, 9);
+    });
+
     it("retains separate guaranteed Slash critical seeds with zero status chance", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 2 },

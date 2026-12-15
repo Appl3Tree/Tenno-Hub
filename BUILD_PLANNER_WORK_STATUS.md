@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D376 — Fractional guaranteed DoT seeds
+
+Fractional multishot now shares the floor or ceiling projectile count with guaranteed Slash and Toxin applications and critical seeds in supported histories. Independent checks cover Health caps and random Viral. All 579 shared damage tests, TypeScript, focused lint, production build and worker parity pass. The same restrictions on timing-sensitive effects remain.
+
 ## D375 — Multishot guaranteed DoT seeds
 
 Final-source mixed Corpus audits found no improving legal one-mod neighbor across 932 fixed-window moves and 855 Expected TTK moves for Braton Prime, Lex Prime and Gram Prime. The hosted local page returned HTTP 200 and remote main matched the worktree commit. The in-app Underframe request remains queued, so current native comparison and browser timing remain unverified.

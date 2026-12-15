@@ -1283,8 +1283,8 @@ export function simulateExpectedWeaponEncounter(
     const singleProjectileGuaranteedStatusesSupported =
         Math.abs(exactViralProjectileCount - 1) <= 1e-9;
     const multiProjectileIndependentForcedStatusesSupported =
-        Number.isInteger(exactViralProjectileCount) &&
         exactViralProjectileCount > 1 && exactViralProjectileCount <= 12 &&
+        exactViralProjectileOutcomes !== null &&
         !hasPerStatusDamageBonus &&
         (["tau", "corrosive", "heat", "magnetic", "cold", "puncture"] as const).every((type) =>
             finiteNonNegative(input.statusProcWeightsByType?.[type] ?? 0) <= 1e-9,
@@ -1299,7 +1299,7 @@ export function simulateExpectedWeaponEncounter(
                     ? supportedGuaranteedStatusTypes.has(type)
                     : type === "slash" || type === "toxin") &&
                 Math.abs(count - finiteNonNegative(input.guaranteedForcedStatusApplicationsPerAttackByType?.[type] ?? 0)) <= 1e-9 &&
-                Number.isInteger(count / exactViralProjectileCount) &&
+                Math.abs(count / exactViralProjectileCount - Math.round(count / exactViralProjectileCount)) <= 1e-9 &&
                 count <= MAX_EXACT_DOT_PROCS_PER_TYPE
             );
         });
@@ -5045,7 +5045,9 @@ export function simulateExpectedWeaponEncounter(
         const rolls = finiteNonNegative(statusInput.statusRollsPerAttack ?? 0);
         if (totalWeight <= 0 || rolls <= 0) {
             if (exactJointStatusHistoryEnabled && deterministicIndependentForcedStatusesSupported &&
-                Number.isInteger(currentProjectileCount) && currentProjectileCount === exactViralProjectileCount &&
+                Number.isInteger(currentProjectileCount) &&
+                (currentProjectileCount === exactViralProjectileCount ||
+                    multiProjectileIndependentForcedStatusesSupported) &&
                 poolStateDistributionExact &&
                 !statusInput.autoSpoolShotSequenceRule &&
                 !hasPositiveStatusValue(statusInput.expectedStatusApplicationsPerAttackByType)) {
@@ -5293,8 +5295,7 @@ export function simulateExpectedWeaponEncounter(
                     !tauCanIncreaseBetweenProjectiles &&
                     (!forcedApplicationsExist || deterministicIndependentForcedStatusesSupported) &&
                     (!forcedApplicationsExist || currentProjectileCount === 1 ||
-                        (multiProjectileIndependentForcedStatusesSupported &&
-                            currentProjectileCount === exactViralProjectileCount)) &&
+                        multiProjectileIndependentForcedStatusesSupported) &&
                     !expectedApplicationsOverrideExists &&
                     magneticEligibilityIsStable &&
                     poolStateDistributionExact &&
@@ -5807,6 +5808,16 @@ export function simulateExpectedWeaponEncounter(
             expectedProjectiles: count,
             expectedDamageMultiplier: count,
             statusRollsPerAttack: statusRollsPerProjectile * count,
+            ...(multiProjectileIndependentForcedStatusesSupported ? {
+                forcedStatusApplicationsPerAttackByType: Object.fromEntries(STATUS_DAMAGE_TYPES.map((type) => [
+                    type, finiteNonNegative(statusInput.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) /
+                        projectileCount * count,
+                ])),
+                guaranteedForcedStatusApplicationsPerAttackByType: Object.fromEntries(STATUS_DAMAGE_TYPES.map((type) => [
+                    type, finiteNonNegative(statusInput.guaranteedForcedStatusApplicationsPerAttackByType?.[type] ?? 0) /
+                        projectileCount * count,
+                ])),
+            } : {}),
         });
         const withoutExtraProjectile = expectedStatusApplicationsForCurrentPools(
             withoutExtraProjectileCount,
@@ -6908,10 +6919,9 @@ export function simulateExpectedWeaponEncounter(
                     exactTauHistoryAvailableForFractionalAttack) &&
                 (expectedTauStackCount() <= 1e-9 || exactTauHistoryAvailableForFractionalAttack) &&
                 finiteNonNegative(input.directDamagePerStatusBonus ?? 0) <= 1e-9 &&
-                !STATUS_DAMAGE_TYPES.some((type) =>
-                    finiteNonNegative(input.forcedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0 ||
-                    finiteNonNegative(input.expectedStatusApplicationsPerAttackByType?.[type] ?? 0) > 0,
-                ) &&
+                (!hasPositiveStatusValue(input.forcedStatusApplicationsPerAttackByType) ||
+                    multiProjectileIndependentForcedStatusesSupported) &&
+                !hasPositiveStatusValue(input.expectedStatusApplicationsPerAttackByType) &&
                 poolStateDistributionExact &&
                 (exactJointStatusHistoryEnabled || exactViralStackHistoryEnabled || hasConfiguredDotDamage);
             const combinedDamageMultiplier = conditionOverloadDamageMultiplier * directDamagePerStatusMultiplier;
@@ -7066,7 +7076,8 @@ export function simulateExpectedWeaponEncounter(
                     finiteNonNegative(input.directDamagePerStatusBonus ?? 0) <= 1e-9 &&
                     (!hasForcedDotCritHistoryApplications ||
                         (deterministicIndependentForcedStatusesSupported &&
-                            attackExpectedProjectiles === exactViralProjectileCount)) &&
+                            (attackExpectedProjectiles === exactViralProjectileCount ||
+                                (multiProjectileIndependentForcedStatusesSupported && trackFractionalProjectilePresence)))) &&
                     !hasExpectedDotCritHistoryOverride &&
                     poolStateDistributionExact &&
                     dotCritTrackableTypes.length <= maxTrackedDotStatusTypesPerEvent

@@ -12921,3 +12921,7 @@ Guaranteed single-projectile armor, Viral and critical status histories are chec
 # D375-MULTISHOT-GUARANTEED-DOT-SEEDS-20261215
 
 The shared target damage tests enumerate critical and Viral outcomes for guaranteed Slash seeds across two projectiles, including Health caps and zero ordinary status chance. The supported path requires integer projectile counts and guaranteed independent DoTs. Per-status damage bonuses and other timing-sensitive mixes retain the existing path. All 577 shared damage tests and production worker parity checks pass.
+
+# D376-FRACTIONAL-GUARANTEED-DOT-20261215
+
+Two independent target-damage oracles check fractional projectile presence with guaranteed Slash, critical seeds, Health caps and random Viral. Supported histories rescale guaranteed applications per floor or ceiling projectile count. The shared damage suite passes 579 tests.
