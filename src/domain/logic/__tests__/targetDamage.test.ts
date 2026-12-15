@@ -142,6 +142,20 @@ describe("target damage progress across defense pools", () => {
             attackWindowSeconds: 2.1 + 5e-10 }).attacks).toBe(4);
     });
 
+    it("keeps attacks and status ticks beyond the inclusive simulation limit out", () => {
+        const input = {
+            damageByType: { impact: 10 }, health: 1_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1, maxAttacks: 1, maxDurationSeconds: 1,
+        };
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 1 }).attacks).toBe(1);
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 1 + 5e-10 }).attacks).toBe(0);
+        const dot = { ...input, damageByType: {}, forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            dotDamagePerAttackByType: { slash: 60 }, dotDamagePerApplicationByType: { slash: 60 } };
+        expect(simulateExpectedWeaponEncounter(dot).statusDamageByPool.health).toBe(10);
+        expect(simulateExpectedWeaponEncounter({ ...dot, initialAttackDelaySeconds: 5e-10 })
+            .statusDamageByPool.health).toBe(0);
+    });
+
     it("resolves a status tick before a slightly later attack", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 }, health: 2, shields: 0, overguard: 0,

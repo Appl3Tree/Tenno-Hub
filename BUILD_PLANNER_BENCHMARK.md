@@ -1,3 +1,7 @@
+# D357-INCLUSIVE-SIMULATION-LIMIT-20261215
+
+The inclusive simulation limit retains events at the endpoint and excludes events 0.5 ns later. The regression covers direct attacks and scheduled Slash ticks. Shared damage tests pass 558/558.
+
 # D356-POST-BOUNDARY-CROSS-CLASS-20261215
 
 Run `node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts` with `--weapon=Braton Prime`, `Lex Prime` or `Gram Prime`, `--attack=Normal Attack --faction=Corpus --state=realistic --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3 --runs=1` as separate arguments. The respective scores are 235,143.748 / 298,696.248 / 59,862.383 DPS. The 223 / 352 / 357 exact legal one-mod moves contain no improvement. This is bounded local evidence.

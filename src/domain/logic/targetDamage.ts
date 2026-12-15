@@ -5910,7 +5910,7 @@ export function simulateExpectedWeaponEncounter(
                     }
                     const addedStacks = Math.min(unappliedStacks, availableStacks);
                     const expiresAt = attackTime + duration;
-                    const sequence = expiresAt <= maxDurationSeconds + 1e-9 ? nextTickSequence++ : null;
+                    const sequence = !isAfterEncounterTime(expiresAt, maxDurationSeconds) ? nextTickSequence++ : null;
                     const expiryDamage = Math.fround(
                         Math.fround(expiryDamagePerStack) * Math.fround(addedStacks),
                     );
@@ -5960,7 +5960,7 @@ export function simulateExpectedWeaponEncounter(
                         };
                         statusStackQueues.set(type, queue);
                         recordedPresenceForAttack = false;
-                        if (attackTime <= maxDurationSeconds + 1e-9 && capTargetDamage > 0) {
+                        if (!isAfterEncounterTime(attackTime, maxDurationSeconds) && capTargetDamage > 0) {
                             heapPush(ticks, {
                                 time: attackTime,
                                 sequence: nextTickSequence++,
@@ -6077,7 +6077,7 @@ export function simulateExpectedWeaponEncounter(
                             adjustedSeedTickDamage * addedStacks,
                         accumulatorDamage: adjustedAccumulatorTickDamage,
                     };
-                    if (!remainsActive && nextTickAt <= maxDurationSeconds + 1e-9) {
+                    if (!remainsActive && !isAfterEncounterTime(nextTickAt, maxDurationSeconds)) {
                         heapPush(ticks, {
                             time: nextTickAt,
                             sequence: nextTickSequence++,
@@ -6138,7 +6138,7 @@ export function simulateExpectedWeaponEncounter(
         const perTickDamage = perStackPerTick * magneticStacks;
         for (let tickIndex = 0; tickIndex < tickCount; tickIndex++) {
             const tickTime = time + tickIndex;
-            if (tickTime > maxDurationSeconds + 1e-9) break;
+            if (isAfterEncounterTime(tickTime, maxDurationSeconds)) break;
             heapPush(ticks, {
                 time: tickTime,
                 sequence: nextTickSequence++,
@@ -6314,7 +6314,7 @@ export function simulateExpectedWeaponEncounter(
             ) return false;
             const rule = STATUS_EFFECT_RULES[type];
             return rule.firstTickSeconds !== null &&
-                attackTime + rule.firstTickSeconds <= maxDurationSeconds + 1e-9 &&
+                !isAfterEncounterTime(attackTime + rule.firstTickSeconds, maxDurationSeconds) &&
                 countStatusDamageTicks(type, rule.durationSeconds * durationMultiplier) > 0 &&
                 finiteNonNegative(input.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
                 finiteNonNegative(applicationsByType[type] ?? 0) > 0;
@@ -6535,7 +6535,7 @@ export function simulateExpectedWeaponEncounter(
             const firstTick = rule.firstTickSeconds;
             if (count <= 0 || firstTick === null) continue;
             const scheduledTickIndices = Array.from({ length: count }, (_, index) => index)
-                .filter((tickIndex) => attackTime + firstTick + tickIndex <= maxDurationSeconds + 1e-9);
+                .filter((tickIndex) => !isAfterEncounterTime(attackTime + firstTick + tickIndex, maxDurationSeconds));
             if (scheduledTickIndices.length === 0) continue;
             const damagePerScheduledTick = dotDamage / count;
             const projectedPresenceProbability = clampProbability(
@@ -6659,7 +6659,7 @@ export function simulateExpectedWeaponEncounter(
             (input.statusProcWeightsByType !== undefined && input.statusRollsPerAttack !== undefined) ||
             input.blastStackHitDamagePerProc !== undefined;
         const blastFuse = (blastDelay ?? 0) * durationMultiplier;
-        if (blastDamage > 0 && blastDelay !== undefined && !expectedBlastStacksProvided && attackTime + blastFuse <= maxDurationSeconds + 1e-9) {
+        if (blastDamage > 0 && blastDelay !== undefined && !expectedBlastStacksProvided && !isAfterEncounterTime(attackTime + blastFuse, maxDurationSeconds)) {
             heapPush(ticks, {
                 time: attackTime + blastFuse,
                 sequence: nextTickSequence++,
@@ -6678,7 +6678,7 @@ export function simulateExpectedWeaponEncounter(
         // instance, with six one-second ticks and the first tick immediately.
         for (let tickIndex = 0; tickIndex < 6; tickIndex++) {
             const time = attackTime + tickIndex;
-            if (time > maxDurationSeconds + 1e-9) break;
+            if (isAfterEncounterTime(time, maxDurationSeconds)) break;
             heapPush(ticks, {
                 time,
                 sequence: nextTickSequence++,
@@ -6700,7 +6700,7 @@ export function simulateExpectedWeaponEncounter(
         ) return;
         for (let tickIndex = 0; tickIndex < tickCount; tickIndex++) {
             const time = attackTime + firstTickDelaySeconds + tickIndex * tickIntervalSeconds;
-            if (time > maxDurationSeconds + 1e-9) break;
+            if (isAfterEncounterTime(time, maxDurationSeconds)) break;
             heapPush(ticks, {
                 time,
                 sequence: nextTickSequence++,
@@ -6741,7 +6741,7 @@ export function simulateExpectedWeaponEncounter(
             : 0;
         const attackComesFirst = attackTime <= nextTickTime + eventTimeRoundoff;
         if (attackComesFirst) {
-            if (!Number.isFinite(attackTime) || attackTime > maxDurationSeconds + 1e-9 || attackInterval <= 0) break;
+        if (!Number.isFinite(attackTime) || isAfterEncounterTime(attackTime, maxDurationSeconds) || attackInterval <= 0) break;
             now = attackTime;
             expireStatusStacks(now);
             const statusDamageMultiplierAtAttackStart = activeStatusDamageMultiplier();

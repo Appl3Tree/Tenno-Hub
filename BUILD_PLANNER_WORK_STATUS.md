@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D357 — Inclusive simulation limit
+
+The simulation’s inclusive maximum duration now rejects genuinely later attacks and queued damage, using the same roundoff-aware comparison as fixed windows. A regression covers an attack and a Slash tick at the limit and 0.5 ns beyond it. Shared damage tests pass 558/558.
+
 ## D356 — Post-boundary cross-class audit
 
 On the mixed Corpus target, Braton Prime, Lex Prime and Gram Prime reproduce 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS. No improving legal one-mod neighbor appeared across 223 / 352 / 357 moves. This checks the current local model and search, with three Forma allowed. It does not establish global optimality or native Underframe parity.
