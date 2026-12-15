@@ -1,3 +1,7 @@
+# D343-HOSTED-PLANNER-AND-POOL-MERGE-20261215
+
+The hosted planner passes TypeScript and 317 target-damage and inventory tests, plus the focused two-slot owned-rank optimizer oracle. A new independent 11-hit binomial oracle checks capped damage when many histories share exact pools. All 316 target-damage tests pass in the worktree. The wider non-optimizer suite has 1,040 passes and two unrelated failures in quest coverage and World State cache. The production build passes with its existing large-chunk warning. The in-app browser request remains queued.
+
 # D342-STATUS-TICK-INPUT-REPLAY-20261215
 
 Braton Prime, Lex Prime, Gram Prime and Soma Prime produced identical Expected TTK and strict-window scores after reducing the input copied for each status tick. The slow Braton replay took 14.32s in one local Node run versus 14.69s at D341. These are uncontrolled observations. No scoring formula changed.

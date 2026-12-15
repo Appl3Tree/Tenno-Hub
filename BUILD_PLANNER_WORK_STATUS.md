@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## D343 — Hosted planner synchronization
+
+- Synchronized the hosted checkout’s planner and rank inventory dependencies while retaining unrelated local changes. The hosted checkout passes TypeScript, 317 target damage and inventory tests, and the focused two-slot owned-rank optimizer test.
+- Added an independent binomial Health-cap regression for merging repeated exact pools. All 316 target damage tests and focused ESLint pass in the worktree.
+- The production build passes with the existing large-chunk warning. The wider suite has two unrelated failures in quest coverage and World State cache. The in-app browser remains queued, so visual verification and browser timing remain open.
+
 ## D342 — Smaller status tick inputs
 
 - Status ticks now pass only the fields used by the pool calculation, preserving per-history modifiers. Four cross-class replays matched the preceding scores exactly.

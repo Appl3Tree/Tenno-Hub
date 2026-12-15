@@ -9076,6 +9076,35 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBe(0);
     });
 
+    it("preserves capped binomial damage when many exact pools share histories", () => {
+        const attacks = 11;
+        const health = 1_500;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            attackIntervalSeconds: 1,
+            maxAttacks: attacks,
+            maxDurationSeconds: attacks,
+        });
+
+        // Each hit independently deals 100 or 300. All paths with the same
+        // number of critical hits share an exact pool before the Health cap.
+        let coefficient = 1;
+        let expectedDamage = 0;
+        for (let criticalHits = 0; criticalHits <= attacks; criticalHits++) {
+            expectedDamage += coefficient / 2 ** attacks * Math.min(health, 100 * attacks + 200 * criticalHits);
+            coefficient = coefficient * (attacks - criticalHits) / (criticalHits + 1);
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 9);
+        expect(result.remainingPools.health).toBeCloseTo(health - expectedDamage, 9);
+    });
+
     it("suppresses Magnetic's break proc when the target is Electricity-immune", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { magnetic: 40 },
