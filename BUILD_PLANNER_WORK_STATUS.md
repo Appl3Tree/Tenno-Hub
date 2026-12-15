@@ -4,6 +4,8 @@ Last updated: 2026-12-15
 
 ## D375 — Multishot guaranteed DoT seeds
 
+Final-source mixed Corpus audits found no improving legal one-mod neighbor across 932 fixed-window moves and 855 Expected TTK moves for Braton Prime, Lex Prime and Gram Prime. The hosted local page returned HTTP 200 and remote main matched the worktree commit. The in-app Underframe request remains queued, so current native comparison and browser timing remain unverified.
+
 Supported integer multishot attacks now retain each guaranteed Slash or Toxin seed alongside its projectile's critical outcome and ordinary status rolls. The extension excludes per-status damage bonuses and other timing-sensitive status mixes. Independent checks cover random Viral and zero ordinary status chance with Health caps. All 577 shared damage tests, TypeScript, focused lint, production build and worker parity pass. Wider multishot histories remain bounded.
 
 ## D374 — Guaranteed armor and critical statuses
