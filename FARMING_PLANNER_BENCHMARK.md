@@ -49,6 +49,10 @@ Node measured 7,241,027 compressed bytes, 121,819,167 decoded bytes,
 access index is 577,589 bytes and parsed in 3.4 ms. Reproduce with
 `npm run benchmark:farming-planner`.
 
+The subsequent exact blueprint wrapper and flat-table reconciliation adds seven
+routes. The compact access index is now 577,798 bytes. Production validation
+checks full index parity. The browser timings above precede these additions.
+
 ## Earlier in-app browser measurement
 
 The final production build was measured in the in-app browser after the mission identity update. At 1280×720, the full response contained 91,713,296 bytes and parsed in 107.4/96.9 ms on reload/cache; one on-demand bucket contained 787,138 bytes and fetched in 6/8 ms. The 83-bucket stress case took 311.8/543.7 ms and matched 3,840 route IDs. Goal recomputation ranged from 7.0 to 12.6 ms. Maximum timer lag was 751.7 ms while retaining both representations.

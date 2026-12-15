@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5998,
     "legacyItemsWithHints": 4460,
-    "direct": 2870,
+    "direct": 2872,
     "craftableOnly": 980,
     "internal": 642,
     "inherent": 36,
     "explicitlyUnavailable": 23,
-    "unresolved": 1447
+    "unresolved": 1445
   },
   "byCategory": {
     "Arch-Gun": {
@@ -383,9 +383,9 @@
     },
     "Misc": {
       "total": 1320,
-      "direct": 342,
+      "direct": 344,
       "craftableOnly": 119,
-      "unresolved": 588,
+      "unresolved": 586,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -700,11 +700,11 @@
   "bySourceKind": {
     "circuit": 56,
     "clan": 196,
-    "enemy": 253,
-    "event": 55,
+    "enemy": 255,
+    "event": 57,
     "invasion": 49,
     "market": 576,
-    "mission": 583,
+    "mission": 585,
     "nightwave": 34,
     "other": 118,
     "quest": 58,
@@ -713,7 +713,7 @@
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 680,
+    "legacy-source-without-exact-route": 678,
     "no-source-evidence": 577,
     "recipe-input-without-source": 20,
     "unclassified-blueprint": 169
@@ -2832,38 +2832,6 @@
         "data:vendor/syndicate/cephalon-simaris",
         "data:vendor/syndicate/conclave",
         "data:wfitems:loc:cephalon-simaris-complete-natah-quest"
-      ]
-    },
-    {
-      "id": "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint",
-      "name": "Orokincatalystblueprint",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:additionalitembyavatar/void-surplus",
-        "data:sortie",
-        "data:transient/the-descendia-rare-rewards-steel-path"
-      ]
-    },
-    {
-      "id": "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint",
-      "name": "Orokinreactorblueprint",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:additionalitembyavatar/void-surplus",
-        "data:sortie",
-        "data:transient/the-descendia-rare-rewards-steel-path"
       ]
     },
     {

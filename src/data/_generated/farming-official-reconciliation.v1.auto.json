@@ -101,7 +101,7 @@
       "ambiguous": 0
     }
   },
-  "addedRoutes": 9,
+  "addedRoutes": 10,
   "limitations": [
     "Only exact reward identities and matching source contexts are verified.",
     "Unmatched official rows do not establish unavailability."

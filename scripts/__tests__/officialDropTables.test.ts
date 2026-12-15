@@ -14,6 +14,19 @@ function route(overrides: Partial<AcquisitionRoute> = {}): AcquisitionRoute {
 }
 
 describe("official drop reconciliation", () => {
+    it("adds flat official rewards only to an unambiguous established table", () => {
+        const anchor = route({ sourceId: "data:sortie", context: { tableId: "sortieRewards" } });
+        const row = { section: "Sorties", sourceId: "data:sortie", label: "New Reward", chance: 0.025 };
+        const resolve = () => ({ id: "items:/Lotus/Test/New", evidence: { source: "alecaframe" as const, dataset: "test", confidence: "verified" as const } });
+        expect(buildOfficialRouteAdditions([anchor], [row], resolve)[0]).toMatchObject({
+            rewardItemId: "items:/Lotus/Test/New", context: { tableId: "sortieRewards" },
+            chance: { kind: "known", value: 0.025 }, evidence: [{ source: "official" }, { source: "alecaframe" }],
+        });
+        expect(buildOfficialRouteAdditions([anchor], [{ ...row, sourceId: "data:other" }], resolve)).toHaveLength(0);
+        expect(buildOfficialRouteAdditions([anchor, route({ ...anchor, id: "other", context: { tableId: "other" } })], [row], resolve)).toHaveLength(0);
+        expect(buildOfficialRouteAdditions([anchor], [row, { ...row, chance: 0.1 }], resolve)).toHaveLength(0);
+        expect(buildOfficialRouteAdditions([anchor], [{ ...row, section: "Unverified" }], resolve)).toHaveLength(0);
+    });
     const html = `<h2>Missions:</h2><table><tr><th>Mercury/Apollodorus (Survival)</th></tr><tr><th>Rotation A</th></tr><tr><td>Reward</td><td>Common (25.00%)</td></tr></table>`;
     it("reconciles exact source, rotation and mode, retaining provenance", () => {
         const parsed = parseOfficialDropTables(html);

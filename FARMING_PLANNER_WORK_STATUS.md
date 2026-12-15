@@ -14,32 +14,35 @@
   passed 48, had 13 baseline-matched failing groups and 35 timeouts on both
   revisions. Extended individual retries and diagnostic reruns matched across
   revisions, including eight assertion messages. M1 and M3 have production
-  integration and focused cross-feature checks. M2 remains open with 1,447
+  integration and focused cross-feature checks. M2 remains open with 1,445
   unresolved IDs and 12,926 unclassified candidate routes. M4 remains open
   because many availability and prerequisite states lack evidence. M5 remains
   open while the remaining process timeouts and existing assertion failures
   remain unresolved.
 - Current browser benchmarks and real-account validation are recorded in the
   benchmark and validation docs.
-- Exact Clan research fields resolved 137 displayable IDs. The remaining 680
+- Exact Clan research fields resolved 137 displayable IDs. The remaining 678
   legacy-hint gaps need exact source evidence. Verify route-specific
   progression evidence and investigate the remaining gaps. Keep the pull
   request in draft.
 - The corrected relic-location reconciliation excludes 12,225 refined or
   invalid location rows and removes 7,668 invalid published routes. Production
-  now has 41,844 routes after resolving 431 exact named vendor candidates and
+  now has 41,851 routes after resolving 431 exact named vendor candidates and
   four same-name syndicate blueprint identities.
   Forced refresh and archive-free generation are checked against the generated
   output hashes.
+- Exact StoreItems blueprint path correspondence adds six routes for two
+  inventory identities. One additional official flat-table reward has an
+  unambiguous source context.
 - Next task is to profile the 22 paired optimizer process timeouts in isolation,
-  then investigate the 680 legacy-hint gaps with exact source evidence and the
+  then investigate the 678 legacy-hint gaps with exact source evidence and the
   remaining unknown progression gates.
 
 | Milestone | Current status | Remaining acceptance work |
 | --- | --- | --- |
 | M0 | Partial | Paired individual retries isolate 22 process timeouts; eight assertion messages match the base. |
 | M1 | Partial | Unified production integration passes focused checks; unresolved upstream identities remain. |
-| M2 | Partial | Resolve or classify 1,447 acquisition gaps and 12,926 unclassified candidate routes. |
+| M2 | Partial | Resolve or classify 1,445 acquisition gaps and 12,926 unclassified candidate routes. |
 | M3 | Partial | Shared allocation passes account scenarios; persisted Foundry-job evidence remains unavailable. |
 | M4 | Partial | Verify additional route-specific availability and prerequisites. |
 | M5 | Partial | Review the matched baseline failures and 22 inconclusive optimizer cases before release. |

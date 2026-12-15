@@ -10,9 +10,9 @@ archive is included.
 
 Using the same 5,998 displayable inventory IDs, the original implementation had
 4,460 unverified source hints, the previous public implementation covered 2,676
-direct IDs, and the reconciled production model covers 2,870. The current
+direct IDs, and the reconciled production model covers 2,872. The current
 classification contains 980 craftable-only, 36 inherent, 642 internal, 23
-explicitly unavailable and 1,447 unresolved IDs. These classes are exclusive.
+explicitly unavailable and 1,445 unresolved IDs. These classes are exclusive.
 Category and source-kind totals overlap.
 The generated gap report lists each remaining non-direct item and its cause.
 Source-kind counts are distinct items per kind.
@@ -21,14 +21,14 @@ The generator resolves verified region, node, mode and event syntax for
 AlecaFrame mission locations. It withholds unclassified locations from
 actionable routes. The reconciliation report records their labels and sample
 route IDs for investigation. The official snapshot contains 44,169 parsed rows.
-Reconciliation matches 33,532, corrects 1,376 routes and adds 9. It reports
+Reconciliation matches 33,532, corrects 1,376 routes and adds 10. It reports
 10,628 unmatched rows, 9 ambiguous rows and 143 conflicting official contexts.
 Unmatched official rows do not establish unavailability.
 
-The deterministic gap report splits unresolved IDs into 680 legacy hints
+The deterministic gap report splits unresolved IDs into 678 legacy hints
 without an exact route, 577 without source evidence, 169 unclassified
 blueprints, 20 recipe inputs and one other blueprint without a source.
-The production model has 41,844 routes and 1,829 recipes. It withholds 12,926
+The production model has 41,851 routes and 1,829 recipes. It withholds 12,926
 unclassified AlecaFrame candidate routes and retains their diagnostic labels.
 It also excludes 12,225 refined or invalid relic-location rows. Locations for
 intact relics do not establish acquisition routes for their refined variants.
@@ -40,6 +40,10 @@ Four same-name syndicate ten-pack blueprints are distinguished from Clan
 research hundred-pack blueprints by scoped, versioned identity overrides.
 Explicit vendor rank listings also retain tracked syndicate milestones.
 The generated reports contain category, source-kind and root-cause details.
+Exact blueprint paths establish correspondence between two StoreItems inventory
+wrappers and their underlying recipe identities. Six routes retain the original
+source evidence and add the wrapper identity citation. An additional official
+flat-table reward uses an existing unambiguous source and rotation.
 The pinned Wiki Circuit table resolves 45 adapter identities and supplies 45
 weekly Circuit routes plus 45 Cavalero purchase alternatives at 120 Platinum.
 The similarly named blueprint records remain unresolved.
@@ -52,9 +56,9 @@ remaining nine records alongside their existing sources. Generic research is
 used when the Lotus path does not identify a specific lab. Research ingredients
 are not treated as personal purchase costs.
 
-The generated availability audit counts 16,812 permanent, 18,428 vaulted,
-970 event-limited, 285 rotational, 23 retired and 12,599 unknown routes.
-It identifies 21,480 partially known prerequisite lists and 27,637 unknown lists.
+The generated availability audit counts 9,324 permanent, 18,428 vaulted,
+973 event-limited, 285 rotational, 23 retired and 12,818 unknown routes.
+It identifies 14,997 partially known prerequisite lists and 26,854 unknown lists.
 The audit uses explicit route restrictions and existing source and relic
 availability. Live World State is excluded.
 

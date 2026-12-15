@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route restrictions, existing source and relic availability, then route evidence. Prerequisite counts include only tracked gates. Live World State is excluded.",
-  "routeCount": 41844,
+  "routeCount": 41851,
   "byAvailability": {
-    "event-limited": 970,
+    "event-limited": 973,
     "permanent": 9324,
     "retired": 23,
     "rotational": 285,
-    "unknown": 12814,
+    "unknown": 12818,
     "vaulted": 18428
   },
   "byPrerequisites": {
-    "partially-known": 14993,
-    "unknown": 26851
+    "partially-known": 14997,
+    "unknown": 26854
   },
   "bySourceKind": {
     "circuit": {
@@ -23,10 +23,10 @@
       "unknown": 198
     },
     "enemy": {
-      "unknown": 4884
+      "unknown": 4886
     },
     "event": {
-      "event-limited": 143
+      "event-limited": 146
     },
     "invasion": {
       "rotational": 75
@@ -37,7 +37,7 @@
     "mission": {
       "event-limited": 827,
       "permanent": 7956,
-      "unknown": 4317
+      "unknown": 4319
     },
     "nightwave": {
       "retired": 2,

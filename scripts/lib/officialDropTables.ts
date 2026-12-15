@@ -109,7 +109,8 @@ export function buildOfficialRouteAdditions(
     const additions = new Map<string, AcquisitionRoute>();
     const conflicts = new Set<string>();
     for (const row of official) {
-        if (row.section !== "Missions" && !bountyRegions[row.section]) continue;
+        const flatSection = ["Sorties", "Dynamic Location Rewards", "Additional Item Drops by Source"].includes(row.section);
+        if (row.section !== "Missions" && !bountyRegions[row.section] && !flatSection) continue;
         const quantityLabel = row.label.match(/^([\d,]+)\s*[xX]\s*(.+)$/);
         const quantity = quantityLabel ? Number(quantityLabel[1]!.replace(/,/g, "")) : null;
         const label = quantityLabel?.[2]?.trim() ?? row.label;
@@ -118,6 +119,7 @@ export function buildOfficialRouteAdditions(
         const anchors = (bySource.get(row.sourceId) ?? []).filter((route) => {
             const c = route.context;
             if ((c.rotation ?? "") !== (row.rotation ?? "")) return false;
+            if (flatSection) return Boolean(c.tableId) && !row.stage && !row.gameMode;
             if (row.section === "Missions") return route.sourceKind === "mission" && c.nodeId
                 && norm(c.gameMode ?? "") === norm(row.gameMode ?? "") && (c.isEvent ?? false) === row.isEvent;
             return Boolean(c.bountyTier && row.stage && norm(c.stageLabel ?? "") === norm(row.stage));
@@ -125,6 +127,7 @@ export function buildOfficialRouteAdditions(
         if (!anchors.length || anchors.some((route) => route.rewardItemId === identity.id)) continue;
         const contexts = anchors.map((route) => {
             const c = route.context;
+            if (flatSection) return { sourceKind: route.sourceKind, context: c };
             return { sourceKind: route.sourceKind, context: {
                 ...(c.nodeId ? { nodeId: c.nodeId } : {}),
                 ...(c.gameMode ? { gameMode: c.gameMode } : {}),

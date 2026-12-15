@@ -20,6 +20,7 @@ import craftingProducts from "../../src/data/_generated/wfcd-crafting-products.v
 import { buildFarmingCoverageReport } from "../lib/farmingCoverageReport";
 import { readApprovedAlecaFrame } from "../lib/alecaFrameApproved";
 import { prepareAlecaFrameRoutes, reconcileProductionAcquisition } from "../lib/reconcileProductionAcquisition";
+import { projectRecipeStoreRoutes } from "../lib/projectRecipeStoreRoutes";
 import wikiCircuitSnapshot from "../data/wiki-circuit-rewards.v1.json";
 import { buildWikiCircuitRoutes, type WikiCircuitSnapshot } from "../lib/wikiCircuitRewards";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../../src/domain/items/internalFarmingRecord";
@@ -470,7 +471,9 @@ async function main(): Promise<void> {
                 field: "drop chance conflict", sourceUrl: OFFICIAL_DROP_TABLE_URL, confidence: "verified" as const }],
         } : route);
     const officialAdditions = buildOfficialRouteAdditions(verifiedRoutes, officialSnapshot.rows, resolveOfficial);
-    const finalReconciliation = reconcileProductionAcquisition([...verifiedRoutes, ...officialAdditions]);
+    const officialRoutes = [...verifiedRoutes, ...officialAdditions];
+    const storeRoutes = projectRecipeStoreRoutes(officialRoutes, Object.values(effectiveCatalog.recordsById));
+    const finalReconciliation = reconcileProductionAcquisition([...officialRoutes, ...storeRoutes]);
     const finalRouteOverrides = applyFarmingPlannerOverrides({
         route: Object.fromEntries(finalReconciliation.routes.map((route) => [route.id, route])),
     }, overrideSet, { onlyEntities: ["route"] });

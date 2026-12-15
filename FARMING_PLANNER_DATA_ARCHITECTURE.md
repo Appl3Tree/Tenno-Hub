@@ -40,6 +40,11 @@ generator validates the target against the exact catalog alias candidates.
 Named vendor tiers use existing tracked rank milestones where a match exists.
 Partial prerequisite evidence survives duplicate-route reconciliation.
 
+Exact blueprint StoreItems paths are paired with their underlying recipe paths
+when both catalog names agree with the path leaf. The inventory wrapper retains
+the source routes with a citation for that correspondence. Official flat tables
+can add rewards when the source and table context are already established.
+
 Partial prerequisite evidence survives reconciliation when a higher-priority
 complete list is unavailable. Exact Overframe research ingredient fields also
 identify Clan research blueprints. The generator retains generic research when

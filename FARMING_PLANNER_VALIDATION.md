@@ -10,7 +10,7 @@ inputs, resource alternatives and relic scoring. Run
 to replay the personal inventory in memory.
 The validator prints aggregate results only.
 
-The production catalog contains 1,829 compiled recipes and 41,844 reconciled
+The production catalog contains 1,829 compiled recipes and 41,851 reconciled
 routes at this checkpoint. Five synthetic scenario groups and six account
 scenario groups passed, including partial Prime ownership and exact blueprint
 identities. The personal snapshot was validated read-only. The build does not
@@ -19,26 +19,29 @@ require an archive or a personal snapshot.
 The production TypeScript and Vite build passed. Official reconciliation checks
 all 44,169 parsed rows, with the unmatched and conflicting evidence recorded
 in the audit. Source validation passed.
-The production benchmark page matched 6,261 routes across 189 requested IDs
+The preceding production benchmark matched 6,263 routes across 189 requested IDs
 and 97 buckets. Desktop and phone-size results are recorded in the benchmark
 document. The snapshot size guard passed without changing thresholds.
 Strict external validation still reports the 13 upstream NaN chances and one
 unnamed relic row. The refresh gate recognizes only those documented defects.
 
 The focused data suite passed 55 tests in 11 files, including exact vendor
-identity and rank reconciliation. The bounded data refresh suite passed 82
-tests in 14 files. A forced maintainer refresh produced
+identity and rank reconciliation. The bounded data refresh suite passed 85
+tests in 15 files. The current archive-free regeneration produced matching
+hashes, and the earlier forced maintainer refresh produced
 identical hashes for all 175 generated production files, including an
 archive-free regeneration. The production build,
 source validation, prerequisite audit and snapshot guard passed. The private
 account replay passed six scenarios. Changed-module lint comparison found no
 additional findings, and the final changed modules passed focused ESLint.
+The latest runtime requirements, planner and relic regression run passed
+43 tests across eight files after blueprint wrapper reconciliation.
 
 The final focused suite also verifies exact Clan research evidence, compact
 access round trips and partial
 prerequisite preservation during field reconciliation. The availability audit
-reports 12,814 unknown availability states and 26,851 unknown prerequisite lists
-across 41,844 routes. Another 14,993 routes have partial prerequisite evidence.
+reports 12,818 unknown availability states and 26,854 unknown prerequisite lists
+across 41,851 routes. Another 14,997 routes have partial prerequisite evidence.
 Unknown states remain visible for investigation.
 Production validation compares the compact access index against all
 route-derived entries. The benchmark page is included in the Vite production
