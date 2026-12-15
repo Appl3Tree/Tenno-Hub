@@ -2,6 +2,13 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D308 mixed-defense cross-class pair holdout)
+
+- **Sample:** seed `20261240` sampled 64 exact legal two-mod replacements around each optimizer result for 12 weapon profiles on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)` DPS. It found **zero improving pairs across 768 legal builds**; all 12 baselines fit the eight-slot / Catalyst / three-Forma limit.
+- **Coverage:** 1,428 proposals examined from 485,016 raw tuples (**0.294%**). The sample spans rifles, a shotgun, Incarnon secondary/explosive, beam, bow, explosive primary, Archgun, companion weapon, melee, and heavy melee. This is sparse local evidence, not exhaustive search or a global-optimality / Underframe-superiority claim.
+- **Runtime:** one uncontrolled local Node run totaled **872.14s** optimizer time and **41.27s** pair scoring. Neither measures browser Worker latency.
+- **Fixture:** `scripts/fixtures/tennohubD308CorpusMixedPoolsFixedWindowPairSample20261214.json`; the reproduction command is in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D307 fixed-window alternate-seed exact closeout)
 
 - **Search miss and correction:** the primary fixed-window search received nine proxy-led passes plus four exact legal one-mod closeout passes. The secondary mixed-defense seed search overrode that budget to eight passes, so its result could replace the fully closed-out primary build without receiving any exact closeout. The alternate seed now uses the same nine-plus-four budget.

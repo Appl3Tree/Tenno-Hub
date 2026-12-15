@@ -1,3 +1,33 @@
+# D308-CORPUS-MIXED-DEFENSE-CROSS-CLASS-PAIR-HOLDOUT-20261214
+
+Seed `20261240` sampled 64 exact legal two-mod replacements around each current optimizer result across 12 weapon strata. Every profile used Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor**, Realistic conditionals, strict `[0,5s)` scoring, eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus optimization. Each candidate replaced exactly two installed mods with two distinct eligible full-catalog mods at maximum rank, reassigned slots, and was scored against the finite target.
+
+| Category | Weapon / attack | Optimizer DPS | Best sampled DPS | Legal pairs | Improvements |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Rifle | Braton Prime / Normal Attack | 235,143.747862 | 193,074.336807 | 64 | 0 |
+| Hybrid shotgun | Cedo / Normal Attack | 260,779.321825 | 240,080.964122 | 64 | 0 |
+| Incarnon secondary | Laetum / Normal Attack | 501,796.917902 | 286,921.128949 | 64 | 0 |
+| Spooling rifle | Soma Prime / Fully Spooled | 354,201.421187 | 230,334.650904 | 64 | 0 |
+| Melee | Broken War / Normal Attack | 33,432.185572 | 28,137.197519 | 64 | 0 |
+| Beam secondary | Kuva Nukor / Normal Attack | 721,327.964513 | 448,421.744875 | 64 | 0 |
+| Bow | Nataruk / Perfect Shot | 297,235.441663 | 226,731.567468 | 64 | 0 |
+| Incarnon explosive | Torid / Grenade Impact | 59,180.021340 | 44,268.694433 | 64 | 0 |
+| Explosive primary | Tenet Envoy / Rocket Explosion | 316,694.892924 | 194,350.385497 | 64 | 0 |
+| Archgun | Corvas Prime / Charged Shot | 444,565.246016 | 315,019.615195 | 64 | 0 |
+| Companion weapon | Verglas Prime / Normal Attack | 294,459.640692 | 226,002.086091 | 64 | 0 |
+| Heavy melee | Gram Prime / Heavy Slam Attack | 270,618.153606 | 186,789.777543 | 64 | 0 |
+| **Total** | — | — | — | **768** | **0** |
+
+The sampler examined **1,428** proposals out of **485,016** raw tuples (**0.294%**). This is a sparse cross-class holdout, not an exhaustive pair search, a global-optimality result, an Underframe comparison, or live-game evidence. One uncontrolled local Node run totaled **872.14s** for optimization and **41.27s** for pair scoring; these are not browser Worker timings. No production code changed for this holdout.
+
+Reproduce the 12-profile run with:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsPairSample.ts --samples=64 --swap-size=2 --seed=20261240 --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300
+```
+
+The full seed derivation, candidate lists, capacity checks, timing, and sampled build results are in `scripts/fixtures/tennohubD308CorpusMixedPoolsFixedWindowPairSample20261214.json`.
+
 # D307-WINDOW-DPS-ALTERNATE-SEED-EXACT-CLOSEOUT-20261214
 
 The mixed-defense fixed-window optimizer refines a primary seed basin and, when enough encounter seeds exist, a second proxy-diverse basin. The primary path ran nine proxy-led passes followed by up to four exact legal one-mod neighborhood passes. The alternate path had an eight-pass override, so it stopped before the exact passes; its result could then replace the locally closed-out primary result. D307 removes that shorter override. Both basins now receive the same bounded closeout. The extra exact work increases local search time.
