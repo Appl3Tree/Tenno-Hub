@@ -12933,3 +12933,9 @@ A 1.1-projectile Health-cap oracle checks integral guaranteed Slash counts in th
 # D378-SHARED-KILL-CADENCE-20261215
 
 Ordinary timed on-kill effects now share the deterministic repeated-target stack estimator used by Galvanized effects. Headshot and weak-point kill estimates use qualifying kill cadence. Focused arithmetic tests cover zero kills, slow kills, and the capped Poisson count for qualifying kills. A finite encounter regression verifies that the opening fixed window has no prior kill bonus. The Nataruk and Torid shortlist regressions retain their previous TTK values as upper bounds after the scoring change. The estimate assumes repeated identical targets and does not model the opening ramp.
+
+# D379-CROSS-CLASS-KILL-CADENCE-REPLAY-20261215
+
+The saved Underframe lists and current optimizer candidates were rescored with the same Tenno-Hub Realistic Expected TTK model. Lex Prime scored 1.731s versus 1.154s, Braton Prime 43.000s versus 22.000s, Gram Prime 46.129s versus 27.000s, and Acceltra Prime 6.100s versus 2.842s. Both lists were capacity-legal within three Forma. These are shared-model build-choice results with differing original capture targets and objectives. Native parity and broad Underframe superiority remain unverified. Desktop optimizer times were 109–256s per profile, which do not measure browser worker latency.
+
+Fixture `scripts/fixtures/tennohubUnderframeCrossClassKillCadenceD37920261215.json`. Reproduce with `npx tsx scripts/compareUnderframeBuildsCrossClassExpectedTtk.ts --output=<path>`.
