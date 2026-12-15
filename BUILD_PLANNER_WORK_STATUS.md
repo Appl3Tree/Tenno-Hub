@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D400 - Post-pulse cross-class audit
+
+Braton Prime, Lex Prime and Gram Prime passed legal one-mod neighborhood checks after the simultaneous-pulse correction. Strict-window scores were 235,143.75 / 320,619.35 / 59,862.38 DPS. Expected TTK was 3.14262s / 3.77126s / 23.99999s. No improving neighbor was found across 933 window and 796 TTK moves. The window runs for Braton and Lex reported pool-history fallback. Native Underframe replay and browser latency remain unverified because the in-app browser request is queued.
+
 ## D399 - Simultaneous status pulse timing
 
 The encounter now groups Electricity ticks with numerically equivalent timestamps and orders simultaneous status events consistently. An independent integer-tenths oracle checks Overguard routing and Health damage across four start offsets. All 364 target-damage tests, TypeScript, focused lint, production build and worker parity pass. The event ordering remains a model convention.
