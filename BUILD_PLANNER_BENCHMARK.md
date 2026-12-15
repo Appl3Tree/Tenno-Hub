@@ -1,3 +1,7 @@
+# D362-TIMED-DAMAGE-DECAY-20261215
+
+The regression compares two initial damage stacks just before and at their 10-second decay deadline. Shared damage tests pass 562/562.
+
 # D361-HEAT-ARMOR-STAGE-BOUNDARIES-20261215
 
 The regression checks hits immediately before and at the first Heat armor ramp and recovery transitions. It compares damage against the existing 0%, 15%, 50% and 40% strip stages. Shared damage tests pass 561/561.

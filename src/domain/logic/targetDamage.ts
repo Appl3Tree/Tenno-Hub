@@ -1019,7 +1019,7 @@ interface TimedDamageStackRuntime {
 }
 
 function timedDamageStackStateKey(stacks: number, nextDecayAt: number): string {
-    return `${stacks}:${Number.isFinite(nextDecayAt) ? nextDecayAt.toFixed(9) : "inf"}`;
+    return `${stacks}:${nextDecayAt}`;
 }
 
 function addTimedDamageStackState(
@@ -1053,7 +1053,7 @@ function advanceTimedDamageStackRuntime(runtime: TimedDamageStackRuntime, time: 
     for (const state of runtime.states.values()) {
         let stacks = state.stacks;
         let nextDecayAt = state.nextDecayAt;
-        while (stacks > 0 && nextDecayAt <= time + 1e-9) {
+        while (stacks > 0 && !isAfterEncounterTime(nextDecayAt, time)) {
             stacks -= 1;
             nextDecayAt += runtime.rule.durationSeconds;
         }

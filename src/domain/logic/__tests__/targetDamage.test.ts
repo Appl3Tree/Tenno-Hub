@@ -1941,6 +1941,21 @@ describe("target damage progress across defense pools", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(4_800, 8);
     });
 
+    it("decays timed damage stacks at the actual deadline", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 10, maxAttacks: 2,
+            timedConditionalDamageStacks: [{
+                trigger: "onNonCriticalNoStatusHit" as const, durationSeconds: 10,
+                maxStacks: 3, damageBonusPerStack: 1, qualifyingHitGroupProbability: 0,
+                initialStacks: 2, steadyStateStacks: 2,
+            }],
+        };
+        expect(simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 10 - 5e-10 })
+            .directDamageByPool.health).toBe(600);
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health).toBe(500);
+    });
+
     it("uses expected qualifying-group probability when ramping timed hit stacks", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 320 },

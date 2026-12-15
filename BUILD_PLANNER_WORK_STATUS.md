@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D362 — Timed damage stack decay
+
+Timed conditional damage stacks now decay at their actual deadlines and preserve distinct numeric decay times in history keys. A hit 0.5 ns before decay retains both initial stacks. Shared damage tests pass 562/562.
+
 ## D361 — Heat armor stage boundaries
 
 Heat armor stripping and recovery now advance at their scheduled stage times with floating-point roundoff tolerance. A hit 0.5 ns before the first ramp or recovery stage no longer receives the next stage early. The shared damage tests pass 561/561.
