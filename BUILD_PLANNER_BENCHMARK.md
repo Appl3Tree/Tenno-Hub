@@ -1,3 +1,11 @@
+# D350-REPLAY-MOD-IDENTITY-20261215
+
+Saved-build replay now resolves standard variants using name and rank, and rejects ambiguous identities. The D349 Lex Prime candidate reproduces 298,696.248458 strict DPS; the captured Underframe list scores 99,561.296024 on the same Corpus mixed-defense target. Native Luck Averaged and conditional states differ, so this is a local build-choice comparison only. Run `npx vitest run scripts/__tests__/resolveBuildReplayMod.test.ts` for the variant regression.
+
+# D349-CURRENT-MIXED-DEFENSE-CROSS-CLASS-20261215
+
+Run `node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts` with `--weapon=Braton Prime` (or `Lex Prime` / `Gram Prime`), `--attack=Normal Attack --faction=Corpus --state=realistic --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3 --runs=1`. The scores were 235,143.747862 / 298,696.248458 / 59,862.383012 DPS. Exact legal one-mod scans of 223 / 352 / 357 neighbors found no improvement. This does not establish global optimality or native Underframe superiority.
+
 # D348-SHIELD-GATE-EXPIRY-20261215
 
 The direct sequence and finite encounter now agree on the 0.1-second enemy Shield Gate boundary. A hit 0.5 ns before expiry previously bypassed the gate. All 322 target-damage tests pass.

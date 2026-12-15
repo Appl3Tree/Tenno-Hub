@@ -26,6 +26,7 @@ import {
 } from "../src/domain/logic/buildOptimizerCore";
 import { optimizeBuild, type TargetProfileOverride } from "../src/domain/logic/buildOptimizer";
 import type { ConditionalState } from "../src/domain/logic/damageCalc";
+import { resolveBuildReplayMod } from "./resolveBuildReplayMod";
 
 function option(name: string, fallback: string): string {
     const prefix = `--${name}=`;
@@ -244,9 +245,7 @@ const optimizerBaselineEntries = firstRun.result.slots.flatMap((mod, index) => m
     : []);
 const baselineEntries = capturedBaselineRequests
     ? capturedBaselineRequests.map(({ name, rank }) => {
-        const variants = candidatePool.filter((entry) => entry.name.toLowerCase() === name.toLowerCase());
-        const mod = variants.find((entry) => !isFlawedVariant(entry.path)) ?? variants[0];
-        if (!mod) throw new Error(`Captured baseline mod missing from compatible candidate pool: ${name}`);
+        const mod = resolveBuildReplayMod(candidatePool, name, rank);
         if (!Number.isInteger(rank) || rank < 0 || rank > mod.fusionLimit) {
             throw new Error(`Captured baseline rank is invalid for ${name}: ${rank}/${mod.fusionLimit}`);
         }

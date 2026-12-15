@@ -4,6 +4,7 @@ import { withSelectedAttack } from "../src/domain/catalog/weaponRules";
 import { filterBuilderExpertVariants, getModsForWeapon } from "../src/domain/catalog/modCatalog";
 import { assignModsToSlots, debugEvaluateFixedWindowDps } from "../src/domain/logic/buildOptimizerCore";
 import { countPolarityChanges, effectiveDrain, fitsWithinCapacity } from "../src/domain/logic/capacityCalc";
+import { resolveBuildReplayMod } from "./resolveBuildReplayMod";
 
 function option(name: string, fallback?: string): string {
     const value = process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
@@ -19,8 +20,8 @@ function numberOption(name: string, fallback: string): number {
 
 const fixture = JSON.parse(await readFile(option("fixture"), "utf8")) as {
     fixture: { weapon: string; attack: string; faction: string };
-    baseline: { requestedMods: Array<{ name: string; rank: number }> };
-    tennoHubOptimizerBaseline: { mods: Array<{ name: string; rank: number }> };
+    baseline: { requestedMods: Array<{ name: string; rank: number; uniqueName?: string }> };
+    tennoHubOptimizerBaseline: { mods: Array<{ name: string; rank: number; uniqueName?: string }> };
 };
 const entry = getWeaponCatalog().find((weapon) => getWeaponDisplayName(weapon) === fixture.fixture.weapon);
 if (!entry) throw new Error("Weapon not found");
@@ -45,11 +46,7 @@ for (const [label, requests] of [
     ["underframe", fixture.baseline.requestedMods],
     ["tennoHubPrevious", fixture.tennoHubOptimizerBaseline.mods],
 ] as const) {
-    const mods = requests.map(({ name }) => {
-        const mod = pool.find((candidate) => candidate.name.toLowerCase() === name.toLowerCase());
-        if (!mod) throw new Error(`Missing mod: ${name}`);
-        return mod;
-    });
+    const mods = requests.map(({ name, rank, uniqueName }) => resolveBuildReplayMod(pool, name, rank, uniqueName));
     const placement = assignModsToSlots(mods, requests.map(({ rank }) => rank), weapon.polarities, 8, true, 3);
     const effects = placement.slotMods.map((mod, index) => mod
         ? mod.effectsByRank[placement.slotRanks[index] ?? mod.fusionLimit] ?? mod.effect : null);

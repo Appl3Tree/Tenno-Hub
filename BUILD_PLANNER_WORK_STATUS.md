@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-15
 
+## D350 — Saved-build replay identity
+
+- Fixed replay lookup to select standard mods over training variants and require an explicit identity when a name remains ambiguous. Lex Prime’s current candidate now replays at its reported 298,696.25 DPS. The saved Underframe list replays at 99,561.30 DPS in the same local model.
+- This comparison uses different native objectives and conditional stack assumptions. It does not establish Underframe parity or superiority.
+
+## D349 — Final mixed-defense cross-class audit
+
+- Current-source Braton Prime, Lex Prime and Gram Prime scored 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS on the same mixed Corpus target. No improving legal one-mod neighbor appeared across 223 / 352 / 357 moves.
+- All three results use eight slots and at most three Forma. This is bounded local search evidence. Fresh native Underframe comparison and visual review remain unavailable because the in-app browser request stays queued.
+
 ## D348 — Shield Gate expiry boundaries
 
 - Shared encounter and direct-sequence scoring now retain the enemy Shield Gate for hits just before its end. Tests cover 0.5 ns before, at and after the boundary.
