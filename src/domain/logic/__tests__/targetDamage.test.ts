@@ -9771,6 +9771,30 @@ describe("finite expected-value weapon encounters", () => {
 });
 
 describe("mixed-defense finite probability oracle", () => {
+    it("preserves relative status routing when the encounter start is shifted", () => {
+        for (const interval of [0.1, 0.2, 0.3, 0.07, 0.11, 0.13, 0.25, 0.4]) {
+            for (const overguard of [53, 93, 151, 215, 273, 355]) {
+                const run = (delay: number) => simulateExpectedWeaponEncounter({
+                    damageByType: { impact: 1 }, health: 100_000, shields: 0, overguard,
+                    armor: 300, faction: "", initialAttackDelaySeconds: delay,
+                    attackIntervalSeconds: interval, maxAttacks: 15, stopAtSeconds: 2.41 + delay,
+                    forcedStatusApplicationsPerAttackByType: { slash: 1, electricity: 1 },
+                    dotDamagePerAttackByType: { slash: 60, electricity: 120 },
+                    dotDamagePerApplicationByType: { slash: 60, electricity: 120 },
+                });
+                const baseline = run(0);
+                for (const delay of [0.1, 0.3, 1.1]) {
+                    const shifted = run(delay);
+                    expect(shifted.attacks).toBe(baseline.attacks);
+                    for (const pool of ["health", "shields", "overguard"] as const) {
+                        expect(shifted.directDamageByPool[pool]).toBeCloseTo(baseline.directDamageByPool[pool], 8);
+                        expect(shifted.statusDamageByPool[pool]).toBeCloseTo(baseline.statusDamageByPool[pool], 8);
+                    }
+                }
+            }
+        }
+    });
+
     it.each([0, 0.1, 0.2, 0.3])("groups simultaneous status pulses after a %ss start delay", (delay) => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 }, health: 100_000, shields: 0, overguard: 273,

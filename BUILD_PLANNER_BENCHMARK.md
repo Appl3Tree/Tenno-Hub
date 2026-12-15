@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D402-START-OFFSET-INVARIANCE-20261215
+
+The target-damage regression compares relative schedules after 0.1s, 0.3s and 1.1s start delays across eight attack intervals and six Overguard values. It checks attack count and direct and status damage for all pools. All 144 shifted cases pass. Run `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --maxWorkers=1`. The sweep checks consistency of the modeled event order.
+
 # D401-SAVED-LIST-SHARED-REPLAY-20261215
 
 The saved lists and current candidates are in `scripts/fixtures/tennohubD401UnderframeSharedReplay20261215.json`. Braton uses Grineer / 2B Health / 3,000 Armor, Lex uses the D400 mixed Corpus target, and Gram uses Grineer / 2.1B Health / 2,700 Armor. All use Realistic strict [0,5s) scoring. Reproduce the Braton and Gram optimizer comparisons with `scripts/auditFixedWindowDpsFullPool.ts --optimizer-only --runs=1 --forma=3 --state=realistic` and the matching weapon, attack, target and `--baseline-file` from the capture source. Lex is recorded in D400. These are common-model list comparisons and do not establish native superiority.
