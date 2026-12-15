@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D394 — Mixed-defense probability oracle
+
+Six independent finite-history checks now cover critical hits, Viral stacks, Toxin Shield bypass, Overguard and Shield Gate modes. Expected kill time and damage to each pool match the enumerated histories. These small cases retain all histories and do not validate the bounded fallback or live-game behavior.
+
 ## D393 — Partial burst cadence
 
 The shared encounter clock now counts only intra-burst gaps that occur before a magazine ends. Integer and fractional magazine schedules match explicit shot-by-shot timing in both encounter paths. All 353 target-damage tests, TypeScript, focused lint, production build and worker parity pass.

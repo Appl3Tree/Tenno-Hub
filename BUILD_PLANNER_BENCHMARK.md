@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D394-MIXED-DEFENSE-PROBABILITY-ORACLE-20261215
+
+The independent oracle enumerates 50% critical and 50% Viral outcomes on six mixed-defense profiles. It checks expected kill time and damage by pool for body, weakspot and blocked-area Shield Gate behavior, with and without Toxin bypass and Overguard. Run `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts -t "mixed-defense finite probability oracle" --maxWorkers=1`. These are small exact histories.
+
 # D393-PARTIAL-BURST-CADENCE-20261215
 
 Partial final bursts now contribute only their actual intra-burst delays. The independent timing oracle covers 5-, 7.5-, and 2.5-attack magazines. A 10-shot magazine with three-shot bursts, a 2 Hz trigger cycle and 0.1s intra-burst delay reaches the next magazine at 4.6s with a 2s reload. All 353 target-damage tests pass.

@@ -9770,6 +9770,72 @@ describe("finite expected-value weapon encounters", () => {
     });
 });
 
+describe("mixed-defense finite probability oracle", () => {
+    it.each([
+        { overguard: 0, toxin: 0, interval: 0.05, mode: "body" },
+        { overguard: 50, toxin: 0, interval: 0.05, mode: "body" },
+        { overguard: 50, toxin: 30, interval: 0.05, mode: "body" },
+        { overguard: 50, toxin: 30, interval: 0.05, mode: "weakspot" },
+        { overguard: 50, toxin: 30, interval: 0.05, mode: "blockedArea" },
+        { overguard: 0, toxin: 30, interval: 0.1, mode: "body" },
+    ] as const)("matches independent hit and Viral histories for $mode, $overguard, $toxin", (profile) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100, toxin: profile.toxin },
+            health: 250, shields: 150, overguard: profile.overguard, armor: 0, faction: "",
+            critChance: 0.5, critMultiplier: 3, attackIntervalSeconds: profile.interval,
+            enemyShieldGateHitMode: profile.mode, maxAttacks: 40, maxDurationSeconds: 10,
+            statusProcWeightsByType: { viral: 1 }, statusRollsPerAttack: 0.5,
+        });
+        type State = { probability: number; health: number; shields: number; overguard: number; gateEnd: number; viral: number };
+        let states: State[] = [{ probability: 1, health: 250, shields: 150, overguard: profile.overguard, gateEnd: -1, viral: 0 }];
+        let expectedKillTime = 0;
+        const damage = { health: 0, shields: 0, overguard: 0 };
+        for (let index = 0; index < 40 && states.length; index++) {
+            const time = index * profile.interval;
+            const next = new Map<string, State>();
+            for (const state of states) for (const critical of [1, 3]) {
+                const probability = state.probability / 2;
+                let { health, shields, overguard, gateEnd } = state;
+                const { viral } = state;
+                if (overguard > 0) {
+                    const applied = Math.min(overguard, (100 + profile.toxin) * critical);
+                    overguard -= applied;
+                    damage.overguard += probability * applied;
+                } else {
+                    if (shields > 0) {
+                        const applied = Math.min(shields, 100 * critical);
+                        shields -= applied;
+                        damage.shields += probability * applied;
+                        if (shields === 0) gateEnd = time + 0.1;
+                    }
+                    const gate = state.shields > 0 || gateEnd - time <= 1e-10 || profile.mode === "weakspot"
+                        ? 1 : profile.mode === "blockedArea" ? 0 : 0.05;
+                    const viralMultiplier = viral > 0 ? 2 + 0.25 * (viral - 1) : 1;
+                    const applied = Math.min(health,
+                        (profile.toxin + (state.shields > 0 ? 0 : 100)) * critical * viralMultiplier * gate);
+                    health -= applied;
+                    damage.health += probability * applied;
+                }
+                if (health <= 1e-10) { expectedKillTime += probability * time; continue; }
+                for (const addedViral of [0, 1]) {
+                    const branch = { probability: probability / 2, health, shields, overguard, gateEnd,
+                        viral: Math.min(10, viral + addedViral) };
+                    const key = [health, shields, overguard, gateEnd.toFixed(10), branch.viral].join("|");
+                    const existing = next.get(key);
+                    if (existing) existing.probability += branch.probability;
+                    else next.set(key, branch);
+                }
+            }
+            states = [...next.values()];
+        }
+        expect(states).toHaveLength(0);
+        expect(result.timeToKillSeconds).toBeCloseTo(expectedKillTime, 10);
+        for (const pool of ["health", "shields", "overguard"] as const) {
+            expect(result.directDamageByPool[pool]).toBeCloseTo(damage[pool], 9);
+        }
+    });
+});
+
 describe("fractional magazine cadence", () => {
     it.each([
         { magazine: 5, burst: 3, attacks: 16 },
