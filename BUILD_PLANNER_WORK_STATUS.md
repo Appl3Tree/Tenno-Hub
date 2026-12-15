@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — D334 exact closeout after alternate seeds
+
+- Cedo's mixed-defense winner missed a legal Magnetic Strafe replacement worth 0.23%. Fixed-window refinement now performs up to two exact one-mod passes after alternate seeds and elemental-pair checks.
+- Cedo now scores **262,459.90 DPS**, with no improving one-mod neighbor across 336 legal moves. Its focused regression, TypeScript, ESLint and the diff check pass. The extra passes can increase search time.
+
+## CURRENT CHECKPOINT — D332 additional class search checks
+
+- On the same mixed Corpus / Realistic strict-window profile, Cedo, Laetum and Broken War returned **261,863.38 / 501,796.92 / 33,432.19 DPS**. All three builds fit within three Forma.
+- These optimizer-only runs do not establish neighborhood stability or native Underframe parity. Local Node times were 31.5 / 59.8 / 102.3 seconds, not browser Worker measurements.
+
 ## CURRENT CHECKPOINT — D330–D331 validation
 
 - Braton Prime and Lex Prime reproduced 235,143.75 and 298,696.25 DPS after the coordinated-pair change. Gram Prime reached 59,862.38 DPS and had no improving neighbor across 357 legal one-mod moves. All use the same mixed Corpus target and three-Forma budget.

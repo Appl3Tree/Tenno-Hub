@@ -6604,11 +6604,12 @@ function refineBuildByExpectedEncounter(
         }
     }
 
-    if (goal === "timeToKill") {
+    const closeExactNeighbors = () => {
         // Bounded proxy and high-order searches can miss a legal one-mod move.
-        // Close every Expected TTK search with an exact neighborhood scan so
-        // the returned build is at least locally stable under the finite scorer.
-        for (let pass = 0; pass < ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES; pass++) {
+        // Close Expected TTK searches and recheck fixed-window winners after
+        // alternate seeds and coordinated elemental replacements.
+        const passes = goal === "timeToKill" ? ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES : 2;
+        for (let pass = 0; pass < passes; pass++) {
             let bestScore = current;
             let bestSlots = slots;
             let bestRanks = ranks;
@@ -6708,7 +6709,8 @@ function refineBuildByExpectedEncounter(
             current = bestScore;
             refined = true;
         }
-    }
+    };
+    if (goal === "timeToKill") closeExactNeighbors();
 
     if (
         goal === "windowDps" &&
@@ -6823,6 +6825,9 @@ function refineBuildByExpectedEncounter(
         }
     }
 
+    if (goal === "windowDps" && hasMixedFiniteDefensePools && refineAlternateWindowSeeds) {
+        closeExactNeighbors();
+    }
     return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
 }
 

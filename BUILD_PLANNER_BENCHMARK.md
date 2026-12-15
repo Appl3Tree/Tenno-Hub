@@ -1,3 +1,11 @@
+# D334-EXACT-CLOSEOUT-AFTER-ALTERNATE-SEEDS-20261214
+
+The D333 Cedo result scored 261,863.38 DPS and missed Accelerated Blast → Magnetic Strafe at 262,459.90. Up to two exact one-mod passes after alternate-seed selection and elemental-pair checks recover the improvement. The final 336 legal one-mod neighbors contain no improvement. This adds bounded search work and does not prove a global optimum.
+
+# D332-ADDITIONAL-CLASS-SEARCH-20261214
+
+Cedo / Laetum / Broken War optimizer-only runs on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic returned 261,863.38 / 501,796.92 / 33,432.19 strict-window DPS. All were legal within three Forma. These single local Node runs took 31.5 / 59.8 / 102.3 seconds. No exact neighborhoods or native comparisons were run.
+
 # D330–D331-CROSS-CLASS-AND-SAVED-LEX-20261214
 
 On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, Braton Prime and Lex Prime reproduce 235,143.75 and 298,696.25 strict-window DPS. Gram Prime scores 59,862.38, with no improvement in 357 legal one-mod neighbors. The production build passes.
