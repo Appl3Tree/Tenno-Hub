@@ -5664,6 +5664,21 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(292.5, 8);
     });
 
+    it("keeps ordinary beam status merged when a forced proc also applies", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 40 }, health: 10_000, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0, critMultiplier: 2, expectedProjectiles: 2.5, expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(2.5),
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { viral: 1 }, statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            attackIntervalSeconds: 0.1, attackCountLimit: 2, maxAttacks: 2, maxDurationSeconds: 0.2,
+        });
+        // The forced Slash proc is applied after the merged tick. Ordinary
+        // Viral still rolls at 80% or 120%, giving the same 10/80/10 stack
+        // distribution as the unforced beam oracle.
+        expect(result.directDamageByPool.health).toBeCloseTo(292.5, 8);
+    });
+
     it("retains the shared beam critical tier for the combined Heat stream", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 0 }, health: 2.5, shields: 0, overguard: 0, armor: 0, faction: "",

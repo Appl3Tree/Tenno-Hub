@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D415 - Keep ordinary beam status combined with forced effects
+
+Ordinary status chance stays combined across the rolled beam count when a separate forced status effect also applies. The fixed forced effect is resolved independently. A fractional two-hit Viral oracle with one forced Slash proc now scores 292.5 damage, while the former independent-projectile fallback scored 278.4. The shared four-file suite passes 614 tests, and TypeScript, focused lint, diff validation, and the production build pass. Weapon-generated forced-proc counts are a separate calculation and are not covered by this correction.
+
 ## D414 - Combined beam status rolls
 
 Held beam ticks now resolve status from the combined chance of the rolled beam count. Fractional multishot branches between its floor and ceiling counts, preserving the resulting status-count distribution and its effect on later hits. Exact encounter oracles cover integer and fractional multishot with subsequent Viral damage. Quanta and Amprex were rescored on mixed Corpus defenses with no improving legal one-mod neighbor across 291 and 243 checks. Four shared calculator and optimizer files pass 613 tests, and TypeScript, focused lint, diff validation, and the production build pass. The current browser inventory exposed no IAB tab, so visual validation remains open. Results remain bounded by the encounter's pool-history fallback and do not establish native Underframe parity.

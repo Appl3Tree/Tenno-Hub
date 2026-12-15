@@ -5160,8 +5160,10 @@ export function simulateExpectedWeaponEncounter(
         // On a held beam the rolled multishot scales one tick's status chance.
         // Its proc rolls therefore use the combined chance, with one fractional
         // status roll, rather than independent fractional rolls per beam.
-        const combinedBeamStatus = statusInput.mergedProjectileCriticalRoll === true &&
-            !hasPositiveStatusValue(statusInput.forcedStatusApplicationsPerAttackByType);
+        // Forced effects are applied independently after the merged damage
+        // tick. Their presence does not change the ordinary proc chance from
+        // the combined beam count.
+        const combinedBeamStatus = statusInput.mergedProjectileCriticalRoll === true;
         const wholeProjectiles = Math.floor(currentProjectileCount);
         const fractionalProjectile = currentProjectileCount - wholeProjectiles;
         const baseProjectileCount = Math.max(1, finiteNonNegative(statusInput.expectedProjectiles ?? 1));
