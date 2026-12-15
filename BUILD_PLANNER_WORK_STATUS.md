@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D397 — Sustained partial-burst cadence
+
+Sustained magazine throughput now counts actual trigger cycles and intra-burst gaps, including partial final bursts and fractional magazine lengths. Three arithmetic cases pass. All 570 calculator and target-damage tests, TypeScript, focused lint, production build and worker parity pass.
+
 ## D396 — Shared modded burst timing
 
 The calculator now supplies burst timing to both the optimizer and planner. Fire-rate penalties preserve the intra-burst delay used by the existing displayed-rate formula. The regression checks the resulting cycle rate and delay. All 567 calculator and target-damage tests, TypeScript, focused lint, production build and worker parity pass.

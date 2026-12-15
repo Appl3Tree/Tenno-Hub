@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D397-SUSTAINED-PARTIAL-BURST-20261215
+
+For three-shot bursts at 5 Hz with 0.1s gaps, 5 / 5.5 / 6 effective rounds take 0.7 / 0.75 / 0.8s per magazine before reload. The sustained rate uses these durations and the reload time. Fractional magazines average adjacent whole-magazine schedules.
+
 # D396-SHARED-BURST-TIMING-20261215
 
 The finite clock now uses the same modded burst cycle and intra-burst delay as the displayed fire rate. For a three-shot burst at 5 Hz with 0.06s gaps and a 50% fire-rate penalty, the cycle is 2.5 Hz and the gaps remain 0.06s. Both UI and optimizer consume the calculator's timing.

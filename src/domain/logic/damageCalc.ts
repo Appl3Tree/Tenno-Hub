@@ -3176,12 +3176,26 @@ export function calculateBuild(
         activeFirstShotMagazineDamageBonus,
         activeLastShotMagazineDamageBonus / Math.max(1, damageWeightedMultishot),
     );
-    const magazineDuration = infiniteAmmoActive ? 0 : shotsPerMag / Math.max(0.0001, fireRate);
+    const burstTiming = getModdedBurstTiming(weapon, rateBonus);
+    const magazineDuration = (() => {
+        if (infiniteAmmoActive) return 0;
+        if (!burstTiming || shotsPerMag <= 0) return shotsPerMag / Math.max(0.0001, fireRate);
+        // A partial final burst starts a new trigger cycle after reload.
+        // Fractional magazines alternate between adjacent whole sizes.
+        const shorter = Math.floor(shotsPerMag);
+        const fraction = shotsPerMag - shorter;
+        const triggers = (1 - fraction) * Math.ceil(shorter / burstTiming.burstCount) +
+            fraction * Math.ceil((shorter + 1) / burstTiming.burstCount);
+        return triggers / burstTiming.burstCycleRate +
+            (shotsPerMag - triggers) * burstTiming.burstDelaySeconds;
+    })();
     const magazineDutyCycle = shotsPerMag <= 0
         ? 0
-        : ignoresReloadAndMagazine || infiniteAmmoActive || reloadTime <= 0 || bowIncludesReloadInFireRate
+        : ignoresReloadAndMagazine || infiniteAmmoActive || bowIncludesReloadInFireRate
         ? 1
-        : magazineDuration / (magazineDuration + reloadTime);
+        : burstTiming
+            ? shotsPerMag / Math.max(0.0001, magazineDuration + Math.max(0, reloadTime)) / fireRate
+            : reloadTime <= 0 ? 1 : magazineDuration / (magazineDuration + reloadTime);
 
     const procWeightBreakdown = emptyBreakdown();
     for (const key of DAMAGE_KEYS) {
@@ -3992,7 +4006,7 @@ export function calculateBuild(
         statusChance,
         statusDurationMultiplier,
         fireRate,
-        burstTiming: getModdedBurstTiming(weapon, rateBonus),
+        burstTiming,
         fireRateLocked,
         multishotLocked,
         burstFireRate,

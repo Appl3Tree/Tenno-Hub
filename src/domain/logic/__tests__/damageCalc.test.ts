@@ -4498,6 +4498,21 @@ describe("damage calculation status eligibility", () => {
             .toBeCloseTo(slowed.fireRate, 10);
     });
 
+    it.each([
+        { magazine: 5, duration: 0.7 },
+        { magazine: 5.5, duration: 0.75 },
+        { magazine: 6, duration: 0.8 },
+    ])("uses actual burst triggers for a $magazine-round magazine", ({ magazine, duration }) => {
+        const weapon: WeaponEntry = {
+            ...makeWeapon({ impact: 100 }), trigger: "Burst", fireRate: 7.5,
+            burstCount: 3, burstCycleRate: 5, burstDelay: 0.1, magazineSize: magazine * 2,
+            ammoCostPerShot: 2, reloadTime: 2,
+        };
+        const stats = calculateBuild(weapon, []).modded;
+        expect(stats.fireRate).toBeCloseTo(7.5, 10);
+        expect(stats.magazineDutyCycle * stats.fireRate).toBeCloseTo(magazine / (duration + 2), 10);
+    });
+
     it("caps Semi-Auto effective fire rate at 10 trigger pulls per second", () => {
         const weapon: WeaponEntry = {
             ...makeWeapon({ impact: 100 }),
