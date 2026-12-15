@@ -5376,6 +5376,24 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(1_490, 10);
     });
 
+    it("keeps Cold freeze and residual bonuses until their scheduled boundaries", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: 1, critMultiplier: 2, maxAttacks: 2,
+            forcedStatusApplicationsPerAttackByType: { cold: 10 },
+        };
+        const damageAt = (interval: number) => simulateExpectedWeaponEncounter({
+            ...input, attackIntervalSeconds: interval,
+        }).directDamageByPool.health;
+
+        // The first hit freezes. The second sees ten stacks before 3s,
+        // three residual stacks from 3s to 9s, and none from 9s onward.
+        expect(damageAt(3 - 5e-10)).toBeCloseTo(500, 9);
+        expect(damageAt(3)).toBeCloseTo(420, 9);
+        expect(damageAt(9 - 5e-10)).toBeCloseTo(420, 9);
+        expect(damageAt(9)).toBeCloseTo(400, 9);
+    });
+
     it("keeps the exact Cold critical bonus at four stacks while Overguard remains", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

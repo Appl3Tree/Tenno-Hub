@@ -1885,13 +1885,13 @@ export function simulateExpectedWeaponEncounter(
         const coldHistory = state.criticalStatusHistory;
         if (coldHistory !== undefined) {
             if (coldHistory.coldFreezeUntil !== null) {
-                if (eventTime < coldHistory.coldFreezeUntil - 1e-9) {
+                if (isAfterEncounterTime(coldHistory.coldFreezeUntil, eventTime)) {
                     coldStatusActive = true;
                 } else {
                     const residualExpiry = coldHistory.coldFreezeUntil +
                         STATUS_EFFECT_RULES.cold.durationSeconds * durationMultiplier;
                     coldStatusActive = (STATUS_EFFECT_RULES.cold.residualStacksAfterFreeze ?? 3) > 0 &&
-                        eventTime < residualExpiry - 1e-9;
+                        isAfterEncounterTime(residualExpiry, eventTime);
                 }
             } else {
                 coldStatusActive = coldHistory.coldStackExpiries.some(
@@ -2238,12 +2238,12 @@ export function simulateExpectedWeaponEncounter(
                         (expiresAt) => isAfterEncounterTime(expiresAt, statusTime),
                     );
                     let coldFreezeUntil = freezeEnd;
-                    if (freezeEnd !== null && statusTime >= freezeEnd - 1e-9) {
+                    if (freezeEnd !== null && !isAfterEncounterTime(freezeEnd, statusTime)) {
                         coldFreezeUntil = null;
                         const residualStacks = STATUS_EFFECT_RULES.cold.residualStacksAfterFreeze ?? 3;
                         const residualExpiry = freezeEnd +
                             STATUS_EFFECT_RULES.cold.durationSeconds * durationMultiplier;
-                        coldStackExpiries = residualStacks > 0 && residualExpiry > statusTime + 1e-9
+                        coldStackExpiries = residualStacks > 0 && isAfterEncounterTime(residualExpiry, statusTime)
                             ? Array.from({ length: residualStacks }, () => residualExpiry)
                             : [];
                     }
@@ -2446,7 +2446,7 @@ export function simulateExpectedWeaponEncounter(
                         const statusTime = attackTime;
                         if (type === "cold") {
                             const freezeActive = criticalStatusHistory.coldFreezeUntil !== null &&
-                                statusTime < criticalStatusHistory.coldFreezeUntil - 1e-9;
+                                isAfterEncounterTime(criticalStatusHistory.coldFreezeUntil, statusTime);
                             if (!freezeActive) {
                                 const configuredCap = input.statusStackCaps?.cold;
                                 let stackCap = STATUS_EFFECT_RULES.cold.maxStacks ?? 10;
@@ -2706,13 +2706,13 @@ export function simulateExpectedWeaponEncounter(
                 let coldStacks = history.coldStackExpiries.filter(
                     (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 ).length;
-                if (coldFreezeUntil !== null && eventTime < coldFreezeUntil - 1e-9) {
+                if (coldFreezeUntil !== null && isAfterEncounterTime(coldFreezeUntil, eventTime)) {
                     coldStacks = 10;
                 } else if (coldFreezeUntil !== null) {
                     const residualExpiry = coldFreezeUntil +
                         STATUS_EFFECT_RULES.cold.durationSeconds * durationMultiplier;
                     coldStacks = STATUS_EFFECT_RULES.cold.residualStacksAfterFreeze ?? 3;
-                    if (eventTime >= residualExpiry - 1e-9) coldStacks = 0;
+                    if (!isAfterEncounterTime(residualExpiry, eventTime)) coldStacks = 0;
                 }
                 const punctureStacks = history.punctureStackExpiries.filter(
                     (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
@@ -2751,13 +2751,13 @@ export function simulateExpectedWeaponEncounter(
                 const coldHistory = state.criticalStatusHistory;
                 if (coldHistory !== undefined) {
                     if (coldHistory.coldFreezeUntil !== null) {
-                        if (eventTime < coldHistory.coldFreezeUntil - 1e-9) {
+                        if (isAfterEncounterTime(coldHistory.coldFreezeUntil, eventTime)) {
                             coldStatusActive = true;
                         } else {
                             const residualExpiry = coldHistory.coldFreezeUntil +
                                 STATUS_EFFECT_RULES.cold.durationSeconds * durationMultiplier;
                             coldStatusActive = (STATUS_EFFECT_RULES.cold.residualStacksAfterFreeze ?? 3) > 0 &&
-                                eventTime < residualExpiry - 1e-9;
+                                isAfterEncounterTime(residualExpiry, eventTime);
                         }
                     } else {
                         coldStatusActive = coldHistory.coldStackExpiries.some(
@@ -4806,7 +4806,7 @@ export function simulateExpectedWeaponEncounter(
     };
 
     const finishColdFreeze = (time: number) => {
-        if (coldFreezeUntil === null || time < coldFreezeUntil - 1e-9) return;
+        if (coldFreezeUntil === null || isAfterEncounterTime(coldFreezeUntil, time)) return;
         const freezeEnd = coldFreezeUntil;
         coldFreezeUntil = null;
         const queue = statusStackQueues.get("cold");
@@ -5803,7 +5803,7 @@ export function simulateExpectedWeaponEncounter(
                 ? finiteNonNegative(heatStatusOverride.durationSeconds)
                 : STATUS_EFFECT_RULES[type].durationSeconds * durationMultiplier;
             if (applications <= 0 || (type !== "blast" && duration <= 0) || statusImmuneTypes.has(type)) continue;
-            if (type === "cold" && coldFreezeUntil !== null && attackTime < coldFreezeUntil - 1e-9) continue;
+            if (type === "cold" && coldFreezeUntil !== null && isAfterEncounterTime(coldFreezeUntil, attackTime)) continue;
             if (type === "magnetic" && !retainMagneticApplicationsAfterPoolBreak &&
                 remainingPools.overguard <= 0 && remainingPools.shields <= 0) continue;
 

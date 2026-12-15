@@ -1,3 +1,7 @@
+# D363-COLD-FREEZE-BOUNDARIES-20261215
+
+A deterministic two-hit regression checks Cold bonuses just before and at freeze expiration and residual expiration. The preceding implementation transitioned early and scored 420 instead of 500 immediately before the freeze ended. Shared damage tests pass 563/563.
+
 # D362-TIMED-DAMAGE-DECAY-20261215
 
 The regression compares two initial damage stacks just before and at their 10-second decay deadline. Shared damage tests pass 562/562.

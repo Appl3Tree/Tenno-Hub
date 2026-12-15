@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D363 — Cold freeze and residual boundaries
+
+Cold freeze and residual stacks now transition at their scheduled deadlines using the shared roundoff-aware clock. Hits immediately before 3s and 9s retain the preceding state. Shared damage tests pass 563/563, with TypeScript, focused ESLint, production build and worker parity checks passing.
+
 ## D362 — Timed damage stack decay
 
 Timed conditional damage stacks now decay at their actual deadlines and preserve distinct numeric decay times in history keys. A hit 0.5 ns before decay retains both initial stacks. Shared damage tests pass 562/562.
