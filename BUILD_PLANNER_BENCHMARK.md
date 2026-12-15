@@ -1,3 +1,7 @@
+# D347-HIT-OUTCOME-PRECISION-20261215
+
+An independent two-outcome threshold test at 10 trillion damage expects 10 trillion plus 2.5 applied damage and a 50% break probability. Rounded multiplier keys previously returned the lower hit for both outcomes. Full numeric keys pass all 319 target-damage tests.
+
 # D346-STATUS-EXPIRY-BOUNDARIES-20261215
 
 The two-hit Viral regression covers hits 0.5 ns before expiry, at expiry and 0.5 ns after expiry. Before the correction, the first case scored 20 instead of 30 Health damage. The corrected attack and status-tick ordering passes all 318 target-damage tests and the cross-class sparse owned-rank oracle.

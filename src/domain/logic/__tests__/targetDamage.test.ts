@@ -2511,6 +2511,19 @@ describe("single-attack damage against the target's current pools", () => {
 });
 
 describe("finite expected-value weapon encounters", () => {
+    it("keeps distinct hit multipliers at a large pool threshold", () => {
+        const result = calculateDirectDamageToInitialPools({
+            damageByType: { impact: 1e13 }, health: 1e13 + 5, shields: 0, overguard: 0, armor: 0, faction: "",
+            hitDamageMultiplierOutcomes: [
+                { multiplier: 1, probability: 0.5 },
+                { multiplier: 1 + 1e-12, probability: 0.5 },
+            ],
+            includePoolDamageOutcomes: true,
+        });
+        // The two equally likely hits leave 5 or 0 Health respectively.
+        expect(result.damageByPool.health).toBe(1e13 + 2.5);
+        expect(result.poolBreakProbability.health).toBe(0.5);
+    });
     it("matches mixed-pool Viral and Slash histories across nine attacks", () => {
         let exactDirect = 0;
         let exactStatus = 0;

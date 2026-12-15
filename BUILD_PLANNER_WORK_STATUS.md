@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-15
 
+## D347 — Hit outcome precision
+
+- Hit outcome and projectile DoT seed merging now retains full numeric multipliers. A synthetic large-pool threshold previously merged two distinct hits and lost their different break outcomes.
+- All 319 target-damage tests, TypeScript and focused ESLint pass. The synthetic scale isolates precision and does not establish an ordinary mission impact.
+
 ## D346 — Status expiry boundaries
 
 - A hit 0.5 nanoseconds before Viral expiry previously lost the active multiplier. Shared status expiration and tracked histories now use floating-point-scale comparisons, with ticks retaining statuses at the exact expiry timestamp.

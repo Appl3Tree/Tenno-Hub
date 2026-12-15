@@ -248,7 +248,7 @@ const projectileDotSeedRowKey = (row: Partial<Record<StatusDamageType, number>>)
     for (const type of PROJECTILE_DOT_DAMAGE_KEY_ORDER) {
         if (!Object.prototype.propertyIsEnumerable.call(row, type)) continue;
         if (key) key += ",";
-        key += `${type}:${finiteNonNegative(row[type] ?? 0).toPrecision(11)}`;
+        key += `${type}:${finiteNonNegative(row[type] ?? 0)}`;
     }
     return key;
 };
@@ -284,7 +284,7 @@ function mergeAttackDamageMultiplierOutcomes(
                 firstProjectileDotRow = false;
             }
         }
-        const key = `${multiplier.toPrecision(11)}|${presenceKey}|${dotDamageKey}|${projectileDotDamageKey}`;
+        const key = `${multiplier}|${presenceKey}|${dotDamageKey}|${projectileDotDamageKey}`;
         const current = merged.get(key);
         if (current) current.probability += outcome.probability;
         else merged.set(key, {
