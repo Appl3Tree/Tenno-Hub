@@ -8965,7 +8965,9 @@ export default function ModBuilder() {
                                                                             <div className="sm:col-span-2">
                                                                                 <span className="text-slate-500">Expected finite encounter:</span>{" "}
                                                                                 {activeTargetEncounter.timeToKillSeconds === null
-                                                                                    ? activeTargetEncounter.attackCountLimitReached
+                                                                                    ? activeTargetEncounter.simulationAttackLimitReached
+                                                                                        ? "simulation attack limit reached after " + fmt(activeTargetEncounter.evaluatedDurationSeconds, 1) + "s / " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel
+                                                                                        : activeTargetEncounter.attackCountLimitReached
                                                                                         ? "not defeated within one full Incarnon magazine / " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel
                                                                                         : "not defeated within " + fmt(activeTargetEncounter.evaluatedDurationSeconds, 1) + "s / " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel
                                                                                     : fmt(activeTargetEncounter.timeToKillSeconds, 2) + "s · " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel}{" "}

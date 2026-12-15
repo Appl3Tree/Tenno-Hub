@@ -3897,8 +3897,35 @@ describe("finite expected-value weapon encounters", () => {
         });
         expect(encounter.attacks).toBe(20_000);
         expect(encounter.timeToKillSeconds).toBeNull();
+        expect(encounter.simulationAttackLimitReached).toBe(true);
         expect(encounter.evaluatedDurationSeconds).toBeCloseTo(20, 9);
         expect(encounter.damagePerSecond).toBeCloseTo(1_000, 7);
+    });
+
+    it("does not credit delayed damage beyond the default attack safety horizon", () => {
+        const encounter = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1_000_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 0.001, infiniteAmmoActive: true,
+            attachedAttackDamageSequence: {
+                rule: { ...toridCloudRule, firstTickDelaySeconds: 30, tickCount: 1 },
+                profile: makeToridCloudProfile(),
+            },
+        });
+        expect(encounter.attacks).toBe(20_000);
+        expect(encounter.evaluatedDurationSeconds).toBeCloseTo(20, 9);
+        expect(encounter.directDamageByPool.health).toBe(20_000);
+        expect(encounter.totalDamage).toBe(20_000);
+    });
+
+    it("does not report an attack safety cap when the requested window ends first", () => {
+        const encounter = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1_000_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 0.001, infiniteAmmoActive: true,
+            attackWindowSeconds: 20, stopAtSeconds: 20,
+        });
+        expect(encounter.attacks).toBe(20_000);
+        expect(encounter.simulationAttackLimitReached).toBe(false);
+        expect(encounter.evaluatedDurationSeconds).toBe(20);
     });
 
     it("allows a target to die on the final finite Incarnon attack", () => {

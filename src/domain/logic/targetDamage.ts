@@ -795,6 +795,8 @@ export interface ExpectedWeaponEncounterResult {
     attacks: number;
     /** True when the target survived after a source-defined finite attack capacity was spent. */
     attackCountLimitReached: boolean;
+    /** The default simulation attack budget prevented another scheduled attack. */
+    simulationAttackLimitReached: boolean;
     /** Probability-weighted kill time when every retained target-state branch is defeated; null if any remains. */
     timeToKillSeconds: number | null;
     evaluatedDurationSeconds: number;
@@ -6360,6 +6362,14 @@ export function simulateExpectedWeaponEncounter(
         autoSpoolCadenceRule: input.autoSpoolCadenceRule,
     };
     const nextAttackTime = createAttackEventTimeResolver(attackTiming, input.directHitReloadSpeedRule);
+    const safetyBudgetEnd = () => {
+        if (!usesDefaultAttackSafetyLimit || attacks < maxSimulatedAttacks || attackInterval <= 0) return null;
+        const next = nextAttackTime(attackIndex);
+        if (!Number.isFinite(next) || isAfterEncounterTime(next, maxDurationSeconds) ||
+            (attackWindowSeconds !== null && !isAfterEncounterTime(attackWindowSeconds, next)) ||
+            (stopAtSeconds !== null && !isAfterEncounterTime(stopAtSeconds, next))) return null;
+        return next;
+    };
 
     const rampMultiplierForAttack = (attackTime: number, index: number): number => {
         const rule = input.damageRampRule;
@@ -6828,10 +6838,10 @@ export function simulateExpectedWeaponEncounter(
 
     while ((!killed && attacks < maxSimulatedAttacks) || ticks.length > 0) {
         while (ticks[0] && cancelledTickSequences.delete(ticks[0].sequence)) heapPop(ticks);
-        if (usesDefaultAttackSafetyLimit && !killed && attacks >= maxSimulatedAttacks) {
+        const budgetEnd = !killed ? safetyBudgetEnd() : null;
+        if (budgetEnd !== null) {
             // The next attack marks the end of the observed interval. Do not
             // credit later ticks after the simulation has stopped firing.
-            const budgetEnd = nextAttackTime(attackIndex);
             if (ticks.length === 0 || !isAfterEncounterTime(budgetEnd, ticks[0].time)) break;
         }
         const nextScheduledAttackTime = !killed && attacks < maxSimulatedAttacks
@@ -7708,9 +7718,7 @@ export function simulateExpectedWeaponEncounter(
         Number.isFinite(input.attackCountLimit) &&
         attacks >= maxSimulatedAttacks &&
         attackCountLimit < maxAttacks;
-    const safetyAttackBudgetEnd = usesDefaultAttackSafetyLimit && !killed && attacks >= maxSimulatedAttacks
-        ? Math.min(maxDurationSeconds, nextAttackTime(attackIndex))
-        : null;
+    const safetyAttackBudgetEnd = primaryKilledAt === null ? safetyBudgetEnd() : null;
     const evaluatedDurationSeconds = attackWindowSeconds !== null
         ? attackWindowSeconds
         : stopAtSeconds !== null
@@ -7726,6 +7734,7 @@ export function simulateExpectedWeaponEncounter(
     return {
         attacks,
         attackCountLimitReached,
+        simulationAttackLimitReached: safetyAttackBudgetEnd !== null,
         timeToKillSeconds,
         evaluatedDurationSeconds,
         directDamageByPool,

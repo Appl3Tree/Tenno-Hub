@@ -12953,3 +12953,7 @@ Fixtures `scripts/fixtures/tennohubSharedKillCadenceNeighborhoodD38320261215.jso
 # D385-ATTACK-SAFETY-DURATION-20261215
 
 A synthetic 1,000 attacks/s encounter exhausts the default 20,000-attack budget after a 20-second firing interval. The fallback now reports 1,000 damage/s instead of dividing the observed damage by 600 seconds. Queued events beyond the observed interval are excluded. The shared damage and rank-oracle suite passes 557 tests.
+
+# D386-SIMULATION-CAP-REPORTING-20261215
+
+An explicit result flag distinguishes a default simulation attack cap from finite ammunition and a completed requested window. Tests cover a delayed attack sequence and the exact window boundary. The planner displays the observed duration for a capped encounter.

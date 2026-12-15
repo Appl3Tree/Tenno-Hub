@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D386 — Explicit simulation cap reporting
+
+The encounter result identifies an exhausted default attack budget separately from finite ammunition and requested window endpoints. The planner displays the actual observed duration when the simulation cap applies. Delayed-damage and window-boundary regressions pass, along with TypeScript and focused lint.
+
 ## D385 — Attack safety budget duration
 
 When the default 20,000-attack safety budget ends a finite encounter early, the fallback damage rate uses the observed firing interval. Later queued ticks are excluded from that truncated interval. Explicit finite ammo limits and fixed-window durations retain their existing behavior. A high-rate arithmetic regression and the shared damage suites pass.
