@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D405-BRATON-TEST-TIMEOUT-20261215
+
+The full-catalog Braton fixed-window regression now allows 600s. Run `npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts --maxWorkers=1 -t "selects the audited locally stable Braton Prime multishot build for the fixed window"`. It passed in 91.5s of test time. The fixed-window group was stopped after the original timeout, so its aggregate result remains unknown.
+
 # D404-PULSE-ALLOCATION-REDUCTION-20261215
 
 The simultaneous Electricity lookup now scans its timestamp buckets without constructing temporary arrays. A desktop CPU profile of the Braton mixed Corpus window search showed substantial garbage collection. The before/after searches returned identical mod lists and 235,143.747862 DPS. One profiled run took 195.6s and one unprofiled run took 185.5s. These timings do not establish a controlled performance improvement or browser latency. All 365 target-damage tests and worker parity pass.

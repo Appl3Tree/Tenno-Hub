@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D405 - Braton regression time allowance
+
+The fixed-window Braton regression exceeded its 60s test timeout during a group run. It passed alone in 91.5s after the allowance was raised to 600s. The score assertion is unchanged. The group run was stopped after the timeout and has no final result.
+
 ## D404 - Status pulse allocation reduction
 
 The pulse grouping lookup avoids temporary arrays in the encounter hot path. Braton Prime returned the same build and 235,143.75 DPS in a desktop before/after check. Search times were 195.6s and 185.5s, with profiling enabled only on the first run, so the timing difference is not a controlled speedup measurement. All 365 target-damage tests, TypeScript, focused lint, production build and worker parity pass.

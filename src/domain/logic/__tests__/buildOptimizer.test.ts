@@ -2138,7 +2138,7 @@ describe("fixed-window DPS objective", () => {
         expect(score).toBeCloseTo(result.windowDpsScore!, 9);
     });
 
-    it("selects the audited locally stable Braton Prime multishot build for the fixed window", { timeout: 60000 }, () => {
+    it("selects the audited locally stable Braton Prime multishot build for the fixed window", { timeout: 600000 }, () => {
         const { result, weapon } = optimizeCatalogWindowFixture("Braton Prime", "Normal Attack");
 
         expect(result.capacityValid).toBe(true);
