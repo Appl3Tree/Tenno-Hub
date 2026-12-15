@@ -1,0 +1,177 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "Skipped by --optimizer-only; this run measures optimizer search only.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Lex Prime",
+    "category": "Secondary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 63,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Ice Storm",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Semi-Pistol Cannonade",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "",
+      "",
+      "naramon",
+      "",
+      "",
+      "madurai",
+      "vazarin"
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 295871.77504323644,
+      "damageInWindow": 1479358.875216182,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 11,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 497503.87023786706,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 2496.1297621331973,
+          "shields": 500000.0000000001,
+          "health": 5273387.601104862
+        },
+        "statusApplicationsByType": {
+          "impact": 0.2802573529411766,
+          "puncture": 2.42889705882353,
+          "slash": 0.2802573529411766,
+          "magnetic": 9.71558823529412,
+          "electricity": 19.431176470588223
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1994726612.398892
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 6273387.601104863,
+        "damagePerAttack": 570307.9637368057,
+        "damagePerSecond": 1254677.5202209726
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 1479358.875216182,
+        "damagePerSecond": 295871.77504323644,
+        "directDamageByPool": {
+          "overguard": 497503.87023786706,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 2496.1297621331973,
+          "shields": 500000.0000000001,
+          "health": 479358.8752161818
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 53095.9,
+        "score": {
+          "damagePerSecond": 295871.77504323644,
+          "damageInWindow": 1479358.8752161823,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 1452,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 1452
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 0,
+  "exactScoresComputed": 0,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": null,
+  "improvesBaseline": false,
+  "topExactNeighbors": []
+}

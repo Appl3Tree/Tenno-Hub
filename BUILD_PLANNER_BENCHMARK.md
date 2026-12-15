@@ -1,3 +1,39 @@
+# D306-VIRAL-DOT-EIGHTH-EVENT-20261214
+
+The D305 4,096-state limit retained seven repeated three-way status histories. The eighth event also needs up to **6,561** combined transitions from the preceding **2,187** histories. D306 raises the joint Viral/DoT history state cap to **8,192** and allows an **8,192-transition** event only when the starting history has at most **4,096** states and the full projected event tree fits. The ordinary encounter transition limit remains **1,024**. Larger or unsupported histories keep using the existing bounded fallback.
+
+The independent oracle enumerates all eight no-proc/Toxin/Viral outcomes at each attack: **6,561** complete histories, with probabilities **0.5 / 0.25 / 0.25** per attack. Each Toxin proc contributes six one-damage ticks, and each tick uses the Viral stacks active at its timestamp.
+
+| Measure | Independent oracle | D305 bound | D306 scorer |
+| --- | ---: | ---: | ---: |
+| Expected Toxin applications | 2.0 | 2.0 | 2.0 |
+| Expected Viral applications | 2.0 | 2.0 | 2.0 |
+| Cumulative damage with 100,000 Health | 23.9870872498 | 25.1192865372 | 23.9870872498 |
+| Applied damage against 10 Health | 8.9363708496 | 9.0636498246 | 8.9363708496 |
+| Remaining Health against 10 Health | 1.0636291504 | 0.9363501754 | 1.0636291504 |
+
+The separate 10-Health oracle sorts every tick by timestamp and stops each history after it reaches zero Health. The regression is `keeps Viral and Toxin tick histories exact through the eighth attack` in `src/domain/logic/__tests__/targetDamage.test.ts`.
+
+## Cross-class optimizer replay
+
+Replayed Braton Prime, Lex Prime, and Gram Prime against the D305 Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** Realistic strict `[0,5s)` profiles. Each used eight slots, a Catalyst, up to three Forma, and no Arcane optimization. All three optimizer winners and scores match D305; no exact candidate-neighborhood audit was run.
+
+| Class | Weapon | Candidate DPS | Candidates evaluated | Local Node time |
+| --- | --- | ---: | ---: | ---: |
+| Primary | Braton Prime | 235,143.75 | 1,035 | 97.86s |
+| Secondary | Lex Prime | 295,871.78 | 1,452 | 53.10s |
+| Melee | Gram Prime | 59,862.38 | 1,292 | 51.42s |
+
+These are single, uncontrolled local Node timings, not browser Worker measurements or a controlled comparison with D305.
+
+These optimizer-only replays check cross-class integration, not the exact eighth-event oracle in each selected build, global optimality, browser Worker latency, or Underframe superiority. Fixtures:
+
+- `scripts/fixtures/tennohubD306BratonPrimeViralDotEighthEventReplay20261214.json`
+- `scripts/fixtures/tennohubD306LexPrimeViralDotEighthEventReplay20261214.json`
+- `scripts/fixtures/tennohubD306GramPrimeViralDotEighthEventReplay20261214.json`
+
+Reproduce each optimizer-only replay with `scripts/auditFixedWindowDpsFullPool.ts` using the D305 profile parameters and `--optimizer-only`; the full profile commands are recorded in the D305 section below.
+
 # D305-VIRAL-DOT-JOINT-HISTORY-BOUND-20261214
 
 The finite encounter scorer previously limited Viral/Tau plus DoT history branching to **512** states. A seventh repeated three-way status event could therefore lose the relationship between Viral stacks and Toxin tick damage even though the exact transition remained small enough for the broader encounter state budget. The dedicated joint-history guard is now **4,096** states. The separate **65,536** pool-state limit and **1,024** generic per-event transition limit remain in force.
@@ -12,7 +48,7 @@ The independent oracle uses one projectile, a **50%** status roll, and equal Tox
 | Expected damage against 10 Health, capped per history | 8.5557861328 | 8.5557861328 | — |
 | Expected remaining Health in capped run | 1.4442138672 | 1.4442138672 | — |
 
-The old fallback was **5.55%** above the uncapped oracle. The capped result independently applies each tick in timestamp order and stops damage after a history reaches zero Health. The oracle and regression are in `src/domain/logic/__tests__/targetDamage.test.ts` under “keeps Viral and Toxin tick histories exact beyond the former 512-state bound.”
+The old fallback was **5.55%** above the uncapped oracle. The capped result independently applies each tick in timestamp order and stops damage after a history reaches zero Health. D305 recorded this seven-attack oracle; D306 extends the executable regression to eight attacks.
 
 ## Cross-class optimizer replay
 
@@ -30,7 +66,7 @@ The earlier D300 Lex replay used **2,000,000 Health**, while this D305 replay us
 - `scripts/fixtures/tennohubD305LexPrimeViralDotBoundOptimizerReplay20261214.json` (two identical optimizer runs)
 - `scripts/fixtures/tennohubD305GramPrimeViralDotBoundOptimizerReplay20261214.json`
 
-The existing 1,024 generic per-event transition limit still causes fallback on an eighth direct event in the synthetic status shape. This checkpoint improves the Viral/DoT state guard only; it does not remove that separate bound.
+The D306 checkpoint below adds a guarded 8,192-transition allowance for the eligible Viral/DoT eight-attack shape. The general 1,024 per-event limit remains in place for other encounters; D306 does not remove that bound or make larger joint histories exact.
 
 Reproduce Braton and Gram with:
 

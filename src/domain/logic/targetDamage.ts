@@ -1459,10 +1459,11 @@ export function simulateExpectedWeaponEncounter(
     const maxEncounterPoolStates = MAX_EXACT_JOINT_STATUS_OUTCOMES;
     // Viral/Tau plus DoT correlations can multiply state identity across
     // attacks. Keep a dedicated bound for that joint branch, while allowing
-    // seven three-way histories (2,187 states) to remain exact before the
+    // eight three-way histories (6,561 states) to remain exact before the
     // broader pool and per-event transition guards apply.
-    const maxViralDotHistoryStates = 4_096;
+    const maxViralDotHistoryStates = 8_192;
     const maxPoolTransitionsPerEvent = 1_024;
+    const maxViralDotTransitionsPerEvent = 8_192;
     const maxExtendedCorrosiveTransitionsPerEvent = 131_072;
     const maxTrackedDotStatusTypesPerEvent = 3;
     const maxJointStatusTypesPerEvent = MAX_EXACT_JOINT_STATUS_TYPES_PER_EVENT;
@@ -3411,9 +3412,18 @@ export function simulateExpectedWeaponEncounter(
                 Math.abs(projectileCount - singleProjectileCount.count) <= 1e-9 &&
                 completeEncounterTransitionUpperBound > maxPoolTransitionsPerEvent &&
                 completeEncounterTransitionUpperBound <= maxExtendedCorrosiveTransitionsPerEvent;
+            const useExtendedViralDotTransitionBudget =
+                exactViralStackHistoryEnabled &&
+                hasConfiguredDotDamage &&
+                startingPoolStateCount > 0 &&
+                startingPoolStateCount <= maxViralDotHistoryStates / 2 &&
+                completeEncounterTransitionUpperBound > maxPoolTransitionsPerEvent &&
+                completeEncounterTransitionUpperBound <= maxViralDotTransitionsPerEvent;
             const statusTransitionBudget = useExtendedCorrosiveTransitionBudget
                 ? maxExtendedCorrosiveTransitionsPerEvent
-                : maxPoolTransitionsPerEvent;
+                : useExtendedViralDotTransitionBudget
+                    ? maxViralDotTransitionsPerEvent
+                    : maxPoolTransitionsPerEvent;
 
             const typeBits = new Map(types.map((type, index) => [type, 1 << index]));
             const statusDuration = Object.fromEntries(types.map((type) => [
@@ -4103,6 +4113,14 @@ export function simulateExpectedWeaponEncounter(
             encounterPoolStates.length > 0 &&
             precomputedAttackDamageMultiplierOutcomes
         ) {
+            // Carry the prior Viral/DoT correlation into one additional
+            // attack only while its starting state set remains below half
+            // the dedicated history cap; larger trees use the usual guard.
+            const directOutcomeTransitionBudget = exactViralStackHistoryEnabled &&
+                hasConfiguredDotDamage &&
+                encounterPoolStates.length <= maxViralDotHistoryStates / 2
+                ? maxViralDotTransitionsPerEvent
+                : maxPoolTransitionsPerEvent;
             const stateEvaluations: Array<{
                 state: EncounterPoolState;
                 result: DirectTargetDamageResult;
@@ -4130,7 +4148,7 @@ export function simulateExpectedWeaponEncounter(
                     )
                     : null;
                 if (!statePrecomputedAttackDamageMultiplierOutcomes) {
-                    transitionCount = maxPoolTransitionsPerEvent + 1;
+                    transitionCount = directOutcomeTransitionBudget + 1;
                     break;
                 }
                 const result = calculateDirectDamageToInitialPools({
@@ -4147,11 +4165,11 @@ export function simulateExpectedWeaponEncounter(
                     uncappedDamageByPool: result.uncappedDamageByPool,
                 }];
                 transitionCount += outcomes.length;
-                if (transitionCount > maxPoolTransitionsPerEvent) break;
+                if (transitionCount > directOutcomeTransitionBudget) break;
                 stateEvaluations.push({ state, result, outcomes });
             }
 
-            if (transitionCount <= maxPoolTransitionsPerEvent) {
+            if (transitionCount <= directOutcomeTransitionBudget) {
                 const nextStates: EncounterPoolState[] = [];
                 for (const { state, result, outcomes } of stateEvaluations) {
                     activePool = result.activePool;

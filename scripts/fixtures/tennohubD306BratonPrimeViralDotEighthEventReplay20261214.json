@@ -1,0 +1,178 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "Skipped by --optimizer-only; this run measures optimizer search only.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Braton Prime",
+    "category": "Primary",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 60,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Serration",
+        "rank": 10
+      },
+      {
+        "name": "Split Chamber",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "",
+      "",
+      "madurai",
+      "",
+      "",
+      "",
+      "madurai",
+      "madurai"
+    ],
+    "capacity": {
+      "used": 59,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 235143.74786222642,
+      "damageInWindow": 1175718.739311132,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 105,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 492386.22639379953,
+          "shields": 88235.95540173845,
+          "health": 8362.5300340593
+        },
+        "statusDamageByPool": {
+          "overguard": 7613.773606199975,
+          "shields": 411764.04459826177,
+          "health": 907626.4803818902
+        },
+        "statusApplicationsByType": {
+          "impact": 2.2979397733405285,
+          "puncture": 5,
+          "slash": 21.83042784673503,
+          "magnetic": 10,
+          "corrosive": 10,
+          "electricity": 20.000000000000007
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1999084010.9895763
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 1915989.010415949,
+        "damagePerAttack": 18247.5143849138,
+        "damagePerSecond": 383197.8020831898
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 1175718.739311132,
+        "damagePerSecond": 235143.74786222642,
+        "directDamageByPool": {
+          "overguard": 492386.22639379953,
+          "shields": 88235.95540173845,
+          "health": 8362.5300340593
+        },
+        "statusDamageByPool": {
+          "overguard": 7613.773606199975,
+          "shields": 411764.04459826177,
+          "health": 167356.20927707324
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 97859.5,
+        "score": {
+          "damagePerSecond": 235143.74786222642,
+          "damageInWindow": 1175718.739311132,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 1035,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 1035
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 0,
+  "exactScoresComputed": 0,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": null,
+  "improvesBaseline": false,
+  "topExactNeighbors": []
+}

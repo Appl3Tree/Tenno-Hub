@@ -3070,8 +3070,8 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBeCloseTo(21_432 / 6_561, 11);
     });
 
-    it("keeps Viral and Toxin tick histories exact beyond the former 512-state bound", () => {
-        const attackCount = 7;
+    it("keeps Viral and Toxin tick histories exact through the eighth attack", () => {
+        const attackCount = 8;
         const attackIntervalSeconds = 0.2;
         const toxinAttackTimes: number[] = [];
         const viralAttackTimes: number[] = [];
@@ -3080,6 +3080,9 @@ describe("finite expected-value weapon encounters", () => {
         let exactToxinApplications = 0;
         let exactViralApplications = 0;
 
+        // Eight attacks create 6,561 mutually exclusive no-proc/Toxin/Viral
+        // histories, independently enumerated below and checked with and
+        // without a 10-Health per-history cap.
         const enumerateAttack = (attackIndex: number, probability: number) => {
             if (attackIndex >= attackCount) {
                 const tickEvents: Array<{ time: number; damage: number }> = [];
@@ -3149,8 +3152,8 @@ describe("finite expected-value weapon encounters", () => {
             health: 10,
         });
 
-        expect(exactStatusDamage).toBeCloseTo(20.113006591796875, 10);
-        expect(exactCappedStatusDamage).toBeCloseTo(8.5557861328125, 10);
+        expect(exactStatusDamage).toBeCloseTo(23.98708724975586, 10);
+        expect(exactCappedStatusDamage).toBeCloseTo(8.936370849609375, 10);
         expect(uncappedResult.attacks).toBe(attackCount);
         expect(uncappedResult.statusDamageByPool.health).toBeCloseTo(exactStatusDamage, 10);
         expect(uncappedResult.statusApplicationsByType.toxin).toBeCloseTo(exactToxinApplications, 10);
