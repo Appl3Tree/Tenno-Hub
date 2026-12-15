@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-15
 
+## D345 — Production optimizer worker verification
+
+- Added a reproducible check of the emitted production worker in an isolated Node thread. Rifle, pistol and melee requests match the direct optimizer results for Burst and fixed-window scoring, including sparse owned ranks. The worker also returns an error for a malformed request.
+- The check passed after the production build. This verifies message transport and result parity in Node. Browser Worker latency and visual review remain unmeasured because the in-app browser is unavailable.
+
 ## D344 — Sparse owned-rank cross-class oracle
 
 - Exhaustive three-slot mixed-defense fixed-window comparisons match the optimizer for Braton Prime, Lex Prime and Gram Prime in two equivalent polarity layouts. Only ranks 0 and 2 are owned, and every legal ordered loadout is checked.

@@ -1,3 +1,7 @@
+# D345-PRODUCTION-WORKER-PARITY-20261215
+
+After `npm run build`, run `npx tsx scripts/verifyBuildOptimizerWorker.ts`. Six production-worker requests matched the direct optimizer results across Braton Prime, Lex Prime and Gram Prime, and a malformed request returned an error. Fixed-window round trips took approximately 2,396 / 563 / 106 ms in one Node worker run. These timings include message transport and are not browser measurements.
+
 # D344-SPARSE-OWNED-RANK-CROSS-CLASS-20261215
 
 `npx vitest run src/domain/logic/__tests__/sharedOptimizerRankOracle.test.ts --maxWorkers=1` exhaustively scores legal ordered three-slot builds from four candidates per weapon for Braton Prime, Lex Prime and Gram Prime. Ranks 0 and 2 are owned, with no intermediate rank. Both polarity layouts match the exhaustive fixed-window optimum on a mixed Corpus target. The focused run passed in 60.49s. This is a bounded local check.
