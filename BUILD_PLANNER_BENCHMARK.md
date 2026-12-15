@@ -12913,3 +12913,7 @@ Fixtures: `scripts/fixtures/tennohubD265LexPrimePairSamplePostD26320261214.json`
 Run the three shared damage test files with one Vitest worker. The new synthetic cases enumerate Viral/no-Viral and critical/noncritical outcomes around guaranteed Slash. The catalog distinguishes guaranteed procs from expected conditional and random extras.
 
 Preliminary mixed Corpus audits of Braton Prime, Lex Prime and Gram Prime found zero improving legal one-mod neighbors in 223 / 352 / 357 fixed-window moves and 224 / 338 / 293 Expected TTK moves. The audits ran before the final restriction to catalog-guaranteed inputs. They are bounded local checks, with no native Underframe comparison.\n
+
+# D374-GUARANTEED-ARMOR-STATUS-20261215
+
+Guaranteed single-projectile armor, Viral and critical status histories are checked by independent arithmetic in targetDamage.test.ts. Conditional and random extras remain excluded from this path. Mixed Corpus fixed-window audits found no improving one-mod neighbor in 223 / 352 / 357 legal moves for Braton Prime / Lex Prime / Gram Prime. Scores were 235143.75 / 298696.25 / 59862.38 DPS. This bounded local check does not establish native Underframe parity.

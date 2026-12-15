@@ -7363,6 +7363,77 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBe(0);
     });
 
+    it("applies guaranteed Viral and Corrosive only after each hit with zero status chance", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            health: 100_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 3,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { viral: 1, corrosive: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { viral: 1, corrosive: 1 },
+        });
+        const expected = [0, 1, 2].reduce((sum, stacks) => {
+            const strip = stacks === 0 ? 0 : 0.26 + 0.06 * (stacks - 1);
+            const viral = stacks === 0 ? 1 : 2 + 0.25 * (stacks - 1);
+            return sum + 1_000 * enemyArmorDamageMultiplier(3_000 * (1 - strip)) * viral;
+        }, 0);
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 9);
+    });
+
+    it("counts guaranteed Cold for later critical and Condition Overload hits", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 100_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 1,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { cold: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { cold: 1 },
+            conditionOverloadDamagePerStatusBonus: 0.8,
+        });
+        // The second critical multiplier is 2.1 and CO adds 0.8 to base damage.
+        expect(result.directDamageByPool.health).toBeCloseTo(200 + 100 * 2.1 * 1.8, 9);
+    });
+
+    it("keeps guaranteed Corrosive joint with random Viral across armored hits", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            health: 100_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { corrosive: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { corrosive: 1 },
+        });
+        const expected = 1_000 * enemyArmorDamageMultiplier(3_000) +
+            1.5 * 1_000 * enemyArmorDamageMultiplier(3_000 * 0.74);
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 9);
+    });
+
     it("keeps a guaranteed Slash tick joint with a random Viral proc", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },

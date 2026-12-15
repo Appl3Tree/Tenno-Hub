@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D374 — Guaranteed armor and critical statuses
+
+The bounded single-projectile history now includes catalog-guaranteed Viral, Corrosive, Cold, Puncture, Impact and Radiation, including zero ordinary status chance. Guaranteed applications affect subsequent hits. Conditional and random extras remain on the existing path. Independent checks cover armor, Viral and Cold with Condition Overload. Shared tests, TypeScript, lint, build and worker parity pass. Three-class fixed-window audits found no improving legal one-mod neighbor in 932 moves. This is local evidence only.
+
 ## D373 — Guaranteed independent status histories
 
 The finite encounter scorer can now retain guaranteed Slash and Toxin applications alongside ordinary status outcomes for supported single-projectile attacks. Catalog-guaranteed applications are identified separately from conditional and random extras. The bounded history preserves critical-hit seeds and counts the status for later Condition Overload hits. Other forced effects, multi-projectile attacks and unsupported histories retain the existing approximation.
