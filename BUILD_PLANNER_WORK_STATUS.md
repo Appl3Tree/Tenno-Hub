@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D365 — Reload buffs across firing schedules
+
+Direct-hit reload buffs now apply to burst and Auto-Spool schedules while preserving their base intervals and magazine resets. The buff is checked at reload start. Three new timing regressions and all 566 shared damage tests pass, together with TypeScript, focused ESLint, production build and worker parity.
+
 ## D364 — Post-correction cross-class audits
 
 Braton Prime, Lex Prime and Gram Prime reproduced 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS and 3.922866 / 4.686813 / 23.999986 seconds Expected TTK on their respective mixed Corpus profiles. No improving legal one-mod neighbor appeared across 932 window moves or 855 TTK moves. These are bounded local checks with three Forma, without Arcanes. Current native Underframe comparison and browser Worker timing remain unverified.

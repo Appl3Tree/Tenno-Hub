@@ -8187,8 +8187,7 @@ function attackEventTime(index: number, timing: AttackEventTiming): number {
  * Build an encounter clock for direct-hit reload effects. These rules assume
  * each selected direct-hit event lands; the hit refreshes the timer, then the
  * next reload uses the reduced duration only if the buff is active when that
- * reload begins. Burst and Auto-Spool schedules keep their existing clock
- * until a source-backed direct-hit reload effect requires those interactions.
+ * reload begins. The base clock supplies burst and Auto-Spool intervals.
  */
 function createAttackEventTimeResolver(
     timing: AttackEventTiming,
@@ -8196,36 +8195,30 @@ function createAttackEventTimeResolver(
 ): (index: number) => number {
     const durationSeconds = finiteNonNegative(rule?.durationSeconds ?? 0);
     const buffedReloadDurationSeconds = finiteNonNegative(rule?.reloadDurationSeconds ?? 0);
-    const burstCount = Number.isFinite(timing.burstCount)
-        ? Math.max(1, Math.floor(timing.burstCount ?? 1))
-        : 1;
     if (
         !rule ||
         durationSeconds <= 0 ||
         timing.reloadDurationSeconds <= 0 ||
-        buffedReloadDurationSeconds >= timing.reloadDurationSeconds ||
-        timing.autoSpoolCadenceRule ||
-        (burstCount > 1 && finiteNonNegative(timing.burstCycleRate ?? 0) > 0)
+        buffedReloadDurationSeconds >= timing.reloadDurationSeconds
     ) return (index) => attackEventTime(index, timing);
 
     const attackTimes = [attackEventTime(0, timing)];
-    const buffExpiresAt = [attackTimes[0] + durationSeconds];
     return (requestedIndex) => {
         const index = Math.max(0, Math.floor(requestedIndex));
         while (attackTimes.length <= index) {
             const previousIndex = attackTimes.length - 1;
             const previousAttackTime = attackTimes[previousIndex];
-            const reloadStartTime = previousAttackTime + timing.attackIntervalSeconds;
-            let nextAttackTime = reloadStartTime;
+            const baseInterval = attackEventTime(previousIndex + 1, timing) -
+                attackEventTime(previousIndex, timing);
+            let nextAttackTime = previousAttackTime + baseInterval;
             const previousPosition = getMagazineAttackPosition(previousIndex, timing.shotsPerMagazine);
             if (previousPosition.attackIndexInMagazine === previousPosition.attacksInMagazine - 1) {
-                const buffActiveAtReloadStart = buffExpiresAt[previousIndex] > reloadStartTime + 1e-9;
-                nextAttackTime += buffActiveAtReloadStart
-                    ? buffedReloadDurationSeconds
-                    : timing.reloadDurationSeconds;
+                const reloadStartTime = nextAttackTime - timing.reloadDurationSeconds;
+                if (isAfterEncounterTime(previousAttackTime + durationSeconds, reloadStartTime)) {
+                    nextAttackTime += buffedReloadDurationSeconds - timing.reloadDurationSeconds;
+                }
             }
             attackTimes.push(nextAttackTime);
-            buffExpiresAt.push(nextAttackTime + durationSeconds);
         }
         return attackTimes[index];
     };

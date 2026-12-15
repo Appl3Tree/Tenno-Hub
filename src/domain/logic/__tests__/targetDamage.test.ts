@@ -1252,6 +1252,45 @@ describe("target damage progress across defense pools", () => {
         expect(directSequence.timeToKillSeconds).toBeCloseTo(1.86, 10);
     });
 
+    it("applies a direct-hit reload buff after a burst", () => {
+        const input = {
+            damageByType: { impact: 1 }, health: 4, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 0.5, shotsPerMagazine: 3,
+            reloadDurationSeconds: 2, burstCount: 3, burstCycleRate: 2, burstDelaySeconds: 0.1,
+            directHitReloadSpeedRule: { durationSeconds: 0.6, reloadDurationSeconds: 0.5 },
+        };
+        // Shots land at 0, 0.1 and 0.2. Reload begins at 0.7 while
+        // the last hit's buff is active, so the fourth shot lands at 1.2.
+        expect(simulateExpectedWeaponEncounter(input).timeToKillSeconds).toBeCloseTo(1.2, 10);
+        expect(simulateDirectAttackSequence(input).timeToKillSeconds).toBeCloseTo(1.2, 10);
+    });
+
+    it("applies reload buffs to Auto-Spool while preserving the spool reset", () => {
+        const input = {
+            damageByType: { impact: 1 }, health: 4, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 1, shotsPerMagazine: 2,
+            reloadDurationSeconds: 1, autoSpoolCadenceRule: testAutoSpoolCadence,
+            directHitReloadSpeedRule: { durationSeconds: 1.5, reloadDurationSeconds: 0.25 },
+        };
+        // Each magazine starts with a 4/3s interval and a 1s interval
+        // before reload. The last hit refreshes the buff for the reload.
+        const expectedTime = 2 * (4 / 3) + 1 + 0.25;
+        expect(simulateExpectedWeaponEncounter(input).timeToKillSeconds).toBeCloseTo(expectedTime, 10);
+        expect(simulateDirectAttackSequence(input).timeToKillSeconds).toBeCloseTo(expectedTime, 10);
+    });
+
+    it("checks reload buff expiration at the reload start", () => {
+        const input = {
+            damageByType: { impact: 1 }, health: 2, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 1, shotsPerMagazine: 1, reloadDurationSeconds: 2,
+        };
+        const time = (durationSeconds: number) => simulateExpectedWeaponEncounter({
+            ...input, directHitReloadSpeedRule: { durationSeconds, reloadDurationSeconds: 0.5 },
+        }).timeToKillSeconds;
+        expect(time(1)).toBeCloseTo(3, 10);
+        expect(time(1 + 5e-10)).toBeCloseTo(1.5, 10);
+    });
+
     it("scales Auto-Spool intervals with modded fire rate and resets the ramp after reload", () => {
         const doubledRate = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },
