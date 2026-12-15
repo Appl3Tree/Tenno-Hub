@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D391 — Full-catalog locked-slot search
+
+Large locked-slot pools screen legal proposals with a cached proxy and reserve exact checks for leaders and distinct effect families. A full legal one-mod closeout follows a proxy stall. Small pools remain exhaustive per pass. Braton Prime mixed Corpus probes found 9.8009s Expected TTK and 191,307.14 strict-window DPS, with no improving eligible one-mod neighbor. Desktop optimization took 145s and 31s respectively. The prior unfiltered TTK probe was stopped after more than ten minutes. Browser timing remains unverified.
+
 ## D390 — Joint locked-slot Arcane search
 
 For small Arcane pools, locked-slot refinement evaluates the best finite-objective Arcane with each legal mod proposal. Larger pools retain alternating selection to bound runtime. An exhaustive joint Lex Prime oracle passes for both finite objectives.

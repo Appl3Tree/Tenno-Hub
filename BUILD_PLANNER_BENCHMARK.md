@@ -12973,3 +12973,7 @@ An open Arcane slot is optimized against the finite objective with locked main m
 # D390-LOCKED-JOINT-ARCANE-20261215
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
+
+# D391-LARGE-LOCKED-POOL-SCREENING-20261215
+
+Full-catalog Braton Prime mixed Corpus Fill Empty Slots probes returned legal builds at 9.8009s Expected TTK and 191,307.14 strict-window DPS. Locked Serration R10 and Split Chamber R5 stayed in place. Independent scans found no improving eligible legal one-mod neighbor among 143 checks per objective. Proxy leaders and effect families are followed by an exact legal neighborhood closeout. Desktop optimization took 145s and 31s respectively. The prior unfiltered TTK probe was stopped after ten minutes. Reproduce with `npx tsx scripts/auditLockedFiniteOptimizer20261215.ts timeToKill` or `windowDps`. Small exhaustive locked-slot and joint Arcane oracles still pass. Browser timing and global optimality remain unverified.

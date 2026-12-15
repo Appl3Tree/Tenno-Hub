@@ -2238,6 +2238,11 @@ function buildCandidates(allMods: ModEntry[], goal: OptimizeGoal, opts: Optimize
     return out;
 }
 
+// Expose the same eligibility rules to independent optimizer audit scripts.
+export function debugGetOptimizerCandidates(weapon: WeaponEntry, mods: ModEntry[], goal: OptimizeGoal, opts: OptimizerOptions) {
+    return buildCandidates(mods, goal, opts, weapon).map(({ mod, rank }) => ({ mod, rank }));
+}
+
 const TENNOKAI_SEARCH_CANDIDATE_LIMIT = 24;
 const VILE_DISCHARGE_SEARCH_CANDIDATE_LIMIT = 24;
 
@@ -4290,9 +4295,11 @@ function refineBuildByExpectedEncounter(
         currentArcaneEffect = chooseLockedArcane(slots, ranks);
         current = exactScore(slots, ranks, currentArcaneEffect);
         const lockedMask = opts.lockedSlotMask ?? lockedSlots.map(Boolean);
-        const passes = goal === "timeToKill" ? ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES : WINDOW_DPS_EXACT_NEIGHBOR_PASSES;
+        const largePool = candidates.length > 24;
+        const passes = largePool ? 8 : goal === "timeToKill" ? ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES : WINDOW_DPS_EXACT_NEIGHBOR_PASSES;
         for (let pass = 0; pass < passes; pass++) {
             const selection: { best: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[]; result: CachedEncounterScore; arcaneEffect: Partial<ModEffect> | null } | null } = { best: null };
+            const proposals: Array<{ slots: (ModEntry | null)[]; ranks: number[]; families: string[] }> = [];
             const consider = (trialSlots: (ModEntry | null)[], trialRanks: number[]) => {
                 const trialPolarities = allowForma
                     ? minimizePolaritiesByCapacity(defaultPolarities, trialSlots, trialRanks, capacityConfig,
@@ -4314,7 +4321,7 @@ function refineBuildByExpectedEncounter(
                     const trialRanks = [...ranks];
                     [trialSlots[index], trialSlots[other]] = [trialSlots[other], trialSlots[index]];
                     [trialRanks[index], trialRanks[other]] = [trialRanks[other], trialRanks[index]];
-                    consider(trialSlots, trialRanks);
+                    proposals.push({ slots: trialSlots, ranks: trialRanks, families: [] });
                 }
                 for (const candidate of [null, ...candidates]) {
                     const mod = candidate?.mod ?? null;
@@ -4326,11 +4333,64 @@ function refineBuildByExpectedEncounter(
                     const trialRanks = [...ranks];
                     trialSlots[index] = mod;
                     trialRanks[index] = rank;
-                    consider(trialSlots, trialRanks);
+                    proposals.push({ slots: trialSlots, ranks: trialRanks, families: candidate ? expectedEncounterCandidateFamilies(candidate) : ["removal"] });
                 }
             }
+            let shortlist = proposals;
+            if (largePool && pass < 4 && proposals.length > 48) {
+                const base = [...preEquippedEffects, ...extraEffects];
+                const legal = proposals.filter((proposal) => {
+                    if (!capacityConfig) return true;
+                    const layout = allowForma ? minimizePolaritiesByCapacity(defaultPolarities, proposal.slots, proposal.ranks,
+                        capacityConfig, capacitySlots, undefined, opts.maxFormaCount, lockedMask).mainPolarities : polarities;
+                    return fitsCapacity(proposal.slots, proposal.ranks, capacityConfig, layout, capacitySlots);
+                });
+                const proxyCache = new Map<string, number>();
+                const ranked = legal.map((proposal) => {
+                    const key = getBeamStateSignature(proposal.slots, proposal.ranks, true);
+                    let score = proxyCache.get(key);
+                    if (score === undefined) {
+                        score = scoreSlots(
+                    weapon, proposal.slots, proposal.ranks, "scaling", targetFaction, currentArcaneEffect,
+                    base, opts.conditionalState, opts.targetProfileOverride, undefined, opts.meleeStanceCombo,
+                        );
+                        proxyCache.set(key, score);
+                    }
+                    return { proposal, score };
+                }).sort((left, right) => right.score - left.score);
+                const selected = new Set(ranked.slice(0, 24).map((entry) => entry.proposal));
+                const families = new Set(ranked.slice(0, 24).flatMap((entry) => entry.proposal.families));
+                for (const entry of ranked) {
+                    if (selected.size >= 48) break;
+                    const family = entry.proposal.families.find((name) => !families.has(name));
+                    if (family) { families.add(family); selected.add(entry.proposal); }
+                }
+                for (const entry of ranked) {
+                    if (selected.size >= 48) break;
+                    selected.add(entry.proposal);
+                }
+                shortlist = [...selected];
+            }
+            // Different open slots can produce the same scoring order. Check
+            // capacity before deduplication because their layouts can differ.
+            const checked = new Set<string>();
+            for (const proposal of shortlist) {
+                if (allowForma && capacityConfig) {
+                    const layout = minimizePolaritiesByCapacity(defaultPolarities, proposal.slots, proposal.ranks,
+                        capacityConfig, capacitySlots, undefined, opts.maxFormaCount, lockedMask).mainPolarities;
+                    if (!fitsCapacity(proposal.slots, proposal.ranks, capacityConfig, layout, capacitySlots)) continue;
+                }
+                const key = getBeamStateSignature(proposal.slots, proposal.ranks, allowForma);
+                if (checked.has(key)) continue;
+                checked.add(key);
+                consider(proposal.slots, proposal.ranks);
+            }
             const best = selection.best;
-            if (!best) break;
+            if (!best) {
+                // A proxy stall can hide a finite-objective improvement.
+                if (largePool && pass < 4) { pass = 3; continue; }
+                break;
+            }
             slots = best.slots;
             ranks = best.ranks;
             polarities = best.polarities;
