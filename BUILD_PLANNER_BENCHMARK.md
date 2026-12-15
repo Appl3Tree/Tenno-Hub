@@ -1,3 +1,7 @@
+# D413-BEAM-HEAT-CRITICAL-HISTORY-20261215
+
+The planner supplies separate Heat seed and accumulator fields. The merged-beam path now admits that shape to critical-seed tracking, retaining the accumulator as a separate stream. A two-beam oracle checks the capped result against enumerated critical and proc outcomes.
+
 # D412-BEAM-STATUS-SEEDS-20261215
 
 The [continuous weapon rules](https://wiki.warframe.com/w/Continuous_Weapon) base damaging procs on combined tick damage. For a rolled beam count M, the average seed per proc scales by E[M²]/E[M]. Bounded encounter histories retain the shared critical roll and rolled size for supported DoT cohorts. Synthetic checks cover integer and fractional multishot, Slash and Heat, and health caps. Quanta / Beam and Amprex / Normal Attack have no improving exact legal one-mod neighbor across 291 and 238 moves on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic / three Forma. Scores are 463,873.56 and 261,489.13 strict-window DPS. These are bounded local checks, not global optimality or native Underframe parity. Reproduce with `npx tsx scripts/auditFixedWindowDpsFullPool.ts "--weapon=Quanta" "--attack=Beam" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --forma=3 --runs=1` and substitute Amprex / Normal Attack.

@@ -5644,6 +5644,8 @@ describe("finite expected-value weapon encounters", () => {
             critChance: 0.5, critMultiplier: 2, expectedProjectiles: 2, expectedDamageMultiplier: 2,
             mergedProjectileCriticalRoll: true, statusProcWeightsByType: { heat: 1 }, statusRollsPerAttack: 1,
             dotDamagePerAttackByType: { heat: 13.5 }, dotDamagePerApplicationByType: { heat: 13.5 },
+            dotSeedDamagePerApplicationByType: { heat: 13.5 }, dotAccumulatorDamagePerApplicationByType: { heat: 0 },
+            heatDotTickDamagePerProc: 2.25, heatDotAccumulatorDamagePerTick: 0,
             attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
         });
         // One proc occurs with probability 1/2 and two with 1/4. Shared crits

@@ -7130,10 +7130,12 @@ export function simulateExpectedWeaponEncounter(
                     countStatusDamageTicks(type, rule.durationSeconds * durationMultiplier) > 0 &&
                     finiteNonNegative(input.dotDamagePerAttackByType?.[type] ?? 0) > 0 &&
                     input.dotDamagePerApplicationByType?.[type] !== undefined &&
-                    (input.dotSeedDamagePerApplicationByType?.[type] === undefined ||
+                    ((input.mergedProjectileCriticalRoll && type === "heat" && input.heatDotTickDamagePerProc !== undefined) ||
+                        input.dotSeedDamagePerApplicationByType?.[type] === undefined ||
                         ((type === "slash" || type === "toxin") &&
                             finiteNonNegative(input.dotAccumulatorDamagePerApplicationByType?.[type] ?? 0) <= 1e-9)) &&
-                    finiteNonNegative(input.dotAccumulatorDamagePerApplicationByType?.[type] ?? 0) <= 1e-9 &&
+                    ((input.mergedProjectileCriticalRoll && type === "heat" && input.heatDotTickDamagePerProc !== undefined) ||
+                        finiteNonNegative(input.dotAccumulatorDamagePerApplicationByType?.[type] ?? 0) <= 1e-9) &&
                     input.statusStackCaps?.[type] === undefined;
             });
             const hasForcedDotCritHistoryApplications = STATUS_DAMAGE_TYPES.some((type) =>

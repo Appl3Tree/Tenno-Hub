@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D413 - Beam Heat critical seed history
+
+The finite scorer now retains a merged beam's shared critical result for Heat when the planner supplies its separate seed and accumulator fields. A capped-Health oracle exercises the actual input shape. Other Heat paths retain their existing handling.
+
 ## D412 - Combined beam status damage
 
 Held beam damaging procs now inherit the combined multishot tick's damage. Fractional multishot uses a proc-weighted seed, with bounded critical and rolled-size correlations retained where supported. Independent projectile attacks keep their existing seed. Quanta and Amprex show no improving legal one-mod neighbor across 291 and 238 checks on the mixed Corpus profile. See the benchmark for scope and reproduction.
