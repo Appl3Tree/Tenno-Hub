@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — D324 cross-class mixed-defense replay
+
+- After D323, independent optimizer-only runs reproduced **235,143.75 / 298,696.25 / 59,862.38 DPS** for Braton Prime / Lex Prime / Gram Prime on Corpus mixed defenses, Realistic, strict five-second scoring. All three builds fit within three Forma.
+- The production build passes with 1,002 modules and the existing large-chunk warning. These runs do not rescan neighborhoods or measure browser Worker latency. Native Underframe comparison remains unverified.
+
 ## CURRENT CHECKPOINT — D323 mixed-defense status histories
 
 - A nine-attack independent Viral/Slash oracle exposed an error when mixed pools forced an early history collapse. The existing larger bounded history budget now also covers eligible single-projectile Viral/DoT encounters with Shields or Overguard.

@@ -1,3 +1,9 @@
+# D324-CROSS-CLASS-MIXED-DEFENSE-REPLAY-20261214
+
+After D323, optimizer-only Braton Prime / Lex Prime / Gram Prime runs reproduced 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS, each legal within three Forma. Target is Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. No neighborhood or native comparison was rerun. The production build passes with 1,002 modules and the existing large-chunk warning.
+
+Reproduce each with `npx tsx scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --slots=8 --forma=3 --runs=1 --optimizer-only`, substituting the other weapon names as needed.
+
 # D323-MIXED-DEFENSE-STATUS-HISTORIES-20261214
 
 An independent enumeration of 19,683 nine-attack histories with 50% no proc, 25% Slash and 25% Viral found a mismatch after the previous mixed-pool history limit. Eligible single-projectile Viral/DoT encounters now use the existing extended bounded budget with Shields and Overguard as well. The oracle compares direct and status damage against the enumerated histories. All 313 target-damage tests, TypeScript and focused ESLint pass. Wider volleys and more complex status combinations retain their smaller bounds.
