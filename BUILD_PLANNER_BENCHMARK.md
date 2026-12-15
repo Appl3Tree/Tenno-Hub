@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D401-SAVED-LIST-SHARED-REPLAY-20261215
+
+The saved lists and current candidates are in `scripts/fixtures/tennohubD401UnderframeSharedReplay20261215.json`. Braton uses Grineer / 2B Health / 3,000 Armor, Lex uses the D400 mixed Corpus target, and Gram uses Grineer / 2.1B Health / 2,700 Armor. All use Realistic strict [0,5s) scoring. Reproduce the Braton and Gram optimizer comparisons with `scripts/auditFixedWindowDpsFullPool.ts --optimizer-only --runs=1 --forma=3 --state=realistic` and the matching weapon, attack, target and `--baseline-file` from the capture source. Lex is recorded in D400. These are common-model list comparisons and do not establish native superiority.
+
 # D400-POST-PULSE-CROSS-CLASS-20261215
 
 Run `scripts/auditFixedWindowDpsFullPool.ts` and `scripts/auditExpectedTtkFullPool.ts` for Braton Prime, Lex Prime and Gram Prime with `--attack="Normal Attack" --faction=Corpus --shields=500000 --overguard=500000 --armor=300 --state=realistic --forma=3`. Use `--health=2000000000 --runs=1` for the window script and `--health=2000000` for TTK. Window scores were 235,143.75 / 320,619.35 / 59,862.38 DPS with 223 / 353 / 357 neighbors. TTK was 3.14262s / 3.77126s / 23.99999s with 224 / 279 / 293 neighbors. No legal one-mod improvement was found. This is bounded local evidence.

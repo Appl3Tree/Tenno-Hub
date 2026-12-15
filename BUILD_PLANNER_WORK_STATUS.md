@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D401 - Refreshed saved-list comparisons
+
+The current shared strict-window scorer ranked its candidates above the saved Underframe lists on the selected Braton, Lex and Gram targets. Scores were 72,455.87 vs 30,700.01, 320,619.35 vs 99,561.30, and 12,015.06 vs 3,779.66 DPS. All lists fit three Forma. Native objectives and conditional states differ, and Gram stance is excluded. The in-app browser remains queued, so no fresh native comparison or browser timing was obtained.
+
 ## D400 - Post-pulse cross-class audit
 
 Braton Prime, Lex Prime and Gram Prime passed legal one-mod neighborhood checks after the simultaneous-pulse correction. Strict-window scores were 235,143.75 / 320,619.35 / 59,862.38 DPS. Expected TTK was 3.14262s / 3.77126s / 23.99999s. No improving neighbor was found across 933 window and 796 TTK moves. The window runs for Braton and Lex reported pool-history fallback. Native Underframe replay and browser latency remain unverified because the in-app browser request is queued.
