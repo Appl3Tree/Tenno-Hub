@@ -1,3 +1,7 @@
+# D329-COORDINATED-ELEMENTAL-SEARCH-20261214
+
+On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the clock-corrected Gram Prime optimizer returned 57,878.53 strict-window DPS. An ordered two-element replacement reached 59,862.38 within three Forma. A bounded exact ordered-pair check restores that result. A focused full-catalog regression passes. This is a local search correction and does not establish global optimality or native parity.
+
 # D327-CHRONOLOGICAL-EVENT-ORDER-20261214
 
 A synthetic Slash tick at 1s killed the target before an attack scheduled at 1.0000000005s. The prior one-nanosecond ordering tolerance ran the attack first. The clock now uses a scale-aware floating-point tolerance, retaining nominally simultaneous attack ordering. All 315 target-damage tests and static checks pass.

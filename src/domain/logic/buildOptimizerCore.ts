@@ -6753,6 +6753,76 @@ function refineBuildByExpectedEncounter(
         refined = refined || alternate.refined;
     }
 
+    if (goal === "windowDps" && hasMixedFiniteDefensePools && refineAlternateWindowSeeds) {
+        // Two elemental replacements can change the combined damage types and
+        // their order. Proxy-ranked pairs can miss both incoming cards, so
+        // check the bounded primary-element pairs directly after refinement.
+        const elementalByMod = new Map<string, Candidate>();
+        for (const candidate of candidates) {
+            const effect = candidate.mod.effectsByRank[candidate.rank] ?? candidate.mod.effect;
+            if (!hasPrimaryElementContribution(effect)) continue;
+            const prior = elementalByMod.get(candidate.mod.uniqueName);
+            if (!prior || candidate.rank > prior.rank) elementalByMod.set(candidate.mod.uniqueName, candidate);
+        }
+        const elementalCandidates = [...elementalByMod.values()];
+        const elementalSlots = slots.flatMap((mod, index) => {
+            if (!mod || lockedSlots[index]) return [];
+            const effect = mod.effectsByRank[ranks[index] ?? mod.fusionLimit] ?? mod.effect;
+            return hasPrimaryElementContribution(effect) || (effect.magneticBonus ?? 0) > 0 ||
+                (effect.viralBonus ?? 0) > 0 || (effect.corrosiveBonus ?? 0) > 0 ||
+                (effect.radiationBonus ?? 0) > 0 || (effect.blastBonus ?? 0) > 0 ||
+                (effect.gasBonus ?? 0) > 0 ? [index] : [];
+        });
+        const seen = new Set<string>();
+        let bestPair: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[] } | null = null;
+        let best = current;
+        let checked = 0;
+        const maxElementPairChecks = 512;
+        for (let left = 0; left < elementalSlots.length && checked < maxElementPairChecks; left++) {
+            for (let right = left + 1; right < elementalSlots.length && checked < maxElementPairChecks; right++) {
+                for (const first of elementalCandidates) {
+                    for (const second of elementalCandidates) {
+                        if (checked >= maxElementPairChecks || first.mod.uniqueName === second.mod.uniqueName) continue;
+                        const trialSlots = [...slots];
+                        const trialRanks = [...ranks];
+                        trialSlots[elementalSlots[left]] = first.mod;
+                        trialRanks[elementalSlots[left]] = first.rank;
+                        trialSlots[elementalSlots[right]] = second.mod;
+                        trialRanks[elementalSlots[right]] = second.rank;
+                        const selected = trialSlots.filter((mod): mod is ModEntry => !!mod);
+                        const groups = selected.map((mod) => mod.incompatibilityGroup).filter(Boolean);
+                        if (new Set(selected.map((mod) => mod.uniqueName)).size !== selected.length ||
+                            new Set(groups).size !== groups.length) continue;
+                        const signature = getBeamStateSignature(trialSlots, trialRanks, true);
+                        if (seen.has(signature)) continue;
+                        seen.add(signature);
+                        const selectedRanks = trialSlots.flatMap((mod, index) => mod ? [trialRanks[index] ?? mod.fusionLimit] : []);
+                        const assigned = assignModsToSlots(selected, selectedRanks, assignmentPolarities, slots.length, allowForma, opts.maxFormaCount);
+                        const trialPolarities = allowForma
+                            ? minimizePolaritiesByCapacity(defaultPolarities, assigned.slotMods, assigned.slotRanks,
+                                capacityConfig, capacitySlots, undefined, opts.maxFormaCount, opts.lockedSlotMask ?? []).mainPolarities
+                            : assigned.resultPolarities;
+                        if (assigned.slotMods.filter(Boolean).length !== selected.length ||
+                            capacityConfig && !fitsCapacity(assigned.slotMods, assigned.slotRanks, capacityConfig, trialPolarities, capacitySlots)) continue;
+                        const evaluation = exactScore(assigned.slotMods, assigned.slotRanks, currentArcaneEffect);
+                        checked++;
+                        candidatesEvaluated++;
+                        if (!isFiniteObjectiveBetter(goal, evaluation, best)) continue;
+                        best = evaluation;
+                        bestPair = { slots: assigned.slotMods, ranks: assigned.slotRanks, polarities: trialPolarities };
+                    }
+                }
+            }
+        }
+        if (bestPair) {
+            slots = bestPair.slots;
+            ranks = bestPair.ranks;
+            polarities = bestPair.polarities;
+            current = best;
+            refined = true;
+        }
+    }
+
     return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
 }
 

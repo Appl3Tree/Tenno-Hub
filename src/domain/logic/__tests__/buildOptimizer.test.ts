@@ -15,6 +15,22 @@ import { avgHitDamageMultiplier, calculateBuild, type ConditionalState } from ".
 import * as damageCalcModule from "../damageCalc";
 import { gasCloudOuterAnnulusCoverage, quantizeBaseCriticalDamageMultiplier } from "../damageRuleset";
 
+describe("mixed-defense elemental pair refinement", () => {
+    it("recovers a coordinated primary and combined element replacement", { timeout: 360_000 }, () => {
+        const weapon = getWeaponCatalog().find((entry) => entry.name === "Gram Prime")!;
+        const result = optimizeBuild(weapon, null, "windowDps", 8, {
+            targetFaction: "Corpus",
+            targetProfileOverride: { description: "Mixed Corpus", health: 2e9, shields: 5e5, overguard: 5e5, armor: 300 },
+            conditionalState: { mode: "realistic" },
+            capacityConfig: { weaponRank: 30, hasCatalyst: true, masteryRank: 30, canOverLevel: false },
+            slotPolarities: weapon.polarities, defaultSlotPolarities: weapon.polarities,
+            allowCatalyst: true, allowForma: true, maxFormaCount: 3,
+        });
+        expect(result.capacityValid).toBe(true);
+        expect(result.windowDpsScore).toBeGreaterThanOrEqual(59_862.38);
+    });
+});
+
 function expectTtkCloseTo(actual: number | null, expected: number | null, message: string): void {
     if (actual === null || expected === null) {
         expect(actual, message).toBe(expected);

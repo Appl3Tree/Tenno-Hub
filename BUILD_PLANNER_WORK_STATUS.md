@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — D329 coordinated elemental search
+
+- After the clock correction, Gram Prime's mixed Corpus search missed a legal two-mod replacement. Its best one-mod neighbor could not improve the result.
+- A bounded exact check of ordered primary-element pairs against installed elemental slots now recovers 59,862.38 DPS from 57,878.53. The check runs once per mixed-defense fixed-window refinement, with a 512-score cap. The focused regression, TypeScript, ESLint and diff check pass.
+
 ## CURRENT CHECKPOINT — D327 chronological event ordering
 
 - A status tick 0.5 nanoseconds before the next attack was processed after it. Event ordering now uses a floating-point-scale tolerance to preserve nominal simultaneous events while respecting distinct times.
