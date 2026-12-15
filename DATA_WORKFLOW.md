@@ -108,9 +108,9 @@ product snapshot:
   credits, build time, blueprint consumption and source category. Root and
   nested recipes remain separate output actions.
 - The runtime adapter joins an output to an exact blueprint through the
-  explicit item requirement graph. It supplements nested recipe records that
-  `All.json` omits from the permitted Wiki blueprint catalog. It does not read
-  the optional AlecaFrame archive or local AlecaFrame outputs.
+  explicit item requirement graph. The production compiler combines these
+  records with the approved AlecaFrame contribution and permitted Wiki
+  blueprint data. It reads the checked-in snapshot.
 - Validate the result with the shared requirement adapter tests and
   `npm run build`; the public recipe schema is checked before use. Recipe
   identities, exact graph links and source gaps are documented in
@@ -137,11 +137,11 @@ The Farming Planner's normalized acquisition routes use a separate generator:
   probability semantics, costs, inputs and context. Unmatched and ambiguous
   reward labels are reported and omitted rather than assigned to an enclosing
   item.
-- The public generator does not read the optional local AlecaFrame archive or
-  its ignored local output. Its source inputs and current coverage limits are
+- The generator reads the approved, checked-in AlecaFrame snapshot and never
+  requires an installed archive. Its source inputs and coverage limits are
   recorded in `FARMING_PLANNER_DATA_AUDIT.md` and
   `FARMING_PLANNER_VALIDATION.md`.
-- The current pass resolves 42,246 of 55,840 considered WFCD/Wiki reward rows
+- The earlier public-only pass resolved 42,246 of 55,840 considered WFCD/Wiki reward rows
   into 41,736 semantic routes; it adds 581 explicit Overframe Market price
   routes and 429 exact maintainer source routes, for 42,746 total. Unmatched
   and ambiguous labels remain in per-dataset diagnostics. Prerequisites and
@@ -149,7 +149,7 @@ The Farming Planner's normalized acquisition routes use a separate generator:
   unsupported because no exact listing/price feed is checked in. The generated
   `src/data/_generated/acquisition-route-audit.v2.auto.json` records provenance,
   before/after resolution, no-route classifications and all 76 catalog-category
-  coverage counts; local AlecaFrame data is not an input.
+  coverage counts, including the approved AlecaFrame contribution.
 
 ## Versioned Farming Planner corrections
 
@@ -205,15 +205,40 @@ outputs. Any stale entry blocks regeneration.
 On 2026-12-14 the user explicitly confirmed permission to publish derived
 routes from Overframe, Public Export Plus, and Wiki supplements. Keep source
 provenance in every route and limit that permission to these derived routes.
-AlecaFrame archives, personal saves, and AlecaFrame-derived runtime data remain
-local-only; do not use local archive data to create publishable overrides.
+The maintainer also confirmed written permission to publish the normalized
+AlecaFrame global game-data contribution. Raw archives and personal saves
+remain local. The approved snapshot and checksum are tracked under
+`scripts/data/`.
 
-WFCD drop-data rows are attributed to the WFCD snapshot that Tenno Hub actually
-reads. The Digital Extremes drop-table URL is retained as a reference; the
-generator does not claim that every mirrored row has been individually compared
-with the current official HTML table. Do not treat the official and Wiki tables
-as interchangeable; record direct verification before promoting a mirrored
-field to official provenance.
+Run `npm run refresh:alecaframe` to refresh the installed global archive.
+Use `npm.cmd run refresh:alecaframe -- --archive <json.7z>` in PowerShell
+for an explicit path. Add `--force` to reprocess an unchanged archive.
+The command validates and normalizes global members, reports changes, rebuilds
+and checks production data, runs `test:farming-data`, and restores managed
+outputs on failure. Review the
+Git diff before committing. The scheduled refresh uses the checked-in approved
+snapshot and checks that it remains unchanged.
+
+`npm run refresh:official` downloads the Digital Extremes drop-table page and
+validates its parsed sections before replacing the compressed official snapshot.
+Use `npm.cmd run refresh:official -- --html <page.html>` for a local copy.
+`npm run refresh:wiki-circuit` refreshes the pinned Wiki Steel Path Circuit
+reward identities and weeks. Supply a saved MediaWiki parse response as the
+first argument to reproduce a revision. Ambiguous identities are reported.
+`npm run refresh:data` refreshes upstream feeds, official tables and the Circuit table, then builds
+from the approved AlecaFrame contribution. It never requires an AlecaFrame
+installation. `generate:source-catalog` compiles the runtime source index as
+part of `generate:data`.
+
+Run `npm run validate:farming-production` to check production references and
+shared planner behavior. For a private account replay use
+`node --import tsx scripts/validateProductionFarming.ts --snapshot <lastData.dat>`.
+The snapshot is read in memory and only aggregate results are printed.
+
+WFCD drop-data rows retain their source attribution. The production generator
+compares them with the versioned Digital Extremes table snapshot and promotes
+only matched official contexts and fields. The reconciliation report records
+unmatched and conflicting rows for review.
 
 The legacy upgrade identity fallback is pinned to the 2018-01-20
 `IhToN/warframe-item-data` snapshot. Its generator emits only exact records

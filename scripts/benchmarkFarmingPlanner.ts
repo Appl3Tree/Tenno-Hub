@@ -4,6 +4,7 @@ import { gunzipSync } from "node:zlib";
 import { FULL_CATALOG } from "../src/domain/catalog/loadFullCatalog";
 import { buildFarmingSnapshot, buildRequirementsSnapshot } from "../src/domain/logic/requirementEngine";
 import type { UserGoalV1 } from "../src/domain/models/userState";
+import { getCompactFarmingRouteAccess, type CompactFarmingRouteAccess } from "../src/domain/items/compactFarmingRouteAccess";
 
 const SAMPLE_GOAL_NAMES = [
     "Braton Prime", "Lex Prime", "Gram Prime", "Rhino Prime", "Soma Prime",
@@ -109,9 +110,26 @@ async function benchmarkRouteData() {
     };
 }
 
+async function benchmarkAccessData(ids: readonly string[]) {
+    const bytes = await readFile(new URL("../src/data/_generated/farming-route-access.v2.auto.json", import.meta.url));
+    const text = bytes.toString("utf8");
+    const before = process.memoryUsage();
+    const start = performance.now();
+    const data = JSON.parse(text) as CompactFarmingRouteAccess;
+    const parseMs = performance.now() - start;
+    const after = process.memoryUsage();
+    const lookupStart = performance.now();
+    const rows = ids.flatMap((id) => getCompactFarmingRouteAccess(data, id));
+    return { bytes: bytes.byteLength, entries: data.entries.length, sources: data.sources.length,
+        parseMs: roundMs(parseMs), heapUsedDeltaMiB: toMiB(after.heapUsed - before.heapUsed),
+        lookupMs: roundMs(performance.now() - lookupStart), requestedItems: ids.length, rows: rows.length,
+        resultSha256: createHash("sha256").update(JSON.stringify(rows)).digest("hex") };
+}
+
 async function main() {
     const candidateIds = resolveGoalIds();
     const routeData = await benchmarkRouteData();
+    const accessData = await benchmarkAccessData(candidateIds);
     const workloads = [];
 
     for (const requestedSize of GOAL_SET_SIZES) {
@@ -152,6 +170,7 @@ async function main() {
         platform: process.platform,
         arch: process.arch,
         routeData,
+        accessData,
         workloads,
     }, null, 2)}\n`);
 }

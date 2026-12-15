@@ -1,5 +1,58 @@
 # Farming Planner data audit
 
+## Approved production contribution
+
+The maintainer confirmed written permission to publish AlecaFrame-derived global
+data in Tenno-Hub. The approved normalized snapshot contains 20,260 identities,
+1,326 recipes and 61,172 candidate routes. Its checksum and archive fingerprint
+are recorded in the adjacent metadata file. No personal inventory or raw
+archive is included.
+
+Using the same 5,998 displayable inventory IDs, the original implementation had
+4,460 unverified source hints, the previous public implementation covered 2,676
+direct IDs, and the reconciled production model covers 2,866. The current
+classification contains 980 craftable-only, 36 inherent, 642 internal, 23
+explicitly unavailable and 1,451 unresolved IDs. These classes are exclusive.
+Category and source-kind totals overlap.
+The generated gap report lists each remaining non-direct item and its cause.
+Source-kind counts are distinct items per kind.
+
+The generator resolves verified region, node, mode and event syntax for
+AlecaFrame mission locations. It withholds unclassified locations from
+actionable routes. The reconciliation report records their labels and sample
+route IDs for investigation. The official snapshot contains 44,169 parsed rows.
+Reconciliation matches 33,532, corrects 1,376 routes and adds 9. It reports
+10,628 unmatched rows, 9 ambiguous rows and 143 conflicting official contexts.
+Unmatched official rows do not establish unavailability.
+
+The deterministic gap report splits unresolved IDs into 684 legacy hints
+without an exact route, 577 without source evidence, 169 unclassified
+blueprints, 20 recipe inputs and one other blueprint without a source.
+The production model has 49,117 routes and 1,829 recipes. It withholds 17,713
+unclassified AlecaFrame candidate routes and retains their diagnostic labels.
+The generated reports contain category, source-kind and root-cause details.
+The pinned Wiki Circuit table resolves 45 adapter identities and supplies 45
+weekly Circuit routes plus 45 Cavalero purchase alternatives at 120 Platinum.
+The similarly named blueprint records remain unresolved.
+Exact source labels also resolve Deimos vault and Cetus Plague Star bounty
+contexts, retaining their tier and rotation.
+
+Exact Overframe research ingredient fields identify 146 Clan research records.
+The generator adds 137 previously uncovered displayable IDs and retains the
+remaining nine records alongside their existing sources. Generic research is
+used when the Lotus path does not identify a specific lab. Research ingredients
+are not treated as personal purchase costs.
+
+The generated availability audit counts 16,812 permanent, 18,428 vaulted,
+970 event-limited, 285 rotational, 23 retired and 12,599 unknown routes.
+It identifies 21,480 partially known prerequisite lists and 27,637 unknown lists.
+The audit uses explicit route restrictions and existing source and relic
+availability. Live World State is excluded.
+
+## Historical checkpoints
+
+The following measurements include the superseded browser-local experiment.
+
 ## Current reconciliation checkpoint
 
 - The same 5,998 displayable IDs are used throughout. The original implementation has 4,458 IDs with unverified source hints; it has no structured direct-route evidence. The current report classifies 2,676 direct, 582 craftable only, 36 inherent, 49 internal, 12 explicitly unavailable and 2,643 unresolved. Hardcoded mission keys and the exact 1999 quest base key remain in the denominator as internal. Local enrichment has 2,684 classified direct IDs after exact mission matching, adding eight covered IDs. Counting all noncrafting routes, including one inherent item, gives 2,677 public and 2,685 enriched.

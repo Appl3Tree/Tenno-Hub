@@ -1,14 +1,13 @@
-import craftingProductsJson from "../../data/_generated/wfcd-crafting-products.v1.auto.json";
 import acquisitionRouteSourcesJson from "../../data/_generated/acquisition-route-sources.v2.auto.json";
-import { getItemRequirements, getPublicCraftingBlueprintCatalogIdForOutput, resolveItemRequirementGraph } from "../../catalog/items/itemRequirements";
-import internalFarmingRecords from "../../data/_generated/internal-farming-records.v1.auto.json";
-import { getAllWikiBlueprintReferencedCatalogIds, getWikiBlueprintCraftingMetadata } from "../../catalog/items/wikiBlueprintRequirements";
+import routeAccessJson from "../../data/_generated/farming-route-access.v2.auto.json";
+import { getCompactFarmingRouteAccess, type CompactFarmingRouteAccess } from "../items/compactFarmingRouteAccess";
+import { PR } from "../ids/prereqIds";
+import internalFarmingRecords from "../../data/_generated/internal-farming-exceptions.v1.auto.json";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
-import { WfcdCraftingProductsSchema } from "../items/normalizedFarmingData";
-import { getAlecaFrameRouteSummary, getAlecaFrameRuntime } from "../items/alecaFrameLocalSupplement";
-import { isInternalFarmingRecord } from "../items/internalFarmingRecord";
+import { PRODUCTION_CRAFTING_RECIPES } from "../items/productionFarmingRecipes";
+import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../items/internalFarmingRecord";
 import { evaluateSourcePrerequisiteAccess } from "./sourcePrerequisiteAccess";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
@@ -18,7 +17,6 @@ import {
     buildSharedRequirementPlan,
     type PendingCraft,
     type RequirementAcquisitionOption,
-    type RequirementBlueprint,
     type RequirementItemDefinition,
     type RequirementRecipe,
     type SharedRequirementInput,
@@ -63,6 +61,8 @@ type CatalogRecipeIndex = {
 
 let catalogRecipeIndex: CatalogRecipeIndex | null = null;
 const internalRecordIds = new Set(internalFarmingRecords.ids);
+const routeAccess = routeAccessJson as unknown as CompactFarmingRouteAccess;
+const trackedPrerequisites = new Set<string>(Object.values(PR));
 
 type CompactRouteSourceIndex = { sourcePool?: unknown; byCatalogId?: unknown };
 const COMPACT_ROUTE_SOURCE_INDEX = acquisitionRouteSourcesJson as CompactRouteSourceIndex;
@@ -93,9 +93,7 @@ function sourceOptionsForCatalogId(
     const publicSourceIds = Array.isArray(sourceIndexes)
         ? sourceIndexes.map((value) => typeof value === "number" ? ROUTE_SOURCE_POOL[value] : null).filter((value): value is string => Boolean(value))
         : [];
-    const localOptions = getAlecaFrameRouteSummary(catalogId)?.sourceOptions ?? [];
-    const localLabels = new Map(localOptions.map((option) => [option.sourceId, option.label]));
-    const sourceIds = [...new Set([...publicSourceIds, ...localLabels.keys()])];
+    const sourceIds = [...new Set(publicSourceIds)];
     const output: RequirementAcquisitionOption[] = [];
     let spoilerHiddenSourceCount = 0;
     let nonSpoilerSourceCount = 0;
@@ -105,23 +103,45 @@ function sourceOptionsForCatalogId(
         // presented to the planner as a real route.
         if (sourceId === "data:blueprint/unclassified" || sourceId === "data:crafting") continue;
         const source = SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX];
-        const label = source?.label ?? localLabels.get(sourceId) ?? sourceId;
+        const label = source?.label ?? sourceId;
         if (!canShowFarmingSource(sourceId, label, explicitCompletedPrereqs, spoilerProtection)) {
             spoilerHiddenSourceCount += 1;
             continue;
         }
         nonSpoilerSourceCount += 1;
-        let sourceAccess = accessCache.get(sourceId);
+        const accessKey = `${catalogId}\0${sourceId}`;
+        let sourceAccess = accessCache.get(accessKey);
         if (!sourceAccess) {
             const access = evaluateSourcePrerequisiteAccess(sourceId as never, completedPrereqs);
-            const availability = getAcquisitionSourceAvailability(sourceId, vaultTrader);
+            const scoped = getCompactFarmingRouteAccess(routeAccess, catalogId, sourceId);
+            const globalAvailability = getAcquisitionSourceAvailability(sourceId, vaultTrader);
+            const knownWindows = scoped.map((row) => row.availability).filter((value) => value !== "unknown");
+            const restricted = scoped.length > 0 && scoped.every((row) => row.availability === scoped[0]!.availability)
+                && ["retired", "currently-inaccessible", "event-limited"].includes(scoped[0]!.availability) ? scoped[0]!.availability : null;
+            const availability = restricted ?? (globalAvailability !== "unknown" ? globalAvailability
+                : knownWindows.includes("permanent") ? "permanent"
+                : knownWindows.length && knownWindows.every((value) => value === knownWindows[0]) ? knownWindows[0]!
+                : "unknown");
+            const routeGates = scoped.map((row) => {
+                const supported = row.prerequisites.filter((gate) => trackedPrerequisites.has(gate.id)
+                    && (gate.minimum == null || gate.minimum <= 1));
+                const missing = supported.map((gate) => gate.id).filter((id) => completedPrereqs[id] !== true);
+                const known = (row.prerequisitesDisposition === "known" || row.prerequisitesDisposition === "none")
+                    && supported.length === row.prerequisites.length;
+                return { known, missing };
+            });
+            const accessibleRoute = routeGates.some((gate) => gate.known && gate.missing.length === 0);
+            const scopedMissing = routeGates.length && routeGates.every((gate) => gate.missing.length > 0)
+                ? [...new Set(routeGates.flatMap((gate) => gate.missing))] : [];
+            const sourceGatesKnown = source?.prereqIds !== undefined;
+            const missingPrereqs = [...new Set([...access.missingPrereqs, ...scopedMissing])];
             const relic = sourceId.match(/^data:relic\/(lith|meso|neo|axi)\/([a-z0-9]+)$/i);
             const relicName = relic ? `${relic[1]} ${relic[2]} relic`.toLowerCase() : null;
             const relicIds = relicName ? (FULL_CATALOG.nameIndex[relicName] ?? []).filter((id) =>
                 FULL_CATALOG.recordsById[id]?.displayName.toLowerCase() === relicName) : [];
             const ownedRelic = relicIds.length === 1 ? counts[relicIds[0]!] : undefined;
-            let state: RequirementAcquisitionOption["state"] = !access.known ? "unknown"
-                : access.accessible ? "available" : "progression-locked";
+            let state: RequirementAcquisitionOption["state"] = missingPrereqs.length ? "progression-locked"
+                : (sourceGatesKnown || accessibleRoute) && access.known ? "available" : "unknown";
             if (availability === "retired" || availability === "currently-inaccessible") state = "unavailable";
             else if (availability === "vaulted") {
                 if (ownedRelic === 0) state = "unavailable";
@@ -129,8 +149,8 @@ function sourceOptionsForCatalogId(
             } else if ((availability === "event-limited" || availability === "rotational") && !isActiveRelicOffer(sourceId, vaultTrader)) {
                 state = "unknown";
             }
-            sourceAccess = { state, availability, ...(access.missingPrereqs.length ? { missingPrereqs: access.missingPrereqs } : {}) };
-            accessCache.set(sourceId, sourceAccess);
+            sourceAccess = { state, availability, ...(missingPrereqs.length ? { missingPrereqs } : {}) };
+            accessCache.set(accessKey, sourceAccess);
         }
         output.push({
             sourceId: String(sourceId),
@@ -146,147 +166,17 @@ function sourceOptionsForCatalogId(
 }
 
 function buildCatalogRecipeIndex(): CatalogRecipeIndex {
-    const localRuntime = getAlecaFrameRuntime();
-    if (catalogRecipeIndex?.revision === localRuntime.revision) return catalogRecipeIndex;
-    const data = WfcdCraftingProductsSchema.parse(craftingProductsJson);
-    const recipesByOutput: Record<string, RequirementRecipe[]> = Object.create(null) as Record<string, RequirementRecipe[]>;
+    if (catalogRecipeIndex) return catalogRecipeIndex;
     const blueprintIds = new Set<string>();
     const itemIds = new Set<string>();
-    const outputBlueprints = new Map<string, { itemId: string; count: number }>();
-
-    for (const product of data.recipes) {
-        itemIds.add(product.outputItemId);
-        for (const component of product.components) itemIds.add(component.itemId);
-
-        const resolution = resolveItemRequirementGraph(asCatalogId(product.outputItemId));
-        const blueprintEdge = resolution.edges.find((edge) =>
-            edge.provenance === "wfcd-output-blueprint" || edge.provenance === "derived-output-blueprint",
-        );
-        if (blueprintEdge) {
-            outputBlueprints.set(product.outputItemId, { itemId: String(blueprintEdge.catalogId), count: blueprintEdge.count });
-            blueprintIds.add(String(blueprintEdge.catalogId));
-            itemIds.add(String(blueprintEdge.catalogId));
+    for (const recipes of Object.values(PRODUCTION_CRAFTING_RECIPES)) {
+        for (const recipe of recipes) {
+            itemIds.add(recipe.outputItemId);
+            for (const part of recipe.ingredients) itemIds.add(part.itemId);
+            for (const part of recipe.blueprints) { itemIds.add(part.itemId); blueprintIds.add(part.itemId); }
         }
     }
-
-    const localOutputIds = new Set(localRuntime.recipes.map((recipe) => recipe.outputItemId));
-    const publicProductsByOutput = new Map(data.recipes.map((product) => [product.outputItemId, product]));
-    // The local AlecaFrame recipe record has higher field priority than Wiki
-    // and WFCD fallbacks for the same exact output identity. Other outputs
-    // remain on the public sources.
-    for (const outputId of localOutputIds) {
-        recipesByOutput[outputId] = [];
-        outputBlueprints.delete(outputId);
-    }
-    for (const item of localRuntime.items) itemIds.add(item.catalogId);
-    for (const recipe of localRuntime.recipes) {
-        itemIds.add(recipe.outputItemId);
-        const publicProduct = publicProductsByOutput.get(recipe.outputItemId);
-        const publicBlueprint = getPublicCraftingBlueprintCatalogIdForOutput(recipe.outputItemId as CatalogId);
-        const blueprints: RequirementBlueprint[] = recipe.blueprintRequirements.map((blueprint) => {
-            const itemId = String(blueprint.itemId);
-            itemIds.add(itemId);
-            blueprintIds.add(itemId);
-            return {
-                itemId,
-                count: blueprint.count,
-                consumption: blueprint.consumedOnBuild === "yes"
-                    ? "consumed"
-                    : blueprint.consumedOnBuild === "no"
-                        ? "reusable"
-                        : publicBlueprint === itemId && publicProduct?.blueprintConsumed != null
-                            ? publicProduct.blueprintConsumed ? "consumed" : "reusable"
-                            : "unknown",
-            };
-        });
-        const ingredients = recipe.ingredients.map((ingredient) => {
-            itemIds.add(ingredient.itemId);
-            return { itemId: String(ingredient.itemId), count: ingredient.count };
-        });
-        const localRecipe: RequirementRecipe = {
-            id: recipe.id,
-            outputItemId: String(recipe.outputItemId),
-            outputQuantity: recipe.outputQuantity,
-            ingredients,
-            blueprints,
-            buildCredits: recipe.craftingCredits ?? publicProduct?.buildCredits ?? null,
-            buildTimeSeconds: recipe.craftingTimeSeconds ?? publicProduct?.buildTimeSeconds ?? null,
-        };
-        (recipesByOutput[recipe.outputItemId] ??= []).push(localRecipe);
-    }
-
-    for (const product of data.recipes) {
-        if (localOutputIds.has(product.outputItemId)) continue;
-        const blueprint = outputBlueprints.get(product.outputItemId);
-        const componentsById = new Map(product.components.map((component) => [component.itemId, component.count]));
-        const blueprints: RequirementBlueprint[] = [];
-        const ingredients = [] as RequirementRecipe["ingredients"];
-
-        if (blueprint) {
-            const exactCount = componentsById.get(blueprint.itemId) ?? blueprint.count;
-            blueprints.push({
-                itemId: blueprint.itemId,
-                count: exactCount,
-                consumption: product.blueprintConsumed === true
-                    ? "consumed"
-                    : product.blueprintConsumed === false
-                        ? "reusable"
-                        : "unknown",
-            });
-        }
-
-        for (const component of product.components) {
-            if (blueprint?.itemId === component.itemId) continue;
-            ingredients.push({ itemId: component.itemId, count: component.count });
-        }
-
-        const recipe: RequirementRecipe = {
-            id: product.id,
-            outputItemId: product.outputItemId,
-            outputQuantity: product.outputQuantity,
-            ingredients,
-            blueprints,
-            buildCredits: product.buildCredits,
-            buildTimeSeconds: product.buildTimeSeconds,
-        };
-        (recipesByOutput[product.outputItemId] ??= []).push(recipe);
-    }
-
-    const wfcdOutputIds = new Set(data.recipes.map((product) => product.outputItemId));
-    for (const outputId of getAllWikiBlueprintReferencedCatalogIds()) {
-        const outputItemId = String(outputId);
-        if (wfcdOutputIds.has(outputItemId) || localOutputIds.has(outputItemId)) continue;
-        const resolution = resolveItemRequirementGraph(outputId);
-        const blueprintEdge = resolution.edges.find((edge) =>
-            edge.provenance === "wfcd-output-blueprint" || edge.provenance === "derived-output-blueprint",
-        );
-        if (!blueprintEdge) continue;
-        const blueprintItemId = String(blueprintEdge.catalogId);
-        const materialRequirements = getItemRequirements(blueprintEdge.catalogId);
-        if (materialRequirements.length === 0) continue;
-
-        itemIds.add(outputItemId);
-        itemIds.add(blueprintItemId);
-        blueprintIds.add(blueprintItemId);
-        for (const material of materialRequirements) itemIds.add(String(material.catalogId));
-        const metadata = getWikiBlueprintCraftingMetadata(blueprintEdge.catalogId);
-        // Wiki's manufacturing tables give one named result per component
-        // blueprint. WFCD supplies batch quantities whenever an output is a
-        // multi-unit recipe; this supplemental path is for missing nested parts.
-        const recipe: RequirementRecipe = {
-            id: `warframe-wiki:${blueprintItemId}`,
-            outputItemId,
-            outputQuantity: 1,
-            ingredients: materialRequirements.map((material) => ({ itemId: String(material.catalogId), count: material.count })),
-            blueprints: [{ itemId: blueprintItemId, count: blueprintEdge.count, consumption: "unknown" }],
-            buildCredits: metadata?.buildCredits ?? null,
-            buildTimeSeconds: metadata?.buildTimeSeconds ?? null,
-        };
-        (recipesByOutput[outputItemId] ??= []).push(recipe);
-    }
-
-    for (const recipes of Object.values(recipesByOutput)) recipes.sort((a, b) => a.id.localeCompare(b.id));
-    catalogRecipeIndex = { recipesByOutput, blueprintIds, itemIds, revision: localRuntime.revision };
+    catalogRecipeIndex = { recipesByOutput: PRODUCTION_CRAFTING_RECIPES, blueprintIds, itemIds, revision: 0 };
     return catalogRecipeIndex;
 }
 
@@ -314,7 +204,8 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
     const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs">>();
     for (const itemId of itemIds) {
         const record = FULL_CATALOG.recordsById[itemId as CatalogId];
-        const isInternal = internalRecordIds.has(itemId) || isInternalFarmingRecord(itemId, record?.displayName);
+        const isInternal = internalRecordIds.has(itemId) || isInternalFarmingRecord(itemId, record?.displayName)
+            || isMissionLaunchDescriptor(itemId, record?.categories ?? []);
         const sourceResolution = sourceOptionsForCatalogId(itemId, args.completedPrereqs, explicitCompletedPrereqs, spoilerProtection, args.vaultTrader, args.inventory.counts, accessCache);
         items[itemId] = {
             itemId,

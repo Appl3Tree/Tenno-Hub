@@ -39,17 +39,23 @@ async function run() {
     const before = heap();
     try {
         await frame();
+        const moduleStart = performance.now();
         const [catalogModule, plannerModule] = await Promise.all([import("../domain/catalog/loadFullCatalog"), import("../domain/logic/requirementEngine")]);
+        const moduleLoadMs = ms(performance.now() - moduleStart);
+        const heapAfterModules = heap();
         const { FULL_CATALOG } = catalogModule;
         const ids = names.map((name) => FULL_CATALOG.nameIndex[name.toLowerCase()]?.find((id) => FULL_CATALOG.recordsById[id]?.displayName === name));
         if (ids.some((id) => !id)) throw new Error("A benchmark goal is missing from the catalog.");
         const goalIds = ids as string[];
         // Include the ingredients and blueprints actually requested by the planner.
+        const firstPlanStart = performance.now();
         const requirement = plannerModule.buildRequirementsSnapshot({
             syndicates: [], goals: goalIds.map((catalogId, i) => ({ id: `bench-${i}`, type: "item", catalogId, qty: 1, isActive: true })),
             completedPrereqs: {}, inventory: { counts: {}, credits: 0, platinum: 0 },
             accessibilityMode: "prioritize-accessible", spoilerProtection: true,
         });
+        const firstPlanMs = ms(performance.now() - firstPlanStart);
+        const heapAfterFirstPlan = heap();
         const wanted = new Set([...goalIds, ...(requirement.sharedPlan?.itemNeeds.map((need) => need.itemId) ?? [])]);
         const buckets = [...new Set([...wanted].map(acquisitionBucketForId))].sort((a, b) => a - b);
         const samples = [];
@@ -90,7 +96,12 @@ async function run() {
             recompute.push({ goals: count, timesMs: times });
         }
         await frame();
-        return { userAgent: navigator.userAgent, viewport: { width: innerWidth, height: innerHeight }, navigationMs: performance.getEntriesByType("navigation")[0]?.duration ?? null, samples, recompute, heapBytes: { before, after: heap() }, responsiveness: { maxTimerLagMs: ms(maxTimerLag), longTasksMs: longTasks }, memoryNote: "Heap is browser specific and includes both datasets and retained allocations; not a peak measurement." };
+        const scripts = performance.getEntriesByType("resource").filter((entry) => /\.js(?:\?|$)/.test(entry.name)) as PerformanceResourceTiming[];
+        return { userAgent: navigator.userAgent, viewport: { width: innerWidth, height: innerHeight }, navigationMs: performance.getEntriesByType("navigation")[0]?.duration ?? null,
+            productionLoad: { moduleLoadMs, firstPlanMs, scriptRequests: scripts.length,
+                scriptEncodedBytes: scripts.reduce((n, entry) => n + entry.encodedBodySize, 0) },
+            samples, recompute, heapBytes: { before, afterModules: heapAfterModules, afterFirstPlan: heapAfterFirstPlan, afterStress: heap() },
+            responsiveness: { maxTimerLagMs: ms(maxTimerLag), longTasksMs: longTasks }, memoryNote: "Heap is browser specific. The stress measurement retains both route representations and is not a peak production estimate." };
     } finally { clearInterval(timer); observer?.disconnect(); }
 }
 
@@ -99,15 +110,4 @@ const output = document.querySelector<HTMLElement>("#results")!;
 button.addEventListener("click", () => {
     button.disabled = true; output.textContent = "Running…";
     void run().then((result) => { output.textContent = JSON.stringify(result, null, 2); }, (error: unknown) => { output.textContent = error instanceof Error ? error.message : String(error); }).finally(() => { button.disabled = false; });
-});
-
-document.querySelector<HTMLButtonElement>("#validate")!.addEventListener("click", () => {
-    const output = document.querySelector<HTMLElement>("#validation")!;
-    output.textContent = "Running local decoder…";
-    const worker = new Worker(new URL("./alecaFrameBrowserValidation.worker.ts", import.meta.url), { type: "module" });
-    worker.onmessage = (event: MessageEvent<{ result?: unknown; error?: string }>) => {
-        output.textContent = event.data.error ?? JSON.stringify(event.data.result, null, 2);
-        worker.terminate();
-    };
-    worker.onerror = (event) => { output.textContent = event.message || "Worker failed."; worker.terminate(); };
 });

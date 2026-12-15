@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
     buildExactCatalogAliasIndex,
     buildNormalizedMarketRoutes,
+    buildNormalizedResearchRoutes,
     buildMaintainerSourceRoutes,
     buildNormalizedAcquisitionRoutes,
     dataSourceId,
@@ -26,6 +27,22 @@ function alias(catalogId: string, name: string): CatalogAliasCandidate {
 }
 
 describe("normalized acquisition routes", () => {
+    it("uses exact Clan research ingredients without inferring research from names or incomplete data", () => {
+        const ingredient = { ItemType: "/Lotus/Test/Resource", ItemCount: 10 };
+        const routes = buildNormalizedResearchRoutes({
+            "/Lotus/Weapons/ClanTech/Energy/Test": { data: { ResearchIngredients: [ingredient] } },
+            "/Lotus/Test/Generic": { data: { ResearchIngredients: [ingredient] } },
+            "/Lotus/Test/NoResearch": { data: { Ingredients: [ingredient] } },
+            "/Lotus/Test/Invalid": { data: { ResearchIngredients: [{ ItemType: "/Lotus/Test/Resource", ItemCount: 0 }] } },
+            "/Lotus/Test/Unknown": { data: { ResearchIngredients: [ingredient] } },
+        }, new Set(["items:/Lotus/Weapons/ClanTech/Energy/Test", "items:/Lotus/Test/Generic", "items:/Lotus/Test/NoResearch", "items:/Lotus/Test/Invalid"]));
+        expect(routes).toHaveLength(2);
+        expect(routes).toEqual(expect.arrayContaining([
+            expect.objectContaining({ sourceId: "data:dojo/energy-lab", sourceKind: "clan", costs: [], prerequisites: [{ kind: "other", id: "system_clan_dojo_access" }] }),
+            expect.objectContaining({ sourceId: "data:dojo/research", evidence: [expect.objectContaining({ source: "overframe", field: "data.ResearchIngredients" })] }),
+        ]));
+    });
+
     it("models explicit visible Market prices as known costs without treating resale values as prices", () => {
         const routes = buildNormalizedMarketRoutes({
             "/Lotus/Test/Visible": {

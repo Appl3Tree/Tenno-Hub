@@ -1102,6 +1102,52 @@ export function buildNormalizedAcquisitionRoutes(
     return { acquisitionRoutes: routes, diagnosticsByDataset };
 }
 
+/** Exact research fields identify blueprints replicated through Clan research. */
+export function buildNormalizedResearchRoutes(
+    rawItems: unknown,
+    exactCatalogIds: ReadonlySet<string>,
+): AcquisitionRoute[] {
+    if (!isRecord(rawItems)) return [];
+    const routes: AcquisitionRoute[] = [];
+    const dataset = "external/overframe-gg/items.json";
+    const labSources: Record<string, string> = {
+        Bio: "data:dojo/bio-lab",
+        Chemical: "data:dojo/chem-lab",
+        Energy: "data:dojo/energy-lab",
+        Orokin: "data:dojo/orokin-lab",
+    };
+    for (const [lotusPath, rawValue] of Object.entries(rawItems)) {
+        const catalogId = `items:${lotusPath}`;
+        if (!lotusPath.startsWith("/Lotus/") || !exactCatalogIds.has(catalogId) || !isRecord(rawValue)) continue;
+        const data = isRecord(rawValue.data) ? rawValue.data : {};
+        if (!Array.isArray(data.ResearchIngredients) || !data.ResearchIngredients.length
+            || !data.ResearchIngredients.every((part) => isRecord(part) && typeof part.ItemType === "string"
+                && part.ItemType.startsWith("/Lotus/") && typeof part.ItemCount === "number" && part.ItemCount > 0)) continue;
+        const lab = lotusPath.match(/\/ClanTech\/([^/]+)\//)?.[1];
+        const sourceId = (lab && labSources[lab]) || "data:dojo/research";
+        const evidence: SourceEvidence = {
+            source: "overframe", dataset, recordPath: lotusPath, field: "data.ResearchIngredients",
+            sourceUrl: OVERFRAME_ITEMS_URL, confidence: "verified",
+        };
+        routes.push(AcquisitionRouteSchema.parse({
+            id: `route:${createHash("sha256").update(`research/${catalogId}/${sourceId}`).digest("hex").slice(0, 24)}`,
+            rewardItemId: catalogId,
+            rewardAlias: {
+                value: safeString(rawValue.name) ?? lotusPath,
+                scope: "exact-source", sourceDataset: dataset,
+                rationale: "The exact catalog path has explicit Clan research ingredients.", evidence,
+            },
+            sourceId, sourceKind: "clan", context: {}, quantityMin: null, quantityMax: null,
+            chance: { kind: "unknown", reason: "Clan research does not specify a reward probability." },
+            inputDisposition: "none", inputs: [], costsDisposition: "unknown", costs: [],
+            prerequisitesDisposition: "partially-known",
+            prerequisites: [{ kind: "other", id: "system_clan_dojo_access" }],
+            availability: "unknown", evidence: [evidence],
+        }));
+    }
+    return routes.sort((a, b) => a.id.localeCompare(b.id));
+}
+
 export function buildNormalizedMarketRoutes(
     rawItems: unknown,
     exactCatalogIds: ReadonlySet<string>,

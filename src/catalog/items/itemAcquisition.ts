@@ -2,23 +2,12 @@
 
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import type { AcquisitionRoute, NormalizedAcquisitionRouteDataset } from "../../domain/items/normalizedFarmingData";
-import ACQUISITION_JSON from "../../data/_generated/item-acquisition.byCatalogId.auto.json";
 import ROUTE_SOURCE_INDEX_JSON from "../../data/_generated/acquisition-route-sources.v2.auto.json";
 import { acquisitionBucketForId, acquisitionBucketPath } from "../../domain/items/acquisitionRouteBuckets";
-import {
-    canonicalAlecaFrameRouteSourceId,
-    getAlecaFrameRouteSummary,
-    getAlecaFrameRoutesByCatalogId,
-} from "../../domain/items/alecaFrameLocalSupplement";
 
 export type AcquisitionDef = {
     sources: string[];
     routes: AcquisitionRoute[];
-};
-
-type CompactAcquisitionJson = {
-    sourcePool?: unknown;
-    byCatalogId?: unknown;
 };
 
 let normalizedRouteDatasetPromise: Promise<NormalizedAcquisitionRouteDataset> | null = null;
@@ -34,58 +23,12 @@ function normalizeSources(rawSources: unknown): string[] {
     return Array.from(new Set(normalized)).sort((a, b) => a.localeCompare(b));
 }
 
-const ACQUISITION_BY_CATALOG_ID: Record<string, AcquisitionDef> = (() => {
-    const root =
-        ACQUISITION_JSON && typeof ACQUISITION_JSON === "object" && !Array.isArray(ACQUISITION_JSON)
-            ? (ACQUISITION_JSON as CompactAcquisitionJson)
-            : {};
-
-    const sourcePool = Array.isArray(root.sourcePool)
-        ? root.sourcePool.filter((value): value is string => typeof value === "string")
-        : [];
-
-    const rawByCatalogId =
-        root.byCatalogId && typeof root.byCatalogId === "object" && !Array.isArray(root.byCatalogId)
-            ? (root.byCatalogId as Record<string, unknown>)
-            : Object.fromEntries(
-                Object.entries(root as Record<string, unknown>).filter(([key]) => key !== "sourcePool"),
-            );
-
-    const routeRoot = ROUTE_SOURCE_INDEX_JSON && typeof ROUTE_SOURCE_INDEX_JSON === "object" && !Array.isArray(ROUTE_SOURCE_INDEX_JSON)
-        ? ROUTE_SOURCE_INDEX_JSON as { sourcePool?: unknown; byCatalogId?: unknown }
-        : {};
-    const routeSourcePool = Array.isArray(routeRoot.sourcePool)
-        ? routeRoot.sourcePool.filter((value): value is string => typeof value === "string")
-        : [];
-    const routeSourceIdsByCatalogId = routeRoot.byCatalogId && typeof routeRoot.byCatalogId === "object" && !Array.isArray(routeRoot.byCatalogId)
-        ? routeRoot.byCatalogId as Record<string, unknown>
-        : {};
-
-    const out: Record<string, AcquisitionDef> = Object.create(null);
-
-    const catalogIds = new Set([...Object.keys(rawByCatalogId), ...Object.keys(routeSourceIdsByCatalogId)]);
-    for (const catalogId of catalogIds) {
-        const rawIndices = rawByCatalogId[catalogId];
-        const indices = Array.isArray(rawIndices) ? rawIndices : [];
-        const legacySources = normalizeSources(
-            indices
-                .map((value) => (typeof value === "number" ? sourcePool[value] : null))
-                .filter((value): value is string => typeof value === "string"),
-        );
-        const routeIndices = Array.isArray(routeSourceIdsByCatalogId[catalogId])
-            ? routeSourceIdsByCatalogId[catalogId] as unknown[]
-            : [];
-        const routeSources = normalizeSources(routeIndices
-            .map((value) => typeof value === "number" ? routeSourcePool[value] : null)
-            .filter((value): value is string => typeof value === "string"));
-        const sources = normalizeSources([...legacySources, ...routeSources]);
-        if (sources.length === 0) continue;
-        out[catalogId] = { sources, routes: [] };
-    }
-    for (const value of Object.values(out)) value.sources.sort((a, b) => a.localeCompare(b));
-
-    return out;
-})();
+const ACQUISITION_BY_CATALOG_ID: Record<string, AcquisitionDef> = Object.create(null);
+const routeIndex = ROUTE_SOURCE_INDEX_JSON as { sourcePool: string[]; byCatalogId: Record<string, number[]> };
+for (const [id, indices] of Object.entries(routeIndex.byCatalogId)) {
+    const sources = normalizeSources(indices.map((index) => routeIndex.sourcePool[index]).filter(Boolean));
+    if (sources.length) ACQUISITION_BY_CATALOG_ID[id] = { sources, routes: [] };
+}
 
 async function fetchRouteJson(assetPath: string): Promise<unknown> {
             const baseUrl = import.meta.env.BASE_URL.endsWith("/")
@@ -162,84 +105,11 @@ async function loadAcquisitionBucket(bucket: number): Promise<Map<string, Acquis
 }
 
 export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef | null {
-    const publicAcquisition = ACQUISITION_BY_CATALOG_ID[String(catalogId)];
-    const localSources = getAlecaFrameRouteSummary(String(catalogId))?.sourceOptions.map((source) => source.sourceId) ?? [];
-    const sources = Array.from(new Set([...(publicAcquisition?.sources ?? []), ...localSources])).sort((a, b) => a.localeCompare(b));
-    return sources.length > 0 ? { sources, routes: [] } : null;
-}
-
-function evidencePriority(route: AcquisitionRoute): number {
-    const priority: Record<string, number> = {
-        maintainer: 7,
-        official: 6,
-        alecaframe: 5,
-        "warframe-wiki": 4,
-        wfcd: 3,
-        "public-export": 2,
-        overframe: 1,
-    };
-    return route.evidence.reduce((best, evidence) => Math.max(best, priority[evidence.source] ?? 0), 0);
-}
-
-function comparableRouteContext(route: AcquisitionRoute): string | null {
-    const context = route.context;
-    let identity: Record<string, unknown> | null = null;
-    if (context.nodeId) identity = { nodeId: context.nodeId };
-    else if (context.vendorId) identity = { vendorId: context.vendorId };
-    else if (context.enemyId) identity = { enemyId: context.enemyId, ...(context.tableId ? { tableId: context.tableId } : {}) };
-    else if (context.baseRelicId) identity = { baseRelicId: context.baseRelicId };
-    else if (context.tableId && !/^(?:json\/|relic-opening\/|relic-location\/)/i.test(context.tableId)) identity = { tableId: context.tableId };
-    if (!identity) return null;
-    for (const key of ["rotation", "refinement", "bountyStage", "bountyTier", "stageLabel", "gameMode", "isEvent", "difficulty", "variant"]) {
-        if (key === "variant" && context.baseRelicId) continue;
-        const value = context[key as keyof typeof context];
-        if (value !== undefined) identity[key] = value;
-    }
-    return JSON.stringify([route.rewardItemId, route.sourceKind, identity]);
-}
-
-function sameJson(left: unknown, right: unknown): boolean {
-    return JSON.stringify(left) === JSON.stringify(right);
-}
-
-export function reconcileLocalAndPublicRoutes(routes: AcquisitionRoute[]): AcquisitionRoute[] {
-    const groups = new Map<string, AcquisitionRoute[]>();
-    const output: AcquisitionRoute[] = [];
-    for (const route of routes) {
-        const contextKey = comparableRouteContext(route);
-        if (!contextKey) {
-            output.push(route);
-            continue;
-        }
-        const group = groups.get(contextKey) ?? [];
-        group.push(route);
-        groups.set(contextKey, group);
-    }
-    for (const group of groups.values()) {
-        const bestPriority = Math.max(...group.map(evidencePriority));
-        const bestCandidates = group.filter((route) => evidencePriority(route) === bestPriority).sort((a, b) => a.id.localeCompare(b.id));
-        const selected = bestCandidates[0]!;
-        const chanceConflict = bestCandidates.some((route) => !sameJson(route.chance, selected.chance));
-        const quantityConflict = bestCandidates.some((route) => route.quantityMin !== selected.quantityMin || route.quantityMax !== selected.quantityMax);
-        output.push({
-            ...selected,
-            ...(chanceConflict ? { chance: { kind: "unknown" as const, reason: "Equal-priority acquisition evidence disagrees for this exact context." } } : {}),
-            ...(quantityConflict ? { quantityMin: null, quantityMax: null } : {}),
-            evidence: [...new Map(group.flatMap((route) => route.evidence).map((evidence) => [JSON.stringify(evidence), evidence])).values()],
-        });
-    }
-    return output.sort((a, b) => a.rewardItemId.localeCompare(b.rewardItemId) || a.id.localeCompare(b.id));
+    return ACQUISITION_BY_CATALOG_ID[String(catalogId)] ?? null;
 }
 
 export async function getAcquisitionRoutesByCatalogId(catalogId: CatalogId): Promise<readonly AcquisitionRoute[]> {
-    const [publicRoutesById, localRoutes] = await Promise.all([
-        ACQUISITION_BY_CATALOG_ID[String(catalogId)] ? loadAcquisitionBucket(acquisitionBucketForId(String(catalogId))) : Promise.resolve(new Map<string, AcquisitionRoute[]>()),
-        getAlecaFrameRoutesByCatalogId(String(catalogId)),
-    ]);
-    const publicRoutes = publicRoutesById.get(String(catalogId)) ?? [];
-    const canonicalLocalRoutes = localRoutes.map((route) => ({
-        ...route,
-        sourceId: canonicalAlecaFrameRouteSourceId(route),
-    }));
-    return reconcileLocalAndPublicRoutes([...publicRoutes, ...canonicalLocalRoutes]);
+    if (!ACQUISITION_BY_CATALOG_ID[String(catalogId)]) return [];
+    const routes = await loadAcquisitionBucket(acquisitionBucketForId(String(catalogId)));
+    return routes.get(String(catalogId)) ?? [];
 }

@@ -175,7 +175,9 @@ function sameEnemyTable(candidates: AcquisitionRoute[]): boolean {
 }
 
 /** Match by exact source and context before considering labels; ambiguous identities are never patched. */
-export function reconcileOfficialDropTables(routes: AcquisitionRoute[], official: OfficialRow[]) {
+export function reconcileOfficialDropTables(
+    routes: AcquisitionRoute[], official: OfficialRow[], resolveRewardId?: (name: string) => string | null,
+) {
     const bySource = new Map<string, AcquisitionRoute[]>();
     for (const route of routes) {
         const list = bySource.get(route.sourceId) ?? [];
@@ -190,8 +192,10 @@ export function reconcileOfficialDropTables(routes: AcquisitionRoute[], official
         const quantityLabel = row.label.match(/^([\d,]+)\s*[xX]\s*(.+)$/);
         const quantityValue = quantityLabel ? Number(quantityLabel[1]!.replace(/,/g, "")) : 0;
         const explicitQuantity = Number.isSafeInteger(quantityValue) && quantityValue > 0 ? quantityValue : null;
-        const labelRoutes = sourceRoutes.filter((route) => norm(route.rewardAlias.value) === norm(row.label)
-            || (explicitQuantity !== null && norm(route.rewardAlias.value) === norm(quantityLabel![2]!)));
+        const rewardId = resolveRewardId?.(quantityLabel?.[2]?.trim() ?? row.label);
+        const labelRoutes = sourceRoutes.filter((route) => rewardId ? route.rewardItemId === rewardId
+            : norm(route.rewardAlias.value) === norm(row.label)
+                || (explicitQuantity !== null && norm(route.rewardAlias.value) === norm(quantityLabel![2]!)));
         const candidates = labelRoutes.filter((route) => {
             const c = route.context;
             if ((c.rotation ?? "") !== (row.rotation ?? "")) return false;

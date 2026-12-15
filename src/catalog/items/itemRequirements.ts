@@ -5,7 +5,7 @@ import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import wfcdReqJson from "../../data/_generated/wfcd-requirements.byCatalogId.auto.json";
 import allItemsLeanJson from "../../data/_generated/warframe-items-all-lean.auto.json";
 import { getWikiBlueprintRequirements } from "./wikiBlueprintRequirements";
-import { getAlecaFrameRuntime } from "../../domain/items/alecaFrameLocalSupplement";
+import { getProductionRecipesForOutput, getProductionRecipesForBlueprint } from "../../domain/items/productionFarmingRecipes";
 
 export type ItemRequirement = {
     catalogId: CatalogId;
@@ -519,18 +519,18 @@ function isExplicitBlueprintForOutput(blueprintCatalogId: CatalogId, outputCatal
         && getResultItemTypePath(getMergedRecordForCatalogId(blueprintCatalogId)) === catalogIdToLotusPath(outputCatalogId);
 }
 
-function getAlecaFrameRecipeForOutput(outputCatalogId: CatalogId) {
-    const recipes = getAlecaFrameRuntime().recipesByOutput.get(outputCatalogId) ?? [];
+function getPreferredRecipeForOutput(outputCatalogId: CatalogId) {
+    const recipes = getProductionRecipesForOutput(outputCatalogId);
     return recipes.length === 1 ? recipes[0]! : null;
 }
 
-function getAlecaFrameRecipeForBlueprint(blueprintCatalogId: CatalogId) {
-    const recipes = getAlecaFrameRuntime().recipesByBlueprint.get(blueprintCatalogId) ?? [];
+function getPreferredRecipeForBlueprint(blueprintCatalogId: CatalogId) {
+    const recipes = getProductionRecipesForBlueprint(blueprintCatalogId);
     return recipes.length === 1 ? recipes[0]! : null;
 }
 
 export function getCraftingBlueprintCatalogIdForOutput(outputCatalogId: CatalogId): CatalogId | null {
-    const localRecipe = getAlecaFrameRecipeForOutput(outputCatalogId);
+    const localRecipe = getPreferredRecipeForOutput(outputCatalogId);
     if (localRecipe) {
         return localRecipe.blueprintRequirements.length === 1
             ? localRecipe.blueprintRequirements[0]!.itemId as CatalogId : null;
@@ -562,12 +562,12 @@ export function getPublicCraftingBlueprintCatalogIdForOutput(outputCatalogId: Ca
     return null;
 }
 
-function getCraftingBlueprintEdgeForOutput(outputCatalogId: CatalogId): ItemRequirementEdge | null {
-    const localRecipe = getAlecaFrameRecipeForOutput(outputCatalogId);
+function getCraftingBlueprintEdgeForOutput(outputCatalogId: CatalogId, publicOnly = false): ItemRequirementEdge | null {
+    const localRecipe = publicOnly ? null : getPreferredRecipeForOutput(outputCatalogId);
     if (localRecipe) {
         const localBlueprints = localRecipe.blueprintRequirements;
         return localBlueprints.length === 1
-            ? { catalogId: localBlueprints[0]!.itemId as CatalogId, count: localBlueprints[0]!.count, provenance: "alecaframe" }
+            ? { catalogId: localBlueprints[0]!.itemId as CatalogId, count: localBlueprints[0]!.count, provenance: localRecipe.provenance === "alecaframe" ? "alecaframe" : "wfcd-output-blueprint" }
             : null;
     }
     const raw = parseMap(wfcdReqJson);
@@ -592,8 +592,8 @@ function getCraftingBlueprintEdgeForOutput(outputCatalogId: CatalogId): ItemRequ
     return null;
 }
 
-function getLotusRecipeRequirementsForOutputItem(outputCatalogId: CatalogId): ItemRequirement[] {
-    const recipeCid = getCraftingBlueprintCatalogIdForOutput(outputCatalogId);
+function getLotusRecipeRequirementsForOutputItem(outputCatalogId: CatalogId, publicOnly = false): ItemRequirement[] {
+    const recipeCid = publicOnly ? getPublicCraftingBlueprintCatalogIdForOutput(outputCatalogId) : getCraftingBlueprintCatalogIdForOutput(outputCatalogId);
     if (!recipeCid) return [];
 
     // IMPORTANT SEMANTICS:
@@ -607,26 +607,27 @@ function getLotusRecipeRequirementsForOutputItem(outputCatalogId: CatalogId): It
     ];
 }
 
-export function resolveItemRequirementGraph(outputCatalogId: CatalogId): ItemRequirementResolution {
+export function resolveItemRequirementGraph(outputCatalogId: CatalogId, options?: { publicOnly?: boolean }): ItemRequirementResolution {
     const raw = parseMap(wfcdReqJson);
 
     const mergedOutput = getMergedRecordForCatalogId(outputCatalogId);
     const outputIsRecipe = Boolean(mergedOutput && isRecipeLike(mergedOutput));
     const directMarketPurchasable = isDirectMarketPurchasableOutput(outputCatalogId);
-    const craftingBlueprintCatalogId = getCraftingBlueprintCatalogIdForOutput(outputCatalogId);
-    const craftingBlueprintEdge = getCraftingBlueprintEdgeForOutput(outputCatalogId);
+    const craftingBlueprintCatalogId = options?.publicOnly ? getPublicCraftingBlueprintCatalogIdForOutput(outputCatalogId) : getCraftingBlueprintCatalogIdForOutput(outputCatalogId);
+    const craftingBlueprintEdge = getCraftingBlueprintEdgeForOutput(outputCatalogId, options?.publicOnly);
 
     // =========================
     // Case 1: Output is itself a recipe item (Blueprint, component recipe, etc.)
     // =========================
     if (outputIsRecipe) {
-        const localRecipe = getAlecaFrameRecipeForBlueprint(outputCatalogId) ?? getAlecaFrameRecipeForOutput(outputCatalogId);
+        const localRecipe = options?.publicOnly ? null : getPreferredRecipeForBlueprint(outputCatalogId) ?? getPreferredRecipeForOutput(outputCatalogId);
         if (localRecipe) {
             const components = [
                 ...localRecipe.ingredients.map((ingredient) => ({ catalogId: ingredient.itemId as CatalogId, count: ingredient.count })),
-                ...localRecipe.blueprintRequirements.map((blueprint) => ({ catalogId: blueprint.itemId as CatalogId, count: blueprint.count })),
+                ...localRecipe.blueprintRequirements.filter((blueprint) => blueprint.itemId !== outputCatalogId)
+                    .map((blueprint) => ({ catalogId: blueprint.itemId as CatalogId, count: blueprint.count })),
             ];
-            return { outputCatalogId, edges: toRequirementEdges(outputCatalogId, components, "alecaframe"), terminalReason: null };
+            return { outputCatalogId, edges: toRequirementEdges(outputCatalogId, components, localRecipe.provenance), terminalReason: null };
         }
         // Prefer WFCD requirements if keyed by this recipe id.
         const def = raw[String(outputCatalogId)];
@@ -703,20 +704,20 @@ export function resolveItemRequirementGraph(outputCatalogId: CatalogId): ItemReq
         };
     }
 
-    const localRecipe = getAlecaFrameRecipeForOutput(outputCatalogId);
+    const localRecipe = options?.publicOnly ? null : getPreferredRecipeForOutput(outputCatalogId);
     if (localRecipe) {
         // A blueprint expands to its ingredients. Showing those ingredients
         // again under the output would count them twice in a crafting tree.
         const components = localRecipe.blueprintRequirements.length > 0
             ? localRecipe.blueprintRequirements.map((blueprint) => ({ catalogId: blueprint.itemId as CatalogId, count: blueprint.count }))
             : localRecipe.ingredients.map((ingredient) => ({ catalogId: ingredient.itemId as CatalogId, count: ingredient.count }));
-        return { outputCatalogId, edges: toRequirementEdges(outputCatalogId, components, "alecaframe"), terminalReason: null };
+        return { outputCatalogId, edges: toRequirementEdges(outputCatalogId, components, localRecipe.provenance), terminalReason: null };
     }
 
-    const localBlueprintRecipe = getAlecaFrameRecipeForBlueprint(outputCatalogId);
+    const localBlueprintRecipe = options?.publicOnly ? null : getPreferredRecipeForBlueprint(outputCatalogId);
     if (localBlueprintRecipe) {
         const components = localBlueprintRecipe.ingredients.map((ingredient) => ({ catalogId: ingredient.itemId as CatalogId, count: ingredient.count }));
-        return { outputCatalogId, edges: toRequirementEdges(outputCatalogId, components, "alecaframe"), terminalReason: null };
+        return { outputCatalogId, edges: toRequirementEdges(outputCatalogId, components, localBlueprintRecipe.provenance), terminalReason: null };
     }
 
     // Primary: WFCD requirements keyed by the output item itself.
@@ -779,7 +780,7 @@ export function resolveItemRequirementGraph(outputCatalogId: CatalogId): ItemReq
         };
     }
 
-    const lotusOutputFallback = getLotusRecipeRequirementsForOutputItem(outputCatalogId);
+    const lotusOutputFallback = getLotusRecipeRequirementsForOutputItem(outputCatalogId, options?.publicOnly);
     if (lotusOutputFallback.length > 0) {
         return {
             outputCatalogId,
@@ -804,8 +805,8 @@ export function resolveItemRequirementGraph(outputCatalogId: CatalogId): ItemReq
     };
 }
 
-export function getItemRequirements(outputCatalogId: CatalogId): ItemRequirement[] {
-    return resolveItemRequirementGraph(outputCatalogId).edges.map(({ catalogId, count }) => ({
+export function getItemRequirements(outputCatalogId: CatalogId, options?: { publicOnly?: boolean }): ItemRequirement[] {
+    return resolveItemRequirementGraph(outputCatalogId, options).edges.map(({ catalogId, count }) => ({
         catalogId,
         count
     }));

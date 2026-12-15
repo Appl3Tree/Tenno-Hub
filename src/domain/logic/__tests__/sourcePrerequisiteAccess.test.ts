@@ -9,6 +9,7 @@ import { evaluateSourcePrerequisiteAccess } from "../sourcePrerequisiteAccess";
 import { canAccessCatalogItem } from "../plannerEngine";
 import { buildFarmingSnapshot, type RequirementsResult } from "../requirementEngine";
 import { deriveCompletedMap } from "../syndicatePrereqs";
+import { getCraftingBlueprintCatalogIdForOutput } from "../../../catalog/items/itemRequirements";
 
 describe("source prerequisite access", () => {
     it("honors explicit gates on registered drop routes", () => {
@@ -266,9 +267,12 @@ describe("source prerequisite access", () => {
 
     it("keeps source locks route-specific when another acquisition route is open", () => {
         const ivaraChassis = "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisComponent" as CatalogId;
-        const acquisition = getAcquisitionByCatalogId(ivaraChassis);
-        expect(acquisition?.sources).toContain("data:drop:node:ceres:bode");
-        expect(acquisition?.sources).toContain("data:drop:node:saturn:aegaeon");
+        const blueprint = getCraftingBlueprintCatalogIdForOutput(ivaraChassis);
+        expect(blueprint).toBe("items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint");
+        expect(getAcquisitionByCatalogId(ivaraChassis)).toBeNull();
+        const acquisition = getAcquisitionByCatalogId(blueprint!);
+        expect(acquisition?.sources).toContain("data:node/ceres/bode");
+        expect(acquisition?.sources).toContain("data:node/saturn/aegaeon");
 
         const ceresRoute = evaluateSourcePrerequisiteAccess(
             normalizeSourceId("data:drop:node:ceres:bode"),
@@ -281,8 +285,10 @@ describe("source prerequisite access", () => {
 
     it("reports a blocked single-route component in farming requirements and item access", () => {
         const valkyrChassis = "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisComponent" as CatalogId;
-        const sourceId = "data:drop:node:jupiter:themisto";
-        expect(getAcquisitionByCatalogId(valkyrChassis)?.sources).toEqual([sourceId]);
+        const blueprint = getCraftingBlueprintCatalogIdForOutput(valkyrChassis);
+        expect(blueprint).toBe("items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint");
+        expect(getAcquisitionByCatalogId(valkyrChassis)).toBeNull();
+        expect(getAcquisitionByCatalogId(blueprint!)?.sources).toEqual(["data:node/jupiter/themisto"]);
 
         expect(canAccessCatalogItem(valkyrChassis, {}, 30)).toMatchObject({
             allowed: false,

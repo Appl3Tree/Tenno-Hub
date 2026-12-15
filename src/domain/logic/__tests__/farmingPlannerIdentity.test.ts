@@ -105,7 +105,7 @@ describe("Rhino Prime exact component blueprint identities", () => {
             expect(outputEdges).toContainEqual({
                 catalogId: part.blueprintId,
                 count: 1,
-                provenance: "derived-output-blueprint",
+                provenance: "alecaframe",
             });
             expect(blueprintEdges.length).toBeGreaterThan(0);
             expect(blueprintEdges.every((edge) => edge.catalogId !== part.blueprintId)).toBe(true);

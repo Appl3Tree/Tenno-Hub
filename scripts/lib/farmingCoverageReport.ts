@@ -1,5 +1,5 @@
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
-import { isInternalFarmingRecord } from "../../src/domain/items/internalFarmingRecord";
+import { isInternalFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey } from "../../src/domain/items/internalFarmingRecord";
 
 type CoverageItem = { displayName?: string | null; categories?: string[]; raw?: unknown };
 type CoverageInput = {
@@ -37,8 +37,9 @@ export function buildFarmingCoverageReport(input: CoverageInput) {
         if (internalHint) { cause = "internal"; internal++; }
         else if (raw.type === "Exalted Weapon") { cause = "inherent"; inherent++; }
         else if (kinds?.size) { cause = "direct"; direct++; for (const kind of kinds) bySourceKind[kind] = (bySourceKind[kind] ?? 0) + 1; }
-        else if (unavailableHint) { cause = "unavailable"; unavailable++; }
+        else if (unavailableHint || isRetiredTowerKey(id, categories)) { cause = "unavailable"; unavailable++; }
         else if (input.recipeOutputs.has(id)) { cause = "craftableOnly"; craftableOnly++; }
+        else if (isMissionLaunchDescriptor(id, categories)) { cause = "internal"; internal++; }
         else { cause = "unresolved"; unresolved++; }
         for (const category of categories) {
             const row = byCategory[category] ??= { total: 0, direct: 0, craftableOnly: 0, unresolved: 0, internal: 0, inherent: 0, unavailable: 0 };

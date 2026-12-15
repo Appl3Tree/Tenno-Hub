@@ -23,7 +23,9 @@ function lint(file, input) {
 }
 let regressions = 0;
 for (const file of files) {
-    const previous = git(["show", `${base}:${file}`]);
+    const previousFile = file === "src/catalog/sources/sourceCatalogBuilder.ts"
+        ? "src/catalog/sources/sourceCatalog.ts" : file;
+    const previous = git(["show", `${base}:${previousFile}`]);
     const before = previous.status === 0 ? lint(file, previous.stdout) : [];
     const after = lint(file);
     const counts = new Map();

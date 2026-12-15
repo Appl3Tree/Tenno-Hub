@@ -1,5 +1,64 @@
 # Farming Planner validation
 
+## Production data validation
+
+Run `npm run validate:farming-production` after generation. It checks snapshot
+checksums, route and catalog references, source identities, recipe inputs,
+shared requirements, crafted component ownership, blueprint ownership, weapon
+inputs, resource alternatives and relic scoring. Add
+`-- --snapshot <lastData.dat>` to replay the personal inventory in memory.
+The validator prints aggregate results only.
+
+The production catalog contains 1,829 compiled recipes and 49,117 reconciled
+routes at this checkpoint. Five synthetic scenario groups and six account
+scenario groups passed, including partial Prime ownership and exact blueprint
+identities. The personal snapshot was validated read-only. The build does not
+require an archive or a personal snapshot.
+
+The production TypeScript and Vite build passed. Official reconciliation checks
+all 44,169 parsed rows, with the unmatched and conflicting evidence recorded
+in the audit. Source validation passed. Browser route parity matched 6,256
+routes for 189 requested IDs at desktop and phone viewport sizes.
+The production benchmark page matched 6,261 routes across 189 requested IDs
+and 97 buckets. Desktop and phone-size results are recorded in the benchmark
+document. The snapshot size guard passed without changing thresholds.
+Strict external validation still reports the 13 upstream NaN chances and one
+unnamed relic row. The refresh gate recognizes only those documented defects.
+
+The final focused data suite passed 50 tests in 11 files. The bounded data
+refresh suite passed 75 tests in 14 files. A forced maintainer refresh produced
+identical hashes for all 175 generated production files. The production build,
+source validation, prerequisite audit and snapshot guard passed. The private
+account replay passed six scenarios. Changed-module lint comparison found no
+additional findings, and the final bounty modules passed focused ESLint.
+
+The final focused suite also verifies exact Clan research evidence, compact
+access round trips and partial
+prerequisite preservation during field reconciliation. The availability audit
+reports 12,599 unknown availability states and 27,637 unknown prerequisite lists
+across 49,117 routes. Unknown states remain visible for investigation.
+Production validation compares the compact access index against all
+route-derived entries. The benchmark page is included in the Vite production
+build for repeatable preview measurements.
+
+Six of seven non-optimizer file shards passed. The remaining shard contained
+four damage tests with the same failures on the base revision. A paired
+no-isolation run reproduced those four failures on both revisions and an
+additional World State ordering failure on the base. The feature revision
+passed the focused quest and World State checks. The Tau fixture now includes
+the existing `quest_tau` registry entry. Optimizer shards are tracked
+separately because their bounded timeouts require further investigation.
+
+Run `npm run validate:sources` and `npm run build` for release checks.
+Run the bounded regression shards against the base and feature revisions as
+described in the historical evidence below. No test assertions or thresholds
+were relaxed.
+
+## Historical checkpoints
+
+Browser archive decoding and IndexedDB results below refer to the superseded
+implementation and do not validate the current deployment model.
+
 ## Continuation evidence
 
 - Production in-app browser validation passed synthetic archive decoding and exact route parity for 3,840 IDs at desktop and phone viewport sizes. The local import interface rendered. The browser file chooser failed to return control when selecting the real archive, so the complete browser file selection and persistence journey remains unverified.

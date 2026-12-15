@@ -6,7 +6,6 @@ import { useTrackerStore } from "../store/store";
 import type { PageKey } from "../domain/models/userState";
 import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } from "../domain/search/searchDetailHash";
 import { appendSearchDetailRef, searchDetailRefsEqual, syncSearchDetailStack } from "../domain/search/searchDetailNavigation";
-import { useAlecaFrameLocalSupplement } from "../domain/items/useAlecaFrameLocalSupplement";
 
 const Dashboard = lazy(() => import("../pages/Dashboard"));
 const WorldState = lazy(() => import("../pages/WorldState"));
@@ -257,19 +256,6 @@ function SearchDetailPanel(props: { detailRef: SearchDetailRef; onClose: () => v
 
 export default function App() {
     useDevStartupValidation();
-    const { revision: supplementRevision } = useAlecaFrameLocalSupplement();
-    useEffect(() => {
-        let mounted = true;
-        let stopListening: (() => void) | undefined;
-        void import("../domain/items/alecaFrameLocalRuntime")
-            .then((module) => {
-                if (!mounted) return;
-                stopListening = module.listenForAlecaFrameUpdates();
-                return module.activateAlecaFrameSupplement();
-            })
-            .catch(() => undefined);
-        return () => { mounted = false; stopListening?.(); };
-    }, []);
     const [searchDetailRef, closeSearchDetail, navigateSearchDetail, canGoBackSearchDetail, goBackSearchDetail] = useSearchDetailState();
     const activePage = useTrackerStore((s) => s.state.ui.activePage);
     const ActivePage = PAGE_COMPONENTS[activePage];
@@ -278,15 +264,14 @@ export default function App() {
         <div className="wf-app-root min-h-screen bg-[color:var(--wf-bg-app)] text-[color:var(--wf-text)]">
             <Shell>
                 <Suspense fallback={<PageLoadingFallback />}>
-                    <ErrorBoundary key={`${activePage}:${activePage === "imports" ? 0 : supplementRevision}`} page={activePage}>
+                    <ErrorBoundary key={activePage} page={activePage}>
                         <ActivePage />
                     </ErrorBoundary>
                 </Suspense>
             </Shell>
             {searchDetailRef ? (
                 <SearchDetailPanel
-                    key={supplementRevision}
-                    detailRef={searchDetailRef}
+                        detailRef={searchDetailRef}
                     onClose={closeSearchDetail}
                     onNavigate={(ref) => navigateSearchDetail(ref)}
                     canGoBack={canGoBackSearchDetail}

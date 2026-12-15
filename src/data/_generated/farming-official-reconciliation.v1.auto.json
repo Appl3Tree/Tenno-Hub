@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "parsedBySection": {
+    "Missions": 10560,
+    "Relics": 20048,
+    "Keys": 668,
+    "Dynamic Location Rewards": 781,
+    "Sorties": 17,
+    "Cetus Bounty Rewards": 711,
+    "Orb Vallis Bounty Rewards": 474,
+    "Cambion Drift Bounty Rewards": 893,
+    "Zariman Bounty Rewards": 43,
+    "Albrecht's Laboratories Bounty Rewards": 41,
+    "Hex Bounty Rewards": 59,
+    "Mod Drops by Source": 7512,
+    "Blueprint/Item Drops by Source": 575,
+    "Resource Drops by Source": 1711,
+    "Additional Item Drops by Source": 76
+  },
+  "matched": 33532,
+  "unchangedRoutes": 31388,
+  "unmatched": 10628,
+  "ambiguous": 9,
+  "correctedRoutes": 1376,
+  "conflictingOfficialContexts": 143,
+  "bySection": {
+    "Missions": {
+      "matched": 6007,
+      "unmatched": 4544,
+      "ambiguous": 9
+    },
+    "Relics": {
+      "matched": 20032,
+      "unmatched": 16,
+      "ambiguous": 0
+    },
+    "Keys": {
+      "matched": 338,
+      "unmatched": 330,
+      "ambiguous": 0
+    },
+    "Dynamic Location Rewards": {
+      "matched": 657,
+      "unmatched": 124,
+      "ambiguous": 0
+    },
+    "Sorties": {
+      "matched": 5,
+      "unmatched": 12,
+      "ambiguous": 0
+    },
+    "Cetus Bounty Rewards": {
+      "matched": 531,
+      "unmatched": 180,
+      "ambiguous": 0
+    },
+    "Orb Vallis Bounty Rewards": {
+      "matched": 339,
+      "unmatched": 135,
+      "ambiguous": 0
+    },
+    "Cambion Drift Bounty Rewards": {
+      "matched": 785,
+      "unmatched": 108,
+      "ambiguous": 0
+    },
+    "Zariman Bounty Rewards": {
+      "matched": 0,
+      "unmatched": 43,
+      "ambiguous": 0
+    },
+    "Albrecht's Laboratories Bounty Rewards": {
+      "matched": 0,
+      "unmatched": 41,
+      "ambiguous": 0
+    },
+    "Hex Bounty Rewards": {
+      "matched": 0,
+      "unmatched": 59,
+      "ambiguous": 0
+    },
+    "Mod Drops by Source": {
+      "matched": 3402,
+      "unmatched": 4110,
+      "ambiguous": 0
+    },
+    "Blueprint/Item Drops by Source": {
+      "matched": 559,
+      "unmatched": 16,
+      "ambiguous": 0
+    },
+    "Resource Drops by Source": {
+      "matched": 825,
+      "unmatched": 886,
+      "ambiguous": 0
+    },
+    "Additional Item Drops by Source": {
+      "matched": 52,
+      "unmatched": 24,
+      "ambiguous": 0
+    }
+  },
+  "addedRoutes": 9,
+  "limitations": [
+    "Only exact reward identities and matching source contexts are verified.",
+    "Unmatched official rows do not establish unavailability."
+  ]
+}

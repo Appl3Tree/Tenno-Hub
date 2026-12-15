@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "redistribution": "written-permission-confirmed-by-maintainer",
+  "archiveSha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+  "snapshotSha256": "016b514036661b1e5fa7ac262f9f4c93eb68bca1b2434fa00a5d6d2885c411b8",
+  "counts": {
+    "items": 20260,
+    "recipes": 1326,
+    "routes": 61172
+  }
+}

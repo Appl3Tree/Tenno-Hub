@@ -4,6 +4,7 @@ import { SOURCE_CATALOG, SOURCE_INDEX } from "./sourceCatalog";
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId } from "../items/itemAcquisition";
 import { normalizeSourceId } from "../../domain/ids/sourceIds";
+import legacySourceHints from "../../data/_generated/item-acquisition.byCatalogId.auto.json";
 
 type ValidationIssue = {
     code: string;
@@ -189,7 +190,16 @@ export function validateSources(): { issues: ValidationIssue[] } {
         });
     }
 
-    // 5) Unused curated leaves: allow, but surface them clearly (you decide whether to delete or fill)
+    // Legacy hints still reference taxonomy during generation. Count those
+    // references for registry usage only, never as actionable routes.
+    for (const indices of Object.values(legacySourceHints.byCatalogId)) {
+        for (const index of indices) {
+            const id = legacySourceHints.sourcePool[index];
+            if (id) used.set(id, (used.get(id) ?? 0) + 1);
+        }
+    }
+
+    // 5) Surface curated leaves without production or generator references.
     for (const sid of leaves) {
         const count = used.get(sid) ?? 0;
         if (count === 0 && !isExpectedUnusedCuratedLeaf(sid)) {

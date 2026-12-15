@@ -1,6 +1,57 @@
 # Farming Planner correctness and performance benchmark
 
-## In-app browser measurement
+## Production build measurements
+
+### Compact route access index
+
+The access index interns source IDs, prerequisite lists and access entries.
+Consumers decode only the requested item and source. Production validation
+compares every decoded entry with the full route-derived index.
+
+On this Windows Node host, the expanded index was 4,072,235 bytes and the
+compact index 596,973 bytes. Gzip sizes were 145,119 and 93,731 bytes. Five
+isolated parses with explicit garbage collection gave median times of 15.17 ms
+and 2.90 ms. The last parse increased heap use by 4.56 and 1.08 MiB respectively.
+The benchmark runs alongside other checks, so timings can vary. The current
+`npm run benchmark:farming-planner` reports compact index parsing and lookup.
+
+The current architecture removes the browser archive decoder and local game
+database. Run `npm run benchmark:farming-planner` for reproducible Node
+decompression, parsing, memory and goal recomputation measurements. The browser
+benchmark at `/Tenno-Hub/benchmarks/farming-planner.html` measures the
+production route assets and synthetic goals. Earlier browser measurements
+below include a superseded archive workflow and do not establish current
+browser or mobile performance.
+
+## Current in-app production measurement
+
+The compiled source catalog replaces runtime construction from the upstream
+item feed. The production benchmark matched 6,261 routes for 189 requested
+IDs across the full snapshot and 97 buckets. At 1280×720 the first module load
+took 1,141.5 ms and first plan 66.6 ms. A repeat in the same tab took 0.9 ms and
+50.4 ms. At 390×844 the first module load took 1,207.8 ms and first plan 60.8 ms.
+The browser reported 5,102,915 encoded script bytes across 21 requests.
+
+Desktop reload/cache full parsing took 242.2/187.5 ms. The on-demand bucket
+fetched in 23.2/10.5 ms and contained 1,481,161 decoded bytes. The all-bucket
+stress case took 587.9/911.1 ms. Goal recomputation ranged from 34.1 to 42.4 ms.
+At phone size full parsing took 264.6/188.8 ms, on-demand fetch 20/13 ms,
+stress 619.8/909.2 ms and recomputation 33.6–39.3 ms.
+
+The full response contains 131,978,620 decoded bytes. Desktop reported heap
+rose from about 10 MB to 325 MB after modules and 1.46 GB after the stress
+case. The phone-layout run inherited the earlier tab's heap, so its absolute
+heap values cannot isolate a cold mobile baseline. Maximum timer lag was
+527.1 ms on desktop and 562.7 ms at phone size during the combined benchmark.
+The benchmark retains both representations and does not measure production peak
+memory. These are desktop-browser viewport tests, not physical phone results.
+
+Node measured 7,749,174 compressed bytes, 131,978,620 decoded bytes,
+242.96 ms decompression, 933.61 ms parsing, 258.6 MiB heap growth and
+538.27 MiB RSS growth. Other validation jobs ran concurrently. Reproduce with
+`npm run benchmark:farming-planner`.
+
+## Earlier in-app browser measurement
 
 The final production build was measured in the in-app browser after the mission identity update. At 1280×720, the full response contained 91,713,296 bytes and parsed in 107.4/96.9 ms on reload/cache; one on-demand bucket contained 787,138 bytes and fetched in 6/8 ms. The 83-bucket stress case took 311.8/543.7 ms and matched 3,840 route IDs. Goal recomputation ranged from 7.0 to 12.6 ms. Maximum timer lag was 751.7 ms while retaining both representations.
 

@@ -1,6 +1,5 @@
 import { getAllRelicRewardItemIds } from "../../domain/catalog/relicCatalog";
 import { buildCatalogSharedRequirementPlan } from "./sharedRequirementCatalog";
-import { getAlecaFrameRuntime } from "../items/alecaFrameLocalSupplement";
 
 type GoalLike = {
     id: string;
@@ -16,14 +15,9 @@ type InventoryLike = {
     arcaneRanks?: Record<string, Record<string, number>>;
 };
 
-let relicRewardIndex = { revision: -1, ids: new Set<string>() };
-
+let relicRewardIndex: Set<string> | null = null;
 function getRelicRewardItemIds(): ReadonlySet<string> {
-    const revision = getAlecaFrameRuntime().revision;
-    if (relicRewardIndex.revision !== revision) {
-        relicRewardIndex = { revision, ids: new Set(getAllRelicRewardItemIds()) };
-    }
-    return relicRewardIndex.ids;
+    return relicRewardIndex ??= new Set(getAllRelicRewardItemIds());
 }
 
 /**

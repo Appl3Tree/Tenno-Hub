@@ -1,5 +1,40 @@
 # Farming Planner overhaul work status
 
+## Current production checkpoint
+
+- Branch `codex/farming-planner-overhaul`, draft [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473).
+- The browser game-data import and IndexedDB overlay were removed. Personal
+  inventory import remains local.
+- The approved build input feeds the production catalog, recipes, routes,
+  relic tables, source access and reverse dependencies. CI preserves the
+  checked-in input without an installed AlecaFrame archive.
+- The maintainer confirmed written permission for derived global data.
+  Archive and personal files remain excluded.
+- M0 remains open for bounded regression comparison. M1 and M3 have production
+  integration and focused cross-feature checks. M2 remains open with 1,451
+  unresolved IDs and 17,713 unclassified candidate routes. M4 remains open
+  because many availability and prerequisite states lack evidence. M5 remains
+  open while regression comparison is completed.
+- Current browser benchmarks and real-account validation are recorded in the
+  benchmark and validation docs.
+- Exact Clan research fields resolved 137 displayable IDs. The remaining 684
+  legacy-hint gaps need exact source evidence. Verify route-specific
+  progression evidence and investigate the remaining gaps. Keep the pull
+  request in draft.
+
+| Milestone | Current status | Remaining acceptance work |
+| --- | --- | --- |
+| M0 | Partial | Complete paired optimizer shards and isolate timeouts. |
+| M1 | Partial | Unified production integration passes focused checks; unresolved upstream identities remain. |
+| M2 | Partial | Resolve or classify 1,451 acquisition gaps and 17,713 unclassified candidate routes. |
+| M3 | Partial | Shared allocation passes account scenarios; persisted Foundry-job evidence remains unavailable. |
+| M4 | Partial | Verify additional route-specific availability and prerequisites. |
+| M5 | Partial | Complete regression comparison and review outstanding failures before release. |
+
+## Historical checkpoints
+
+The previous checkpoint below describes the superseded local import design.
+
 Updated: 2026-12-14
 
 ## Current checkpoint

@@ -226,7 +226,7 @@
     {
       "source": "maintainer",
       "dataset": "scripts/data/farmingPlannerOverrides.v1.json",
-      "sha256": "9544e07ec3ae7b61e1ff18db4a4be5a13bff1c92dbe3a6576ab95d6bfcfb6e46",
+      "sha256": "64d4038bd369b8440b77dd2e4dc1c6c4032d6c4fd0f9e7b936fbcfd973dc9b50",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -236,6 +236,156 @@
       "sha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
       "observedDate": "2026-12-14",
       "sourceUrl": "https://www.warframe.com/droptables",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "custom/crafting.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "custom/basic.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Arcanes.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Arch-Gun.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Arch-Melee.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Archwing.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Components.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Fish.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Gear.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Glyphs.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Honoria.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Melee.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Misc.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Mods.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Pets.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Primary.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Railjack.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Relics.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Resources.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Secondary.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/SentinelWeapons.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Sentinels.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Sigils.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Skins.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Warframes.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
       "licenseDisposition": "permitted"
     }
   ],
@@ -255,9 +405,9 @@
     "resolvedSourceRows": 7591,
     "unmatchedLabels": -7860,
     "ambiguousLabels": 269,
-    "rawDropRouteCount": 7420,
-    "allRouteCount": 8430,
-    "routeRewardCatalogIds": 1944,
+    "rawDropRouteCount": 13724,
+    "allRouteCount": 14733,
+    "routeRewardCatalogIds": 2289,
     "displayableCoverage": null
   },
   "current": {
@@ -266,21 +416,21 @@
     "unmatchedLabels": 4893,
     "ambiguousLabels": 8691,
     "addedMarketRoutes": 581,
-    "addedMaintainerRoutes": 429,
+    "addedMaintainerRoutes": 428,
     "duplicateRowsRemoved": 511,
-    "routeCount": 42814,
-    "routeRewardCatalogIds": 4536,
-    "routeRewardCatalogIdsOutsideDisplayable": 1836,
+    "routeCount": 49117,
+    "routeRewardCatalogIds": 4881,
+    "routeRewardCatalogIdsOutsideDisplayable": 1991,
     "displayableCatalogItems": 5998,
-    "catalogItemsWithRoutes": 2700,
-    "catalogItemsWithoutRoutes": 3298,
+    "catalogItemsWithRoutes": 2890,
+    "catalogItemsWithoutRoutes": 3108,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 23,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 3291
+      "unclassifiedGap": 3101
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -315,13 +465,13 @@
       },
       "component": {
         "total": 1376,
-        "withRoutes": 725,
-        "withoutRoutes": 651
+        "withRoutes": 731,
+        "withoutRoutes": 645
       },
       "Components": {
         "total": 1936,
-        "withRoutes": 1201,
-        "withoutRoutes": 735
+        "withRoutes": 1316,
+        "withoutRoutes": 620
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -490,8 +640,8 @@
       },
       "Misc": {
         "total": 1320,
-        "withRoutes": 300,
-        "withoutRoutes": 1020
+        "withRoutes": 346,
+        "withoutRoutes": 974
       },
       "MiscItems": {
         "total": 2,
@@ -580,8 +730,8 @@
       },
       "Recipes": {
         "total": 213,
-        "withRoutes": 0,
-        "withoutRoutes": 213
+        "withRoutes": 1,
+        "withoutRoutes": 212
       },
       "resource": {
         "total": 323,
@@ -590,8 +740,8 @@
       },
       "Resources": {
         "total": 257,
-        "withRoutes": 129,
-        "withoutRoutes": 128
+        "withRoutes": 128,
+        "withoutRoutes": 129
       },
       "secondary": {
         "total": 163,
@@ -630,8 +780,8 @@
       },
       "unclassified": {
         "total": 444,
-        "withRoutes": 368,
-        "withoutRoutes": 76
+        "withRoutes": 398,
+        "withoutRoutes": 46
       },
       "unique": {
         "total": 22,
@@ -665,50 +815,50 @@
       }
     },
     "bySourceKind": {
-      "circuit": 11,
-      "clan": 53,
-      "enemy": 9390,
+      "circuit": 56,
+      "clan": 198,
+      "enemy": 4884,
       "event": 143,
-      "invasion": 83,
+      "invasion": 75,
       "market": 581,
-      "mission": 10107,
+      "mission": 20768,
       "nightwave": 36,
       "other": 142,
       "quest": 58,
-      "relic": 20124,
-      "vendor": 2086
+      "relic": 20372,
+      "vendor": 1804
     },
     "byChanceKnowledge": {
-      "conditional": 9209,
-      "known": 30530,
-      "unknown": 3075
+      "conditional": 4646,
+      "known": 30606,
+      "unknown": 13865
     },
     "byCostKnowledge": {
-      "known": 2538,
-      "none": 24854,
+      "known": 2256,
+      "none": 20328,
       "partially-known": 36,
-      "unknown": 15386
+      "unknown": 26497
     },
     "byPrerequisiteKnowledge": {
-      "partially-known": 386,
-      "unknown": 42428
+      "partially-known": 621,
+      "unknown": 48496
     },
     "byAvailability": {
       "retired": 23,
-      "unknown": 42791
+      "unknown": 49094
     },
     "maintainerOverrides": {
       "schemaVersion": 1,
       "revision": "2026-12-14",
-      "configuredCount": 0,
-      "appliedInAcquisitionGenerator": 0,
+      "configuredCount": 1,
+      "appliedInAcquisitionGenerator": 1,
       "staleCount": 0,
       "staleIds": [],
       "byEntity": {
         "item": 0,
         "alias": 0,
         "recipe": 0,
-        "source": 0,
+        "source": 1,
         "prerequisite": 0,
         "route": 0
       }

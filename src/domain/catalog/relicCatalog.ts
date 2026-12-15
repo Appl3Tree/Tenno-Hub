@@ -3,7 +3,8 @@
 
 import relicsDropRaw from "../../data/_generated/relics-lean.auto.json";
 import exactRelicRewardIdentityRows from "../../data/_generated/relic-reward-identities.v2.auto.json";
-import { getAlecaFrameRuntime } from "../items/alecaFrameLocalSupplement";
+import approvedRelics from "../../data/_generated/farming-relics.v1.auto.json";
+import type { LocalRelicEntry } from "../items/alecaFrameRelicIndex";
 
 export type RelicTier = "Lith" | "Meso" | "Neo" | "Axi";
 export type RelicRarity = "Common" | "Uncommon" | "Rare";
@@ -39,7 +40,6 @@ export interface RelicEntry {
     isActive: boolean;
     /** A local table alone does not establish current mission availability. */
     availabilityUnknown?: boolean;
-    localSupplement?: boolean;
 }
 
 // ---- Parse relics.json (drop data) ----
@@ -125,21 +125,26 @@ function normalizeRewardName(name: string): string {
 }
 
 function getRelicModel(): RelicModel {
-    const local = getAlecaFrameRuntime();
-    if (relicModel?.revision === local.revision) return relicModel.model;
+    if (relicModel) return relicModel.model;
     const byKey = new Map(_relicByKey);
-    for (const entry of local.relics) {
+    for (const entry of approvedRelics as LocalRelicEntry[]) {
         const existing = byKey.get(entry.key);
         if (!existing) {
             byKey.set(entry.key, {
                 key: entry.key, tier: entry.tier, relicName: entry.relicName, displayName: entry.displayName,
-                rewards: entry.rewards, missions: [], isActive: false, availabilityUnknown: true, localSupplement: true,
+                rewards: entry.rewards, missions: [], isActive: false, availabilityUnknown: true,
             });
             continue;
         }
-        // Public drop tables retain their probabilities and identities. A local
-        // exact identity may fill an unresolved slot only within this relic and
-        // only when both the label and slot chance agree uniquely.
+        // Complete reconciled tables carry the same probabilities and exact
+        // identities as the production acquisition routes.
+        const total = entry.rewards.reduce((sum, reward) => sum + reward.chance, 0);
+        if (entry.rewards.length === 6 && Math.abs(total - 100) <= 0.1) {
+            byKey.set(entry.key, { ...existing, rewards: entry.rewards });
+            continue;
+        }
+        // Partial tables can resolve a public slot only when its label and
+        // probability uniquely agree.
         const rewards = existing.rewards.map((reward) => {
             if (reward.catalogId) return reward;
             const matches = entry.rewards.filter((candidate) =>
@@ -147,7 +152,7 @@ function getRelicModel(): RelicModel {
                 && Math.abs(candidate.chance - reward.chance) <= 0.01);
             return matches.length === 1 ? { ...reward, catalogId: matches[0]!.catalogId } : reward;
         });
-        byKey.set(entry.key, { ...existing, rewards, localSupplement: true });
+        byKey.set(entry.key, { ...existing, rewards });
     }
     const byName = new Map<string, string[]>();
     const byId = new Map<string, string[]>();
@@ -164,7 +169,7 @@ function getRelicModel(): RelicModel {
         }
     }
     const model = { byKey, byName, byId };
-    relicModel = { revision: local.revision, model };
+    relicModel = { revision: 0, model };
     return model;
 }
 

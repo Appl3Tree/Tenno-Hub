@@ -27,6 +27,7 @@ describe("acquisition availability evidence", () => {
     });
     it("distinguishes retired, event, rotational, and unknown sources", () => {
         expect(classifyRouteAvailability(route({ sourceKind: "event" }))).toBe("event-limited");
+        expect(classifyRouteAvailability(route({ sourceKind: "mission", context: { nodeId: "test", isEvent: true } }))).toBe("event-limited");
         expect(classifyRouteAvailability(route({ sourceKind: "nightwave" }))).toBe("unknown");
         expect(classifyRouteAvailability(route({ sourceKind: "invasion" }))).toBe("rotational");
         expect(classifyRouteAvailability(route({ availability: "retired" }))).toBe("retired");

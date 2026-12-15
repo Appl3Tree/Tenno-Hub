@@ -7,6 +7,7 @@ import publicExportItemsJson from "../../data/_generated/public-export-items.aut
 import publicExportUpgradesJson from "../../data/_generated/public-export-mods.auto.json";
 import legacyUpgradesJson from "../../data/_generated/legacy-upgrades.auto.json";
 import farmingItemOverrides from "../../data/_generated/farming-item-overrides.v1.auto.json";
+import approvedFarmingItems from "../../data/_generated/farming-items.v1.auto.json";
 
 import modsJson from "../../data/_generated/mods-lean.auto.json";
 
@@ -568,7 +569,7 @@ function extendAllowWithRecipesProducingAllowed(
     return out;
 }
 
-export function buildFullCatalog(): FullCatalog {
+export function buildFullCatalog(includeApproved = true): FullCatalog {
     const wfcdMapRaw = parseJsonMap("_generated/wfcd-items.byCatalogId.auto", wfcdItemsJson);
 
     const wfcdItemsByPath: Record<string, any> = {};
@@ -732,78 +733,34 @@ export function buildFullCatalog(): FullCatalog {
     ingestMap("rivens", rivensMap);
     ingestMap("moddescriptions", moddescriptionsMap);
 
-    const itemIds = idsBySource.items.slice();
-
-    const inventoryItemIds = itemIds.filter((id) => {
-        const rec = recordsById[id];
-        if (!rec) return false;
-        return inventoryAllow.has(rec.path);
-    });
-
-    const displayableItemIds = displayableIdsBySource.items.slice();
-
-    const displayableInventoryItemIds = displayableItemIds.filter((id) => {
-        const rec = recordsById[id];
-        if (!rec) return false;
-        return inventoryAllow.has(rec.path);
-    });
-
-    const countsBySource: Record<CatalogSource, number> = {
-        items: idsBySource.items.length,
-        mods: idsBySource.mods.length,
-        modsets: idsBySource.modsets.length,
-        rivens: idsBySource.rivens.length,
-        moddescriptions: idsBySource.moddescriptions.length
-    };
-
-    const displayableCountsBySource: Record<CatalogSource, number> = {
-        items: displayableIdsBySource.items.length,
-        mods: displayableIdsBySource.mods.length,
-        modsets: displayableIdsBySource.modsets.length,
-        rivens: displayableIdsBySource.rivens.length,
-        moddescriptions: displayableIdsBySource.moddescriptions.length
-    };
-
-    const totalCount =
-        countsBySource.items +
-        countsBySource.mods +
-        countsBySource.modsets +
-        countsBySource.rivens +
-        countsBySource.moddescriptions;
-
-    const totalDisplayableCount =
-        displayableCountsBySource.items +
-        displayableCountsBySource.mods +
-        displayableCountsBySource.modsets +
-        displayableCountsBySource.rivens +
-        displayableCountsBySource.moddescriptions;
-
-    return {
-        recordsById,
-        idsBySource,
-        displayableIdsBySource,
-
-        itemIds,
-        inventoryItemIds,
-
-        displayableItemIds,
-        displayableInventoryItemIds,
-
-        nameIndex,
-        categoryIndex,
-
-        stats: {
-            countsBySource,
-            displayableCountsBySource,
-            missingNameBySource,
-            totalCount,
-            totalDisplayableCount,
-
-            inventoryAllowCount: inventoryAllow.size,
-            inventoryItemCount: inventoryItemIds.length,
-            displayableInventoryItemCount: displayableInventoryItemIds.length
-        }
-    };
+    // Exact Lotus identities from the approved build input join the catalog
+    // before indexes and maintainer overrides are applied.
+    for (const item of includeApproved ? approvedFarmingItems : []) {
+        const source = item.catalogId.startsWith("mods:") ? "mods" : item.catalogId.startsWith("items:") ? "items" : null;
+        if (!source || item.catalogId !== `${source}:${item.lotusPath}`) continue;
+        const id = item.catalogId as CatalogId;
+        const current = recordsById[id];
+        const raw = current?.raw && typeof current.raw === "object" && !Array.isArray(current.raw)
+            ? current.raw as Record<string, unknown> : {};
+        const pathLabel = item.lotusPath.slice(item.lotusPath.lastIndexOf("/") + 1).toLowerCase();
+        const weakName = !item.displayName || item.displayName.toLowerCase().replace(/[^a-z0-9]/g, "") === pathLabel.replace(/[^a-z0-9]/g, "");
+        const normalizeLabel = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const currentIsMoreSpecific = current?.isDisplayable && (
+            (item.aliases.some((alias) => normalizeLabel(alias) === normalizeLabel(current.displayName))
+                && current.displayName.length > (item.displayName?.length ?? 0))
+            || (item.kind === "component" && /\bblueprint$/i.test(item.displayName ?? "")
+                && !/\bblueprint$/i.test(current.displayName))
+        );
+        const displayName = (weakName || currentIsMoreSpecific) && current?.isDisplayable ? current.displayName
+            : item.displayName ?? current?.displayName ?? item.lotusPath;
+        recordsById[id] = {
+            id, source, path: item.lotusPath, displayName, isDisplayable: displayName !== item.lotusPath,
+            ...(source === "items" ? { isInventoryItem: current?.isInventoryItem ?? inventoryAllow.has(item.lotusPath) } : {}),
+            categories: current?.categories.length ? current.categories : item.categories,
+            raw: { ...raw, rawAlecaFrame: item },
+        };
+    }
+    return rebuildFullCatalogFromRecords(recordsById);
 }
 
 function applyGeneratedItemOverrides(base: FullCatalog, rawOverrides: unknown): FullCatalog {
@@ -851,57 +808,5 @@ function applyGeneratedItemOverrides(base: FullCatalog, rawOverrides: unknown): 
 }
 
 export const FULL_CATALOG_BASE: FullCatalog = buildFullCatalog();
-const GENERATED_ITEM_OVERRIDE_DOCUMENT = farmingItemOverrides as {
-    overrides?: Array<{ targetKey?: unknown; operation?: unknown }>;
-};
-const GENERATED_ITEM_OVERRIDE_BY_ID = new Map(
-    (Array.isArray(GENERATED_ITEM_OVERRIDE_DOCUMENT.overrides) ? GENERATED_ITEM_OVERRIDE_DOCUMENT.overrides : [])
-        .filter((override): override is { targetKey: string; operation: string } =>
-            typeof override.targetKey === "string" && typeof override.operation === "string")
-        .map((override) => [override.targetKey, override.operation] as const),
-);
-
 export const FULL_CATALOG: FullCatalog = applyGeneratedItemOverrides(FULL_CATALOG_BASE, farmingItemOverrides);
-
-/**
- * Installs or removes the local-only AlecaFrame catalog overlay. The public
- * generated catalog remains the base; field-level maintainer patches retain
- * precedence, while exact AlecaFrame metadata fills gaps and supersedes the
- * lower-priority WFCD/PEP/Overframe display fields for this browser profile.
- */
-export function installAlecaFrameCatalogOverlay(
-    items: ReadonlyArray<{ catalogId: string; lotusPath: string; displayName: string | null; categories: string[]; kind: string; evidence: unknown[] }>,
-): void {
-    const base = applyGeneratedItemOverrides(FULL_CATALOG_BASE, farmingItemOverrides);
-    const records: Record<string, unknown> = { ...base.recordsById };
-    for (const item of items) {
-        const source = item.catalogId.startsWith("mods:") ? "mods" : item.catalogId.startsWith("items:") ? "items" : null;
-        if (!source || item.catalogId !== `${source}:${item.lotusPath}`) continue;
-        if (GENERATED_ITEM_OVERRIDE_BY_ID.get(item.catalogId) === "remove") continue;
-
-        const current = records[item.catalogId] as CatalogRecordBase | undefined;
-        const rawCurrent = current?.raw && typeof current.raw === "object" && !Array.isArray(current.raw)
-            ? current.raw as Record<string, unknown>
-            : {};
-        const maintained = GENERATED_ITEM_OVERRIDE_BY_ID.has(item.catalogId);
-        const displayName = maintained
-            ? current?.displayName ?? item.displayName ?? item.lotusPath
-            : item.displayName ?? current?.displayName ?? item.lotusPath;
-        const categories = [...new Set([...(current?.categories ?? []), ...item.categories])].sort((a, b) => a.localeCompare(b));
-        records[item.catalogId] = {
-            id: item.catalogId as CatalogId,
-            source,
-            path: item.lotusPath,
-            displayName,
-            isDisplayable: displayName !== item.lotusPath,
-            // A classified archive record can still be an internal game record.
-            // Preserve the public inventory allowlist; new identities remain
-            // searchable without silently becoming inventory entries.
-            ...(source === "items" ? { isInventoryItem: current?.isInventoryItem ?? false } : {}),
-            categories,
-            raw: { ...rawCurrent, rawAlecaFrame: item },
-        } satisfies CatalogRecordBase;
-    }
-    Object.assign(FULL_CATALOG, rebuildFullCatalogFromRecords(records));
-}
 

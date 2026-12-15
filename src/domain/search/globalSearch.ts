@@ -2,7 +2,7 @@ import ALL_RAW from "../../data/_generated/warframe-items-all-lean.auto.json";
 import { FULL_CATALOG, type CatalogId, type CatalogSource } from "../catalog/loadFullCatalog";
 import { getManualReleaseDateFallback, withManualReleaseDateFallback } from "../../catalog/items/manualReleaseDates";
 import type { SearchDetailRef } from "./searchDetailHash";
-import { getAlecaFrameRuntime } from "../items/alecaFrameLocalSupplement";
+import approvedItems from "../../data/_generated/farming-items.v1.auto.json";
 
 export { buildSearchDetailHash, buildSearchDetailHref, parseSearchDetailHash } from "./searchDetailHash";
 export type { SearchDetailRef } from "./searchDetailHash";
@@ -221,10 +221,9 @@ const ENTITY_DATA_BY_ID = new Map<string, SearchEntityRecord>(
 let searchOverlay: { revision: number; entities: SearchEntityResult[]; byKey: Map<string, SearchEntityResult> } | null = null;
 
 function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<string, SearchEntityResult> } {
-    const local = getAlecaFrameRuntime();
-    if (searchOverlay?.revision === local.revision) return searchOverlay;
+    if (searchOverlay) return searchOverlay;
     const byKey = new Map(ENTITY_BY_KEY);
-    for (const item of local.items) {
+    for (const item of approvedItems) {
         const record = FULL_CATALOG.recordsById[item.catalogId as CatalogId];
         if (!record?.isDisplayable || !item.displayName) continue;
         const path = item.lotusPath;
@@ -236,10 +235,10 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
         byKey.set(`${kind}:${path}`, {
             kind, id: path, name: record.displayName, subtitle,
             summary: existing?.summary ?? subtitle,
-            keywords: [...new Set([...(existing?.keywords ?? []), ...record.categories, ...item.aliases.map((alias) => alias.value)])],
+            keywords: [...new Set([...(existing?.keywords ?? []), ...record.categories, ...item.aliases])],
         });
     }
-    searchOverlay = { revision: local.revision, entities: [...byKey.values()], byKey };
+    searchOverlay = { revision: 0, entities: [...byKey.values()], byKey };
     return searchOverlay;
 }
 

@@ -1,5 +1,62 @@
 # Farming Planner data architecture
 
+## Production deployment model
+
+The deployed application uses one catalog, recipe graph, acquisition index and
+relic model. Visitors receive these without importing game data. The personal
+`lastData.dat` importer remains local to the browser and never supplies shared
+game data.
+
+Maintainers refresh the approved global contribution with
+`npm run refresh:alecaframe` or
+`npm run refresh:alecaframe -- --archive <json.7z>`. The command checks the
+archive hash, validates the global-only normalization, reports record changes,
+generates production data and runs integrity checks. Failed generation restores
+the previous managed outputs. The default archive is
+`%LOCALAPPDATA%\AlecaFrame\cachedData\json.7z`.
+
+The checked-in `scripts/data/alecaframe-approved.v1.json.gz` is a normalized
+build input. Its checksum and maintainer-confirmed written redistribution
+permission are recorded in the adjacent metadata file. The raw archive and
+personal saves are excluded. CI reads the approved input and never discovers
+the local archive. Missing or mismatched input stops generation.
+
+`generate:data` projects exact identities, compiles the shared recipe and
+reverse-dependency indexes, and reconciles acquisition routes. Official evidence
+has priority over AlecaFrame and Wiki evidence for the same context and field.
+Explicit maintainer corrections apply last. Distinct acquisition methods remain
+separate. Unclassified locations and conflicting fields remain unknown and are
+reported in `farming-alecaframe-reconciliation.v1.auto.json`.
+
+Partial prerequisite evidence survives reconciliation when a higher-priority
+complete list is unavailable. Exact Overframe research ingredient fields also
+identify Clan research blueprints. The generator retains generic research when
+the source path does not establish a specific lab.
+
+The source catalog is also compiled during generation. Runtime consumers read
+the generated source index and the shared override rules without rebuilding
+the source catalog from the full upstream item feed. The official refresh
+parses the complete published drop-table page into a versioned compressed
+snapshot. CI can regenerate from that snapshot and the approved AlecaFrame
+input without access to the maintainer's installation.
+
+The pinned Wiki Circuit table supplies exact adapter rewards and week labels.
+Its routes retain the separate Cavalero purchase option and its Platinum cost.
+The vendor identity is a versioned source override with Wiki evidence.
+
+The production route buckets, source index, route access index and intact relic
+tables derive from the same reconciled routes. Relic tables with incomplete
+evidence retain the public fallback and only resolve uniquely matching slots.
+The access index interns repeated source, prerequisite and access records.
+Runtime consumers decode the requested item and source on demand.
+The catalog, crafting trees, shared requirements, goals, farming and relic
+views read these production artifacts.
+
+## Historical checkpoints
+
+The sections below record earlier implementations and measurements. Their
+references to browser-local game-data imports describe superseded checkpoints.
+
 ## Current runtime architecture
 
 The public catalog and compact source index work without an import. Imports & Backups can select a user-supplied archive for processing in a browser Worker. The normalized supplement is stored atomically in IndexedDB and can be inspected, replaced, validated or removed. The raw archive and personal save are never bundled or sent to a server. The local overlay supplies exact identities, recipes, routes and relic tables to the same shared models used by all planner features.

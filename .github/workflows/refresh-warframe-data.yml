@@ -52,6 +52,11 @@ jobs:
       - name: Refresh upstream and generated data
         run: npm run refresh:data
 
+      - name: Verify approved AlecaFrame input was preserved
+        run: |
+          git diff --exit-code -- scripts/data/alecaframe-approved.v1.json.gz scripts/data/alecaframe-approved.v1.json.gz.meta.json
+          npm run validate:farming-production
+
       - name: Validate raw feed structure and known upstream defects
         run: npm run validate:external-data:refresh
 
@@ -78,6 +83,9 @@ jobs:
             external/warframe-drop-data/raw \
             external/warframe-items/raw \
             external/warframe-public-export-plus/raw \
+            scripts/data/official-drop-rows.v1.json.gz \
+            scripts/data/wiki-circuit-rewards.v1.json \
+            public/data \
             src/data/_generated
 
           if git diff --cached --quiet; then
