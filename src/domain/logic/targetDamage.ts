@@ -1637,9 +1637,11 @@ export function simulateExpectedWeaponEncounter(
         state: EncounterPoolState,
         activeDotStatusSlotIndexes: readonly number[],
     ): string => [
-        encounterStateNumberToPrecision(state.pools.overguard, 11),
-        encounterStateNumberToPrecision(state.pools.shields, 11),
-        encounterStateNumberToPrecision(state.pools.health, 11),
+        // Distinct pool values can straddle a later kill or break threshold.
+        // Preserve the full numeric value when merging histories.
+        state.pools.overguard,
+        state.pools.shields,
+        state.pools.health,
         Number.isFinite(state.enemyShieldGateUntil)
             ? encounterStateNumberToPrecision(state.enemyShieldGateUntil, 12)
             : String(state.enemyShieldGateUntil),

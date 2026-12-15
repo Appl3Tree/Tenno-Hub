@@ -1,3 +1,11 @@
+# D312-POOL-IDENTITY-PRECISION-20261214
+
+The encounter merger previously rounded pool values to 11 significant digits for its state key. Three independent 50% critical hits dealing 1 or 2 damage against 1T Health should leave 999,999,999,995.5 Health. The former merged state left 999,999,999,997; the full numeric pool key now preserves the correct expectation. The regression is in `targetDamage.test.ts`.
+
+On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)`, optimizer-only Braton / Lex / Gram results remain 235,143.747862 / 298,696.248458 / 59,862.383012 DPS. Concurrent local Node runs took 194.15 / 131.46 / 109.27s; timing is uncontrolled. No new exact neighborhood scan was performed. The full target-damage file passes 309 tests, and TypeScript and focused ESLint pass.
+
+Reproduce with `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts -t "keeps distinct small hit outcomes on a large health pool"`.
+
 # D311-CROSS-CLASS-SAVED-UNDERFRAME-REPLAY-20261214
 
 The current shared Realistic strict `[0,5s)` scorer replays saved Underframe lists on their captured Grineer targets. Eight slots, Catalyst, up to three Forma, no Arcane or Exilus. The native snapshots have different objectives and may have full conditional stacks; this is a common-model build-choice comparison only.

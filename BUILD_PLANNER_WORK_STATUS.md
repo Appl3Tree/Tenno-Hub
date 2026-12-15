@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D312 pool identity precision)
+
+- Fixed the shared history merger's 11-significant-digit pool keys. Distinct numeric pool values now remain distinct, so later break and kill thresholds can use the correct history. An independent three-hit, 50% critical oracle on 1T Health previously left 1.5 too much Health; the corrected result is **4.5** expected damage and **999,999,999,995.5** remaining.
+- All **309/309** target-damage tests, TypeScript and focused ESLint pass. Braton Prime / Lex Prime / Gram Prime mixed-defense optimizer-only results reproduce **235,143.75 / 298,696.25 / 59,862.38 DPS**. The runs overlapped and took **194.15 / 131.46 / 109.27s** in local Node; these are not controlled latency measurements. Exact winner neighborhoods were not rescanned.
+- Larger distinct state sets can reach existing bounds sooner. See D312 in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D311 cross-class saved Underframe replay)
 
 - On each captured Grineer target, the Realistic strict-window model scores saved Braton Prime / Cedo / Gram Prime lists at **30,700.01 / 9,684.98 / 3,779.66 DPS**. Current optimizer results for Braton and Cedo are **72,455.87 / 27,512.18 DPS**. Gram's search exceeded the audit budget; its previously recorded Tenno-Hub list rescored at **8,980.27 DPS**.

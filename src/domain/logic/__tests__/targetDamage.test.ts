@@ -2551,6 +2551,27 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusDamageByPool.health).toBe(1);
     });
 
+    it("keeps distinct small hit outcomes on a large health pool", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 1e12,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 3,
+            maxDurationSeconds: 3,
+        });
+        // Three independent 1/2-damage hits have mean 4.5. Pool keys must
+        // distinguish the one-point outcomes even on a large target.
+        expect(result.directDamageByPool.health).toBeCloseTo(4.5, 10);
+        expect(result.remainingPools.health).toBe(1e12 - 4.5);
+    });
+
     it("keeps a probabilistic DoT proc cohort attached to its target-death history", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},
