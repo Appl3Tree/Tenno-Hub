@@ -346,6 +346,8 @@ function getAttackDamageMultiplierOutcomes(
     const fractionalProjectile = projectileCount - wholeProjectiles;
     if (mergedProjectileCriticalRoll) {
         const counts = getDiscreteProjectileCountOutcomes(projectileCount);
+        const procWeightedCount = counts.reduce((sum, count) =>
+            sum + count.probability * count.count * count.count, 0) / Math.max(projectileCount, 1e-12);
         const outcomes: AttackDamageMultiplierOutcome[] = [];
         for (const count of counts) {
             for (const hit of projectileOutcomes) {
@@ -355,7 +357,8 @@ function getAttackDamageMultiplierOutcomes(
                     ...(trackFractionalProjectilePresence && fractionalProjectile > 0
                         ? { fractionalProjectilePresence: count.count > wholeProjectiles } : {}),
                     ...(trackProjectileDotCritStatus && hit.dotDamageMultiplierByType
-                        ? { projectileDotDamageMultipliersByType: Array.from({ length: count.count }, () => ({ ...hit.dotDamageMultiplierByType })) }
+                        ? { dotDamageMultiplierByType: Object.fromEntries(Object.entries(hit.dotDamageMultiplierByType)
+                            .map(([type, value]) => [type, value * count.count / Math.max(procWeightedCount, 1e-12)])) }
                         : {}),
                 });
             }
@@ -3025,7 +3028,7 @@ export function simulateExpectedWeaponEncounter(
             hitDamageMultiplierOutcomes.every((outcome) => outcome.dotDamageMultiplierByType !== undefined) &&
             STATUS_DAMAGE_TYPES.some((type) => (baselineDotDamageMultiplierByType[type] ?? 0) > 0);
         const canTrackSingleProjectileDotCritStatus = canTrackProjectileDotCritStatus &&
-            Math.abs(projectileCount - 1) <= 1e-9;
+            (directInput.mergedProjectileCriticalRoll === true || Math.abs(projectileCount - 1) <= 1e-9);
         const normalizedDotSeedMultipliers = (
             multiplierByType: Partial<Record<StatusDamageType, number>> | undefined,
         ): Partial<Record<StatusDamageType, number>> | undefined => {

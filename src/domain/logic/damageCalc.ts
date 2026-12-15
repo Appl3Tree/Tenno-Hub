@@ -2981,6 +2981,14 @@ export function calculateBuild(
     const procSeedDamageRatio = moddedMultishot > 0
         ? (damageWeightedMultishot + springLoadedBroadheadDamageBonus) / moddedMultishot
         : 1;
+    // A held beam combines its rolled multishot into one damage instance. Each
+    // damaging proc uses that instance's damage. Weight the rolled count by the
+    // number of proc opportunities when reporting the average seed per proc.
+    const beamMultishotFraction = moddedMultishot - Math.floor(moddedMultishot);
+    const beamProcSeedScale = weapon.tags.includes("BEAM") && weapon.trigger === "Held" &&
+        pelletHitEstimate === null && moddedMultishot > 0
+        ? moddedMultishot + beamMultishotFraction * (1 - beamMultishotFraction) / moddedMultishot
+        : 1;
     const isCriticalPrecisionBurstAttack = weapon.trigger === "Burst" && weapon.selectedAttackIsAreaDamage === false && (
         (weapon.name === "Tiberon" && weapon.selectedAttackName === "Normal Attack") ||
         (weapon.name === "Tiberon Prime" && weapon.selectedAttackName === "Burst")
@@ -3468,12 +3476,12 @@ export function calculateBuild(
     const dotSeedPerProcBeforeConditionOverload =
         Math.fround(
             Math.fround(Math.fround(totalBase * Math.max(0, 1 + factionDamageBonus)) * critAverageMultiplier) *
-            procSeedDamageRatio,
+            procSeedDamageRatio * beamProcSeedScale,
         );
     const dotSeedPerProc =
         Math.fround(
             Math.fround(Math.fround(conditionOverloadTotalBase * Math.max(0, 1 + factionDamageBonus)) * critAverageMultiplier) *
-            procSeedDamageRatio,
+            procSeedDamageRatio * beamProcSeedScale,
         );
     const externalHeatElementalDamageBonus = Number.isFinite(options.conditionalState?.externalHeatElementalDamageBonus)
         ? Math.max(-1, options.conditionalState?.externalHeatElementalDamageBonus ?? 0)

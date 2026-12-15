@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D412 - Combined beam status damage
+
+Held beam damaging procs now inherit the combined multishot tick's damage. Fractional multishot uses a proc-weighted seed, with bounded critical and rolled-size correlations retained where supported. Independent projectile attacks keep their existing seed. Quanta and Amprex show no improving legal one-mod neighbor across 291 and 238 checks on the mixed Corpus profile. See the benchmark for scope and reproduction.
+
 ## D411 - Continuous beam critical variance
 
 Held attacks on beam weapons now use one critical roll for the combined on-target multishot tick. Fractional multishot remains independently rolled. Pool-threshold and planner integration oracles pass. The shared suite passes 606 tests, and TypeScript, focused lint and production build pass. Synapse and Ignis Wraith have no improving legal one-mod neighbors across 469 checks on mixed Corpus defenses. Status-trigger correlations within a merged beam tick remain bounded approximations.

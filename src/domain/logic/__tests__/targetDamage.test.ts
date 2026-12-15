@@ -5599,6 +5599,58 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.shields).toBeCloseTo(187.5, 10);
     });
 
+    it("retains the rolled beam size in each damaging proc", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 10_000, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0, critMultiplier: 2, expectedProjectiles: 1.5, expectedDamageMultiplier: 1.5,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 0.75,
+            dotDamagePerAttackByType: { slash: 75 }, dotDamagePerApplicationByType: { slash: 100 },
+            attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
+        });
+        // A 50% proc chance on one or two merged beams gives 0.5 × E[M²] × 10 per tick.
+        expect(result.statusDamageByPool.health).toBeCloseTo(12.5, 8);
+    });
+
+    it("keeps the shared beam critical tier attached to its damaging procs", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 }, health: 35, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0.5, critMultiplier: 2, expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 2,
+            dotDamagePerAttackByType: { slash: 120 }, dotDamagePerApplicationByType: { slash: 60 },
+            attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
+        });
+        // Critical ticks kill immediately. The surviving noncritical half receives
+        // two 10 / 1.5 damage Slash ticks from the supplied average seed.
+        expect(result.statusDamageByPool.health).toBeCloseTo(20 / 3, 8);
+    });
+
+    it("correlates fractional beam size, crits and Slash proc damage", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 }, health: 2.5, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0.5, critMultiplier: 2, expectedProjectiles: 1.5, expectedDamageMultiplier: 1.5,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 0.75,
+            dotDamagePerAttackByType: { slash: 6.75 }, dotDamagePerApplicationByType: { slash: 9 },
+            attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
+        });
+        // One/two beams yield 0.6/1.2 noncrit damage per proc. Each has
+        // a 50% proc chance, with one shared critical roll and a 2.5 cap.
+        const expected = 0.25 * 0.9 + 0.25 * 1.8 + 0.125 * (2.4 + 2.5) / 2;
+        expect(result.statusDamageByPool.health).toBeCloseTo(expected, 8);
+    });
+
+    it("retains the shared beam critical tier for the combined Heat stream", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 }, health: 2.5, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0.5, critMultiplier: 2, expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { heat: 1 }, statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { heat: 13.5 }, dotDamagePerApplicationByType: { heat: 13.5 },
+            attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
+        });
+        // One proc occurs with probability 1/2 and two with 1/4. Shared crits
+        // yield 1.5 / 3 damage per proc before the 2.5 Health cap.
+        expect(result.statusDamageByPool.health).toBeCloseTo(1.625, 8);
+    });
+
     it.each([ ["cold", 410], ["puncture", 305] ] as const)("applies %s critical bonuses between projectiles in one volley", (type, expected) => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,

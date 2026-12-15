@@ -45,6 +45,21 @@ function makeWeapon(damage: Partial<WeaponEntry["damage"]>): WeaponEntry {
     };
 }
 
+describe("held beam status damage", () => {
+    it("scales each proc seed by the proc-weighted rolled multishot", () => {
+        const weapon = { ...makeWeapon({ heat: 100 }), critChance: 0, statusChance: 0.5,
+            trigger: "Held", tags: ["BEAM"] };
+        const seed = (multishot: number) => calculateBuild({ ...weapon, multishot }, [])
+            .modded.dotDamagePerApplicationSeedByType.heat!;
+        expect(seed(2)).toBeCloseTo(seed(1) * 2, 5);
+        // E[M²] / E[M] for equally likely one- and two-beam ticks.
+        expect(seed(1.5)).toBeCloseTo(seed(1) * 5 / 3, 4);
+        const separate = calculateBuild({ ...weapon, trigger: "Auto", multishot: 2 }, [])
+            .modded.dotDamagePerApplicationSeedByType.heat!;
+        expect(separate).toBeCloseTo(seed(1), 5);
+    });
+});
+
 function makeRivenEffect(stats: CustomRivenStatValue[]): ModEffect {
     return buildCustomRivenEntry({
         id: "element-order-test",
