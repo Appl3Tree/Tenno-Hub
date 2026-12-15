@@ -1646,6 +1646,23 @@ describe("target damage progress across defense pools", () => {
         expect(partialExternalSource.statusDamageByPool.health).toBeCloseTo(26.5, 8);
     });
 
+    it("does not inherit an external Heat source after its actual expiry", () => {
+        const input = {
+            damageByType: { impact: 1 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1, maxAttacks: 1,
+            initialHeatStatusPresenceProbability: 1,
+            forcedStatusApplicationsPerAttackByType: { heat: 1 },
+            heatDotTickDamagePerProc: 10, heatDotAccumulatorDamagePerTick: 1,
+            heatDotTickDamagePerProcWhenExternallyInherited: 40,
+            heatDotAccumulatorDamagePerTickWhenExternallyInherited: 2,
+            maxDurationSeconds: 13,
+        };
+        const atExpiry = simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 6 });
+        const afterExpiry = simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 6 + 5e-10 });
+        expect(atExpiry.statusDamageByPool.health).toBeCloseTo(6 * 42, 8);
+        expect(afterExpiry.statusDamageByPool.health).toBeCloseTo(6 * 11, 8);
+    });
+
     it("requires both Burning Hate and a Heat status, and keeps the vulnerability after Heat expires", () => {
         const base = {
             damageByType: { impact: 1 },

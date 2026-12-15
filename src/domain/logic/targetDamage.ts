@@ -5837,7 +5837,7 @@ export function simulateExpectedWeaponEncounter(
             if (type === "heat") {
                 const previousInheritanceState = heatInheritanceState.current;
                 const heatWasActive = previousInheritanceState !== null &&
-                    attackTime <= previousInheritanceState.expiresAt + 1e-9;
+                    !isAfterEncounterTime(attackTime, previousInheritanceState.expiresAt);
                 externalHeatInheritanceProbability = heatWasActive
                     ? previousInheritanceState.externalSourceProbability
                     : 0;
@@ -5849,7 +5849,7 @@ export function simulateExpectedWeaponEncounter(
                 };
                 const previousHeatState = heatArmorStripState.current;
                 const canRefresh = previousHeatState !== null &&
-                    attackTime < previousHeatState.lastAppliedAt + previousHeatState.durationSeconds - 1e-9;
+                    isAfterEncounterTime(previousHeatState.lastAppliedAt + previousHeatState.durationSeconds, attackTime);
                 // Heat armor reduction and the shared +1 tick accumulator only
                 // exist when at least one proc is active; proc count does not
                 // multiply either effect. Keep their mean-field weight as the
@@ -6068,7 +6068,7 @@ export function simulateExpectedWeaponEncounter(
                 const adjustedAccumulatorTickDamage = heatApplicationTickDamage.accumulatorDamagePerTick;
                 if ((adjustedSeedTickDamage > 0 || adjustedAccumulatorTickDamage > 0) && tickCount > 0) {
                     const previousHeatDot = heatDotState.current;
-                    const remainsActive = previousHeatDot !== null && attackTime <= previousHeatDot.expiresAt + 1e-9;
+                    const remainsActive = previousHeatDot !== null && !isAfterEncounterTime(attackTime, previousHeatDot.expiresAt);
                     const nextTickAt = remainsActive ? previousHeatDot.nextTickAt : attackTime + 1;
                     heatDotState.current = {
                         expiresAt: attackTime + applicationDuration,
@@ -6384,7 +6384,7 @@ export function simulateExpectedWeaponEncounter(
             [...expectedJointStatusTypes].every((type) => jointDistributionForBranching.types.includes(type));
         const previousHeatInheritanceState = heatInheritanceState.current;
         const heatInheritanceIsActive = previousHeatInheritanceState !== null &&
-            attackTime <= previousHeatInheritanceState.expiresAt + 1e-9;
+            !isAfterEncounterTime(attackTime, previousHeatInheritanceState.expiresAt);
         const externalHeatInheritanceProbability = heatInheritanceIsActive
             ? previousHeatInheritanceState?.externalSourceProbability ?? 0
             : 0;
@@ -7375,7 +7375,7 @@ export function simulateExpectedWeaponEncounter(
             } | undefined;
             if (tick.dynamicHeat) {
                 const activeHeatDot = heatDotState.current;
-                if (!activeHeatDot || now > activeHeatDot.expiresAt + 1e-9) {
+                if (!activeHeatDot || isAfterEncounterTime(now, activeHeatDot.expiresAt)) {
                     heatDotState.current = null;
                     expireStatusStacksAfterScheduledEvent(now);
                     continue;
@@ -7449,7 +7449,8 @@ export function simulateExpectedWeaponEncounter(
                 tickDamage = activeHeatDot.tickDamage +
                     (heatArmorStripState.current?.activeWeight ?? 0) * activeHeatDot.accumulatorDamage;
                 const nextTickAt = now + 1;
-                if (nextTickAt <= activeHeatDot.expiresAt + 1e-9 && nextTickAt <= maxDurationSeconds + 1e-9) {
+                if (!isAfterEncounterTime(nextTickAt, activeHeatDot.expiresAt) &&
+                    !isAfterEncounterTime(nextTickAt, maxDurationSeconds)) {
                     activeHeatDot.nextTickAt = nextTickAt;
                     heapPush(ticks, {
                         time: nextTickAt,

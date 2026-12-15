@@ -1,3 +1,7 @@
+# D354-HEAT-SOURCE-EXPIRY-20261215
+
+The external Heat source regression checks the exact expiry and 0.5 ns later. The latter previously inherited 252 damage and now uses the weapon-owned 66-damage group. Shared damage tests pass 556/556.
+
 # D353-STATUS-TICK-BOUNDARIES-20261215
 
 `npx vitest run src/domain/logic/__tests__/damageRuleset.test.ts src/domain/logic/__tests__/damageCalc.test.ts src/domain/logic/__tests__/targetDamage.test.ts --maxWorkers=1` passes 555 tests. Boundary cases cover delayed ticks just before expiry, immediate ticks just after an integer duration, and finite-cadence ticks just before the encounter end. This checks the existing timing model without claiming native parity.

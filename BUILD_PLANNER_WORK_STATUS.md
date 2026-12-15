@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D354 — Heat source expiry
+
+An attack 0.5 ns after an external Heat source expired could still inherit its stronger damage for another full group. Heat inheritance, refresh and tick expiry now use the existing floating-point time comparison. The exact-expiry and just-after-expiry regression distinguishes 252 from 66 damage under the existing inheritance rule. Shared damage tests pass 556/556.
+
 ## D353 — Shared status tick boundaries
 
 Status tick counts and finite-cadence counts now absorb only floating-point roundoff at integer boundaries. A duration or encounter ending 0.5 ns before a scheduled tick no longer includes that tick. Immediate Electricity and Gas ticks remain included for any positive duration.
