@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — D323 mixed-defense status histories
+
+- A nine-attack independent Viral/Slash oracle exposed an error when mixed pools forced an early history collapse. The existing larger bounded history budget now also covers eligible single-projectile Viral/DoT encounters with Shields or Overguard.
+- The new oracle and all 313 target-damage tests pass, along with TypeScript, focused ESLint and the diff check. The history remains bounded and this does not establish native Underframe parity.
+
 ## CURRENT CHECKPOINT — D322 direct-only volley pool precision
 
 - The direct-only multishot path also rounded pool keys to 12 significant digits. A two-projectile critical oracle at 10T Overguard lost one point of expected depletion. It now keeps full numeric pool values.

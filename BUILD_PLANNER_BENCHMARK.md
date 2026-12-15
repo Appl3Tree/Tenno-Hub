@@ -1,3 +1,7 @@
+# D323-MIXED-DEFENSE-STATUS-HISTORIES-20261214
+
+An independent enumeration of 19,683 nine-attack histories with 50% no proc, 25% Slash and 25% Viral found a mismatch after the previous mixed-pool history limit. Eligible single-projectile Viral/DoT encounters now use the existing extended bounded budget with Shields and Overguard as well. The oracle compares direct and status damage against the enumerated histories. All 313 target-damage tests, TypeScript and focused ESLint pass. Wider volleys and more complex status combinations retain their smaller bounds.
+
 # D322-DIRECT-VOLLEY-POOL-PRECISION-20261214
 
 The direct-only sequential projectile path still rounded pool keys to 12 significant digits. Two one-damage projectiles with independent 50% chances of double damage should leave 9,999,999,999,997 Overguard from 10T. The old merger left 9,999,999,999,998. Full numeric pool keys restore the expected result. All 312 target-damage tests, TypeScript and focused ESLint pass.

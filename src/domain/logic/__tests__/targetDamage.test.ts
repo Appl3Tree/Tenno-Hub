@@ -2481,6 +2481,59 @@ describe("single-attack damage against the target's current pools", () => {
 });
 
 describe("finite expected-value weapon encounters", () => {
+    it("matches mixed-pool Viral and Slash histories across nine attacks", () => {
+        let exactDirect = 0;
+        let exactStatus = 0;
+        const outcomes: number[] = [];
+        const enumerate = (probability: number) => {
+            if (outcomes.length < 9) {
+                for (const [outcome, chance] of [[0, 0.5], [1, 0.25], [2, 0.25]]) {
+                    outcomes.push(outcome);
+                    enumerate(probability * chance);
+                    outcomes.pop();
+                }
+                return;
+            }
+            const events: Array<{ time: number; attack: boolean; outcome: number }> = [];
+            outcomes.forEach((outcome, index) => {
+                const time = index * 0.25;
+                events.push({ time, attack: true, outcome });
+                if (outcome === 1) {
+                    for (let tick = 1; tick <= 6; tick++) events.push({ time: time + tick, attack: false, outcome });
+                }
+            });
+            events.sort((left, right) => left.time - right.time || Number(right.attack) - Number(left.attack));
+            let overguard = 2;
+            let shields = 3;
+            let health = 1_000;
+            const viralExpiries: number[] = [];
+            for (const event of events) {
+                const viralStacks = viralExpiries.filter((expiry) =>
+                    event.attack ? expiry > event.time : expiry >= event.time,
+                ).length;
+                const damage = overguard > 0 || shields > 0 || viralStacks === 0
+                    ? 1 : 2 + 0.25 * (Math.min(10, viralStacks) - 1);
+                if (overguard > 0) overguard = Math.max(0, overguard - damage);
+                else if (shields > 0) shields = Math.max(0, shields - damage);
+                else health = Math.max(0, health - damage);
+                if (event.attack && event.outcome === 2) viralExpiries.push(event.time + 6);
+                if (event.attack) exactDirect += damage * probability;
+                else exactStatus += damage * probability;
+            }
+        };
+        enumerate(1);
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1_000, shields: 3, overguard: 2,
+            armor: 0, faction: "", expectedProjectiles: 1, expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1, viral: 1 }, statusRollsPerAttack: 0.5,
+            attackIntervalSeconds: 0.25, maxAttacks: 9, maxDurationSeconds: 8.01,
+            dotDamagePerAttackByType: { slash: 3 }, dotDamagePerApplicationByType: { slash: 6 },
+        });
+        expect(result.directDamageByPool.overguard + result.directDamageByPool.shields +
+            result.directDamageByPool.health).toBeCloseTo(exactDirect, 9);
+        expect(result.statusDamageByPool.overguard + result.statusDamageByPool.shields +
+            result.statusDamageByPool.health).toBeCloseTo(exactStatus, 9);
+    }, 30_000);
     it("preserves distinct large pools in a direct-only multishot volley", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 }, health: 10_000_000_000_000,
