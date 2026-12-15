@@ -1,3 +1,7 @@
+# D369-REPOSITORY-SUITE-ATTEMPT-20261215
+
+The repository-wide run reported quest inventory and World State cache failures and was interrupted after roughly 30 minutes without a final report. Both failures reproduced in a separate one-worker run. The npm invocation did not forward the worker option, so this run did not establish a two-worker suite result.
+
 # D368-CAPTURED-LISTS-POST-RELOAD-20261215
 
 The current optimizer and saved Underframe lists were scored in Tenno-Hub's strict five-second model. Braton used Grineer / 2M Health / 3,000 Armor and scored 30,700.01 vs 72,455.87 DPS. Lex used Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor and scored 99,561.30 vs 298,696.25. Gram used Grineer / 2.1B Health / 2,700 Armor and scored 3,779.66 vs 12,015.06. All builds fit within three Forma. Captures use different native conditionals and objectives, with a stance on Gram. No current native candidate replay was available.

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D369 — Repository-wide validation attempt
+
+The full test run reported failures in the independent quest inventory and World State cache tests. Both reproduced in isolation. The quest inventory differs by `quest_tau`, and the cache test received an older snapshot error. The run was interrupted after roughly 30 minutes without a final suite report. Shared damage tests and the sparse owned-rank oracle passed separately. The full suite has no passing result.
+
 ## D367–D368 — Updated cross-class audits and captured-list replays
 
 After the reload and ramp changes, the three-class audit reproduced the prior scores with no improving one-mod neighbor across 932 fixed-window and 855 Expected TTK moves. The sparse owned-rank exhaustive oracle passed.
