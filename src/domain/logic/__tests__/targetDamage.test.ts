@@ -2481,6 +2481,50 @@ describe("single-attack damage against the target's current pools", () => {
 });
 
 describe("finite expected-value weapon encounters", () => {
+    it("preserves large Shield pools within a sequential status volley", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 100,
+            shields: 10_000_000_000_000,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { corrosive: 1 },
+            statusRollsPerAttack: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+        });
+
+        expect(result.directDamageByPool.shields).toBeCloseTo(3, 12);
+        expect(result.remainingPools.shields).toBe(9_999_999_999_997);
+    });
+    it("preserves large Health pools within a sequential Viral volley", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 10_000_000_000_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+        });
+
+        // The first projectile averages 1.5 damage and applies Viral.
+        // The second averages 3 damage against the same target.
+        expect(result.directDamageByPool.health).toBeCloseTo(4.5, 12);
+        expect(result.remainingPools.health).toBe(9_999_999_999_995.5);
+    });
     it("uses damage-weighted projectiles for hits while retaining actual count for status rolls", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },

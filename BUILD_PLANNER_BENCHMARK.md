@@ -1,3 +1,9 @@
+# D319-SEQUENTIAL-VOLLEY-POOL-PRECISION-20261214
+
+Two synthetic two-projectile oracles use 50% critical chance, 2× critical damage and one Impact damage per projectile against 10 trillion Health or Shields. With guaranteed Viral, the Health volley deals 4.5 expected damage. With Corrosive, the Shield volley deals 3. Rounded keys inside the sequential paths previously left 9,999,999,999,997 Health and 9,999,999,999,998 Shields respectively. Full numeric pool keys restore the expected 9,999,999,999,995.5 Health and 9,999,999,999,997 Shields.
+
+All 311 target-damage tests, TypeScript and focused ESLint pass. Reproduce with `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts -t "preserves large" --testTimeout=30000`.
+
 # D316–D318-PROXY-SCORING-OVERHEAD-20261214
 
 A search-local score cache trial had zero hits across 51,509 entries and was removed. A status-condition preview diagnostic also recorded zero calls for the mixed-defense Gram profile. The proxy scorer now prepares Acid Shells, Thermagnetic Shells and Combustion Beam only for Burst, where their existing scoring rules apply.

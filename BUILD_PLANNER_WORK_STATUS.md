@@ -2,7 +2,12 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — D316–D318 proxy scoring overhead
+## CURRENT CHECKPOINT — D319 sequential volley pool precision
+
+- Two synthetic regressions exposed rounded pool keys inside sequential Viral and status volleys. At 10 trillion pool points the old keys lost distinct critical outcomes. Both paths now retain the full numeric pool values.
+- All 311 target-damage tests, TypeScript, focused ESLint and the diff check pass. The synthetic scale isolates precision behavior. It does not establish a change in ordinary mission performance or Underframe parity.
+
+## D316–D318 proxy scoring overhead
 
 - A search-local score cache trial had zero hits across 51,509 entries and was removed. A status-condition preview diagnostic also recorded zero calls for the mixed-defense Gram profile.
 - The proxy scorer now prepares Acid Shells, Thermagnetic Shells and Combustion Beam only in Burst mode, where their existing scoring rules apply. Braton, Lex and Gram mixed-defense optimizer results reproduce the recorded builds and 235,143.75 / 298,696.25 / 59,862.38 DPS.

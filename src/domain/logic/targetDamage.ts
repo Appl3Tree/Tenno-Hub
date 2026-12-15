@@ -3093,7 +3093,7 @@ export function simulateExpectedWeaponEncounter(
                             if (branch.probability <= 1e-15) return;
                             totalTransitions++;
                             if (totalTransitions > maxPoolTransitionsPerEvent) return;
-                            const key = `${branch.health.toPrecision(12)}|${branch.viralStackCount}|${branch.defeated ? 1 : 0}`;
+                            const key = `${branch.health}|${branch.viralStackCount}|${branch.defeated ? 1 : 0}`;
                             const current = merged.get(key);
                             if (current) current.probability += branch.probability;
                             else merged.set(key, branch);
@@ -3578,8 +3578,8 @@ export function simulateExpectedWeaponEncounter(
                 };
             };
             const stateKey = (branch: SequentialStatusBranch) =>
-                `${branch.pools.overguard.toPrecision(12)}|${branch.pools.shields.toPrecision(12)}|` +
-                `${branch.pools.health.toPrecision(12)}|${branch.enemyShieldGateUntil.toPrecision(12)}|` +
+                `${branch.pools.overguard}|${branch.pools.shields}|` +
+                `${branch.pools.health}|${branch.enemyShieldGateUntil.toPrecision(12)}|` +
                 `${branch.statusMask}|${branch.corrosiveStacksFromVolley}|` +
                 `${branch.statusProcCountsFromVolley.join(",")}|` +
                 `${branch.magneticBreakProcTimes.overguard?.toPrecision(12) ?? "none"}|` +
