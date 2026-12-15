@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D404-PULSE-ALLOCATION-REDUCTION-20261215
+
+The simultaneous Electricity lookup now scans its timestamp buckets without constructing temporary arrays. A desktop CPU profile of the Braton mixed Corpus window search showed substantial garbage collection. The before/after searches returned identical mod lists and 235,143.747862 DPS. One profiled run took 195.6s and one unprofiled run took 185.5s. These timings do not establish a controlled performance improvement or browser latency. All 365 target-damage tests and worker parity pass.
+
 # D403-FOCUSED-OPTIMIZER-VALIDATION-20261215
 
 The focused optimizer run selected shared score proxy, slot-specific Forma, owned ranks and finite scoring tests and passed 9 tests. Capacity and inventory passed 8 tests separately. The combined optimizer test file did not finish within 45 minutes and was stopped. Its full result is unknown. The current production build and worker parity passed at D399.

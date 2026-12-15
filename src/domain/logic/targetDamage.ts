@@ -4794,9 +4794,19 @@ export function simulateExpectedWeaponEncounter(
             // The current Wiki says simultaneous Electricity instances resolve
             // as one damage pulse per second while keeping separate timers.
             const bucket = Math.round(time * 1e9);
-            const groupedTick = [bucket, bucket - 1, bucket + 1]
-                .flatMap((key) => groupedElectricTicks.get(key) ?? [])
-                .find((tick) => !isAfterEncounterTime(tick.time, time) && !isAfterEncounterTime(time, tick.time));
+            let groupedTick: ScheduledStatusTick | undefined;
+            // Avoid allocating temporary arrays for every proc in a long encounter.
+            for (let offset = 0; offset < 3 && !groupedTick; offset++) {
+                const key = offset === 0 ? bucket : offset === 1 ? bucket - 1 : bucket + 1;
+                const entries = groupedElectricTicks.get(key);
+                if (!entries) continue;
+                for (const tick of entries) {
+                    if (!isAfterEncounterTime(tick.time, time) && !isAfterEncounterTime(time, tick.time)) {
+                        groupedTick = tick;
+                        break;
+                    }
+                }
+            }
             if (groupedTick) {
                 groupedTick.damage += expectedDamage;
                 if (contribution) (groupedTick.statusDamageContributions ??= []).push(contribution);

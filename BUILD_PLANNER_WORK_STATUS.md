@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D404 - Status pulse allocation reduction
+
+The pulse grouping lookup avoids temporary arrays in the encounter hot path. Braton Prime returned the same build and 235,143.75 DPS in a desktop before/after check. Search times were 195.6s and 185.5s, with profiling enabled only on the first run, so the timing difference is not a controlled speedup measurement. All 365 target-damage tests, TypeScript, focused lint, production build and worker parity pass.
+
 ## D403 - Focused optimizer validation
 
 Nine shared optimizer, owned-rank, polarity and finite-scoring tests passed, as did eight capacity and inventory tests. The combined optimizer suite was stopped after more than 45 minutes without a final report. Its aggregate result remains unverified. Five shared calculator and oracle files passed 590 tests before the D402 regression was added.
