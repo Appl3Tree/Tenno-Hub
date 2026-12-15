@@ -1,3 +1,7 @@
+# D356-POST-BOUNDARY-CROSS-CLASS-20261215
+
+Run `node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts` with `--weapon=Braton Prime`, `Lex Prime` or `Gram Prime`, `--attack=Normal Attack --faction=Corpus --state=realistic --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3 --runs=1` as separate arguments. The respective scores are 235,143.748 / 298,696.248 / 59,862.383 DPS. The 223 / 352 / 357 exact legal one-mod moves contain no improvement. This is bounded local evidence.
+
 # D355-HALF-OPEN-DECIMAL-ENDPOINTS-20261215
 
 The 0.7s cadence regression previously counted four attacks in `[0,2.1s)`. It now counts three, and counts four when the endpoint is 0.5 ns later. Shared damage tests pass 557/557.

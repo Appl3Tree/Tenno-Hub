@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D356 — Post-boundary cross-class audit
+
+On the mixed Corpus target, Braton Prime, Lex Prime and Gram Prime reproduce 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS. No improving legal one-mod neighbor appeared across 223 / 352 / 357 moves. This checks the current local model and search, with three Forma allowed. It does not establish global optimality or native Underframe parity.
+
 ## D355 — Half-open encounter endpoints
 
 Decimal attack cadence can produce a timestamp one ULP below the nominal endpoint. Fixed-window attacks and queued events now use the same roundoff-aware comparison as status expiry, preserving the half-open window. The regression excludes the attack at 2.1s for a 0.7s cadence and includes it when the endpoint moves 0.5 ns later. Shared damage tests pass 557/557.
