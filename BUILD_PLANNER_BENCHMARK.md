@@ -1,3 +1,11 @@
+# D368-CAPTURED-LISTS-POST-RELOAD-20261215
+
+The current optimizer and saved Underframe lists were scored in Tenno-Hub's strict five-second model. Braton used Grineer / 2M Health / 3,000 Armor and scored 30,700.01 vs 72,455.87 DPS. Lex used Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor and scored 99,561.30 vs 298,696.25. Gram used Grineer / 2.1B Health / 2,700 Armor and scored 3,779.66 vs 12,015.06. All builds fit within three Forma. Captures use different native conditionals and objectives, with a stance on Gram. No current native candidate replay was available.
+
+# D367-CROSS-CLASS-POST-RELOAD-20261215
+
+The D364 window and TTK profiles were repeated after D366. Braton / Lex / Gram scored 235,143.75 / 298,696.25 / 59,862.38 DPS and 3.922866 / 4.686813 / 23.999986 seconds TTK. No improving one-mod neighbor appeared across 932 / 855 respective moves. The sparse owned-rank exhaustive oracle also passed. These are bounded local checks.
+
 # D366-RAMP-SHORTENED-RELOAD-20261215
 
 A two-hit oracle with a 0.25s buffed reload and a 0.5s firing interval now scores 80 damage instead of 40. The ramp starts at 0.2 and reaches 0.6 on the second hit. Both encounter paths pass.

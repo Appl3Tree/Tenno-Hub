@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-15
 
+## D367–D368 — Updated cross-class audits and captured-list replays
+
+After the reload and ramp changes, the three-class audit reproduced the prior scores with no improving one-mod neighbor across 932 fixed-window and 855 Expected TTK moves. The sparse owned-rank exhaustive oracle passed.
+
+On their recorded targets, the captured Braton, Lex and Gram lists scored 30,700 / 99,561 / 3,780 strict-window DPS locally. The current candidates scored 72,456 / 298,696 / 12,015. All six lists fit the local three-Forma budget. These are common-model replays with Realistic conditionals. Native objectives, captured stacks and Gram's stance differ, and current native candidate scores remain unavailable.
+
 ## D366 — Damage ramp during shortened reloads
 
 Damage ramp decay now uses the actual reload duration when a direct-hit buff shortens it. Both encounter paths preserve the remaining firing interval. The new regression and all 567 shared damage tests pass, as do TypeScript, focused ESLint, the production build and worker parity.
