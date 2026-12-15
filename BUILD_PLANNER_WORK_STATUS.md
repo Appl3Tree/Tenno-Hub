@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D375 — Multishot guaranteed DoT seeds
+
+Supported integer multishot attacks now retain each guaranteed Slash or Toxin seed alongside its projectile's critical outcome and ordinary status rolls. The extension excludes per-status damage bonuses and other timing-sensitive status mixes. Independent checks cover random Viral and zero ordinary status chance with Health caps. All 577 shared damage tests, TypeScript, focused lint, production build and worker parity pass. Wider multishot histories remain bounded.
+
 ## D374 — Guaranteed armor and critical statuses
 
 The bounded single-projectile history now includes catalog-guaranteed Viral, Corrosive, Cold, Puncture, Impact and Radiation, including zero ordinary status chance. Guaranteed applications affect subsequent hits. Conditional and random extras remain on the existing path. Independent checks cover armor, Viral and Cold with Condition Overload. Shared tests, TypeScript, lint, build and worker parity pass. Three-class fixed-window audits found no improving legal one-mod neighbor in 932 moves. This is local evidence only.

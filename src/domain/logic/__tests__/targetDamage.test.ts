@@ -7363,6 +7363,75 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBe(0);
     });
 
+    it("keeps guaranteed Slash seeds per projectile with random Viral", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 8,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 2,
+            forcedStatusApplicationsPerAttackByType: { slash: 2 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 2 },
+            dotDamagePerAttackByType: { slash: 18 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // Enumerate independent critical and Viral counts, capping each tick
+        // against the Health remaining after its own direct-hit outcomes.
+        let expectedTick = 0;
+        const probabilities = [0.25, 0.5, 0.25];
+        for (let crits = 0; crits <= 2; crits++) {
+            for (let viral = 0; viral <= 2; viral++) {
+                const viralMultiplier = [1, 2, 2.25][viral]!;
+                expectedTick += probabilities[crits]! * probabilities[viral]! *
+                    Math.min(4 - 2 * crits, (2 + crits) * viralMultiplier);
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(6, 9);
+        expect(result.statusDamageByPool.health).toBeCloseTo(expectedTick, 9);
+    });
+
+    it("retains separate guaranteed Slash critical seeds with zero status chance", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 10,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { slash: 2 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 2 },
+            dotDamagePerAttackByType: { slash: 18 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // Zero, one and two critical projectiles leave 6, 4 and 2 Health.
+        // Their first ticks deal 2, 3 and 2 after the Health cap.
+        expect(result.directDamageByPool.health).toBeCloseTo(6, 9);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.5, 9);
+    });
+
     it("applies guaranteed Viral and Corrosive only after each hit with zero status chance", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1_000 },

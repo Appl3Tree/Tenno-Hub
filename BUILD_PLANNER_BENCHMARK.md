@@ -12917,3 +12917,7 @@ Preliminary mixed Corpus audits of Braton Prime, Lex Prime and Gram Prime found 
 # D374-GUARANTEED-ARMOR-STATUS-20261215
 
 Guaranteed single-projectile armor, Viral and critical status histories are checked by independent arithmetic in targetDamage.test.ts. Conditional and random extras remain excluded from this path. Mixed Corpus fixed-window audits found no improving one-mod neighbor in 223 / 352 / 357 legal moves for Braton Prime / Lex Prime / Gram Prime. Scores were 235143.75 / 298696.25 / 59862.38 DPS. This bounded local check does not establish native Underframe parity.
+
+# D375-MULTISHOT-GUARANTEED-DOT-SEEDS-20261215
+
+The shared target damage tests enumerate critical and Viral outcomes for guaranteed Slash seeds across two projectiles, including Health caps and zero ordinary status chance. The supported path requires integer projectile counts and guaranteed independent DoTs. Per-status damage bonuses and other timing-sensitive mixes retain the existing path. All 577 shared damage tests and production worker parity checks pass.
