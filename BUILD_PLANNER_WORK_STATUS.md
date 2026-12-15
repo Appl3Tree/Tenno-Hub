@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D371 — Exhaustive Expected TTK oracle
+
+The sparse owned-rank oracle now checks Expected TTK for Braton Prime, Lex Prime and Gram Prime against exhaustive legal two-slot builds on a mixed-defense target. Both the TTK and fixed-window oracle tests pass, along with test-project TypeScript and focused ESLint.
+
 ## D370 — Repeated reload clock precision
 
 The buffed reload clock now anchors each attack to the base schedule and subtracts the accumulated reload savings. This avoids drift at fixed-window endpoints. Two new clock tests and all 569 shared damage tests pass, with TypeScript, focused ESLint, build and worker parity.

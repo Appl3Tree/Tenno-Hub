@@ -1,3 +1,7 @@
+# D371-EXHAUSTIVE-EXPECTED-TTK-20261215
+
+The shared optimizer oracle enumerates legal two-slot builds with owned ranks 0 and 2 for rifle, pistol and melee profiles. The optimizer matches the best Expected TTK result on each mixed-defense target. Run `npx vitest run src/domain/logic/__tests__/sharedOptimizerRankOracle.test.ts --maxWorkers=1`. This checks a small search space using the same scorer.
+
 # D370-REPEATED-RELOAD-CLOCK-20261215
 
 The clock regression checks 100 cycles of 0.07s firing time plus 1.3s buffed reload. Exactly 100 attacks occur in the half-open [0,137s) window. Anchoring to the base schedule avoids accumulated floating-point drift.

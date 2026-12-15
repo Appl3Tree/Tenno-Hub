@@ -1,10 +1,78 @@
 import { describe, expect, it } from "vitest";
 import { getModsForWeapon, type ModEntry } from "../../catalog/modCatalog";
 import { getWeaponCatalog } from "../../catalog/weaponCatalog";
-import { assignModsToSlots, debugEvaluateFixedWindowDps, optimizeBuildCore } from "../buildOptimizerCore";
+import {
+    assignModsToSlots,
+    debugEvaluateExpectedEncounter,
+    debugEvaluateFixedWindowDps,
+    isExpectedEncounterBetter,
+    optimizeBuildCore,
+} from "../buildOptimizerCore";
 import { computeCapacity } from "../capacityCalc";
 
 describe("shared optimizer sparse owned-rank oracle", () => {
+    it("matches exhaustive Expected TTK across three weapon classes", { timeout: 300_000 }, () => {
+        const scenarios = [
+            { weapon: "Braton Prime", mods: ["Serration", "Split Chamber", "Malignant Force"] },
+            { weapon: "Lex Prime", mods: ["Hornet Strike", "Barrel Diffusion", "Pistol Pestilence"] },
+            { weapon: "Gram Prime", mods: ["Pressure Point", "Organ Shatter", "Fever Strike"] },
+        ];
+        const target = { health: 2_000, shields: 700, overguard: 300, armor: 600 };
+        const conditionalState = { mode: "realistic" as const };
+        const capacityConfig = { weaponRank: 30, hasCatalyst: false, masteryRank: 30, canOverLevel: false };
+        const slotPolarities = ["madurai", "naramon"];
+        for (const scenario of scenarios) {
+            const weapon = getWeaponCatalog().find((entry) => entry.name === scenario.weapon)!;
+            const available = getModsForWeapon(weapon);
+            const candidates = scenario.mods.map((name) => {
+                const mod = available.find((entry) => entry.name === name);
+                expect(mod, name).toBeTruthy();
+                return mod!;
+            });
+            const ownedModRankCountsByUniqueName = Object.fromEntries(candidates.map((mod) => [mod.uniqueName, { "0": 1, "2": 1 }]));
+            let best: { score: number; timeToKillSeconds: number | null } | null = null;
+            const enumerate = (ordered: ModEntry[], ranks: number[]) => {
+                const placement = assignModsToSlots(ordered, ranks, slotPolarities, 2, false, 0);
+                if (placement.slotMods.filter(Boolean).length === ordered.length) {
+                    const capacity = computeCapacity(capacityConfig,
+                        placement.resultPolarities.map((polarity) => ({ polarity })), placement.slotMods, placement.slotRanks);
+                    if (!capacity.overCapacity) {
+                        const effects = placement.slotMods.map((mod, index) => mod
+                            ? mod.effectsByRank[placement.slotRanks[index] ?? 0] ?? mod.effect : null);
+                        const result = debugEvaluateExpectedEncounter(weapon, effects, "Corpus", target, conditionalState);
+                        const score = { score: result.damagePerSecond, timeToKillSeconds: result.timeToKillSeconds };
+                        if (!best || isExpectedEncounterBetter(score, best)) best = score;
+                    }
+                }
+                if (ordered.length === 2) return;
+                for (const mod of candidates) {
+                    if (ordered.some((other) => other.uniqueName === mod.uniqueName ||
+                        (mod.incompatibilityGroup && other.incompatibilityGroup === mod.incompatibilityGroup))) continue;
+                    for (const rank of [0, 2]) {
+                        if (rank <= mod.fusionLimit) enumerate([...ordered, mod], [...ranks, rank]);
+                    }
+                }
+            };
+            enumerate([], []);
+            expect(best, scenario.weapon).not.toBeNull();
+            const result = optimizeBuildCore(weapon, candidates, "timeToKill", 2, {
+                targetFaction: "Corpus", targetProfileOverride: target, conditionalState, capacityConfig,
+                slotPolarities, defaultSlotPolarities: slotPolarities, allowForma: false, maxFormaCount: 0,
+                allowNonMaxRank: true, ownedModUniqueNames: new Set(candidates.map((mod) => mod.uniqueName)),
+                ownedModRankCountsByUniqueName, optimizeExilus: false, optimizeArcane: false,
+            });
+            expect(result.capacityValid, scenario.weapon).toBe(true);
+            const effects = result.slots.map((mod, index) => {
+                if (!mod) return null;
+                expect([0, 2], scenario.weapon).toContain(result.slotRanks[index]);
+                return mod.effectsByRank[result.slotRanks[index]] ?? mod.effect;
+            });
+            const actual = debugEvaluateExpectedEncounter(weapon, effects, "Corpus", target, conditionalState);
+            expect(isExpectedEncounterBetter(best!, { score: actual.damagePerSecond, timeToKillSeconds: actual.timeToKillSeconds }),
+                scenario.weapon).toBe(false);
+        }
+    });
+
     it("matches exhaustive mixed-defense scores across rifle, pistol and melee slot layouts", { timeout: 300_000 }, () => {
         const scenarios = [
             { weapon: "Braton Prime", mods: ["Serration", "Split Chamber", "Point Strike", "Malignant Force"] },
