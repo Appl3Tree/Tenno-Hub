@@ -5626,16 +5626,42 @@ describe("finite expected-value weapon encounters", () => {
 
     it("correlates fractional beam size, crits and Slash proc damage", () => {
         const result = simulateExpectedWeaponEncounter({
-            damageByType: { impact: 0 }, health: 2.5, shields: 0, overguard: 0, armor: 0, faction: "",
+            damageByType: { impact: 0 }, health: 1.1, shields: 0, overguard: 0, armor: 0, faction: "",
             critChance: 0.5, critMultiplier: 2, expectedProjectiles: 1.5, expectedDamageMultiplier: 1.5,
             mergedProjectileCriticalRoll: true, statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 0.75,
             dotDamagePerAttackByType: { slash: 6.75 }, dotDamagePerApplicationByType: { slash: 9 },
             attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
         });
-        // One/two beams yield 0.6/1.2 noncrit damage per proc. Each has
-        // a 50% proc chance, with one shared critical roll and a 2.5 cap.
-        const expected = 0.25 * 0.9 + 0.25 * 1.8 + 0.125 * (2.4 + 2.5) / 2;
+        // One beam has 50% status chance and two have 100%. The shared
+        // critical roll yields 0.6/1.2 or 1.2/2.4 damage before the cap.
+        const expected = 0.25 * (0.6 + 1.1) / 2 + 0.5 * 1.1;
         expect(result.statusDamageByPool.health).toBeCloseTo(expected, 8);
+    });
+
+    it("uses the combined beam status chance for subsequent hits", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 50 }, health: 10_000, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0, critMultiplier: 2, expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { viral: 1 }, statusRollsPerAttack: 0.8,
+            attackIntervalSeconds: 0.1, attackCountLimit: 2, maxAttacks: 2, maxDurationSeconds: 0.2,
+        });
+        // The first merged tick has 80% Viral chance, so the second deals
+        // 100 × (0.2 + 0.8 × 2) after the first 100 damage.
+        expect(result.directDamageByPool.health).toBeCloseTo(280, 8);
+    });
+
+    it("mixes combined beam status rolls over fractional multishot", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 40 }, health: 10_000, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0, critMultiplier: 2, expectedProjectiles: 2.5, expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(2.5),
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { viral: 1 }, statusRollsPerAttack: 1,
+            attackIntervalSeconds: 0.1, attackCountLimit: 2, maxAttacks: 2, maxDurationSeconds: 0.2,
+        });
+        // One tick rolls 80% or 120% status equally. It produces 0, 1, or 2
+        // Viral stacks with probabilities 10%, 80%, and 10%. The second hit
+        // therefore averages 100 × (0.1 + 0.8 × 2 + 0.1 × 2.25).
+        expect(result.directDamageByPool.health).toBeCloseTo(292.5, 8);
     });
 
     it("retains the shared beam critical tier for the combined Heat stream", () => {
@@ -5648,9 +5674,9 @@ describe("finite expected-value weapon encounters", () => {
             heatDotTickDamagePerProc: 2.25, heatDotAccumulatorDamagePerTick: 0,
             attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
         });
-        // One proc occurs with probability 1/2 and two with 1/4. Shared crits
-        // yield 1.5 / 3 damage per proc before the 2.5 Health cap.
-        expect(result.statusDamageByPool.health).toBeCloseTo(1.625, 8);
+        // Combined 100% status guarantees one proc. Shared crits yield
+        // 1.5 / 3 damage before the 2.5 Health cap.
+        expect(result.statusDamageByPool.health).toBeCloseTo(2, 8);
     });
 
     it.each([ ["cold", 410], ["puncture", 305] ] as const)("applies %s critical bonuses between projectiles in one volley", (type, expected) => {

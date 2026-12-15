@@ -1,3 +1,9 @@
+# D414-COMBINED-BEAM-STATUS-ROLLS-20261215
+
+The [Multishot rules](https://wiki.warframe.com/w/Multishot) state that a continuous weapon's merged damage tick sums the status chance of its beams. Held beam encounter scoring now applies that combined chance to the rolled beam count. Fractional multishot uses the floor and ceiling beam counts with their corresponding probabilities, then carries the exact bounded status-count distribution into later hits. This corrects the chance of multiple stacks when one tick crosses 100% status chance and retains the effect of those stacks on later Viral damage. Integer and fractional subsequent-hit oracles pass.
+
+On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic / three Forma, Quanta / Beam scores 463,873.56 strict-window DPS with no improving legal one-mod neighbor across 291 moves. Amprex / Normal Attack scores 355,460.89 across 243 moves. Both runs report the bounded pool-history fallback, so these are deterministic local-model checks rather than full encounter-history proofs, global optimality, or native Underframe parity. Reproduce with `npx tsx scripts/auditFixedWindowDpsFullPool.ts "--weapon=Quanta" "--attack=Beam" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --forma=3 --runs=1` and substitute Amprex / Normal Attack.
+
 # D413-BEAM-HEAT-CRITICAL-HISTORY-20261215
 
 The planner supplies separate Heat seed and accumulator fields. The merged-beam path now admits that shape to critical-seed tracking, retaining the accumulator as a separate stream. A two-beam oracle checks the capped result against enumerated critical and proc outcomes.

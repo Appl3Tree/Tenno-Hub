@@ -4983,7 +4983,17 @@ export function simulateExpectedWeaponEncounter(
 
         const alive = aliveProbability();
         const outcomesByState = encounterPoolStates.map((state) => {
-            const projection = projectStatusSequence(currentProjectileCount, false, input, state.pools);
+            const beamCount = input.mergedProjectileCriticalRoll && state.fractionalProjectilePresence !== undefined
+                ? Math.floor(currentProjectileCount) + Number(state.fractionalProjectilePresence)
+                : currentProjectileCount;
+            const projectionInput = input.mergedProjectileCriticalRoll
+                ? { ...input, expectedProjectiles: 1, expectedDamageMultiplier: 1,
+                    statusRollsPerAttack: finiteNonNegative(input.statusRollsPerAttack ?? 0) /
+                        Math.max(currentProjectileCount, 1e-12) * beamCount }
+                : input;
+            const projection = projectStatusSequence(
+                input.mergedProjectileCriticalRoll ? 1 : currentProjectileCount, false, projectionInput, state.pools,
+            );
             const stateExpectedApplications = finiteNonNegative(projection.ordinaryApplications.viral ?? 0);
             const outcomes = stateExpectedApplications <= 1e-9
                 ? [{ count: 0, probability: 1 }]
@@ -5147,6 +5157,11 @@ export function simulateExpectedWeaponEncounter(
         }
 
         const statusChancePerProjectile = rolls / currentProjectileCount;
+        // On a held beam the rolled multishot scales one tick's status chance.
+        // Its proc rolls therefore use the combined chance, with one fractional
+        // status roll, rather than independent fractional rolls per beam.
+        const combinedBeamStatus = statusInput.mergedProjectileCriticalRoll === true &&
+            !hasPositiveStatusValue(statusInput.forcedStatusApplicationsPerAttackByType);
         const wholeProjectiles = Math.floor(currentProjectileCount);
         const fractionalProjectile = currentProjectileCount - wholeProjectiles;
         const baseProjectileCount = Math.max(1, finiteNonNegative(statusInput.expectedProjectiles ?? 1));
@@ -5173,6 +5188,7 @@ export function simulateExpectedWeaponEncounter(
         // expected-stack projection below.
         const initialTauStacks = expectedTauStacks;
         const tauCanIncreaseBetweenProjectiles =
+            !combinedBeamStatus &&
             !immuneTypes.has("tau") &&
             expectedTauStacks < Math.min(10, tauStackCap) &&
             statusChancePerProjectile > 0 &&
@@ -5253,19 +5269,35 @@ export function simulateExpectedWeaponEncounter(
                         (1 - perProjectileOrdinaryPresence) * (1 - forcedPresence);
                 } else {
                     ordinaryApplications[type] = rolls * typeProbability * typeMultiplier;
-                    ordinaryPresenceProbabilities[type] = probabilityAtLeastOneWeightedStatusType(
-                        currentProjectileCount,
-                        rolls,
-                        typeProbability,
-                        typeMultiplier,
-                    );
+                    const floorBeamCount = Math.floor(currentProjectileCount);
+                    const extraBeamChance = currentProjectileCount - floorBeamCount;
+                    ordinaryPresenceProbabilities[type] = combinedBeamStatus
+                        ? (1 - extraBeamChance) * probabilityAtLeastOneWeightedStatusType(
+                            1, statusChancePerProjectile * floorBeamCount, typeProbability, typeMultiplier,
+                        ) + extraBeamChance * probabilityAtLeastOneWeightedStatusType(
+                            1, statusChancePerProjectile * (floorBeamCount + 1), typeProbability, typeMultiplier,
+                        )
+                        : probabilityAtLeastOneWeightedStatusType(currentProjectileCount, rolls, typeProbability, typeMultiplier);
                     if (!statusInput.autoSpoolShotSequenceRule) {
-                        const countDistribution = weightedStatusProcCountDistribution(
-                            currentProjectileCount,
-                            rolls,
-                            typeProbability,
-                            typeMultiplier,
-                            2,
+                        let countDistribution: StatusProcCountOutcome[] | null;
+                        if (combinedBeamStatus) {
+                            const withoutExtra = weightedStatusProcCountDistribution(
+                                1, statusChancePerProjectile * floorBeamCount, typeProbability, typeMultiplier,
+                            );
+                            const withExtra = extraBeamChance > 1e-9 ? weightedStatusProcCountDistribution(
+                                1, statusChancePerProjectile * (floorBeamCount + 1), typeProbability, typeMultiplier,
+                            ) : withoutExtra;
+                            if (!withoutExtra || !withExtra) countDistribution = null;
+                            else {
+                                const counts = new Map<number, number>();
+                                for (const [distribution, weight] of [[withoutExtra, 1 - extraBeamChance], [withExtra, extraBeamChance]] as const) {
+                                    for (const outcome of distribution) counts.set(outcome.count,
+                                        (counts.get(outcome.count) ?? 0) + weight * outcome.probability);
+                                }
+                                countDistribution = [...counts].map(([count, probability]) => ({ count, probability }));
+                            }
+                        } else countDistribution = weightedStatusProcCountDistribution(
+                            currentProjectileCount, rolls, typeProbability, typeMultiplier, 2,
                         );
                         if (countDistribution) ordinaryCountDistributions[type] = countDistribution;
                     }
@@ -5349,6 +5381,7 @@ export function simulateExpectedWeaponEncounter(
                     ) === projectedMagneticEligibility);
                 const canTrackJointCounts =
                     !statusInput.autoSpoolShotSequenceRule &&
+                    (!combinedBeamStatus || fractionalProjectile <= 1e-9) &&
                     Number.isInteger(currentProjectileCount) &&
                     currentProjectileCount <= 12 &&
                     Math.abs(finiteNonNegative(
@@ -5382,7 +5415,7 @@ export function simulateExpectedWeaponEncounter(
                         finiteNonNegative(statusInput.statusProcWeightsByType?.[type] ?? 0) / totalWeight,
                     ])) as Partial<Record<StatusDamageType, number>>;
                     const outcomes = weightedStatusProcCountVectorDistribution(
-                        currentProjectileCount,
+                        combinedBeamStatus ? 1 : currentProjectileCount,
                         rolls,
                         typeProbabilities,
                         jointTypes,
@@ -5396,7 +5429,7 @@ export function simulateExpectedWeaponEncounter(
                         );
                         return Math.abs(mean - finiteNonNegative(ordinaryApplications[type] ?? 0)) <= 1e-9;
                     })) {
-                        const projectileOutcomes = weightedProjectileStatusProcCountVectorDistribution(
+                        const projectileOutcomes = combinedBeamStatus ? null : weightedProjectileStatusProcCountVectorDistribution(
                             currentProjectileCount,
                             rolls,
                             typeProbabilities,
@@ -5871,8 +5904,8 @@ export function simulateExpectedWeaponEncounter(
             projectileCount;
         const statusInputForProjectileCount = (count: number): ExpectedWeaponEncounterInput => ({
             ...statusInput,
-            expectedProjectiles: count,
-            expectedDamageMultiplier: count,
+            expectedProjectiles: statusInput.mergedProjectileCriticalRoll ? 1 : count,
+            expectedDamageMultiplier: statusInput.mergedProjectileCriticalRoll ? 1 : count,
             statusRollsPerAttack: statusRollsPerProjectile * count,
             ...(multiProjectileIndependentForcedStatusesSupported ? {
                 forcedStatusApplicationsPerAttackByType: Object.fromEntries(STATUS_DAMAGE_TYPES.map((type) => [
@@ -5886,12 +5919,12 @@ export function simulateExpectedWeaponEncounter(
             } : {}),
         });
         const withoutExtraProjectile = expectedStatusApplicationsForCurrentPools(
-            withoutExtraProjectileCount,
+            statusInput.mergedProjectileCriticalRoll ? 1 : withoutExtraProjectileCount,
             statusInputForProjectileCount(withoutExtraProjectileCount),
             statusTime,
         );
         const withExtraProjectile = expectedStatusApplicationsForCurrentPools(
-            withExtraProjectileCount,
+            statusInput.mergedProjectileCriticalRoll ? 1 : withExtraProjectileCount,
             statusInputForProjectileCount(withExtraProjectileCount),
             statusTime,
         );
@@ -7278,9 +7311,6 @@ export function simulateExpectedWeaponEncounter(
                     : attackStatusState.poolConditionedJointProcCountDistributions,
                 attackDamageBracket,
             );
-            for (const state of encounterPoolStates) delete state.fractionalProjectilePresence;
-            encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);
-            updateConditionalRemainingPools();
             applyExpectedStatusApplications(
                 attackTime,
                 attackStatusState.applications,
@@ -7311,6 +7341,9 @@ export function simulateExpectedWeaponEncounter(
                     attackExpectedProjectiles,
                 );
             }
+            for (const state of encounterPoolStates) delete state.fractionalProjectilePresence;
+            encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates);
+            updateConditionalRemainingPools();
             scheduleNightwatchNapalmTicks(attackTime, attackExpectedProjectiles);
             for (const runtime of timedDamageStacks) {
                 recordTimedDamageStackTrigger(runtime, attackTime);

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D414 - Combined beam status rolls
+
+Held beam ticks now resolve status from the combined chance of the rolled beam count. Fractional multishot branches between its floor and ceiling counts, preserving the resulting status-count distribution and its effect on later hits. Exact encounter oracles cover integer and fractional multishot with subsequent Viral damage. Quanta and Amprex were rescored on mixed Corpus defenses with no improving legal one-mod neighbor across 291 and 243 checks. Four shared calculator and optimizer files pass 613 tests, and TypeScript, focused lint, diff validation, and the production build pass. The current browser inventory exposed no IAB tab, so visual validation remains open. Results remain bounded by the encounter's pool-history fallback and do not establish native Underframe parity.
+
 ## D413 - Beam Heat critical seed history
 
 The finite scorer now retains a merged beam's shared critical result for Heat when the planner supplies its separate seed and accumulator fields. A capped-Health oracle exercises the actual input shape. Other Heat paths retain their existing handling.
