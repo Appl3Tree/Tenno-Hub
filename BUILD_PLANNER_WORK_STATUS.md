@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D360 — Post-precision Expected TTK audit
+
+On Corpus with 2M Health, 500k Shields, 500k Overguard and 300 Armor, Realistic Expected TTK scores are 3.922866 / 4.686813 / 23.999986 seconds for Braton Prime / Lex Prime / Gram Prime. No improvement appeared across 224 / 338 / 293 exact legal one-mod neighbors. The in-app Underframe request remains queued, so current native ranking is unverified.
+
 ## D359 — Post-precision cross-class audit
 
 After preserving full encounter history keys, Braton Prime, Lex Prime and Gram Prime again score 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS on the mixed Corpus profile. No improving legal one-mod move appeared across 223 / 352 / 357 neighbors. Local optimizer times were 95.88 / 66.11 / 60.34 seconds. These are Node timings and bounded local checks.

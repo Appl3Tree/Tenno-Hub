@@ -1,3 +1,7 @@
+# D360-POST-PRECISION-EXPECTED-TTK-20261215
+
+The D351 Expected TTK audit was repeated after D358 using `scripts/auditExpectedTtkFullPool.ts` and the same target and capacity settings. The three scores and neighbor counts reproduced D351 with no improving move. Local Node optimizer times were 266.48 / 60.40 / 49.32 seconds. These are not browser timings.
+
 # D359-POST-PRECISION-CROSS-CLASS-20261215
 
 The D356 mixed Corpus audit was repeated after D358. Scores and legal neighbor counts match D356 exactly. Local optimizer times for Braton / Lex / Gram were 95.88 / 66.11 / 60.34 seconds. No native Underframe score or browser timing was obtained.
