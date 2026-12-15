@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D408 - Capped status timer replacement
+
+Viral, Magnetic, Corrosive, Puncture and Tau now replace the oldest active timer when a new proc arrives at cap. The bounded discrete histories and expected-stack paths use the same replacement rule. Independent single- and multi-projectile Viral schedules, a probabilistic Viral oracle, and capped defense/critical cases pass. The shared calculator and optimizer oracle suite passes 592 tests. Braton, Lex and Gram have no improving legal one-mod neighbor across 933 moves on the mixed Corpus window. TypeScript, focused lint and production build pass. Mean-field fallback remains approximate.
+
 ## D407 - Coordinated elemental and base-damage search
 
 A known legal Acceltra Prime mixed-Corpus build reached the 600,000 DPS window ceiling while the current search stopped at 593,778.94. The fixed-window search now checks a bounded, proxy-ranked set of three-element packages with an optional base-damage replacement when the target has mixed pools and the current build has three elemental slots. Locked slots are left untouched. The recovered build reaches 600,000 DPS at 59/60 with three Forma. Braton, Lex and Gram retained their prior scores with no improving legal one-mod neighbor across 933 moves. The three focused regressions and 11 optimizer oracle tests pass, along with TypeScript, focused lint and production build. These are bounded local checks.

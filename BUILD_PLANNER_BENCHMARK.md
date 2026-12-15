@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D408-CAPPED-STATUS-TIMERS-20261215
+
+The Warframe Wiki documents oldest-stack replacement for [Viral](https://wiki.warframe.com/w/Damage/Viral_Damage), [Magnetic](https://wiki.warframe.com/w/Damage/Magnetic_Damage), [Corrosive](https://wiki.warframe.com/w/Damage/Corrosive_Damage), [Puncture](https://wiki.warframe.com/w/Damage/Puncture_Damage) and [Tau](https://wiki.warframe.com/w/Damage/Tau_Damage). The encounter now keeps refreshed timers in bounded histories. Run `npx vitest run src/domain/logic/__tests__/targetDamage.test.ts --maxWorkers=1` for independent deterministic and probabilistic checks. The D407 mixed Corpus window audits give 235,143.76 / 320,619.35 / 59,862.38 DPS for Braton / Lex / Gram, with no improving legal neighbor in 223 / 353 / 357 moves. These are local bounded checks.
+
 # D407-COORDINATED-ELEMENTS-20261215
 
 Run `scripts/auditFixedWindowDpsFullPool.ts --weapon="Acceltra Prime" --attack="Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --forma=3 --runs=1 --optimizer-only`. A coordinated three-element and optional base-damage search recovers the 600,000 DPS ceiling from 593,778.94. The resulting legal list is Stormbringer R5, Serration R10, Primed Cryo R10, High Voltage R3, Caustic Induction R3, Primed Bane of Corpus R10, Rifle Elementalist R5 and Split Chamber R5. The ceiling is the 3M initial pool total divided by five seconds. Braton, Lex and Gram retain 235,143.75 / 320,619.35 / 59,862.38 DPS with no improving neighbor across 223 / 353 / 357 moves. The bounded search checks at most 512 proxy-ranked legal proposals, and does not establish global optimality.

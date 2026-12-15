@@ -4377,6 +4377,86 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.timeToKillSeconds).toBeNull();
     });
 
+    it.each([
+        { projectiles: 1, interval: 0.5, attacks: 15 },
+        { projectiles: 2, interval: 0.5, attacks: 9 },
+    ])("replaces the oldest capped Viral timers for $projectiles projectile attacks", ({ projectiles, interval, attacks }) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 }, health: 100_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: interval, maxAttacks: attacks,
+            expectedProjectiles: projectiles, statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: projectiles,
+        });
+        const expiries: number[] = [];
+        let expectedDamage = 0;
+        for (let attack = 0; attack < attacks; attack++) {
+            const time = attack * interval;
+            for (let pellet = 0; pellet < projectiles; pellet++) {
+                while (expiries.length && expiries[0] <= time) expiries.shift();
+                const bonus = expiries.length ? 1 + 0.25 * (expiries.length - 1) : 0;
+                expectedDamage += 10 * (1 + bonus);
+                if (expiries.length === 10) expiries.shift();
+                expiries.push(time + 6);
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 8);
+        expect(result.poolHistoryFallbackUsed).toBe(false);
+    });
+
+    it("refreshes capped Viral timers in the bounded expected-stack path", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 }, health: 1000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 4, maxAttacks: 4,
+            statusStackCaps: { viral: 1 }, forcedStatusApplicationsPerAttackByType: { viral: 1 },
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(70, 8);
+    });
+
+    it("keeps probabilistic Viral replacements attached to their pool histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 }, health: 100_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 4, maxAttacks: 4,
+            statusProcWeightsByType: { viral: 1, impact: 1 }, statusRollsPerAttack: 10,
+        });
+        const binomial = (n: number, k: number) => {
+            let coefficient = 1;
+            for (let i = 1; i <= k; i++) coefficient *= (n - i + 1) / i;
+            return coefficient / 2 ** n;
+        };
+        let expected = 0;
+        for (let first = 0; first <= 10; first++) for (let second = 0; second <= 10; second++) {
+            for (let third = 0; third <= 10; third++) {
+                // At t=8 the first volley has expired. At t=12 the second
+                // volley's surviving stacks were replaced oldest-first by the third.
+                const activeAtEight = Math.min(10, second);
+                const activeAtTwelve = Math.min(10, third);
+                const multiplier = (stacks: number) => stacks > 0 ? 2 + 0.25 * (stacks - 1) : 1;
+                const damage = 10 * (1 + multiplier(first) + multiplier(activeAtEight) + multiplier(activeAtTwelve));
+                expected += damage * binomial(10, first) * binomial(10, second) * binomial(10, third);
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 8);
+        expect(result.poolHistoryFallbackUsed).toBe(false);
+    });
+
+    it.each(["corrosive", "magnetic", "puncture"] as const)(
+        "refreshes the oldest capped %s stack across attacks", (type) => {
+            const result = simulateExpectedWeaponEncounter({
+                damageByType: { impact: 10 }, health: 1000, shields: type === "magnetic" ? 1000 : 0,
+                overguard: 0, armor: type === "corrosive" ? 300 : 0, faction: "",
+                attackIntervalSeconds: 4, maxAttacks: 4, statusStackCaps: { [type]: 1 },
+                statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 1,
+                critChance: 0, critMultiplier: 2,
+            });
+            const expected = type === "corrosive"
+                ? 10 * (enemyArmorDamageMultiplier(300) + 3 * enemyArmorDamageMultiplier(222))
+                : type === "magnetic" ? 70 : 41.5; // Puncture adds 5% critical chance on hits 2–4.
+            if (type === "puncture") expect(result.directDamageByPool.health).toBeCloseTo(expected, 8);
+            else expect(type === "magnetic" ? result.directDamageByPool.shields : result.directDamageByPool.health)
+                .toBeCloseTo(expected, 8);
+        },
+    );
+
     it("keeps Viral active through a Slash tick exactly at its expiry", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },
@@ -5065,7 +5145,7 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.tau).toBeLessThan(4.5);
     });
 
-    it("caps Tau vulnerability at ten stacks and expires it after eight seconds", () => {
+    it("caps Tau vulnerability at ten stacks while replacing expired timers", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},
             health: 1_000,
@@ -5079,10 +5159,10 @@ describe("finite expected-value weapon encounters", () => {
             statusRollsPerAttack: 20,
         });
 
-        // Ten Tau stacks cap the bonus at +100%. Those stacks expire at t=8;
-        // the t=9 attack returns to the base roll count and reapplies Tau.
-        expect(result.statusApplicationsByType.tau).toBe(20);
-        expect(result.statusApplicationsByType.slash).toBe(80);
+        // Each volley replaces the oldest stacks. The +100% cap remains
+        // active after the first volley, including at t=9 and t=12.
+        expect(result.statusApplicationsByType.tau).toBe(50);
+        expect(result.statusApplicationsByType.slash).toBe(90);
     });
 
     it("applies per-status direct-damage bonuses as encounter statuses accumulate", () => {

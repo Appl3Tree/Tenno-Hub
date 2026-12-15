@@ -60,6 +60,22 @@ function isAfterEncounterTime(left: number, right: number): boolean {
     return left - right > roundoff;
 }
 
+// These stacks have independent timers. At cap, each new proc replaces the
+// oldest timer, including when several procs arrive in the same volley.
+function applyCappedStackExpiries(
+    activeExpiries: readonly number[], count: number, expiresAt: number, cap: number,
+): number[] {
+    if (cap <= 0 || count <= 0) return [...activeExpiries];
+    const added = Math.min(Math.floor(count), cap);
+    if (activeExpiries.length + added <= cap) {
+        return [...activeExpiries, ...Array.from({ length: added }, () => expiresAt)];
+    }
+    return [
+        ...activeExpiries,
+        ...Array.from({ length: added }, () => expiresAt),
+    ].sort((left, right) => left - right).slice(-cap);
+}
+
 export interface ProjectileCountOutcome {
     count: number;
     probability: number;
@@ -2369,12 +2385,9 @@ export function simulateExpectedWeaponEncounter(
                             // Per-status bonuses need presence, not the unbounded
                             // stack count, so the latest expiry fully represents it.
                             activeStatusExpiries[type] = [Math.max(...activeExpiries, expiresAt)];
-                        } else if (type === "gas" || type === "impact" || type === "radiation") {
-                            const newestExpiries = [
-                                ...activeExpiries,
-                                ...Array.from({ length: Math.min(addedStacks, stackCap) }, () => expiresAt),
-                            ].sort((left, right) => left - right).slice(-stackCap);
-                            activeStatusExpiries[type] = newestExpiries;
+                        } else if (type === "gas" || type === "impact" || type === "radiation" ||
+                            type === "magnetic" || type === "corrosive" || type === "puncture" || type === "tau" || type === "viral") {
+                            activeStatusExpiries[type] = applyCappedStackExpiries(activeExpiries, addedStacks, expiresAt, stackCap);
                         } else {
                             const addedToCap = Math.min(addedStacks, Math.max(0, stackCap - activeExpiries.length));
                             if (addedToCap > 0) {
@@ -2392,17 +2405,10 @@ export function simulateExpectedWeaponEncounter(
                         const viralMaxStacks = STATUS_EFFECT_RULES.viral.maxStacks ?? 10;
                         const activeExpiries = viralStackExpiries!
                             .filter((expiresAt) => isAfterEncounterTime(expiresAt, attackTime!));
-                        const addedStacks = Math.min(
-                            outcome.counts.viral ?? 0,
-                            Math.max(0, viralMaxStacks - activeExpiries.length),
-                        );
                         const durationSeconds = STATUS_EFFECT_RULES.viral.durationSeconds * durationMultiplier;
-                        viralStackExpiries = addedStacks > 0
-                            ? [...activeExpiries, ...Array.from(
-                                { length: addedStacks },
-                                () => attackTime! + durationSeconds,
-                            )]
-                            : activeExpiries;
+                        viralStackExpiries = applyCappedStackExpiries(
+                            activeExpiries, outcome.counts.viral ?? 0, attackTime! + durationSeconds, viralMaxStacks,
+                        );
                         continue;
                     }
                     if (type === "tau" && branchesTauStacks) {
@@ -2417,17 +2423,10 @@ export function simulateExpectedWeaponEncounter(
                                 Math.floor(configuredCap ?? 0),
                             ))
                             : STATUS_EFFECT_RULES.tau.maxStacks ?? 10;
-                        const addedStacks = Math.min(
-                            Math.max(0, Math.floor(outcome.counts.tau ?? 0)),
-                            Math.max(0, stackCap - activeExpiries.length),
-                        );
                         const durationSeconds = STATUS_EFFECT_RULES.tau.durationSeconds * durationMultiplier;
-                        tauStackExpiries = addedStacks > 0 && durationSeconds > 0
-                            ? [
-                                ...activeExpiries,
-                                ...Array.from({ length: addedStacks }, () => attackTime! + durationSeconds),
-                            ]
-                            : activeExpiries;
+                        tauStackExpiries = durationSeconds > 0 ? applyCappedStackExpiries(
+                            activeExpiries, outcome.counts.tau ?? 0, attackTime! + durationSeconds, stackCap,
+                        ) : activeExpiries;
                         continue;
                     }
                     if (trackedArmorStatusTypeSet.has(type)) {
@@ -2443,23 +2442,13 @@ export function simulateExpectedWeaponEncounter(
                                     Math.floor(configuredCap ?? 0),
                                 ))
                                 : STATUS_EFFECT_RULES.corrosive.maxStacks ?? 10;
-                            const addedStacks = Math.min(
-                                Math.max(0, Math.floor(outcome.counts.corrosive ?? 0)),
-                                Math.max(0, stackCap - activeExpiries.length),
-                            );
                             const durationSeconds = STATUS_EFFECT_RULES.corrosive.durationSeconds *
                                 durationMultiplier;
                             armorStatusHistory = {
                                 ...armorStatusHistory,
-                                corrosiveStackExpiries: addedStacks > 0
-                                    ? [
-                                        ...activeExpiries,
-                                        ...Array.from(
-                                            { length: addedStacks },
-                                            () => attackTime! + durationSeconds,
-                                        ),
-                                    ]
-                                    : activeExpiries,
+                                corrosiveStackExpiries: applyCappedStackExpiries(
+                                    activeExpiries, outcome.counts.corrosive ?? 0, attackTime! + durationSeconds, stackCap,
+                                ),
                             };
                         } else if (type === "heat") {
                             const previousHeatState = armorStatusHistory.heatArmorStripState;
@@ -2543,20 +2532,13 @@ export function simulateExpectedWeaponEncounter(
                             const activeExpiries = criticalStatusHistory.punctureStackExpiries.filter(
                                 (expiresAt) => isAfterEncounterTime(expiresAt, statusTime),
                             );
-                            const addedStacks = Math.min(
-                                Math.max(0, Math.floor(outcome.counts.puncture ?? 0)),
-                                Math.max(0, stackCap - activeExpiries.length),
-                            );
                             const durationSeconds = STATUS_EFFECT_RULES.puncture.durationSeconds *
                                 durationMultiplier;
                             criticalStatusHistory = {
                                 ...criticalStatusHistory,
-                                punctureStackExpiries: addedStacks > 0
-                                    ? [
-                                        ...activeExpiries,
-                                        ...Array.from({ length: addedStacks }, () => statusTime + durationSeconds),
-                                    ]
-                                    : activeExpiries,
+                                punctureStackExpiries: applyCappedStackExpiries(
+                                    activeExpiries, outcome.counts.puncture ?? 0, statusTime + durationSeconds, stackCap,
+                                ),
                             };
                         }
                     }
@@ -3111,7 +3093,7 @@ export function simulateExpectedWeaponEncounter(
                 : 0;
             type SequentialViralBranch = {
                 health: number;
-                viralStackCount: number;
+                viralStackExpiries: number[];
                 probability: number;
                 defeated: boolean;
             };
@@ -3130,14 +3112,13 @@ export function simulateExpectedWeaponEncounter(
             for (const state of encounterPoolStates) {
                 const activeExpiries = (state.viralStackExpiries ?? [])
                     .filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime));
-                const initialViralStackCount = Math.min(viralStackCap, activeExpiries.length);
                 const stateInput = directInputForState(state);
                 const gateMultiplier = gatedDamageMultiplierFor(state);
 
                 for (const countOutcome of projectileCountOutcomes) {
                     let branches: SequentialViralBranch[] = [{
                         health: state.pools.health,
-                        viralStackCount: initialViralStackCount,
+                        viralStackExpiries: activeExpiries,
                         probability: 1,
                         defeated: state.pools.health <= Number.EPSILON,
                     }];
@@ -3148,7 +3129,7 @@ export function simulateExpectedWeaponEncounter(
                             if (branch.probability <= 1e-15) return;
                             totalTransitions++;
                             if (totalTransitions > maxPoolTransitionsPerEvent) return;
-                            const key = `${branch.health}|${branch.viralStackCount}|${branch.defeated ? 1 : 0}`;
+                            const key = `${branch.health}|${branch.viralStackExpiries.join(",")}|${branch.defeated ? 1 : 0}`;
                             const current = merged.get(key);
                             if (current) current.probability += branch.probability;
                             else merged.set(key, branch);
@@ -3175,7 +3156,7 @@ export function simulateExpectedWeaponEncounter(
                                     }],
                                     singleProjectileDamageBonus: 0,
                                     viralHealthDamageBonus: baseViralBonus +
-                                        viralBonusForStackCount(branch.viralStackCount),
+                                        viralBonusForStackCount(branch.viralStackExpiries.length),
                                     health: branch.health,
                                     shields: 0,
                                     overguard: 0,
@@ -3197,7 +3178,7 @@ export function simulateExpectedWeaponEncounter(
 
                                 const postHitBranch: SequentialViralBranch = {
                                     health: nextHealth,
-                                    viralStackCount: branch.viralStackCount,
+                                    viralStackExpiries: branch.viralStackExpiries,
                                     probability: eventProbability,
                                     defeated,
                                 };
@@ -3208,9 +3189,9 @@ export function simulateExpectedWeaponEncounter(
                                         if (procOutcome.probability <= 0) continue;
                                         addBranch({
                                             ...postHitBranch,
-                                            viralStackCount: Math.min(
-                                                viralStackCap,
-                                                postHitBranch.viralStackCount + procOutcome.count,
+                                            viralStackExpiries: applyCappedStackExpiries(
+                                                postHitBranch.viralStackExpiries, procOutcome.count,
+                                                eventTime + viralDuration, viralStackCap,
                                             ),
                                             probability: eventProbability * procOutcome.probability,
                                         });
@@ -3228,18 +3209,11 @@ export function simulateExpectedWeaponEncounter(
                             killedTimeWeightedSum += probability * eventTime;
                             continue;
                         }
-                        const addedViralStacks = Math.max(0, branch.viralStackCount - initialViralStackCount);
-                        const viralStackExpiries = addedViralStacks > 0
-                            ? [
-                                ...activeExpiries,
-                                ...Array.from({ length: addedViralStacks }, () => eventTime + viralDuration),
-                            ]
-                            : activeExpiries;
                         nextStates.push({
                             ...state,
                             pools: { ...state.pools, health: branch.health },
                             probability,
-                            viralStackExpiries,
+                            viralStackExpiries: branch.viralStackExpiries,
                         });
                     }
                 }
@@ -3553,22 +3527,8 @@ export function simulateExpectedWeaponEncounter(
             ) => {
                 const expiries = (state.viralStackExpiries ?? [])
                     .filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime));
-                const viralStackCap = STATUS_EFFECT_RULES.viral.maxStacks ?? 10;
-                for (let stackIndex = 0; stackIndex < viralProcsFromVolley; stackIndex++) {
-                    if (viralStackCap <= 0) break;
-                    const nextExpiry = eventTime + finiteNonNegative(statusDuration.viral ?? 0);
-                    if (expiries.length < viralStackCap) {
-                        expiries.push(nextExpiry);
-                    } else {
-                        let oldestIndex = 0;
-                        for (let index = 1; index < expiries.length; index++) {
-                            if ((expiries[index] ?? Number.POSITIVE_INFINITY) <
-                                (expiries[oldestIndex] ?? Number.POSITIVE_INFINITY)) oldestIndex = index;
-                        }
-                        expiries[oldestIndex] = nextExpiry;
-                    }
-                }
-                return expiries.sort((left, right) => left - right);
+                return applyCappedStackExpiries(expiries, viralProcsFromVolley,
+                    eventTime + finiteNonNegative(statusDuration.viral ?? 0), STATUS_EFFECT_RULES.viral.maxStacks ?? 10);
             };
             const stateWithStatusMask = (
                 state: EncounterPoolState,
@@ -3591,6 +3551,13 @@ export function simulateExpectedWeaponEncounter(
                             state,
                             statusProcCountsFromVolley[magneticTypeIndex] ?? 0,
                         );
+                    } else if (type === "magnetic" && exactMagneticBreakStackHistoryEnabled) {
+                        expiriesByType.magnetic = applyCappedStackExpiries(
+                            expiriesByType.magnetic ?? [], 1, eventTime + finiteNonNegative(statusDuration.magnetic ?? 0),
+                            Number.isFinite(input.statusStackCaps?.magnetic)
+                                ? Math.min(STATUS_EFFECT_RULES.magnetic.maxStacks ?? 10, Math.max(0, Math.floor(input.statusStackCaps?.magnetic ?? 0)))
+                                : STATUS_EFFECT_RULES.magnetic.maxStacks ?? 10,
+                        );
                     } else if (statusCountDamagePathEnabled) {
                         expiriesByType[type] = [eventTime + finiteNonNegative(statusDuration[type] ?? 0)];
                     }
@@ -3606,21 +3573,12 @@ export function simulateExpectedWeaponEncounter(
                     const activeCorrosiveExpiries = armorStatusHistory.corrosiveStackExpiries.filter(
                         (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                     );
-                    const addedCorrosiveStacks = Math.min(
-                        Math.floor(corrosiveStacksFromVolley),
-                        Math.max(0, corrosiveStackCap - activeCorrosiveExpiries.length),
-                    );
                     armorStatusHistory = {
                         ...armorStatusHistory,
-                        corrosiveStackExpiries: addedCorrosiveStacks > 0
-                            ? [
-                                ...activeCorrosiveExpiries,
-                                ...Array.from(
-                                    { length: addedCorrosiveStacks },
-                                    () => eventTime + finiteNonNegative(statusDuration.corrosive ?? 0),
-                                ),
-                            ]
-                            : activeCorrosiveExpiries,
+                        corrosiveStackExpiries: applyCappedStackExpiries(
+                            activeCorrosiveExpiries, corrosiveStacksFromVolley,
+                            eventTime + finiteNonNegative(statusDuration.corrosive ?? 0), corrosiveStackCap,
+                        ),
                     };
                 }
                 return {
@@ -3698,12 +3656,7 @@ export function simulateExpectedWeaponEncounter(
                             (branch.statusMask & (typeBits.get(type) ?? 0)) !== 0 &&
                             !activeBeforeAttack.has(type),
                         ));
-                        const activeCorrosiveStackCount = (state.armorStatusHistory?.corrosiveStackExpiries ?? [])
-                            .filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime)).length;
-                        const maximumCorrosiveStacksFromVolley = Math.max(
-                            0,
-                            corrosiveStackCap - activeCorrosiveStackCount,
-                        );
+                        const maximumCorrosiveStacksFromVolley = corrosiveStackCap;
                         const projectileState = {
                             ...stateWithStatusMask(
                                 state,
@@ -4983,14 +4936,13 @@ export function simulateExpectedWeaponEncounter(
             for (const outcome of outcomes!) {
                 const probability = finiteNonNegative(outcome.probability) / probabilityTotal;
                 if (probability <= 0) continue;
-                const addedStacks = Math.min(outcome.count, Math.max(0, maxStacks - activeExpiries.length));
                 nextStates.push({
                     ...state,
                     probability: state.probability * probability,
                     pools: { ...state.pools },
-                    viralStackExpiries: addedStacks > 0
-                        ? [...activeExpiries, ...Array.from({ length: addedStacks }, () => attackTime + durationSeconds)]
-                        : activeExpiries,
+                    viralStackExpiries: applyCappedStackExpiries(
+                        activeExpiries, outcome.count, attackTime + durationSeconds, maxStacks,
+                    ),
                 });
             }
         }
@@ -6114,9 +6066,10 @@ export function simulateExpectedWeaponEncounter(
                     }
                 }
                 if (gasCloudGroup) updateGasCloudActiveStacks(gasCloudGroup, addedStacks);
-            } else if (type === "impact" || type === "radiation") {
-                // The current Wiki says new Impact/Radiation stacks replace
-                // the oldest stack after their target-specific cap is reached.
+            } else if (type === "impact" || type === "radiation" || type === "viral" ||
+                type === "magnetic" || type === "corrosive" || type === "puncture" || type === "tau") {
+                // At cap, new stacks replace the oldest active stacks.
+                // Fractional queue entries retain their expected-value weighting.
                 addedStacks = Math.min(applications, cap);
                 let replacedStacks = Math.max(0, queue.totalStacks + addedStacks - cap);
                 while (replacedStacks > 1e-9 && queue.head < queue.entries.length) {
@@ -6145,7 +6098,8 @@ export function simulateExpectedWeaponEncounter(
             });
             addStatusPresence(queue, presenceProbability);
             queue.totalStacks += addedStacks;
-            const recordedApplications = type === "impact" || type === "radiation"
+            const recordedApplications = type === "impact" || type === "radiation" || type === "viral" ||
+                type === "magnetic" || type === "corrosive" || type === "puncture" || type === "tau"
                 ? (cap > 0 ? applications : 0)
                 : addedStacks;
             statusApplicationsByType[type] =
