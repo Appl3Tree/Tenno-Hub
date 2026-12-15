@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D398 - Burst rifle and pistol optimizer audit
+
+Burston Prime and Sicarus Prime passed exact legal one-mod neighborhood checks for both finite objectives on the mixed Corpus profile. No improving neighbor was found across 253 / 395 strict-window moves and 268 / 347 Expected TTK moves, respectively. The TTK results were 2.68421s / 2.23750s. Both strict-window runs reported bounded pool-history fallback. These desktop checks do not establish global optimality, native Underframe parity, or browser latency.
+
 ## D397 — Sustained partial-burst cadence
 
 Sustained magazine throughput now counts actual trigger cycles and intra-burst gaps, including partial final bursts and fractional magazine lengths. Three arithmetic cases pass. All 570 calculator and target-damage tests, TypeScript, focused lint, production build and worker parity pass.
