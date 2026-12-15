@@ -1,3 +1,7 @@
+# D359-POST-PRECISION-CROSS-CLASS-20261215
+
+The D356 mixed Corpus audit was repeated after D358. Scores and legal neighbor counts match D356 exactly. Local optimizer times for Braton / Lex / Gram were 95.88 / 66.11 / 60.34 seconds. No native Underframe score or browser timing was obtained.
+
 # D358-PENDING-STATUS-SEED-IDENTITY-20261215
 
 The synthetic two-seed Slash regression uses a 10T Health threshold. Full numeric history keys preserve the two outcomes, giving 2.5 expected remaining Health. This isolates precision and does not establish a typical mission impact.

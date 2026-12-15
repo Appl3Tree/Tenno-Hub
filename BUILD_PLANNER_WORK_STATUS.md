@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-15
 
+## D359 — Post-precision cross-class audit
+
+After preserving full encounter history keys, Braton Prime, Lex Prime and Gram Prime again score 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS on the mixed Corpus profile. No improving legal one-mod move appeared across 223 / 352 / 357 neighbors. Local optimizer times were 95.88 / 66.11 / 60.34 seconds. These are Node timings and bounded local checks.
+
+The in-app Underframe request still returns queued without a usable page. Current native comparison and browser Worker latency remain unverified. The model retains bounded histories and can fall back to mean-field estimates.
+
 ## D358 — Pending status seed identity
 
 Encounter history keys now preserve full numeric seeds and expiry times. A synthetic large-Health threshold previously merged two distinct pending Slash seeds, leaving 5 expected Health instead of 2.5. Explicit hit outcomes are also retained by the status modifier resolver. These changes can increase the number of distinct histories and reach existing bounds sooner. The shared damage suite passes 559/559.
