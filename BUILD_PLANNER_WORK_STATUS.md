@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-15
 
+## D346 — Status expiry boundaries
+
+- A hit 0.5 nanoseconds before Viral expiry previously lost the active multiplier. Shared status expiration and tracked histories now use floating-point-scale comparisons, with ticks retaining statuses at the exact expiry timestamp.
+- All 318 target-damage tests, 206 damage-calculation tests, the cross-class owned-rank oracle, TypeScript and focused ESLint pass. This checks numerical ordering at the boundary.
+
 ## D345 — Production optimizer worker verification
 
 - Added a reproducible check of the emitted production worker in an isolated Node thread. Rifle, pistol and melee requests match the direct optimizer results for Burst and fixed-window scoring, including sparse owned ranks. The worker also returns an error for a malformed request.

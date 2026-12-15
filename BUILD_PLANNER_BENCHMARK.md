@@ -1,3 +1,7 @@
+# D346-STATUS-EXPIRY-BOUNDARIES-20261215
+
+The two-hit Viral regression covers hits 0.5 ns before expiry, at expiry and 0.5 ns after expiry. Before the correction, the first case scored 20 instead of 30 Health damage. The corrected attack and status-tick ordering passes all 318 target-damage tests and the cross-class sparse owned-rank oracle.
+
 # D345-PRODUCTION-WORKER-PARITY-20261215
 
 After `npm run build`, run `npx tsx scripts/verifyBuildOptimizerWorker.ts`. Six production-worker requests matched the direct optimizer results across Braton Prime, Lex Prime and Gram Prime, and a malformed request returned an error. Fixed-window round trips took approximately 2,396 / 563 / 106 ms in one Node worker run. These timings include message transport and are not browser measurements.

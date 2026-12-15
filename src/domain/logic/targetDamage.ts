@@ -53,6 +53,13 @@ import {
 
 export type TargetDamagePool = "overguard" | "shields" | "health";
 
+// Treat arithmetic roundoff as equality without expiring a real, later event early.
+function isAfterEncounterTime(left: number, right: number): boolean {
+    if (!Number.isFinite(left) || !Number.isFinite(right)) return left > right;
+    const roundoff = 4 * Number.EPSILON * Math.max(1, Math.abs(left), Math.abs(right));
+    return left - right > roundoff;
+}
+
 export interface ProjectileCountOutcome {
     count: number;
     probability: number;
@@ -1907,20 +1914,20 @@ export function simulateExpectedWeaponEncounter(
                 }
             } else {
                 coldStatusActive = coldHistory.coldStackExpiries.some(
-                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 );
             }
         }
         return Math.min(16, STATUS_DAMAGE_TYPES.filter((type) => {
             if (type === "tau") {
                 return (state.tauStackExpiries ?? []).some(
-                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 );
             }
             if (type === "cold") return coldStatusActive;
             if (type === "corrosive") {
                 return (state.armorStatusHistory?.corrosiveStackExpiries ?? []).some(
-                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 );
             }
             if (type === "heat") {
@@ -1930,16 +1937,16 @@ export function simulateExpectedWeaponEncounter(
             }
             if (type === "puncture") {
                 return (state.criticalStatusHistory?.punctureStackExpiries ?? []).some(
-                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 );
             }
             if (type === "viral") {
                 return (state.viralStackExpiries ?? []).some(
-                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 );
             }
             return (state.statusCountStackExpiriesByType?.[type] ?? []).some(
-                (expiresAt) => expiresAt > eventTime + 1e-9,
+                (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
             );
         }).length);
     };
@@ -2047,7 +2054,7 @@ export function simulateExpectedWeaponEncounter(
             state.pools.overguard > Number.EPSILON || state.pools.shields > Number.EPSILON;
         const tauStackCountForState = (state: EncounterPoolState) =>
             branchesTauStacks && Number.isFinite(attackTime) && state.tauStackExpiries !== undefined
-                ? state.tauStackExpiries.filter((expiresAt) => expiresAt > attackTime! + 1e-9).length
+                ? state.tauStackExpiries.filter((expiresAt) => isAfterEncounterTime(expiresAt, attackTime!)).length
                 : undefined;
         const statusConditionKeyForState = (state: EncounterPoolState) =>
             statusConditionKey(magneticAvailabilityForState(state), tauStackCountForState(state));
@@ -2247,7 +2254,7 @@ export function simulateExpectedWeaponEncounter(
                     const statusTime = attackTime;
                     const freezeEnd = criticalStatusHistory.coldFreezeUntil;
                     let coldStackExpiries = criticalStatusHistory.coldStackExpiries.filter(
-                        (expiresAt) => expiresAt > statusTime + 1e-9,
+                        (expiresAt) => isAfterEncounterTime(expiresAt, statusTime),
                     );
                     let coldFreezeUntil = freezeEnd;
                     if (freezeEnd !== null && statusTime >= freezeEnd - 1e-9) {
@@ -2263,7 +2270,7 @@ export function simulateExpectedWeaponEncounter(
                         coldStackExpiries,
                         coldFreezeUntil,
                         punctureStackExpiries: criticalStatusHistory.punctureStackExpiries.filter(
-                            (expiresAt) => expiresAt > statusTime + 1e-9,
+                            (expiresAt) => isAfterEncounterTime(expiresAt, statusTime),
                         ),
                     };
                 }
@@ -2272,7 +2279,7 @@ export function simulateExpectedWeaponEncounter(
                     const activeHeatState = armorStatusHistory.heatArmorStripState;
                     armorStatusHistory = {
                         corrosiveStackExpiries: armorStatusHistory.corrosiveStackExpiries.filter(
-                            (expiresAt) => expiresAt > statusTime + 1e-9,
+                            (expiresAt) => isAfterEncounterTime(expiresAt, statusTime),
                         ),
                         heatArmorStripState: getHeatArmorStripAtTime(
                             statusTime,
@@ -2304,7 +2311,7 @@ export function simulateExpectedWeaponEncounter(
                         Object.entries(statusCountStackExpiriesByType)
                             .map(([type, expiries]) => [
                                 type,
-                                (expiries ?? []).filter((expiresAt) => expiresAt > attackTime + 1e-9),
+                                (expiries ?? []).filter((expiresAt) => isAfterEncounterTime(expiresAt, attackTime)),
                             ])
                             .filter(([, expiries]) => (expiries as number[]).length > 0),
                     ) as Partial<Record<StatusDamageType, number[]>>;
@@ -2351,7 +2358,7 @@ export function simulateExpectedWeaponEncounter(
                     if (type === "viral") {
                         const viralMaxStacks = STATUS_EFFECT_RULES.viral.maxStacks ?? 10;
                         const activeExpiries = viralStackExpiries!
-                            .filter((expiresAt) => expiresAt > attackTime! + 1e-9);
+                            .filter((expiresAt) => isAfterEncounterTime(expiresAt, attackTime!));
                         const addedStacks = Math.min(
                             outcome.counts.viral ?? 0,
                             Math.max(0, viralMaxStacks - activeExpiries.length),
@@ -2368,7 +2375,7 @@ export function simulateExpectedWeaponEncounter(
                     if (type === "tau" && branchesTauStacks) {
                         if (tauStackExpiries === undefined) return undefined;
                         const activeExpiries = tauStackExpiries.filter(
-                            (expiresAt) => expiresAt > attackTime! + 1e-9,
+                            (expiresAt) => isAfterEncounterTime(expiresAt, attackTime!),
                         );
                         const configuredCap = input.statusStackCaps?.tau;
                         const stackCap = Number.isFinite(configuredCap)
@@ -2394,7 +2401,7 @@ export function simulateExpectedWeaponEncounter(
                         if (!armorStatusHistory) return undefined;
                         if (type === "corrosive") {
                             const activeExpiries = armorStatusHistory.corrosiveStackExpiries.filter(
-                                (expiresAt) => expiresAt > attackTime! + 1e-9,
+                                (expiresAt) => isAfterEncounterTime(expiresAt, attackTime!),
                             );
                             const configuredCap = input.statusStackCaps?.corrosive;
                             const stackCap = Number.isFinite(configuredCap)
@@ -2467,7 +2474,7 @@ export function simulateExpectedWeaponEncounter(
                                 }
                                 if (state.pools.overguard > Number.EPSILON) stackCap = Math.min(stackCap, 4);
                                 const activeExpiries = criticalStatusHistory.coldStackExpiries.filter(
-                                    (expiresAt) => expiresAt > statusTime + 1e-9,
+                                    (expiresAt) => isAfterEncounterTime(expiresAt, statusTime),
                                 );
                                 const addedStacks = Math.min(
                                     Math.max(0, Math.floor(outcome.counts.cold ?? 0)),
@@ -2501,7 +2508,7 @@ export function simulateExpectedWeaponEncounter(
                                 stackCap = Math.min(stackCap, Math.max(0, Math.floor(configuredCap ?? 0)));
                             }
                             const activeExpiries = criticalStatusHistory.punctureStackExpiries.filter(
-                                (expiresAt) => expiresAt > statusTime + 1e-9,
+                                (expiresAt) => isAfterEncounterTime(expiresAt, statusTime),
                             );
                             const addedStacks = Math.min(
                                 Math.max(0, Math.floor(outcome.counts.puncture ?? 0)),
@@ -2617,7 +2624,7 @@ export function simulateExpectedWeaponEncounter(
                 procStackCounts[pool] = exactMagneticBreakStackHistoryEnabled &&
                     state.statusCountStackExpiriesByType !== undefined
                     ? (state.statusCountStackExpiriesByType.magnetic ?? []).filter(
-                        (expiresAt) => expiresAt > eventTime + 1e-9,
+                        (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                     ).length
                     : null;
             }
@@ -2686,7 +2693,7 @@ export function simulateExpectedWeaponEncounter(
             ) {
                 const expectedQueueMagneticBonus = expectedLinearStackBonus("magnetic", 1, 0.25);
                 const activeMagneticStacks = (state.statusCountStackExpiriesByType.magnetic ?? [])
-                    .filter((expiresAt) => expiresAt > eventTime + 1e-9).length;
+                    .filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime)).length;
                 const exactMagneticBonus = activeMagneticStacks > 0
                     ? 1 + 0.25 * (activeMagneticStacks - 1)
                     : 0;
@@ -2699,7 +2706,7 @@ export function simulateExpectedWeaponEncounter(
             }
             if (exactJointStatusHistoryEnabled && state.armorStatusHistory !== undefined) {
                 const corrosiveStacks = state.armorStatusHistory.corrosiveStackExpiries.filter(
-                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 ).length;
                 const corrosiveStrip = scaleStatusStacks(corrosiveStacks, 0.26, 0.06, 0.8);
                 const heatArmorStrip = getHeatArmorStripAtTime(
@@ -2716,7 +2723,7 @@ export function simulateExpectedWeaponEncounter(
                 const history = state.criticalStatusHistory;
                 const coldFreezeUntil = history.coldFreezeUntil;
                 let coldStacks = history.coldStackExpiries.filter(
-                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 ).length;
                 if (coldFreezeUntil !== null && eventTime < coldFreezeUntil - 1e-9) {
                     coldStacks = 10;
@@ -2727,7 +2734,7 @@ export function simulateExpectedWeaponEncounter(
                     if (eventTime >= residualExpiry - 1e-9) coldStacks = 0;
                 }
                 const punctureStacks = history.punctureStackExpiries.filter(
-                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 ).length;
                 const coldCritBonus = coldStacks >= 10
                     ? 1
@@ -2773,20 +2780,20 @@ export function simulateExpectedWeaponEncounter(
                         }
                     } else {
                         coldStatusActive = coldHistory.coldStackExpiries.some(
-                            (expiresAt) => expiresAt > eventTime + 1e-9,
+                            (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                         );
                     }
                 }
                 const activeStatusTypes = STATUS_DAMAGE_TYPES.filter((type) => {
                     if (type === "tau") {
                         return (state.tauStackExpiries ?? []).some(
-                            (expiresAt) => expiresAt > eventTime + 1e-9,
+                            (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                         );
                     }
                     if (type === "cold") return coldStatusActive;
                     if (type === "corrosive") {
                         return (state.armorStatusHistory?.corrosiveStackExpiries ?? []).some(
-                            (expiresAt) => expiresAt > eventTime + 1e-9,
+                            (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                         );
                     }
                     if (type === "heat") {
@@ -2796,16 +2803,16 @@ export function simulateExpectedWeaponEncounter(
                     }
                     if (type === "puncture") {
                         return (state.criticalStatusHistory?.punctureStackExpiries ?? []).some(
-                            (expiresAt) => expiresAt > eventTime + 1e-9,
+                            (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                         );
                     }
                     if (type === "viral") {
                         return (state.viralStackExpiries ?? []).some(
-                            (expiresAt) => expiresAt > eventTime + 1e-9,
+                            (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                         );
                     }
                     return (state.statusCountStackExpiriesByType?.[type] ?? []).some(
-                        (expiresAt) => expiresAt > eventTime + 1e-9,
+                        (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                     );
                 });
                 const configuredHistory = stateInput.statusCountDamageBonusHistory;
@@ -2929,7 +2936,7 @@ export function simulateExpectedWeaponEncounter(
             const expectedQueueViralBonus = expectedLinearStackBonus("viral", 1, 0.25);
             const configuredViralBonus = finiteNonNegative(stateInput.viralHealthDamageBonus ?? 0);
             const baseViralBonus = Math.max(0, configuredViralBonus - expectedQueueViralBonus);
-            const activeViralStacks = state.viralStackExpiries.filter((expiresAt) => expiresAt > eventTime + 1e-9).length;
+            const activeViralStacks = state.viralStackExpiries.filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime)).length;
             const exactViralBonus = activeViralStacks > 0
                 ? 1 + 0.25 * (activeViralStacks - 1)
                 : 0;
@@ -3089,7 +3096,7 @@ export function simulateExpectedWeaponEncounter(
 
             for (const state of encounterPoolStates) {
                 const activeExpiries = (state.viralStackExpiries ?? [])
-                    .filter((expiresAt) => expiresAt > eventTime + 1e-9);
+                    .filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime));
                 const initialViralStackCount = Math.min(viralStackCap, activeExpiries.length);
                 const stateInput = directInputForState(state);
                 const gateMultiplier = gatedDamageMultiplierFor(state);
@@ -3367,7 +3374,7 @@ export function simulateExpectedWeaponEncounter(
                             Object.entries(state.statusCountStackExpiriesByType)
                                 .map(([type, expiries]) => [
                                     type,
-                                    (expiries ?? []).filter((expiresAt) => expiresAt > eventTime + 1e-9),
+                                    (expiries ?? []).filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime)),
                                 ])
                                 .filter(([, expiries]) => (expiries as number[]).length > 0),
                         ) as Partial<Record<StatusDamageType, number[]>>;
@@ -3376,7 +3383,7 @@ export function simulateExpectedWeaponEncounter(
                         : {
                             ...state.armorStatusHistory,
                             corrosiveStackExpiries: state.armorStatusHistory.corrosiveStackExpiries.filter(
-                                (expiresAt) => expiresAt > eventTime + 1e-9,
+                                (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                             ),
                         };
                     return {
@@ -3384,7 +3391,7 @@ export function simulateExpectedWeaponEncounter(
                         ...(state.viralStackExpiries !== undefined
                             ? {
                                 viralStackExpiries: state.viralStackExpiries.filter(
-                                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                                 ),
                             }
                             : {}),
@@ -3489,7 +3496,7 @@ export function simulateExpectedWeaponEncounter(
                 magneticProcsFromVolley: number,
             ) => {
                 const expiries = (state.statusCountStackExpiriesByType?.magnetic ?? [])
-                    .filter((expiresAt) => expiresAt > eventTime + 1e-9);
+                    .filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime));
                 for (let stackIndex = 0; stackIndex < magneticProcsFromVolley; stackIndex++) {
                     if (magneticStackCap <= 0) break;
                     const nextExpiry = eventTime + finiteNonNegative(statusDuration.magnetic ?? 0);
@@ -3512,7 +3519,7 @@ export function simulateExpectedWeaponEncounter(
                 viralProcsFromVolley: number,
             ) => {
                 const expiries = (state.viralStackExpiries ?? [])
-                    .filter((expiresAt) => expiresAt > eventTime + 1e-9);
+                    .filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime));
                 const viralStackCap = STATUS_EFFECT_RULES.viral.maxStacks ?? 10;
                 for (let stackIndex = 0; stackIndex < viralProcsFromVolley; stackIndex++) {
                     if (viralStackCap <= 0) break;
@@ -3539,7 +3546,7 @@ export function simulateExpectedWeaponEncounter(
                 const expiriesByType: Partial<Record<StatusDamageType, number[]>> = Object.fromEntries(
                     Object.entries(state.statusCountStackExpiriesByType ?? {})
                         .map(([type, expiries]) => [type,
-                            (expiries ?? []).filter((expiresAt) => expiresAt > eventTime + 1e-9),
+                            (expiries ?? []).filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime)),
                         ])
                         .filter(([, expiries]) => (expiries as number[]).length > 0),
                 ) as Partial<Record<StatusDamageType, number[]>>;
@@ -3564,7 +3571,7 @@ export function simulateExpectedWeaponEncounter(
                 let armorStatusHistory = state.armorStatusHistory;
                 if (armorStatusHistory && corrosiveStacksFromVolley > 0) {
                     const activeCorrosiveExpiries = armorStatusHistory.corrosiveStackExpiries.filter(
-                        (expiresAt) => expiresAt > eventTime + 1e-9,
+                        (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                     );
                     const addedCorrosiveStacks = Math.min(
                         Math.floor(corrosiveStacksFromVolley),
@@ -3648,10 +3655,10 @@ export function simulateExpectedWeaponEncounter(
 
                         const activeBeforeAttack = new Set(types.filter((type) => type === "viral"
                             ? (state.viralStackExpiries ?? []).some(
-                                (expiresAt) => expiresAt > eventTime + 1e-9,
+                                (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                             )
                             : (state.statusCountStackExpiriesByType?.[type] ?? []).some(
-                                (expiresAt) => expiresAt > eventTime + 1e-9,
+                                (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                             ),
                         ));
                         const sameVolleyConditionOverloadTypes = new Set(types.filter((type) =>
@@ -3659,7 +3666,7 @@ export function simulateExpectedWeaponEncounter(
                             !activeBeforeAttack.has(type),
                         ));
                         const activeCorrosiveStackCount = (state.armorStatusHistory?.corrosiveStackExpiries ?? [])
-                            .filter((expiresAt) => expiresAt > eventTime + 1e-9).length;
+                            .filter((expiresAt) => isAfterEncounterTime(expiresAt, eventTime)).length;
                         const maximumCorrosiveStacksFromVolley = Math.max(
                             0,
                             corrosiveStackCap - activeCorrosiveStackCount,
@@ -3731,7 +3738,7 @@ export function simulateExpectedWeaponEncounter(
                             const nextMagneticBreakProcStackCounts = { ...branch.magneticBreakProcStackCounts };
                             const magneticStacksBeforeProjectile = magneticWithinVolleyPathEnabled
                                 ? (projectileState.statusCountStackExpiriesByType?.magnetic ?? []).filter(
-                                    (expiresAt) => expiresAt > eventTime + 1e-9,
+                                    (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                                 ).length
                                 : 0;
                             if (
@@ -4446,7 +4453,7 @@ export function simulateExpectedWeaponEncounter(
                 // at a timestamp, so a tick at the exact expiry still gets the
                 // stack's damage bonus.
                 const activeViralStacks = state.viralStackExpiries.filter(
-                    (expiresAt) => expiresAt > eventTime - 1e-9,
+                    (expiresAt) => !isAfterEncounterTime(eventTime, expiresAt),
                 ).length;
                 const configuredViralBonus = finiteNonNegative(statusModifiers.viralHealthDamageBonus ?? 0);
                 const baseViralBonus = Math.max(
@@ -4464,7 +4471,7 @@ export function simulateExpectedWeaponEncounter(
             if (exactMagneticBreakStackHistoryEnabled && state.statusCountStackExpiriesByType !== undefined) {
                 const expectedQueueMagneticBonus = expectedLinearStackBonus("magnetic", 1, 0.25);
                 const activeMagneticStacks = (state.statusCountStackExpiriesByType.magnetic ?? [])
-                    .filter((expiresAt) => expiresAt > eventTime - 1e-9).length;
+                    .filter((expiresAt) => !isAfterEncounterTime(eventTime, expiresAt)).length;
                 const exactMagneticBonus = activeMagneticStacks > 0
                     ? 1 + 0.25 * (activeMagneticStacks - 1)
                     : 0;
@@ -4494,7 +4501,7 @@ export function simulateExpectedWeaponEncounter(
                 // stack-expiry timestamp still uses the status snapshot retained
                 // by the event loop until that scheduled tick finishes.
                 const activeCorrosiveStacks = state.armorStatusHistory.corrosiveStackExpiries
-                    .filter((expiresAt) => expiresAt > eventTime - 1e-9).length;
+                    .filter((expiresAt) => !isAfterEncounterTime(eventTime, expiresAt)).length;
                 const corrosiveStrip = scaleStatusStacks(activeCorrosiveStacks, 0.26, 0.06, 0.8);
                 const heatArmorStrip = getHeatArmorStripAtTime(
                     eventTime,
@@ -4841,10 +4848,13 @@ export function simulateExpectedWeaponEncounter(
         queue.guaranteedPresenceEntries = 1;
     };
 
-    const expireStatusStacks = (time: number) => {
+    const expireStatusStacks = (time: number, retainAtBoundary = false) => {
+        const hasExpired = (expiresAt: number) => retainAtBoundary
+            ? isAfterEncounterTime(time, expiresAt)
+            : !isAfterEncounterTime(expiresAt, time);
         finishColdFreeze(time);
         for (const [type, queue] of statusStackQueues) {
-            while (queue.head < queue.entries.length && queue.entries[queue.head].expiresAt <= time + 1e-9) {
+            while (queue.head < queue.entries.length && hasExpired(queue.entries[queue.head].expiresAt)) {
                 const expiredEntry = queue.entries[queue.head];
                 queue.totalStacks = Math.max(0, queue.totalStacks - expiredEntry.stacks);
                 removeStatusPresence(queue, expiredEntry.presenceProbability);
@@ -4859,7 +4869,7 @@ export function simulateExpectedWeaponEncounter(
             }
         }
         for (let index = blastStackEntries.length - 1; index >= 0; index--) {
-            if (blastStackEntries[index].expiresAt <= time + 1e-9) blastStackEntries.splice(index, 1);
+            if (hasExpired(blastStackEntries[index].expiresAt)) blastStackEntries.splice(index, 1);
         }
     };
 
@@ -4921,7 +4931,7 @@ export function simulateExpectedWeaponEncounter(
         const nextStates: EncounterPoolState[] = [];
         for (const { state, outcomes, probabilityTotal } of outcomesByState) {
             const activeExpiries = state.viralStackExpiries!
-                .filter((expiresAt) => expiresAt > attackTime + 1e-9);
+                .filter((expiresAt) => isAfterEncounterTime(expiresAt, attackTime));
             for (const outcome of outcomes!) {
                 const probability = finiteNonNegative(outcome.probability) / probabilityTotal;
                 if (probability <= 0) continue;
@@ -5466,7 +5476,7 @@ export function simulateExpectedWeaponEncounter(
                 const magneticAvailable = state.pools.overguard > Number.EPSILON ||
                     state.pools.shields > Number.EPSILON;
                 const activeTauStacks = hasExactTauStateHistory
-                    ? state.tauStackExpiries!.filter((expiresAt) => expiresAt > statusTime! + 1e-9).length
+                    ? state.tauStackExpiries!.filter((expiresAt) => isAfterEncounterTime(expiresAt, statusTime!)).length
                     : null;
                 return `${Number(magneticAvailable)}:${activeTauStacks ?? "*"}`;
             }));
@@ -5514,7 +5524,7 @@ export function simulateExpectedWeaponEncounter(
                         stateStatusInput,
                         state.pools,
                         hasExactTauStateHistory
-                            ? state.tauStackExpiries!.filter((expiresAt) => expiresAt > statusTime! + 1e-9).length
+                            ? state.tauStackExpiries!.filter((expiresAt) => isAfterEncounterTime(expiresAt, statusTime!)).length
                             : undefined,
                     );
                     const magneticAvailable = state.pools.overguard > Number.EPSILON ||
@@ -5554,7 +5564,7 @@ export function simulateExpectedWeaponEncounter(
                     }
                     if (localJointProcCountDistribution) {
                         const activeTauStacks = hasExactTauStateHistory
-                            ? state.tauStackExpiries!.filter((expiresAt) => expiresAt > statusTime! + 1e-9).length
+                            ? state.tauStackExpiries!.filter((expiresAt) => isAfterEncounterTime(expiresAt, statusTime!)).length
                             : null;
                         const conditionKey = `${Number(magneticAvailable)}:${activeTauStacks ?? "*"}`;
                         if (!jointProcCountDistributionsByStatusCondition.has(conditionKey)) {
@@ -6703,7 +6713,8 @@ export function simulateExpectedWeaponEncounter(
 
     const expireStatusStacksAfterScheduledEvent = (eventTime: number) => {
         while (ticks[0] && cancelledTickSequences.delete(ticks[0].sequence)) heapPop(ticks);
-        if (ticks[0] && Math.abs(ticks[0].time - eventTime) <= 1e-9) return;
+        if (ticks[0] && !isAfterEncounterTime(ticks[0].time, eventTime) &&
+            !isAfterEncounterTime(eventTime, ticks[0].time)) return;
         expireStatusStacks(eventTime);
     };
 
@@ -7135,7 +7146,7 @@ export function simulateExpectedWeaponEncounter(
             }
             // Expire older stacks before resolving this event while retaining
             // stacks whose final tick lands exactly at their expiry timestamp.
-            expireStatusStacks(now - 2e-9);
+            expireStatusStacks(now, true);
             const statusDamageMultiplierAtTickStart = activeStatusDamageMultiplier();
             if (tick.type === "nightwatchNapalm") {
                 const napalm = input.nightwatchNapalm;

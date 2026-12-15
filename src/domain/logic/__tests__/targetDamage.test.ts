@@ -4142,7 +4142,9 @@ describe("finite expected-value weapon encounters", () => {
 
     it.each([
         { attackIntervalSeconds: 5.999, expectedHealthDamage: 30 },
+        { attackIntervalSeconds: 6 - 5e-10, expectedHealthDamage: 30 },
         { attackIntervalSeconds: 6, expectedHealthDamage: 20 },
+        { attackIntervalSeconds: 6 + 5e-10, expectedHealthDamage: 20 },
     ])("expires Viral stacks at their six-second boundary before the next hit ($attackIntervalSeconds s)", ({
         attackIntervalSeconds,
         expectedHealthDamage,
