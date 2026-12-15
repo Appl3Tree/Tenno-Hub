@@ -1296,6 +1296,29 @@ describe("target damage progress across defense pools", () => {
         expect(simulateDirectAttackSequence(input).damageByPool.health).toBeCloseTo(80, 10);
     });
 
+    it("keeps repeated shortened reloads on the fixed-window clock", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 100_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 0.1, shotsPerMagazine: 1, reloadDurationSeconds: 0.2,
+            directHitReloadSpeedRule: { durationSeconds: 1, reloadDurationSeconds: 0.1 },
+            attackWindowSeconds: 200, stopAtSeconds: 200,
+        });
+        // One shot every 0.2s, including the first shot at zero.
+        expect(result.attacks).toBe(1000);
+        expect(result.directDamageByPool.health).toBe(1000);
+    });
+
+    it("excludes a long-run reload cycle at the exact window endpoint", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 100_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 0.07, shotsPerMagazine: 1, reloadDurationSeconds: 2,
+            directHitReloadSpeedRule: { durationSeconds: 1, reloadDurationSeconds: 1.3 },
+            attackWindowSeconds: 137, stopAtSeconds: 137,
+        });
+        // 100 cycles of 0.07s firing time plus 1.3s reload.
+        expect(result.attacks).toBe(100);
+    });
+
     it("checks reload buff expiration at the reload start", () => {
         const input = {
             damageByType: { impact: 1 }, health: 2, shields: 0, overguard: 0, armor: 0,

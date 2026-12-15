@@ -8229,19 +8229,21 @@ function createAttackEventTimeResolver(
     ) return (index) => attackEventTime(index, timing);
 
     const attackTimes = [attackEventTime(0, timing)];
+    let shortenedReloads = 0;
     return (requestedIndex) => {
         const index = Math.max(0, Math.floor(requestedIndex));
         while (attackTimes.length <= index) {
             const previousIndex = attackTimes.length - 1;
             const previousAttackTime = attackTimes[previousIndex];
-            const baseInterval = attackEventTime(previousIndex + 1, timing) -
-                attackEventTime(previousIndex, timing);
-            let nextAttackTime = previousAttackTime + baseInterval;
             const previousPosition = getMagazineAttackPosition(previousIndex, timing.shotsPerMagazine);
             if (previousPosition.attackIndexInMagazine === previousPosition.attacksInMagazine - 1) {
-                nextAttackTime += getReloadDurationAfterHit(previousIndex, previousAttackTime, timing, rule) -
-                    timing.reloadDurationSeconds;
+                if (getReloadDurationAfterHit(previousIndex, previousAttackTime, timing, rule) <
+                    timing.reloadDurationSeconds) shortenedReloads++;
             }
+            // Anchor to the base schedule so repeated additions cannot drift
+            // across a fixed-window or status deadline.
+            const nextAttackTime = attackEventTime(previousIndex + 1, timing) -
+                shortenedReloads * (timing.reloadDurationSeconds - buffedReloadDurationSeconds);
             attackTimes.push(nextAttackTime);
         }
         return attackTimes[index];

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D370 — Repeated reload clock precision
+
+The buffed reload clock now anchors each attack to the base schedule and subtracts the accumulated reload savings. This avoids drift at fixed-window endpoints. Two new clock tests and all 569 shared damage tests pass, with TypeScript, focused ESLint, build and worker parity.
+
 ## D369 — Repository-wide validation attempt
 
 The full test run reported failures in the independent quest inventory and World State cache tests. Both reproduced in isolation. The quest inventory differs by `quest_tau`, and the cache test received an older snapshot error. The run was interrupted after roughly 30 minutes without a final suite report. Shared damage tests and the sparse owned-rank oracle passed separately. The full suite has no passing result.

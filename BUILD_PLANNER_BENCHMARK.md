@@ -1,3 +1,7 @@
+# D370-REPEATED-RELOAD-CLOCK-20261215
+
+The clock regression checks 100 cycles of 0.07s firing time plus 1.3s buffed reload. Exactly 100 attacks occur in the half-open [0,137s) window. Anchoring to the base schedule avoids accumulated floating-point drift.
+
 # D369-REPOSITORY-SUITE-ATTEMPT-20261215
 
 The repository-wide run reported quest inventory and World State cache failures and was interrupted after roughly 30 minutes without a final report. Both failures reproduced in a separate one-worker run. The npm invocation did not forward the worker option, so this run did not establish a two-worker suite result.
