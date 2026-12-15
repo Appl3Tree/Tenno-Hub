@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D311 cross-class saved Underframe replay)
+
+- On each captured Grineer target, the Realistic strict-window model scores saved Braton Prime / Cedo / Gram Prime lists at **30,700.01 / 9,684.98 / 3,779.66 DPS**. Current optimizer results for Braton and Cedo are **72,455.87 / 27,512.18 DPS**. Gram's search exceeded the audit budget; its previously recorded Tenno-Hub list rescored at **8,980.27 DPS**.
+- Braton and Cedo saved lists fit within three Forma; their exact legal one-mod scans found 223 / 302 moves. These scans are around the saved lists, not the optimizer winners. Gram's two fixed lists also fit within three Forma. Native readouts use different conditional stacks and objectives; no fresh native replay or superiority claim follows.
+- The reusable fixed-list replay script and fixture record inputs and limitations. The target-damage suite passed **308/308** after D310. See D311 in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D310 ninth Viral/DoT attack)
 
 - A nine-attack independent oracle found the previous fallback overestimated uncapped Toxin damage (29.172489 vs 27.993450, +4.21%) and capped damage (9.305874 vs 9.213997 on 10 Health). The dedicated history budget now allows nine attacks for health-only, single-projectile, single-DoT cases with only Viral and the configured DoT competing; mixed pools and wider volleys retain the previous budget.

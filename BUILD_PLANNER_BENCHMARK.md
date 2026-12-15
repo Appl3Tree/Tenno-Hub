@@ -1,3 +1,17 @@
+# D311-CROSS-CLASS-SAVED-UNDERFRAME-REPLAY-20261214
+
+The current shared Realistic strict `[0,5s)` scorer replays saved Underframe lists on their captured Grineer targets. Eight slots, Catalyst, up to three Forma, no Arcane or Exilus. The native snapshots have different objectives and may have full conditional stacks; this is a common-model build-choice comparison only.
+
+| Weapon | Health / Armor | Saved list DPS | Tenno-Hub DPS | Scope |
+| --- | --- | ---: | ---: | --- |
+| Braton Prime | 2B / 3,000 | 30,700.01 | 72,455.87 | Current optimizer; 223 saved-list neighbors |
+| Cedo | 2M / 3,000 | 9,684.98 | 27,512.18 | Current optimizer; 302 saved-list neighbors |
+| Gram Prime | 2.1B / 2,700 | 3,779.66 | 8,980.27 | Previously recorded candidate; current search stopped at audit budget |
+
+Braton and Cedo saved-list best legal neighbors score 56,806.87 and 16,594.75 DPS. These scans do not establish winner neighborhood stability. Both Gram lists are legal within three Forma. No fresh native replay was available. The fixture records list identities, legality and local timing: `scripts/fixtures/tennohubD311CrossClassSavedUnderframeFixedWindowReplay20261214.json`.
+
+For Braton and Cedo use `npx tsx scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --baseline-file=scripts/fixtures/underframeBratonOptimizerAutoBuild20261201.json --faction=Grineer --health=2000000000 --armor=3000 --state=realistic --slots=8 --forma=3 --runs=1` (Cedo: use `underframeCedoFixedWindowCapture.json`, 2M Health). For Gram use `npx tsx scripts/replayFixedWindowBuildLists.ts --fixture=scripts/fixtures/tennohubD288GramPrimeUnderframeFixedWindowReplay20261214.json`.
+
 # D310-NINTH-VIRAL-DOT-ATTACK-20261214
 
 An independent enumeration of 19,683 mutually exclusive no-proc / Toxin / Viral histories (nine attacks, 0.2s interval, 50% status, equal weights) gives 27.9934501648 uncapped Toxin damage and 9.2139968872 damage with a 10-Health cap. The previous eighth-event fallback produced 29.1724891663 and 9.3058736623 respectively. Expected applications were 2.25 of each type. The new regression checks damage, remaining Health and applications against the enumeration.
