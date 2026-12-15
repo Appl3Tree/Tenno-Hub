@@ -1,3 +1,7 @@
+# D321-STRICT-ALTERNATE-CONFIGURATION-SCORE-20261214
+
+A synthetic Toxin configuration scored 403 DPS through the alternate-configuration fallback because the diagnostic included the full status tail. The strict five-second score is 201 DPS. The fallback now uses the same strict cutoff as the optimizer. The focused regression compares both paths and the returned optimizer score.
+
 # D320-CAPPED-WINDOW-TIE-HANDLING-20261214
 
 Two builds can each deal the entire target pool within five seconds and receive the same applied-damage score. The optimizer now prefers the shorter recorded kill time on a tied window score, including Arcane and alternate-configuration selection. The reported window score remains unchanged. Synthetic one-slot and Arcane tests cover a 250-Health target defeated at 1s and 0s respectively.

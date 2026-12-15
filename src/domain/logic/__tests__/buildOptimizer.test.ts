@@ -2081,6 +2081,33 @@ describe("fixed-window DPS objective", () => {
         expect(baseline).not.toHaveProperty("strictWindowBreakdown");
     });
 
+    it("scores alternate configurations using only damage inside the window", () => {
+        const weapon = makeWeapon({
+            damage: {
+                total: 100, impact: 0, puncture: 0, slash: 0,
+                heat: 0, cold: 0, electricity: 0, toxin: 100,
+                blast: 0, radiation: 0, gas: 0, magnetic: 0,
+                viral: 0, corrosive: 0, void: 0, tau: 0, true: 0,
+            },
+            critChance: 0, critMultiplier: 1, statusChance: 1,
+            fireRate: 1, magazineSize: 40, reloadTime: 1,
+        });
+        const target = { health: 100_000, shields: 0, overguard: 0, armor: 0 };
+        const result = optimizeBuild(weapon, [], "windowDps", 0, {
+            targetProfileOverride: target, conditionalState: { mode: "initial" },
+        });
+        const strict = debugEvaluateFixedWindowDps(weapon, [], "", target, { mode: "initial" }, null, {
+            includeStrictWindowBreakdown: true,
+        }).strictWindowBreakdown!;
+        const score = scoreOptimizerResultForConfiguration({
+            weapon, result, goal: "windowDps", targetFaction: "", selectedAttackIdx: 0,
+            targetProfileOverride: target, conditionalState: { mode: "initial" },
+            useFiniteEncounterResult: false,
+        });
+        expect(score).toBeCloseTo(strict.damagePerSecond, 9);
+        expect(score).toBeCloseTo(result.windowDpsScore!, 9);
+    });
+
     it("selects the audited locally stable Braton Prime multishot build for the fixed window", { timeout: 60000 }, () => {
         const { result, weapon } = optimizeCatalogWindowFixture("Braton Prime", "Normal Attack");
 

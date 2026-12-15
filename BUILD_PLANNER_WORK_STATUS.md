@@ -2,7 +2,12 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — D320 capped-window tie handling
+## CURRENT CHECKPOINT — D321 strict alternate-configuration scoring
+
+- Alternate-configuration fallback scoring now uses the same strict five-second damage cutoff as optimization. A synthetic Toxin test previously scored 403 DPS with the full tail and 201 DPS inside the window.
+- Three focused tests, TypeScript, focused ESLint and the diff check pass. The diagnostic full-tail score remains available.
+
+## D320 capped-window tie handling
 
 - Fixed-window builds that tie on applied damage now prefer the shorter recorded kill time when both defeat the target. The same comparison applies when selecting alternate configurations. Reported five-second DPS remains unchanged.
 - Synthetic mod and Arcane regressions pass. The mixed Corpus Acceltra catalog check passed in 239s after extending its test timeout to 360s. The unchanged comparator also exceeded the former 120s limit in a diagnostic run. TypeScript and focused ESLint passed.

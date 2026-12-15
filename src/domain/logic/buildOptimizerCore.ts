@@ -1857,6 +1857,22 @@ export function debugEvaluateExpectedEncounter(
     };
 }
 
+/** Score damage resolved strictly inside the fixed window. */
+export function scoreStrictFixedWindowDps(
+    weapon: WeaponEntry,
+    effects: (ModEffect | null)[],
+    targetFaction = "",
+    targetProfileOverride?: TargetProfileOverride,
+    conditionalState?: ConditionalState,
+    arcaneEffect?: Partial<ModEffect> | null,
+): number {
+    const encounterEffects = arcaneEffect ? [...effects, normalizeArcaneEffect(arcaneEffect)] : effects;
+    return expectedEncounterScoreForEffects(
+        weapon, encounterEffects, targetFaction, targetProfileOverride, conditionalState,
+        FIXED_WINDOW_DPS_SECONDS, undefined, true,
+    ).score;
+}
+
 /** Diagnostic full-tail rate for attacks fired in [0,5s); the windowDps optimizer uses a strict damage-time cutoff. */
 export function debugEvaluateFixedWindowDps(
     weapon: WeaponEntry,
