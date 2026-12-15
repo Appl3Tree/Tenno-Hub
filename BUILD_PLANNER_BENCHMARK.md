@@ -1,3 +1,7 @@
+# D322-DIRECT-VOLLEY-POOL-PRECISION-20261214
+
+The direct-only sequential projectile path still rounded pool keys to 12 significant digits. Two one-damage projectiles with independent 50% chances of double damage should leave 9,999,999,999,997 Overguard from 10T. The old merger left 9,999,999,999,998. Full numeric pool keys restore the expected result. All 312 target-damage tests, TypeScript and focused ESLint pass.
+
 # D321-STRICT-ALTERNATE-CONFIGURATION-SCORE-20261214
 
 A synthetic Toxin configuration scored 403 DPS through the alternate-configuration fallback because the diagnostic included the full status tail. The strict five-second score is 201 DPS. The fallback now uses the same strict cutoff as the optimizer. The focused regression compares both paths and the returned optimizer score.

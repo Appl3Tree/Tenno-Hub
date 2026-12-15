@@ -2481,6 +2481,17 @@ describe("single-attack damage against the target's current pools", () => {
 });
 
 describe("finite expected-value weapon encounters", () => {
+    it("preserves distinct large pools in a direct-only multishot volley", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 10_000_000_000_000,
+            shields: 10_000_000_000_000, overguard: 10_000_000_000_000,
+            armor: 0, faction: "", critChance: 0.5, critMultiplier: 2,
+            expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.overguard).toBeCloseTo(3, 12);
+        expect(result.remainingPools.overguard).toBe(9_999_999_999_997);
+    });
     it("preserves large Shield pools within a sequential status volley", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },

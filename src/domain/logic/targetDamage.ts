@@ -3956,9 +3956,7 @@ export function simulateExpectedWeaponEncounter(
             let selectedActivePool: DirectTargetDamageResult["activePool"] = "health";
             let overflowed = false;
             const stateKey = (branch: DirectProjectileBranch) =>
-                `${encounterStateNumberToPrecision(branch.pools.overguard, 12)}|` +
-                `${encounterStateNumberToPrecision(branch.pools.shields, 12)}|` +
-                `${encounterStateNumberToPrecision(branch.pools.health, 12)}|` +
+                `${branch.pools.overguard}|${branch.pools.shields}|${branch.pools.health}|` +
                 `${Number.isFinite(branch.enemyShieldGateUntil)
                     ? encounterStateNumberToPrecision(branch.enemyShieldGateUntil, 12)
                     : String(branch.enemyShieldGateUntil)}|${branch.defeated ? 1 : 0}`;

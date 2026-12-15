@@ -2,7 +2,12 @@
 
 Last updated: 2026-12-14
 
-## CURRENT CHECKPOINT — D321 strict alternate-configuration scoring
+## CURRENT CHECKPOINT — D322 direct-only volley pool precision
+
+- The direct-only multishot path also rounded pool keys to 12 significant digits. A two-projectile critical oracle at 10T Overguard lost one point of expected depletion. It now keeps full numeric pool values.
+- All 312 target-damage tests, TypeScript, focused ESLint and the diff check pass. The synthetic scale isolates the precision issue.
+
+## D321 strict alternate-configuration scoring
 
 - Alternate-configuration fallback scoring now uses the same strict five-second damage cutoff as optimization. A synthetic Toxin test previously scored 403 DPS with the full tail and 201 DPS inside the window.
 - Three focused tests, TypeScript, focused ESLint and the diff check pass. The diagnostic full-tail score remains available.
