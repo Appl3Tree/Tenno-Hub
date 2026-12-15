@@ -126,6 +126,22 @@ function debugEvaluateStrictFixedWindowDps(
     };
 }
 
+describe("shared finite area critical bonuses", () => {
+    it.each(["cold", "puncture"] as const)("keeps %s critical bonuses on direct hits only", (type) => {
+        const base = makeWeapon();
+        const damage = Object.fromEntries(Object.keys(base.damage).map((key) => [key, 0])) as typeof base.damage;
+        damage[type] = 10;
+        damage.total = 10;
+        const weapon = makeWeapon({ damage, critChance: 0.5, critMultiplier: 2, statusChance: 1, fireRate: 1 });
+        const target = { health: 1000, shields: 0, overguard: 0, armor: 0 };
+        const direct = debugEvaluateStrictFixedWindowDps({ ...weapon, selectedAttackIsAreaDamage: false }, [], "", target, { mode: "realistic" });
+        const area = debugEvaluateStrictFixedWindowDps({ ...weapon, selectedAttackIsAreaDamage: true }, [], "", target, { mode: "realistic" });
+        const noStatus = debugEvaluateStrictFixedWindowDps({ ...weapon, statusChance: 0, selectedAttackIsAreaDamage: true }, [], "", target, { mode: "realistic" });
+        expect(area.strictWindowBreakdown!.directDamageByPool.health).toBeCloseTo(noStatus.strictWindowBreakdown!.directDamageByPool.health, 8);
+        expect(direct.strictWindowBreakdown!.directDamageByPool.health).toBeGreaterThan(area.strictWindowBreakdown!.directDamageByPool.health);
+    });
+});
+
 const ELEMENT_DAMAGE_BONUS_KEYS = ["heatBonus", "coldBonus", "electricityBonus", "toxinBonus"] as const;
 
 function hasElementDamageContribution(effect: Partial<ModEffect> | undefined): boolean {

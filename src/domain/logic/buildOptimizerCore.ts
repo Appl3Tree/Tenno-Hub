@@ -3849,6 +3849,7 @@ function expectedEncounterScoreForEffectsAtKillRate(
         damageRampRule: weapon.selectedAttackDamageRamp,
         critChance: stats.critChance,
         critMultiplier: stats.critMultiplier,
+        isAreaDamage: weapon.selectedAttackIsAreaDamage === true,
         critTierEnhancementChance: stats.vigilanteCritTierEnhancementChance,
         nonCriticalHitDamageProcs: stats.nonCriticalHitDamageProcs,
         hitLocation: stats.hitLocation,

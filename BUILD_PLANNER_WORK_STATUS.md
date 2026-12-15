@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D409 - Area-hit critical status consistency
+
+Finite encounter scoring now excludes Cold and Puncture critical bonuses from area hits, matching the direct build calculator. Cold's ordinary nine-stack bonus now reaches +0.5 critical multiplier in both bounded and expected histories, before the +1.0 freeze bonus. Synthetic area/direct and nine-stack checks pass. The shared suite passes 596 tests, and focused planner regressions, TypeScript, lint and production build pass. Acceltra Prime Rocket Explosion had no improving legal one-mod neighbor across 308 checks on a mixed Corpus target. This is bounded local evidence.
+
 ## D408 - Capped status timer replacement
 
 Viral, Magnetic, Corrosive, Puncture and Tau now replace the oldest active timer when a new proc arrives at cap. The bounded discrete histories and expected-stack paths use the same replacement rule. Independent single- and multi-projectile Viral schedules, a probabilistic Viral oracle, and capped defense/critical cases pass. The shared calculator and optimizer oracle suite passes 592 tests. Braton, Lex and Gram have no improving legal one-mod neighbor across 933 moves on the mixed Corpus window. TypeScript, focused lint and production build pass. Mean-field fallback remains approximate.

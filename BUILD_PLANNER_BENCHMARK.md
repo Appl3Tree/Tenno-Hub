@@ -1,3 +1,7 @@
+# D409-AREA-CRITICAL-STATUS-20261215
+
+Cold and Puncture critical bonuses now exclude area hits in finite scoring. Cold reaches +0.5 at nine stacks and +1.0 during freeze. The focused area/direct and Cold cap oracles pass. Four shared test files pass 596 tests. Acceltra Prime Rocket Explosion on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic scores 412,756.90 strict-window DPS with 59/60 capacity and three Forma. None of 308 legal one-mod neighbors improves it. Reproduce with `npx tsx scripts/auditFixedWindowDpsFullPool.ts "--weapon=Acceltra Prime" "--attack=Rocket Explosion" --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --forma=3 --runs=1`. This is a local neighborhood check.
+
 # D372-EXILUS-ENCOUNTER-20261215
 
 Run `npx vitest run src/domain/logic/__tests__/exilusEncounterObjective.test.ts --maxWorkers=1`. Synthetic cases demonstrate opposite sustained-proxy and finite-objective rankings. Real Braton Prime, Lex Prime and Gram Prime Exilus options are compared with direct finite scores. The test also checks owned rank, capacity and duplicate restrictions. This is a bounded slot comparison, not a joint global search proof.

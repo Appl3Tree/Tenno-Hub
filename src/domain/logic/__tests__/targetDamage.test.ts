@@ -4457,6 +4457,19 @@ describe("finite expected-value weapon encounters", () => {
         },
     );
 
+    it.each(["cold", "puncture"] as const)("excludes %s critical bonuses from area hits", (type) => {
+        const input = {
+            damageByType: { impact: 10 }, health: 1000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 1, maxAttacks: 3, critChance: 0.5, critMultiplier: 2,
+            statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 1,
+        };
+        const direct = simulateExpectedWeaponEncounter(input);
+        const area = simulateExpectedWeaponEncounter({ ...input, isAreaDamage: true });
+        // Each area hit averages 1.5×. Direct hits also gain the status bonus.
+        expect(area.directDamageByPool.health).toBeCloseTo(45, 8);
+        expect(direct.directDamageByPool.health).toBeGreaterThan(area.directDamageByPool.health);
+    });
+
     it("keeps Viral active through a Slash tick exactly at its expiry", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },
@@ -5549,6 +5562,16 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(1_705.96875, 10);
     });
 
+    it("uses the full nine-stack Cold critical bonus before freezing", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: 1, critMultiplier: 2,
+            attackIntervalSeconds: 1, maxAttacks: 2,
+            forcedStatusApplicationsPerAttackByType: { cold: 9 },
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(450, 10);
+    });
+
     it("tracks Cold freeze and residual-stack critical bonuses in bounded histories", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
@@ -5567,8 +5590,7 @@ describe("finite expected-value weapon encounters", () => {
             maxAttacks: 6,
         });
 
-        // Hits see 0, 4, 8, then 10 Cold stacks: the ordinary bonus caps at
-        // +45% before the ten-stack freeze raises it to +100%.
+        // Hits see 0, 4, 8, then 10 Cold stacks before the freeze bonus.
         expect(result.attacks).toBe(6);
         expect(result.directDamageByPool.health).toBeCloseTo(1_490, 10);
     });
@@ -5666,7 +5688,7 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(1_108.3333333333333, 10);
     });
 
-    it("keeps the ordinary Cold critical bonus capped at 45% before freeze", () => {
+    it("keeps the ordinary Cold critical bonus capped at 50% before freeze", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
             health: 10_000,
@@ -5682,7 +5704,8 @@ describe("finite expected-value weapon encounters", () => {
             expectedStatusApplicationsPerAttackByType: { cold: 9 },
         });
 
-        expect(result.directDamageByPool.health).toBeCloseTo(150 + 100 * 1.725, 10);
+        // The mean-field presence probability is slightly below one.
+        expect(result.directDamageByPool.health).toBeCloseTo(150 + 100 * 1.75, 3);
     });
 
     it("retains Heat presence and ramp timing across attacks for armor strip", () => {

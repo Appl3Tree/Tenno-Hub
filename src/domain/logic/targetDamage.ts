@@ -173,6 +173,8 @@ export interface DirectTargetDamageInput {
     /** Base post-mod critical chance/multiplier for encounter status-state updates. */
     critChance?: number;
     critMultiplier?: number;
+    /** Area hits do not receive the Cold or Puncture critical bonuses. */
+    isAreaDamage?: boolean;
     /**
      * Per-event metadata for replacing mean-field per-status damage bonuses with
      * the bounded status history carried by an encounter branch.
@@ -2751,12 +2753,12 @@ export function simulateExpectedWeaponEncounter(
                 const punctureStacks = history.punctureStackExpiries.filter(
                     (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
                 ).length;
-                const coldCritBonus = coldStacks >= 10
+                const coldCritBonus = input.isAreaDamage ? 0 : coldStacks >= 10
                     ? 1
                     : coldStacks > 0
-                        ? Math.min(0.45, 0.1 + (coldStacks - 1) * 0.05)
+                        ? Math.min(0.5, 0.1 + (coldStacks - 1) * 0.05)
                         : 0;
-                const punctureCritBonus = Math.min(0.25, punctureStacks * 0.05);
+                const punctureCritBonus = input.isAreaDamage ? 0 : Math.min(0.25, punctureStacks * 0.05);
                 if (stateInput.critChance !== undefined && stateInput.critMultiplier !== undefined) {
                     const critChance = stateInput.critChance + punctureCritBonus;
                     const critMultiplier = stateInput.critMultiplier + coldCritBonus;
@@ -6240,10 +6242,10 @@ export function simulateExpectedWeaponEncounter(
         const viralBonus = expectedLinearStackBonus("viral", 1, 0.25);
         const magneticBonus = expectedLinearStackBonus("magnetic", 1, 0.25);
         const corrosiveStrip = expectedLinearStackBonus("corrosive", 0.26, 0.06);
-        const coldCritBonus = coldStacks >= 10
+        const coldCritBonus = input.isAreaDamage ? 0 : coldStacks >= 10
             ? 1
-            : Math.min(0.45, expectedLinearStackBonus("cold", 0.1, 0.05));
-        const punctureCritBonus = Math.min(0.25, punctureStacks * 0.05);
+            : Math.min(0.5, expectedLinearStackBonus("cold", 0.1, 0.05));
+        const punctureCritBonus = input.isAreaDamage ? 0 : Math.min(0.25, punctureStacks * 0.05);
         const heatArmorStrip = getHeatArmorStripAtTime(time, heatArmorStripState.current, durationMultiplier);
         const weaponStatusTypeCount = STATUS_DAMAGE_TYPES.reduce((count, type) => {
             const modeledPresence = statusStackQueues.get(type)
