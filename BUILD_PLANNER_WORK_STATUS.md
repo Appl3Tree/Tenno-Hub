@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D411 - Continuous beam critical variance
+
+Held attacks on beam weapons now use one critical roll for the combined on-target multishot tick. Fractional multishot remains independently rolled. Pool-threshold and planner integration oracles pass. The shared suite passes 606 tests, and TypeScript, focused lint and production build pass. Synapse and Ignis Wraith have no improving legal one-mod neighbors across 469 checks on mixed Corpus defenses. Status-trigger correlations within a merged beam tick remain bounded approximations.
+
 ## D410 - Critical status sequencing within volleys
 
 Supported multi-projectile attacks now carry Cold and Puncture stacks into later projectiles in the same volley. Independent enumerations cover uncertain procs, mixed statuses, fractional multishot, subsequent attacks and freezing. Cold under Overguard, forced statuses, damaging status streams and oversized histories retain the existing fallback. The shared suite passes 604 tests. Braton, Lex and Gram show no improving legal one-mod neighbor across 933 checks on the mixed Corpus window. TypeScript, focused lint and production build pass. The in-app browser request remains queued, so visual and native comparison checks remain open.

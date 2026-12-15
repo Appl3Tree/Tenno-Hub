@@ -142,6 +142,21 @@ describe("shared finite area critical bonuses", () => {
     });
 });
 
+describe("shared finite beam critical rolls", () => {
+    it("uses a single critical roll for combined held-beam multishot", () => {
+        const base = makeWeapon();
+        const damage = Object.fromEntries(Object.keys(base.damage).map((key) => [key, 0])) as typeof base.damage;
+        damage.impact = damage.total = 100;
+        const weapon = makeWeapon({ damage, critChance: 0.5, critMultiplier: 2, statusChance: 0,
+            multishot: 2, fireRate: 0.2, trigger: "Held", tags: ["BEAM"] });
+        const target = { health: 1000, shields: 300, overguard: 0, armor: 0 };
+        const beam = debugEvaluateStrictFixedWindowDps(weapon, [], "", target, { mode: "initial" });
+        const separate = debugEvaluateStrictFixedWindowDps({ ...weapon, trigger: "Auto" }, [], "", target, { mode: "initial" });
+        expect(beam.strictWindowBreakdown!.directDamageByPool.shields)
+            .toBeLessThan(separate.strictWindowBreakdown!.directDamageByPool.shields);
+    });
+});
+
 const ELEMENT_DAMAGE_BONUS_KEYS = ["heatBonus", "coldBonus", "electricityBonus", "toxinBonus"] as const;
 
 function hasElementDamageContribution(effect: Partial<ModEffect> | undefined): boolean {

@@ -166,6 +166,8 @@ export interface DirectTargetDamageInput {
     projectileCountOutcomes?: readonly ProjectileCountOutcome[];
     /** Disables within-trigger Viral sequencing when hits resolve as one event or only a hit-count estimate is available. */
     sequentialViralProjectileDamageEnabled?: boolean;
+    /** Continuous beams combine on-target multishot into one critical damage instance. */
+    mergedProjectileCriticalRoll?: boolean;
     /** Wiki-backed target hit-location profile and player's headshot-share assumption. */
     hitLocation?: HitLocationDamageProfile;
     /** Additional direct-damage fraction applied to one projectile per attack. */
@@ -335,12 +337,31 @@ function getAttackDamageMultiplierOutcomes(
     maxOutcomes = 4096,
     trackFractionalProjectilePresence = false,
     trackProjectileDotCritStatus = false,
+    mergedProjectileCriticalRoll = false,
 ): AttackDamageMultiplierOutcome[] | null {
     const projectileCount = finiteNonNegative(expectedProjectiles);
     if (projectileCount > 12 || projectileOutcomes.length === 0 || projectileOutcomes.length > 128) return null;
     const singleProjectileScale = 1 + finiteNonNegative(singleProjectileDamageBonus);
     const wholeProjectiles = Math.floor(projectileCount);
     const fractionalProjectile = projectileCount - wholeProjectiles;
+    if (mergedProjectileCriticalRoll) {
+        const counts = getDiscreteProjectileCountOutcomes(projectileCount);
+        const outcomes: AttackDamageMultiplierOutcome[] = [];
+        for (const count of counts) {
+            for (const hit of projectileOutcomes) {
+                outcomes.push({
+                    multiplier: hit.multiplier * (count.count + (count.count > 0 ? singleProjectileDamageBonus : 0)),
+                    probability: count.probability * hit.probability,
+                    ...(trackFractionalProjectilePresence && fractionalProjectile > 0
+                        ? { fractionalProjectilePresence: count.count > wholeProjectiles } : {}),
+                    ...(trackProjectileDotCritStatus && hit.dotDamageMultiplierByType
+                        ? { projectileDotDamageMultipliersByType: Array.from({ length: count.count }, () => ({ ...hit.dotDamageMultiplierByType })) }
+                        : {}),
+                });
+            }
+        }
+        return mergeAttackDamageMultiplierOutcomes(outcomes, maxOutcomes);
+    }
     if (wholeProjectiles === 1 && fractionalProjectile <= 1e-12) {
         return mergeAttackDamageMultiplierOutcomes(projectileOutcomes.map((projectile) => ({
             multiplier: projectile.multiplier * singleProjectileScale,
@@ -528,6 +549,7 @@ export function calculateDirectDamageToInitialPools(
                 shouldEnumeratePoolOutcomes ? MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES : 4096,
                 input.trackFractionalProjectilePresence === true,
                 input.trackProjectileDotCritStatus === true,
+                input.mergedProjectileCriticalRoll === true,
             )
             : null;
     const damageByPool = zeroPools();
@@ -2692,6 +2714,7 @@ export function simulateExpectedWeaponEncounter(
                 MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES,
                 trackFractionalProjectilePresence,
                 trackProjectileDotCritStatus,
+                directInput.mergedProjectileCriticalRoll === true,
             );
             outcomesByConfiguration.set(key, outcomes);
             return outcomes;
@@ -3040,6 +3063,7 @@ export function simulateExpectedWeaponEncounter(
                 0,
             ) ?? 0;
             if (
+                directInput.mergedProjectileCriticalRoll ||
                 directInput.sequentialViralProjectileDamageEnabled === false ||
                 !exactViralStackHistoryEnabled ||
                 !poolStateDistributionExact ||
@@ -3287,6 +3311,7 @@ export function simulateExpectedWeaponEncounter(
                 0,
             ) ?? 0;
             if (
+                directInput.mergedProjectileCriticalRoll ||
                 (!statusCountDamagePathEnabled && !corrosiveArmorPathEnabled && !magneticWithinVolleyPathEnabled &&
                     !criticalWithinVolleyPathEnabled) ||
                 (statusCountDamagePathEnabled && !exactStatusCountDamageBonusHistoryEnabled) ||
@@ -3981,6 +4006,7 @@ export function simulateExpectedWeaponEncounter(
             const noStatusEvents = finiteNonNegative(input.statusRollsPerAttack ?? 0) <= 1e-9 ||
                 hasNoEligibleOrdinaryStatuses;
             if (
+                directInput.mergedProjectileCriticalRoll ||
                 !poolStateDistributionExact ||
                 encounterPoolStates.length === 0 ||
                 projectileCount <= 1 + 1e-9 ||
@@ -6995,6 +7021,7 @@ export function simulateExpectedWeaponEncounter(
             ])) as Partial<Record<DamageType, number>>;
             const directDamagePerStatusBonus = finiteNonNegative(input.directDamagePerStatusBonus ?? 0);
             if (
+                !input.mergedProjectileCriticalRoll &&
                 directDamagePerStatusBonus > 0 &&
                 attackExpectedProjectiles > 1 &&
                 attackExpectedDamageMultiplier > 0 &&

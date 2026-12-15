@@ -1,3 +1,7 @@
+# D411-MERGED-BEAM-CRITICAL-ROLL-20261215
+
+Held beam multishot now shares a critical roll for the combined on-target tick. The independent pool oracle checks 250 expected Shield damage for a 200/400 tick against 300 Shields, compared with 275 for independent projectile crits. A fractional multishot case and a planner integration check also pass. Synapse and Ignis Wraith have no improving legal one-mod neighbor across 238 and 231 checks on the D410 mixed Corpus profile. Status rolls within a merged tick retain a bounded approximation. See [Multishot](https://wiki.warframe.com/w/Multishot) for the combined beam damage instance.
+
 # D410-CRITICAL-STATUS-VOLLEYS-20261215
 
 Cold and Puncture procs now affect later projectiles in supported bounded volleys. The target-damage tests enumerate independent status sequences, including fractional projectile counts and the Cold freeze threshold. On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, Braton, Lex and Gram score 235,143.76 / 320,619.35 / 59,862.38 strict-window DPS. None of 223 / 353 / 357 legal one-mod neighbors improves the corresponding result. Reproduce with `npx tsx scripts/auditFixedWindowDpsFullPool.ts "--weapon=Braton Prime" "--attack=Normal Attack" --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --state=realistic --forma=3 --runs=1` and substitute the weapon names. This is bounded local evidence.

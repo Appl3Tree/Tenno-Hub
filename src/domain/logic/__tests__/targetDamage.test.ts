@@ -5575,6 +5575,30 @@ describe("finite expected-value weapon encounters", () => {
         return expected;
     }
 
+    it("rolls one critical outcome for a merged continuous-beam tick", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 1000, shields: 300, overguard: 0,
+            armor: 0, faction: "", critChance: 0.5, critMultiplier: 2,
+            expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        };
+        // One tick deals 200 or 400. The latter is capped at 300 Shields.
+        expect(simulateExpectedWeaponEncounter({ ...input, mergedProjectileCriticalRoll: true })
+            .directDamageByPool.shields).toBeCloseTo(250, 10);
+        // Independent projectile crits yield 200 / 300 / 400 with weights 1/4, 1/2, 1/4.
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.shields).toBeCloseTo(275, 10);
+    });
+
+    it("keeps fractional beam multishot independent of its shared critical roll", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 1000, shields: 250, overguard: 0,
+            armor: 0, faction: "", critChance: 0.5, critMultiplier: 2,
+            expectedProjectiles: 1.5, expectedDamageMultiplier: 1.5, mergedProjectileCriticalRoll: true,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.shields).toBeCloseTo(187.5, 10);
+    });
+
     it.each([ ["cold", 410], ["puncture", 305] ] as const)("applies %s critical bonuses between projectiles in one volley", (type, expected) => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,

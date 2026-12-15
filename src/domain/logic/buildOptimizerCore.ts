@@ -3859,6 +3859,8 @@ function expectedEncounterScoreForEffectsAtKillRate(
             : undefined,
         sequentialViralProjectileDamageEnabled:
             !weapon.tags.includes("BEAM") && stats.pelletHitEstimate === null,
+        mergedProjectileCriticalRoll: weapon.tags.includes("BEAM") && weapon.trigger === "Held" &&
+            stats.pelletHitEstimate === null,
         expectedDamageMultiplier: stats.damageWeightedMultishot,
         singleProjectileDamageBonus: stats.singleProjectileDamageBonus,
         initialAttackDelaySeconds: stats.initialAttackDelaySeconds,
