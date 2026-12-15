@@ -1,3 +1,7 @@
+# D366-RAMP-SHORTENED-RELOAD-20261215
+
+A two-hit oracle with a 0.25s buffed reload and a 0.5s firing interval now scores 80 damage instead of 40. The ramp starts at 0.2 and reaches 0.6 on the second hit. Both encounter paths pass.
+
 # D365-RELOAD-BUFF-FIRING-SCHEDULES-20261215
 
 The burst oracle previously took 2.7s for four hits and now takes 1.2s with the shortened reload. Auto-Spool and exact reload-start expiration are covered independently. Shared damage tests pass 566/566. The clock assumes the selected direct hits land.

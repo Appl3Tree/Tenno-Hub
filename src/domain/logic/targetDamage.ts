@@ -6233,7 +6233,7 @@ export function simulateExpectedWeaponEncounter(
         };
     };
 
-    const nextAttackTime = createAttackEventTimeResolver({
+    const attackTiming: AttackEventTiming = {
         initialAttackDelaySeconds: input.initialAttackDelaySeconds,
         attackIntervalSeconds: attackInterval,
         shotsPerMagazine,
@@ -6242,7 +6242,8 @@ export function simulateExpectedWeaponEncounter(
         burstDelaySeconds: input.burstDelaySeconds,
         burstCycleRate: input.burstCycleRate,
         autoSpoolCadenceRule: input.autoSpoolCadenceRule,
-    }, input.directHitReloadSpeedRule);
+    };
+    const nextAttackTime = createAttackEventTimeResolver(attackTiming, input.directHitReloadSpeedRule);
 
     const rampMultiplierForAttack = (attackTime: number, index: number): number => {
         const rule = input.damageRampRule;
@@ -6256,16 +6257,19 @@ export function simulateExpectedWeaponEncounter(
         const gap = Math.max(0, attackTime - previousRampAttackTime);
         const magazinePosition = getMagazineAttackPosition(index, shotsPerMagazine);
         if (index > 0 && magazinePosition.attackIndexInMagazine === 0) {
+            const actualReloadDuration = getReloadDurationAfterHit(
+                index - 1, previousRampAttackTime, attackTiming, input.directHitReloadSpeedRule,
+            );
             activeDamageRampMultiplier = advanceDamageRampMultiplier(
                 rule,
                 activeDamageRampMultiplier,
-                reloadDuration,
+                actualReloadDuration,
                 false,
             );
             activeDamageRampMultiplier = advanceDamageRampMultiplier(
                 rule,
                 activeDamageRampMultiplier,
-                Math.max(0, gap - reloadDuration),
+                Math.max(0, gap - actualReloadDuration),
                 true,
             );
         } else {
@@ -7635,7 +7639,7 @@ export function simulateDirectAttackSequence(
         ? Math.max(0, Math.floor(input.attackCountLimit ?? 0))
         : maxRampAttacks;
     const maxSimulatedAttacks = Math.min(maxRampAttacks, attackCountLimit);
-    const attackTimeAt = createAttackEventTimeResolver({
+    const attackTiming: AttackEventTiming = {
         initialAttackDelaySeconds: input.initialAttackDelaySeconds,
         attackIntervalSeconds: attackInterval,
         shotsPerMagazine,
@@ -7644,7 +7648,8 @@ export function simulateDirectAttackSequence(
         burstDelaySeconds: input.burstDelaySeconds,
         burstCycleRate: input.burstCycleRate,
         autoSpoolCadenceRule: input.autoSpoolCadenceRule,
-    }, input.directHitReloadSpeedRule);
+    };
+    const attackTimeAt = createAttackEventTimeResolver(attackTiming, input.directHitReloadSpeedRule);
 
     const firstShotMagazineDamageBonus = input.infiniteAmmoActive
         ? 0
@@ -7689,16 +7694,19 @@ export function simulateDirectAttackSequence(
                 if (input.damageRampRule) {
                     const magazinePosition = getMagazineAttackPosition(index, shotsPerMagazine);
                     if (magazinePosition.attackIndexInMagazine === 0) {
+                        const actualReloadDuration = getReloadDurationAfterHit(
+                            index - 1, previousAttackTime, attackTiming, input.directHitReloadSpeedRule,
+                        );
                         rampMultiplier = advanceDamageRampMultiplier(
                             input.damageRampRule,
                             rampMultiplier,
-                            reloadDuration,
+                            actualReloadDuration,
                             false,
                         );
                         rampMultiplier = advanceDamageRampMultiplier(
                             input.damageRampRule,
                             rampMultiplier,
-                            Math.max(0, gap - reloadDuration),
+                            Math.max(0, gap - actualReloadDuration),
                             true,
                         );
                     } else {
@@ -8189,6 +8197,24 @@ function attackEventTime(index: number, timing: AttackEventTiming): number {
  * next reload uses the reduced duration only if the buff is active when that
  * reload begins. The base clock supplies burst and Auto-Spool intervals.
  */
+function getReloadDurationAfterHit(
+    index: number,
+    hitTime: number,
+    timing: AttackEventTiming,
+    rule?: DirectHitReloadSpeedRule,
+): number {
+    const duration = finiteNonNegative(rule?.durationSeconds ?? 0);
+    const reducedReload = finiteNonNegative(rule?.reloadDurationSeconds ?? 0);
+    if (!rule || duration <= 0 || reducedReload >= timing.reloadDurationSeconds) {
+        return timing.reloadDurationSeconds;
+    }
+    const interval = attackEventTime(index + 1, timing) - attackEventTime(index, timing);
+    const reloadStart = hitTime + interval - timing.reloadDurationSeconds;
+    return isAfterEncounterTime(hitTime + duration, reloadStart)
+        ? reducedReload
+        : timing.reloadDurationSeconds;
+}
+
 function createAttackEventTimeResolver(
     timing: AttackEventTiming,
     rule?: DirectHitReloadSpeedRule,
@@ -8213,10 +8239,8 @@ function createAttackEventTimeResolver(
             let nextAttackTime = previousAttackTime + baseInterval;
             const previousPosition = getMagazineAttackPosition(previousIndex, timing.shotsPerMagazine);
             if (previousPosition.attackIndexInMagazine === previousPosition.attacksInMagazine - 1) {
-                const reloadStartTime = nextAttackTime - timing.reloadDurationSeconds;
-                if (isAfterEncounterTime(previousAttackTime + durationSeconds, reloadStartTime)) {
-                    nextAttackTime += buffedReloadDurationSeconds - timing.reloadDurationSeconds;
-                }
+                nextAttackTime += getReloadDurationAfterHit(previousIndex, previousAttackTime, timing, rule) -
+                    timing.reloadDurationSeconds;
             }
             attackTimes.push(nextAttackTime);
         }

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D366 — Damage ramp during shortened reloads
+
+Damage ramp decay now uses the actual reload duration when a direct-hit buff shortens it. Both encounter paths preserve the remaining firing interval. The new regression and all 567 shared damage tests pass, as do TypeScript, focused ESLint, the production build and worker parity.
+
 ## D365 — Reload buffs across firing schedules
 
 Direct-hit reload buffs now apply to burst and Auto-Spool schedules while preserving their base intervals and magazine resets. The buff is checked at reload start. Three new timing regressions and all 566 shared damage tests pass, together with TypeScript, focused ESLint, production build and worker parity.

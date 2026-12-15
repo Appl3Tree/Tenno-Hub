@@ -1279,6 +1279,23 @@ describe("target damage progress across defense pools", () => {
         expect(simulateDirectAttackSequence(input).timeToKillSeconds).toBeCloseTo(expectedTime, 10);
     });
 
+    it("uses the shortened idle time when a damage ramp survives reload", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 0.5, shotsPerMagazine: 1,
+            reloadDurationSeconds: 2, maxAttacks: 2, attackCountLimit: 2,
+            damageRampRule: {
+                minimumDamageMultiplier: 0.2, rampToFullSeconds: 1,
+                idleBeforeDecaySeconds: 0, decayToMinimumSeconds: 1,
+            },
+            directHitReloadSpeedRule: { durationSeconds: 1, reloadDurationSeconds: 0.25 },
+        };
+        // The first hit starts at 0.2. The short reload leaves it at the
+        // minimum, followed by 0.5s of firing, giving a 0.6 second hit.
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health).toBeCloseTo(80, 10);
+        expect(simulateDirectAttackSequence(input).damageByPool.health).toBeCloseTo(80, 10);
+    });
+
     it("checks reload buff expiration at the reload start", () => {
         const input = {
             damageByType: { impact: 1 }, health: 2, shields: 0, overguard: 0, armor: 0,
