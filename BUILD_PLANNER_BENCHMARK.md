@@ -1,3 +1,24 @@
+# D309-CURRENT-LEX-UNDERFRAME-SAVED-BUILD-REPLAY-20261214
+
+Replayed the saved Underframe Lex Prime Auto Build list on the captured Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor** profile with Tenno-Hub's Realistic deterministic strict `[0,5s)` scorer. The saved build and current optimizer candidate use eight slots, a Catalyst, up to three Forma, no Exilus, and no Arcane optimization.
+
+| Build | Tenno-Hub strict-window DPS | Exact legal one-mod neighbors | Best neighbor | Capacity |
+| --- | ---: | ---: | ---: | --- |
+| Saved Underframe Auto Build list | 99,561.296024 | 270 | 108,312.683862 (+8.79%) | legal; 3 Forma |
+| Current Tenno-Hub optimizer candidate | 298,696.248458 | 352 (D307) | No improving move | 58/60; 3 Forma |
+
+The current candidate is **200.01% higher** than the saved list under this shared local score. The optimizer reproduced the D307 build with Sure Shot and completed in **76.06s** in local Node. These are local deterministic build-choice results; the runtime is not browser Worker latency. D307's exact candidate audit is in `tennohubD307LexPrimeCorpusMixedPoolsFixedWindowNeighborhood20261214.json`.
+
+Underframe's saved native result is **323,266 Luck Averaged DPS** with Galvanized Diffusion **4/4** and Galvanized Shot **3/3**. That native objective and stack snapshot differ from the shared-model replay, and the candidate was not recalculated in Underframe. Do not compare the 323,266 native readout directly with the 298,696 strict-window score. This is not native parity or broad Underframe superiority. No production scoring or search code changed for this replay.
+
+Fixture: `scripts/fixtures/tennohubD309LexPrimeCurrentUnderframeAutoBuildReplay20261214.json`.
+
+Reproduce:
+
+```sh
+node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Lex Prime" --attack="Normal Attack" --baseline-file=scripts/fixtures/underframeLexPrimeMixedDefenseAutoBuild20261203.json --state=realistic --faction=Corpus --health=2000000000 --shields=500000 --overguard=500000 --armor=300 --slots=8 --forma=3 --runs=1
+```
+
 # D308-CORPUS-MIXED-DEFENSE-CROSS-CLASS-PAIR-HOLDOUT-20261214
 
 Seed `20261240` sampled 64 exact legal two-mod replacements around each current optimizer result across 12 weapon strata. Every profile used Corpus / **2,000,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor**, Realistic conditionals, strict `[0,5s)` scoring, eight slots, a Catalyst, up to three Forma, and no Arcane or Exilus optimization. Each candidate replaced exactly two installed mods with two distinct eligible full-catalog mods at maximum rank, reassigned slots, and was scored against the finite target.

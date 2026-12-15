@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — 2026-12-14 (D309 current Lex vs saved Underframe build)
+
+- **Matched local-model replay:** rescored the saved Underframe Lex Prime Auto Build on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)` DPS. Its Tenno-Hub score remains **99,561.30 DPS**; the exact legal one-mod scan finds a best neighbor at **108,312.68 DPS** across **270** moves.
+- **Current optimizer candidate:** the D307 Lex candidate reproduces at **298,696.25 DPS**, legal at 58/60 with three Forma. That is **200.01% higher** than the saved list under this shared local model. D307's separate exact candidate scan found no improving one-mod move across 352 legal neighbors.
+- **Comparison limits:** the saved Underframe native result is **323,266 Luck Averaged DPS** with observed Galvanized Diffusion 4/4 and Galvanized Shot 3/3. That native objective and stack state differ from Tenno-Hub's strict-window score, and the candidate was not replayed in Underframe. This is a shared-model build-choice signal, not native parity or broad superiority.
+- **Runtime / source:** the current optimizer run took **76.06s** in local Node, not browser Worker time. No production scoring or search code changed for this replay.
+- **Fixture:** `scripts/fixtures/tennohubD309LexPrimeCurrentUnderframeAutoBuildReplay20261214.json`; reproduction is in `BUILD_PLANNER_BENCHMARK.md`.
+
 ## CURRENT CHECKPOINT — 2026-12-14 (D308 mixed-defense cross-class pair holdout)
 
 - **Sample:** seed `20261240` sampled 64 exact legal two-mod replacements around each optimizer result for 12 weapon profiles on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)` DPS. It found **zero improving pairs across 768 legal builds**; all 12 baselines fit the eight-slot / Catalyst / three-Forma limit.
