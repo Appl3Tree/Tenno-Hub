@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## D342 — Smaller status tick inputs
+
+- Status ticks now pass only the fields used by the pool calculation, preserving per-history modifiers. Four cross-class replays matched the preceding scores exactly.
+- The slow Braton example took 14.32s in one local Node run, compared with 14.69s at D341. This is a single observation and remains slow for exhaustive search.
+- All 315 target damage tests, TypeScript, focused ESLint and the whitespace check pass.
+
 ## D341 — Pool history merge efficiency
 
 - Exact pool values already form part of the history key. Histories with unique pools now skip formatting the remaining status key. Histories sharing pools retain the full merge logic and original order.

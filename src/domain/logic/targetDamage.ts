@@ -4519,7 +4519,14 @@ export function simulateExpectedWeaponEncounter(
                         (activeHeatProcStacks > 0 ? heatDotTickHistory.accumulatorDamage : 0)
                 : tickDamage;
             const eventDamage = calculateStatusTickToTargetPools(
-                { ...input, ...stateStatusModifiers },
+                {
+                    faction: input.faction,
+                    armor: input.armor,
+                    viralHealthDamageBonus: input.viralHealthDamageBonus,
+                    magneticDefenseDamageBonus: input.magneticDefenseDamageBonus,
+                    toxinBypassesShields: input.toxinBypassesShields,
+                    ...stateStatusModifiers,
+                },
                 targetPools,
                 statusType,
                 statusDamageContributions

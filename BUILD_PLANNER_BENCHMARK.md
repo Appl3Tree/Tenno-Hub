@@ -1,3 +1,7 @@
+# D342-STATUS-TICK-INPUT-REPLAY-20261215
+
+Braton Prime, Lex Prime, Gram Prime and Soma Prime produced identical Expected TTK and strict-window scores after reducing the input copied for each status tick. The slow Braton replay took 14.32s in one local Node run versus 14.69s at D341. These are uncontrolled observations. No scoring formula changed.
+
 # D341-POOL-HISTORY-MERGE-REPLAY-20261215
 
 Braton Prime, Lex Prime, Gram Prime and Soma Prime returned identical Expected TTK and strict-window scores before and after skipping full history keys for unique exact pools. The Braton Grineer / 82k Health / 2,700 Armor replay returned 232.36025666297283s TTK and 216.82010312539643 strict-window DPS. One local Node run took 20.43s before and 14.69s after. This is a single observation, not a controlled browser benchmark. Shared scoring assumptions are unchanged.
