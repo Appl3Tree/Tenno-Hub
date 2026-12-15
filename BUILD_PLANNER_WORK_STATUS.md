@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D392 — Locked-slot cross-class audit
+
+Lex Prime and Gram Prime also passed eligible legal one-mod and unlocked-order checks for both finite objectives on the mixed Corpus profile. Expected TTK was 7.76875s and 58.65384s, respectively. Strict-window DPS was 282,091.43 and 39,051.98. All results preserved the two locked mods and fit within three Forma. Desktop search times ranged from 45s to 122s. Browser latency and native Underframe parity remain unverified.
+
 ## D391 — Full-catalog locked-slot search
 
 Large locked-slot pools screen legal proposals with a cached proxy and reserve exact checks for leaders and distinct effect families. A full legal one-mod closeout follows a proxy stall. Small pools remain exhaustive per pass. Braton Prime mixed Corpus probes found 9.8009s Expected TTK and 191,307.14 strict-window DPS, with no improving eligible one-mod neighbor. Desktop optimization took 145s and 31s respectively. The prior unfiltered TTK probe was stopped after more than ten minutes. Browser timing remains unverified.
