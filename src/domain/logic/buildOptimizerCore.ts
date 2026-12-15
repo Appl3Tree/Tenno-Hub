@@ -1692,23 +1692,24 @@ function scoreEffects(
         ).primaryScore;
     }
     const normalizedArcaneEffect = arcaneEffect ? normalizeArcaneEffect(arcaneEffect) : null;
-    const hasGalvanizedPerStatusKillEffect = weapon.selectedAttackIsAreaDamage !== true &&
-        [...effects, normalizedArcaneEffect].some((effect) =>
+    const hasKillCadenceEffect = [...effects, normalizedArcaneEffect].some((effect) =>
             effect?.conditionalEffects?.some((conditional) =>
-                conditional.trigger === "onKill" && (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
+                goal === "timeToKill"
+                    ? ["onKill", "onHeadshotKill", "onWeakPointKill"].includes(conditional.trigger)
+                    : weapon.selectedAttackIsAreaDamage !== true && conditional.trigger === "onKill" &&
+                        (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
             ) === true,
         );
     const usesRealisticState = (scoringConditionalState?.mode ?? DEFAULT_CONDITIONAL_STATE.mode) === "realistic";
-    if (!hasGalvanizedPerStatusKillEffect || !usesRealisticState || goal === "meleeDps") {
+    if (!hasKillCadenceEffect || !usesRealisticState || goal === "meleeDps") {
         return scoreEffectsCore(
             weapon, effects, goal, targetFaction, arcaneEffect, targetProfileOverride,
             scoringConditionalState, meleeStanceCombo,
         ).score;
     }
 
-    // Estimate kill cadence with Galvanized's on-kill stack at zero, then
-    // score its repeated-target bonus from that deterministic cadence. This
-    // avoids a circular self-buff feedback loop in the optimizer hot path.
+    // Estimate cadence without prior kills, then score the repeated-target
+    // bonuses from that cadence in the optimizer shortlist.
     const baseline = scoreEffectsCore(
         weapon, effects, goal, targetFaction, arcaneEffect, targetProfileOverride,
         scoringConditionalState, meleeStanceCombo, 0,
@@ -1716,8 +1717,8 @@ function scoreEffects(
     if (baseline.poolTotal <= 0 || baseline.killCadenceScore <= 0) return baseline.score;
     let expectedKillRatePerSecond = baseline.killCadenceScore / baseline.poolTotal;
     let evaluation = baseline;
-    // A faster Galvanized-assisted kill can maintain stacks that the initial
-    // target alone could not. The Expected TTK proxy uses one feedback update;
+    // A faster assisted kill can maintain stacks that the initial target alone
+    // could not. The Expected TTK proxy uses one feedback update;
     // its exact finite-encounter scorer remains separate from this shortlist.
     // Other proxy objectives retain the existing two-update estimate.
     const cadenceRefinementLimit = goal === "timeToKill" ? 1 : 2;
@@ -3981,7 +3982,7 @@ function getFixedWindowScoringEffects(
     });
 }
 
-function hasSameGalvanizedKillStackState(
+function hasSameKillStackState(
     effects: (ModEffect | null)[],
     firstKillRatePerSecond: number,
     secondKillRatePerSecond: number,
@@ -3991,17 +3992,10 @@ function hasSameGalvanizedKillStackState(
         for (const conditional of effect?.conditionalEffects ?? []) {
             if (conditional.trigger === "onHeadshotKill" || conditional.trigger === "onWeakPointKill") {
                 // These trigger estimates also depend on kill cadence, so the
-                // Galvanized-only fixed point cannot be short-circuited.
+                // These estimates vary continuously with kill cadence.
                 return false;
             }
-            if (conditional.trigger !== "onKill" || (conditional.stats.directDamagePerStatusBonus ?? 0) <= 0) continue;
-            if (Object.entries(conditional.stats).some(([key, value]) =>
-                key !== "directDamagePerStatusBonus" && value !== undefined && value !== null && value !== 0,
-            )) {
-                // Keep the shortcut limited to effects whose only rate-sensitive
-                // stat is the Galvanized-style per-status direct-hit bonus.
-                return false;
-            }
+            if (conditional.trigger !== "onKill") continue;
             foundRateSensitiveEffect = true;
             const firstStacks = estimateDeterministicKillStackCount(
                 firstKillRatePerSecond,
@@ -4051,22 +4045,19 @@ function expectedEncounterScoreForEffects(
         );
     }
     const usesRealisticState = (conditionalState?.mode ?? DEFAULT_CONDITIONAL_STATE.mode) === "realistic";
-    const hasGalvanizedPerStatusKillEffect = weapon.selectedAttackIsAreaDamage !== true &&
-        effects.some((effect) =>
+    const hasKillCadenceEffect = effects.some((effect) =>
             effect?.conditionalEffects?.some((conditional) =>
-                conditional.trigger === "onKill" && (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
+                ["onKill", "onHeadshotKill", "onWeakPointKill"].includes(conditional.trigger),
             ) === true,
         );
-    if (!usesRealisticState || !hasGalvanizedPerStatusKillEffect) {
+    if (!usesRealisticState || !hasKillCadenceEffect) {
         return expectedEncounterScoreForEffectsAtKillRate(
             weapon, effects, targetFaction, targetProfileOverride, conditionalState,
         );
     }
 
-    // Match the builder's repeated-target cycle: first estimate without a
-    // Galvanized stack, then recompute finite TTK from its resulting cadence.
-    // Only the direct-hit per-status effects use this rate; unrelated on-kill
-    // conditionals retain their generic realistic estimates.
+    // Match the repeated-target cycle by first estimating without prior kills,
+    // then recomputing finite TTK with the resulting kill cadence.
     let result = expectedEncounterScoreForEffectsAtKillRate(
         weapon, effects, targetFaction, targetProfileOverride, conditionalState, 0,
     );
@@ -4078,8 +4069,8 @@ function expectedEncounterScoreForEffects(
         );
         if (result.timeToKillSeconds === null || result.timeToKillSeconds <= 0) return result;
         const nextKillRatePerSecond = 1 / result.timeToKillSeconds;
-        if (nextKillRatePerSecond <= expectedKillRatePerSecond * (1 + 1e-6)) return result;
-        if (hasSameGalvanizedKillStackState(effects, expectedKillRatePerSecond, nextKillRatePerSecond)) {
+        if (Math.abs(nextKillRatePerSecond - expectedKillRatePerSecond) <= expectedKillRatePerSecond * 1e-6) return result;
+        if (hasSameKillStackState(effects, expectedKillRatePerSecond, nextKillRatePerSecond)) {
             // Every cadence-sensitive stack remains unchanged at the next
             // estimate, so another encounter simulation would be identical.
             return result;

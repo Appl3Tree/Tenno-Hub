@@ -2775,7 +2775,7 @@ describe("damage calculation status eligibility", () => {
         expect(fullyStacked.directDamagePerStatusBonus).toBeCloseTo(0.8, 6);
     });
 
-    it("keeps unrelated on-kill conditionals on their generic estimate when Galvanized cadence is supplied", () => {
+    it("uses the supplied target cadence for all on-kill conditionals", () => {
         const weapon = makeWeapon({ impact: 100 });
         const unrelatedOnKillEffect: ModEffect = {
             ...emptyEffect(),
@@ -2790,14 +2790,39 @@ describe("damage calculation status eligibility", () => {
         const withoutKillCadence = calculateBuild(weapon, [unrelatedOnKillEffect], "", {
             conditionalState: { mode: "realistic" },
         }).modded;
-        const withGalvanizedKillCadence = calculateBuild(weapon, [unrelatedOnKillEffect], "", {
+        const withSlowKillCadence = calculateBuild(weapon, [unrelatedOnKillEffect], "", {
             conditionalState: { mode: "realistic" },
-            expectedKillRatePerSecond: 1 / 10,
+            expectedKillRatePerSecond: 1 / 40,
         }).modded;
+        const withoutKills = calculateBuild(weapon, [unrelatedOnKillEffect], "", {
+            conditionalState: { mode: "realistic" }, expectedKillRatePerSecond: 0,
+        }).modded;
+        const initial = calculateBuild(weapon, [], "").modded;
 
-        expect(withGalvanizedKillCadence.damageBreakdownBeforePerStatus)
-            .toEqual(withoutKillCadence.damageBreakdownBeforePerStatus);
-        expect(withGalvanizedKillCadence.directDamagePerStatusBonus).toBe(0);
+        expect(withSlowKillCadence.damageBreakdownBeforePerStatus.impact)
+            .toBeCloseTo(initial.damageBreakdownBeforePerStatus.impact * (1 + 0.5 * 0.5), 8);
+        expect(withoutKills.damageBreakdownBeforePerStatus).toEqual(initial.damageBreakdownBeforePerStatus);
+        expect(withoutKillCadence.damageBreakdownBeforePerStatus.impact)
+            .toBeGreaterThan(withSlowKillCadence.damageBreakdownBeforePerStatus.impact);
+    });
+
+    it("scales headshot and weak-point kill bonuses with qualifying kill cadence", () => {
+        for (const trigger of ["onHeadshotKill", "onWeakPointKill"] as const) {
+            const conditional = { trigger, durationSeconds: 10, maxStacks: 3,
+                requiresAiming: false, stats: { damageBonus: 0.5 } };
+            const state = { mode: "realistic" as const };
+            const context = { expectedKillRatePerSecond: 0.2, headshotHitRate: 0.5, headIsWeakPoint: true };
+            const activeProbability = 1 - Math.exp(-1);
+            const cappedMean = 3 - Math.exp(-1) * (3 + 2 + 0.5);
+            const uptime = estimateConditionalUptime(conditional, 1, 20, state, context);
+            const stacks = estimateConditionalStackFactor(conditional, 1, 20, state, context);
+            expect(uptime).toBeCloseTo(activeProbability, 10);
+            expect(uptime * stacks).toBeCloseTo(cappedMean, 10);
+            expect(estimateConditionalUptime(conditional, 1, 20, state, { ...context, expectedKillRatePerSecond: 0 })).toBe(0);
+            if (trigger === "onWeakPointKill") {
+                expect(estimateConditionalStackFactor(conditional, 1, 20, state, { ...context, headIsWeakPoint: false })).toBe(0);
+            }
+        }
     });
 
     it("does not apply heavy-attack critical chance to a Glaive's direct throw", () => {

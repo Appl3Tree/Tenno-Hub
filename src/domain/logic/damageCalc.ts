@@ -1669,10 +1669,9 @@ export function estimateConditionalUptime(
             break;
         }
         case "onKill":
-            // The target-specific stack estimator already incorporates the
-            // fraction of time the kill buff remains active.
-            uptime = (conditional.stats.directDamagePerStatusBonus ?? 0) > 0 &&
-                Number.isFinite(context.expectedKillRatePerSecond)
+            // With a supplied target cadence, the stack estimator includes
+            // the fraction of each kill interval for which the buff is active.
+            uptime = Number.isFinite(context.expectedKillRatePerSecond)
                 ? 1
                 : ON_KILL_UPTIME_ASSUMPTION;
             break;
@@ -1699,6 +1698,7 @@ export function estimateConditionalUptime(
             }
             break;
         case "onHeadshotKill":
+        case "onWeakPointKill":
             {
                 const headshotRate = normalizeHitShare(context.headshotHitRate);
                 const expectedKillRatePerSecond = context.expectedKillRatePerSecond;
@@ -1728,20 +1728,6 @@ export function estimateConditionalUptime(
                 uptime = conditional.durationSeconds > 0
                     ? probabilityAtLeastOnePoissonArrival(mean)
                     : 0;
-            }
-            break;
-        case "onWeakPointKill":
-            {
-                const headshotRate = normalizeHitShare(context.headshotHitRate);
-                const expectedKillRatePerSecond = context.expectedKillRatePerSecond;
-                const expectedWeakPointKills = Number.isFinite(expectedKillRatePerSecond)
-                    ? Math.max(0, expectedKillRatePerSecond ?? 0) * headshotRate * Math.max(0, conditional.durationSeconds)
-                    : 0;
-                uptime = headshotRate <= 0
-                    ? 0
-                    : Number.isFinite(expectedKillRatePerSecond) && conditional.durationSeconds > 0
-                        ? probabilityAtLeastOnePoissonArrival(expectedWeakPointKills)
-                        : ON_HEADSHOT_KILL_UPTIME_ASSUMPTION * headshotRate;
             }
             break;
         case "onMeleeKill":
@@ -1927,7 +1913,6 @@ function estimateConditionalStackFactor(
     }
     if (
         conditional.trigger === "onKill" &&
-        (conditional.stats.directDamagePerStatusBonus ?? 0) > 0 &&
         Number.isFinite(context.expectedKillRatePerSecond)
     ) {
         return estimateDeterministicKillStackCount(
@@ -1961,6 +1946,7 @@ function estimateConditionalStackFactor(
             // not simulated.
             return Math.max(0, Math.min(conditional.maxStacks, conditional.maxStacks * 0.7));
         case "onHeadshotKill":
+        case "onWeakPointKill":
             {
                 const expectedKillRatePerSecond = context.expectedKillRatePerSecond;
                 if (!Number.isFinite(expectedKillRatePerSecond) || conditional.durationSeconds <= 0) {
@@ -1973,8 +1959,6 @@ function estimateConditionalStackFactor(
                     ? estimateCappedPoissonCount(mean, conditional.maxStacks) / activeProbability
                     : 0;
             }
-        case "onWeakPointKill":
-            return Math.max(1, conditional.maxStacks * 0.5);
         case "onHit":
         case "onConsecutiveThrow": {
             const expected = fireRate * Math.max(0.25, conditional.durationSeconds || 0.25) * HIT_RATE_ASSUMPTION;

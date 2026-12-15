@@ -12929,3 +12929,7 @@ Two independent target-damage oracles check fractional projectile presence with 
 # D377-DECIMAL-GUARANTEED-COUNTS-20261215
 
 A 1.1-projectile Health-cap oracle checks integral guaranteed Slash counts in the floor and ceiling branches. The shared damage suite passes 580 tests.
+
+# D378-SHARED-KILL-CADENCE-20261215
+
+Ordinary timed on-kill effects now share the deterministic repeated-target stack estimator used by Galvanized effects. Headshot and weak-point kill estimates use qualifying kill cadence. Focused arithmetic tests cover zero kills, slow kills, and the capped Poisson count for qualifying kills. A finite encounter regression verifies that the opening fixed window has no prior kill bonus. The Nataruk and Torid shortlist regressions retain their previous TTK values as upper bounds after the scoring change. The estimate assumes repeated identical targets and does not model the opening ramp.
