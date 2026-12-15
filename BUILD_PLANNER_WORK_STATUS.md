@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — D326 strict window boundary
+
+- The fixed-window clock previously excluded events in the final nanosecond before the endpoint. The attack and damage cutoffs now use the half-open interval directly.
+- A regression covers attacks and Slash ticks immediately before and at the endpoint. All 314 target-damage tests, TypeScript, focused ESLint and the diff check pass.
+
 ## CURRENT CHECKPOINT — D324 cross-class mixed-defense replay
 
 - After D323, independent optimizer-only runs reproduced **235,143.75 / 298,696.25 / 59,862.38 DPS** for Braton Prime / Lex Prime / Gram Prime on Corpus mixed defenses, Realistic, strict five-second scoring. All three builds fit within three Forma.

@@ -110,6 +110,25 @@ describe("target damage progress across defense pools", () => {
         });
     }
 
+    it("includes events immediately before a fixed-window endpoint", () => {
+        const input = {
+            damageByType: { impact: 10 }, health: 100, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1, maxAttacks: 1,
+            maxDurationSeconds: 5, attackWindowSeconds: 5, stopAtSeconds: 5,
+        };
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 5 - 5e-10 }).attacks).toBe(1);
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 5 }).attacks).toBe(0);
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 5 + 5e-10 }).attacks).toBe(0);
+
+        const dot = {
+            ...input, damageByType: {}, health: 1_000,
+            statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 1 }, dotDamagePerApplicationByType: { slash: 1 },
+        };
+        expect(simulateExpectedWeaponEncounter({ ...dot, initialAttackDelaySeconds: 4 - 5e-10 }).statusDamageByPool.health).toBeCloseTo(1 / 6, 12);
+        expect(simulateExpectedWeaponEncounter({ ...dot, initialAttackDelaySeconds: 4 }).statusDamageByPool.health).toBe(0);
+    });
+
     it("uses a half-open fixed window for attacks and attached damage ticks", () => {
         const direct = simulateExpectedWeaponEncounter({
             damageByType: { impact: 10 },

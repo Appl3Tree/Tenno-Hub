@@ -1,3 +1,7 @@
+# D326-STRICT-WINDOW-ENDPOINT-20261214
+
+The previous timing tolerance excluded an attack or status tick 0.5 nanoseconds before the five-second cutoff. The clock now compares directly with the endpoint. A focused regression verifies events before, at and after the cutoff. All 314 target-damage tests, TypeScript and focused ESLint pass.
+
 # D324-CROSS-CLASS-MIXED-DEFENSE-REPLAY-20261214
 
 After D323, optimizer-only Braton Prime / Lex Prime / Gram Prime runs reproduced 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS, each legal within three Forma. Target is Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. No neighborhood or native comparison was rerun. The production build passes with 1,002 modules and the existing large-chunk warning.

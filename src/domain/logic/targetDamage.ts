@@ -6691,13 +6691,13 @@ export function simulateExpectedWeaponEncounter(
             ? nextAttackTime(attackIndex)
             : Number.POSITIVE_INFINITY;
         const attackTime = attackWindowSeconds !== null &&
-            nextScheduledAttackTime >= attackWindowSeconds - 1e-9
+            nextScheduledAttackTime >= attackWindowSeconds
             ? Number.POSITIVE_INFINITY
             : nextScheduledAttackTime;
         const nextTick = ticks[0];
         const nextTickTime = nextTick?.time ?? Number.POSITIVE_INFINITY;
         const nextEventTime = Math.min(attackTime, nextTickTime);
-        if (stopAtSeconds !== null && nextEventTime >= stopAtSeconds - 1e-9) {
+        if (stopAtSeconds !== null && nextEventTime >= stopAtSeconds) {
             now = stopAtSeconds;
             break;
         }
