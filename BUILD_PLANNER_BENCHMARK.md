@@ -1,3 +1,7 @@
+# D344-SPARSE-OWNED-RANK-CROSS-CLASS-20261215
+
+`npx vitest run src/domain/logic/__tests__/sharedOptimizerRankOracle.test.ts --maxWorkers=1` exhaustively scores legal ordered three-slot builds from four candidates per weapon for Braton Prime, Lex Prime and Gram Prime. Ranks 0 and 2 are owned, with no intermediate rank. Both polarity layouts match the exhaustive fixed-window optimum on a mixed Corpus target. The focused run passed in 60.49s. This is a bounded local check.
+
 # D343-HOSTED-PLANNER-AND-POOL-MERGE-20261215
 
 The hosted planner passes TypeScript and 317 target-damage and inventory tests, plus the focused two-slot owned-rank optimizer oracle. A new independent 11-hit binomial oracle checks capped damage when many histories share exact pools. All 316 target-damage tests pass in the worktree. The wider non-optimizer suite has 1,040 passes and two unrelated failures in quest coverage and World State cache. The production build passes with its existing large-chunk warning. The in-app browser request remains queued.

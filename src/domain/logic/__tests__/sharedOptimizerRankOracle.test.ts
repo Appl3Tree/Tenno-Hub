@@ -1,0 +1,77 @@
+import { describe, expect, it } from "vitest";
+import { getModsForWeapon, type ModEntry } from "../../catalog/modCatalog";
+import { getWeaponCatalog } from "../../catalog/weaponCatalog";
+import { assignModsToSlots, debugEvaluateFixedWindowDps, optimizeBuildCore } from "../buildOptimizerCore";
+import { computeCapacity } from "../capacityCalc";
+
+describe("shared optimizer sparse owned-rank oracle", () => {
+    it("matches exhaustive mixed-defense scores across rifle, pistol and melee slot layouts", { timeout: 300_000 }, () => {
+        const scenarios = [
+            { weapon: "Braton Prime", mods: ["Serration", "Split Chamber", "Point Strike", "Malignant Force"] },
+            { weapon: "Lex Prime", mods: ["Hornet Strike", "Barrel Diffusion", "Pistol Gambit", "Pistol Pestilence"] },
+            { weapon: "Gram Prime", mods: ["Pressure Point", "True Steel", "Organ Shatter", "Fever Strike"] },
+        ];
+        const target = { health: 80_000, shields: 35_000, overguard: 12_000, armor: 600 };
+        const conditionalState = { mode: "realistic" as const };
+
+        for (const scenario of scenarios) {
+            const weapon = getWeaponCatalog().find((entry) => entry.name === scenario.weapon)!;
+            expect(weapon, scenario.weapon).toBeTruthy();
+            const available = getModsForWeapon(weapon);
+            const candidates = scenario.mods.map((name) => {
+                const mod = available.find((entry) => entry.name === name);
+                expect(mod, `${scenario.weapon} ${name}`).toBeTruthy();
+                return mod!;
+            });
+            const ownedModRankCountsByUniqueName = Object.fromEntries(candidates.map((mod) => [mod.uniqueName, { "0": 1, "2": 1 }]));
+            const ownedModUniqueNames = new Set(candidates.map((mod) => mod.uniqueName));
+            const capacityConfig = { weaponRank: 30, hasCatalyst: false, masteryRank: 30, canOverLevel: false };
+            const layouts = [["madurai", "naramon", ""], ["", "madurai", "naramon"]];
+
+            for (const slotPolarities of layouts) {
+                let best = 0;
+                let legal = 0;
+                const enumerate = (ordered: ModEntry[], ranks: number[]) => {
+                    const placement = assignModsToSlots(ordered, ranks, slotPolarities, 3, false, 0);
+                    if (placement.slotMods.filter(Boolean).length === ordered.length) {
+                        const capacity = computeCapacity(capacityConfig,
+                            placement.resultPolarities.map((polarity) => ({ polarity })), placement.slotMods, placement.slotRanks);
+                        if (!capacity.overCapacity) {
+                            const effects = placement.slotMods.map((mod, index) => mod
+                                ? mod.effectsByRank[placement.slotRanks[index] ?? 0] ?? mod.effect : null);
+                            const score = debugEvaluateFixedWindowDps(weapon, effects, "Corpus", target, conditionalState, null,
+                                { includeStrictWindowBreakdown: true }).strictWindowBreakdown?.damagePerSecond ?? 0;
+                            best = Math.max(best, score);
+                            legal++;
+                        }
+                    }
+                    if (ordered.length === 3) return;
+                    for (const mod of candidates) {
+                        if (ordered.some((other) => other.uniqueName === mod.uniqueName ||
+                            (mod.incompatibilityGroup && other.incompatibilityGroup === mod.incompatibilityGroup))) continue;
+                        for (const rank of [0, 2]) {
+                            if (rank <= mod.fusionLimit) enumerate([...ordered, mod], [...ranks, rank]);
+                        }
+                    }
+                };
+                enumerate([], []);
+                expect(legal, `${scenario.weapon} legal oracle builds`).toBeGreaterThan(10);
+                const result = optimizeBuildCore(weapon, candidates, "windowDps", 3, {
+                    targetFaction: "Corpus", targetProfileOverride: target, conditionalState, capacityConfig,
+                    slotPolarities, defaultSlotPolarities: slotPolarities, allowForma: false, maxFormaCount: 0,
+                    allowNonMaxRank: true, ownedModUniqueNames, ownedModRankCountsByUniqueName,
+                    optimizeExilus: false, optimizeArcane: false,
+                });
+                expect(result.capacityValid, scenario.weapon).toBe(true);
+                const effects = result.slots.map((mod, index) => {
+                    if (!mod) return null;
+                    expect([0, 2], `${scenario.weapon} owned rank`).toContain(result.slotRanks[index]);
+                    return mod.effectsByRank[result.slotRanks[index]] ?? mod.effect;
+                });
+                const score = debugEvaluateFixedWindowDps(weapon, effects, "Corpus", target, conditionalState, null,
+                    { includeStrictWindowBreakdown: true }).strictWindowBreakdown?.damagePerSecond ?? 0;
+                expect(score, `${scenario.weapon} exhaustive score`).toBeCloseTo(best, 7);
+            }
+        }
+    });
+});

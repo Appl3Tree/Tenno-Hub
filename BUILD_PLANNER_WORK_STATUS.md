@@ -1,6 +1,11 @@
 # Build Planner Work Status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
+
+## D344 — Sparse owned-rank cross-class oracle
+
+- Exhaustive three-slot mixed-defense fixed-window comparisons match the optimizer for Braton Prime, Lex Prime and Gram Prime in two equivalent polarity layouts. Only ranks 0 and 2 are owned, and every legal ordered loadout is checked.
+- The focused oracle, TypeScript and ESLint pass. This checks a small bounded candidate pool and does not establish global optimality or native Underframe parity.
 
 ## D343 — Hosted planner synchronization
 
