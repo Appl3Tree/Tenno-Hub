@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D390 — Joint locked-slot Arcane search
+
+For small Arcane pools, locked-slot refinement evaluates the best finite-objective Arcane with each legal mod proposal. Larger pools retain alternating selection to bound runtime. An exhaustive joint Lex Prime oracle passes for both finite objectives.
+
 ## D389 — Open Arcane with locked main slots
 
 Finite optimization now selects and rechecks an open Arcane even when main mods are locked. A direct finite-score oracle covers both objectives and verifies the locked mod remains installed. TypeScript and focused lint pass.

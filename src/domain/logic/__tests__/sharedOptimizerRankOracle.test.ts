@@ -43,6 +43,40 @@ describe("shared optimizer sparse owned-rank oracle", () => {
         }
     });
 
+    it("jointly checks open mods and Arcane choices around a locked mod", { timeout: 300_000 }, () => {
+        const weapon = getWeaponCatalog().find((entry) => entry.name === "Lex Prime")!;
+        const available = getModsForWeapon(weapon);
+        const locked = available.find((mod) => mod.name === "Hornet Strike")!;
+        const candidates = ["Barrel Diffusion", "Pistol Gambit", "Pistol Pestilence"].map((name) =>
+            available.find((mod) => mod.name === name)!);
+        const makeArcane = (name: string, effect: Partial<typeof locked.effect>): ArcaneEntry => ({
+            uniqueName: `/Test/Arcane/${name}`, name, rarity: "Common", weaponType: "Secondary", maxRank: 0,
+            statsByRank: [""], statsLabel: "", baseBonus: "", procBonus: "",
+            permanentEffectByRank: [effect], optimizerEffectByRank: [effect],
+        });
+        const arcanes = [makeArcane("Damage", { damageBonus: 2 }), makeArcane("Crit", { critMultBonus: 1.5 })];
+        const target = { health: 8_000, shields: 3_000, overguard: 1_000, armor: 300 };
+        const conditionalState = { mode: "realistic" as const };
+        for (const goal of ["timeToKill", "windowDps"] as const) {
+            const result = optimizeBuildCore(weapon, candidates, goal, 2, {
+                lockedSlots: [locked, null], lockedSlotRanks: [locked.fusionLimit, 0], lockedSlotMask: [true, false],
+                optimizeArcane: true, arcaneCandidates: arcanes, targetFaction: "Corpus", targetProfileOverride: target, conditionalState,
+            });
+            let best = -Infinity;
+            const score = (mod: ModEntry | null, arcane: ArcaneEntry | null) => {
+                const effects = [locked.effect, mod?.effect ?? null];
+                const arcaneEffect = arcane ? getArcaneEffectAtRank(arcane, 0, undefined, true) : null;
+                return goal === "timeToKill"
+                    ? -(debugEvaluateExpectedEncounter(weapon, effects, "Corpus", target, conditionalState, arcaneEffect).timeToKillSeconds ?? Infinity)
+                    : debugEvaluateFixedWindowDps(weapon, effects, "Corpus", target, conditionalState, arcaneEffect,
+                        { includeStrictWindowBreakdown: true }).strictWindowBreakdown?.damagePerSecond ?? 0;
+            };
+            for (const mod of [null, ...candidates]) for (const arcane of [null, ...arcanes]) best = Math.max(best, score(mod, arcane));
+            expect(score(result.slots[1], result.arcane)).toBeCloseTo(best, 7);
+        }
+    });
+
+
     it("honors owned ranks and one Forma with a locked slot", { timeout: 300_000 }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime")!;
         const available = getModsForWeapon(weapon);

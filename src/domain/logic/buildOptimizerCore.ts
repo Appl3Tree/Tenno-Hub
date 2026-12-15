@@ -4280,20 +4280,30 @@ function refineBuildByExpectedEncounter(
     if (lockedSlots.some(Boolean)) {
         // Locked mods retain their physical positions. Refine only the open
         // slots so finite scoring can still improve a Fill Empty Slots build.
+        const chooseLockedArcane = (trialSlots: (ModEntry | null)[], trialRanks: number[]) => {
+            if (!opts.optimizeArcane || !opts.arcaneCandidates?.length || opts.arcaneCandidates.length > 2) return currentArcaneEffect;
+            const selected = optimizeArcaneSlot(weapon, makeEffects(trialSlots, trialRanks, null), goal, targetFaction, opts);
+            return selected.arcane ? getArcaneEffectAtRank(selected.arcane, selected.rank, opts.warframeArmor, true, {
+                warframeMaxEnergy: opts.warframeMaxEnergy, warframeEnergyPercent: opts.warframeEnergyPercent,
+            }) : null;
+        };
+        currentArcaneEffect = chooseLockedArcane(slots, ranks);
+        current = exactScore(slots, ranks, currentArcaneEffect);
         const lockedMask = opts.lockedSlotMask ?? lockedSlots.map(Boolean);
         const passes = goal === "timeToKill" ? ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES : WINDOW_DPS_EXACT_NEIGHBOR_PASSES;
         for (let pass = 0; pass < passes; pass++) {
-            const selection: { best: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[]; result: CachedEncounterScore } | null } = { best: null };
+            const selection: { best: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[]; result: CachedEncounterScore; arcaneEffect: Partial<ModEffect> | null } | null } = { best: null };
             const consider = (trialSlots: (ModEntry | null)[], trialRanks: number[]) => {
                 const trialPolarities = allowForma
                     ? minimizePolaritiesByCapacity(defaultPolarities, trialSlots, trialRanks, capacityConfig,
                         capacitySlots, undefined, opts.maxFormaCount, lockedMask).mainPolarities
                     : polarities;
                 if (capacityConfig && !fitsCapacity(trialSlots, trialRanks, capacityConfig, trialPolarities, capacitySlots)) return;
-                const result = exactScore(trialSlots, trialRanks);
+                const trialArcane = chooseLockedArcane(trialSlots, trialRanks);
+                const result = exactScore(trialSlots, trialRanks, trialArcane);
                 candidatesEvaluated++;
                 if (isFiniteObjectiveBetter(goal, result, selection.best?.result ?? current)) {
-                    selection.best = { slots: trialSlots, ranks: trialRanks, polarities: [...trialPolarities], result };
+                    selection.best = { slots: trialSlots, ranks: trialRanks, polarities: [...trialPolarities], result, arcaneEffect: trialArcane };
                 }
             };
             for (let index = 0; index < slots.length; index++) {
@@ -4325,6 +4335,7 @@ function refineBuildByExpectedEncounter(
             ranks = best.ranks;
             polarities = best.polarities;
             current = best.result;
+            currentArcaneEffect = best.arcaneEffect;
             refined = true;
         }
         return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };

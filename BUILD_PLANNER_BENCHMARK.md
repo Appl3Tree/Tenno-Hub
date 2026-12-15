@@ -12969,3 +12969,7 @@ The locked-slot oracle also checks ranks 0 and 2 with one available Forma and a 
 # D389-LOCKED-MAIN-OPEN-ARCANE-20261215
 
 An open Arcane slot is optimized against the finite objective with locked main mods. A two-Arcane oracle checks Expected TTK and strict-window DPS against direct scoring.
+
+# D390-LOCKED-JOINT-ARCANE-20261215
+
+The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
