@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-15
 
+## D351 — Final validation and comparison boundary
+
+- The production build, six production-worker parity requests, 530 focused tests and TypeScript pass. The hosted checkout matches the updated planner, target math and replay files.
+- The current Expected TTK audit on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic found no improving legal one-mod neighbor for Braton Prime, Lex Prime or Gram Prime across 224 / 338 / 293 moves. The respective TTKs were 3.922866 / 4.686813 / 23.999986 seconds.
+- Fresh native Underframe replay and visual browser timing remain blocked by the in-app browser request staying queued. Existing native Acceltra evidence covers one matched comparison. Shared-model comparisons do not establish native superiority. Status histories remain bounded and may fall back to mean-field estimates.
+
 ## D350 — Saved-build replay identity
 
 - Fixed replay lookup to select standard mods over training variants and require an explicit identity when a name remains ambiguous. Lex Prime’s current candidate now replays at its reported 298,696.25 DPS. The saved Underframe list replays at 99,561.30 DPS in the same local model.
