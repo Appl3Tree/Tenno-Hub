@@ -8324,14 +8324,18 @@ function attackEventTime(index: number, timing: AttackEventTiming): number {
         position.magazineIndex,
         timing.shotsPerMagazine,
     );
-    const priorTriggers = previousMagazines.shorterMagazineCount *
-        Math.ceil(previousMagazines.shorterMagazineAttacks / burstCount) +
-        previousMagazines.longerMagazineCount *
-        Math.ceil((previousMagazines.shorterMagazineAttacks + 1) / burstCount);
+    const shorterShots = previousMagazines.shorterMagazineAttacks;
+    const priorTriggers = previousMagazines.shorterMagazineCount * Math.ceil(shorterShots / burstCount) +
+        previousMagazines.longerMagazineCount * Math.ceil((shorterShots + 1) / burstCount);
+    const priorShots = previousMagazines.shorterMagazineCount * shorterShots +
+        previousMagazines.longerMagazineCount * (shorterShots + 1);
     const triggerInMagazine = Math.floor(position.attackIndexInMagazine / burstCount);
     const shotInBurst = position.attackIndexInMagazine % burstCount;
     const burstCycleSeconds = 1 / burstCycleRate + (burstCount - 1) * burstDelay;
-    return initialAttackDelay + priorTriggers * burstCycleSeconds +
+    // A partial final burst has fewer intra-burst delays. Each completed
+    // trigger still contributes one interval before the next trigger.
+    return initialAttackDelay + priorTriggers / burstCycleRate +
+        (priorShots - priorTriggers) * burstDelay +
         position.magazineIndex * timing.reloadDurationSeconds +
         triggerInMagazine * burstCycleSeconds +
         shotInBurst * burstDelay;

@@ -4070,8 +4070,8 @@ describe("finite expected-value weapon encounters", () => {
 
         expect(result.attacksToKill).toBe(11);
         // The 10-round magazine ends in a one-shot burst after three full
-        // bursts. The next magazine starts after four trigger cycles and reload.
-        expect(result.timeToKillSeconds).toBeCloseTo(4 * 0.7 + 2, 10);
+        // bursts. Four trigger intervals and six intra-burst gaps precede reload.
+        expect(result.timeToKillSeconds).toBeCloseTo(4 * 0.5 + 6 * 0.1 + 2, 10);
     });
 
     it("lets Toxin status ticks bypass Shields and kill after Overguard breaks", () => {
@@ -9771,6 +9771,36 @@ describe("finite expected-value weapon encounters", () => {
 });
 
 describe("fractional magazine cadence", () => {
+    it.each([
+        { magazine: 5, burst: 3, attacks: 16 },
+        { magazine: 7.5, burst: 3, attacks: 24 },
+        { magazine: 2.5, burst: 4, attacks: 13 },
+    ])("times partial bursts in $magazine-attack magazines", ({ magazine, burst, attacks }) => {
+        const cycleRate = 2;
+        const intraBurstDelay = 0.07;
+        const reload = 1.3;
+        let expectedTime = 0.2;
+        let fired = 0;
+        for (let mag = 0; fired < attacks; mag++) {
+            const size = Math.floor((mag + 1) * magazine) - Math.floor(mag * magazine);
+            for (let shot = 0; shot < size && fired < attacks; shot++) {
+                fired++;
+                if (fired === attacks) break;
+                expectedTime += shot === size - 1 ? 1 / cycleRate + reload
+                    : (shot + 1) % burst === 0 ? 1 / cycleRate : intraBurstDelay;
+            }
+        }
+        const input = {
+            damageByType: { impact: 1 }, health: attacks, shields: 0, overguard: 0, armor: 0, faction: "",
+            attackIntervalSeconds: 1, initialAttackDelaySeconds: 0.2, shotsPerMagazine: magazine,
+            reloadDurationSeconds: reload, burstCount: burst, burstCycleRate: cycleRate,
+            burstDelaySeconds: intraBurstDelay,
+        };
+        expect(simulateDirectAttackSequence(input).timeToKillSeconds).toBeCloseTo(expectedTime, 10);
+        expect(simulateExpectedWeaponEncounter({ ...input, maxAttacks: attacks + 1 }).timeToKillSeconds)
+            .toBeCloseTo(expectedTime, 10);
+    });
+
     it("keeps reloads and first/last-shot bonuses aligned across 7- and 8-attack magazines", () => {
         const input = {
             damageByType: { impact: 100 },

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D393 — Partial burst cadence
+
+The shared encounter clock now counts only intra-burst gaps that occur before a magazine ends. Integer and fractional magazine schedules match explicit shot-by-shot timing in both encounter paths. All 353 target-damage tests, TypeScript, focused lint, production build and worker parity pass.
+
 ## D392 — Locked-slot cross-class audit
 
 Lex Prime and Gram Prime also passed eligible legal one-mod and unlocked-order checks for both finite objectives on the mixed Corpus profile. Expected TTK was 7.76875s and 58.65384s, respectively. Strict-window DPS was 282,091.43 and 39,051.98. All results preserved the two locked mods and fit within three Forma. Desktop search times ranged from 45s to 122s. Browser latency and native Underframe parity remain unverified.

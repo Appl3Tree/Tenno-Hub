@@ -12974,6 +12974,10 @@ An open Arcane slot is optimized against the finite objective with locked main m
 
 The locked-slot search checks each proposal with the best Arcane for pools of up to two candidates. A Lex Prime exhaustive joint oracle passes for both finite objectives. Larger pools use the bounded alternating search.
 
+# D393-PARTIAL-BURST-CADENCE-20261215
+
+Partial final bursts now contribute only their actual intra-burst delays. The independent timing oracle covers 5-, 7.5-, and 2.5-attack magazines. A 10-shot magazine with three-shot bursts, a 2 Hz trigger cycle and 0.1s intra-burst delay reaches the next magazine at 4.6s with a 2s reload. All 353 target-damage tests pass.
+
 # D392-LOCKED-CROSS-CLASS-AUDIT-20261215
 
 On the D391 mixed Corpus profile, Lex Prime and Gram Prime had no improving eligible legal one-mod replacement or unlocked-slot swap for either finite objective. Strict-window scores were 282,091.43 / 39,051.98 DPS across 203 / 276 unique checks. Expected TTK was 7.76875 / 58.65384 seconds across 214 / 227 checks. All builds preserved the two locked mods and fit within three Forma. Desktop search times were 45–122 seconds. Run `npx tsx scripts/auditLockedFiniteOptimizer20261215.ts timeToKill "Lex Prime"` or substitute `windowDps` and `"Gram Prime"`. These are bounded local checks.
