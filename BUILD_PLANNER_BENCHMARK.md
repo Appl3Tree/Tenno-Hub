@@ -1,3 +1,9 @@
+# D330–D331-CROSS-CLASS-AND-SAVED-LEX-20261214
+
+On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, Braton Prime and Lex Prime reproduce 235,143.75 and 298,696.25 strict-window DPS. Gram Prime scores 59,862.38, with no improvement in 357 legal one-mod neighbors. The production build passes.
+
+The saved `underframeLexPrimeMixedDefenseAutoBuild20261203.json` list scores 99,561.30 DPS in the same local model, with a best one-mod neighbor of 108,312.68 across 270 moves. The optimizer scores 298,696.25. Native objectives and conditional stacks differ, and no fresh native replay was available. The full-suite run was interrupted after more than an hour in the optimizer file. Six failures were reproduced separately in catalog and World State tests.
+
 # D329-COORDINATED-ELEMENTAL-SEARCH-20261214
 
 On Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the clock-corrected Gram Prime optimizer returned 57,878.53 strict-window DPS. An ordered two-element replacement reached 59,862.38 within three Forma. A bounded exact ordered-pair check restores that result. A focused full-catalog regression passes. This is a local search correction and does not establish global optimality or native parity.

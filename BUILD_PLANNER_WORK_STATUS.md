@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-14
 
+## CURRENT CHECKPOINT — D330–D331 validation
+
+- Braton Prime and Lex Prime reproduced 235,143.75 and 298,696.25 DPS after the coordinated-pair change. Gram Prime reached 59,862.38 DPS and had no improving neighbor across 357 legal one-mod moves. All use the same mixed Corpus target and three-Forma budget.
+- The saved Lex Underframe list scores 99,561.30 DPS in the current local model, versus 298,696.25 for the optimizer. The saved list's best legal one-mod neighbor scores 108,312.68. Underframe's native objective and conditional stacks differ, so this does not establish native superiority.
+- The production build passes. The repository-wide test run was stopped after the optimizer file exceeded an hour without reporting. Six failures were independently reproduced in catalog and World State tests. The full suite has no final passing result. In-app browser access remains queued, leaving rendered-site and browser Worker verification open.
+
 ## CURRENT CHECKPOINT — D329 coordinated elemental search
 
 - After the clock correction, Gram Prime's mixed Corpus search missed a legal two-mod replacement. Its best one-mod neighbor could not improve the result.
