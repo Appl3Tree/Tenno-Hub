@@ -1,0 +1,118 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "baselineSource": "savedCandidateFixture",
+  "seed": 20261220,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 60,
+  "swapSize": 4,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 3.1426216899241695,
+  "optimizerDps": 954616.97143457,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": null,
+  "rawProposalUniverse": 34134450,
+  "rawProposalsExamined": 323,
+  "rawProposalCoveragePercent": 0.001,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 19.814,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 18.445791771244913,
+  "bestSampledDps": 162638.72200252546,
+  "maximumSampledDps": 162638.72200252546,
+  "maximumDpsSampleTtkSeconds": 18.445791771244913,
+  "bestSampledRemovedMods": [
+    "Malignant Force",
+    "Galvanized Aptitude",
+    "Primed Bane Of Corpus",
+    "Galvanized Chamber"
+  ],
+  "bestSampledAddedMods": [
+    "Amalgam Serration",
+    "Continuous Misery",
+    "Stormbringer",
+    "Vigilante Armaments"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "Stormbringer",
+        "rank": 5
+      },
+      {
+        "name": "Rifle Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Vile Acceleration",
+        "rank": 5
+      },
+      {
+        "name": "Amalgam Serration",
+        "rank": 10
+      },
+      {
+        "name": "Continuous Misery",
+        "rank": 3
+      },
+      {
+        "name": "Vigilante Armaments",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

@@ -8,6 +8,11 @@ checkpoint `3b618dd7` regenerated identically from the committed data. Keep unme
 undeployed until explicit approval. The current audit and validation sections
 record the final candidate evidence; earlier checkpoints below are historical.
 
+Current `main` introduced a Vite configuration conflict that prevented GitHub
+from starting pull-request validation. The feature branch incorporates `main`
+and retains both ES worker output and the benchmark entry points. The combined
+production build passed locally. Check the new pull-request run before release.
+
 The maintainer managed production contribution remains the only global
 AlecaFrame integration. Resource family corrections and explicit personal
 quest/rank import improve planning without inferring progression. The local

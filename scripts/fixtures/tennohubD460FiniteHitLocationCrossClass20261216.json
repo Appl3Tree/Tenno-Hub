@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-16",
+  "faction": "Grineer",
+  "health": 2000000000,
+  "armor": 2700,
+  "state": "realistic",
+  "slots": 8,
+  "forma": 3,
+  "headshotHitRate": 0.35,
+  "headshotMultiplier": 3,
+  "criticalHeadshotMultiplier": 2,
+  "headIsWeakPoint": true,
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "strictDps": 1480571.2411829205,
+      "capacity": {
+        "used": 59,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "legalNeighbors": 228,
+      "bestNeighborDps": 1424701.969855717,
+      "improvesBaseline": false,
+      "optimizerDurationMs": 47633,
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Primary Acuity",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "weapon": "Lex Prime",
+      "strictDps": 514975.33531660336,
+      "capacity": {
+        "used": 60,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "legalNeighbors": 288,
+      "bestNeighborDps": 495426.17777995876,
+      "improvesBaseline": false,
+      "optimizerDurationMs": 51356.9,
+      "mods": [
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Expel Grineer",
+          "rank": 5
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Pistol Acuity",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "weapon": "Gram Prime",
+      "strictDps": 12015.058410252375,
+      "capacity": {
+        "used": 52,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "legalNeighbors": 374,
+      "bestNeighborDps": 11723.420531070446,
+      "improvesBaseline": false,
+      "optimizerDurationMs": 227961.8,
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "True Steel",
+          "rank": 5
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ]
+    }
+  ]
+}

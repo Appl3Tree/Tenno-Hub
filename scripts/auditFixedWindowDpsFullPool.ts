@@ -23,9 +23,11 @@ import {
     assignModsToSlots,
     debugEvaluateFixedWindowDps,
     FIXED_WINDOW_DPS_SECONDS,
+    isFiniteObjectiveBetter,
 } from "../src/domain/logic/buildOptimizerCore";
 import { optimizeBuild, type TargetProfileOverride } from "../src/domain/logic/buildOptimizer";
 import type { ConditionalState } from "../src/domain/logic/damageCalc";
+import { resolveBuildReplayMod } from "./resolveBuildReplayMod";
 
 function option(name: string, fallback: string): string {
     const prefix = `--${name}=`;
@@ -67,6 +69,12 @@ const target: TargetProfileOverride = {
     shields: numericOption("shields", 0),
     overguard: numericOption("overguard", 0),
     armor: numericOption("armor", 3_000),
+    ...(process.argv.some((argument) => argument.startsWith("--headshot-rate=")) ? {
+        headshotHitRate: Math.min(1, numericOption("headshot-rate", 0)),
+        headshotMultiplier: numericOption("headshot-multiplier", 3),
+        criticalHeadshotMultiplier: numericOption("critical-headshot-multiplier", 2),
+        headIsWeakPoint: option("head-is-weak-point", "false").toLowerCase() === "true",
+    } : {}),
 };
 const slotCount = Math.max(1, Math.min(8, Math.floor(numericOption("slots", 8))));
 const formaLimit = Math.max(0, Math.min(slotCount, Math.floor(numericOption("forma", 3))));
@@ -244,9 +252,7 @@ const optimizerBaselineEntries = firstRun.result.slots.flatMap((mod, index) => m
     : []);
 const baselineEntries = capturedBaselineRequests
     ? capturedBaselineRequests.map(({ name, rank }) => {
-        const variants = candidatePool.filter((entry) => entry.name.toLowerCase() === name.toLowerCase());
-        const mod = variants.find((entry) => !isFlawedVariant(entry.path)) ?? variants[0];
-        if (!mod) throw new Error(`Captured baseline mod missing from compatible candidate pool: ${name}`);
+        const mod = resolveBuildReplayMod(candidatePool, name, rank);
         if (!Number.isInteger(rank) || rank < 0 || rank > mod.fusionLimit) {
             throw new Error(`Captured baseline rank is invalid for ${name}: ${rank}/${mod.fusionLimit}`);
         }
@@ -306,6 +312,7 @@ function scoreBuild(mods: (ModEntry | null)[], ranks: number[]): ArcaneScore {
             ...evaluation,
             damagePerSecond: strictWindow.damagePerSecond,
             damageInWindow: strictWindow.damageInWindow,
+            timeToKillSeconds: strictWindow.timeToKillSeconds,
         };
     };
     let best: ArcaneScore = {
@@ -318,7 +325,11 @@ function scoreBuild(mods: (ModEntry | null)[], ranks: number[]): ArcaneScore {
     for (const option of arcaneRankOptions) {
         const score = evaluate(option.effect);
         if (jointArcane) exactArcaneScoreCount++;
-        if (score.damagePerSecond > best.score.damagePerSecond + 1e-8) {
+        if (isFiniteObjectiveBetter("windowDps", {
+            score: score.damagePerSecond, timeToKillSeconds: score.timeToKillSeconds,
+        }, {
+            score: best.score.damagePerSecond, timeToKillSeconds: best.score.timeToKillSeconds,
+        })) {
             best = { score, arcane: option.arcane, rank: option.rank, effect: option.effect };
         }
     }
@@ -400,9 +411,19 @@ if (!optimizerOnly) {
     }
 }
 
-neighbors.sort((left, right) => right.damagePerSecond - left.damagePerSecond);
+function isBetterWindowScore(
+    left: { damagePerSecond: number; timeToKillSeconds: number | null },
+    right: { damagePerSecond: number; timeToKillSeconds: number | null },
+): boolean {
+    return isFiniteObjectiveBetter("windowDps", {
+        score: left.damagePerSecond, timeToKillSeconds: left.timeToKillSeconds,
+    }, {
+        score: right.damagePerSecond, timeToKillSeconds: right.timeToKillSeconds,
+    });
+}
+neighbors.sort((left, right) => isBetterWindowScore(left, right) ? -1 : isBetterWindowScore(right, left) ? 1 : 0);
 const bestNeighbor = neighbors[0] ?? null;
-const improvement = !!bestNeighbor && bestNeighbor.damagePerSecond > baselineScore.damagePerSecond + 1e-8;
+const improvement = !!bestNeighbor && isBetterWindowScore(bestNeighbor, baselineScore);
 
 console.log(JSON.stringify({
     method: {

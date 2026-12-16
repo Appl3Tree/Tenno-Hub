@@ -45,6 +45,55 @@ function makeWeapon(damage: Partial<WeaponEntry["damage"]>): WeaponEntry {
     };
 }
 
+it("keeps all encounter stats unchanged when preview summaries are omitted", () => {
+    const weapon = makeWeapon({ slash: 70, heat: 30 });
+    const effects = [{ ...emptyEffect(), critChanceBonus: 0.5, statusChanceBonus: 0.6 }];
+    const full = calculateBuildForExpectedEncounter(weapon, effects);
+    const encounterOnly = calculateBuildForExpectedEncounter(weapon, effects, "", { includeDpsSummaries: false });
+    expect(encounterOnly.modded).toEqual(full.modded);
+    expect(encounterOnly.burstDPS).toBe(0);
+    expect(encounterOnly.sustainedDPS).toBe(0);
+    expect(full.burstDPS).toBeGreaterThan(0);
+});
+
+describe("held beam status damage", () => {
+    it("applies forced status effects once per merged beam tick", () => {
+        const weapon = {
+            ...makeWeapon({ impact: 100 }),
+            critChance: 0.5,
+            statusChance: 0.5,
+            multishot: 2,
+            trigger: "Held",
+            tags: ["BEAM"],
+        };
+        const hunterMunitions = emptyEffect();
+        hunterMunitions.critAppliesSlashChance = 0.3;
+
+        const hunterMunitionsStats = calculateBuild(weapon, [hunterMunitions]).modded;
+        expect(hunterMunitionsStats.unfilteredExtraProcsPerShot.slash).toBeCloseTo(0.15, 10);
+        const ordinaryProjectileStats = calculateBuild({ ...weapon, trigger: "Auto" }, [hunterMunitions]).modded;
+        expect(ordinaryProjectileStats.unfilteredExtraProcsPerShot.slash).toBeCloseTo(0.3, 10);
+
+        const forcedProcStats = calculateBuild({ ...weapon, forcedProcs: { slash: 1 } }, []).modded;
+        expect(forcedProcStats.unfilteredExtraProcsPerShot.slash).toBeCloseTo(1, 10);
+        const ordinaryForcedProcStats = calculateBuild({ ...weapon, trigger: "Auto", forcedProcs: { slash: 1 } }, []).modded;
+        expect(ordinaryForcedProcStats.unfilteredExtraProcsPerShot.slash).toBeCloseTo(2, 10);
+    });
+
+    it("scales each proc seed by the proc-weighted rolled multishot", () => {
+        const weapon = { ...makeWeapon({ heat: 100 }), critChance: 0, statusChance: 0.5,
+            trigger: "Held", tags: ["BEAM"] };
+        const seed = (multishot: number) => calculateBuild({ ...weapon, multishot }, [])
+            .modded.dotDamagePerApplicationSeedByType.heat!;
+        expect(seed(2)).toBeCloseTo(seed(1) * 2, 5);
+        // E[M²] / E[M] for equally likely one- and two-beam ticks.
+        expect(seed(1.5)).toBeCloseTo(seed(1) * 5 / 3, 4);
+        const separate = calculateBuild({ ...weapon, trigger: "Auto", multishot: 2 }, [])
+            .modded.dotDamagePerApplicationSeedByType.heat!;
+        expect(separate).toBeCloseTo(seed(1), 5);
+    });
+});
+
 function makeRivenEffect(stats: CustomRivenStatValue[]): ModEffect {
     return buildCustomRivenEntry({
         id: "element-order-test",
@@ -2775,7 +2824,7 @@ describe("damage calculation status eligibility", () => {
         expect(fullyStacked.directDamagePerStatusBonus).toBeCloseTo(0.8, 6);
     });
 
-    it("keeps unrelated on-kill conditionals on their generic estimate when Galvanized cadence is supplied", () => {
+    it("uses the supplied target cadence for all on-kill conditionals", () => {
         const weapon = makeWeapon({ impact: 100 });
         const unrelatedOnKillEffect: ModEffect = {
             ...emptyEffect(),
@@ -2790,14 +2839,39 @@ describe("damage calculation status eligibility", () => {
         const withoutKillCadence = calculateBuild(weapon, [unrelatedOnKillEffect], "", {
             conditionalState: { mode: "realistic" },
         }).modded;
-        const withGalvanizedKillCadence = calculateBuild(weapon, [unrelatedOnKillEffect], "", {
+        const withSlowKillCadence = calculateBuild(weapon, [unrelatedOnKillEffect], "", {
             conditionalState: { mode: "realistic" },
-            expectedKillRatePerSecond: 1 / 10,
+            expectedKillRatePerSecond: 1 / 40,
         }).modded;
+        const withoutKills = calculateBuild(weapon, [unrelatedOnKillEffect], "", {
+            conditionalState: { mode: "realistic" }, expectedKillRatePerSecond: 0,
+        }).modded;
+        const initial = calculateBuild(weapon, [], "").modded;
 
-        expect(withGalvanizedKillCadence.damageBreakdownBeforePerStatus)
-            .toEqual(withoutKillCadence.damageBreakdownBeforePerStatus);
-        expect(withGalvanizedKillCadence.directDamagePerStatusBonus).toBe(0);
+        expect(withSlowKillCadence.damageBreakdownBeforePerStatus.impact)
+            .toBeCloseTo(initial.damageBreakdownBeforePerStatus.impact * (1 + 0.5 * 0.5), 8);
+        expect(withoutKills.damageBreakdownBeforePerStatus).toEqual(initial.damageBreakdownBeforePerStatus);
+        expect(withoutKillCadence.damageBreakdownBeforePerStatus.impact)
+            .toBeGreaterThan(withSlowKillCadence.damageBreakdownBeforePerStatus.impact);
+    });
+
+    it("scales headshot and weak-point kill bonuses with qualifying kill cadence", () => {
+        for (const trigger of ["onHeadshotKill", "onWeakPointKill"] as const) {
+            const conditional = { trigger, durationSeconds: 10, maxStacks: 3,
+                requiresAiming: false, stats: { damageBonus: 0.5 } };
+            const state = { mode: "realistic" as const };
+            const context = { expectedKillRatePerSecond: 0.2, headshotHitRate: 0.5, headIsWeakPoint: true };
+            const activeProbability = 1 - Math.exp(-1);
+            const cappedMean = 3 - Math.exp(-1) * (3 + 2 + 0.5);
+            const uptime = estimateConditionalUptime(conditional, 1, 20, state, context);
+            const stacks = estimateConditionalStackFactor(conditional, 1, 20, state, context);
+            expect(uptime).toBeCloseTo(activeProbability, 10);
+            expect(uptime * stacks).toBeCloseTo(cappedMean, 10);
+            expect(estimateConditionalUptime(conditional, 1, 20, state, { ...context, expectedKillRatePerSecond: 0 })).toBe(0);
+            if (trigger === "onWeakPointKill") {
+                expect(estimateConditionalStackFactor(conditional, 1, 20, state, { ...context, headIsWeakPoint: false })).toBe(0);
+            }
+        }
     });
 
     it("does not apply heavy-attack critical chance to a Glaive's direct throw", () => {
@@ -4390,8 +4464,8 @@ describe("damage calculation status eligibility", () => {
         ).modded;
 
         expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 0.5)).toBe(0);
-        expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 1)).toBeCloseTo(14.35, 4);
-        expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 2)).toBeCloseTo(21.525, 4);
+        expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 1)).toBe(0);
+        expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 2)).toBeCloseTo(7.175, 4);
         expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 120)).toBeGreaterThan(80);
         expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 120)).toBeLessThan(86.1);
     });
@@ -4451,20 +4525,41 @@ describe("damage calculation status eligibility", () => {
             burstCycleRate: 5,
             burstDelay: 0.06,
         };
-        const noBonus = calculateBuild(weapon, []).modded.fireRate;
+        const baseline = calculateBuild(weapon, []).modded;
+        const noBonus = baseline.fireRate;
         const oneHundredPercentFireRate = calculateBuild(weapon, [{
             ...emptyEffect(),
             fireRateBonus: 1,
         }]).modded.fireRate;
-        const negativeFiftyPercentFireRate = calculateBuild(weapon, [{
+        const slowed = calculateBuild(weapon, [{
             ...emptyEffect(),
             fireRateBonus: -0.5,
-        }]).modded.fireRate;
+        }]).modded;
 
         expect(noBonus).toBeCloseTo(9.375, 8);
         expect(oneHundredPercentFireRate).toBeCloseTo(3 / (1 / 10 + 2 * 0.03), 8);
         expect(oneHundredPercentFireRate).toBeCloseTo(noBonus * 2, 8);
-        expect(negativeFiftyPercentFireRate).toBeCloseTo(3 / (1 / 2.5 + 2 * 0.06), 8);
+        expect(slowed.fireRate).toBeCloseTo(3 / (1 / 2.5 + 2 * 0.06), 8);
+        expect(baseline.burstTiming).toEqual({ burstCount: 3, burstCycleRate: 5, burstDelaySeconds: 0.06 });
+        expect(slowed.burstTiming).toEqual({ burstCount: 3, burstCycleRate: 2.5, burstDelaySeconds: 0.06 });
+        const timing = slowed.burstTiming!;
+        expect(timing.burstCount / (1 / timing.burstCycleRate + 2 * timing.burstDelaySeconds))
+            .toBeCloseTo(slowed.fireRate, 10);
+    });
+
+    it.each([
+        { magazine: 5, duration: 0.7 },
+        { magazine: 5.5, duration: 0.75 },
+        { magazine: 6, duration: 0.8 },
+    ])("uses actual burst triggers for a $magazine-round magazine", ({ magazine, duration }) => {
+        const weapon: WeaponEntry = {
+            ...makeWeapon({ impact: 100 }), trigger: "Burst", fireRate: 7.5,
+            burstCount: 3, burstCycleRate: 5, burstDelay: 0.1, magazineSize: magazine * 2,
+            ammoCostPerShot: 2, reloadTime: 2,
+        };
+        const stats = calculateBuild(weapon, []).modded;
+        expect(stats.fireRate).toBeCloseTo(7.5, 10);
+        expect(stats.magazineDutyCycle * stats.fireRate).toBeCloseTo(magazine / (duration + 2), 10);
     });
 
     it("caps Semi-Auto effective fire rate at 10 trigger pulls per second", () => {
@@ -4947,6 +5042,7 @@ describe("damage calculation status eligibility", () => {
         // One forced Slash per projectile is multiplied by two projectiles even
         // though there is no Slash damage contribution or ordinary status chance.
         expect(result.forcedProcsPerShot.slash).toBe(2);
+        expect(result.guaranteedForcedProcsPerShot).toEqual({ slash: 2 });
         expect(result.extraProcsPerShot.slash).toBe(2);
         expect(result.averageProcsPerShot).toBe(2);
         expect(result.procRatePerSecondByType.slash).toBe(2);
@@ -4976,6 +5072,7 @@ describe("damage calculation status eligibility", () => {
             cold: 0.25,
             electricity: 0.25,
         });
+        expect(result.guaranteedForcedProcsPerShot).toEqual({});
         expect(result.averageProcsPerShot).toBeCloseTo(2, 10);
 
         const heatImmune = calculateBuild(weapon, [], "", { statusImmuneTypes: ["heat"] }).modded;

@@ -110,6 +110,63 @@ describe("target damage progress across defense pools", () => {
         });
     }
 
+    it("includes events immediately before a fixed-window endpoint", () => {
+        const input = {
+            damageByType: { impact: 10 }, health: 100, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1, maxAttacks: 1,
+            maxDurationSeconds: 5, attackWindowSeconds: 5, stopAtSeconds: 5,
+        };
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 5 - 5e-10 }).attacks).toBe(1);
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 5 }).attacks).toBe(0);
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 5 + 5e-10 }).attacks).toBe(0);
+
+        const dot = {
+            ...input, damageByType: {}, health: 1_000,
+            statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 1 }, dotDamagePerApplicationByType: { slash: 1 },
+        };
+        expect(simulateExpectedWeaponEncounter({ ...dot, initialAttackDelaySeconds: 4 - 5e-10 }).statusDamageByPool.health).toBeCloseTo(1 / 6, 12);
+        expect(simulateExpectedWeaponEncounter({ ...dot, initialAttackDelaySeconds: 4 }).statusDamageByPool.health).toBe(0);
+    });
+
+    it("excludes nominally simultaneous events at a half-open decimal endpoint", () => {
+        const input = {
+            damageByType: { impact: 10 }, health: 1_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 0.7, infiniteAmmoActive: true,
+            maxAttacks: 10, maxDurationSeconds: 3, attackWindowSeconds: 2.1, stopAtSeconds: 2.1,
+        };
+        const atBoundary = simulateExpectedWeaponEncounter(input);
+        expect(atBoundary.attacks).toBe(3);
+        expect(atBoundary.directDamageByPool.health).toBe(30);
+        expect(simulateExpectedWeaponEncounter({ ...input, stopAtSeconds: 2.1 + 5e-10,
+            attackWindowSeconds: 2.1 + 5e-10 }).attacks).toBe(4);
+    });
+
+    it("keeps attacks and status ticks beyond the inclusive simulation limit out", () => {
+        const input = {
+            damageByType: { impact: 10 }, health: 1_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1, maxAttacks: 1, maxDurationSeconds: 1,
+        };
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 1 }).attacks).toBe(1);
+        expect(simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 1 + 5e-10 }).attacks).toBe(0);
+        const dot = { ...input, damageByType: {}, forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            dotDamagePerAttackByType: { slash: 60 }, dotDamagePerApplicationByType: { slash: 60 } };
+        expect(simulateExpectedWeaponEncounter(dot).statusDamageByPool.health).toBe(10);
+        expect(simulateExpectedWeaponEncounter({ ...dot, initialAttackDelaySeconds: 5e-10 })
+            .statusDamageByPool.health).toBe(0);
+    });
+
+    it("resolves a status tick before a slightly later attack", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 2, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1 + 5e-10, maxAttacks: 2,
+            maxDurationSeconds: 3, statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 10 }, dotDamagePerApplicationByType: { slash: 10 },
+        });
+        expect(result.attacks).toBe(1);
+        expect(result.timeToKillSeconds).toBe(1);
+    });
+
     it("uses a half-open fixed window for attacks and attached damage ticks", () => {
         const direct = simulateExpectedWeaponEncounter({
             damageByType: { impact: 10 },
@@ -1195,6 +1252,85 @@ describe("target damage progress across defense pools", () => {
         expect(directSequence.timeToKillSeconds).toBeCloseTo(1.86, 10);
     });
 
+    it("applies a direct-hit reload buff after a burst", () => {
+        const input = {
+            damageByType: { impact: 1 }, health: 4, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 0.5, shotsPerMagazine: 3,
+            reloadDurationSeconds: 2, burstCount: 3, burstCycleRate: 2, burstDelaySeconds: 0.1,
+            directHitReloadSpeedRule: { durationSeconds: 0.6, reloadDurationSeconds: 0.5 },
+        };
+        // Shots land at 0, 0.1 and 0.2. Reload begins at 0.7 while
+        // the last hit's buff is active, so the fourth shot lands at 1.2.
+        expect(simulateExpectedWeaponEncounter(input).timeToKillSeconds).toBeCloseTo(1.2, 10);
+        expect(simulateDirectAttackSequence(input).timeToKillSeconds).toBeCloseTo(1.2, 10);
+    });
+
+    it("applies reload buffs to Auto-Spool while preserving the spool reset", () => {
+        const input = {
+            damageByType: { impact: 1 }, health: 4, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 1, shotsPerMagazine: 2,
+            reloadDurationSeconds: 1, autoSpoolCadenceRule: testAutoSpoolCadence,
+            directHitReloadSpeedRule: { durationSeconds: 1.5, reloadDurationSeconds: 0.25 },
+        };
+        // Each magazine starts with a 4/3s interval and a 1s interval
+        // before reload. The last hit refreshes the buff for the reload.
+        const expectedTime = 2 * (4 / 3) + 1 + 0.25;
+        expect(simulateExpectedWeaponEncounter(input).timeToKillSeconds).toBeCloseTo(expectedTime, 10);
+        expect(simulateDirectAttackSequence(input).timeToKillSeconds).toBeCloseTo(expectedTime, 10);
+    });
+
+    it("uses the shortened idle time when a damage ramp survives reload", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 0.5, shotsPerMagazine: 1,
+            reloadDurationSeconds: 2, maxAttacks: 2, attackCountLimit: 2,
+            damageRampRule: {
+                minimumDamageMultiplier: 0.2, rampToFullSeconds: 1,
+                idleBeforeDecaySeconds: 0, decayToMinimumSeconds: 1,
+            },
+            directHitReloadSpeedRule: { durationSeconds: 1, reloadDurationSeconds: 0.25 },
+        };
+        // The first hit starts at 0.2. The short reload leaves it at the
+        // minimum, followed by 0.5s of firing, giving a 0.6 second hit.
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health).toBeCloseTo(80, 10);
+        expect(simulateDirectAttackSequence(input).damageByPool.health).toBeCloseTo(80, 10);
+    });
+
+    it("keeps repeated shortened reloads on the fixed-window clock", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 100_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 0.1, shotsPerMagazine: 1, reloadDurationSeconds: 0.2,
+            directHitReloadSpeedRule: { durationSeconds: 1, reloadDurationSeconds: 0.1 },
+            attackWindowSeconds: 200, stopAtSeconds: 200,
+        });
+        // One shot every 0.2s, including the first shot at zero.
+        expect(result.attacks).toBe(1000);
+        expect(result.directDamageByPool.health).toBe(1000);
+    });
+
+    it("excludes a long-run reload cycle at the exact window endpoint", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 100_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 0.07, shotsPerMagazine: 1, reloadDurationSeconds: 2,
+            directHitReloadSpeedRule: { durationSeconds: 1, reloadDurationSeconds: 1.3 },
+            attackWindowSeconds: 137, stopAtSeconds: 137,
+        });
+        // 100 cycles of 0.07s firing time plus 1.3s reload.
+        expect(result.attacks).toBe(100);
+    });
+
+    it("checks reload buff expiration at the reload start", () => {
+        const input = {
+            damageByType: { impact: 1 }, health: 2, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 1, shotsPerMagazine: 1, reloadDurationSeconds: 2,
+        };
+        const time = (durationSeconds: number) => simulateExpectedWeaponEncounter({
+            ...input, directHitReloadSpeedRule: { durationSeconds, reloadDurationSeconds: 0.5 },
+        }).timeToKillSeconds;
+        expect(time(1)).toBeCloseTo(3, 10);
+        expect(time(1 + 5e-10)).toBeCloseTo(1.5, 10);
+    });
+
     it("scales Auto-Spool intervals with modded fire rate and resets the ramp after reload", () => {
         const doubledRate = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },
@@ -1616,6 +1752,23 @@ describe("target damage progress across defense pools", () => {
         expect(partialExternalSource.statusDamageByPool.health).toBeCloseTo(26.5, 8);
     });
 
+    it("does not inherit an external Heat source after its actual expiry", () => {
+        const input = {
+            damageByType: { impact: 1 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1, maxAttacks: 1,
+            initialHeatStatusPresenceProbability: 1,
+            forcedStatusApplicationsPerAttackByType: { heat: 1 },
+            heatDotTickDamagePerProc: 10, heatDotAccumulatorDamagePerTick: 1,
+            heatDotTickDamagePerProcWhenExternallyInherited: 40,
+            heatDotAccumulatorDamagePerTickWhenExternallyInherited: 2,
+            maxDurationSeconds: 13,
+        };
+        const atExpiry = simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 6 });
+        const afterExpiry = simulateExpectedWeaponEncounter({ ...input, initialAttackDelaySeconds: 6 + 5e-10 });
+        expect(atExpiry.statusDamageByPool.health).toBeCloseTo(6 * 42, 8);
+        expect(afterExpiry.statusDamageByPool.health).toBeCloseTo(6 * 11, 8);
+    });
+
     it("requires both Burning Hate and a Heat status, and keeps the vulnerability after Heat expires", () => {
         const base = {
             damageByType: { impact: 1 },
@@ -1654,6 +1807,30 @@ describe("target damage progress across defense pools", () => {
         expect(noHeat.statusDamageByPool.health).toBeCloseTo(60, 8);
         expect(noBurningHate.statusDamageByPool.health).toBeCloseTo(60, 8);
         expect(afterHeatExpires.statusDamageByPool.health).toBeCloseTo(192, 8);
+    });
+
+    it("caps initial custom armor before applying percentage strips", () => {
+        const input = {
+            damageByType: { impact: 1_000 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+        };
+        const stripped = calculateDirectDamageToInitialPools({ ...input, armorDamageReductionMultiplier: 0.5 });
+        const strippedSequence = simulateDirectAttackSequence({
+            ...input, armorDamageReductionMultiplier: 0.5, attackIntervalSeconds: 1, attackCountLimit: 1,
+        });
+        // 2700 initial armor, then 50% strip, gives 1350 armor.
+        expect(stripped.uncappedDamageByPool.health).toBeCloseTo(1_000 * (1 - 0.9 * Math.sqrt(0.5)), 10);
+        expect(strippedSequence.damageByPool.health).toBeCloseTo(stripped.uncappedDamageByPool.health, 10);
+        const encounter = simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 1, maxAttacks: 1 });
+        const sequence = simulateDirectAttackSequence({ ...input, attackIntervalSeconds: 1, attackCountLimit: 1 });
+        expect(encounter.directDamageByPool.health).toBeCloseTo(100, 10);
+        expect(sequence.damageByPool.health).toBeCloseTo(100, 10);
+        expect(encounter.remainingArmorAfterBaseStrip).toBe(2_700);
+        expect(sequence.remainingArmorAfterBaseStrip).toBe(2_700);
     });
 
     it("strips persistent base armor on each Impact hit before percentage strips", () => {
@@ -1865,6 +2042,21 @@ describe("target damage progress across defense pools", () => {
         expect(result.attacks).toBe(3);
         expect(result.timeToKillSeconds).toBeNull();
         expect(result.directDamageByPool.health).toBeCloseTo(4_800, 8);
+    });
+
+    it("decays timed damage stacks at the actual deadline", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 10, maxAttacks: 2,
+            timedConditionalDamageStacks: [{
+                trigger: "onNonCriticalNoStatusHit" as const, durationSeconds: 10,
+                maxStacks: 3, damageBonusPerStack: 1, qualifyingHitGroupProbability: 0,
+                initialStacks: 2, steadyStateStacks: 2,
+            }],
+        };
+        expect(simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 10 - 5e-10 })
+            .directDamageByPool.health).toBe(600);
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health).toBe(500);
     });
 
     it("uses expected qualifying-group probability when ramping timed hit stacks", () => {
@@ -2481,6 +2673,127 @@ describe("single-attack damage against the target's current pools", () => {
 });
 
 describe("finite expected-value weapon encounters", () => {
+    it("keeps distinct hit multipliers at a large pool threshold", () => {
+        const result = calculateDirectDamageToInitialPools({
+            damageByType: { impact: 1e13 }, health: 1e13 + 5, shields: 0, overguard: 0, armor: 0, faction: "",
+            hitDamageMultiplierOutcomes: [
+                { multiplier: 1, probability: 0.5 },
+                { multiplier: 1 + 1e-12, probability: 0.5 },
+            ],
+            includePoolDamageOutcomes: true,
+        });
+        // The two equally likely hits leave 5 or 0 Health respectively.
+        expect(result.damageByPool.health).toBe(1e13 + 2.5);
+        expect(result.poolBreakProbability.health).toBe(0.5);
+    });
+    it("matches mixed-pool Viral and Slash histories across nine attacks", () => {
+        let exactDirect = 0;
+        let exactStatus = 0;
+        const outcomes: number[] = [];
+        const enumerate = (probability: number) => {
+            if (outcomes.length < 9) {
+                for (const [outcome, chance] of [[0, 0.5], [1, 0.25], [2, 0.25]]) {
+                    outcomes.push(outcome);
+                    enumerate(probability * chance);
+                    outcomes.pop();
+                }
+                return;
+            }
+            const events: Array<{ time: number; attack: boolean; outcome: number }> = [];
+            outcomes.forEach((outcome, index) => {
+                const time = index * 0.25;
+                events.push({ time, attack: true, outcome });
+                if (outcome === 1) {
+                    for (let tick = 1; tick <= 6; tick++) events.push({ time: time + tick, attack: false, outcome });
+                }
+            });
+            events.sort((left, right) => left.time - right.time || Number(right.attack) - Number(left.attack));
+            let overguard = 2;
+            let shields = 3;
+            let health = 1_000;
+            const viralExpiries: number[] = [];
+            for (const event of events) {
+                const viralStacks = viralExpiries.filter((expiry) =>
+                    event.attack ? expiry > event.time : expiry >= event.time,
+                ).length;
+                const damage = overguard > 0 || shields > 0 || viralStacks === 0
+                    ? 1 : 2 + 0.25 * (Math.min(10, viralStacks) - 1);
+                if (overguard > 0) overguard = Math.max(0, overguard - damage);
+                else if (shields > 0) shields = Math.max(0, shields - damage);
+                else health = Math.max(0, health - damage);
+                if (event.attack && event.outcome === 2) viralExpiries.push(event.time + 6);
+                if (event.attack) exactDirect += damage * probability;
+                else exactStatus += damage * probability;
+            }
+        };
+        enumerate(1);
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1_000, shields: 3, overguard: 2,
+            armor: 0, faction: "", expectedProjectiles: 1, expectedDamageMultiplier: 1,
+            statusProcWeightsByType: { slash: 1, viral: 1 }, statusRollsPerAttack: 0.5,
+            attackIntervalSeconds: 0.25, maxAttacks: 9, maxDurationSeconds: 8.01,
+            dotDamagePerAttackByType: { slash: 3 }, dotDamagePerApplicationByType: { slash: 6 },
+        });
+        expect(result.directDamageByPool.overguard + result.directDamageByPool.shields +
+            result.directDamageByPool.health).toBeCloseTo(exactDirect, 9);
+        expect(result.statusDamageByPool.overguard + result.statusDamageByPool.shields +
+            result.statusDamageByPool.health).toBeCloseTo(exactStatus, 9);
+    }, 30_000);
+    it("preserves distinct large pools in a direct-only multishot volley", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 10_000_000_000_000,
+            shields: 10_000_000_000_000, overguard: 10_000_000_000_000,
+            armor: 0, faction: "", critChance: 0.5, critMultiplier: 2,
+            expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.overguard).toBeCloseTo(3, 12);
+        expect(result.remainingPools.overguard).toBe(9_999_999_999_997);
+    });
+    it("preserves large Shield pools within a sequential status volley", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 100,
+            shields: 10_000_000_000_000,
+            overguard: 0,
+            armor: 100,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { corrosive: 1 },
+            statusRollsPerAttack: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+        });
+
+        expect(result.directDamageByPool.shields).toBeCloseTo(3, 12);
+        expect(result.remainingPools.shields).toBe(9_999_999_999_997);
+    });
+    it("preserves large Health pools within a sequential Viral volley", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 10_000_000_000_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: 2,
+            attackIntervalSeconds: 1,
+            maxAttacks: 1,
+        });
+
+        // The first projectile averages 1.5 damage and applies Viral.
+        // The second averages 3 damage against the same target.
+        expect(result.directDamageByPool.health).toBeCloseTo(4.5, 12);
+        expect(result.remainingPools.health).toBe(9_999_999_999_995.5);
+    });
     it("uses damage-weighted projectiles for hits while retaining actual count for status rolls", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
@@ -2549,6 +2862,43 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.attacks).toBe(1);
         expect(result.timeToKillSeconds).toBe(expectedFirstTick);
         expect(result.statusDamageByPool.health).toBe(1);
+    });
+
+    it("keeps distinct small hit outcomes on a large health pool", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 1e12,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 3,
+            maxDurationSeconds: 3,
+        });
+        // Three independent 1/2-damage hits have mean 4.5. Pool keys must
+        // distinguish the one-point outcomes even on a large target.
+        expect(result.directDamageByPool.health).toBeCloseTo(4.5, 10);
+        expect(result.remainingPools.health).toBe(1e12 - 4.5);
+    });
+
+    it("keeps distinct pending DoT seeds at a large health threshold", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1e13 + 1, shields: 0, overguard: 0, armor: 0, faction: "",
+            expectedProjectiles: 1, attackIntervalSeconds: 2, maxAttacks: 1, maxDurationSeconds: 1,
+            trackProjectileDotCritStatus: true,
+            statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { slash: 6e13 }, dotDamagePerApplicationByType: { slash: 6e13 },
+            hitDamageMultiplierOutcomes: [
+                { multiplier: 1, probability: 0.5, dotDamageMultiplierByType: { slash: 1 } },
+                { multiplier: 1, probability: 0.5, dotDamageMultiplierByType: { slash: 1 + 1e-12 } },
+            ],
+        });
+        // The lower seed leaves about 5 Health while the higher seed kills.
+        expect(result.remainingPools.health).toBeCloseTo(2.5, 1);
     });
 
     it("keeps a probabilistic DoT proc cohort attached to its target-death history", () => {
@@ -3070,8 +3420,8 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBeCloseTo(21_432 / 6_561, 11);
     });
 
-    it("keeps Viral and Toxin tick histories exact beyond the former 512-state bound", () => {
-        const attackCount = 7;
+    it("keeps Viral and Toxin tick histories exact through the ninth attack", () => {
+        const attackCount = 9;
         const attackIntervalSeconds = 0.2;
         const toxinAttackTimes: number[] = [];
         const viralAttackTimes: number[] = [];
@@ -3080,6 +3430,9 @@ describe("finite expected-value weapon encounters", () => {
         let exactToxinApplications = 0;
         let exactViralApplications = 0;
 
+        // Nine attacks create 19,683 mutually exclusive no-proc/Toxin/Viral
+        // histories, independently enumerated below and checked with and
+        // without a 10-Health per-history cap.
         const enumerateAttack = (attackIndex: number, probability: number) => {
             if (attackIndex >= attackCount) {
                 const tickEvents: Array<{ time: number; damage: number }> = [];
@@ -3149,8 +3502,8 @@ describe("finite expected-value weapon encounters", () => {
             health: 10,
         });
 
-        expect(exactStatusDamage).toBeCloseTo(20.113006591796875, 10);
-        expect(exactCappedStatusDamage).toBeCloseTo(8.5557861328125, 10);
+        expect(exactStatusDamage).toBeCloseTo(27.993450164794922, 10);
+        expect(exactCappedStatusDamage).toBeCloseTo(9.213996887207031, 10);
         expect(uncappedResult.attacks).toBe(attackCount);
         expect(uncappedResult.statusDamageByPool.health).toBeCloseTo(exactStatusDamage, 10);
         expect(uncappedResult.statusApplicationsByType.toxin).toBeCloseTo(exactToxinApplications, 10);
@@ -3158,7 +3511,7 @@ describe("finite expected-value weapon encounters", () => {
         expect(uncappedResult.remainingPools.health).toBeCloseTo(100_000 - exactStatusDamage, 10);
         expect(cappedResult.statusDamageByPool.health).toBeCloseTo(exactCappedStatusDamage, 10);
         expect(cappedResult.remainingPools.health).toBeCloseTo(10 - exactCappedStatusDamage, 10);
-    });
+    }, 30_000);
 
     it("reuses the bounded history slots for nonoverlapping DoT cohorts", () => {
         const result = simulateExpectedWeaponEncounter({
@@ -3561,6 +3914,44 @@ describe("finite expected-value weapon encounters", () => {
         expect(encounter.evaluatedDurationSeconds).toBeCloseTo(2, 10);
     });
 
+    it("uses the observed firing interval when the default attack safety budget is exhausted", () => {
+        const encounter = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1_000_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 0.001, infiniteAmmoActive: true,
+        });
+        expect(encounter.attacks).toBe(20_000);
+        expect(encounter.timeToKillSeconds).toBeNull();
+        expect(encounter.simulationAttackLimitReached).toBe(true);
+        expect(encounter.evaluatedDurationSeconds).toBeCloseTo(20, 9);
+        expect(encounter.damagePerSecond).toBeCloseTo(1_000, 7);
+    });
+
+    it("does not credit delayed damage beyond the default attack safety horizon", () => {
+        const encounter = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1_000_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 0.001, infiniteAmmoActive: true,
+            attachedAttackDamageSequence: {
+                rule: { ...toridCloudRule, firstTickDelaySeconds: 30, tickCount: 1 },
+                profile: makeToridCloudProfile(),
+            },
+        });
+        expect(encounter.attacks).toBe(20_000);
+        expect(encounter.evaluatedDurationSeconds).toBeCloseTo(20, 9);
+        expect(encounter.directDamageByPool.health).toBe(20_000);
+        expect(encounter.totalDamage).toBe(20_000);
+    });
+
+    it("does not report an attack safety cap when the requested window ends first", () => {
+        const encounter = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 1_000_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 0.001, infiniteAmmoActive: true,
+            attackWindowSeconds: 20, stopAtSeconds: 20,
+        });
+        expect(encounter.attacks).toBe(20_000);
+        expect(encounter.simulationAttackLimitReached).toBe(false);
+        expect(encounter.evaluatedDurationSeconds).toBe(20);
+    });
+
     it("allows a target to die on the final finite Incarnon attack", () => {
         const encounter = simulateExpectedWeaponEncounter({
             damageByType: { impact: 10 },
@@ -3703,8 +4094,8 @@ describe("finite expected-value weapon encounters", () => {
 
         expect(result.attacksToKill).toBe(11);
         // The 10-round magazine ends in a one-shot burst after three full
-        // bursts. The next magazine starts after four trigger cycles and reload.
-        expect(result.timeToKillSeconds).toBeCloseTo(4 * 0.7 + 2, 10);
+        // bursts. Four trigger intervals and six intra-burst gaps precede reload.
+        expect(result.timeToKillSeconds).toBeCloseTo(4 * 0.5 + 6 * 0.1 + 2, 10);
     });
 
     it("lets Toxin status ticks bypass Shields and kill after Overguard breaks", () => {
@@ -3980,7 +4371,9 @@ describe("finite expected-value weapon encounters", () => {
 
     it.each([
         { attackIntervalSeconds: 5.999, expectedHealthDamage: 30 },
+        { attackIntervalSeconds: 6 - 5e-10, expectedHealthDamage: 30 },
         { attackIntervalSeconds: 6, expectedHealthDamage: 20 },
+        { attackIntervalSeconds: 6 + 5e-10, expectedHealthDamage: 20 },
     ])("expires Viral stacks at their six-second boundary before the next hit ($attackIntervalSeconds s)", ({
         attackIntervalSeconds,
         expectedHealthDamage,
@@ -4006,6 +4399,99 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.viral).toBe(2);
         expect(result.remainingPools.health).toBeCloseTo(100 - expectedHealthDamage, 12);
         expect(result.timeToKillSeconds).toBeNull();
+    });
+
+    it.each([
+        { projectiles: 1, interval: 0.5, attacks: 15 },
+        { projectiles: 2, interval: 0.5, attacks: 9 },
+    ])("replaces the oldest capped Viral timers for $projectiles projectile attacks", ({ projectiles, interval, attacks }) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 }, health: 100_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: interval, maxAttacks: attacks,
+            expectedProjectiles: projectiles, statusProcWeightsByType: { viral: 1 },
+            statusRollsPerAttack: projectiles,
+        });
+        const expiries: number[] = [];
+        let expectedDamage = 0;
+        for (let attack = 0; attack < attacks; attack++) {
+            const time = attack * interval;
+            for (let pellet = 0; pellet < projectiles; pellet++) {
+                while (expiries.length && expiries[0] <= time) expiries.shift();
+                const bonus = expiries.length ? 1 + 0.25 * (expiries.length - 1) : 0;
+                expectedDamage += 10 * (1 + bonus);
+                if (expiries.length === 10) expiries.shift();
+                expiries.push(time + 6);
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 8);
+        expect(result.poolHistoryFallbackUsed).toBe(false);
+    });
+
+    it("refreshes capped Viral timers in the bounded expected-stack path", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 }, health: 1000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 4, maxAttacks: 4,
+            statusStackCaps: { viral: 1 }, forcedStatusApplicationsPerAttackByType: { viral: 1 },
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(70, 8);
+    });
+
+    it("keeps probabilistic Viral replacements attached to their pool histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 }, health: 100_000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 4, maxAttacks: 4,
+            statusProcWeightsByType: { viral: 1, impact: 1 }, statusRollsPerAttack: 10,
+        });
+        const binomial = (n: number, k: number) => {
+            let coefficient = 1;
+            for (let i = 1; i <= k; i++) coefficient *= (n - i + 1) / i;
+            return coefficient / 2 ** n;
+        };
+        let expected = 0;
+        for (let first = 0; first <= 10; first++) for (let second = 0; second <= 10; second++) {
+            for (let third = 0; third <= 10; third++) {
+                // At t=8 the first volley has expired. At t=12 the second
+                // volley's surviving stacks were replaced oldest-first by the third.
+                const activeAtEight = Math.min(10, second);
+                const activeAtTwelve = Math.min(10, third);
+                const multiplier = (stacks: number) => stacks > 0 ? 2 + 0.25 * (stacks - 1) : 1;
+                const damage = 10 * (1 + multiplier(first) + multiplier(activeAtEight) + multiplier(activeAtTwelve));
+                expected += damage * binomial(10, first) * binomial(10, second) * binomial(10, third);
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 8);
+        expect(result.poolHistoryFallbackUsed).toBe(false);
+    });
+
+    it.each(["corrosive", "magnetic", "puncture"] as const)(
+        "refreshes the oldest capped %s stack across attacks", (type) => {
+            const result = simulateExpectedWeaponEncounter({
+                damageByType: { impact: 10 }, health: 1000, shields: type === "magnetic" ? 1000 : 0,
+                overguard: 0, armor: type === "corrosive" ? 300 : 0, faction: "",
+                attackIntervalSeconds: 4, maxAttacks: 4, statusStackCaps: { [type]: 1 },
+                statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 1,
+                critChance: 0, critMultiplier: 2,
+            });
+            const expected = type === "corrosive"
+                ? 10 * (enemyArmorDamageMultiplier(300) + 3 * enemyArmorDamageMultiplier(222))
+                : type === "magnetic" ? 70 : 41.5; // Puncture adds 5% critical chance on hits 2–4.
+            if (type === "puncture") expect(result.directDamageByPool.health).toBeCloseTo(expected, 8);
+            else expect(type === "magnetic" ? result.directDamageByPool.shields : result.directDamageByPool.health)
+                .toBeCloseTo(expected, 8);
+        },
+    );
+
+    it.each(["cold", "puncture"] as const)("excludes %s critical bonuses from area hits", (type) => {
+        const input = {
+            damageByType: { impact: 10 }, health: 1000, shields: 0, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: 1, maxAttacks: 3, critChance: 0.5, critMultiplier: 2,
+            statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 1,
+        };
+        const direct = simulateExpectedWeaponEncounter(input);
+        const area = simulateExpectedWeaponEncounter({ ...input, isAreaDamage: true });
+        // Each area hit averages 1.5×. Direct hits also gain the status bonus.
+        expect(area.directDamageByPool.health).toBeCloseTo(45, 8);
+        expect(direct.directDamageByPool.health).toBeGreaterThan(area.directDamageByPool.health);
     });
 
     it("keeps Viral active through a Slash tick exactly at its expiry", () => {
@@ -4696,7 +5182,7 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.statusApplicationsByType.tau).toBeLessThan(4.5);
     });
 
-    it("caps Tau vulnerability at ten stacks and expires it after eight seconds", () => {
+    it("caps Tau vulnerability at ten stacks while replacing expired timers", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: {},
             health: 1_000,
@@ -4710,10 +5196,10 @@ describe("finite expected-value weapon encounters", () => {
             statusRollsPerAttack: 20,
         });
 
-        // Ten Tau stacks cap the bonus at +100%. Those stacks expire at t=8;
-        // the t=9 attack returns to the base roll count and reapplies Tau.
-        expect(result.statusApplicationsByType.tau).toBe(20);
-        expect(result.statusApplicationsByType.slash).toBe(80);
+        // Each volley replaces the oldest stacks. The +100% cap remains
+        // active after the first volley, including at t=9 and t=12.
+        expect(result.statusApplicationsByType.tau).toBe(50);
+        expect(result.statusApplicationsByType.slash).toBe(90);
     });
 
     it("applies per-status direct-damage bonuses as encounter statuses accumulate", () => {
@@ -4983,6 +5469,22 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 10);
     });
 
+    it("changes Heat armor strip only at the scheduled ramp boundary", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 2_700, faction: "", attackIntervalSeconds: 0.5, maxAttacks: 2,
+            forcedStatusApplicationsPerAttackByType: { heat: 1 },
+        };
+        const unstripped = 100 * (1 - 0.9);
+        const stripped = 100 * (1 - 0.9 * Math.sqrt(0.85));
+        expect(simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 0.5 - 5e-10 })
+            .directDamageByPool.health).toBeCloseTo(2 * unstripped, 10);
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health)
+            .toBeCloseTo(unstripped + stripped, 10);
+        expect(simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 0.5 + 5e-10 })
+            .directDamageByPool.health).toBeCloseTo(unstripped + stripped, 10);
+    });
+
     it("weights Cold critical damage by the probability that a stack is active", () => {
         const expectedColdStacks = 1.5;
         const probabilityOfAnyColdStack = 1 - Math.exp(-expectedColdStacks);
@@ -5052,10 +5554,8 @@ describe("finite expected-value weapon encounters", () => {
             maxAttacks: 2,
         });
 
-        // Attack one has two independently rolled critical hits. Its two status
-        // rolls produce Cold2 / Cold1+Puncture1 / Puncture2 (0.25 / 0.5 / 0.25).
-        // Each projectile in attack two therefore has an expected 5.99625x hit.
-        expect(result.directDamageByPool.health).toBeCloseTo(2_299.25, 10);
+        // Four projectiles each see the preceding status rolls.
+        expect(result.directDamageByPool.health).toBeCloseTo(enumerateCriticalStatusVolleyDamage(4), 10);
     });
 
     it("keeps fractional projectile presence attached to joint Cold/Puncture histories", () => {
@@ -5079,9 +5579,219 @@ describe("finite expected-value weapon encounters", () => {
             maxAttacks: 2,
         });
 
-        // Each attack has one guaranteed projectile and a 50% chance of the
-        // second. Status-roll count follows that same per-attack presence.
-        expect(result.directDamageByPool.health).toBeCloseTo(1_705.96875, 10);
+        // The two attacks independently fire one or two projectiles.
+        const expected = 0.25 * enumerateCriticalStatusVolleyDamage(2) +
+            0.5 * enumerateCriticalStatusVolleyDamage(3) + 0.25 * enumerateCriticalStatusVolleyDamage(4);
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    function enumerateCriticalStatusVolleyDamage(projectiles: number): number {
+        let expected = 0;
+        for (let sequence = 0; sequence < 2 ** projectiles; sequence++) {
+            let cold = 0, puncture = 0;
+            for (let projectile = 0; projectile < projectiles; projectile++) {
+                const coldBonus = cold >= 10 ? 1 : cold > 0 ? 0.1 + (cold - 1) * 0.05 : 0;
+                expected += 100 * (1 + (0.5 + Math.min(5, puncture) * 0.05) * (9 + coldBonus)) / 2 ** projectiles;
+                if (sequence & (1 << projectile)) cold++;
+                else puncture++;
+            }
+        }
+        return expected;
+    }
+
+    it("rolls one critical outcome for a merged continuous-beam tick", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 1000, shields: 300, overguard: 0,
+            armor: 0, faction: "", critChance: 0.5, critMultiplier: 2,
+            expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        };
+        // One tick deals 200 or 400. The latter is capped at 300 Shields.
+        expect(simulateExpectedWeaponEncounter({ ...input, mergedProjectileCriticalRoll: true })
+            .directDamageByPool.shields).toBeCloseTo(250, 10);
+        // Independent projectile crits yield 200 / 300 / 400 with weights 1/4, 1/2, 1/4.
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.shields).toBeCloseTo(275, 10);
+    });
+
+    it("keeps fractional beam multishot independent of its shared critical roll", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 1000, shields: 250, overguard: 0,
+            armor: 0, faction: "", critChance: 0.5, critMultiplier: 2,
+            expectedProjectiles: 1.5, expectedDamageMultiplier: 1.5, mergedProjectileCriticalRoll: true,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.shields).toBeCloseTo(187.5, 10);
+    });
+
+    it("retains the rolled beam size in each damaging proc", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 10_000, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0, critMultiplier: 2, expectedProjectiles: 1.5, expectedDamageMultiplier: 1.5,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 0.75,
+            dotDamagePerAttackByType: { slash: 75 }, dotDamagePerApplicationByType: { slash: 100 },
+            attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
+        });
+        // A 50% proc chance on one or two merged beams gives 0.5 × E[M²] × 10 per tick.
+        expect(result.statusDamageByPool.health).toBeCloseTo(12.5, 8);
+    });
+
+    it("keeps the shared beam critical tier attached to its damaging procs", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 }, health: 35, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0.5, critMultiplier: 2, expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 2,
+            dotDamagePerAttackByType: { slash: 120 }, dotDamagePerApplicationByType: { slash: 60 },
+            attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
+        });
+        // Critical ticks kill immediately. The surviving noncritical half receives
+        // two 10 / 1.5 damage Slash ticks from the supplied average seed.
+        expect(result.statusDamageByPool.health).toBeCloseTo(20 / 3, 8);
+    });
+
+    it("correlates fractional beam size, crits and Slash proc damage", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 }, health: 1.1, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0.5, critMultiplier: 2, expectedProjectiles: 1.5, expectedDamageMultiplier: 1.5,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { slash: 1 }, statusRollsPerAttack: 0.75,
+            dotDamagePerAttackByType: { slash: 6.75 }, dotDamagePerApplicationByType: { slash: 9 },
+            attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
+        });
+        // One beam has 50% status chance and two have 100%. The shared
+        // critical roll yields 0.6/1.2 or 1.2/2.4 damage before the cap.
+        const expected = 0.25 * (0.6 + 1.1) / 2 + 0.5 * 1.1;
+        expect(result.statusDamageByPool.health).toBeCloseTo(expected, 8);
+    });
+
+    it("uses the combined beam status chance for subsequent hits", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 50 }, health: 10_000, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0, critMultiplier: 2, expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { viral: 1 }, statusRollsPerAttack: 0.8,
+            attackIntervalSeconds: 0.1, attackCountLimit: 2, maxAttacks: 2, maxDurationSeconds: 0.2,
+        });
+        // The first merged tick has 80% Viral chance, so the second deals
+        // 100 × (0.2 + 0.8 × 2) after the first 100 damage.
+        expect(result.directDamageByPool.health).toBeCloseTo(280, 8);
+    });
+
+    it("mixes combined beam status rolls over fractional multishot", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 40 }, health: 10_000, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0, critMultiplier: 2, expectedProjectiles: 2.5, expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(2.5),
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { viral: 1 }, statusRollsPerAttack: 1,
+            attackIntervalSeconds: 0.1, attackCountLimit: 2, maxAttacks: 2, maxDurationSeconds: 0.2,
+        });
+        // One tick rolls 80% or 120% status equally. It produces 0, 1, or 2
+        // Viral stacks with probabilities 10%, 80%, and 10%. The second hit
+        // therefore averages 100 × (0.1 + 0.8 × 2 + 0.1 × 2.25).
+        expect(result.directDamageByPool.health).toBeCloseTo(292.5, 8);
+    });
+
+    it("keeps ordinary beam status merged when a forced proc also applies", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 40 }, health: 10_000, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0, critMultiplier: 2, expectedProjectiles: 2.5, expectedDamageMultiplier: 2.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(2.5),
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { viral: 1 }, statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            attackIntervalSeconds: 0.1, attackCountLimit: 2, maxAttacks: 2, maxDurationSeconds: 0.2,
+        });
+        // The forced Slash proc is applied after the merged tick. Ordinary
+        // Viral still rolls at 80% or 120%, giving the same 10/80/10 stack
+        // distribution as the unforced beam oracle.
+        expect(result.directDamageByPool.health).toBeCloseTo(292.5, 8);
+    });
+
+    it("retains the shared beam critical tier for the combined Heat stream", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 0 }, health: 2.5, shields: 0, overguard: 0, armor: 0, faction: "",
+            critChance: 0.5, critMultiplier: 2, expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            mergedProjectileCriticalRoll: true, statusProcWeightsByType: { heat: 1 }, statusRollsPerAttack: 1,
+            dotDamagePerAttackByType: { heat: 13.5 }, dotDamagePerApplicationByType: { heat: 13.5 },
+            dotSeedDamagePerApplicationByType: { heat: 13.5 }, dotAccumulatorDamagePerApplicationByType: { heat: 0 },
+            heatDotTickDamagePerProc: 2.25, heatDotAccumulatorDamagePerTick: 0,
+            attackIntervalSeconds: 10, attackCountLimit: 1, maxAttacks: 1, maxDurationSeconds: 1.1,
+        });
+        // Combined 100% status guarantees one proc. Shared crits yield
+        // 1.5 / 3 damage before the 2.5 Health cap.
+        expect(result.statusDamageByPool.health).toBeCloseTo(2, 8);
+    });
+
+    it.each([ ["cold", 410], ["puncture", 305] ] as const)("applies %s critical bonuses between projectiles in one volley", (type, expected) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: type === "cold" ? 1 : 0.5, critMultiplier: 2,
+            expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 2,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    it.each([ ["cold", 613.75], ["puncture", 457.5] ] as const)("weights uncertain %s procs within a volley", (type, expected) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: type === "cold" ? 1 : 0.5, critMultiplier: 2,
+            expectedProjectiles: 3, expectedDamageMultiplier: 3,
+            statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 1.5,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    it.each([ ["cold", 845], ["puncture", 630] ] as const)("carries %s volley stacks into the next attack", (type, expected) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: type === "cold" ? 1 : 0.5, critMultiplier: 2,
+            expectedProjectiles: 2, expectedDamageMultiplier: 2,
+            statusProcWeightsByType: { [type]: 1 }, statusRollsPerAttack: 2,
+            attackIntervalSeconds: 1, maxAttacks: 2,
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    it("combines Cold and Puncture rolls across projectiles without treating them as independent procs", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: 0.5, critMultiplier: 2,
+            expectedProjectiles: 3, expectedDamageMultiplier: 3,
+            statusProcWeightsByType: { cold: 1, puncture: 1 }, statusRollsPerAttack: 3,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        // Enumerate the eight mutually exclusive status sequences independently.
+        let expected = 0;
+        for (let sequence = 0; sequence < 8; sequence++) {
+            let cold = 0, puncture = 0;
+            for (let projectile = 0; projectile < 3; projectile++) {
+                const coldBonus = cold ? 0.1 + (cold - 1) * 0.05 : 0;
+                expected += 100 * (1 + (0.5 + puncture * 0.05) * (1 + coldBonus)) / 8;
+                if (sequence & (1 << projectile)) cold++;
+                else puncture++;
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 10);
+    });
+
+    it("freezes on the tenth Cold proc before the next projectile", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: 1, critMultiplier: 2,
+            expectedProjectiles: 11, expectedDamageMultiplier: 11,
+            statusProcWeightsByType: { cold: 1 }, statusRollsPerAttack: 11,
+            attackIntervalSeconds: 1, maxAttacks: 1,
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(2570, 10);
+    });
+
+    it("uses the full nine-stack Cold critical bonus before freezing", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: 1, critMultiplier: 2,
+            attackIntervalSeconds: 1, maxAttacks: 2,
+            forcedStatusApplicationsPerAttackByType: { cold: 9 },
+        });
+        expect(result.directDamageByPool.health).toBeCloseTo(450, 10);
     });
 
     it("tracks Cold freeze and residual-stack critical bonuses in bounded histories", () => {
@@ -5102,10 +5812,27 @@ describe("finite expected-value weapon encounters", () => {
             maxAttacks: 6,
         });
 
-        // Hits see 0, 4, 8, then 10 Cold stacks: the ordinary bonus caps at
-        // +45% before the ten-stack freeze raises it to +100%.
+        // Hits see 0, 4, 8, then 10 Cold stacks before the freeze bonus.
         expect(result.attacks).toBe(6);
         expect(result.directDamageByPool.health).toBeCloseTo(1_490, 10);
+    });
+
+    it("keeps Cold freeze and residual bonuses until their scheduled boundaries", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 0, faction: "", critChance: 1, critMultiplier: 2, maxAttacks: 2,
+            forcedStatusApplicationsPerAttackByType: { cold: 10 },
+        };
+        const damageAt = (interval: number) => simulateExpectedWeaponEncounter({
+            ...input, attackIntervalSeconds: interval,
+        }).directDamageByPool.health;
+
+        // The first hit freezes. The second sees ten stacks before 3s,
+        // three residual stacks from 3s to 9s, and none from 9s onward.
+        expect(damageAt(3 - 5e-10)).toBeCloseTo(500, 9);
+        expect(damageAt(3)).toBeCloseTo(420, 9);
+        expect(damageAt(9 - 5e-10)).toBeCloseTo(420, 9);
+        expect(damageAt(9)).toBeCloseTo(400, 9);
     });
 
     it("keeps the exact Cold critical bonus at four stacks while Overguard remains", () => {
@@ -5183,7 +5910,7 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.directDamageByPool.health).toBeCloseTo(1_108.3333333333333, 10);
     });
 
-    it("keeps the ordinary Cold critical bonus capped at 45% before freeze", () => {
+    it("keeps the ordinary Cold critical bonus capped at 50% before freeze", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 100 },
             health: 10_000,
@@ -5199,7 +5926,8 @@ describe("finite expected-value weapon encounters", () => {
             expectedStatusApplicationsPerAttackByType: { cold: 9 },
         });
 
-        expect(result.directDamageByPool.health).toBeCloseTo(150 + 100 * 1.725, 10);
+        // The mean-field presence probability is slightly below one.
+        expect(result.directDamageByPool.health).toBeCloseTo(150 + 100 * 1.75, 3);
     });
 
     it("retains Heat presence and ramp timing across attacks for armor strip", () => {
@@ -5237,7 +5965,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 1_000_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             expectedProjectiles: 1,
             expectedDamageMultiplier: 1,
@@ -5252,7 +5980,7 @@ describe("finite expected-value weapon encounters", () => {
         };
         const result = simulateExpectedWeaponEncounter(input);
         const healthCap = 3.1;
-        const exactDamagePerProc = (100 / 6) * enemyArmorDamageMultiplier(2_100);
+        const exactDamagePerProc = (100 / 6) * enemyArmorDamageMultiplier(1_890);
         const capped = simulateExpectedWeaponEncounter({ ...input, health: healthCap });
 
         // One Heat proc occurs with probability 1/2. Its first t=1 tick sees
@@ -5523,7 +6251,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 10_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             attackIntervalSeconds: 1,
             maxAttacks: 2,
@@ -5531,10 +6259,10 @@ describe("finite expected-value weapon encounters", () => {
             statusProcWeightsByType: { corrosive: 1, heat: 1 },
             statusRollsPerAttack: 1,
         });
-        const expectedFirstHit = 1_000 * enemyArmorDamageMultiplier(3_000);
+        const expectedFirstHit = 1_000 * enemyArmorDamageMultiplier(2_700);
         const expectedSecondHit = 1_000 * 0.5 * (
-            enemyArmorDamageMultiplier(3_000 * (1 - 0.26)) +
-            enemyArmorDamageMultiplier(3_000 * (1 - 0.3))
+            enemyArmorDamageMultiplier(2_700 * (1 - 0.26)) +
+            enemyArmorDamageMultiplier(2_700 * (1 - 0.3))
         );
 
         expect(result.directDamageByPool.health).toBeCloseTo(expectedFirstHit + expectedSecondHit, 10);
@@ -5546,7 +6274,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 1_000_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             expectedProjectiles: 2,
             expectedDamageMultiplier: 2,
@@ -5561,18 +6289,17 @@ describe("finite expected-value weapon encounters", () => {
         });
         const damagePerToxinProcAtFirstTick = 100 / 6;
         const exactDamage = damagePerToxinProcAtFirstTick * (
-            (2 / 9) * enemyArmorDamageMultiplier(2_100) +
-            (2 / 9) * enemyArmorDamageMultiplier(2_220) +
-            (2 / 9) * enemyArmorDamageMultiplier(3_000)
+            (2 / 9) * enemyArmorDamageMultiplier(1_890) +
+            (2 / 9) * enemyArmorDamageMultiplier(1_998) +
+            (2 / 9) * enemyArmorDamageMultiplier(2_700)
         );
 
         // Each of two projectiles independently selects Heat, Corrosive, or
         // Toxin. Among the nine histories, one Heat+Toxin ordering pair has
         // 30% Heat strip, one Corrosive+Toxin pair has 26% Corrosive strip,
         // and the double-Toxin history contributes two procs at full armor.
-        // The prior mean-armor path returned 2.245400589936425 damage here.
         expect(result.statusDamageByPool.health).toBeCloseTo(exactDamage, 12);
-        expect(result.statusDamageByPool.health).toBeCloseTo(1.781835063205878, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.121469266983316, 12);
         expect(result.statusApplicationsByType.heat).toBeCloseTo(2 / 3, 12);
         expect(result.statusApplicationsByType.corrosive).toBeCloseTo(2 / 3, 12);
         expect(result.statusApplicationsByType.toxin).toBeCloseTo(2 / 3, 12);
@@ -5583,7 +6310,7 @@ describe("finite expected-value weapon encounters", () => {
             health: healthCap,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             expectedProjectiles: 2,
             expectedDamageMultiplier: 2,
@@ -5597,9 +6324,9 @@ describe("finite expected-value weapon encounters", () => {
             maxDurationSeconds: 1.1,
         });
         const exactCappedDamage = (
-            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(2_100)) +
-            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(2_220)) +
-            Math.min(healthCap, 2 * damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(3_000))
+            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(1_890)) +
+            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(1_998)) +
+            Math.min(healthCap, 2 * damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(2_700))
         ) / 9;
 
         expect(cappedResult.statusDamageByPool.health).toBeCloseTo(exactCappedDamage, 12);
@@ -5612,7 +6339,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 10_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             attackIntervalSeconds: 1,
             maxAttacks: 2,
@@ -5622,11 +6349,11 @@ describe("finite expected-value weapon encounters", () => {
             statusRollsPerAttack: 0.5,
         });
         const damageAtArmor = (armor: number) => 1_000 * enemyArmorDamageMultiplier(armor);
-        const expectedFirstHit = damageAtArmor(3_000);
-        const expectedSecondHit = 0.5 * damageAtArmor(3_000) +
-            (1 / 6) * 2 * damageAtArmor(3_000) +
-            (1 / 6) * damageAtArmor(3_000 * (1 - 0.26)) +
-            (1 / 6) * damageAtArmor(3_000 * (1 - 0.3));
+        const expectedFirstHit = damageAtArmor(2_700);
+        const expectedSecondHit = 0.5 * damageAtArmor(2_700) +
+            (1 / 6) * 2 * damageAtArmor(2_700) +
+            (1 / 6) * damageAtArmor(2_700 * (1 - 0.26)) +
+            (1 / 6) * damageAtArmor(2_700 * (1 - 0.3));
 
         // One half of the first attack has no proc. The other half is split
         // evenly among Viral, Corrosive, and Heat; each affects only hit two.
@@ -6998,6 +7725,322 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBe(0);
     });
 
+    it("keeps guaranteed Slash seeds per projectile with random Viral", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 8,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 2,
+            forcedStatusApplicationsPerAttackByType: { slash: 2 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 2 },
+            dotDamagePerAttackByType: { slash: 18 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // Enumerate independent critical and Viral counts, capping each tick
+        // against the Health remaining after its own direct-hit outcomes.
+        let expectedTick = 0;
+        const probabilities = [0.25, 0.5, 0.25];
+        for (let crits = 0; crits <= 2; crits++) {
+            for (let viral = 0; viral <= 2; viral++) {
+                const viralMultiplier = [1, 2, 2.25][viral]!;
+                expectedTick += probabilities[crits]! * probabilities[viral]! *
+                    Math.min(4 - 2 * crits, (2 + crits) * viralMultiplier);
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(6, 9);
+        expect(result.statusDamageByPool.health).toBeCloseTo(expectedTick, 9);
+    });
+
+    it("keeps decimal fractional guaranteed counts integral in each projectile history", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0,
+            critMultiplier: 2,
+            expectedProjectiles: 1.1,
+            expectedDamageMultiplier: 1.1,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.1),
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { slash: 1.1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1.1 },
+            dotDamagePerAttackByType: { slash: 9.9 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // One projectile leaves 3 Health and deals a 1.5 tick. Two leave
+        // 1 Health, which caps their combined tick.
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.9 * 1.5 + 0.1 * 1, 9);
+    });
+
+    it("keeps fractional guaranteed Slash and random Viral on the same projectile histories", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 100,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1.5,
+            forcedStatusApplicationsPerAttackByType: { slash: 1.5 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1.5 },
+            dotDamagePerAttackByType: { slash: 13.5 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // Each present projectile seeds one Slash. Its independent Viral roll
+        // contributes zero or one stack. Average over one and two projectiles.
+        const one = 1.5 * (0.5 * 1 + 0.5 * 2);
+        const two = 3 * (0.25 * 1 + 0.5 * 2 + 0.25 * 2.25);
+        expect(result.statusDamageByPool.health).toBeCloseTo((one + two) / 2, 9);
+    });
+
+    it("retains guaranteed Slash seeds with a fractional extra projectile", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1.5,
+            expectedDamageMultiplier: 1.5,
+            projectileCountOutcomes: getDiscreteProjectileCountOutcomes(1.5),
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { slash: 1.5 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1.5 },
+            dotDamagePerAttackByType: { slash: 13.5 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // One projectile contributes 1 tick damage after its Health cap.
+        // Two projectiles contribute 1/4 after direct-hit kills.
+        expect(result.directDamageByPool.health).toBeCloseTo(3.875, 9);
+        expect(result.statusDamageByPool.health).toBeCloseTo(0.625, 9);
+    });
+
+    it("retains separate guaranteed Slash critical seeds with zero status chance", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 2 },
+            health: 10,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 2,
+            expectedDamageMultiplier: 2,
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { slash: 2 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 2 },
+            dotDamagePerAttackByType: { slash: 18 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+        // Zero, one and two critical projectiles leave 6, 4 and 2 Health.
+        // Their first ticks deal 2, 3 and 2 after the Health cap.
+        expect(result.directDamageByPool.health).toBeCloseTo(6, 9);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.5, 9);
+    });
+
+    it("applies guaranteed Viral and Corrosive only after each hit with zero status chance", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            health: 100_000,
+            shields: 0,
+            overguard: 0,
+            armor: 2_700,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 3,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { viral: 1, corrosive: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { viral: 1, corrosive: 1 },
+        });
+        const expected = [0, 1, 2].reduce((sum, stacks) => {
+            const strip = stacks === 0 ? 0 : 0.26 + 0.06 * (stacks - 1);
+            const viral = stacks === 0 ? 1 : 2 + 0.25 * (stacks - 1);
+            return sum + 1_000 * enemyArmorDamageMultiplier(2_700 * (1 - strip)) * viral;
+        }, 0);
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 9);
+    });
+
+    it("counts guaranteed Cold for later critical and Condition Overload hits", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health: 100_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 1,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            statusProcWeightsByType: { impact: 1 },
+            statusRollsPerAttack: 0,
+            forcedStatusApplicationsPerAttackByType: { cold: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { cold: 1 },
+            conditionOverloadDamagePerStatusBonus: 0.8,
+        });
+        // The second critical multiplier is 2.1 and CO adds 0.8 to base damage.
+        expect(result.directDamageByPool.health).toBeCloseTo(200 + 100 * 2.1 * 1.8, 9);
+    });
+
+    it("keeps guaranteed Corrosive joint with random Viral across armored hits", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1_000 },
+            health: 100_000,
+            shields: 0,
+            overguard: 0,
+            armor: 2_700,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { corrosive: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { corrosive: 1 },
+        });
+        const expected = 1_000 * enemyArmorDamageMultiplier(2_700) +
+            1.5 * 1_000 * enemyArmorDamageMultiplier(2_700 * 0.74);
+        expect(result.directDamageByPool.health).toBeCloseTo(expected, 9);
+    });
+
+    it("keeps a guaranteed Slash tick joint with a random Viral proc", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 2.75,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 3,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1 },
+            dotDamagePerAttackByType: { slash: 6 },
+            dotDamagePerApplicationByType: { slash: 6 },
+        });
+
+        // The Viral half dies on the first tick. The other half needs two ticks.
+        expect(result.timeToKillSeconds).toBeCloseTo(1.5, 10);
+        expect(result.directDamageByPool.health).toBe(1);
+        expect(result.statusDamageByPool.health).toBeCloseTo(1.75, 10);
+    });
+
+    it("retains the inducing critical hit for guaranteed Slash alongside random Viral", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 },
+            health: 4.5,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 2,
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 2,
+            maxAttacks: 1,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1 },
+            dotDamagePerAttackByType: { slash: 9 },
+            dotDamagePerApplicationByType: { slash: 9 },
+            dotSeedDamagePerApplicationByType: { slash: 9 },
+            dotAccumulatorDamagePerApplicationByType: { slash: 0 },
+        });
+
+        // The four equally likely normal/critical and Viral/no-Viral histories
+        // deliver 1, 2, 2 and 2.5 capped Slash damage at the first tick.
+        expect(result.directDamageByPool.health).toBeCloseTo(1.5, 10);
+        expect(result.statusDamageByPool.health).toBeCloseTo(1.875, 10);
+    });
+
+    it("counts a guaranteed status for later Condition Overload hits", () => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 10 },
+            health: 1_000,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            expectedProjectiles: 1,
+            expectedDamageMultiplier: 1,
+            attackIntervalSeconds: 1,
+            maxAttacks: 2,
+            maxDurationSeconds: 1,
+            statusProcWeightsByType: { viral: 1, impact: 1 },
+            statusRollsPerAttack: 1,
+            forcedStatusApplicationsPerAttackByType: { slash: 1 },
+            guaranteedForcedStatusApplicationsPerAttackByType: { slash: 1 },
+            conditionOverloadDamagePerStatusBonus: 0.8,
+        });
+
+        // First hit 10. The second is 26 in the Impact branch (two
+        // statuses), or 52 in the Viral branch (two statuses and ×2 Health).
+        expect(result.directDamageByPool.health).toBeCloseTo(49, 10);
+    });
+
     it("keeps correlated Viral and Slash proc outcomes through their first tick", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { impact: 1 },
@@ -7587,7 +8630,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 10_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             attackIntervalSeconds: 1.5,
             maxAttacks: 2,
@@ -7599,11 +8642,11 @@ describe("finite expected-value weapon encounters", () => {
             dotDamagePerApplicationByType: { slash: 60 },
         });
         const damageAtArmor = (armor: number) => 1_000 * enemyArmorDamageMultiplier(armor);
-        const expectedFirstHit = damageAtArmor(3_000);
-        const expectedSecondHit = 0.5 * damageAtArmor(3_000) +
-            (1 / 6) * 2 * damageAtArmor(3_000) +
-            (1 / 6) * damageAtArmor(3_000 * (1 - 0.26)) +
-            (1 / 6) * damageAtArmor(3_000);
+        const expectedFirstHit = damageAtArmor(2_700);
+        const expectedSecondHit = 0.5 * damageAtArmor(2_700) +
+            (1 / 6) * 2 * damageAtArmor(2_700) +
+            (1 / 6) * damageAtArmor(2_700 * (1 - 0.26)) +
+            (1 / 6) * damageAtArmor(2_700);
 
         // Slash is mutually exclusive with Viral and Corrosive on hit one.
         // Its first 10-damage tick lands before hit two only in the Slash branch.
@@ -7621,7 +8664,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 10_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             attackIntervalSeconds: 1,
             maxAttacks: 3,
@@ -7632,7 +8675,7 @@ describe("finite expected-value weapon encounters", () => {
         });
         const damageAtStacks = (stacks: number) => {
             const strip = stacks > 0 ? 0.26 + 0.06 * (stacks - 1) : 0;
-            return 1_000 * enemyArmorDamageMultiplier(3_000 * (1 - strip));
+            return 1_000 * enemyArmorDamageMultiplier(2_700 * (1 - strip));
         };
         const expectedDamage = damageAtStacks(0) +
             0.5 * damageAtStacks(0) + 0.5 * damageAtStacks(1) +
@@ -7682,6 +8725,19 @@ describe("finite expected-value weapon encounters", () => {
 
         expect(result.attacks).toBe(2);
         expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 10);
+    });
+
+    it("keeps Heat armor recovery stages separate at their boundaries", () => {
+        const input = {
+            damageByType: { impact: 100 }, health: 10_000, shields: 0, overguard: 0,
+            armor: 2_700, faction: "", attackIntervalSeconds: 7.5, maxAttacks: 2,
+            forcedStatusApplicationsPerAttackByType: { heat: 1 },
+        };
+        const damage = (strip: number) => 100 * (1 - 0.9 * Math.sqrt(1 - strip));
+        expect(simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 7.5 - 5e-10 })
+            .directDamageByPool.health).toBeCloseTo(damage(0) + damage(0.5), 10);
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health)
+            .toBeCloseTo(damage(0) + damage(0.4), 10);
     });
 
     it("reduces direct body-hit damage during the 0.1-second enemy Shield Gate", () => {
@@ -7764,6 +8820,21 @@ describe("finite expected-value weapon encounters", () => {
         expect(weakspotHit.timeToKillSeconds).toBeCloseTo(0.05, 10);
         expect(blockedAreaHit.attacksToKill).toBe(3);
         expect(blockedAreaHit.timeToKillSeconds).toBeCloseTo(0.1, 10);
+    });
+
+    it.each([
+        { interval: 0.1 - 5e-10, healthDamage: 5 },
+        { interval: 0.1, healthDamage: 100 },
+        { interval: 0.1 + 5e-10, healthDamage: 100 },
+    ])("resolves the enemy Shield Gate boundary at $interval seconds", ({ interval, healthDamage }) => {
+        const input = {
+            damageByType: { impact: 100 }, health: 200, shields: 100, overguard: 0, armor: 0,
+            faction: "", attackIntervalSeconds: interval, maxAttacks: 2,
+        };
+        expect(simulateExpectedWeaponEncounter(input).directDamageByPool.health).toBeCloseTo(healthDamage, 9);
+        const sequence = simulateDirectAttackSequence(input);
+        expect(sequence.attacksToKill).toBe(healthDamage === 5 ? 4 : 3);
+        expect(sequence.timeToKillSeconds).toBeCloseTo(interval * (healthDamage === 5 ? 3 : 2), 12);
     });
 
     it("ends the enemy Shield Gate at 0.1 seconds and leaves scheduled status ticks ungated", () => {
@@ -8914,6 +9985,35 @@ describe("finite expected-value weapon encounters", () => {
         expect(result.remainingPools.health).toBe(0);
     });
 
+    it("preserves capped binomial damage when many exact pools share histories", () => {
+        const attacks = 11;
+        const health = 1_500;
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100 },
+            health,
+            shields: 0,
+            overguard: 0,
+            armor: 0,
+            faction: "",
+            critChance: 0.5,
+            critMultiplier: 3,
+            attackIntervalSeconds: 1,
+            maxAttacks: attacks,
+            maxDurationSeconds: attacks,
+        });
+
+        // Each hit independently deals 100 or 300. All paths with the same
+        // number of critical hits share an exact pool before the Health cap.
+        let coefficient = 1;
+        let expectedDamage = 0;
+        for (let criticalHits = 0; criticalHits <= attacks; criticalHits++) {
+            expectedDamage += coefficient / 2 ** attacks * Math.min(health, 100 * attacks + 200 * criticalHits);
+            coefficient = coefficient * (attacks - criticalHits) / (criticalHits + 1);
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(expectedDamage, 9);
+        expect(result.remainingPools.health).toBeCloseTo(health - expectedDamage, 9);
+    });
+
     it("suppresses Magnetic's break proc when the target is Electricity-immune", () => {
         const result = simulateExpectedWeaponEncounter({
             damageByType: { magnetic: 40 },
@@ -8994,7 +10094,178 @@ describe("finite expected-value weapon encounters", () => {
     });
 });
 
+describe("mixed-defense finite probability oracle", () => {
+    it("preserves relative status routing when the encounter start is shifted", () => {
+        for (const interval of [0.1, 0.2, 0.3, 0.07, 0.11, 0.13, 0.25, 0.4]) {
+            for (const overguard of [53, 93, 151, 215, 273, 355]) {
+                const run = (delay: number) => simulateExpectedWeaponEncounter({
+                    damageByType: { impact: 1 }, health: 100_000, shields: 0, overguard,
+                    armor: 300, faction: "", initialAttackDelaySeconds: delay,
+                    attackIntervalSeconds: interval, maxAttacks: 15, stopAtSeconds: 2.41 + delay,
+                    forcedStatusApplicationsPerAttackByType: { slash: 1, electricity: 1 },
+                    dotDamagePerAttackByType: { slash: 60, electricity: 120 },
+                    dotDamagePerApplicationByType: { slash: 60, electricity: 120 },
+                });
+                const baseline = run(0);
+                for (const delay of [0.1, 0.3, 1.1]) {
+                    const shifted = run(delay);
+                    expect(shifted.attacks).toBe(baseline.attacks);
+                    for (const pool of ["health", "shields", "overguard"] as const) {
+                        expect(shifted.directDamageByPool[pool]).toBeCloseTo(baseline.directDamageByPool[pool], 8);
+                        expect(shifted.statusDamageByPool[pool]).toBeCloseTo(baseline.statusDamageByPool[pool], 8);
+                    }
+                }
+            }
+        }
+    });
+
+    it.each([0, 0.1, 0.2, 0.3])("groups simultaneous status pulses after a %ss start delay", (delay) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 1 }, health: 100_000, shields: 0, overguard: 273,
+            armor: 300, faction: "", initialAttackDelaySeconds: delay, attackIntervalSeconds: 0.1,
+            maxAttacks: 15, stopAtSeconds: 2.41 + delay,
+            forcedStatusApplicationsPerAttackByType: { slash: 1, electricity: 1 },
+            dotDamagePerAttackByType: { slash: 60, electricity: 120 },
+            dotDamagePerApplicationByType: { slash: 60, electricity: 120 },
+        });
+        // Independently enumerate integer tenths. Each hit seeds six ticks
+        // of each type. Simultaneous Electricity ticks form one pulse.
+        let overguard = 273;
+        let directHealth = 0;
+        let statusHealth = 0;
+        let statusOverguard = 0;
+        for (let time = 0; time <= 24; time++) {
+            if (time < 15) {
+                if (overguard > 0) overguard--;
+                else directHealth++;
+            }
+            let slash = 0;
+            let electricity = 0;
+            for (let shot = 0; shot < 15; shot++) {
+                const age = time - shot;
+                if (age >= 10 && age <= 60 && age % 10 === 0) slash += 10;
+                if (age >= 0 && age < 60 && age % 10 === 0) electricity += 20;
+            }
+            for (const [amount, armorMultiplier] of [[slash, 1], [electricity, 0.7]]) {
+                if (amount <= 0) continue;
+                if (overguard > 0) {
+                    const applied = Math.min(overguard, amount);
+                    overguard -= applied;
+                    statusOverguard += applied;
+                } else statusHealth += amount * armorMultiplier;
+            }
+        }
+        expect(result.directDamageByPool.health).toBeCloseTo(directHealth, 9);
+        expect(result.statusDamageByPool.overguard).toBeCloseTo(statusOverguard, 9);
+        expect(result.statusDamageByPool.health).toBeCloseTo(statusHealth, 9);
+    });
+
+    it("reports when unsupported direct outcomes require mean pool history", () => {
+        const input = {
+            damageByType: { impact: 10 }, health: 1_000, shields: 100, overguard: 0,
+            armor: 0, faction: "", attackIntervalSeconds: 1, maxAttacks: 1,
+            expectedProjectiles: 1, critChance: 0.5, critMultiplier: 3,
+        };
+        expect(simulateExpectedWeaponEncounter(input).poolHistoryFallbackUsed).toBe(false);
+        expect(simulateExpectedWeaponEncounter({ ...input, expectedDamageMultiplier: 2 }).poolHistoryFallbackUsed).toBe(true);
+    });
+
+    it.each([
+        { overguard: 0, toxin: 0, interval: 0.05, mode: "body" },
+        { overguard: 50, toxin: 0, interval: 0.05, mode: "body" },
+        { overguard: 50, toxin: 30, interval: 0.05, mode: "body" },
+        { overguard: 50, toxin: 30, interval: 0.05, mode: "weakspot" },
+        { overguard: 50, toxin: 30, interval: 0.05, mode: "blockedArea" },
+        { overguard: 0, toxin: 30, interval: 0.1, mode: "body" },
+    ] as const)("matches independent hit and Viral histories for $mode, $overguard, $toxin", (profile) => {
+        const result = simulateExpectedWeaponEncounter({
+            damageByType: { impact: 100, toxin: profile.toxin },
+            health: 250, shields: 150, overguard: profile.overguard, armor: 0, faction: "",
+            critChance: 0.5, critMultiplier: 3, attackIntervalSeconds: profile.interval,
+            enemyShieldGateHitMode: profile.mode, maxAttacks: 40, maxDurationSeconds: 10,
+            statusProcWeightsByType: { viral: 1 }, statusRollsPerAttack: 0.5,
+        });
+        type State = { probability: number; health: number; shields: number; overguard: number; gateEnd: number; viral: number };
+        let states: State[] = [{ probability: 1, health: 250, shields: 150, overguard: profile.overguard, gateEnd: -1, viral: 0 }];
+        let expectedKillTime = 0;
+        const damage = { health: 0, shields: 0, overguard: 0 };
+        for (let index = 0; index < 40 && states.length; index++) {
+            const time = index * profile.interval;
+            const next = new Map<string, State>();
+            for (const state of states) for (const critical of [1, 3]) {
+                const probability = state.probability / 2;
+                let { health, shields, overguard, gateEnd } = state;
+                const { viral } = state;
+                if (overguard > 0) {
+                    const applied = Math.min(overguard, (100 + profile.toxin) * critical);
+                    overguard -= applied;
+                    damage.overguard += probability * applied;
+                } else {
+                    if (shields > 0) {
+                        const applied = Math.min(shields, 100 * critical);
+                        shields -= applied;
+                        damage.shields += probability * applied;
+                        if (shields === 0) gateEnd = time + 0.1;
+                    }
+                    const gate = state.shields > 0 || gateEnd - time <= 1e-10 || profile.mode === "weakspot"
+                        ? 1 : profile.mode === "blockedArea" ? 0 : 0.05;
+                    const viralMultiplier = viral > 0 ? 2 + 0.25 * (viral - 1) : 1;
+                    const applied = Math.min(health,
+                        (profile.toxin + (state.shields > 0 ? 0 : 100)) * critical * viralMultiplier * gate);
+                    health -= applied;
+                    damage.health += probability * applied;
+                }
+                if (health <= 1e-10) { expectedKillTime += probability * time; continue; }
+                for (const addedViral of [0, 1]) {
+                    const branch = { probability: probability / 2, health, shields, overguard, gateEnd,
+                        viral: Math.min(10, viral + addedViral) };
+                    const key = [health, shields, overguard, gateEnd.toFixed(10), branch.viral].join("|");
+                    const existing = next.get(key);
+                    if (existing) existing.probability += branch.probability;
+                    else next.set(key, branch);
+                }
+            }
+            states = [...next.values()];
+        }
+        expect(states).toHaveLength(0);
+        expect(result.timeToKillSeconds).toBeCloseTo(expectedKillTime, 10);
+        for (const pool of ["health", "shields", "overguard"] as const) {
+            expect(result.directDamageByPool[pool]).toBeCloseTo(damage[pool], 9);
+        }
+    });
+});
+
 describe("fractional magazine cadence", () => {
+    it.each([
+        { magazine: 5, burst: 3, attacks: 16 },
+        { magazine: 7.5, burst: 3, attacks: 24 },
+        { magazine: 2.5, burst: 4, attacks: 13 },
+    ])("times partial bursts in $magazine-attack magazines", ({ magazine, burst, attacks }) => {
+        const cycleRate = 2;
+        const intraBurstDelay = 0.07;
+        const reload = 1.3;
+        let expectedTime = 0.2;
+        let fired = 0;
+        for (let mag = 0; fired < attacks; mag++) {
+            const size = Math.floor((mag + 1) * magazine) - Math.floor(mag * magazine);
+            for (let shot = 0; shot < size && fired < attacks; shot++) {
+                fired++;
+                if (fired === attacks) break;
+                expectedTime += shot === size - 1 ? 1 / cycleRate + reload
+                    : (shot + 1) % burst === 0 ? 1 / cycleRate : intraBurstDelay;
+            }
+        }
+        const input = {
+            damageByType: { impact: 1 }, health: attacks, shields: 0, overguard: 0, armor: 0, faction: "",
+            attackIntervalSeconds: 1, initialAttackDelaySeconds: 0.2, shotsPerMagazine: magazine,
+            reloadDurationSeconds: reload, burstCount: burst, burstCycleRate: cycleRate,
+            burstDelaySeconds: intraBurstDelay,
+        };
+        expect(simulateDirectAttackSequence(input).timeToKillSeconds).toBeCloseTo(expectedTime, 10);
+        expect(simulateExpectedWeaponEncounter({ ...input, maxAttacks: attacks + 1 }).timeToKillSeconds)
+            .toBeCloseTo(expectedTime, 10);
+    });
+
     it("keeps reloads and first/last-shot bonuses aligned across 7- and 8-attack magazines", () => {
         const input = {
             damageByType: { impact: 100 },

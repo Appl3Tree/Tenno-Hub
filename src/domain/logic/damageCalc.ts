@@ -136,6 +136,19 @@ function moddedChargeTimeSeconds(weapon: WeaponEntry, rateBonus: number, chargeR
     return weapon.chargeTime / Math.max(0.1, 1 + applicableFireRateBonus + chargeRateBonus);
 }
 
+/** Resolve burst timing from the same rate modifiers used for the displayed fire rate. */
+function getModdedBurstTiming(weapon: WeaponEntry, rateBonus: number) {
+    const { burstCount, burstCycleRate, burstDelay } = weapon;
+    if (!isBurstTriggerType(weapon.trigger) || burstCount === undefined || burstCount <= 1 ||
+        burstCycleRate === undefined || burstCycleRate <= 0 || burstDelay === undefined || burstDelay < 0) return undefined;
+    const rateScale = 1 + rateBonus;
+    return {
+        burstCount,
+        burstCycleRate: Math.max(0.05, burstCycleRate * rateScale),
+        burstDelaySeconds: burstDelay / Math.max(1, rateScale),
+    };
+}
+
 function effectiveFireRate(
     weapon: WeaponEntry,
     rateBonus: number,
@@ -154,16 +167,10 @@ function effectiveFireRate(
         const ammoChargeTime = Math.max(0.0001, ammoCostPerShot) / weapon.selectedAttackChargeAmmoPerSecond;
         return 1 / Math.max(1 / rawFireRate, ammoChargeTime);
     }
-    if (
-        isBurstTriggerType(weapon.trigger) &&
-        weapon.burstCount !== undefined &&
-        weapon.burstCycleRate !== undefined &&
-        weapon.burstDelay !== undefined
-    ) {
-        const burstCycleRate = Math.max(0.05, weapon.burstCycleRate * rateScale);
-        const burstDelay = weapon.burstDelay / Math.max(1, rateScale);
-        return weapon.burstCount / (
-            1 / burstCycleRate + (weapon.burstCount - 1) * burstDelay
+    const burstTiming = getModdedBurstTiming(weapon, rateBonus);
+    if (burstTiming) {
+        return burstTiming.burstCount / (
+            1 / burstTiming.burstCycleRate + (burstTiming.burstCount - 1) * burstTiming.burstDelaySeconds
         );
     }
     if (isBowWeapon(weapon)) {
@@ -226,6 +233,7 @@ export interface AttachedAttackTickProfile {
     statusProcWeightsByType: Partial<Record<StatusDamageType, number>>;
     statusRollsPerAttack: number;
     forcedStatusApplicationsPerAttackByType: Partial<Record<StatusDamageType, number>>;
+    guaranteedForcedStatusApplicationsPerAttackByType?: Partial<Record<StatusDamageType, number>>;
     dotDamagePerAttackByType: Partial<Record<StatusDamageType, number>>;
     /** Full-lifetime status damage seeded by one linked component tick. */
     steadyStateDotDamageByTypePerTick?: Partial<Record<StatusDamageType, number>>;
@@ -423,6 +431,8 @@ export interface ModdedWeaponStats {
     statusDurationMultiplier: number;
     /** Effective repeating attack rate, including charge and reload cadence where applicable. */
     fireRate: number;
+    /** Modded event timing for burst triggers. */
+    burstTiming?: ReturnType<typeof getModdedBurstTiming>;
     /** True when an equipped Cannonade mod disables ranged Fire Rate modifiers. */
     fireRateLocked: boolean;
     /** True when the weapon or a selected mod prevents Multishot modifiers. */
@@ -475,6 +485,8 @@ export interface ModdedWeaponStats {
     procChanceByType: Partial<Record<DamageKey, number>>;
     averageProcsPerShot: number;
     forcedProcsPerShot: Partial<Record<DamageKey, number>>;
+    /** Guaranteed catalog procs, excluding expected conditional and random extras. */
+    guaranteedForcedProcsPerShot: Partial<Record<StatusDamageType, number>>;
     extraProcsPerShot: Partial<Record<DamageKey, number>>;
     /** Forced/status-triggered applications before target immunities are applied. */
     unfilteredExtraProcsPerShot: Partial<Record<DamageKey, number>>;
@@ -626,6 +638,8 @@ export interface DamageCalculationOptions {
     includeDoTTickDetails?: boolean;
     /** Include the qualifying-group metadata needed by finite-encounter timed stack progression. */
     includeTimedConditionalHitStackDetails?: boolean;
+    /** Omit preview-only Burst and Sustained summaries when only modded encounter stats are needed. */
+    includeDpsSummaries?: boolean;
     /** Target-specific identical-enemy kill rate for realistic Galvanized per-status stack estimates. */
     expectedKillRatePerSecond?: number;
     /** Wiki-backed target hit-location profile plus the player's assumed headshot share. */
@@ -1666,10 +1680,9 @@ export function estimateConditionalUptime(
             break;
         }
         case "onKill":
-            // The target-specific stack estimator already incorporates the
-            // fraction of time the kill buff remains active.
-            uptime = (conditional.stats.directDamagePerStatusBonus ?? 0) > 0 &&
-                Number.isFinite(context.expectedKillRatePerSecond)
+            // With a supplied target cadence, the stack estimator includes
+            // the fraction of each kill interval for which the buff is active.
+            uptime = Number.isFinite(context.expectedKillRatePerSecond)
                 ? 1
                 : ON_KILL_UPTIME_ASSUMPTION;
             break;
@@ -1696,6 +1709,7 @@ export function estimateConditionalUptime(
             }
             break;
         case "onHeadshotKill":
+        case "onWeakPointKill":
             {
                 const headshotRate = normalizeHitShare(context.headshotHitRate);
                 const expectedKillRatePerSecond = context.expectedKillRatePerSecond;
@@ -1725,20 +1739,6 @@ export function estimateConditionalUptime(
                 uptime = conditional.durationSeconds > 0
                     ? probabilityAtLeastOnePoissonArrival(mean)
                     : 0;
-            }
-            break;
-        case "onWeakPointKill":
-            {
-                const headshotRate = normalizeHitShare(context.headshotHitRate);
-                const expectedKillRatePerSecond = context.expectedKillRatePerSecond;
-                const expectedWeakPointKills = Number.isFinite(expectedKillRatePerSecond)
-                    ? Math.max(0, expectedKillRatePerSecond ?? 0) * headshotRate * Math.max(0, conditional.durationSeconds)
-                    : 0;
-                uptime = headshotRate <= 0
-                    ? 0
-                    : Number.isFinite(expectedKillRatePerSecond) && conditional.durationSeconds > 0
-                        ? probabilityAtLeastOnePoissonArrival(expectedWeakPointKills)
-                        : ON_HEADSHOT_KILL_UPTIME_ASSUMPTION * headshotRate;
             }
             break;
         case "onMeleeKill":
@@ -1924,7 +1924,6 @@ function estimateConditionalStackFactor(
     }
     if (
         conditional.trigger === "onKill" &&
-        (conditional.stats.directDamagePerStatusBonus ?? 0) > 0 &&
         Number.isFinite(context.expectedKillRatePerSecond)
     ) {
         return estimateDeterministicKillStackCount(
@@ -1958,6 +1957,7 @@ function estimateConditionalStackFactor(
             // not simulated.
             return Math.max(0, Math.min(conditional.maxStacks, conditional.maxStacks * 0.7));
         case "onHeadshotKill":
+        case "onWeakPointKill":
             {
                 const expectedKillRatePerSecond = context.expectedKillRatePerSecond;
                 if (!Number.isFinite(expectedKillRatePerSecond) || conditional.durationSeconds <= 0) {
@@ -1970,8 +1970,6 @@ function estimateConditionalStackFactor(
                     ? estimateCappedPoissonCount(mean, conditional.maxStacks) / activeProbability
                     : 0;
             }
-        case "onWeakPointKill":
-            return Math.max(1, conditional.maxStacks * 0.5);
         case "onHit":
         case "onConsecutiveThrow": {
             const expected = fireRate * Math.max(0.25, conditional.durationSeconds || 0.25) * HIT_RATE_ASSUMPTION;
@@ -2949,6 +2947,10 @@ export function calculateBuild(
         conditionalState.attackFalloffDistanceMeters,
     );
     const moddedMultishot = pelletHitEstimate?.nominalExpectedHits ?? projectileCount;
+    const mergedBeamTick = weapon.tags.includes("BEAM") && weapon.trigger === "Held" && pelletHitEstimate === null;
+    // Forced beam effects are resolved once after on-target beams merge. They
+    // do not scale with the number of beams in that combined damage tick.
+    const forcedProcCountMultiplier = mergedBeamTick ? 1 : moddedMultishot;
     const energyChannelNextHitBonusDamage = weapon.category === "Melee" &&
         weapon.selectedAttackIsAreaDamage === false &&
         Math.abs(moddedMultishot - 1) < 1e-9
@@ -2984,6 +2986,14 @@ export function calculateBuild(
     // once rather than a faction-style second application on every tick.
     const procSeedDamageRatio = moddedMultishot > 0
         ? (damageWeightedMultishot + springLoadedBroadheadDamageBonus) / moddedMultishot
+        : 1;
+    // A held beam combines its rolled multishot into one damage instance. Each
+    // damaging proc uses that instance's damage. Weight the rolled count by the
+    // number of proc opportunities when reporting the average seed per proc.
+    const beamMultishotFraction = moddedMultishot - Math.floor(moddedMultishot);
+    const beamProcSeedScale = weapon.tags.includes("BEAM") && weapon.trigger === "Held" &&
+        pelletHitEstimate === null && moddedMultishot > 0
+        ? moddedMultishot + beamMultishotFraction * (1 - beamMultishotFraction) / moddedMultishot
         : 1;
     const isCriticalPrecisionBurstAttack = weapon.trigger === "Burst" && weapon.selectedAttackIsAreaDamage === false && (
         (weapon.name === "Tiberon" && weapon.selectedAttackName === "Normal Attack") ||
@@ -3180,12 +3190,26 @@ export function calculateBuild(
         activeFirstShotMagazineDamageBonus,
         activeLastShotMagazineDamageBonus / Math.max(1, damageWeightedMultishot),
     );
-    const magazineDuration = infiniteAmmoActive ? 0 : shotsPerMag / Math.max(0.0001, fireRate);
+    const burstTiming = getModdedBurstTiming(weapon, rateBonus);
+    const magazineDuration = (() => {
+        if (infiniteAmmoActive) return 0;
+        if (!burstTiming || shotsPerMag <= 0) return shotsPerMag / Math.max(0.0001, fireRate);
+        // A partial final burst starts a new trigger cycle after reload.
+        // Fractional magazines alternate between adjacent whole sizes.
+        const shorter = Math.floor(shotsPerMag);
+        const fraction = shotsPerMag - shorter;
+        const triggers = (1 - fraction) * Math.ceil(shorter / burstTiming.burstCount) +
+            fraction * Math.ceil((shorter + 1) / burstTiming.burstCount);
+        return triggers / burstTiming.burstCycleRate +
+            (shotsPerMag - triggers) * burstTiming.burstDelaySeconds;
+    })();
     const magazineDutyCycle = shotsPerMag <= 0
         ? 0
-        : ignoresReloadAndMagazine || infiniteAmmoActive || reloadTime <= 0 || bowIncludesReloadInFireRate
+        : ignoresReloadAndMagazine || infiniteAmmoActive || bowIncludesReloadInFireRate
         ? 1
-        : magazineDuration / (magazineDuration + reloadTime);
+        : burstTiming
+            ? shotsPerMag / Math.max(0.0001, magazineDuration + Math.max(0, reloadTime)) / fireRate
+            : reloadTime <= 0 ? 1 : magazineDuration / (magazineDuration + reloadTime);
 
     const procWeightBreakdown = emptyBreakdown();
     for (const key of DAMAGE_KEYS) {
@@ -3212,6 +3236,7 @@ export function calculateBuild(
         ? impactStatusExtraProcLowFireRateMultiplier
         : 1;
     const forcedProcsPerShot: Partial<Record<DamageKey, number>> = {};
+    const guaranteedForcedProcsPerShot: Partial<Record<StatusDamageType, number>> = {};
     const extraProcsPerShot: Partial<Record<DamageKey, number>> = {};
     const unfilteredExtraProcsPerShot: Partial<Record<DamageKey, number>> = {};
     const independentRandomProcCountPerShot: Partial<Record<StatusDamageType, number>> = {};
@@ -3233,10 +3258,11 @@ export function calculateBuild(
     for (const [type, countPerHit] of Object.entries(weapon.forcedProcs ?? {}) as Array<[WeaponForcedProcType, number]>) {
         if (!Number.isFinite(countPerHit)) continue;
         const countPerShot = attackCanHitTarget
-            ? Math.max(0, moddedMultishot) * Math.max(0, countPerHit)
+            ? Math.max(0, forcedProcCountMultiplier) * Math.max(0, countPerHit)
             : 0;
         if (countPerShot <= 0 || statusImmuneTypes.has(type)) continue;
         forcedProcsPerShot[type] = countPerShot;
+        guaranteedForcedProcsPerShot[type] = countPerShot;
         addExtraProc(type, countPerShot);
     }
     const addExpectedForcedProc = (type: WeaponForcedProcType, countPerShot: number) => {
@@ -3257,7 +3283,7 @@ export function calculateBuild(
         : [];
     for (const distribution of [...(weapon.forcedProcDistributions ?? []), ...comboTriggeredProcDistributions]) {
         if (!attackCanHitTarget) continue;
-        const countPerShot = Math.max(0, moddedMultishot) * Math.max(0, distribution.count);
+        const countPerShot = Math.max(0, forcedProcCountMultiplier) * Math.max(0, distribution.count);
         if (!Number.isFinite(countPerShot) || countPerShot <= 0) continue;
         if (distribution.mode === "damageWeighted") {
             // A weighted forced roll is independent of ordinary status chance,
@@ -3278,7 +3304,7 @@ export function calculateBuild(
     const impactProcsPerShot = baseProcsPerShot * impactProcChance + (forcedProcsPerShot.impact ?? 0);
     addExtraProc("magnetic", impactProcsPerShot * impactStatusAppliesMagneticChance * impactStatusMultiplier);
     addExtraProc("slash", impactProcsPerShot * impactStatusAppliesSlashChance * impactStatusMultiplier);
-    addExtraProc("slash", moddedMultishot * Math.min(1, critChance) * critAppliesSlashChance);
+    addExtraProc("slash", forcedProcCountMultiplier * Math.min(1, critChance) * critAppliesSlashChance);
 
     const statusDurationMultiplier = Math.max(0, 1 + mods.reduce((sum, effect) => sum + (effect?.statusDurationBonus ?? 0), 0));
     const expectedStacksForRate = (type: StatusDamageType, ratePerSecond: number): number => {
@@ -3456,12 +3482,12 @@ export function calculateBuild(
     const dotSeedPerProcBeforeConditionOverload =
         Math.fround(
             Math.fround(Math.fround(totalBase * Math.max(0, 1 + factionDamageBonus)) * critAverageMultiplier) *
-            procSeedDamageRatio,
+            procSeedDamageRatio * beamProcSeedScale,
         );
     const dotSeedPerProc =
         Math.fround(
             Math.fround(Math.fround(conditionOverloadTotalBase * Math.max(0, 1 + factionDamageBonus)) * critAverageMultiplier) *
-            procSeedDamageRatio,
+            procSeedDamageRatio * beamProcSeedScale,
         );
     const externalHeatElementalDamageBonus = Number.isFinite(options.conditionalState?.externalHeatElementalDamageBonus)
         ? Math.max(-1, options.conditionalState?.externalHeatElementalDamageBonus ?? 0)
@@ -3767,7 +3793,7 @@ export function calculateBuild(
         hitLocation,
         vigilanteCritTierEnhancementChance,
     );
-    const expectedHitDamageMultiplierWithoutDeadlyManeuvers = deadlyManeuversHeadshotCritChanceBonus > 0
+    const expectedHitDamageMultiplierWithoutDeadlyManeuvers = options.includeDpsSummaries !== false && deadlyManeuversHeadshotCritChanceBonus > 0
         ? avgHitDamageMultiplier(
             critChance,
             critMultiplier,
@@ -3994,6 +4020,7 @@ export function calculateBuild(
         statusChance,
         statusDurationMultiplier,
         fireRate,
+        burstTiming,
         fireRateLocked,
         multishotLocked,
         burstFireRate,
@@ -4030,6 +4057,7 @@ export function calculateBuild(
         procChanceByType,
         averageProcsPerShot,
         forcedProcsPerShot,
+        guaranteedForcedProcsPerShot,
         extraProcsPerShot,
         unfilteredExtraProcsPerShot,
         procRatePerSecondByType,
@@ -4165,6 +4193,7 @@ export function calculateBuild(
                     statusRollsPerAttack: componentStats.multishot * componentStats.statusChance,
                     forcedStatusApplicationsPerAttackByType:
                         componentStats.unfilteredExtraProcsPerShot as Partial<Record<StatusDamageType, number>>,
+                    guaranteedForcedStatusApplicationsPerAttackByType: componentStats.guaranteedForcedProcsPerShot,
                     dotDamagePerAttackByType: componentStats.dotDamagePerShotByType,
                     dotDamagePerApplicationByType,
                     dotSeedDamagePerApplicationByType: componentStats.dotDamagePerApplicationSeedByType,
@@ -4203,7 +4232,7 @@ export function calculateBuild(
         }
     }
 
-    const burstDPS = ammoGateSatisfied
+    const burstDPS = options.includeDpsSummaries !== false && ammoGateSatisfied
         ? averageShotDamage * burstFireRate * damageRampMultipliers.freshMagazineAverageWithMagazineBonuses
         : 0;
     const hasActiveBurstOnlyDamageSnapshot = modded.strainInfectionCritDamageBonus > 0 ||
@@ -4216,13 +4245,14 @@ export function calculateBuild(
         modded.criticalMutationBonus > 0 ||
         modded.fluxOverdriveOscillatingStatusChanceBonus > 0;
     const hasActiveBattacorAltFireSnapshot = isBattacorAltFireAttack && battacorAltFireChargeCount > 0;
-    const sustainedSnapshotFreeDps = hasActiveBurstOnlyDamageSnapshot || hasActiveBattacorAltFireSnapshot
+    const sustainedSnapshotFreeDps = options.includeDpsSummaries !== false &&
+        (hasActiveBurstOnlyDamageSnapshot || hasActiveBattacorAltFireSnapshot)
         ? calculateBuild(weapon, mods, targetFaction, {
             ...options,
             conditionalState: withoutBurstOnlyConditionalAssumptions(conditionalState),
         }).sustainedDPS
         : undefined;
-    const sustainedDPS = ammoGateSatisfied
+    const sustainedDPS = options.includeDpsSummaries !== false && ammoGateSatisfied
         ? sustainedSnapshotFreeDps ??
             averageShotDamageWithoutDeadlyManeuvers * fireRate * magazineDutyCycle *
                 damageRampMultipliers.sustainedAverageWithMagazineBonuses

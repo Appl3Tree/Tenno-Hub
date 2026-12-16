@@ -7,7 +7,7 @@ import type { MeleeAverageDpsParameters } from "./damageCalc";
 import {
     debugScoreBuild,
     debugScoreExpectedEncounter,
-    debugEvaluateFixedWindowDps,
+    scoreStrictFixedWindowDps,
     optimizeBuildCore,
     rankExpectedEncounter,
     type OptimizeGoal,
@@ -99,14 +99,14 @@ export function scoreOptimizerResultForConfiguration(input: OptimizerConfigurati
         if (input.useFiniteEncounterResult !== false && input.result.windowDpsScore !== undefined) {
             return input.result.windowDpsScore;
         }
-        return debugEvaluateFixedWindowDps(
+        return scoreStrictFixedWindowDps(
             scoringWeapon,
             effects,
             input.targetFaction,
             target,
             input.conditionalState,
             arcaneEffect,
-        ).damagePerSecond;
+        );
     }
 
     return debugScoreBuild(

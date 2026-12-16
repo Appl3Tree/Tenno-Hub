@@ -1,0 +1,114 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261216,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Molten Impact",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 23.999986284274666,
+  "optimizerDps": 125000.07143611011,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 93101,
+  "rawProposalUniverse": 47908,
+  "rawProposalsExamined": 119,
+  "rawProposalCoveragePercent": 0.248,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 53.782,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 32.00000000000001,
+  "bestSampledDps": 93749.99999999994,
+  "maximumSampledDps": 93749.99999999994,
+  "maximumDpsSampleTtkSeconds": 32.00000000000001,
+  "bestSampledRemovedMods": [
+    "Organ Shatter",
+    "Primed Fury"
+  ],
+  "bestSampledAddedMods": [
+    "Melee Prowess",
+    "Reflex Coil"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Molten Impact",
+        "rank": 5
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Melee Prowess",
+        "rank": 5
+      },
+      {
+        "name": "Reflex Coil",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

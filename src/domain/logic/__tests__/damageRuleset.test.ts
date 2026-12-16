@@ -212,11 +212,12 @@ describe("Damage 3.0 shared rules", () => {
         expect(probabilityAtLeastOneStatusProc(1, 2, 0.5)).toBeCloseTo(0.75, 12);
     });
 
-    it("uses the standard square-root armor curve through 2700 and the over-cap curve above it", () => {
+    it("uses the standard square-root armor curve with a 90% reduction cap", () => {
         expect(enemyArmorDamageMultiplier(0)).toBe(1);
         expect(enemyArmorDamageMultiplier(300)).toBeCloseTo(0.7, 12);
         expect(enemyArmorDamageMultiplier(2700)).toBeCloseTo(0.1, 12);
-        expect(enemyArmorDamageMultiplier(3000)).toBeCloseTo(300 / 3300, 12);
+        expect(enemyArmorDamageMultiplier(3000)).toBeCloseTo(0.1, 12);
+        expect(enemyArmorDamageMultiplier(1e9)).toBeCloseTo(0.1, 12);
         expect(enemyArmorDamageMultiplier(-1)).toBe(1);
         expect(enemyArmorDamageMultiplier(Number.NaN)).toBe(1);
     });
@@ -264,10 +265,50 @@ describe("Damage 3.0 shared rules", () => {
 
     it("counts only scheduled ticks that land inside a finite encounter", () => {
         expect(countFiniteEncounterStatusTicks("slash", 6, 0.5, 1)).toBe(0);
-        expect(countFiniteEncounterStatusTicks("slash", 6, 1, 1)).toBe(1);
-        expect(countFiniteEncounterStatusTicks("slash", 6, 2, 1)).toBe(3);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 1, 1)).toBe(0);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 2, 1)).toBe(1);
         expect(countFiniteEncounterStatusTicks("electricity", 6, 0.5, 1)).toBe(1);
-        expect(countFiniteEncounterStatusTicks("toxin", 6, 100, 2)).toBe(1164);
+        expect(countFiniteEncounterStatusTicks("electricity", 6, Number.MIN_VALUE, 1)).toBe(1);
+        expect(countFiniteEncounterStatusTicks("toxin", 6, 100, 2)).toBe(1158);
+    });
+
+    it("keeps genuinely distinct tick and encounter boundaries separate", () => {
+        const delta = 5e-10;
+        expect(countStatusDamageTicks("slash", 6 - delta)).toBe(5);
+        expect(countStatusDamageTicks("slash", 6)).toBe(6);
+        expect(countStatusDamageTicks("electricity", 6)).toBe(6);
+        expect(countStatusDamageTicks("electricity", 6 + delta)).toBe(7);
+        expect(countStatusDamageTicks("gas", Number.MIN_VALUE)).toBe(1);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 2 - delta, 1)).toBe(1);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 2, 1)).toBe(1);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 2 + delta, 1)).toBe(3);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 0.1 + 0.2, 10 / 3)).toBe(0);
+        expect(countFiniteEncounterStatusTicks("electricity", 6, 0.1 + 0.2, 10 / 3)).toBe(1);
+    });
+
+    it("matches an independently enumerated half-open tick schedule at fractional cadences", () => {
+        // Integer quarter-seconds keep the oracle independent of floating-point
+        // rounding and exercise simultaneous attacks, ticks and window ends.
+        for (const type of ["slash", "toxin", "electricity", "gas"] as const) {
+            const immediate = type === "electricity" || type === "gas";
+            for (const durationQuarters of [2, 8, 24]) {
+                for (const intervalQuarters of [1, 2, 3, 4, 8]) {
+                    for (let windowQuarters = 1; windowQuarters <= 32; windowQuarters++) {
+                        let expected = 0;
+                        for (let attack = 0; attack < windowQuarters; attack += intervalQuarters) {
+                            for (let age = immediate ? 0 : 4;
+                                immediate ? age < durationQuarters : age <= durationQuarters;
+                                age += 4) {
+                                if (attack + age < windowQuarters) expected++;
+                            }
+                        }
+                        expect(countFiniteEncounterStatusTicks(
+                            type, durationQuarters / 4, windowQuarters / 4, 4 / intervalQuarters,
+                        )).toBe(expected);
+                    }
+                }
+            }
+        }
     });
 
     it("normalizes faction names and exposes current faction type bonuses", () => {

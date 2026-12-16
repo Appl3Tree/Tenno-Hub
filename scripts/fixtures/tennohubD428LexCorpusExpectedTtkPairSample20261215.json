@@ -1,0 +1,114 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "seed": 20261218,
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 63,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 3.771255060728738,
+  "optimizerDps": 795491.1433172323,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": 180098.1,
+  "rawProposalUniverse": 54684,
+  "rawProposalsExamined": 164,
+  "rawProposalCoveragePercent": 0.3,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 39.024,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 4.884615384615375,
+  "bestSampledDps": 614173.228346458,
+  "maximumSampledDps": 614173.228346458,
+  "maximumDpsSampleTtkSeconds": 4.884615384615375,
+  "bestSampledRemovedMods": [
+    "Jolt",
+    "Anemic Agility"
+  ],
+  "bestSampledAddedMods": [
+    "Quickdraw",
+    "Scorch"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Frostbite",
+        "rank": 3
+      },
+      {
+        "name": "Primed Convulsion",
+        "rank": 10
+      },
+      {
+        "name": "Scorch",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Shot",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Quickdraw",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

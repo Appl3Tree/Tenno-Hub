@@ -27,6 +27,7 @@ const buildId = getBuildId();
 
 export default defineConfig({
     base: "/Tenno-Hub/",
+    worker: { format: "es" },
     build: {
         rollupOptions: {
             input: {

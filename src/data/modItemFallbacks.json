@@ -1,0 +1,250 @@
+[
+  {
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod",
+    "name": "Combat Reload",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "compatName": "Tigris",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "fusionLimit": 5,
+    "isPrime": false,
+    "imageName": "NightwaveTigrisAugmentMod.jpg",
+    "introduced": {
+      "name": "Update 31.2",
+      "url": "https://wiki.warframe.com/w/Update_31%23Update_31.2",
+      "aliases": [
+        "31.2"
+      ],
+      "parent": "31.0",
+      "date": "2022-03-16"
+    },
+    "releaseDate": "2022-03-16",
+    "tradable": true,
+    "transmutable": false,
+    "polarity": "naramon",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/CombatReloadMod.png?46aa3",
+    "wikiaUrl": "https://wiki.warframe.com/w/Combat_Reload",
+    "levelStats": [
+      {
+        "stats": [
+          "If 5 pellets are headshots, increase reload speed by +20% for 3s."
+        ]
+      },
+      {
+        "stats": [
+          "If 5 pellets are headshots, increase reload speed by +40% for 3s."
+        ]
+      },
+      {
+        "stats": [
+          "If 5 pellets are headshots, increase reload speed by +60% for 3s."
+        ]
+      },
+      {
+        "stats": [
+          "If 5 pellets are headshots, increase reload speed by +80% for 3s."
+        ]
+      },
+      {
+        "stats": [
+          "If 5 pellets are headshots, increase reload speed by +100% for 3s."
+        ]
+      },
+      {
+        "stats": [
+          "If 5 pellets are headshots, increase reload speed by +120% for 3s."
+        ]
+      }
+    ]
+  },
+  {
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod",
+    "name": "Eximus Advantage",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "compatName": "Zylok",
+    "rarity": "Rare",
+    "baseDrain": 2,
+    "fusionLimit": 5,
+    "isPrime": false,
+    "imageName": "NightwaveZylokAugmentMod.jpg",
+    "introduced": {
+      "name": "Update 32.2",
+      "url": "https://wiki.warframe.com/w/Update_32%23Update_32.2",
+      "aliases": [
+        "32.2"
+      ],
+      "parent": "32.0",
+      "date": "2022-11-30"
+    },
+    "releaseDate": "2022-11-30",
+    "tradable": true,
+    "transmutable": false,
+    "polarity": "madurai",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/EximusAdvantageMod.png?2870e",
+    "wikiaUrl": "https://wiki.warframe.com/w/Eximus_Advantage",
+    "levelStats": [
+      {
+        "stats": [
+          "Headshots on Eximus enemies increase Secondary Damage by +100% for 10 secs."
+        ]
+      },
+      {
+        "stats": [
+          "Headshots on Eximus enemies increase Secondary Damage by +200% for 10 secs."
+        ]
+      },
+      {
+        "stats": [
+          "Headshots on Eximus enemies increase Secondary Damage by +300% for 10 secs."
+        ]
+      },
+      {
+        "stats": [
+          "Headshots on Eximus enemies increase Secondary Damage by +400% for 10 secs."
+        ]
+      },
+      {
+        "stats": [
+          "Headshots on Eximus enemies increase Secondary Damage by +500% for 10 secs."
+        ]
+      },
+      {
+        "stats": [
+          "Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs."
+        ]
+      }
+    ]
+  },
+  {
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod",
+    "name": "Metamorphic Magazine",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "compatName": "Gorgon",
+    "rarity": "Rare",
+    "baseDrain": 2,
+    "fusionLimit": 5,
+    "isPrime": false,
+    "imageName": "NightwaveGorgonAugmentMod.jpg",
+    "introduced": {
+      "name": "Update 32.2",
+      "url": "https://wiki.warframe.com/w/Update_32%23Update_32.2",
+      "aliases": [
+        "32.2"
+      ],
+      "parent": "32.0",
+      "date": "2022-11-30"
+    },
+    "releaseDate": "2022-11-30",
+    "tradable": true,
+    "transmutable": false,
+    "polarity": "naramon",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/MetamorphicMagazineMod.png?27f0b",
+    "wikiaUrl": "https://wiki.warframe.com/w/Metamorphic_Magazine",
+    "levelStats": [
+      {
+        "stats": [
+          "+15% Magazine Capacity",
+          "+15% Ammo Maximum",
+          "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+        ]
+      },
+      {
+        "stats": [
+          "+30% Magazine Capacity",
+          "+30% Ammo Maximum",
+          "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+        ]
+      },
+      {
+        "stats": [
+          "+45% Magazine Capacity",
+          "+45% Ammo Maximum",
+          "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+        ]
+      },
+      {
+        "stats": [
+          "+60% Magazine Capacity",
+          "+60% Ammo Maximum",
+          "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+        ]
+      },
+      {
+        "stats": [
+          "+75% Magazine Capacity",
+          "+75% Ammo Maximum",
+          "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+        ]
+      },
+      {
+        "stats": [
+          "+90% Magazine Capacity",
+          "+90% Ammo Maximum",
+          "Inflicting 20 cumulative attacks on an enemy will petrify them for 5s."
+        ]
+      }
+    ]
+  },
+  {
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod",
+    "name": "Range Advantage",
+    "category": "Mods",
+    "type": "Primary Mod",
+    "compatName": "Akjagara",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "fusionLimit": 5,
+    "isPrime": false,
+    "imageName": "NightwaveAkjagaraAugmentMod.jpg",
+    "introduced": {
+      "name": "Update 31.2",
+      "url": "https://wiki.warframe.com/w/Update_31%23Update_31.2",
+      "aliases": [
+        "31.2"
+      ],
+      "parent": "31.0",
+      "date": "2022-03-16"
+    },
+    "releaseDate": "2022-03-16",
+    "tradable": true,
+    "transmutable": false,
+    "polarity": "madurai",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/RangeAdvantageMod.png?c2bff",
+    "wikiaUrl": "https://wiki.warframe.com/w/Range_Advantage",
+    "levelStats": [
+      {
+        "stats": [
+          "+50% damage if no enemies are within 10m."
+        ]
+      },
+      {
+        "stats": [
+          "+100% damage if no enemies are within 10m."
+        ]
+      },
+      {
+        "stats": [
+          "+150% damage if no enemies are within 10m."
+        ]
+      },
+      {
+        "stats": [
+          "+200% damage if no enemies are within 10m."
+        ]
+      },
+      {
+        "stats": [
+          "+250% damage if no enemies are within 10m."
+        ]
+      },
+      {
+        "stats": [
+          "+300% damage if no enemies are within 10m."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "weapon": "Braton Prime",
+    "attack": "Normal Attack",
+    "target": null,
+    "baselineDps": 235143.74786222642,
+    "neighbors": 223,
+    "improvesBaseline": false,
+    "deterministic": true
+  },
+  {
+    "weapon": "Lex Prime",
+    "attack": "Normal Attack",
+    "target": null,
+    "baselineDps": 298696.24845847103,
+    "neighbors": 352,
+    "improvesBaseline": false,
+    "deterministic": true
+  },
+  {
+    "weapon": "Gram Prime",
+    "attack": "Normal Attack",
+    "target": null,
+    "baselineDps": 49469.72542195684,
+    "neighbors": 357,
+    "improvesBaseline": false,
+    "deterministic": true
+  }
+]

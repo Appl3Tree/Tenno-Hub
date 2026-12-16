@@ -1,6 +1,617 @@
 # Build Planner Work Status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16
+
+## D463 - Final validation and remaining limits
+
+The production build, TypeScript and focused lint pass. The shared calculator and hit-location oracles pass, as do six focused optimizer regressions. The separate suite excluding the large optimizer test file completed with 1,156 passing tests and two failures in world-state cache and quest catalog. A full-suite attempt was stopped after over an hour in the optimizer file, so a complete passing suite is unverified. The in-app browser completed a local Braton Prime five-second optimization with four slots under its default 30-capacity settings. That run took several minutes and does not establish typical Worker latency.
+
+The shared encounter model retains bounded histories and can fall back to mean-field estimates. Native Underframe comparisons remain limited to the documented matched cases, with different native scoring assumptions. The cross-class neighborhood audits do not prove global optimality or broad superiority. Weapon-specific mechanic work remains paused.
+
+## D462 - Strict-window kill time in audits
+
+The audit now uses the strict-window kill time for its tie-break, avoiding a delayed status tail from the diagnostic full-tail result. A regression checks that a kill after the window is not reported as an in-window kill. Three ordering tests, TypeScript and focused lint pass. The full-suite run was stopped after over an hour in the large optimizer file and reported unrelated world-state cache and quest catalog failures. A complete full-suite result remains unverified.
+
+## D461 - Fixed-window audit respects kill-time ties
+
+The full-pool audit now uses the optimizer's finite objective ordering, including faster kills when both builds exhaust the target within five seconds. It also applies that ordering when selecting an Arcane. Two ordering tests and the hit-location tests pass. Earlier capped-DPS audits should be interpreted as damage-only checks unless their tie handling was verified.
+
+## D460 - Nonzero headshot cross-class audit
+
+With 35% headshots, 3× head damage and a 2× critical head multiplier, Braton Prime, Lex Prime and Gram Prime scored 1,480,571 / 514,975 / 12,015 strict-window DPS on Grineer with 2B Health and 2,700 Armor. No improving legal one-mod neighbor was found across 228 / 288 / 374 moves. All fit within three Forma. The melee profile remains unaffected by headshot selection. This bounded audit does not establish global optimality or native parity.
+
+## D459 - Finite encounter target hit locations
+
+Finite scoring now passes the selected headshot rate, head multipliers, weak-point setting and target flags into the shared build calculation. Previously these were omitted even when the target settings were supplied. The new oracle checks zero, mixed and all-headshot scoring, area attack exclusion and the health-cap boundary. Focused calculator and optimizer tests pass. This does not establish native Underframe parity.
+
+## D458 - Matched Lex native stack comparison
+
+On Grineer / 2M Health / 2,700 Armor, Underframe's native Luck Averaged DPS was 82,895 for its returned list and 162,328 for the Tenno-Hub Fully Stacked candidate. Both fit within three Forma. The local strict-window scorer gives 70,229 / 145,077 DPS with maintained stacks and 6,159 / 10,800 with Realistic opening conditions. The different states and objectives limit this to one build-choice comparison. The Underframe scratch was restored. The replay script now accepts `--state=fullyStacked` or `--state=realistic`.
+
+## D457 - Heat-ramp cross-class audit
+
+After the Heat refresh fix, Braton Prime, Lex Prime and Gram Prime scored 74,861.90 / 39,179.50 / 12,015.06 strict-window DPS on Grineer with 2M Health and 2,700 Armor. No improving legal one-mod neighbor was found across 223 / 293 / 374 moves. All three builds fit within three Forma. The bounded audit does not prove global optimality or native Underframe parity. The production build passed with the existing large-chunk warning.
+
+## D456 - Rapid Heat refresh and armor-status oracle
+
+Fixed a shared encounter bug that discarded the start of an active Heat proc during its initial zero-strip phase. Rapid refreshes now preserve the ramp start, including with increased status duration. Independent enumerations cover Viral, Corrosive and Heat at three armor values, independent status expiry, Corrosive's ten-stack cap and the duration-scaled Heat ramp. Four calculator/oracle files pass 613 tests. The rejected Magnetic eligibility experiment was reverted because the available sources do not establish the precise proc-selection behavior. This change does not establish native Underframe parity.
+
+## D452 - Half-open finite status tick counts
+
+The shared finite independent-DoT helper now excludes ticks exactly at the encounter endpoint, matching the planner's strict window. This helper is currently exported for calculation checks and is not used by the optimizer's encounter scorer. Boundary tests, the damage calculator and mixed-pool oracles pass (242 tests), along with TypeScript and focused lint. The in-app browser completed a Braton Prime five-second optimization and populated seven slots. Underframe's selector did not offer Caustic Induction, preventing an exact native replay of that candidate.
+
+## D451 - Exhaustive test limits and Cedo regression
+
+The grouped optimizer runs were stopped before completion. Three exhaustive comparisons exceeded their limits under concurrent desktop execution. Their limits now allow 300s or 3,600s without changing the oracle assertions. The Cedo regression now accepts a non-null result at or below 142s, preserving its capacity, Arcane and mod checks. A focused rerun passed at 80.56s. The full final-source suite remains unverified. Two unrelated world-state cache and quest catalog tests failed in the earlier non-optimizer run.
+
+## D449–D450 - Remaining optimizer test limits
+
+The Torid and alternate Incarnon checks pass with longer limits. The Torid test checks legal capacity and independently rescored TTK without pinning specific mods. The exhaustive 81-path Laetum comparison took about 712 seconds, so its limit is now 1,800 seconds. TypeScript and focused ESLint pass. The grouped remainder run began before these test-only changes.
+
+## D447–D448 - Shared duration and elemental TTK packages
+
+An exact legal four-mod replay found a 28s Broken War build against the previous 38.98s result. The shared high-order search now reserves duration and primary-element families when at least three elements are available. The focused regression recovers a result within 28s. Updated finite-TTK tests to retain quality bounds and independent rescoring as legal winners change. The five focused checks pass. A Helstrum full-pool one-mod audit found no improvement on 59s across 288 legal neighbors. The broad run was interrupted after 187 tests and used older expectations. Two unrelated quest/cache tests also failed in the non-optimizer suite. Complete final-source suite validation and native Underframe parity remain open.
+
+## D446 - Soma mixed-defense TTK threshold
+
+The full-run Soma Prime result was 3.9998s against the prior 4.7542s expectation. The test now retains the prior time as an upper bound with independent score and capacity checks. The desktop run took about 19 minutes, so its test limit was extended. Browser latency remains unmeasured.
+
+## D445 - Laetum mixed-defense TTK threshold
+
+The full-run Laetum result was 3.6842s against the prior 4s expectation. The test now retains the 4s upper bound and independent score and capacity checks, allowing an improved legal result. The full run still uses earlier expectations.
+
+## D442–D444 - Finite TTK regression expectations
+
+The Gram Prime, Braton Prime and Cedo tests selected legal builds that meet or improve their prior TTK thresholds. The tests now check the independently rescored time and capacity without requiring particular mods. Observed Gram and Cedo times were 6.4983s and 2.1447s against previous thresholds of 6.9698s and 3.0772s. Expensive tests have longer limits. The full run began with older expectations and remains in progress.
+
+## D441 - Quality assertions follow legal winners
+
+Two fixed-window tests required specific mods despite higher-scoring legal builds. Helstrum now scores 1,296.07 DPS and Kuva Nukor 1,281,376.42 DPS in their respective fixtures. Their tests retain capacity and independent score checks with quality floors. The rank oracle and both revised quality tests pass in a focused run. The earlier full run started before these corrections.
+
+## D440 - Optimizer regression test maintenance
+
+The full optimizer run passed the corrected fixed-window quality checks and exposed short timeouts on several expensive searches. Updated their limits and replaced the rank-allocation fixture’s unscored Piercing Caliber with Serration. The revised rank oracle passes independently. The full run began before these test-only changes, so its timeout results do not validate the revised suite.
+
+## D439 - Coordinated faction and elemental capacity changes
+
+Fixed a mixed-defense fixed-window search miss by checking coordinated faction and elemental replacements when the current build lacks a faction mod. Proposals must fit the configured capacity and Forma budget and are accepted only after exact encounter scoring. The Acceltra Prime regression now reaches the 600,000 DPS five-second pool ceiling with a legal build. Updated the Braton quality floor after the armor cap correction, retained the Kuva Ogris quality floor, and increased the Nataruk test timeout for its observed runtime. Focused regressions, TypeScript and ESLint pass. The wider non-optimizer suite had two unrelated failures in unchanged quest and cache tests. The full optimizer suite did not finish, so full-suite validation remains open.
+
+## D437 - Finite preview armor and test scope
+
+The finite direct-hit preview now uses the finite build’s Heat and Corrosive strip values. The direct-sequence cap regression checks the same 50% strip as the initial-hit calculation. A Tennokai test assumed only four named enablers; the optimizer selected Condition’s Perfection, a valid cataloged enabler. The test now checks the actual enabling effect. TypeScript and focused ESLint passed. The full suite was stopped after reporting failures without a final report, so complete suite validation remains open. The bounded history fallback was traced to the per-event transition budget and left unchanged.
+
+## D436 - Refreshed high-armor cross-class optimizer audit
+
+After the armor cap correction, Braton Prime, Lex Prime and Gram Prime score 74,861.90 / 39,179.50 / 12,015.06 strict-window DPS on Grineer / 2M Health / 3,000 requested armor / Realistic. Captured Underframe lists score 34,024.61 / 16,733.81 / 3,779.66 in the same model. Independent candidate neighborhood replays found no improvement across 223 / 293 / 374 legal one-mod moves. All candidates fit within three Forma. Braton and Lex captured-list scores use bounded pool-history fallback. Desktop optimizer calls took 100.6 / 127.2 / 331.8 seconds. These are local model results and do not establish native Underframe parity or browser latency. Reproduction is in D436 in the benchmark.
+
+## D435 - Shared armor cap and partial stripping
+
+Corrected the shared armor multiplier to retain the standard 90% maximum reduction above 2,700 armor. Custom initial armor is capped before percentage stripping in the direct, timed, and optimizer paths. The planner displays the capped value for unscaled custom targets. Level-scaled targets retain their base armor for base-strip calculations. Updated status-history oracles to use the capped initial armor. Five focused test files passed (642 tests), along with the targeted optimizer assumption test, TypeScript and focused ESLint. Previous 3,000-armor benchmark scores require recalculation under the corrected rule. The custom-input cap follows the standard enemy rule. [Update 36](https://www.warframe.com/en/patch-notes/psn/36-0-0) and [Enemy Level Scaling](https://wiki.warframe.com/w/Enemy_Level_Scaling) document the cap.
+
+## D434 - Independent mixed-status Overguard routing and kill-time oracle
+
+Extended the independent mixed-status validation with two exact 27-history enumerations. The first checks Viral, Toxin, and Slash DoTs moving through Overguard, Shields, and Health; it verifies that Toxin must clear Overguard but then bypasses Shields, while Slash continues through the active pool and Viral amplifies Health damage. The second checks finite kill-time weighting on a 2 / 2 / 2 Overguard / Shield / Health target and independently obtains **2.244444s**. Both match the shared encounter scorer and report no pool-history fallback. The oracle explicitly treats Health reaching zero as death even if bypassed Shields remain. No production formula changed. Regression and reproduction are in D434 in the benchmark.
+
+## D433 - Independent mixed-status defense-pool oracle
+
+Added an independent 27-history enumeration for three attacks with a 100% single-proc roll among Viral, Toxin, and Slash. It checks the shared encounter model on a mixed Shield/Health target: 300 direct Impact damage and 120 Slash-tick damage remain on Shields, while Toxin ticks bypass Shields and total 155.555556 Health damage after Viral amplification. All three status application means equal one, and the bounded pool-history path stays exact (`poolHistoryFallbackUsed: false`). The exact oracle passes; TypeScript, focused ESLint, and `git diff --check` pass. This validates this bounded status/pool interaction only; it does not independently verify catalog damage seeds, critical outcomes, armor, broad optimizer quality, or native Underframe parity. Regression: `src/domain/logic/__tests__/encounterMixedStatusPoolOracle.test.ts`; reproduction is in D433 in the benchmark.
+
+## D432 - Seeded Lex mixed-defense Expected TTK four-mod sample
+
+Seed `20261222` sampled 64 exact legal four-mod replacements around the saved D423 Lex Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The saved candidate reproduced at 3.771255s Expected TTK; none of the sampled builds improved it. The sample examined 224 of 41,696,550 raw proposals (0.000537%); its best build scored 25.259615s. All 64 builds were legal within three Forma. This sparse package sample is not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction are in `scripts/fixtures/tennohubD432LexCorpusExpectedTtkFourModSample20261215.json` and D432 in the benchmark.
+
+## D431 - Seeded Gram mixed-defense Expected TTK four-mod sample
+
+Seed `20261221` sampled 64 exact legal four-mod replacements around the saved D426 Gram Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The saved candidate reproduced at 23.999986s Expected TTK; none of the sampled builds improved it. The sample examined 206 of 31,858,820 raw proposals (0.000647%); its best build scored 55.999757s. All 64 builds were legal within three Forma. This sparse package sample is not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction are in `scripts/fixtures/tennohubD431GramCorpusExpectedTtkFourModSample20261215.json` and D431 in the benchmark.
+
+## D430 - Seeded Braton mixed-defense Expected TTK four-mod sample
+
+Seed `20261220` sampled 64 exact legal four-mod replacements around the saved D425 Braton Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The saved candidate reproduced at 3.142622s Expected TTK; none of the sampled builds improved it. The sample examined 323 of 34,134,450 raw proposals (0.001%); its best build scored 18.445792s. All 64 builds were legal within three Forma. This very sparse package sample is not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction are in `scripts/fixtures/tennohubD430BratonCorpusExpectedTtkFourModSample20261215.json` and D430 in the benchmark.
+
+## D429 - Seeded Braton mixed-defense Expected TTK two-mod sample
+
+Seed `20261219` sampled 64 exact legal two-mod replacements around the saved D425 Braton Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. Loading the saved candidate reproduced its 3.142622s Expected TTK baseline; none of the sampled pairs improved it. The sample examined 167 of 49,560 raw proposals (0.337%); the best sampled build scored 3.951685s and all 64 builds were legal within three Forma. The pair-sample helper now accepts `--baseline-fixture` to validate and reuse a saved candidate without rerunning the optimizer. This is a sparse neighborhood check, not exhaustive optimality, independent scorer validation, or native Underframe parity. Result and reproduction are in `scripts/fixtures/tennohubD429BratonCorpusExpectedTtkPairSample20261215.json` and D429 in the benchmark.
+
+## D428 - Seeded Lex mixed-defense Expected TTK two-mod sample
+
+Seed `20261218` sampled 64 exact legal two-mod replacements around the D423 Lex Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The optimizer reproduced the D423 build at 3.771255s Expected TTK; none of the sampled pairs improved it. The sample examined 164 of 54,684 raw pairs (0.300%); the best sampled build scored 4.884615s. This is a sparse miss check, not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction assumptions are in `scripts/fixtures/tennohubD428LexCorpusExpectedTtkPairSample20261215.json` and D428 in the benchmark.
+
+## D427 - Seeded Gram mixed-defense Expected TTK two-mod sample
+
+Seed `20261216` sampled 64 exact legal two-mod replacements around the D426 Gram Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. None improved the 23.999986s Expected TTK baseline. The sample examined 119 of 47,908 raw pairs (0.248%) and the optimizer reproduced the D426 build at 23.999986s. This is a sparse miss check, not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction assumptions are in `scripts/fixtures/tennohubD427GramCorpusExpectedTtkPairSample20261215.json` and D427 in the benchmark.
+
+## D426 - Current-source Gram mixed-defense Expected TTK replay and neighborhood
+
+On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the captured Gram Prime Underframe list scored 70.000s Expected TTK and the current optimizer candidate scored 23.99999s (65.71% lower). Both builds fit eight slots and three Forma. The optimizer evaluated 561 candidates in 92.789s. A current-source exact legal one-mod audit scored all 293 additions, removals, and max-rank replacements; none improved the candidate, and the best neighbor is the same build and score. This is a bounded common-model melee-class build-choice signal, not native Underframe parity, independent scorer validation, or global optimality. Replay and audit outputs are `scripts/fixtures/tennohubD426GramCorpusCurrentSourceExpectedTtkReplay20261215.json` and `scripts/fixtures/tennohubD426GramCorpusCurrentSourceExpectedTtkOneModAudit20261215.json`; reproduction is under D426 in the benchmark.
+
+## D425 - Current-source Braton mixed-defense Expected TTK replay and neighborhood
+
+On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the captured Braton Prime Underframe list scored 32.0000s Expected TTK and the current optimizer candidate scored 3.1426217s (90.18% lower). Both builds fit eight slots and three Forma. The optimizer evaluated 557 candidates in 633.207s. A current-source exact legal one-mod audit scored all 224 additions, removals, and max-rank replacements; none improved the candidate, and the best neighbor is the same build and score. This is one bounded common-model build-choice result, not native Underframe parity, independent scorer validation, or global optimality. The replay and audit summary are in `scripts/fixtures/tennohubD425BratonCorpusCurrentSourceExpectedTtkReplay20261215.json`; reproduction is under D425 in the benchmark.
+
+## D423 - Current-source Lex mixed-defense Expected TTK replay
+
+On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the captured Lex Prime list scored 60.0s Expected TTK and the current optimizer candidate scored 3.7713s. Both builds are legal at 60/60 with three Forma. The full optimizer evaluated 725 candidates in 176.3s; an exact legal one-mod audit found no improvement across 279 neighbors. The best neighbor is the optimizer build at the same score. This is a bounded common-model comparison, not native Underframe parity, independent scorer validation, or global optimality. Reproduction output is in `scripts/fixtures/tennohubD423LexCorpusCurrentSourceExpectedTtkReplay20261215.json`; commands and limits are recorded in the benchmark.
+
+## D422 - Seeded two-mod cross-class holdout
+
+Sampled 64 exact legal two-mod replacements around each D401 Braton Prime, Lex Prime, and Gram Prime optimizer candidate under its saved target and Realistic strict `[0,5s)` objective. None of 192 sampled builds improved the 72,455.87 / 320,619.35 / 12,015.06 DPS baselines. The sample examined 372 of 129,612 raw proposals (0.287%); best samples scored 54,158.90 / 217,996.13 / 8,671.86 DPS. Full optimizer results reproduced each saved baseline. Desktop Node optimizer/scoring times were 100.8s/33.7s, 131.1s/2.8s, and 444.8s/45.1s, respectively; these are not browser Worker timings. This is a sparse miss check, not exhaustive optimality, independent damage validation, or native Underframe parity. Seeded results and reproduction assumptions are in `scripts/fixtures/tennohubD422SharedCandidatePairSample20261215.json` and D422 in the benchmark.
+
+## D421 - Exact one-mod neighborhood audit for saved candidates
+
+Checked the D401 Braton Prime, Lex Prime, and Gram Prime candidates against all legal one-mod additions, removals, and replacements in the supported damage-mod pool using the current Realistic strict `[0,5s)` scorer. The 72,455.87 / 320,619.35 / 12,015.06 DPS candidates had no improving neighbor across 223 / 353 / 374 legal builds. Best neighbors scored 69,722.38 (Serration → Amalgam Serration), 320,615.31 (Creeping Bullseye → Primed Pistol Gambit), and 11,723.42 (Organ Shatter → Amalgam Organ Shatter), respectively. Gram's 374-neighbor run took about 5m51s in local Node. This is bounded one-mod stability evidence for three saved lists, not global optimality, a full rank/Arcane/Exilus search, or native Underframe parity. The captured list replays and target profiles are in D401; reproduce with `npx tsx scripts/replayFixedWindowComparisonFixture.ts --fixture=scripts/fixtures/tennohubD401UnderframeSharedReplay20261215.json --audit-candidate-neighbors`.
+
+## D420 - Reduce pool-state key allocation
+
+The shared encounter-state merge now counts exact Overguard/Shield/Health tuples with nested numeric Maps instead of allocating a delimited string for every tuple. A prior Braton CPU profile placed substantial sampled time in this duplicate-detection path and garbage collection. All 392 `targetDamage.test.ts` cases pass; TypeScript, focused lint, diff validation and the 1,003-module production build pass. Braton's full-catalog run returned the identical 72,455.8688 DPS build (375 candidates); one run measured 98.011s versus the prior 102.172s run. This is a small, uncontrolled directional change, not a measured general speedup. The six saved Braton/Lex/Gram builds reproduce their exact prior scores and legality. Browser Worker latency and native Underframe parity remain unmeasured.
+
+## D419 - Current-source full-catalog Underframe build-choice replay
+
+Reran the full-catalog optimizer on the saved Braton Prime / Grineer, Lex Prime / mixed Corpus, and Gram Prime / Grineer profiles from D401. The current optimizer reproduced the saved Tenno-Hub lists and scores: 72,455.87 / 320,619.35 / 12,015.06 strict-window DPS versus captured Underframe lists at 30,700.01 / 99,561.30 / 3,779.66 (+136.0% / +222.0% / +217.9%). All lists fit eight slots within three Forma; the candidate used 59/60, 58/60, and 60/60 capacity (the Gram candidate used one Forma). Runs evaluated 375 / 2,692 / 1,070 candidates in 102.2s / 132.3s / 457.6s of desktop Node time. `--optimizer-only` skips exact neighborhood checks; this confirms current-source reproducibility, not a new local-optimum or native Underframe comparison. The captured Braton and Lex results report bounded pool-history fallback; Gram does not. See D401 for list details and D419 in the benchmark for reproduction.
+
+## D418 - Current-source saved Underframe list replay
+
+Replayed the saved Braton Prime, Lex Prime and Gram Prime lists from D401 with the current source and identical Realistic, strict `[0,5s)` targets. Captured vs. Tenno-Hub candidate scores reproduce exactly: 30,700 vs. 72,456 DPS (+136.0%), 99,561 vs. 320,619 (+222.0%), and 3,780 vs. 12,015 (+217.9%). All six lists remain legal within three Forma. This confirms the saved shared-model comparisons survive the intervening status/beam updates; those changes did not affect these normal-attack cases. Targets and native objective/conditional states remain unmatched to Underframe's native Auto Build, so the replay is not a native parity or superiority claim. Reproduce with `npx tsx scripts/replayFixedWindowComparisonFixture.ts --fixture=scripts/fixtures/tennohubD401UnderframeSharedReplay20261215.json`.
+
+## D417 - Joint owned-rank and Arcane optimizer oracle
+
+The shared optimizer now has an exhaustive small-pool holdout for choosing mods, their owned ranks, slot order and one Arcane together. Braton Prime, Lex Prime and Gram Prime are each checked under Expected TTK and strict five-second DPS on the same mixed Corpus defenses. The oracle enumerates every legal choice from three candidate mods, owned ranks 0 and 2, both slot orders, and two custom Arcane effects; it also verifies the locked slot and capacity. The new test passes (1/1, 50.76s). This is an exact search-space comparison using Tenno-Hub's scorer, not an independent validation of the damage formulas or a global optimizer proof.
+
+## D416 - Forced proc counts on merged beam ticks
+
+Weapon and critical-triggered forced effects now count once per held merged beam tick instead of once per beam. Ordinary projectile attacks retain multishot scaling. Calculator regressions cover Hunter's Munitions-style Slash, a weapon forced proc, and ordinary-projectile controls. Quanta and Amprex retained their prior mixed-defense builds with no improving legal one-mod neighbor across 291 and 243 checks. The four shared test files pass 615 tests, and TypeScript, focused lint, diff validation and the production build pass. In the local port-80 checkout, target-damage tests pass 392/392 and damage-calculation tests pass 219/220. Its one failure is a Nagantaka Prime quantization expectation on an ordinary projectile path, outside this merged-beam calculation.
+
+## D415 - Keep ordinary beam status combined with forced effects
+
+Ordinary status chance stays combined across the rolled beam count when a separate forced status effect also applies. The fixed forced effect is resolved independently. A fractional two-hit Viral oracle with one forced Slash proc now scores 292.5 damage, while the former independent-projectile fallback scored 278.4. The shared four-file suite passes 614 tests, and TypeScript, focused lint, diff validation, and the production build pass. Weapon-generated forced-proc counts are a separate calculation and are not covered by this correction.
+
+## D414 - Combined beam status rolls
+
+Held beam ticks now resolve status from the combined chance of the rolled beam count. Fractional multishot branches between its floor and ceiling counts, preserving the resulting status-count distribution and its effect on later hits. Exact encounter oracles cover integer and fractional multishot with subsequent Viral damage. Quanta and Amprex were rescored on mixed Corpus defenses with no improving legal one-mod neighbor across 291 and 243 checks. Four shared calculator and optimizer files pass 613 tests, and TypeScript, focused lint, diff validation, and the production build pass. The current browser inventory exposed no IAB tab, so visual validation remains open. Results remain bounded by the encounter's pool-history fallback and do not establish native Underframe parity.
+
+## D413 - Beam Heat critical seed history
+
+The finite scorer now retains a merged beam's shared critical result for Heat when the planner supplies its separate seed and accumulator fields. A capped-Health oracle exercises the actual input shape. Other Heat paths retain their existing handling.
+
+## D412 - Combined beam status damage
+
+Held beam damaging procs now inherit the combined multishot tick's damage. Fractional multishot uses a proc-weighted seed, with bounded critical and rolled-size correlations retained where supported. Independent projectile attacks keep their existing seed. Quanta and Amprex show no improving legal one-mod neighbor across 291 and 238 checks on the mixed Corpus profile. See the benchmark for scope and reproduction.
+
+## D411 - Continuous beam critical variance
+
+Held attacks on beam weapons now use one critical roll for the combined on-target multishot tick. Fractional multishot remains independently rolled. Pool-threshold and planner integration oracles pass. The shared suite passes 606 tests, and TypeScript, focused lint and production build pass. Synapse and Ignis Wraith have no improving legal one-mod neighbors across 469 checks on mixed Corpus defenses. Status-trigger correlations within a merged beam tick remain bounded approximations.
+
+## D410 - Critical status sequencing within volleys
+
+Supported multi-projectile attacks now carry Cold and Puncture stacks into later projectiles in the same volley. Independent enumerations cover uncertain procs, mixed statuses, fractional multishot, subsequent attacks and freezing. Cold under Overguard, forced statuses, damaging status streams and oversized histories retain the existing fallback. The shared suite passes 604 tests. Braton, Lex and Gram show no improving legal one-mod neighbor across 933 checks on the mixed Corpus window. TypeScript, focused lint and production build pass. The in-app browser request remains queued, so visual and native comparison checks remain open.
+
+## D409 - Area-hit critical status consistency
+
+Finite encounter scoring now excludes Cold and Puncture critical bonuses from area hits, matching the direct build calculator. Cold's ordinary nine-stack bonus now reaches +0.5 critical multiplier in both bounded and expected histories, before the +1.0 freeze bonus. Synthetic area/direct and nine-stack checks pass. The shared suite passes 596 tests, and focused planner regressions, TypeScript, lint and production build pass. Acceltra Prime Rocket Explosion had no improving legal one-mod neighbor across 308 checks on a mixed Corpus target. This is bounded local evidence.
+
+## D408 - Capped status timer replacement
+
+Viral, Magnetic, Corrosive, Puncture and Tau now replace the oldest active timer when a new proc arrives at cap. The bounded discrete histories and expected-stack paths use the same replacement rule. Independent single- and multi-projectile Viral schedules, a probabilistic Viral oracle, and capped defense/critical cases pass. The shared calculator and optimizer oracle suite passes 592 tests. Braton, Lex and Gram have no improving legal one-mod neighbor across 933 moves on the mixed Corpus window. TypeScript, focused lint and production build pass. Mean-field fallback remains approximate.
+
+## D407 - Coordinated elemental and base-damage search
+
+A known legal Acceltra Prime mixed-Corpus build reached the 600,000 DPS window ceiling while the current search stopped at 593,778.94. The fixed-window search now checks a bounded, proxy-ranked set of three-element packages with an optional base-damage replacement when the target has mixed pools and the current build has three elemental slots. Locked slots are left untouched. The recovered build reaches 600,000 DPS at 59/60 with three Forma. Braton, Lex and Gram retained their prior scores with no improving legal one-mod neighbor across 933 moves. The three focused regressions and 11 optimizer oracle tests pass, along with TypeScript, focused lint and production build. These are bounded local checks.
+
+## D405 - Braton regression time allowance
+
+The fixed-window Braton regression exceeded its 60s test timeout during a group run. It passed alone in 91.5s after the allowance was raised to 600s. The score assertion is unchanged. The group run was stopped after the timeout and has no final result.
+
+## D404 - Status pulse allocation reduction
+
+The pulse grouping lookup avoids temporary arrays in the encounter hot path. Braton Prime returned the same build and 235,143.75 DPS in a desktop before/after check. Search times were 195.6s and 185.5s, with profiling enabled only on the first run, so the timing difference is not a controlled speedup measurement. All 365 target-damage tests, TypeScript, focused lint, production build and worker parity pass.
+
+## D403 - Focused optimizer validation
+
+Nine shared optimizer, owned-rank, polarity and finite-scoring tests passed, as did eight capacity and inventory tests. The combined optimizer suite was stopped after more than 45 minutes without a final report. Its aggregate result remains unverified. Five shared calculator and oracle files passed 590 tests before the D402 regression was added.
+
+## D402 - Start-offset invariance
+
+A 144-case offset sweep checks direct and status damage by pool across eight attack intervals, six Overguard values and three start offsets. The regression passes. All five shared calculator, encounter, ramp and optimizer oracle files passed 590 tests before the new sweep was added. The final target-damage file passed 365 tests, along with TypeScript and focused lint.
+
+## D401 - Refreshed saved-list comparisons
+
+The current shared strict-window scorer ranked its candidates above the saved Underframe lists on the selected Braton, Lex and Gram targets. Scores were 72,455.87 vs 30,700.01, 320,619.35 vs 99,561.30, and 12,015.06 vs 3,779.66 DPS. All lists fit three Forma. Native objectives and conditional states differ, and Gram stance is excluded. The in-app browser remains queued, so no fresh native comparison or browser timing was obtained.
+
+## D400 - Post-pulse cross-class audit
+
+Braton Prime, Lex Prime and Gram Prime passed legal one-mod neighborhood checks after the simultaneous-pulse correction. Strict-window scores were 235,143.75 / 320,619.35 / 59,862.38 DPS. Expected TTK was 3.14262s / 3.77126s / 23.99999s. No improving neighbor was found across 933 window and 796 TTK moves. The window runs for Braton and Lex reported pool-history fallback. Native Underframe replay and browser latency remain unverified because the in-app browser request is queued.
+
+## D399 - Simultaneous status pulse timing
+
+The encounter now groups Electricity ticks with numerically equivalent timestamps and orders simultaneous status events consistently. An independent integer-tenths oracle checks Overguard routing and Health damage across four start offsets. All 364 target-damage tests, TypeScript, focused lint, production build and worker parity pass. The event ordering remains a model convention.
+
+## D398 - Burst rifle and pistol optimizer audit
+
+Burston Prime and Sicarus Prime passed exact legal one-mod neighborhood checks for both finite objectives on the mixed Corpus profile. No improving neighbor was found across 253 / 395 strict-window moves and 268 / 347 Expected TTK moves, respectively. The TTK results were 2.68421s / 2.23750s. Both strict-window runs reported bounded pool-history fallback. These desktop checks do not establish global optimality, native Underframe parity, or browser latency.
+
+## D397 — Sustained partial-burst cadence
+
+Sustained magazine throughput now counts actual trigger cycles and intra-burst gaps, including partial final bursts and fractional magazine lengths. Three arithmetic cases pass. All 570 calculator and target-damage tests, TypeScript, focused lint, production build and worker parity pass.
+
+## D396 — Shared modded burst timing
+
+The calculator now supplies burst timing to both the optimizer and planner. Fire-rate penalties preserve the intra-burst delay used by the existing displayed-rate formula. The regression checks the resulting cycle rate and delay. All 567 calculator and target-damage tests, TypeScript, focused lint, production build and worker parity pass.
+
+## D395 — Visible pool-history fallback
+
+Finite encounter results now report when unsupported direct outcomes or state limits force conditional average pools. The planner shows a warning for this fallback. All 360 target-damage tests, TypeScript, focused lint, production build and worker parity pass. This flag covers pool history only and does not certify every status mechanic as exact.
+
+## D394 — Mixed-defense probability oracle
+
+Six independent finite-history checks now cover critical hits, Viral stacks, Toxin Shield bypass, Overguard and Shield Gate modes. Expected kill time and damage to each pool match the enumerated histories. These small cases retain all histories and do not validate the bounded fallback or live-game behavior.
+
+## D393 — Partial burst cadence
+
+The shared encounter clock now counts only intra-burst gaps that occur before a magazine ends. Integer and fractional magazine schedules match explicit shot-by-shot timing in both encounter paths. All 353 target-damage tests, TypeScript, focused lint, production build and worker parity pass.
+
+## D392 — Locked-slot cross-class audit
+
+Lex Prime and Gram Prime also passed eligible legal one-mod and unlocked-order checks for both finite objectives on the mixed Corpus profile. Expected TTK was 7.76875s and 58.65384s, respectively. Strict-window DPS was 282,091.43 and 39,051.98. All results preserved the two locked mods and fit within three Forma. Desktop search times ranged from 45s to 122s. Browser latency and native Underframe parity remain unverified.
+
+## D391 — Full-catalog locked-slot search
+
+Large locked-slot pools screen legal proposals with a cached proxy and reserve exact checks for leaders and distinct effect families. A full legal one-mod closeout follows a proxy stall. Small pools remain exhaustive per pass. Braton Prime mixed Corpus probes found 9.8009s Expected TTK and 191,307.14 strict-window DPS, with no improving eligible one-mod neighbor. Desktop optimization took 145s and 31s respectively. The prior unfiltered TTK probe was stopped after more than ten minutes. Browser timing remains unverified.
+
+## D390 — Joint locked-slot Arcane search
+
+For small Arcane pools, locked-slot refinement evaluates the best finite-objective Arcane with each legal mod proposal. Larger pools retain alternating selection to bound runtime. An exhaustive joint Lex Prime oracle passes for both finite objectives.
+
+## D389 — Open Arcane with locked main slots
+
+Finite optimization now selects and rechecks an open Arcane even when main mods are locked. A direct finite-score oracle covers both objectives and verifies the locked mod remains installed. TypeScript and focused lint pass.
+
+## D388 — Locked owned-rank and Forma oracle
+
+An exhaustive three-slot check covers sparse owned ranks and one available Forma around a locked mod. Both finite objectives match the legal oracle and preserve the locked polarity. TypeScript and focused lint pass.
+
+## D387 — Locked-slot finite refinement
+
+Fill Empty Slots now refines unlocked positions with the same finite objective while preserving locked mods and polarities. Legal replacements, removals, additions and unlocked swaps are checked within capacity and Forma limits. Exhaustive small rifle, pistol and melee oracles pass for Expected TTK and strict five-second DPS. TypeScript, focused lint, build and worker parity pass. Search remains bounded.
+
+## D386 — Explicit simulation cap reporting
+
+The encounter result identifies an exhausted default attack budget separately from finite ammunition and requested window endpoints. The planner displays the actual observed duration when the simulation cap applies. Delayed-damage and window-boundary regressions pass, along with TypeScript and focused lint.
+
+## D385 — Attack safety budget duration
+
+When the default 20,000-attack safety budget ends a finite encounter early, the fallback damage rate uses the observed firing interval. Later queued ticks are excluded from that truncated interval. Explicit finite ammo limits and fixed-window durations retain their existing behavior. A high-rate arithmetic regression and the shared damage suites pass.
+
+## D383–D384 — Shared optimizer audit
+
+On the same mixed Corpus target, final-source Expected TTK audits found no improving legal one-mod neighbor across 224 / 279 / 293 moves for Braton Prime / Lex Prime / Gram Prime. Strict five-second audits found none across 223 / 352 / 357 moves. These are bounded local checks. Native Underframe comparison and browser worker latency remain unverified because the in-app browser request is queued. The saved-list shared-model comparison is recorded in D379.
+
+## D381 — Compact finite-search cache
+
+The finite-search cache now retains objective score, kill time and attack count without retaining each full encounter report. Shared rank and Exilus oracles, focused cadence tests, TypeScript, lint, production build and worker parity pass. The full mixed-defense neighborhood test passed in 259 seconds after its timeout was raised from 120 to 600 seconds. Browser worker latency remains unmeasured.
+
+## D378 — Shared kill cadence
+
+Realistic Expected TTK now estimates ordinary timed kill bonuses using the repeated-target cadence already used for Galvanized per-status bonuses. Headshot and weak-point kill estimates also receive that cadence. Fixed-window scoring still begins without prior kills. This is a bounded steady-state approximation across identical targets, not a simulation of individual kills or opening buff ramp. Shared damage tests, focused optimizer regressions, TypeScript, lint, production build and worker parity pass.
+
+## D377 — Integral guaranteed counts in decimal multishot
+
+Guaranteed proc counts are rounded after the supported per-projectile count is established. This prevents decimal multishot roundoff from dropping a packed status count. The 1.1-projectile oracle and all 580 shared damage tests pass, along with TypeScript, focused lint, build and worker parity.
+
+## D376 — Fractional guaranteed DoT seeds
+
+Fractional multishot now shares the floor or ceiling projectile count with guaranteed Slash and Toxin applications and critical seeds in supported histories. Independent checks cover Health caps and random Viral. All 579 shared damage tests, TypeScript, focused lint, production build and worker parity pass. The same restrictions on timing-sensitive effects remain.
+
+## D375 — Multishot guaranteed DoT seeds
+
+Final-source mixed Corpus audits found no improving legal one-mod neighbor across 932 fixed-window moves and 855 Expected TTK moves for Braton Prime, Lex Prime and Gram Prime. The hosted local page returned HTTP 200 and remote main matched the worktree commit. The in-app Underframe request remains queued, so current native comparison and browser timing remain unverified.
+
+Supported integer multishot attacks now retain each guaranteed Slash or Toxin seed alongside its projectile's critical outcome and ordinary status rolls. The extension excludes per-status damage bonuses and other timing-sensitive status mixes. Independent checks cover random Viral and zero ordinary status chance with Health caps. All 577 shared damage tests, TypeScript, focused lint, production build and worker parity pass. Wider multishot histories remain bounded.
+
+## D374 — Guaranteed armor and critical statuses
+
+The bounded single-projectile history now includes catalog-guaranteed Viral, Corrosive, Cold, Puncture, Impact and Radiation, including zero ordinary status chance. Guaranteed applications affect subsequent hits. Conditional and random extras remain on the existing path. Independent checks cover armor, Viral and Cold with Condition Overload. Shared tests, TypeScript, lint, build and worker parity pass. Three-class fixed-window audits found no improving legal one-mod neighbor in 932 moves. This is local evidence only.
+
+## D373 — Guaranteed independent status histories
+
+The finite encounter scorer can now retain guaranteed Slash and Toxin applications alongside ordinary status outcomes for supported single-projectile attacks. Catalog-guaranteed applications are identified separately from conditional and random extras. The bounded history preserves critical-hit seeds and counts the status for later Condition Overload hits. Other forced effects, multi-projectile attacks and unsupported histories retain the existing approximation.
+
+Independent synthetic checks cover kill timing, critical seeds and later status bonuses. The shared damage suites, TypeScript, focused lint, production build and worker parity checks pass. Preliminary three-class neighborhood audits found no improving one-mod alternatives. Those audits preceded the final catalog-provenance restriction and do not establish final-source global optimality or Underframe parity.
+
+## D372 — Exilus encounter selection
+
+Expected TTK and strict 5-second DPS now evaluate Exilus choices with the same finite encounter scorer as the main slots. Selection respects owned ranks, capacity and mod incompatibilities across slots, and is checked again after main-slot and Arcane refinement. The Exilus choice can move an unlocked mod out of a main slot for refilling. Synthetic ranking reversals and real rifle, pistol and melee comparisons cover the shared selection path. This remains a bounded search and does not establish joint global optimality or Underframe parity.
+
+## D371 — Exhaustive Expected TTK oracle
+
+The sparse owned-rank oracle now checks Expected TTK for Braton Prime, Lex Prime and Gram Prime against exhaustive legal two-slot builds on a mixed-defense target. Both the TTK and fixed-window oracle tests pass, along with test-project TypeScript and focused ESLint.
+
+## D370 — Repeated reload clock precision
+
+The buffed reload clock now anchors each attack to the base schedule and subtracts the accumulated reload savings. This avoids drift at fixed-window endpoints. Two new clock tests and all 569 shared damage tests pass, with TypeScript, focused ESLint, build and worker parity.
+
+## D369 — Repository-wide validation attempt
+
+The full test run reported failures in the independent quest inventory and World State cache tests. Both reproduced in isolation. The quest inventory differs by `quest_tau`, and the cache test received an older snapshot error. The run was interrupted after roughly 30 minutes without a final suite report. Shared damage tests and the sparse owned-rank oracle passed separately. The full suite has no passing result.
+
+## D367–D368 — Updated cross-class audits and captured-list replays
+
+After the reload and ramp changes, the three-class audit reproduced the prior scores with no improving one-mod neighbor across 932 fixed-window and 855 Expected TTK moves. The sparse owned-rank exhaustive oracle passed.
+
+On their recorded targets, the captured Braton, Lex and Gram lists scored 30,700 / 99,561 / 3,780 strict-window DPS locally. The current candidates scored 72,456 / 298,696 / 12,015. All six lists fit the local three-Forma budget. These are common-model replays with Realistic conditionals. Native objectives, captured stacks and Gram's stance differ, and current native candidate scores remain unavailable.
+
+## D366 — Damage ramp during shortened reloads
+
+Damage ramp decay now uses the actual reload duration when a direct-hit buff shortens it. Both encounter paths preserve the remaining firing interval. The new regression and all 567 shared damage tests pass, as do TypeScript, focused ESLint, the production build and worker parity.
+
+## D365 — Reload buffs across firing schedules
+
+Direct-hit reload buffs now apply to burst and Auto-Spool schedules while preserving their base intervals and magazine resets. The buff is checked at reload start. Three new timing regressions and all 566 shared damage tests pass, together with TypeScript, focused ESLint, production build and worker parity.
+
+## D364 — Post-correction cross-class audits
+
+Braton Prime, Lex Prime and Gram Prime reproduced 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS and 3.922866 / 4.686813 / 23.999986 seconds Expected TTK on their respective mixed Corpus profiles. No improving legal one-mod neighbor appeared across 932 window moves or 855 TTK moves. These are bounded local checks with three Forma, without Arcanes. Current native Underframe comparison and browser Worker timing remain unverified.
+
+## D363 — Cold freeze and residual boundaries
+
+Cold freeze and residual stacks now transition at their scheduled deadlines using the shared roundoff-aware clock. Hits immediately before 3s and 9s retain the preceding state. Shared damage tests pass 563/563, with TypeScript, focused ESLint, production build and worker parity checks passing.
+
+## D362 — Timed damage stack decay
+
+Timed conditional damage stacks now decay at their actual deadlines and preserve distinct numeric decay times in history keys. A hit 0.5 ns before decay retains both initial stacks. Shared damage tests pass 562/562.
+
+## D361 — Heat armor stage boundaries
+
+Heat armor stripping and recovery now advance at their scheduled stage times with floating-point roundoff tolerance. A hit 0.5 ns before the first ramp or recovery stage no longer receives the next stage early. The shared damage tests pass 561/561.
+
+## D360 — Post-precision Expected TTK audit
+
+On Corpus with 2M Health, 500k Shields, 500k Overguard and 300 Armor, Realistic Expected TTK scores are 3.922866 / 4.686813 / 23.999986 seconds for Braton Prime / Lex Prime / Gram Prime. No improvement appeared across 224 / 338 / 293 exact legal one-mod neighbors. The in-app Underframe request remains queued, so current native ranking is unverified.
+
+## D359 — Post-precision cross-class audit
+
+After preserving full encounter history keys, Braton Prime, Lex Prime and Gram Prime again score 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS on the mixed Corpus profile. No improving legal one-mod move appeared across 223 / 352 / 357 neighbors. Local optimizer times were 95.88 / 66.11 / 60.34 seconds. These are Node timings and bounded local checks.
+
+The in-app Underframe request still returns queued without a usable page. Current native comparison and browser Worker latency remain unverified. The model retains bounded histories and can fall back to mean-field estimates.
+
+## D358 — Pending status seed identity
+
+Encounter history keys now preserve full numeric seeds and expiry times. A synthetic large-Health threshold previously merged two distinct pending Slash seeds, leaving 5 expected Health instead of 2.5. Explicit hit outcomes are also retained by the status modifier resolver. These changes can increase the number of distinct histories and reach existing bounds sooner. The shared damage suite passes 559/559.
+
+## D357 — Inclusive simulation limit
+
+The simulation’s inclusive maximum duration now rejects genuinely later attacks and queued damage, using the same roundoff-aware comparison as fixed windows. A regression covers an attack and a Slash tick at the limit and 0.5 ns beyond it. Shared damage tests pass 558/558.
+
+## D356 — Post-boundary cross-class audit
+
+On the mixed Corpus target, Braton Prime, Lex Prime and Gram Prime reproduce 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS. No improving legal one-mod neighbor appeared across 223 / 352 / 357 moves. This checks the current local model and search, with three Forma allowed. It does not establish global optimality or native Underframe parity.
+
+## D355 — Half-open encounter endpoints
+
+Decimal attack cadence can produce a timestamp one ULP below the nominal endpoint. Fixed-window attacks and queued events now use the same roundoff-aware comparison as status expiry, preserving the half-open window. The regression excludes the attack at 2.1s for a 0.7s cadence and includes it when the endpoint moves 0.5 ns later. Shared damage tests pass 557/557.
+
+## D354 — Heat source expiry
+
+An attack 0.5 ns after an external Heat source expired could still inherit its stronger damage for another full group. Heat inheritance, refresh and tick expiry now use the existing floating-point time comparison. The exact-expiry and just-after-expiry regression distinguishes 252 from 66 damage under the existing inheritance rule. Shared damage tests pass 556/556.
+
+## D353 — Shared status tick boundaries
+
+Status tick counts and finite-cadence counts now absorb only floating-point roundoff at integer boundaries. A duration or encounter ending 0.5 ns before a scheduled tick no longer includes that tick. Immediate Electricity and Gas ticks remain included for any positive duration.
+
+The shared rules, calculator and target-damage tests pass 555/555. TypeScript, focused ESLint, the production build and the whitespace check pass. This correction follows the existing tick-timing rules and does not establish native Underframe parity.
+
+## D352 — Native comparison freshness
+
+- The current Acceltra Prime Rocket Explosion optimizer selects a different legal three-Forma build from the previously native-tested candidate. Its local strict-window score is 651,257.29 DPS, versus 482,125.33 for the earlier candidate and 476,458.28 for the captured Underframe Auto Build on the same mixed Corpus target.
+- No improving legal one-mod neighbor was found across 404 moves. The best neighbor scored 649,305.14 DPS.
+- The older native comparison favored the earlier candidate by 2.24%. The new candidate has not been scored in Underframe. The in-app browser request remains queued, so native ranking for the current candidate and visual timing remain unverified.
+
+## D351 — Final validation and comparison boundary
+
+- The production build, six production-worker parity requests, 530 focused tests and TypeScript pass. The hosted checkout matches the updated planner, target math and replay files.
+- The current Expected TTK audit on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic found no improving legal one-mod neighbor for Braton Prime, Lex Prime or Gram Prime across 224 / 338 / 293 moves. The respective TTKs were 3.922866 / 4.686813 / 23.999986 seconds.
+- Fresh native Underframe replay and visual browser timing remain blocked by the in-app browser request staying queued. Existing native Acceltra evidence covers one matched comparison. Shared-model comparisons do not establish native superiority. Status histories remain bounded and may fall back to mean-field estimates.
+
+## D350 — Saved-build replay identity
+
+- Fixed replay lookup to select standard mods over training variants and require an explicit identity when a name remains ambiguous. Lex Prime’s current candidate now replays at its reported 298,696.25 DPS. The saved Underframe list replays at 99,561.30 DPS in the same local model.
+- This comparison uses different native objectives and conditional stack assumptions. It does not establish Underframe parity or superiority.
+
+## D349 — Final mixed-defense cross-class audit
+
+- Current-source Braton Prime, Lex Prime and Gram Prime scored 235,143.75 / 298,696.25 / 59,862.38 strict-window DPS on the same mixed Corpus target. No improving legal one-mod neighbor appeared across 223 / 352 / 357 moves.
+- All three results use eight slots and at most three Forma. This is bounded local search evidence. Fresh native Underframe comparison and visual review remain unavailable because the in-app browser request stays queued.
+
+## D348 — Shield Gate expiry boundaries
+
+- Shared encounter and direct-sequence scoring now retain the enemy Shield Gate for hits just before its end. Tests cover 0.5 ns before, at and after the boundary.
+- All 322 target-damage tests, TypeScript and focused ESLint pass.
+
+## D347 — Hit outcome precision
+
+- Hit outcome and projectile DoT seed merging now retains full numeric multipliers. A synthetic large-pool threshold previously merged two distinct hits and lost their different break outcomes.
+- All 319 target-damage tests, TypeScript and focused ESLint pass. The synthetic scale isolates precision and does not establish an ordinary mission impact.
+
+## D346 — Status expiry boundaries
+
+- A hit 0.5 nanoseconds before Viral expiry previously lost the active multiplier. Shared status expiration and tracked histories now use floating-point-scale comparisons, with ticks retaining statuses at the exact expiry timestamp.
+- All 318 target-damage tests, 206 damage-calculation tests, the cross-class owned-rank oracle, TypeScript and focused ESLint pass. This checks numerical ordering at the boundary.
+
+## D345 — Production optimizer worker verification
+
+- Added a reproducible check of the emitted production worker in an isolated Node thread. Rifle, pistol and melee requests match the direct optimizer results for Burst and fixed-window scoring, including sparse owned ranks. The worker also returns an error for a malformed request.
+- The check passed after the production build. This verifies message transport and result parity in Node. Browser Worker latency and visual review remain unmeasured because the in-app browser is unavailable.
+
+## D344 — Sparse owned-rank cross-class oracle
+
+- Exhaustive three-slot mixed-defense fixed-window comparisons match the optimizer for Braton Prime, Lex Prime and Gram Prime in two equivalent polarity layouts. Only ranks 0 and 2 are owned, and every legal ordered loadout is checked.
+- The focused oracle, TypeScript and ESLint pass. This checks a small bounded candidate pool and does not establish global optimality or native Underframe parity.
+
+## D343 — Hosted planner synchronization
+
+- Synchronized the hosted checkout’s planner and rank inventory dependencies while retaining unrelated local changes. The hosted checkout passes TypeScript, 317 target damage and inventory tests, and the focused two-slot owned-rank optimizer test.
+- Added an independent binomial Health-cap regression for merging repeated exact pools. All 316 target damage tests and focused ESLint pass in the worktree.
+- The production build passes with the existing large-chunk warning. The wider suite has two unrelated failures in quest coverage and World State cache. The in-app browser remains queued, so visual verification and browser timing remain open.
+
+## D342 — Smaller status tick inputs
+
+- Status ticks now pass only the fields used by the pool calculation, preserving per-history modifiers. Four cross-class replays matched the preceding scores exactly.
+- The slow Braton example took 14.32s in one local Node run, compared with 14.69s at D341. This is a single observation and remains slow for exhaustive search.
+- All 315 target damage tests, TypeScript, focused ESLint and the whitespace check pass.
+
+## D341 — Pool history merge efficiency
+
+- Exact pool values already form part of the history key. Histories with unique pools now skip formatting the remaining status key. Histories sharing pools retain the full merge logic and original order.
+- Four cross-class score replays matched exactly before and after. One slow Braton Expected TTK replay took 20.43s before and 14.69s after in local Node. These are single observations, not controlled browser timings.
+- All 315 target damage tests, TypeScript, focused ESLint and the whitespace check pass. The large exhaustive optimizer oracle and native Underframe comparison remain unverified.
+
+## D339 — Focused optimizer and catalog checks
+
+- Four focused optimizer tests pass, covering two-slot owned ranks, randomized target profiles and mixed-defense fixed-window closeout.
+- All 206 damage calculator tests and 41 weapon catalog tests pass. The production build passes with the existing large-chunk warning.
+- The larger seeded exhaustive oracle did not finish in the observation window. Quest inventory and World State cache tests still fail independently. Fresh native Underframe replay and browser Worker timing remain unverified because the in-app browser request stayed queued.
+
+## D338 — Validation after restoring mod records
+
+- The production build and 547 focused damage, target and rules tests pass. All 41 weapon catalog tests pass.
+- The seeded cross-class exhaustive optimizer oracle was interrupted after more than 20 minutes without a result. A diagnostic run reached the first Braton enumeration but did not finish within its observation window. No optimizer result is claimed for that run.
+- The separate Quest inventory and World State cache tests still fail. They are outside the planner changes. In-app browser access remains queued, leaving native Underframe replay and browser timing unverified.
+
+## D337 — Missing mod item records
+
+- Four Nightwave mods disappeared from the current WFCD item feed while their canonical identities remain in the mod export. The catalog now uses their previously sourced rank records only when the current feed lacks the same path. The fallback records come from repository snapshot `505bc66b`.
+- All 206 damage calculator tests, TypeScript and focused ESLint pass. The repository-wide suite remains unverified after the earlier interrupted run.
+
+## D336 — Final build and focused fixed-window validation
+
+- The production build passes with the existing large-chunk warning. Four affected fixed-window tests pass after updating the Kuva Ogris score to 320,730.76 and allowing more time for the two-profile mixed-defense test.
+- The repository-wide suite still has no passing result. Catalog and World State failures were reproduced separately, and the optimizer file did not finish within the previous run. Native Underframe replay and browser Worker timing remain unverified because the in-app browser request stayed queued.
+
+## CURRENT CHECKPOINT — D335 published cross-class closeout audit
+
+- Braton Prime / Lex Prime / Gram Prime returned **235,143.75 / 298,696.25 / 59,862.38 DPS** on the mixed Corpus Realistic strict-window profile. No improving legal one-mod neighbor was found across **223 / 352 / 357** moves.
+- These bounded local checks use eight slots and up to three Forma. They do not establish global optimality or native Underframe superiority. The in-app Underframe request returned queued without a rendered page, leaving fresh native replay and browser Worker timing unverified.
+
+## CURRENT CHECKPOINT — D334 exact closeout after alternate seeds
+
+- Cedo's mixed-defense winner missed a legal Magnetic Strafe replacement worth 0.23%. Fixed-window refinement now performs up to two exact one-mod passes after alternate seeds and elemental-pair checks.
+- Cedo now scores **262,459.90 DPS**, with no improving one-mod neighbor across 336 legal moves. Its focused regression, TypeScript, ESLint and the diff check pass. The extra passes can increase search time.
+
+## CURRENT CHECKPOINT — D332 additional class search checks
+
+- On the same mixed Corpus / Realistic strict-window profile, Cedo, Laetum and Broken War returned **261,863.38 / 501,796.92 / 33,432.19 DPS**. All three builds fit within three Forma.
+- These optimizer-only runs do not establish neighborhood stability or native Underframe parity. Local Node times were 31.5 / 59.8 / 102.3 seconds, not browser Worker measurements.
+
+## CURRENT CHECKPOINT — D330–D331 validation
+
+- Braton Prime and Lex Prime reproduced 235,143.75 and 298,696.25 DPS after the coordinated-pair change. Gram Prime reached 59,862.38 DPS and had no improving neighbor across 357 legal one-mod moves. All use the same mixed Corpus target and three-Forma budget.
+- The saved Lex Underframe list scores 99,561.30 DPS in the current local model, versus 298,696.25 for the optimizer. The saved list's best legal one-mod neighbor scores 108,312.68. Underframe's native objective and conditional stacks differ, so this does not establish native superiority.
+- The production build passes. The repository-wide test run was stopped after the optimizer file exceeded an hour without reporting. Six failures were independently reproduced in catalog and World State tests. The full suite has no final passing result. In-app browser access remains queued, leaving rendered-site and browser Worker verification open.
+
+## CURRENT CHECKPOINT — D329 coordinated elemental search
+
+- After the clock correction, Gram Prime's mixed Corpus search missed a legal two-mod replacement. Its best one-mod neighbor could not improve the result.
+- A bounded exact check of ordered primary-element pairs against installed elemental slots now recovers 59,862.38 DPS from 57,878.53. The check runs once per mixed-defense fixed-window refinement, with a 512-score cap. The focused regression, TypeScript, ESLint and diff check pass.
+
+## CURRENT CHECKPOINT — D327 chronological event ordering
+
+- A status tick 0.5 nanoseconds before the next attack was processed after it. Event ordering now uses a floating-point-scale tolerance to preserve nominal simultaneous events while respecting distinct times.
+- The new regression and all 315 target-damage tests pass, as do TypeScript, focused ESLint and the diff check.
+
+## CURRENT CHECKPOINT — D326 strict window boundary
+
+- The fixed-window clock previously excluded events in the final nanosecond before the endpoint. The attack and damage cutoffs now use the half-open interval directly.
+- A regression covers attacks and Slash ticks immediately before and at the endpoint. All 314 target-damage tests, TypeScript, focused ESLint and the diff check pass.
+
+## CURRENT CHECKPOINT — D324 cross-class mixed-defense replay
+
+- After D323, independent optimizer-only runs reproduced **235,143.75 / 298,696.25 / 59,862.38 DPS** for Braton Prime / Lex Prime / Gram Prime on Corpus mixed defenses, Realistic, strict five-second scoring. All three builds fit within three Forma.
+- The production build passes with 1,002 modules and the existing large-chunk warning. These runs do not rescan neighborhoods or measure browser Worker latency. Native Underframe comparison remains unverified.
+
+## CURRENT CHECKPOINT — D323 mixed-defense status histories
+
+- A nine-attack independent Viral/Slash oracle exposed an error when mixed pools forced an early history collapse. The existing larger bounded history budget now also covers eligible single-projectile Viral/DoT encounters with Shields or Overguard.
+- The new oracle and all 313 target-damage tests pass, along with TypeScript, focused ESLint and the diff check. The history remains bounded and this does not establish native Underframe parity.
+
+## CURRENT CHECKPOINT — D322 direct-only volley pool precision
+
+- The direct-only multishot path also rounded pool keys to 12 significant digits. A two-projectile critical oracle at 10T Overguard lost one point of expected depletion. It now keeps full numeric pool values.
+- All 312 target-damage tests, TypeScript, focused ESLint and the diff check pass. The synthetic scale isolates the precision issue.
+
+## D321 strict alternate-configuration scoring
+
+- Alternate-configuration fallback scoring now uses the same strict five-second damage cutoff as optimization. A synthetic Toxin test previously scored 403 DPS with the full tail and 201 DPS inside the window.
+- Three focused tests, TypeScript, focused ESLint and the diff check pass. The diagnostic full-tail score remains available.
+
+## D320 capped-window tie handling
+
+- Fixed-window builds that tie on applied damage now prefer the shorter recorded kill time when both defeat the target. The same comparison applies when selecting alternate configurations. Reported five-second DPS remains unchanged.
+- Synthetic mod and Arcane regressions pass. The mixed Corpus Acceltra catalog check passed in 239s after extending its test timeout to 360s. The unchanged comparator also exceeded the former 120s limit in a diagnostic run. TypeScript and focused ESLint passed.
+
+## D319 sequential volley pool precision
+
+- Two synthetic regressions exposed rounded pool keys inside sequential Viral and status volleys. At 10 trillion pool points the old keys lost distinct critical outcomes. Both paths now retain the full numeric pool values.
+- All 311 target-damage tests, TypeScript, focused ESLint and the diff check pass. The synthetic scale isolates precision behavior. It does not establish a change in ordinary mission performance or Underframe parity.
+
+## D316–D318 proxy scoring overhead
+
+- A search-local score cache trial had zero hits across 51,509 entries and was removed. A status-condition preview diagnostic also recorded zero calls for the mixed-defense Gram profile.
+- The proxy scorer now prepares Acid Shells, Thermagnetic Shells and Combustion Beam only in Burst mode, where their existing scoring rules apply. Braton, Lex and Gram mixed-defense optimizer results reproduce the recorded builds and 235,143.75 / 298,696.25 / 59,862.38 DPS.
+- TypeScript, focused ESLint and four focused Burst tests pass. Local optimizer times were 189.24 / 129.36 / 105.81s. Braton and Lex ran concurrently, so the times do not establish a speedup. Browser Worker latency remains unmeasured.
+
+## CURRENT CHECKPOINT — 2026-12-14 (D313–D315 search diagnostics)
+
+- The Gram Prime / Grineer / 2.1B Health / 2,700 Armor fixed-window optimizer exceeded the diagnostic window in local Node. The interrupted runs did not produce a current optimizer result. Fixed-list replay remains available under D311.
+- A 20-second in-process CPU sample attributed about **8.69s** to `calculateBuild` and **3.86s** to garbage collection. The sample includes startup and profiling overhead; it does not establish a safe speedup. No search behavior changed. The external profiler could not attach; the in-process sample was collected successfully.
+- The in-app request for `http://localhost/Tenno-Hub/` returned `queued` without a rendered page. Current-source visual verification, browser Worker latency and fresh native Underframe comparisons remain unverified. The saved-list comparisons do not establish native parity or broad superiority.
+
+## CURRENT CHECKPOINT — 2026-12-14 (D312 pool identity precision)
+
+- Fixed the shared history merger's 11-significant-digit pool keys. Distinct numeric pool values now remain distinct, so later break and kill thresholds can use the correct history. An independent three-hit, 50% critical oracle on 1T Health previously left 1.5 too much Health; the corrected result is **4.5** expected damage and **999,999,999,995.5** remaining.
+- All **309/309** target-damage tests, TypeScript and focused ESLint pass. Braton Prime / Lex Prime / Gram Prime mixed-defense optimizer-only results reproduce **235,143.75 / 298,696.25 / 59,862.38 DPS**. The runs overlapped and took **194.15 / 131.46 / 109.27s** in local Node; these are not controlled latency measurements. Exact winner neighborhoods were not rescanned.
+- Larger distinct state sets can reach existing bounds sooner. See D312 in `BUILD_PLANNER_BENCHMARK.md`.
+
+## CURRENT CHECKPOINT — 2026-12-14 (D311 cross-class saved Underframe replay)
+
+- On each captured Grineer target, the Realistic strict-window model scores saved Braton Prime / Cedo / Gram Prime lists at **30,700.01 / 9,684.98 / 3,779.66 DPS**. Current optimizer results for Braton and Cedo are **72,455.87 / 27,512.18 DPS**. Gram's search exceeded the audit budget; its previously recorded Tenno-Hub list rescored at **8,980.27 DPS**.
+- Braton and Cedo saved lists fit within three Forma; their exact legal one-mod scans found 223 / 302 moves. These scans are around the saved lists, not the optimizer winners. Gram's two fixed lists also fit within three Forma. Native readouts use different conditional stacks and objectives; no fresh native replay or superiority claim follows.
+- The reusable fixed-list replay script and fixture record inputs and limitations. The target-damage suite passed **308/308** after D310. See D311 in `BUILD_PLANNER_BENCHMARK.md`.
+
+## CURRENT CHECKPOINT — 2026-12-14 (D310 ninth Viral/DoT attack)
+
+- A nine-attack independent oracle found the previous fallback overestimated uncapped Toxin damage (29.172489 vs 27.993450, +4.21%) and capped damage (9.305874 vs 9.213997 on 10 Health). The dedicated history budget now allows nine attacks for health-only, single-projectile, single-DoT cases with only Viral and the configured DoT competing; mixed pools and wider volleys retain the previous budget.
+- The ninth-attack oracle passes. Braton Prime / Lex Prime / Gram Prime mixed-defense strict-window results remain 235,143.75 / 298,696.25 / 59,862.38 DPS, with no improving legal one-mod neighbor across 223 / 352 / 357 moves. Single local Node optimizer times were 118.11s / 91.38s / 78.48s; these are not browser Worker measurements.
+- TypeScript, focused ESLint and diff checks pass. This remains a bounded history model; larger histories can fall back to expected values. See D310 in `BUILD_PLANNER_BENCHMARK.md`.
+
+## CURRENT CHECKPOINT — 2026-12-14 (D309 current Lex vs saved Underframe build)
+
+- **Matched local-model replay:** rescored the saved Underframe Lex Prime Auto Build on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)` DPS. Its Tenno-Hub score remains **99,561.30 DPS**; the exact legal one-mod scan finds a best neighbor at **108,312.68 DPS** across **270** moves.
+- **Current optimizer candidate:** the D307 Lex candidate reproduces at **298,696.25 DPS**, legal at 58/60 with three Forma. That is **200.01% higher** than the saved list under this shared local model. D307's separate exact candidate scan found no improving one-mod move across 352 legal neighbors.
+- **Comparison limits:** the saved Underframe native result is **323,266 Luck Averaged DPS** with observed Galvanized Diffusion 4/4 and Galvanized Shot 3/3. That native objective and stack state differ from Tenno-Hub's strict-window score, and the candidate was not replayed in Underframe. This is a shared-model build-choice signal, not native parity or broad superiority.
+- **Runtime / source:** the current optimizer run took **76.06s** in local Node, not browser Worker time. No production scoring or search code changed for this replay.
+- **Fixture:** `scripts/fixtures/tennohubD309LexPrimeCurrentUnderframeAutoBuildReplay20261214.json`; reproduction is in `BUILD_PLANNER_BENCHMARK.md`.
+
+## CURRENT CHECKPOINT — 2026-12-14 (D308 mixed-defense cross-class pair holdout)
+
+- **Sample:** seed `20261240` sampled 64 exact legal two-mod replacements around each optimizer result for 12 weapon profiles on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic strict `[0,5s)` DPS. It found **zero improving pairs across 768 legal builds**; all 12 baselines fit the eight-slot / Catalyst / three-Forma limit.
+- **Coverage:** 1,428 proposals examined from 485,016 raw tuples (**0.294%**). The sample spans rifles, a shotgun, Incarnon secondary/explosive, beam, bow, explosive primary, Archgun, companion weapon, melee, and heavy melee. This is sparse local evidence, not exhaustive search or a global-optimality / Underframe-superiority claim.
+- **Runtime:** one uncontrolled local Node run totaled **872.14s** optimizer time and **41.27s** pair scoring. Neither measures browser Worker latency.
+- **Fixture:** `scripts/fixtures/tennohubD308CorpusMixedPoolsFixedWindowPairSample20261214.json`; the reproduction command is in `BUILD_PLANNER_BENCHMARK.md`.
+
+## CURRENT CHECKPOINT — 2026-12-14 (D307 fixed-window alternate-seed exact closeout)
+
+- **Search miss and correction:** the primary fixed-window search received nine proxy-led passes plus four exact legal one-mod closeout passes. The secondary mixed-defense seed search overrode that budget to eight passes, so its result could replace the fully closed-out primary build without receiving any exact closeout. The alternate seed now uses the same nine-plus-four budget.
+- **Lex result:** on Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic / strict `[0,5s)`, Lex Prime rose from **295,871.78** to **298,696.25 DPS** by replacing Frostbite with Sure Shot (and refining the rest of the build). This is a **0.95%** gain within Tenno-Hub's local model. An exact scan of **352** legal one-mod neighbors finds no strict improvement; the candidate fits at three Forma.
+- **Cross-class exact neighborhoods:** Braton Prime remains **235,143.75 DPS** with no improvement across **223** legal moves; Gram Prime remains **59,862.38 DPS** with no improvement across **357** legal moves. Best neighbors scored 234,237.46 and 58,409.83 respectively.
+- **Runtime boundary:** single, uncontrolled local Node optimizer times were **104.71s / 68.08s / 57.79s** for Braton / Lex / Gram. These include the expanded secondary-seed closeout but are not browser Worker measurements. This is bounded local one-mod stability, not global optimality, Underframe superiority, or live-game evidence.
+- **Validation:** the full exact neighborhood audit completed for all three classes. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and `npm run build` pass; Vite transformed **1,002 modules** and emitted the existing large-chunk warning. The Vitest suite was not run for this search-pass change.
+- **Fixtures:** `scripts/fixtures/tennohubD307{BratonPrime,LexPrime,GramPrime}CorpusMixedPoolsFixedWindowNeighborhood20261214.json`.
+
+## CURRENT CHECKPOINT — 2026-12-14 (D306 eighth Viral/DoT history)
+
+- **Shared transition bound:** eligible Viral-plus-DoT encounters can preserve one additional repeated attack when the starting history set is at most 4,096 states and the complete event tree is at most 8,192 transitions. The joint history cap is now 8,192 states; ordinary encounters retain the 1,024 per-event transition guard. Larger histories still collapse to the bounded estimate.
+- **Independent eight-attack oracle:** exhaustively enumerated **6,561** no-proc/Toxin/Viral histories. Expected applications are **2.0** each; uncapped Toxin damage is **23.9870872498**. Against 10 Health, timestamp-ordered, per-history capped damage is **8.9363708496**, leaving **1.0636291504** Health. The previous bound returned **25.1192865372** uncapped and **9.0636498246** capped. The updated scorer matches the independent oracle in both cases.
+- **Cross-class search replay:** Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic / strict `[0,5s)` returned the same winners and scores as D305: Braton Prime **235,143.75**, Lex Prime **295,871.78**, and Gram Prime **59,862.38 DPS**. These are optimizer-only runs with no exact candidate neighborhood scan; they do not show local optimality or Underframe superiority.
+- **Validation:** `targetDamage.test.ts` passes **308/308** tests; `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and `npm run build` pass. The build transformed **1,002 modules** and emitted the existing large-chunk warning.
+- **Fixtures:** `scripts/fixtures/tennohubD306{BratonPrime,LexPrime,GramPrime}ViralDotEighthEventReplay20261214.json`; the independent history enumerator and regression are in `src/domain/logic/__tests__/targetDamage.test.ts`.
 
 ## CURRENT CHECKPOINT — 2026-12-14 (D305 Viral/DoT history bound and cross-class replay)
 
@@ -8,7 +619,7 @@ Last updated: 2026-12-14
 - **Independent finite-tick oracle:** one projectile has a 50% status roll split evenly between Toxin and Viral, followed over seven attacks at 0.2-second intervals. Exhaustive enumeration of all **2,187** mutually exclusive attack histories gives **1.75** expected applications of each type and **20.1130065918** cumulative uncapped Toxin damage after six ticks per Toxin proc. A 10-Health per-history cap gives **8.5557861328** expected damage and **1.4442138672** Health remaining. The former 512-state fallback scored **21.2292861938** uncapped damage (**5.55%** above the oracle); the updated branch matches both independent results.
 - **Cross-class optimizer replay:** Corpus / 2B Health / 500k Shields / 500k Overguard / 300 Armor / Realistic / strict `[0,5s)` produced legal three-Forma candidates of **235,143.75 DPS** Braton Prime, **295,871.78 DPS** Lex Prime, and **59,862.38 DPS** Gram Prime. Lex returned the same candidate twice at **295,871.78 DPS** (39.01s / 38.52s); no exact neighborhood scan was run for these optimizer-only replays.
 - **Lex comparison correction:** the D300 Lex replay used **2,000,000 Health**, while D305 used **2,000,000,000 Health**; their **320,619.35** and **295,871.78 DPS** scores were not comparable. Replaying the optimizer candidate on the D305-matched 2B-Health profile returns **295,871.78 DPS**, identical to D305 (see the D301 target-matched fixture). The apparent search miss is resolved as a target mismatch. D305 remains optimizer-only without a candidate neighborhood scan, so it does not establish local or global optimality. The Braton and Gram replays also lack exact candidate-neighborhood scans.
-- **Remaining bound:** an eighth direct event in the synthetic repeated-status shape reaches the existing 1,024-transition event limit and falls back. Larger joint histories remain bounded by that limit and the general pool-state guard.
+- **Remaining bound (updated by D306):** eligible Viral-plus-DoT histories now retain the eighth event when its complete transition tree fits the dedicated 8,192 bound. Further events or unsupported joint histories still fall back; the general 1,024-transition limit remains for other encounters.
 - **Validation:** `targetDamage.test.ts` passes **308/308** tests. `npx tsc -b --pretty false`, focused ESLint, `git diff --check`, and the **1,002-module** production build pass. The full repository suite remains open; the latest recorded one-worker attempt still has unrelated catalog and timing failures.
 - **Fixtures:** `scripts/fixtures/tennohubD305{BratonPrime,LexPrime,GramPrime}ViralDotBoundOptimizerReplay20261214.json`; exact and capped-history oracle is in `src/domain/logic/__tests__/targetDamage.test.ts`.
 

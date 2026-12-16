@@ -1,30 +1,16 @@
-import type { ModEntry } from "../domain/catalog/modCatalog";
-import type { WeaponEntry } from "../domain/catalog/weaponCatalog";
-import { optimizeBuildCore, type OptimizeGoal, type OptimizerOptions, type OptimizeResult } from "../domain/logic/buildOptimizerCore";
-
-interface OptimizeRequest {
-    id: number;
-    weapon: WeaponEntry;
-    availableMods: ModEntry[];
-    goal: OptimizeGoal;
-    slotCount: number;
-    options: OptimizerOptions;
-}
-
-interface OptimizeResponse {
-    id: number;
-    result?: OptimizeResult;
-    error?: string;
-}
+import type { OptimizeRequest, OptimizeResponse } from "./optimizerProtocol";
 
 const workerScope = self as unknown as {
     onmessage: ((event: MessageEvent<OptimizeRequest>) => void) | null;
     postMessage: (message: OptimizeResponse) => void;
 };
 
-workerScope.onmessage = (event) => {
+workerScope.onmessage = async (event) => {
     const request = event.data;
     try {
+        // Load the large calculation module inside the error boundary so
+        // startup failures can be reported to the planner.
+        const { optimizeBuildCore } = await import("../domain/logic/buildOptimizerCore");
         const result = optimizeBuildCore(
             request.weapon,
             request.availableMods,

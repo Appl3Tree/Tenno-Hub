@@ -1,0 +1,269 @@
+{
+  "method": "Realistic, strict [0,5s), 2M Health, 3000 requested armor capped to 2700, three Forma, no Arcanes. One-mod neighbors are independently replayed around the optimizer candidate. Desktop timings are not browser timings.",
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Fixed-window full-pool one-mod neighborhood audit",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "capturedMods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Capacity",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        },
+        {
+          "name": "Vile Acceleration",
+          "rank": 5
+        }
+      ],
+      "candidateMods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        }
+      ],
+      "results": {
+        "weapon": "Braton Prime",
+        "score": 74861.89781072951,
+        "captured": 34024.609666504555,
+        "neighbors": 223,
+        "bestNeighbor": 72037.61760888547,
+        "optimizerSeconds": 100.5615
+      }
+    },
+    {
+      "weapon": "Lex Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Fixed-window full-pool one-mod neighborhood audit",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "capturedMods": [
+        {
+          "name": "Galvanized Diffusion",
+          "rank": 10
+        },
+        {
+          "name": "Scorch",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Might",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Shot",
+          "rank": 10
+        },
+        {
+          "name": "Primed Target Cracker",
+          "rank": 10
+        },
+        {
+          "name": "Creeping Bullseye",
+          "rank": 5
+        }
+      ],
+      "candidateMods": [
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        }
+      ],
+      "results": {
+        "weapon": "Lex Prime",
+        "score": 39179.50075301806,
+        "captured": 16733.80909312495,
+        "neighbors": 293,
+        "bestNeighbor": 38391.1437406816,
+        "optimizerSeconds": 127.2363
+      }
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Fixed-window full-pool one-mod neighborhood audit",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "capturedMods": [
+        {
+          "name": "Condition Overload",
+          "rank": 5
+        },
+        {
+          "name": "Berserker Fury",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fever Strike",
+          "rank": 10
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Quickening",
+          "rank": 3
+        }
+      ],
+      "candidateMods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "True Steel",
+          "rank": 5
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ],
+      "results": {
+        "weapon": "Gram Prime",
+        "score": 12015.058410252375,
+        "captured": 3779.6598439638997,
+        "neighbors": 374,
+        "bestNeighbor": 11723.420531070446,
+        "optimizerSeconds": 331.7594
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "audit": "D422 cross-class seeded two-mod replacement sample",
+  "date": "2026-12-15",
+  "state": "Realistic",
+  "scoringWindow": "[0,5s)",
+  "swap": "exactly 2 installed mods for 2 distinct eligible full-catalog mods at maximum rank",
+  "samplesPerProfile": 64,
+  "sampledLegalPairsTotal": 192,
+  "rawProposalsExaminedTotal": 372,
+  "rawProposalUniverseTotal": 129612,
+  "totalRawCoveragePercent": 0.287,
+  "improvementsFoundTotal": 0,
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "health": 2000000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "seed": 20261215,
+      "optimizerCandidates": 375,
+      "candidatePool": 110,
+      "eligiblePool": 56,
+      "baselineDps": 72455.86876475817,
+      "optimizerElapsedMs": 100847.5,
+      "candidateCapacity": "59/60, 3 Forma",
+      "rawProposalUniverse": 43120,
+      "rawProposalsExamined": 178,
+      "rawCoveragePercent": 0.413,
+      "sampledLegalPairs": 64,
+      "scoringElapsedMs": 33722.5,
+      "improvementsFound": 0,
+      "bestSampleDps": 54158.901583212755,
+      "bestRemovedMods": [
+        "Primed Bane Of Grineer",
+        "Vital Sense"
+      ],
+      "bestAddedMods": [
+        "Bane Of Grineer",
+        "Vigilante Armaments"
+      ]
+    },
+    {
+      "weapon": "Lex Prime",
+      "attack": "Normal Attack",
+      "faction": "Corpus",
+      "target": {
+        "health": 2000000000,
+        "shields": 500000,
+        "overguard": 500000,
+        "armor": 300
+      },
+      "seed": 20261216,
+      "optimizerCandidates": 2692,
+      "candidatePool": 113,
+      "eligiblePool": 59,
+      "baselineDps": 320619.351356804,
+      "optimizerElapsedMs": 131097.9,
+      "candidateCapacity": "58/60, 3 Forma",
+      "rawProposalUniverse": 47908,
+      "rawProposalsExamined": 109,
+      "rawCoveragePercent": 0.228,
+      "sampledLegalPairs": 64,
+      "scoringElapsedMs": 2839.8,
+      "improvementsFound": 0,
+      "bestSampleDps": 217996.1261104647,
+      "bestRemovedMods": [
+        "Pistol Elementalist",
+        "Magnetic Might"
+      ],
+      "bestAddedMods": [
+        "Galvanized Shot",
+        "Pistol Pestilence"
+      ]
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "health": 2100000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 2700
+      },
+      "seed": 20261217,
+      "optimizerCandidates": 1070,
+      "candidatePool": 112,
+      "eligiblePool": 53,
+      "baselineDps": 12015.058410252375,
+      "optimizerElapsedMs": 444811.7,
+      "candidateCapacity": "60/60, 1 Forma",
+      "rawProposalUniverse": 38584,
+      "rawProposalsExamined": 85,
+      "rawCoveragePercent": 0.22,
+      "sampledLegalPairs": 64,
+      "scoringElapsedMs": 45098,
+      "improvementsFound": 0,
+      "bestSampleDps": 8671.86146494696,
+      "bestRemovedMods": [
+        "Primed Smite Grineer",
+        "True Steel"
+      ],
+      "bestAddedMods": [
+        "Carnis Mandible",
+        "Galvanized Steel"
+      ]
+    }
+  ]
+}

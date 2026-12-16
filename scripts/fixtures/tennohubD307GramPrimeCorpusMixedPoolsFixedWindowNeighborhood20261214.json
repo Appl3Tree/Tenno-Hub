@@ -1,0 +1,299 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Gram Prime",
+    "category": "Melee",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Corpus",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000000,
+      "shields": 500000,
+      "overguard": 500000,
+      "armor": 300
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "tennoHubOptimizer",
+    "requestedMods": null,
+    "mods": [
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Voltaic Strike",
+        "rank": 3
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "True Steel",
+        "rank": 5
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "",
+      "",
+      "naramon",
+      "",
+      "madurai",
+      "madurai"
+    ],
+    "capacity": {
+      "used": 57,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 59862.38301234446,
+      "damageInWindow": 299311.9150617223,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 7,
+        "attackCountLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 220122.29926668998,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 238406.49687310436,
+          "shields": 7056.615831167531,
+          "health": 1136.2392126155346
+        },
+        "statusApplicationsByType": {
+          "impact": 0.24039024390243904,
+          "puncture": 0.08013008130081303,
+          "slash": 0.9615609756097562,
+          "toxin": 2.123447154471545,
+          "magnetic": 1.5224715447154475,
+          "electricity": 0.09973890033655552
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 41471.20386020561,
+          "shields": 492943.3841688324,
+          "health": 1999998863.7607875
+        },
+        "remainingArmorAfterBaseStrip": 300,
+        "totalDamage": 466721.65118357737,
+        "damagePerAttack": 66674.5215976539,
+        "damagePerSecond": 93344.33023671547
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 299311.9150617223,
+        "damagePerSecond": 59862.38301234446,
+        "directDamageByPool": {
+          "overguard": 220122.29926668998,
+          "shields": 0,
+          "health": 0
+        },
+        "statusDamageByPool": {
+          "overguard": 79189.61579503228,
+          "shields": 0,
+          "health": 0
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 57788.9,
+        "score": {
+          "damagePerSecond": 59862.38301234446,
+          "damageInWindow": 299311.9150617223,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 1723,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 1723
+  },
+  "tennoHubOptimizerBaseline": null,
+  "exactLegalOneModNeighbors": 357,
+  "exactScoresComputed": 357,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 58409.82912838676,
+    "damageInWindow": 292049.1456419338,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Organ Shatter",
+      "incoming": "Amalgam Organ Shatter"
+    }
+  },
+  "improvesBaseline": false,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 58409.82912838676,
+      "damageInWindow": 292049.1456419338,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Organ Shatter",
+        "incoming": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "damagePerSecond": 57864.93347655935,
+      "damageInWindow": 289324.66738279676,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "True Steel",
+        "incoming": "Galvanized Steel"
+      }
+    },
+    {
+      "damagePerSecond": 56757.511328748624,
+      "damageInWindow": 283787.5566437431,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Voltaic Strike",
+        "incoming": "Shocking Touch"
+      }
+    },
+    {
+      "damagePerSecond": 56757.511328748624,
+      "damageInWindow": 283787.5566437431,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Vicious Frost",
+        "incoming": "North Wind"
+      }
+    },
+    {
+      "damagePerSecond": 54068.64008707325,
+      "damageInWindow": 270343.20043536625,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fever Strike",
+        "incoming": "North Wind"
+      }
+    },
+    {
+      "damagePerSecond": 54068.64008707325,
+      "damageInWindow": 270343.20043536625,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fever Strike",
+        "incoming": "Shocking Touch"
+      }
+    },
+    {
+      "damagePerSecond": 51935.06815320176,
+      "damageInWindow": 259675.34076600883,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fever Strike",
+        "incoming": "Condition Overload"
+      }
+    },
+    {
+      "damagePerSecond": 51914.273845303185,
+      "damageInWindow": 259571.36922651593,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fury",
+        "incoming": "Fury"
+      }
+    },
+    {
+      "damagePerSecond": 51914.273845303185,
+      "damageInWindow": 259571.36922651593,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fury",
+        "incoming": "Gladiator Vice"
+      }
+    },
+    {
+      "damagePerSecond": 51629.08570879133,
+      "damageInWindow": 258145.42854395666,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "True Steel",
+        "incoming": "Condition Overload"
+      }
+    }
+  ]
+}

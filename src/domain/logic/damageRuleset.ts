@@ -292,6 +292,13 @@ export function factionDamageTypeModifier(faction: string, damageType: DamageTyp
     return FACTION_DAMAGE_TYPE_MODIFIERS[faction.trim().toLowerCase()]?.[damageType] ?? 0;
 }
 
+// Only absorb floating-point arithmetic noise at an integer boundary.
+function snapTickBoundary(value: number): number {
+    const nearest = Math.round(value);
+    const roundoff = 4 * Number.EPSILON * Math.max(1, Math.abs(value));
+    return Math.abs(value - nearest) <= roundoff ? nearest : value;
+}
+
 /** Count the one-second ticks that occur before this proc expires. */
 export function countStatusDamageTicks(type: StatusDamageType, durationSeconds: number): number {
     const rule = STATUS_EFFECT_RULES[type];
@@ -304,14 +311,14 @@ export function countStatusDamageTicks(type: StatusDamageType, durationSeconds: 
 
     // Electricity and Gas tick at t=0 and expire before a tick exactly at duration.
     if (rule.firstTickSeconds === 0) {
-        return Math.max(0, Math.ceil(durationSeconds));
+        return Math.max(1, Math.ceil(snapTickBoundary(durationSeconds)));
     }
     // Slash, Heat, and Toxin tick at t=1 and include a tick at their expiry time.
-    return Math.max(0, Math.floor(durationSeconds - rule.firstTickSeconds + 1e-9) + 1);
+    return Math.max(0, Math.floor(snapTickBoundary(durationSeconds - rule.firstTickSeconds)) + 1);
 }
 
 /**
- * Count periodic DoT ticks that land during a finite encounter when proc
+ * Count periodic DoT ticks in the half-open interval [0, encounterDurationSeconds) when proc
  * opportunities occur at a regular weapon cadence starting at t=0. Independent
  * Slash/Toxin instances can use this exact schedule sum without simulating each
  * proc. It intentionally does not model weapon-specific burst spacing.
@@ -336,10 +343,10 @@ export function countFiniteEncounterStatusTicks(
     for (let tickIndex = 0; tickIndex < tickCount; tickIndex++) {
         const tickAge = firstTick + tickIndex;
         const latestProcTime = encounterDurationSeconds - tickAge;
-        if (latestProcTime < 0) continue;
-        // Proc opportunities at 0, 1/r, 2/r, ...; tolerate floating-point
-        // noise where a tick lands exactly at the encounter boundary.
-        total += Math.floor(latestProcTime * procsPerSecond + 1e-9) + 1;
+        if (latestProcTime <= 0) continue;
+        // Proc opportunities occur at 0, 1/r, 2/r, ... . A tick at the
+        // encounter endpoint is outside the window, including at integer cadence.
+        total += Math.max(1, Math.ceil(snapTickBoundary(latestProcTime * procsPerSecond)));
     }
     return total;
 }
@@ -424,10 +431,9 @@ export function statusDotTickDamage(
 export function enemyArmorDamageMultiplier(netArmor: number): number {
     const armor = Number.isFinite(netArmor) ? Math.max(0, netArmor) : 0;
     if (armor <= 0) return 1;
-    if (armor <= STANDARD_ENEMY_ARMOR_CAP) {
-        return Math.max(0, 1 - 0.9 * Math.sqrt(armor / STANDARD_ENEMY_ARMOR_CAP));
-    }
-    return 300 / (armor + 300);
+    // Standard enemy armor is capped by level scaling. Keep custom values above
+    // that cap on the same maximum 90% damage reduction curve.
+    return 1 - 0.9 * Math.sqrt(Math.min(armor, STANDARD_ENEMY_ARMOR_CAP) / STANDARD_ENEMY_ARMOR_CAP);
 }
 
 /** Apply the standard armor rule to per-type health damage, including its 1-point floor. */

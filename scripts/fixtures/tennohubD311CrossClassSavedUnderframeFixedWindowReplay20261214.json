@@ -1,0 +1,311 @@
+{
+  "date": "2026-12-14",
+  "objective": "Tenno-Hub Realistic strict [0,5s) DPS, no Arcane/Exilus, 8 slots, Catalyst, 3 Forma maximum",
+  "boundary": "Shared local scorer only; native objectives and conditional stacks differ. No fresh native replay.",
+  "profiles": [
+    {
+      "weapon": "Braton Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Fixed-window full-pool one-mod neighborhood audit",
+        "health": 2000000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "source": "scripts/fixtures/underframeBratonOptimizerAutoBuild20261201.json",
+      "saved": {
+        "mods": [
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          },
+          {
+            "name": "Magnetic Capacity",
+            "rank": 3
+          },
+          {
+            "name": "Primed Bane of Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Split Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Vile Acceleration",
+            "rank": 5
+          }
+        ],
+        "dps": 30700.013425714114,
+        "capacity": {
+          "used": 59,
+          "limit": 60,
+          "legal": true,
+          "formaCount": 3
+        }
+      },
+      "optimizer": {
+        "mods": [
+          {
+            "name": "Malignant Force",
+            "rank": 3
+          },
+          {
+            "name": "Rime Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Thermite Rounds",
+            "rank": 3
+          },
+          {
+            "name": "Caustic Induction",
+            "rank": 3
+          },
+          {
+            "name": "Primed Bane Of Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Vital Sense",
+            "rank": 5
+          },
+          {
+            "name": "Serration",
+            "rank": 10
+          },
+          {
+            "name": "Split Chamber",
+            "rank": 5
+          }
+        ],
+        "dps": 72455.86876475817,
+        "capacity": {
+          "used": 59,
+          "limit": 60,
+          "legal": true,
+          "formaCount": 3
+        },
+        "localNodeMs": 84080.9
+      },
+      "savedOneModAudit": {
+        "moves": 223,
+        "bestDps": 56806.87193514013
+      }
+    },
+    {
+      "weapon": "Cedo",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "description": "Fixed-window full-pool one-mod neighborhood audit",
+        "health": 2000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 3000
+      },
+      "source": "scripts/fixtures/underframeCedoFixedWindowCapture.json",
+      "saved": {
+        "mods": [
+          {
+            "name": "Primed Charged Shell",
+            "rank": 10
+          },
+          {
+            "name": "Toxic Barrage",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Hell",
+            "rank": 10
+          },
+          {
+            "name": "Primed Point Blank",
+            "rank": 10
+          },
+          {
+            "name": "Amalgam Shotgun Barrage",
+            "rank": 5
+          },
+          {
+            "name": "Accelerated Blast",
+            "rank": 3
+          },
+          {
+            "name": "Galvanized Savvy",
+            "rank": 10
+          },
+          {
+            "name": "Frail Momentum",
+            "rank": 5
+          }
+        ],
+        "dps": 9684.981004745114,
+        "capacity": {
+          "used": 60,
+          "limit": 60,
+          "legal": true,
+          "formaCount": 3
+        }
+      },
+      "optimizer": {
+        "mods": [
+          {
+            "name": "Primed Cleanse Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Hell's Chamber",
+            "rank": 5
+          },
+          {
+            "name": "Primed Charged Shell",
+            "rank": 10
+          },
+          {
+            "name": "Toxic Barrage",
+            "rank": 3
+          },
+          {
+            "name": "Scattering Inferno",
+            "rank": 3
+          },
+          {
+            "name": "Vigilante Armaments",
+            "rank": 5
+          },
+          {
+            "name": "Shotgun Barrage",
+            "rank": 5
+          },
+          {
+            "name": "Primed Point Blank",
+            "rank": 10
+          }
+        ],
+        "dps": 27512.18021457058,
+        "capacity": {
+          "used": 58,
+          "limit": 60,
+          "legal": true,
+          "formaCount": 3
+        },
+        "localNodeMs": 27906.2
+      },
+      "savedOneModAudit": {
+        "moves": 302,
+        "bestDps": 16594.74710333879
+      }
+    },
+    {
+      "weapon": "Gram Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": {
+        "health": 2100000000,
+        "shields": 0,
+        "overguard": 0,
+        "armor": 2700
+      },
+      "source": "scripts/fixtures/underframeGramPrimeAutoBuild20261128.json",
+      "previousCandidateSource": "scripts/fixtures/tennohubD288GramPrimeUnderframeFixedWindowReplay20261214.json",
+      "saved": {
+        "label": "underframe",
+        "requests": [
+          {
+            "name": "Primed Fever Strike",
+            "rank": 10
+          },
+          {
+            "name": "Vicious Frost",
+            "rank": 3
+          },
+          {
+            "name": "Volcanic Edge",
+            "rank": 3
+          },
+          {
+            "name": "Condition Overload",
+            "rank": 5
+          },
+          {
+            "name": "Berserker Fury",
+            "rank": 5
+          },
+          {
+            "name": "Galvanized Steel",
+            "rank": 10
+          },
+          {
+            "name": "Primed Smite Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Quickening",
+            "rank": 3
+          }
+        ],
+        "strictDps": 3779.6598439638997,
+        "capacity": 57,
+        "forma": 3,
+        "legal": true
+      },
+      "previousTennoHubCandidate": {
+        "label": "tennoHubPrevious",
+        "requests": [
+          {
+            "name": "Primed Fury",
+            "rank": 10
+          },
+          {
+            "name": "Primed Smite Grineer",
+            "rank": 10
+          },
+          {
+            "name": "Virulent Scourge",
+            "rank": 3
+          },
+          {
+            "name": "Vicious Frost",
+            "rank": 3
+          },
+          {
+            "name": "Volcanic Edge",
+            "rank": 3
+          },
+          {
+            "name": "Primed Pressure Point",
+            "rank": 10
+          },
+          {
+            "name": "True Steel",
+            "rank": 5
+          },
+          {
+            "name": "Organ Shatter",
+            "rank": 5
+          }
+        ],
+        "strictDps": 8980.270031217053,
+        "capacity": 52,
+        "forma": 3,
+        "legal": true
+      },
+      "optimizerRun": "Stopped after exceeding audit budget; fixed lists only."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "method": {
+    "date": "2026-12-16",
+    "objective": "Five-second strict-window local DPS; native results are Underframe Luck Averaged DPS.",
+    "boundary": "Native Galvanized Diffusion 4/4 and Galvanized Shot 3/3 were active. The local Realistic mode starts without prior kills; Fully Stacked supplies maintained stacks. Different models and native scoring mean this is one build-choice comparison, not general parity.",
+    "nativeCapacity": "Both native layouts fit within three Forma. Tenno-Hub candidate used 60/60 locally; native displayed 0/60 remaining. Underframe list used 54/60 locally; native displayed 3/60 remaining.",
+    "nameMapping": "Underframe displays Caustic Scope; the same catalog identity is named Caustic Fortuity in the current local feed. The scratch was restored after testing."
+  },
+  "profiles": [
+    {
+      "weapon": "Lex Prime",
+      "attack": "Normal Attack",
+      "faction": "Grineer",
+      "target": { "health": 2000000, "shields": 0, "overguard": 0, "armor": 2700 },
+      "nativeLuckAveragedDps": { "captured": 82895, "candidate": 162328 },
+      "capturedMods": [
+        { "name": "Deep Freeze", "rank": 5 },
+        { "name": "Pistol Pestilence", "rank": 3 },
+        { "name": "Primed Heated Charge", "rank": 10 },
+        { "name": "Galvanized Diffusion", "rank": 10 },
+        { "name": "Galvanized Shot", "rank": 10 },
+        { "name": "Kinbound Gunslinger", "rank": 10 },
+        { "name": "Caustic Fortuity", "rank": 3 }
+      ],
+      "candidateMods": [
+        { "name": "Primed Expel Grineer", "rank": 10 },
+        { "name": "Ice Storm", "rank": 3 },
+        { "name": "Pistol Pestilence", "rank": 3 },
+        { "name": "Scorch", "rank": 3 },
+        { "name": "Primed Target Cracker", "rank": 10 },
+        { "name": "Caustic Fortuity", "rank": 3 },
+        { "name": "Galvanized Diffusion", "rank": 10 },
+        { "name": "Galvanized Shot", "rank": 10 }
+      ]
+    }
+  ]
+}

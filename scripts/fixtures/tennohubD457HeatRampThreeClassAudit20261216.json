@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-16",
+  "model": "strict [0,5s) DPS",
+  "faction": "Grineer",
+  "health": 2000000,
+  "armor": 2700,
+  "shields": 0,
+  "overguard": 0,
+  "state": "realistic",
+  "formaLimit": 3,
+  "results": [
+    {
+      "weapon": "BratonPrime",
+      "attack": "Normal Attack",
+      "damagePerSecond": 74861.89781072951,
+      "legalNeighbors": 223,
+      "improves": false,
+      "capacity": {
+        "used": 59,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "mods": [
+        {
+          "name": "Malignant Force",
+          "rank": 3
+        },
+        {
+          "name": "Rime Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Thermite Rounds",
+          "rank": 3
+        },
+        {
+          "name": "Caustic Induction",
+          "rank": 3
+        },
+        {
+          "name": "Primed Bane Of Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Vital Sense",
+          "rank": 5
+        },
+        {
+          "name": "Serration",
+          "rank": 10
+        },
+        {
+          "name": "Split Chamber",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "weapon": "LexPrime",
+      "attack": "Normal Attack",
+      "damagePerSecond": 39179.50075301806,
+      "legalNeighbors": 293,
+      "improves": false,
+      "capacity": {
+        "used": 60,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "mods": [
+        {
+          "name": "Hornet Strike",
+          "rank": 10
+        },
+        {
+          "name": "Pistol Pestilence",
+          "rank": 3
+        },
+        {
+          "name": "Frostbite",
+          "rank": 3
+        },
+        {
+          "name": "Primed Heated Charge",
+          "rank": 10
+        },
+        {
+          "name": "Ice Storm",
+          "rank": 3
+        },
+        {
+          "name": "Primed Expel Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Semi-Pistol Cannonade",
+          "rank": 5
+        },
+        {
+          "name": "Barrel Diffusion",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "weapon": "GramPrime",
+      "attack": "Normal Attack",
+      "damagePerSecond": 12015.058410252375,
+      "legalNeighbors": 374,
+      "improves": false,
+      "capacity": {
+        "used": 52,
+        "limit": 60,
+        "legal": true,
+        "formaCount": 3
+      },
+      "mods": [
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        },
+        {
+          "name": "Primed Smite Grineer",
+          "rank": 10
+        },
+        {
+          "name": "Virulent Scourge",
+          "rank": 3
+        },
+        {
+          "name": "Vicious Frost",
+          "rank": 3
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "True Steel",
+          "rank": 5
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        }
+      ]
+    }
+  ]
+}

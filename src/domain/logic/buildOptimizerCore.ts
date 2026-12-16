@@ -8,7 +8,7 @@
 //            placement, with capacity constraints included during candidate search.
 
 import type { WeaponEntry, WeaponAttack } from "../catalog/weaponCatalog";
-import { isBurstTriggerType, withSelectedAttack } from "../catalog/weaponRules";
+import { withSelectedAttack } from "../catalog/weaponRules";
 import type { ConditionalTrigger, ModEntry, ModEffect, PrimaryDamageElement } from "../catalog/modCatalog";
 import { emptyEffect, getUnmodeledDamageEffectLines, getUnmodeledScoringEffectLines, isAcidShellsBurstContextSupported, isCombustionBeamBurstContextSupported, isThermomagneticShellsBurstContextSupported, isVulcanBlitzBurstContextSupported, ACID_SHELLS_MOD_PATH, AMALGAM_JAVLOK_MAGAZINE_WARP_MOD_PATH, AMALGAM_RIPKAS_TRUE_STEEL_MOD_PATH, BHISAJ_BAL_MOD_PATH, COMBUSTION_BEAM_MOD_PATH, CRITICAL_MUTATION_MOD_PATH, FLUX_OVERDRIVE_MOD_PATH, PRECISION_STRIKE_MOD_PATH, SENTIENT_BARRAGE_MOD_PATH, SWIPE_MOD_PATH, THERMAGNETIC_SHELLS_MOD_PATH, VILE_DISCHARGE_MOD_PATH, VULCAN_BLITZ_MOD_PATH, NECROPHAGIC_VIGOR_MOD_PATH } from "../catalog/modEffectUtils";
 import { ENERGY_CHANNEL_MOD_PATH, isVolatileVariantDirectSequenceContextSupported, VOLATILE_VARIANT_MOD_PATH } from "../catalog/modEffectUtils";
@@ -42,6 +42,7 @@ import {
     normalizeElectricGasNeighborCounts,
     factionDamageTypeModifier,
     enemyArmorDamageMultiplier,
+    STANDARD_ENEMY_ARMOR_CAP,
     type DamageType,
     type StatusDamageType,
 } from "./damageRuleset";
@@ -691,7 +692,7 @@ export function getTargetProfileAssumptions(
     const effectiveHealth = Math.max(0, target.effectiveHealth);
     const overguardShare = target.overguardShare ?? 0;
     return {
-        armor: Math.max(0, target.armor),
+        armor: Math.min(STANDARD_ENEMY_ARMOR_CAP, Math.max(0, target.armor)),
         health: Math.max(0, target.health ?? effectiveHealth * target.healthShare),
         shields: Math.max(0, target.shields ?? effectiveHealth * target.shieldShare),
         overguard: Math.max(0, target.overguard ?? effectiveHealth * overguardShare),
@@ -1443,194 +1444,196 @@ function scoreEffectsCore(
     // Acid Shells is a Sobek on-kill explosion. The bounded Burst group
     // estimate emits one non-critical, non-status explosion only when the
     // expected direct Normal Attack hit kills a fresh health-only primary.
-    const acidShellsEffect = effects.reduce((total, effect) => ({
-        acidShellsCorrosiveDamage: total.acidShellsCorrosiveDamage + (effect?.acidShellsCorrosiveDamage ?? 0),
-        acidShellsMaxHealthPercent: total.acidShellsMaxHealthPercent + (effect?.acidShellsMaxHealthPercent ?? 0),
-        acidShellsRadiusMeters: Math.max(total.acidShellsRadiusMeters, effect?.acidShellsRadiusMeters ?? 0),
-    }), {
-        acidShellsCorrosiveDamage: 0,
-        acidShellsMaxHealthPercent: 0,
-        acidShellsRadiusMeters: 0,
-    });
-    const acidShellsEnemyCount = normalizeAcidShellsEnemyCount(targetProfileOverride?.nearbyAcidShellsEnemyCount);
-    const acidShellsAverageDistance = normalizeAcidShellsAverageDistanceMeters(
-        targetProfileOverride?.nearbyAcidShellsAverageDistanceMeters,
-    );
-    const acidShellsContext = {
-        selectedWeaponName: weapon.name,
-        selectedAttackName: weapon.selectedAttackName,
-        selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
-        targetHasOverguard: pools.overguard > 0,
-        targetHasShields: pools.shields > 0,
-        selectedAcidShellsEnemyCount: acidShellsEnemyCount,
-        selectedAcidShellsAverageDistanceMeters: acidShellsAverageDistance,
-        selectedGoal: goal,
-    };
-    if (isAcidShellsBurstContextSupported(acidShellsEffect, acidShellsContext)) {
-        const falloff = acidShellsEffect.acidShellsRadiusMeters > 0
-            ? Math.max(0, 1 - acidShellsAverageDistance / acidShellsEffect.acidShellsRadiusMeters)
-            : 0;
-        const expectedPrimaryHit = calculateDirectDamageToInitialPools({
-            damageByType: modded.damageBreakdown,
-            health: pools.health,
-            shields: pools.shields,
-            overguard: pools.overguard,
-            armor: pools.armor,
-            armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
-            faction: targetFaction,
-            factionDamageBonus: modded.factionDamageBonus,
-            viralHealthDamageBonus: modded.viralHealthDamageBonus,
-            magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
-            expectedHitDamageMultiplier: critMultiplier,
-            expectedDamageMultiplier: modded.damageWeightedMultishot,
-            singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
-            damageRampMultiplier,
+    if (goal === "burst") {
+        const acidShellsEffect = effects.reduce((total, effect) => ({
+            acidShellsCorrosiveDamage: total.acidShellsCorrosiveDamage + (effect?.acidShellsCorrosiveDamage ?? 0),
+            acidShellsMaxHealthPercent: total.acidShellsMaxHealthPercent + (effect?.acidShellsMaxHealthPercent ?? 0),
+            acidShellsRadiusMeters: Math.max(total.acidShellsRadiusMeters, effect?.acidShellsRadiusMeters ?? 0),
+        }), {
+            acidShellsCorrosiveDamage: 0,
+            acidShellsMaxHealthPercent: 0,
+            acidShellsRadiusMeters: 0,
         });
-        if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
-            const maxHealthProxy = Number.isFinite(targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath)
-                ? Math.max(0, targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath ?? 0)
-                : pools.health;
-            const neighborHit = calculateDirectDamageToInitialPools({
-                damageByType: {
-                    corrosive: acidShellsEffect.acidShellsCorrosiveDamage * falloff,
-                    blast: maxHealthProxy * acidShellsEffect.acidShellsMaxHealthPercent * falloff,
-                },
+        const acidShellsEnemyCount = normalizeAcidShellsEnemyCount(targetProfileOverride?.nearbyAcidShellsEnemyCount);
+        const acidShellsAverageDistance = normalizeAcidShellsAverageDistanceMeters(
+            targetProfileOverride?.nearbyAcidShellsAverageDistanceMeters,
+        );
+        const acidShellsContext = {
+            selectedWeaponName: weapon.name,
+            selectedAttackName: weapon.selectedAttackName,
+            selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
+            targetHasOverguard: pools.overguard > 0,
+            targetHasShields: pools.shields > 0,
+            selectedAcidShellsEnemyCount: acidShellsEnemyCount,
+            selectedAcidShellsAverageDistanceMeters: acidShellsAverageDistance,
+            selectedGoal: goal,
+        };
+        if (isAcidShellsBurstContextSupported(acidShellsEffect, acidShellsContext)) {
+            const falloff = acidShellsEffect.acidShellsRadiusMeters > 0
+                ? Math.max(0, 1 - acidShellsAverageDistance / acidShellsEffect.acidShellsRadiusMeters)
+                : 0;
+            const expectedPrimaryHit = calculateDirectDamageToInitialPools({
+                damageByType: modded.damageBreakdown,
                 health: pools.health,
                 shields: pools.shields,
                 overguard: pools.overguard,
                 armor: pools.armor,
+                armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
                 faction: targetFaction,
                 factionDamageBonus: modded.factionDamageBonus,
-                expectedHitDamageMultiplier: 1,
-                expectedDamageMultiplier: 1,
+                viralHealthDamageBonus: modded.viralHealthDamageBonus,
+                magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
+                expectedHitDamageMultiplier: critMultiplier,
+                expectedDamageMultiplier: modded.damageWeightedMultishot,
+                singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
+                damageRampMultiplier,
             });
-            score += neighborHit.totalDamage * acidShellsEnemyCount * modded.burstFireRate;
+            if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
+                const maxHealthProxy = Number.isFinite(targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath)
+                    ? Math.max(0, targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath ?? 0)
+                    : pools.health;
+                const neighborHit = calculateDirectDamageToInitialPools({
+                    damageByType: {
+                        corrosive: acidShellsEffect.acidShellsCorrosiveDamage * falloff,
+                        blast: maxHealthProxy * acidShellsEffect.acidShellsMaxHealthPercent * falloff,
+                    },
+                    health: pools.health,
+                    shields: pools.shields,
+                    overguard: pools.overguard,
+                    armor: pools.armor,
+                    faction: targetFaction,
+                    factionDamageBonus: modded.factionDamageBonus,
+                    expectedHitDamageMultiplier: 1,
+                    expectedDamageMultiplier: 1,
+                });
+                score += neighborHit.totalDamage * acidShellsEnemyCount * modded.burstFireRate;
+            }
         }
-    }
 
-    // Thermagnetic Shells scores one rank-scaled Magnetic/Max-Health Blast
-    // explosion for each expected direct kill in a bounded Detron Burst group.
-    const thermomagneticShellsEffect = effects.reduce((total, effect) => ({
-        thermomagneticShellsMagneticDamage: total.thermomagneticShellsMagneticDamage + (effect?.thermomagneticShellsMagneticDamage ?? 0),
-        thermomagneticShellsMaxHealthPercent: total.thermomagneticShellsMaxHealthPercent + (effect?.thermomagneticShellsMaxHealthPercent ?? 0),
-        thermomagneticShellsRadiusMeters: Math.max(total.thermomagneticShellsRadiusMeters, effect?.thermomagneticShellsRadiusMeters ?? 0),
-    }), {
-        thermomagneticShellsMagneticDamage: 0,
-        thermomagneticShellsMaxHealthPercent: 0,
-        thermomagneticShellsRadiusMeters: 0,
-    });
-    const thermomagneticShellsEnemyCount = normalizeThermomagneticShellsEnemyCount(
-        targetProfileOverride?.nearbyThermomagneticShellsEnemyCount,
-    );
-    const thermomagneticShellsAverageDistance = normalizeThermomagneticShellsAverageDistanceMeters(
-        targetProfileOverride?.nearbyThermomagneticShellsAverageDistanceMeters,
-    );
-    const thermomagneticShellsContext = {
-        selectedWeaponName: weapon.name,
-        selectedAttackName: weapon.selectedAttackName,
-        selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
-        targetHasOverguard: pools.overguard > 0,
-        targetHasShields: pools.shields > 0,
-        selectedThermomagneticShellsEnemyCount: thermomagneticShellsEnemyCount,
-        selectedThermomagneticShellsAverageDistanceMeters: thermomagneticShellsAverageDistance,
-        selectedGoal: goal,
-    };
-    if (isThermomagneticShellsBurstContextSupported(thermomagneticShellsEffect, thermomagneticShellsContext)) {
-        const falloff = thermomagneticShellsEffect.thermomagneticShellsRadiusMeters > 0
-            ? Math.max(0, 1 - thermomagneticShellsAverageDistance / thermomagneticShellsEffect.thermomagneticShellsRadiusMeters)
-            : 0;
-        const expectedPrimaryHit = calculateDirectDamageToInitialPools({
-            damageByType: modded.damageBreakdown,
-            health: pools.health,
-            shields: pools.shields,
-            overguard: pools.overguard,
-            armor: pools.armor,
-            armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
-            faction: targetFaction,
-            factionDamageBonus: modded.factionDamageBonus,
-            viralHealthDamageBonus: modded.viralHealthDamageBonus,
-            magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
-            expectedHitDamageMultiplier: critMultiplier,
-            expectedDamageMultiplier: modded.damageWeightedMultishot,
-            singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
-            damageRampMultiplier,
+        // Thermagnetic Shells scores one rank-scaled Magnetic/Max-Health Blast
+        // explosion for each expected direct kill in a bounded Detron Burst group.
+        const thermomagneticShellsEffect = effects.reduce((total, effect) => ({
+            thermomagneticShellsMagneticDamage: total.thermomagneticShellsMagneticDamage + (effect?.thermomagneticShellsMagneticDamage ?? 0),
+            thermomagneticShellsMaxHealthPercent: total.thermomagneticShellsMaxHealthPercent + (effect?.thermomagneticShellsMaxHealthPercent ?? 0),
+            thermomagneticShellsRadiusMeters: Math.max(total.thermomagneticShellsRadiusMeters, effect?.thermomagneticShellsRadiusMeters ?? 0),
+        }), {
+            thermomagneticShellsMagneticDamage: 0,
+            thermomagneticShellsMaxHealthPercent: 0,
+            thermomagneticShellsRadiusMeters: 0,
         });
-        if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
-            const maxHealthProxy = Number.isFinite(targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath)
-                ? Math.max(0, targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath ?? 0)
-                : pools.health / (targetProfileOverride?.isSteelPathTarget === true ? 2.5 : 1);
-            const neighborHit = calculateDirectDamageToInitialPools({
-                damageByType: {
-                    magnetic: thermomagneticShellsEffect.thermomagneticShellsMagneticDamage * falloff,
-                    blast: maxHealthProxy * thermomagneticShellsEffect.thermomagneticShellsMaxHealthPercent * falloff,
-                },
+        const thermomagneticShellsEnemyCount = normalizeThermomagneticShellsEnemyCount(
+            targetProfileOverride?.nearbyThermomagneticShellsEnemyCount,
+        );
+        const thermomagneticShellsAverageDistance = normalizeThermomagneticShellsAverageDistanceMeters(
+            targetProfileOverride?.nearbyThermomagneticShellsAverageDistanceMeters,
+        );
+        const thermomagneticShellsContext = {
+            selectedWeaponName: weapon.name,
+            selectedAttackName: weapon.selectedAttackName,
+            selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
+            targetHasOverguard: pools.overguard > 0,
+            targetHasShields: pools.shields > 0,
+            selectedThermomagneticShellsEnemyCount: thermomagneticShellsEnemyCount,
+            selectedThermomagneticShellsAverageDistanceMeters: thermomagneticShellsAverageDistance,
+            selectedGoal: goal,
+        };
+        if (isThermomagneticShellsBurstContextSupported(thermomagneticShellsEffect, thermomagneticShellsContext)) {
+            const falloff = thermomagneticShellsEffect.thermomagneticShellsRadiusMeters > 0
+                ? Math.max(0, 1 - thermomagneticShellsAverageDistance / thermomagneticShellsEffect.thermomagneticShellsRadiusMeters)
+                : 0;
+            const expectedPrimaryHit = calculateDirectDamageToInitialPools({
+                damageByType: modded.damageBreakdown,
                 health: pools.health,
                 shields: pools.shields,
                 overguard: pools.overguard,
                 armor: pools.armor,
+                armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
                 faction: targetFaction,
                 factionDamageBonus: modded.factionDamageBonus,
-                expectedHitDamageMultiplier: 1,
-                expectedDamageMultiplier: 1,
+                viralHealthDamageBonus: modded.viralHealthDamageBonus,
+                magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
+                expectedHitDamageMultiplier: critMultiplier,
+                expectedDamageMultiplier: modded.damageWeightedMultishot,
+                singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
+                damageRampMultiplier,
             });
-            score += neighborHit.totalDamage * thermomagneticShellsEnemyCount * modded.burstFireRate;
+            if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
+                const maxHealthProxy = Number.isFinite(targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath)
+                    ? Math.max(0, targetProfileOverride?.acidShellsMaxHealthBeforeSteelPath ?? 0)
+                    : pools.health / (targetProfileOverride?.isSteelPathTarget === true ? 2.5 : 1);
+                const neighborHit = calculateDirectDamageToInitialPools({
+                    damageByType: {
+                        magnetic: thermomagneticShellsEffect.thermomagneticShellsMagneticDamage * falloff,
+                        blast: maxHealthProxy * thermomagneticShellsEffect.thermomagneticShellsMaxHealthPercent * falloff,
+                    },
+                    health: pools.health,
+                    shields: pools.shields,
+                    overguard: pools.overguard,
+                    armor: pools.armor,
+                    faction: targetFaction,
+                    factionDamageBonus: modded.factionDamageBonus,
+                    expectedHitDamageMultiplier: 1,
+                    expectedDamageMultiplier: 1,
+                });
+                score += neighborHit.totalDamage * thermomagneticShellsEnemyCount * modded.burstFireRate;
+            }
         }
-    }
 
-    // Combustion Beam emits one flat Blast event after a qualifying primary
-    // Beam kill. Keep it separate from weapon damage: the sourced explosion
-    // has no crit/status chance and only inherits faction damage bonuses.
-    const combustionBeamEffect = effects.reduce((total, effect) => ({
-        combustionBeamBlastDamage: total.combustionBeamBlastDamage + (effect?.combustionBeamBlastDamage ?? 0),
-        combustionBeamRadiusMeters: Math.max(total.combustionBeamRadiusMeters, effect?.combustionBeamRadiusMeters ?? 0),
-    }), { combustionBeamBlastDamage: 0, combustionBeamRadiusMeters: 0 });
-    const combustionBeamEnemyCount = normalizeCombustionBeamEnemyCount(
-        targetProfileOverride?.nearbyCombustionBeamEnemyCount,
-    );
-    const combustionBeamAverageDistance = normalizeCombustionBeamAverageDistanceMeters(
-        targetProfileOverride?.nearbyCombustionBeamAverageDistanceMeters,
-    );
-    const combustionBeamContext = {
-        selectedWeaponHasBeamCompatibility: weapon.tags.includes("BEAM"),
-        selectedAttackName: weapon.selectedAttackName,
-        selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
-        targetHasOverguard: pools.overguard > 0,
-        targetHasShields: pools.shields > 0,
-        selectedGoal: goal,
-        selectedCombustionBeamEnemyCount: combustionBeamEnemyCount,
-        selectedCombustionBeamAverageDistanceMeters: combustionBeamAverageDistance,
-    };
-    if (isCombustionBeamBurstContextSupported(combustionBeamEffect, combustionBeamContext)) {
-        const falloff = Math.max(0, 1 - combustionBeamAverageDistance / combustionBeamEffect.combustionBeamRadiusMeters);
-        const expectedPrimaryHit = calculateDirectDamageToInitialPools({
-            damageByType: modded.damageBreakdown,
-            health: pools.health,
-            shields: pools.shields,
-            overguard: pools.overguard,
-            armor: pools.armor,
-            armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
-            faction: targetFaction,
-            factionDamageBonus: modded.factionDamageBonus,
-            viralHealthDamageBonus: modded.viralHealthDamageBonus,
-            magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
-            expectedHitDamageMultiplier: critMultiplier,
-            expectedDamageMultiplier: modded.damageWeightedMultishot,
-            singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
-            damageRampMultiplier,
-        });
-        if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
-            const neighborHit = calculateDirectDamageToInitialPools({
-                damageByType: { blast: combustionBeamEffect.combustionBeamBlastDamage * falloff },
+        // Combustion Beam emits one flat Blast event after a qualifying primary
+        // Beam kill. Keep it separate from weapon damage: the sourced explosion
+        // has no crit/status chance and only inherits faction damage bonuses.
+        const combustionBeamEffect = effects.reduce((total, effect) => ({
+            combustionBeamBlastDamage: total.combustionBeamBlastDamage + (effect?.combustionBeamBlastDamage ?? 0),
+            combustionBeamRadiusMeters: Math.max(total.combustionBeamRadiusMeters, effect?.combustionBeamRadiusMeters ?? 0),
+        }), { combustionBeamBlastDamage: 0, combustionBeamRadiusMeters: 0 });
+        const combustionBeamEnemyCount = normalizeCombustionBeamEnemyCount(
+            targetProfileOverride?.nearbyCombustionBeamEnemyCount,
+        );
+        const combustionBeamAverageDistance = normalizeCombustionBeamAverageDistanceMeters(
+            targetProfileOverride?.nearbyCombustionBeamAverageDistanceMeters,
+        );
+        const combustionBeamContext = {
+            selectedWeaponHasBeamCompatibility: weapon.tags.includes("BEAM"),
+            selectedAttackName: weapon.selectedAttackName,
+            selectedAttackIsAreaDamage: weapon.selectedAttackIsAreaDamage,
+            targetHasOverguard: pools.overguard > 0,
+            targetHasShields: pools.shields > 0,
+            selectedGoal: goal,
+            selectedCombustionBeamEnemyCount: combustionBeamEnemyCount,
+            selectedCombustionBeamAverageDistanceMeters: combustionBeamAverageDistance,
+        };
+        if (isCombustionBeamBurstContextSupported(combustionBeamEffect, combustionBeamContext)) {
+            const falloff = Math.max(0, 1 - combustionBeamAverageDistance / combustionBeamEffect.combustionBeamRadiusMeters);
+            const expectedPrimaryHit = calculateDirectDamageToInitialPools({
+                damageByType: modded.damageBreakdown,
                 health: pools.health,
                 shields: pools.shields,
                 overguard: pools.overguard,
                 armor: pools.armor,
+                armorDamageReductionMultiplier: (1 - modded.heatArmorStrip) * (1 - modded.corrosiveArmorStrip),
                 faction: targetFaction,
                 factionDamageBonus: modded.factionDamageBonus,
-                expectedHitDamageMultiplier: 1,
-                expectedDamageMultiplier: 1,
+                viralHealthDamageBonus: modded.viralHealthDamageBonus,
+                magneticDefenseDamageBonus: modded.magneticShieldDamageBonus,
+                expectedHitDamageMultiplier: critMultiplier,
+                expectedDamageMultiplier: modded.damageWeightedMultishot,
+                singleProjectileDamageBonus: modded.singleProjectileDamageBonus,
+                damageRampMultiplier,
             });
-            score += neighborHit.totalDamage * combustionBeamEnemyCount * modded.burstFireRate;
+            if (falloff > 0 && expectedPrimaryHit.totalDamage >= poolTotal - Math.max(1e-8, poolTotal * 1e-10)) {
+                const neighborHit = calculateDirectDamageToInitialPools({
+                    damageByType: { blast: combustionBeamEffect.combustionBeamBlastDamage * falloff },
+                    health: pools.health,
+                    shields: pools.shields,
+                    overguard: pools.overguard,
+                    armor: pools.armor,
+                    faction: targetFaction,
+                    factionDamageBonus: modded.factionDamageBonus,
+                    expectedHitDamageMultiplier: 1,
+                    expectedDamageMultiplier: 1,
+                });
+                score += neighborHit.totalDamage * combustionBeamEnemyCount * modded.burstFireRate;
+            }
         }
     }
 
@@ -1704,9 +1707,8 @@ function scoreEffects(
         ).score;
     }
 
-    // Estimate kill cadence with Galvanized's on-kill stack at zero, then
-    // score its repeated-target bonus from that deterministic cadence. This
-    // avoids a circular self-buff feedback loop in the optimizer hot path.
+    // Estimate cadence without prior kills, then score the repeated-target
+    // bonuses from that cadence in the optimizer shortlist.
     const baseline = scoreEffectsCore(
         weapon, effects, goal, targetFaction, arcaneEffect, targetProfileOverride,
         scoringConditionalState, meleeStanceCombo, 0,
@@ -1714,8 +1716,8 @@ function scoreEffects(
     if (baseline.poolTotal <= 0 || baseline.killCadenceScore <= 0) return baseline.score;
     let expectedKillRatePerSecond = baseline.killCadenceScore / baseline.poolTotal;
     let evaluation = baseline;
-    // A faster Galvanized-assisted kill can maintain stacks that the initial
-    // target alone could not. The Expected TTK proxy uses one feedback update;
+    // A faster assisted kill can maintain stacks that the initial target alone
+    // could not. The Expected TTK proxy uses one feedback update;
     // its exact finite-encounter scorer remains separate from this shortlist.
     // Other proxy objectives retain the existing two-update estimate.
     const cadenceRefinementLimit = goal === "timeToKill" ? 1 : 2;
@@ -1855,6 +1857,22 @@ export function debugEvaluateExpectedEncounter(
     };
 }
 
+/** Score damage resolved strictly inside the fixed window. */
+export function scoreStrictFixedWindowDps(
+    weapon: WeaponEntry,
+    effects: (ModEffect | null)[],
+    targetFaction = "",
+    targetProfileOverride?: TargetProfileOverride,
+    conditionalState?: ConditionalState,
+    arcaneEffect?: Partial<ModEffect> | null,
+): number {
+    const encounterEffects = arcaneEffect ? [...effects, normalizeArcaneEffect(arcaneEffect)] : effects;
+    return expectedEncounterScoreForEffects(
+        weapon, encounterEffects, targetFaction, targetProfileOverride, conditionalState,
+        FIXED_WINDOW_DPS_SECONDS, undefined, true,
+    ).score;
+}
+
 /** Diagnostic full-tail rate for attacks fired in [0,5s); the windowDps optimizer uses a strict damage-time cutoff. */
 export function debugEvaluateFixedWindowDps(
     weapon: WeaponEntry,
@@ -1878,6 +1896,7 @@ export function debugEvaluateFixedWindowDps(
     strictWindowBreakdown?: {
         damageInWindow: number;
         damagePerSecond: number;
+        timeToKillSeconds: number | null;
         directDamageByPool: ExpectedWeaponEncounterResult["directDamageByPool"];
         statusDamageByPool: ExpectedWeaponEncounterResult["statusDamageByPool"];
     } | null;
@@ -1917,6 +1936,7 @@ export function debugEvaluateFixedWindowDps(
             strictWindowBreakdown: strictWindowResult?.encounter ? {
                 damageInWindow: strictWindowResult.encounter.totalDamage,
                 damagePerSecond: strictWindowResult.score,
+                timeToKillSeconds: strictWindowResult.timeToKillSeconds,
                 directDamageByPool: strictWindowResult.encounter.directDamageByPool,
                 statusDamageByPool: strictWindowResult.encounter.statusDamageByPool,
             } : null,
@@ -2219,6 +2239,11 @@ function buildCandidates(allMods: ModEntry[], goal: OptimizeGoal, opts: Optimize
         }
     }
     return out;
+}
+
+// Expose the same eligibility rules to independent optimizer audit scripts.
+export function debugGetOptimizerCandidates(weapon: WeaponEntry, mods: ModEntry[], goal: OptimizeGoal, opts: OptimizerOptions) {
+    return buildCandidates(mods, goal, opts, weapon).map(({ mod, rank }) => ({ mod, rank }));
 }
 
 const TENNOKAI_SEARCH_CANDIDATE_LIMIT = 24;
@@ -3475,7 +3500,6 @@ const ENCOUNTER_WINDOW_DPS_REFINE_PASSES = 9;
 // After proxy-led refinement, exact-scan the full legal one-mod neighborhood
 // until it stalls. The small cap bounds latency if successive swaps keep moving.
 const WINDOW_DPS_EXACT_NEIGHBOR_PASSES = 4;
-const WINDOW_DPS_ALTERNATE_SEED_REFINE_PASSES = ENCOUNTER_WINDOW_DPS_REFINE_PASSES - 1;
 const ENCOUNTER_PAIR_ELEMENTAL_STATUS_TEMPO_RESERVE = 1;
 const ENCOUNTER_PAIR_TTK_ELEMENTAL_STATUS_CRITICAL_RESERVE = 8;
 const ENCOUNTER_TTK_FACTION_BASE_TRANSITION_RESERVE = 2;
@@ -3790,8 +3814,17 @@ function expectedEncounterScoreForEffectsAtKillRate(
         ? effects
         : getFixedWindowScoringEffects(effects, finiteConditionalState);
     const encounterBuild = calculateBuildForExpectedEncounter(weapon, scoringEffects, targetFaction, {
+        includeDpsSummaries: false,
         statusImmuneTypes: target.statusImmuneTypes,
         statusStackCaps: target.statusStackCaps,
+        hitLocation: {
+            headshotRate: target.pools.headshotHitRate,
+            headshotMultiplier: target.pools.headshotMultiplier,
+            criticalHeadshotMultiplier: target.pools.criticalHeadshotMultiplier,
+            headIsWeakPoint: target.pools.headIsWeakPoint,
+        },
+        isEximusTarget: target.pools.isEximusTarget,
+        targetHasOverguard: target.pools.overguard > 0,
         conditionalState: finiteConditionalState,
         targetStatusState: "initial",
         ...(Number.isFinite(expectedKillRatePerSecond) ? { expectedKillRatePerSecond } : {}),
@@ -3828,6 +3861,7 @@ function expectedEncounterScoreForEffectsAtKillRate(
         damageRampRule: weapon.selectedAttackDamageRamp,
         critChance: stats.critChance,
         critMultiplier: stats.critMultiplier,
+        isAreaDamage: weapon.selectedAttackIsAreaDamage === true,
         critTierEnhancementChance: stats.vigilanteCritTierEnhancementChance,
         nonCriticalHitDamageProcs: stats.nonCriticalHitDamageProcs,
         hitLocation: stats.hitLocation,
@@ -3837,6 +3871,8 @@ function expectedEncounterScoreForEffectsAtKillRate(
             : undefined,
         sequentialViralProjectileDamageEnabled:
             !weapon.tags.includes("BEAM") && stats.pelletHitEstimate === null,
+        mergedProjectileCriticalRoll: weapon.tags.includes("BEAM") && weapon.trigger === "Held" &&
+            stats.pelletHitEstimate === null,
         expectedDamageMultiplier: stats.damageWeightedMultishot,
         singleProjectileDamageBonus: stats.singleProjectileDamageBonus,
         initialAttackDelaySeconds: stats.initialAttackDelaySeconds,
@@ -3860,7 +3896,7 @@ function expectedEncounterScoreForEffectsAtKillRate(
         lastShotMagazineDamageBonus: stats.lastShotMagazineDamageBonus,
         reloadDurationSeconds: weapon.weaponType.trim().toLowerCase() === "bow" ? 0 : stats.reloadTimeWithoutDirectHitBuff,
         directHitReloadSpeedRule: stats.directHitReloadSpeedRule,
-        ...getEncounterBurstTiming(weapon, stats.fireRate),
+        ...stats.burstTiming,
         statusDurationMultiplier: stats.statusDurationMultiplier,
         ...(stats.nightwatchNapalm ? {
             nightwatchNapalm: {
@@ -3891,6 +3927,7 @@ function expectedEncounterScoreForEffectsAtKillRate(
         statusProcWeightsByType: stats.damageBreakdownBeforePerStatus,
         statusRollsPerAttack: stats.multishot * stats.statusChance,
         forcedStatusApplicationsPerAttackByType: stats.unfilteredExtraProcsPerShot as Partial<Record<StatusDamageType, number>>,
+        guaranteedForcedStatusApplicationsPerAttackByType: stats.guaranteedForcedProcsPerShot,
         statusImmuneTypes: target.statusImmuneTypes,
         statusStackCaps: target.statusStackCaps,
         blastStackHitDamagePerProc: stats.blastStackHitDamagePerProcBeforeConditionOverload,
@@ -3963,7 +4000,7 @@ function getFixedWindowScoringEffects(
     });
 }
 
-function hasSameGalvanizedKillStackState(
+function hasSameKillStackState(
     effects: (ModEffect | null)[],
     firstKillRatePerSecond: number,
     secondKillRatePerSecond: number,
@@ -3973,17 +4010,10 @@ function hasSameGalvanizedKillStackState(
         for (const conditional of effect?.conditionalEffects ?? []) {
             if (conditional.trigger === "onHeadshotKill" || conditional.trigger === "onWeakPointKill") {
                 // These trigger estimates also depend on kill cadence, so the
-                // Galvanized-only fixed point cannot be short-circuited.
+                // These estimates vary continuously with kill cadence.
                 return false;
             }
-            if (conditional.trigger !== "onKill" || (conditional.stats.directDamagePerStatusBonus ?? 0) <= 0) continue;
-            if (Object.entries(conditional.stats).some(([key, value]) =>
-                key !== "directDamagePerStatusBonus" && value !== undefined && value !== null && value !== 0,
-            )) {
-                // Keep the shortcut limited to effects whose only rate-sensitive
-                // stat is the Galvanized-style per-status direct-hit bonus.
-                return false;
-            }
+            if (conditional.trigger !== "onKill") continue;
             foundRateSensitiveEffect = true;
             const firstStacks = estimateDeterministicKillStackCount(
                 firstKillRatePerSecond,
@@ -4033,22 +4063,19 @@ function expectedEncounterScoreForEffects(
         );
     }
     const usesRealisticState = (conditionalState?.mode ?? DEFAULT_CONDITIONAL_STATE.mode) === "realistic";
-    const hasGalvanizedPerStatusKillEffect = weapon.selectedAttackIsAreaDamage !== true &&
-        effects.some((effect) =>
+    const hasKillCadenceEffect = effects.some((effect) =>
             effect?.conditionalEffects?.some((conditional) =>
-                conditional.trigger === "onKill" && (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
+                ["onKill", "onHeadshotKill", "onWeakPointKill"].includes(conditional.trigger),
             ) === true,
         );
-    if (!usesRealisticState || !hasGalvanizedPerStatusKillEffect) {
+    if (!usesRealisticState || !hasKillCadenceEffect) {
         return expectedEncounterScoreForEffectsAtKillRate(
             weapon, effects, targetFaction, targetProfileOverride, conditionalState,
         );
     }
 
-    // Match the builder's repeated-target cycle: first estimate without a
-    // Galvanized stack, then recompute finite TTK from its resulting cadence.
-    // Only the direct-hit per-status effects use this rate; unrelated on-kill
-    // conditionals retain their generic realistic estimates.
+    // Match the repeated-target cycle by first estimating without prior kills,
+    // then recomputing finite TTK with the resulting kill cadence.
     let result = expectedEncounterScoreForEffectsAtKillRate(
         weapon, effects, targetFaction, targetProfileOverride, conditionalState, 0,
     );
@@ -4060,8 +4087,8 @@ function expectedEncounterScoreForEffects(
         );
         if (result.timeToKillSeconds === null || result.timeToKillSeconds <= 0) return result;
         const nextKillRatePerSecond = 1 / result.timeToKillSeconds;
-        if (nextKillRatePerSecond <= expectedKillRatePerSecond * (1 + 1e-6)) return result;
-        if (hasSameGalvanizedKillStackState(effects, expectedKillRatePerSecond, nextKillRatePerSecond)) {
+        if (Math.abs(nextKillRatePerSecond - expectedKillRatePerSecond) <= expectedKillRatePerSecond * 1e-6) return result;
+        if (hasSameKillStackState(effects, expectedKillRatePerSecond, nextKillRatePerSecond)) {
             // Every cadence-sensitive stack remains unchanged at the next
             // estimate, so another encounter simulation would be identical.
             return result;
@@ -4085,13 +4112,19 @@ export function isExpectedEncounterBetter(
     return candidate.score > incumbent.score + Math.max(1e-9, Math.abs(incumbent.score) * 1e-12);
 }
 
-function isFiniteObjectiveBetter(
+export function isFiniteObjectiveBetter(
     goal: OptimizeGoal,
     candidate: { score: number; timeToKillSeconds: number | null },
     incumbent: { score: number; timeToKillSeconds: number | null },
 ): boolean {
     if (goal === "timeToKill") return isExpectedEncounterBetter(candidate, incumbent);
-    return candidate.score > incumbent.score + Math.max(1e-9, Math.abs(incumbent.score) * 1e-12);
+    const tolerance = Math.max(1e-9, Math.abs(incumbent.score) * 1e-12);
+    if (candidate.score > incumbent.score + tolerance) return true;
+    // When both builds exhaust the target within the window, applied damage
+    // can tie. Prefer the faster kill while preserving the reported DPS.
+    return goal === "windowDps" && Math.abs(candidate.score - incumbent.score) <= tolerance &&
+        candidate.timeToKillSeconds !== null && incumbent.timeToKillSeconds !== null &&
+        candidate.timeToKillSeconds < incumbent.timeToKillSeconds - 1e-9;
 }
 
 /** Monotonic scalar used only when the UI compares alternate weapon configurations. */
@@ -4108,32 +4141,11 @@ export function rankExpectedEncounter(
     return nonNegativeDps / (1 + nonNegativeDps);
 }
 
-function getEncounterBurstTiming(weapon: WeaponEntry, effectiveFireRate: number): {
-    burstCount?: number;
-    burstCycleRate?: number;
-    burstDelaySeconds?: number;
-} {
-    const burstCount = weapon.burstCount;
-    const burstCycleRate = weapon.burstCycleRate;
-    const burstDelay = weapon.burstDelay;
-    if (
-        !isBurstTriggerType(weapon.trigger) ||
-        !Number.isFinite(burstCount) || !Number.isFinite(burstCycleRate) ||
-        !Number.isFinite(burstDelay) || (burstCount ?? 0) <= 1 ||
-        (burstCycleRate ?? 0) <= 0 || (burstDelay ?? 0) < 0 || effectiveFireRate <= 0
-    ) return {};
-
-    const count = burstCount as number;
-    const cycleRate = burstCycleRate as number;
-    const delay = burstDelay as number;
-    const baseEffectiveRate = count / (1 / cycleRate + (count - 1) * delay);
-    const rateScale = effectiveFireRate / baseEffectiveRate;
-    return {
-        burstCount: count,
-        burstCycleRate: cycleRate * rateScale,
-        burstDelaySeconds: delay / rateScale,
-    };
-}
+type CachedEncounterScore = {
+    score: number;
+    timeToKillSeconds: number | null;
+    attacks: number;
+};
 
 function refineBuildByExpectedEncounter(
     weapon: WeaponEntry,
@@ -4149,11 +4161,7 @@ function refineBuildByExpectedEncounter(
     expectedEncounterSeeds: Array<{ mods: ModEntry[]; ranks: number[] }> = [],
     passLimitOverride?: number,
     refineAlternateWindowSeeds = true,
-    sharedExactCache?: Map<string, {
-        score: number;
-        timeToKillSeconds: number | null;
-        encounter: ExpectedWeaponEncounterResult | null;
-    }>,
+    sharedExactCache?: Map<string, CachedEncounterScore>,
 ): {
     slots: (ModEntry | null)[];
     ranks: number[];
@@ -4199,11 +4207,7 @@ function refineBuildByExpectedEncounter(
         ...extraEffects,
         ...(scoringArcaneEffect ? [normalizeArcaneEffect(scoringArcaneEffect)] : []),
     ];
-    const exactCache = sharedExactCache ?? new Map<string, {
-        score: number;
-        timeToKillSeconds: number | null;
-        encounter: ExpectedWeaponEncounterResult | null;
-    }>();
+    const exactCache = sharedExactCache ?? new Map<string, CachedEncounterScore>();
     const exactScore = (
         mods: (ModEntry | null)[],
         modRanks: number[],
@@ -4225,8 +4229,15 @@ function refineBuildByExpectedEncounter(
             opts.conditionalState,
             isFiniteWindowDpsGoal(goal) ? FIXED_WINDOW_DPS_SECONDS : undefined,
         );
-        exactCache.set(key, evaluated);
-        return evaluated;
+        // Search only needs the objective and attack count. Retaining the full
+        // encounter for every proposal also retains its status and pool reports.
+        const compact = {
+            score: evaluated.score,
+            timeToKillSeconds: evaluated.timeToKillSeconds,
+            attacks: evaluated.encounter?.attacks ?? 0,
+        };
+        exactCache.set(key, compact);
+        return compact;
     };
     const selectProposalArcaneEffect = (mods: (ModEntry | null)[], modRanks: number[]) => {
         if (!opts.optimizeArcane || !opts.arcaneCandidates?.length) return currentArcaneEffect;
@@ -4256,16 +4267,131 @@ function refineBuildByExpectedEncounter(
     let current = exactScore(slots, ranks);
     let candidatesEvaluated = 1;
     let refined = false;
+    if (goal === "timeToKill" && current.timeToKillSeconds !== null && current.timeToKillSeconds <= 1e-9) {
+        return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
+    }
     if (lockedSlots.some(Boolean)) {
+        // Locked mods retain their physical positions. Refine only the open
+        // slots so finite scoring can still improve a Fill Empty Slots build.
+        const chooseLockedArcane = (trialSlots: (ModEntry | null)[], trialRanks: number[]) => {
+            if (!opts.optimizeArcane || !opts.arcaneCandidates?.length || opts.arcaneCandidates.length > 2) return currentArcaneEffect;
+            const selected = optimizeArcaneSlot(weapon, makeEffects(trialSlots, trialRanks, null), goal, targetFaction, opts);
+            return selected.arcane ? getArcaneEffectAtRank(selected.arcane, selected.rank, opts.warframeArmor, true, {
+                warframeMaxEnergy: opts.warframeMaxEnergy, warframeEnergyPercent: opts.warframeEnergyPercent,
+            }) : null;
+        };
+        currentArcaneEffect = chooseLockedArcane(slots, ranks);
+        current = exactScore(slots, ranks, currentArcaneEffect);
+        const lockedMask = opts.lockedSlotMask ?? lockedSlots.map(Boolean);
+        const largePool = candidates.length > 24;
+        const passes = largePool ? 8 : goal === "timeToKill" ? ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES : WINDOW_DPS_EXACT_NEIGHBOR_PASSES;
+        for (let pass = 0; pass < passes; pass++) {
+            const selection: { best: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[]; result: CachedEncounterScore; arcaneEffect: Partial<ModEffect> | null } | null } = { best: null };
+            const proposals: Array<{ slots: (ModEntry | null)[]; ranks: number[]; families: string[] }> = [];
+            const consider = (trialSlots: (ModEntry | null)[], trialRanks: number[]) => {
+                const trialPolarities = allowForma
+                    ? minimizePolaritiesByCapacity(defaultPolarities, trialSlots, trialRanks, capacityConfig,
+                        capacitySlots, undefined, opts.maxFormaCount, lockedMask).mainPolarities
+                    : polarities;
+                if (capacityConfig && !fitsCapacity(trialSlots, trialRanks, capacityConfig, trialPolarities, capacitySlots)) return;
+                const trialArcane = chooseLockedArcane(trialSlots, trialRanks);
+                const result = exactScore(trialSlots, trialRanks, trialArcane);
+                candidatesEvaluated++;
+                if (isFiniteObjectiveBetter(goal, result, selection.best?.result ?? current)) {
+                    selection.best = { slots: trialSlots, ranks: trialRanks, polarities: [...trialPolarities], result, arcaneEffect: trialArcane };
+                }
+            };
+            for (let index = 0; index < slots.length; index++) {
+                if (lockedSlots[index] || lockedMask[index]) continue;
+                for (let other = index + 1; other < slots.length; other++) {
+                    if (lockedSlots[other] || lockedMask[other] || (!slots[index] && !slots[other])) continue;
+                    const trialSlots = [...slots];
+                    const trialRanks = [...ranks];
+                    [trialSlots[index], trialSlots[other]] = [trialSlots[other], trialSlots[index]];
+                    [trialRanks[index], trialRanks[other]] = [trialRanks[other], trialRanks[index]];
+                    proposals.push({ slots: trialSlots, ranks: trialRanks, families: [] });
+                }
+                for (const candidate of [null, ...candidates]) {
+                    const mod = candidate?.mod ?? null;
+                    const rank = candidate?.rank ?? 0;
+                    if (slots[index]?.uniqueName === mod?.uniqueName && (!mod || ranks[index] === rank)) continue;
+                    if (mod && slots.some((other, otherIndex) => otherIndex !== index && other &&
+                        (other.uniqueName === mod.uniqueName || other.incompatibilityGroup === mod.incompatibilityGroup))) continue;
+                    const trialSlots = [...slots];
+                    const trialRanks = [...ranks];
+                    trialSlots[index] = mod;
+                    trialRanks[index] = rank;
+                    proposals.push({ slots: trialSlots, ranks: trialRanks, families: candidate ? expectedEncounterCandidateFamilies(candidate) : ["removal"] });
+                }
+            }
+            let shortlist = proposals;
+            if (largePool && pass < 4 && proposals.length > 48) {
+                const base = [...preEquippedEffects, ...extraEffects];
+                const legal = proposals.filter((proposal) => {
+                    if (!capacityConfig) return true;
+                    const layout = allowForma ? minimizePolaritiesByCapacity(defaultPolarities, proposal.slots, proposal.ranks,
+                        capacityConfig, capacitySlots, undefined, opts.maxFormaCount, lockedMask).mainPolarities : polarities;
+                    return fitsCapacity(proposal.slots, proposal.ranks, capacityConfig, layout, capacitySlots);
+                });
+                const proxyCache = new Map<string, number>();
+                const ranked = legal.map((proposal) => {
+                    const key = getBeamStateSignature(proposal.slots, proposal.ranks, true);
+                    let score = proxyCache.get(key);
+                    if (score === undefined) {
+                        score = scoreSlots(
+                    weapon, proposal.slots, proposal.ranks, "scaling", targetFaction, currentArcaneEffect,
+                    base, opts.conditionalState, opts.targetProfileOverride, undefined, opts.meleeStanceCombo,
+                        );
+                        proxyCache.set(key, score);
+                    }
+                    return { proposal, score };
+                }).sort((left, right) => right.score - left.score);
+                const selected = new Set(ranked.slice(0, 24).map((entry) => entry.proposal));
+                const families = new Set(ranked.slice(0, 24).flatMap((entry) => entry.proposal.families));
+                for (const entry of ranked) {
+                    if (selected.size >= 48) break;
+                    const family = entry.proposal.families.find((name) => !families.has(name));
+                    if (family) { families.add(family); selected.add(entry.proposal); }
+                }
+                for (const entry of ranked) {
+                    if (selected.size >= 48) break;
+                    selected.add(entry.proposal);
+                }
+                shortlist = [...selected];
+            }
+            // Different open slots can produce the same scoring order. Check
+            // capacity before deduplication because their layouts can differ.
+            const checked = new Set<string>();
+            for (const proposal of shortlist) {
+                if (allowForma && capacityConfig) {
+                    const layout = minimizePolaritiesByCapacity(defaultPolarities, proposal.slots, proposal.ranks,
+                        capacityConfig, capacitySlots, undefined, opts.maxFormaCount, lockedMask).mainPolarities;
+                    if (!fitsCapacity(proposal.slots, proposal.ranks, capacityConfig, layout, capacitySlots)) continue;
+                }
+                const key = getBeamStateSignature(proposal.slots, proposal.ranks, allowForma);
+                if (checked.has(key)) continue;
+                checked.add(key);
+                consider(proposal.slots, proposal.ranks);
+            }
+            const best = selection.best;
+            if (!best) {
+                // A proxy stall can hide a finite-objective improvement.
+                if (largePool && pass < 4) { pass = 3; continue; }
+                break;
+            }
+            slots = best.slots;
+            ranks = best.ranks;
+            polarities = best.polarities;
+            current = best.result;
+            currentArcaneEffect = best.arcaneEffect;
+            refined = true;
+        }
         return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
     }
     // Expected TTK has no secondary damage-rate tie-break between builds that
     // kill at the same instant. A time-zero kill is its lower bound, so no
     // replacement can improve it. The window-DPS objective always compares its
     // exact applied-damage rate over the full fixed horizon.
-    if (goal === "timeToKill" && current.timeToKillSeconds !== null && current.timeToKillSeconds <= 1e-9) {
-        return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
-    }
 
     const seedAssignments = new Set<string>();
     const primaryEncounterSeeds = goal === "windowDps"
@@ -6196,7 +6322,7 @@ function refineBuildByExpectedEncounter(
             const mutableSlotIndexes = slots.flatMap((mod, index) => mod && !lockedSlots[index] ? [index] : []);
             if (
                 current.timeToKillSeconds !== null &&
-                (current.encounter?.attacks ?? 0) >= ENCOUNTER_TTK_MULTI_SWAP_MIN_ATTACKS &&
+                current.attacks >= ENCOUNTER_TTK_MULTI_SWAP_MIN_ATTACKS &&
                 nonEmptyPoolCount >= 2 &&
                 mutableSlotIndexes.length >= ENCOUNTER_TTK_MULTI_SWAP_SIZE
             ) {
@@ -6224,6 +6350,22 @@ function refineBuildByExpectedEncounter(
                     "status-duration", "elemental-electricity",
                     "elemental-heat", "elemental-cold", "elemental-toxin", "weapon-tempo", "elemental",
                 ];
+                // Status duration and several distinct elements can jointly
+                // outperform direct damage even when each swap scores poorly.
+                // Reserve these families whenever the candidate pool supports
+                // a duration mod and at least three distinct primary elements.
+                const availableFamilies = new Set(rankedCandidateMoves.flatMap((move) =>
+                    expectedEncounterCandidateFamilies(move.candidate)));
+                if (availableFamilies.has("status-duration") &&
+                    ["elemental-heat", "elemental-cold", "elemental-electricity", "elemental-toxin"]
+                        .filter((family) => availableFamilies.has(family)).length >= 3) {
+                    for (const family of ["status-duration", "elemental-electricity", "elemental-cold", "elemental-toxin", "elemental-heat"]) {
+                        const entry = rankedCandidateMoves.find((move) =>
+                            !highOrderCandidateNames.has(move.candidate.mod.uniqueName) &&
+                            expectedEncounterCandidateFamilies(move.candidate).includes(family));
+                        if (entry) addHighOrderCandidate(entry);
+                    }
+                }
                 for (const family of familyPriority) {
                     for (const candidate of rankedCandidateMoves) {
                         if (!expectedEncounterCandidateFamilies(candidate.candidate).includes(family) ||
@@ -6581,11 +6723,12 @@ function refineBuildByExpectedEncounter(
         }
     }
 
-    if (goal === "timeToKill") {
+    const closeExactNeighbors = () => {
         // Bounded proxy and high-order searches can miss a legal one-mod move.
-        // Close every Expected TTK search with an exact neighborhood scan so
-        // the returned build is at least locally stable under the finite scorer.
-        for (let pass = 0; pass < ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES; pass++) {
+        // Close Expected TTK searches and recheck fixed-window winners after
+        // alternate seeds and coordinated elemental replacements.
+        const passes = goal === "timeToKill" ? ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES : 2;
+        for (let pass = 0; pass < passes; pass++) {
             let bestScore = current;
             let bestSlots = slots;
             let bestRanks = ranks;
@@ -6685,7 +6828,8 @@ function refineBuildByExpectedEncounter(
             current = bestScore;
             refined = true;
         }
-    }
+    };
+    if (goal === "timeToKill") closeExactNeighbors();
 
     if (
         goal === "windowDps" &&
@@ -6711,7 +6855,7 @@ function refineBuildByExpectedEncounter(
             currentArcaneEffect,
             capacitySlots,
             expectedEncounterSeeds.slice(EXPECTED_ENCOUNTER_SEED_LIMIT, WINDOW_DPS_ENCOUNTER_SEED_LIMIT),
-            WINDOW_DPS_ALTERNATE_SEED_REFINE_PASSES,
+            undefined,
             false,
             exactCache,
         );
@@ -6723,13 +6867,232 @@ function refineBuildByExpectedEncounter(
             current = {
                 score: alternate.score,
                 timeToKillSeconds: alternate.timeToKillSeconds,
-                encounter: null,
+                attacks: 0,
             };
             refined = true;
         }
         refined = refined || alternate.refined;
     }
 
+    if (goal === "windowDps" && hasMixedFiniteDefensePools && refineAlternateWindowSeeds &&
+        !lockedSlots.some(Boolean) && !opts.lockedSlotMask?.some(Boolean) &&
+        current.score * FIXED_WINDOW_DPS_SECONDS <
+            alternateSearchTarget.health + alternateSearchTarget.shields + alternateSearchTarget.overguard - 1e-6) {
+        // A three-element package can require a simultaneous base-damage change
+        // to fit capacity. Single and paired moves cannot cross that boundary.
+        const elementalSlots = slots.flatMap((mod, index) => {
+            if (!mod) return [];
+            const effect = mod.effectsByRank[ranks[index] ?? mod.fusionLimit] ?? mod.effect;
+            return hasPrimaryElementContribution(effect) || (effect.magneticBonus ?? 0) > 0 ||
+                (effect.viralBonus ?? 0) > 0 || (effect.corrosiveBonus ?? 0) > 0 ||
+                (effect.radiationBonus ?? 0) > 0 || (effect.blastBonus ?? 0) > 0 ||
+                (effect.gasBonus ?? 0) > 0 ? [index] : [];
+        });
+        if (elementalSlots.length === 3) {
+            const highestByName = new Map<string, Candidate>();
+            for (const candidate of candidates) {
+                const prior = highestByName.get(candidate.mod.uniqueName);
+                if (!prior || candidate.rank > prior.rank) highestByName.set(candidate.mod.uniqueName, candidate);
+            }
+            const elementalCandidates = [...highestByName.values()].filter((candidate) => {
+                const effect = candidate.mod.effectsByRank[candidate.rank] ?? candidate.mod.effect;
+                return hasPrimaryElementContribution(effect) || (effect.magneticBonus ?? 0) > 0 ||
+                    (effect.viralBonus ?? 0) > 0 || (effect.corrosiveBonus ?? 0) > 0 ||
+                    (effect.radiationBonus ?? 0) > 0 || (effect.blastBonus ?? 0) > 0 ||
+                    (effect.gasBonus ?? 0) > 0;
+            });
+            const baseSlots = slots.flatMap((mod, index) => mod &&
+                expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit }).includes("base-damage")
+                ? [index] : []);
+            const baseCandidates = [...highestByName.values()].filter((candidate) =>
+                expectedEncounterCandidateFamilies(candidate).includes("base-damage"));
+            const proposals: Array<{ slots: (ModEntry | null)[]; ranks: number[]; proxy: number }> = [];
+            const signatures = new Set<string>();
+            for (const first of elementalCandidates) for (const second of elementalCandidates) for (const third of elementalCandidates) {
+                if (new Set([first.mod.uniqueName, second.mod.uniqueName, third.mod.uniqueName]).size !== 3) continue;
+                const baseOptions = [null, ...baseCandidates];
+                for (const base of baseOptions) {
+                    for (const baseIndex of base ? baseSlots : [-1]) {
+                        const trial = [...slots];
+                        const trialRanks = [...ranks];
+                        [first, second, third].forEach((candidate, index) => {
+                            trial[elementalSlots[index]] = candidate.mod;
+                            trialRanks[elementalSlots[index]] = candidate.rank;
+                        });
+                        if (base) { trial[baseIndex] = base.mod; trialRanks[baseIndex] = base.rank; }
+                        const selected = trial.filter((mod): mod is ModEntry => !!mod);
+                        if (new Set(selected.map((mod) => mod.uniqueName)).size !== selected.length ||
+                            new Set(selected.map((mod) => mod.incompatibilityGroup).filter(Boolean)).size !==
+                            selected.filter((mod) => !!mod.incompatibilityGroup).length) continue;
+                        const signature = getBeamStateSignature(trial, trialRanks, true);
+                        if (signatures.has(signature)) continue;
+                        signatures.add(signature);
+                        if (capacityConfig && allowForma && !fitsReassignableCapacity(selected,
+                            trial.flatMap((mod, index) => mod ? [trialRanks[index]] : []), slots.length, opts)) continue;
+                        proposals.push({ slots: trial, ranks: trialRanks, proxy: scoreSlots(
+                            weapon, trial, trialRanks, goal, targetFaction, undefined, preEquippedEffects,
+                            opts.conditionalState, opts.targetProfileOverride, undefined, opts.meleeStanceCombo,
+                        ) });
+                    }
+                }
+            }
+            proposals.sort((a, b) => b.proxy - a.proxy);
+            let best = current;
+            let bestLayout: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[] } | null = null;
+            for (const proposal of proposals.slice(0, 512)) {
+                const selected = proposal.slots.filter((mod): mod is ModEntry => !!mod);
+                const selectedRanks = proposal.slots.flatMap((mod, index) => mod ? [proposal.ranks[index]] : []);
+                const assigned = assignModsToSlots(selected, selectedRanks, assignmentPolarities, slots.length, allowForma, opts.maxFormaCount);
+                const layout = allowForma ? minimizePolaritiesByCapacity(defaultPolarities, assigned.slotMods, assigned.slotRanks,
+                    capacityConfig, capacitySlots, undefined, opts.maxFormaCount, opts.lockedSlotMask ?? []).mainPolarities : assigned.resultPolarities;
+                if (capacityConfig && !fitsCapacity(assigned.slotMods, assigned.slotRanks, capacityConfig, layout, capacitySlots)) continue;
+                const evaluation = exactScore(assigned.slotMods, assigned.slotRanks, currentArcaneEffect);
+                candidatesEvaluated++;
+                if (!isFiniteObjectiveBetter(goal, evaluation, best)) continue;
+                best = evaluation;
+                bestLayout = { slots: assigned.slotMods, ranks: assigned.slotRanks, polarities: layout };
+            }
+            if (bestLayout) {
+                slots = bestLayout.slots; ranks = bestLayout.ranks; polarities = bestLayout.polarities;
+                current = best; refined = true;
+            }
+        }
+    }
+
+    if (goal === "windowDps" && hasMixedFiniteDefensePools && refineAlternateWindowSeeds &&
+        !lockedSlots.some(Boolean) && !opts.lockedSlotMask?.some(Boolean) &&
+        !slots.some((mod, index) => mod && expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit }).includes("faction-damage"))) {
+        // A faction mod and an elemental change can jointly fit the capacity
+        // budget even when neither replacement improves the current build alone.
+        const highestByName = new Map<string, Candidate>();
+        for (const candidate of candidates) {
+            const prior = highestByName.get(candidate.mod.uniqueName);
+            if (!prior || candidate.rank > prior.rank) highestByName.set(candidate.mod.uniqueName, candidate);
+        }
+        const faction = [...highestByName.values()].filter((candidate) =>
+            expectedEncounterCandidateFamilies(candidate).includes("faction-damage"));
+        const elements = [...highestByName.values()].filter((candidate) =>
+            expectedEncounterCandidateFamilies(candidate).includes("elemental"));
+        const proposals: Array<{ slots: (ModEntry | null)[]; ranks: number[]; proxy: number }> = [];
+        const seen = new Set<string>();
+        for (let left = 0; left < slots.length; left++) for (let right = 0; right < slots.length; right++) {
+            if (left === right || !slots[left] || !slots[right]) continue;
+            for (const factionMod of faction) for (const element of elements) {
+                const trial = [...slots];
+                const trialRanks = [...ranks];
+                trial[left] = factionMod.mod; trialRanks[left] = factionMod.rank;
+                trial[right] = element.mod; trialRanks[right] = element.rank;
+                const selected = trial.filter((mod): mod is ModEntry => !!mod);
+                const groups = selected.map((mod) => mod.incompatibilityGroup).filter(Boolean);
+                if (new Set(selected.map((mod) => mod.uniqueName)).size !== selected.length || new Set(groups).size !== groups.length) continue;
+                const signature = getBeamStateSignature(trial, trialRanks, true);
+                if (seen.has(signature)) continue;
+                seen.add(signature);
+                if (capacityConfig && allowForma && !fitsReassignableCapacity(selected,
+                    trial.flatMap((mod, index) => mod ? [trialRanks[index]] : []), slots.length, opts)) continue;
+                proposals.push({ slots: trial, ranks: trialRanks, proxy: scoreSlots(
+                    weapon, trial, trialRanks, goal, targetFaction, undefined, preEquippedEffects,
+                    opts.conditionalState, opts.targetProfileOverride, undefined, opts.meleeStanceCombo,
+                ) });
+            }
+        }
+        proposals.sort((a, b) => b.proxy - a.proxy);
+        let best = current;
+        let layout: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[]; arcane: Partial<ModEffect> | null } | null = null;
+        for (const proposal of proposals.slice(0, 512)) {
+            const selected = proposal.slots.filter((mod): mod is ModEntry => !!mod);
+            const selectedRanks = proposal.slots.flatMap((mod, index) => mod ? [proposal.ranks[index]] : []);
+            const assigned = assignModsToSlots(selected, selectedRanks, assignmentPolarities, slots.length, allowForma, opts.maxFormaCount);
+            const polarities = allowForma ? minimizePolaritiesByCapacity(defaultPolarities, assigned.slotMods, assigned.slotRanks,
+                capacityConfig, capacitySlots, undefined, opts.maxFormaCount, opts.lockedSlotMask ?? []).mainPolarities : assigned.resultPolarities;
+            if (assigned.slotMods.filter(Boolean).length !== selected.length ||
+                capacityConfig && !fitsCapacity(assigned.slotMods, assigned.slotRanks, capacityConfig, polarities, capacitySlots)) continue;
+            const arcane = selectProposalArcaneEffect(assigned.slotMods, assigned.slotRanks);
+            const evaluation = exactScore(assigned.slotMods, assigned.slotRanks, arcane);
+            candidatesEvaluated++;
+            if (!isFiniteObjectiveBetter(goal, evaluation, best)) continue;
+            best = evaluation;
+            layout = { slots: assigned.slotMods, ranks: assigned.slotRanks, polarities, arcane };
+        }
+        if (layout) {
+            slots = layout.slots; ranks = layout.ranks; polarities = layout.polarities;
+            current = best; currentArcaneEffect = layout.arcane; refined = true;
+        }
+    }
+
+    if (goal === "windowDps" && hasMixedFiniteDefensePools && refineAlternateWindowSeeds) {
+        // Two elemental replacements can change the combined damage types and
+        // their order. Proxy-ranked pairs can miss both incoming cards, so
+        // check the bounded primary-element pairs directly after refinement.
+        const elementalByMod = new Map<string, Candidate>();
+        for (const candidate of candidates) {
+            const effect = candidate.mod.effectsByRank[candidate.rank] ?? candidate.mod.effect;
+            if (!hasPrimaryElementContribution(effect)) continue;
+            const prior = elementalByMod.get(candidate.mod.uniqueName);
+            if (!prior || candidate.rank > prior.rank) elementalByMod.set(candidate.mod.uniqueName, candidate);
+        }
+        const elementalCandidates = [...elementalByMod.values()];
+        const elementalSlots = slots.flatMap((mod, index) => {
+            if (!mod || lockedSlots[index]) return [];
+            const effect = mod.effectsByRank[ranks[index] ?? mod.fusionLimit] ?? mod.effect;
+            return hasPrimaryElementContribution(effect) || (effect.magneticBonus ?? 0) > 0 ||
+                (effect.viralBonus ?? 0) > 0 || (effect.corrosiveBonus ?? 0) > 0 ||
+                (effect.radiationBonus ?? 0) > 0 || (effect.blastBonus ?? 0) > 0 ||
+                (effect.gasBonus ?? 0) > 0 ? [index] : [];
+        });
+        const seen = new Set<string>();
+        let bestPair: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[] } | null = null;
+        let best = current;
+        let checked = 0;
+        const maxElementPairChecks = 512;
+        for (let left = 0; left < elementalSlots.length && checked < maxElementPairChecks; left++) {
+            for (let right = left + 1; right < elementalSlots.length && checked < maxElementPairChecks; right++) {
+                for (const first of elementalCandidates) {
+                    for (const second of elementalCandidates) {
+                        if (checked >= maxElementPairChecks || first.mod.uniqueName === second.mod.uniqueName) continue;
+                        const trialSlots = [...slots];
+                        const trialRanks = [...ranks];
+                        trialSlots[elementalSlots[left]] = first.mod;
+                        trialRanks[elementalSlots[left]] = first.rank;
+                        trialSlots[elementalSlots[right]] = second.mod;
+                        trialRanks[elementalSlots[right]] = second.rank;
+                        const selected = trialSlots.filter((mod): mod is ModEntry => !!mod);
+                        const groups = selected.map((mod) => mod.incompatibilityGroup).filter(Boolean);
+                        if (new Set(selected.map((mod) => mod.uniqueName)).size !== selected.length ||
+                            new Set(groups).size !== groups.length) continue;
+                        const signature = getBeamStateSignature(trialSlots, trialRanks, true);
+                        if (seen.has(signature)) continue;
+                        seen.add(signature);
+                        const selectedRanks = trialSlots.flatMap((mod, index) => mod ? [trialRanks[index] ?? mod.fusionLimit] : []);
+                        const assigned = assignModsToSlots(selected, selectedRanks, assignmentPolarities, slots.length, allowForma, opts.maxFormaCount);
+                        const trialPolarities = allowForma
+                            ? minimizePolaritiesByCapacity(defaultPolarities, assigned.slotMods, assigned.slotRanks,
+                                capacityConfig, capacitySlots, undefined, opts.maxFormaCount, opts.lockedSlotMask ?? []).mainPolarities
+                            : assigned.resultPolarities;
+                        if (assigned.slotMods.filter(Boolean).length !== selected.length ||
+                            capacityConfig && !fitsCapacity(assigned.slotMods, assigned.slotRanks, capacityConfig, trialPolarities, capacitySlots)) continue;
+                        const evaluation = exactScore(assigned.slotMods, assigned.slotRanks, currentArcaneEffect);
+                        checked++;
+                        candidatesEvaluated++;
+                        if (!isFiniteObjectiveBetter(goal, evaluation, best)) continue;
+                        best = evaluation;
+                        bestPair = { slots: assigned.slotMods, ranks: assigned.slotRanks, polarities: trialPolarities };
+                    }
+                }
+            }
+        }
+        if (bestPair) {
+            slots = bestPair.slots;
+            ranks = bestPair.ranks;
+            polarities = bestPair.polarities;
+            current = best;
+            refined = true;
+        }
+    }
+
+    if (goal === "windowDps" && hasMixedFiniteDefensePools && refineAlternateWindowSeeds) {
+        closeExactNeighbors();
+    }
     return { slots, ranks, polarities, ...current, candidatesEvaluated, refined };
 }
 
@@ -6934,7 +7297,9 @@ function optimizeExilusSlot(
     targetFaction: string,
     exilusPolarity: string,
     opts: OptimizerOptions,
-): { mod: ModEntry | null; rank: number; polarity: string } {
+    arcaneEffect: Partial<ModEffect> | null = null,
+    allowMoveMain = true,
+): { mod: ModEntry | null; rank: number; polarity: string; movedMainIndex?: number } {
     const eligibleExilus = allMods.filter(m =>
         m.hasDamageEffect &&
         m.isExilus &&
@@ -6944,13 +7309,41 @@ function optimizeExilusSlot(
     );
     if (!eligibleExilus.length) return { mod: null, rank: 0, polarity: exilusPolarity };
 
-    const baseScore = scoreEffects(weapon, mainBuildEffects, goal, targetFaction, null, opts.targetProfileOverride, opts.conditionalState, opts.meleeStanceCombo);
+    const evaluate = (effects: (ModEffect | null)[]) => {
+        const allEffects = [...(opts.preEquippedEffects ?? []), ...effects,
+            ...(arcaneEffect ? [normalizeArcaneEffect(arcaneEffect)] : [])];
+        if (isFiniteEncounterGoal(goal)) {
+            return expectedEncounterScoreForEffects(
+                weapon, allEffects, targetFaction, opts.targetProfileOverride, opts.conditionalState,
+                isFiniteWindowDpsGoal(goal) ? FIXED_WINDOW_DPS_SECONDS : undefined,
+            );
+        }
+        return {
+            score: scoreEffects(weapon, allEffects, goal, targetFaction, null, opts.targetProfileOverride, opts.conditionalState, opts.meleeStanceCombo),
+            timeToKillSeconds: null,
+        };
+    };
+    const baseScore = evaluate(mainBuildEffects);
     let bestImprovingMod: ModEntry | null = null;
     let bestImprovingRank = 0;
     let bestImprovingPolarity = exilusPolarity;
     let bestImprovingScore = baseScore;
+    let movedMainIndex: number | undefined;
 
     for (const mod of eligibleExilus) {
+        // Exilus mods can occupy a main slot. Move an unlocked copy to the
+        // Exilus slot before testing it, so the main slot can be refilled.
+        const installedIndex = mainSlots.findIndex((installed) => installed &&
+            (installed.uniqueName === mod.uniqueName || installed.incompatibilityGroup === mod.incompatibilityGroup));
+        if (installedIndex >= 0 && (!allowMoveMain || opts.lockedSlots?.[installedIndex])) continue;
+        const trialSlots = [...mainSlots];
+        const trialRanks = [...mainSlotRanks];
+        const trialEffects = [...mainBuildEffects];
+        if (installedIndex >= 0) {
+            trialSlots[installedIndex] = null;
+            trialRanks[installedIndex] = 0;
+            trialEffects[installedIndex] = null;
+        }
         const allowedRanks = getAllowedOwnedModRanks(mod, opts).sort((left, right) => right - left);
         for (const r of allowedRanks) {
             if (getBlockingOptimizerEffectLines(mod, r, {
@@ -6976,16 +7369,16 @@ function optimizeExilusSlot(
                 strainInfectionCystsAtImpact: opts.conditionalState?.strainInfectionCystsAtImpact,
                 selectedGoal: goal,
             }).length > 0) continue;
-            const candidatePolarity = opts.allowForma ? bestPolarity(mod) : exilusPolarity;
+            const candidatePolarity = opts.allowForma && opts.capacityConfig ? bestPolarity(mod) : exilusPolarity;
             let selectedPolarity = candidatePolarity;
             if (opts.capacityConfig) {
-                const capSlots = mainSlots;
-                const capRanks = mainSlotRanks;
+                const capSlots = trialSlots;
+                const capRanks = trialRanks;
                 const cappedPolarities = opts.allowForma
                     ? getCapacityAwarePolarities(
-                        mainSlots,
-                        mainSlotRanks,
-                        mainSlots.length,
+                        trialSlots,
+                        trialRanks,
+                        trialSlots.length,
                         opts,
                         { mod, rank: r, basePolarity: exilusPolarity },
                     )
@@ -6999,17 +7392,27 @@ function optimizeExilusSlot(
                 if (!fitsCapacity(capSlots, capRanks, opts.capacityConfig, capPols, capExtraSlots)) continue;
             }
             const e = mod.effectsByRank[r] ?? mod.effect;
-            const s = scoreEffects(weapon, [...mainBuildEffects, e], goal, targetFaction, null, opts.targetProfileOverride, opts.conditionalState, opts.meleeStanceCombo);
-            if (s > bestImprovingScore + 1e-9) {
+            const s = evaluate([...trialEffects, e]);
+            const improves = isFiniteEncounterGoal(goal)
+                ? isFiniteObjectiveBetter(goal, s, bestImprovingScore)
+                : s.score > bestImprovingScore.score + Math.max(1e-9, Math.abs(bestImprovingScore.score) * 1e-12);
+            const sameBuildMoved = installedIndex >= 0 && bestImprovingMod === null &&
+                mainSlots[installedIndex]?.uniqueName === mod.uniqueName && mainSlotRanks[installedIndex] === r &&
+                Math.abs(s.score - baseScore.score) <= Math.max(1e-9, Math.abs(baseScore.score) * 1e-12) &&
+                (s.timeToKillSeconds === baseScore.timeToKillSeconds ||
+                    (s.timeToKillSeconds !== null && baseScore.timeToKillSeconds !== null &&
+                        Math.abs(s.timeToKillSeconds - baseScore.timeToKillSeconds) <= 1e-9));
+            if (improves || sameBuildMoved) {
                 bestImprovingScore = s;
                 bestImprovingMod = mod;
                 bestImprovingRank = r;
                 bestImprovingPolarity = selectedPolarity;
+                movedMainIndex = installedIndex >= 0 ? installedIndex : undefined;
             }
 
         }
     }
-    return { mod: bestImprovingMod, rank: bestImprovingRank, polarity: bestImprovingPolarity };
+    return { mod: bestImprovingMod, rank: bestImprovingRank, polarity: bestImprovingPolarity, movedMainIndex };
 }
 
 // ── Arcane optimization ───────────────────────────────────────────────────────
@@ -7167,7 +7570,7 @@ function optimizeBuildInternal(
     const useTennokaiSearchProxy = goal === "tennokaiDps" && allCandidates.length > TENNOKAI_SEARCH_CANDIDATE_LIMIT;
     const useVileDischargeSearchProxy = goal === "vileDischargeDps" &&
         allCandidates.length > VILE_DISCHARGE_SEARCH_CANDIDATE_LIMIT;
-    const candidates = useTennokaiSearchProxy
+    let candidates = useTennokaiSearchProxy
         ? shortlistTennokaiCandidates(
             allCandidates,
             scoringWeapon,
@@ -7328,11 +7731,29 @@ function optimizeBuildInternal(
     let finalExilusPolarity = exilusPolarity;
     if (optimizeExilus) {
         const ex = optimizeExilusSlot(
-            scoringWeapon, availableMods, slotMods, slotRanks, finalPolarities, mainEffects, goal, targetFaction, exilusPolarity, effectiveOpts
+            scoringWeapon, availableMods, slotMods, slotRanks, finalPolarities, mainEffects,
+            goal, targetFaction, exilusPolarity, effectiveOpts, null, !hasLockedMainSlots,
         );
         exilusMod = ex.mod;
         exilusRank = ex.rank;
         finalExilusPolarity = ex.polarity;
+        if (exilusMod) {
+            if (ex.movedMainIndex !== undefined) {
+                const moved = slotMods[ex.movedMainIndex];
+                slotMods[ex.movedMainIndex] = null;
+                slotRanks[ex.movedMainIndex] = 0;
+                mainEffects[ex.movedMainIndex] = null;
+                const retained = mods.flatMap((mod, index) => mod.uniqueName === moved?.uniqueName ||
+                    mod.incompatibilityGroup === moved?.incompatibilityGroup ? [] : [{ mod, rank: ranks[index] }]);
+                mods = retained.map((entry) => entry.mod);
+                ranks = retained.map((entry) => entry.rank);
+            }
+            // Subsequent main-slot refinement must not install a second copy
+            // or another mod from the Exilus mod's incompatibility group.
+            const selectedExilus = exilusMod;
+            candidates = candidates.filter(({ mod }) => mod.uniqueName !== selectedExilus.uniqueName &&
+                mod.incompatibilityGroup !== selectedExilus.incompatibilityGroup);
+        }
     }
 
     let contextualCapacitySlots = exilusMod
@@ -7669,6 +8090,10 @@ function optimizeBuildInternal(
     let encounterRefined: boolean | undefined;
     let encounterCandidatesEvaluated: number | undefined;
     let windowDpsScore: number | undefined;
+    const encounterSeeds = exilusMod
+        ? initial.expectedEncounterSeeds.filter((seed) => seed.mods.every((mod) =>
+            mod.uniqueName !== exilusMod!.uniqueName && mod.incompatibilityGroup !== exilusMod!.incompatibilityGroup))
+        : initial.expectedEncounterSeeds;
     if (isFiniteEncounterGoal(goal)) {
         const encounterRefinement = refineBuildByExpectedEncounter(
             scoringWeapon,
@@ -7681,7 +8106,7 @@ function optimizeBuildInternal(
             contextualExtraEffects,
             contextualArcaneEffect,
             contextualOpts.extraCapacitySlots ?? [],
-            initial.expectedEncounterSeeds,
+            encounterSeeds,
         );
         for (let index = 0; index < slotCount; index++) {
             slotMods[index] = encounterRefinement.slots[index] ?? null;
@@ -7698,7 +8123,7 @@ function optimizeBuildInternal(
     // Alternate the exact finite-encounter Arcane choice with legal one-mod
     // refinement. An Arcane can change which replacement is best, and that
     // replacement can in turn change the best Arcane.
-    if (isFiniteEncounterGoal(goal) && optimizeArcane && !hasLockedMainSlots) {
+    if (isFiniteEncounterGoal(goal) && optimizeArcane) {
         for (let pass = 0; pass < ARCANE_MOD_JOINT_REFINE_PASSES; pass++) {
             const selectedArcane = optimizeArcaneSlot(
                 scoringWeapon,
@@ -7723,7 +8148,7 @@ function optimizeBuildInternal(
                 contextualExtraEffects,
                 contextualArcaneEffect,
                 contextualOpts.extraCapacitySlots ?? [],
-                initial.expectedEncounterSeeds,
+                encounterSeeds,
             );
             for (let index = 0; index < slotCount; index++) {
                 slotMods[index] = encounterRefinement.slots[index] ?? null;
@@ -7769,6 +8194,47 @@ function optimizeBuildInternal(
             encounterTimeToKillSeconds = finalEncounter.timeToKillSeconds;
             encounterCandidatesEvaluated = (encounterCandidatesEvaluated ?? 0) + 1;
         }
+    }
+
+    // Main-slot refinement and Arcane selection can change the value of the
+    // Exilus slot. Recheck it against the final build and the same objective.
+    if (isFiniteEncounterGoal(goal) && optimizeExilus) {
+        const finalMainEffects = slotMods.map((mod, index) => mod
+            ? mod.effectsByRank[slotRanks[index] ?? mod.fusionLimit] ?? mod.effect : null);
+        const selection = optimizeExilusSlot(
+            scoringWeapon, availableMods, slotMods, slotRanks, finalPolarities, finalMainEffects,
+            goal, targetFaction, exilusPolarity, effectiveOpts, contextualArcaneEffect, false,
+        );
+        exilusMod = selection.mod;
+        exilusRank = selection.rank;
+        finalExilusPolarity = selection.polarity;
+        if (allowForma && capCfg) {
+            const minimized = minimizePolaritiesByCapacity(
+                paddedDefaults, slotMods, slotRanks, capCfg, effectiveOpts.extraCapacitySlots ?? [],
+                exilusMod ? { mod: exilusMod, rank: exilusRank, basePolarity: exilusPolarity } : undefined,
+                effectiveOpts.maxFormaCount, effectiveOpts.lockedSlotMask ?? [],
+            );
+            finalPolarities = minimized.mainPolarities;
+            finalExilusPolarity = minimized.exilusPolarity;
+        }
+        contextualExtraEffects.length = 0;
+        if (exilusMod) contextualExtraEffects.push(exilusMod.effectsByRank[exilusRank] ?? exilusMod.effect);
+        contextualCapacitySlots = exilusMod
+            ? [...(effectiveOpts.extraCapacitySlots ?? []), { mod: exilusMod, rank: exilusRank, polarity: finalExilusPolarity }]
+            : (effectiveOpts.extraCapacitySlots ?? []);
+        contextualOpts = getContextualOptions();
+        if (optimizeArcane) {
+            setArcane(optimizeArcaneSlot(scoringWeapon, effectsForCurrentSlots(), goal, targetFaction, effectiveOpts));
+        }
+        const finalEffects = contextualArcaneEffect
+            ? [...effectsForCurrentSlots(), normalizeArcaneEffect(contextualArcaneEffect)] : effectsForCurrentSlots();
+        const finalEncounter = expectedEncounterScoreForEffects(
+            scoringWeapon, finalEffects, targetFaction, effectiveOpts.targetProfileOverride,
+            effectiveOpts.conditionalState, isFiniteWindowDpsGoal(goal) ? FIXED_WINDOW_DPS_SECONDS : undefined,
+        );
+        if (goal === "timeToKill") encounterScore = finalEncounter.score;
+        else windowDpsScore = finalEncounter.score;
+        encounterTimeToKillSeconds = finalEncounter.timeToKillSeconds;
     }
 
     const originalCapCfg = opts.capacityConfig;
@@ -8749,7 +9215,7 @@ export function explainBuild(
             : goal === "timeToKill"
             ? `Beam search and per-mod rows use a fast sustained-damage proxy; the finite-encounter pass first scores up to 12 effect-diverse legal beam finalists, then tests up to ${ENCOUNTER_TTK_REFINE_PASSES} passes of ${ENCOUNTER_REFINE_CANDIDATE_LIMIT} legal one-mod additions or replacements plus up to ${ENCOUNTER_REFINE_REMOVAL_LIMIT} legal single-mod removals. Each pass reserves ${ENCOUNTER_REFINE_PROXY_SHORTLIST} places for proxy leaders, then covers distinct element transitions, output families, and mod-effect families. When that shortlist stalls on a Shield/Overguard target, it first exact-scores up to ${ENCOUNTER_TTK_PURE_ELEMENT_TRANSITION_LIMIT} directed pure-element transitions and ${ENCOUNTER_TTK_CRITICAL_STATUS_TRANSITION_LIMIT} critical/status alternatives; after that—or when an Arcane-dependent move improves the exact score—the optimizer screens legal two-mod replacements from a ${ENCOUNTER_PAIR_CANDIDATE_POOL_LIMIT}-mod family-diverse pool and finite-scores up to ${ENCOUNTER_PAIR_REFINE_CANDIDATE_LIMIT} candidates. If those moves stall, it exact-scores up to ${ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST} additional legal combinations that remove one mod and rank up another retained mod. Mixed-pool encounters requiring at least ${ENCOUNTER_TTK_MULTI_SWAP_MIN_ATTACKS} attacks that still stall receive one family-diverse four-mod replacement scan from up to ${ENCOUNTER_TTK_MULTI_SWAP_CANDIDATE_POOL_LIMIT} candidates, with up to ${ENCOUNTER_TTK_MULTI_SWAP_EXACT_LIMIT} combinations checked by the finite scorer. Every Expected TTK search then closes with up to ${ENCOUNTER_TTK_FINAL_EXACT_NEIGHBOR_PASSES} exact legal one-mod neighborhood passes, stopping when the neighborhood stalls. When Arcane optimization is enabled, every supplied candidate Arcane rank up to its owned-rank cap is exact-scored against the current mod list. For up to ${ARCANE_MOD_JOINT_PROXY_SHORTLIST_LIMIT} varied legal mod changes per pass, a fast Arcane estimate chooses a candidate effect and the complete finite-encounter score evaluates the combined move; small mod/Arcane pools are scored exactly. The Arcane is rechecked as the build changes, for up to ${ARCANE_MOD_JOINT_REFINE_PASSES} passes.${encounterSearchNote} A kill within 600 seconds outranks a capped encounter; shorter TTK wins between kills, and damage per second ranks builds when neither kills within the cap. Fractional status rolls remain mean-field estimates; this bounded search does not prove global optimality or random TTK.`
             : goal === "windowDps"
-                ? `The optimizer screens builds with a fast sustained-damage proxy, then exact-scores legal effect-diverse finalists and bounded one-/two-mod additions, replacements, and single-mod removals. Its final fixed-window passes exact-scan the full legal one-mod neighborhood and keep improving until it stalls or reaches the pass cap. If earlier moves stall, it also exact-scores up to ${ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST} additional legal combinations that remove one mod and rank up another retained mod. When the target has Shields or Overguard, it exact-checks up to ${ENCOUNTER_MAGNETIC_DEFENSE_FACTION_CANDIDATE_LIMIT} faction-damage candidates against installed elemental slots, keeping only exact-score improvements. Attacks fire in the half-open [0, ${FIXED_WINDOW_DPS_SECONDS}s) interval; direct, status, and attached-damage events count only when they occur before the endpoint. Later status/attached events, attacks at the endpoint, and overkill are excluded, and damage stops when the target dies. Realistic on-kill stacks start at zero because this objective does not reset targets; configured non-kill conditionals remain in effect. Damage/status outcomes are deterministic mean-field estimates, not Underframe's seeded sample mean. This bounded search does not prove global optimality or simulator/gameplay parity.`
+                ? `The optimizer screens builds with a fast sustained-damage proxy, then exact-scores legal effect-diverse finalists and bounded one-/two-mod additions, replacements, and single-mod removals. Its final fixed-window passes exact-scan the full legal one-mod neighborhood and keep improving until it stalls or reaches the pass cap. If earlier moves stall, it also exact-scores up to ${ENCOUNTER_RANK_REALLOCATION_PROXY_SHORTLIST} additional legal combinations that remove one mod and rank up another retained mod. When the target has Shields or Overguard, it exact-checks up to ${ENCOUNTER_MAGNETIC_DEFENSE_FACTION_CANDIDATE_LIMIT} faction-damage candidates against installed elemental slots, keeping only exact-score improvements. Attacks fire in the half-open [0, ${FIXED_WINDOW_DPS_SECONDS}s) interval; direct, status, and attached-damage events count only when they occur before the endpoint. Later status/attached events, attacks at the endpoint, and overkill are excluded, and damage stops when the target dies. Equal window scores prefer the shorter recorded kill time when both builds defeat the target. Realistic on-kill stacks start at zero because this objective does not reset targets; configured non-kill conditionals remain in effect. Damage/status outcomes are deterministic mean-field estimates, not Underframe's seeded sample mean. This bounded search does not prove global optimality or simulator/gameplay parity.`
             : `Each row re-scores the complete build with one mod removed. These effects overlap when mods interact; scores use the current optimizer model. When Arcane optimization is enabled, the optimizer checks a small, varied set of legal mod changes together with their Arcane effects, then rechecks the Arcane on the returned list. Small Arcane pools receive exact finite-encounter scoring. This bounded search and its leave-one-out rows do not prove a global optimum.`,
     };
 }

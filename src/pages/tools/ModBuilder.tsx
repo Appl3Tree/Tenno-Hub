@@ -39,8 +39,8 @@ import { calculateStaticDischargeCycle, DEFAULT_STATIC_DISCHARGE_FIRST_ANIMATION
 import { calculateVileDischargeTimeline } from "../../domain/logic/vileDischargeTimeline";
 import { EXTERNAL_STATUS_TYPE_OPTIONS, normalizeExternalStatusTypes, type ExternalStatusType } from "../../domain/logic/uniqueStatusRules";
 import { getWikiMeleeStanceCombo, WIKI_MELEE_STANCE_SOURCE_URL, WIKI_MELEE_STANCE_VERIFIED_AT, type WikiMeleeStanceCombo } from "../../domain/catalog/meleeStanceCombos";
-import { optimizeBuild, explainBuild, getFactionFocusOptions, getTargetProfileAssumptions, normalizeOptimizeGoal, scoreOptimizerResultForConfiguration, FIXED_WINDOW_DPS_SECONDS, type OptimizeGoal, type BuildReasoning, type LegacyOptimizeGoal, type TargetProfileOverride } from "../../domain/logic/buildOptimizer";
-import { normalizeElectricGasNeighborCounts, STATUS_DAMAGE_TYPES, type StatusDamageType } from "../../domain/logic/damageRuleset";
+import { optimizeBuild, explainBuild, getFactionFocusOptions, getTargetProfileAssumptions, isFiniteObjectiveBetter, normalizeOptimizeGoal, scoreOptimizerResultForConfiguration, FIXED_WINDOW_DPS_SECONDS, type OptimizeGoal, type BuildReasoning, type LegacyOptimizeGoal, type TargetProfileOverride } from "../../domain/logic/buildOptimizer";
+import { normalizeElectricGasNeighborCounts, STANDARD_ENEMY_ARMOR_CAP, STATUS_DAMAGE_TYPES, type StatusDamageType } from "../../domain/logic/damageRuleset";
 import { EXIMUS_BASE_OVERGUARD, applyEximusHealthBaseAdjustment, applyEximusShieldBaseAdjustment, applySteelPathStatMultiplier, enemyStatLevelMultiplier, getSteelPathEnemyLevel, scaleEnemyOverguard, scaleEnemyStat, type EnemyScalingFaction } from "../../domain/logic/enemyScaling";
 import { calculateDirectDamageToInitialPools, simulateDirectAttackSequence, simulateExpectedWeaponEncounter, type DirectTargetDamageInput } from "../../domain/logic/targetDamage";
 import { buildCustomRivenEntry, customRivenSupportsWeapon, type CustomRivenRecord } from "../../domain/rivens";
@@ -54,6 +54,7 @@ import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
 import ModRankInventoryEditor from "../../components/ModRankInventoryEditor";
 import type { SavedBuild, SavedBuildPlannerConfig, SavedBuildTargetConfig } from "../../domain/models/userState";
 import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
+import { getOptimizerWorkerCount, OptimizerResultCache, OptimizerWorkerPool } from "../../workers/optimizerWorkerPool";
 
 function getTargetHitLocationProfile(
     targetFaction: string,
@@ -129,29 +130,6 @@ const BEAST_CLAW_ELEMENTAL_CONVERSION_WIKI_URL: Record<"heat" | "cold" | "electr
     toxin: "https://wiki.warframe.com/w/Sepsis_Claws",
 };
 
-function effectiveBurstTiming(weapon: WeaponEntry | null | undefined, effectiveFireRate: number) {
-    const burstCount = weapon?.burstCount;
-    const burstCycleRate = weapon?.burstCycleRate;
-    const burstDelay = weapon?.burstDelay;
-    if (
-        !weapon || !isBurstTriggerType(weapon.trigger) ||
-        !Number.isFinite(burstCount) || !Number.isFinite(burstCycleRate) ||
-        !Number.isFinite(burstDelay) || (burstCount ?? 0) <= 1 ||
-        (burstCycleRate ?? 0) <= 0 || (burstDelay ?? 0) < 0 || effectiveFireRate <= 0
-    ) return {};
-
-    const count = burstCount as number;
-    const cycleRate = burstCycleRate as number;
-    const delay = burstDelay as number;
-    const baseEffectiveRate = count / (1 / cycleRate + (count - 1) * delay);
-    const rateScale = effectiveFireRate / baseEffectiveRate;
-    return {
-        burstCount: count,
-        burstCycleRate: cycleRate * rateScale,
-        burstDelaySeconds: delay / rateScale,
-    };
-}
-
 type BuilderTargetEncounterOptions = {
     targetAssumptions: ReturnType<typeof getTargetProfileAssumptions>;
     targetFaction: string;
@@ -217,7 +195,7 @@ function simulateBuilderTargetEncounter(
         lastShotMagazineDamageBonus: stats.lastShotMagazineDamageBonus,
         reloadDurationSeconds: weapon.weaponType.trim().toLowerCase() === "bow" ? 0 : stats.reloadTimeWithoutDirectHitBuff,
         directHitReloadSpeedRule: stats.directHitReloadSpeedRule,
-        ...effectiveBurstTiming(weapon, stats.fireRate),
+        ...stats.burstTiming,
         statusDurationMultiplier: stats.statusDurationMultiplier,
         ...(stats.nightwatchNapalm ? {
             nightwatchNapalm: {
@@ -254,6 +232,7 @@ function simulateBuilderTargetEncounter(
         statusProcWeightsByType: stats.damageBreakdownBeforePerStatus,
         statusRollsPerAttack: stats.multishot * stats.statusChance,
         forcedStatusApplicationsPerAttackByType: stats.unfilteredExtraProcsPerShot as Partial<Record<StatusDamageType, number>>,
+        guaranteedForcedStatusApplicationsPerAttackByType: stats.guaranteedForcedProcsPerShot,
         statusImmuneTypes,
         statusStackCaps: targetProfileOverride?.statusStackCaps,
         blastStackHitDamagePerProc: stats.blastStackHitDamagePerProcBeforeConditionOverload,
@@ -4163,6 +4142,7 @@ export default function ModBuilder() {
         if (!scaleCustomTargetByLevel) {
             return {
                 ...customTargetStats,
+                armor: Math.min(STANDARD_ENEMY_ARMOR_CAP, customTargetStats.armor),
                 overguard: isEximus
                     ? scaleEnemyOverguard(EXIMUS_BASE_OVERGUARD, effectiveLevel)
                     : customTargetStats.overguard,
@@ -4253,7 +4233,9 @@ export default function ModBuilder() {
                 criticalHeadshotMultiplier: selectedProfile.criticalHeadshotMultiplier,
                 headIsWeakPoint: selectedProfile.headIsWeakPoint,
             } : {}),
-            armorBaseValue: customTargetStats.armor,
+            armorBaseValue: scaleCustomTargetByLevel
+                ? customTargetStats.armor
+                : Math.min(STANDARD_ENEMY_ARMOR_CAP, customTargetStats.armor),
             armorLevelMultiplier: scaleCustomTargetByLevel
                 ? enemyStatLevelMultiplier(
                     "armor",
@@ -4325,18 +4307,16 @@ export default function ModBuilder() {
     const [optimizing, setOptimizing]  = useState(false);
     const [optimizerProgress, setOptimizerProgress] = useState<string | null>(null);
     const [optimizerNotice, setOptimizerNotice] = useState<string | null>(null);
-    const optimizerWorkerRef = useRef<Worker | null>(null);
-    const pendingWorkerRejectRef = useRef<((reason?: unknown) => void) | null>(null);
-    const optimizerRequestIdRef = useRef(0);
+    const optimizerPoolRef = useRef<OptimizerWorkerPool | null>(null);
+    const optimizerResultCacheRef = useRef<OptimizerResultCache | null>(null);
+    if (!optimizerResultCacheRef.current) optimizerResultCacheRef.current = new OptimizerResultCache();
     const optimizerCancelledRef = useRef(false);
     const optimizerApplyingRef = useRef(false);
     const cancelOptimization = useCallback(() => {
-        if (optimizerApplyingRef.current || (!optimizerWorkerRef.current && !optimizing)) return;
+        if (optimizerApplyingRef.current || (!optimizerPoolRef.current && !optimizing)) return;
         optimizerCancelledRef.current = true;
-        optimizerWorkerRef.current?.terminate();
-        optimizerWorkerRef.current = null;
-        pendingWorkerRejectRef.current?.(new Error("Optimization cancelled."));
-        pendingWorkerRejectRef.current = null;
+        optimizerPoolRef.current?.dispose(new Error("Optimization cancelled."));
+        optimizerPoolRef.current = null;
         setOptimizerProgress(null);
         setOptimizerNotice("Optimization cancelled.");
         setOptimizing(false);
@@ -4523,9 +4503,8 @@ export default function ModBuilder() {
 
     useEffect(() => () => {
         optimizerCancelledRef.current = true;
-        optimizerWorkerRef.current?.terminate();
-        optimizerWorkerRef.current = null;
-        pendingWorkerRejectRef.current?.(new Error("Build optimizer was closed."));
+        optimizerPoolRef.current?.dispose(new Error("Build optimizer was closed."));
+        optimizerPoolRef.current = null;
     }, []);
 
     useEffect(() => {
@@ -5707,6 +5686,7 @@ export default function ModBuilder() {
         const stats = finiteMetrics.modded;
         return {
             ...activeTargetAttackInput,
+            armorDamageReductionMultiplier: (1 - stats.heatArmorStrip) * (1 - stats.corrosiveArmorStrip),
             expectedHitDamageMultiplier: avgHitDamageMultiplier(
                 stats.critChance + stats.punctureCritChanceBonus,
                 stats.critMultiplier + stats.coldCritDamageBonus,
@@ -5764,7 +5744,7 @@ export default function ModBuilder() {
                     },
                 }
                 : {}),
-            ...effectiveBurstTiming(activeCalcWeapon, stats.fireRate),
+            ...stats.burstTiming,
         });
     }, [finiteTargetAttackInput, activeMetrics, finiteMetrics, activeCalcWeapon, targetProfileOverride, activeFiniteAttackModelLimitationBlocksScoring]);
     const activeTargetEncounter = useMemo(() => {
@@ -5814,7 +5794,7 @@ export default function ModBuilder() {
             lastShotMagazineDamageBonus: stats.lastShotMagazineDamageBonus,
             reloadDurationSeconds: activeCalcWeapon?.weaponType.trim().toLowerCase() === "bow" ? 0 : stats.reloadTimeWithoutDirectHitBuff,
             directHitReloadSpeedRule: stats.directHitReloadSpeedRule,
-            ...effectiveBurstTiming(activeCalcWeapon, stats.fireRate),
+            ...stats.burstTiming,
             statusDurationMultiplier: stats.statusDurationMultiplier,
             ...(stats.nightwatchNapalm ? {
                 nightwatchNapalm: {
@@ -5851,6 +5831,7 @@ export default function ModBuilder() {
             statusProcWeightsByType: stats.damageBreakdownBeforePerStatus,
             statusRollsPerAttack: stats.multishot * stats.statusChance,
             forcedStatusApplicationsPerAttackByType: stats.unfilteredExtraProcsPerShot as Partial<Record<StatusDamageType, number>>,
+            guaranteedForcedStatusApplicationsPerAttackByType: stats.guaranteedForcedProcsPerShot,
             statusImmuneTypes: targetStatusImmunities,
             statusStackCaps: targetProfileOverride?.statusStackCaps,
             blastStackHitDamagePerProc: stats.blastStackHitDamagePerProcBeforeConditionOverload,
@@ -5988,39 +5969,31 @@ export default function ModBuilder() {
         setOptimizerProgress("Preparing optimizer…");
         setOptimizing(true);
         await new Promise(r => setTimeout(r, 10));
+        let activePool: OptimizerWorkerPool | null = null;
         try {
             if (optimizerCancelledRef.current) return;
-            const worker = new Worker(new URL("../../workers/buildOptimizer.worker.ts", import.meta.url), { type: "module" });
-            optimizerWorkerRef.current = worker;
+            const pool = new OptimizerWorkerPool(
+                () => new Worker(new URL("../../workers/buildOptimizer.worker.ts", import.meta.url), { type: "module" }),
+                getOptimizerWorkerCount(navigator.hardwareConcurrency),
+            );
+            activePool = pool;
+            optimizerPoolRef.current = pool;
             const optimizeInWorker = (
                 candidateWeapon: WeaponEntry,
                 candidateMods: ModEntry[],
                 candidateGoal: OptimizeGoal,
                 slotCount: number,
-                options: Parameters<typeof optimizeBuild>[4],
-            ) => new Promise<ReturnType<typeof optimizeBuild>>((resolve, reject) => {
-                const id = ++optimizerRequestIdRef.current;
-                pendingWorkerRejectRef.current = reject;
-                worker.onmessage = (event: MessageEvent<{ id: number; result?: ReturnType<typeof optimizeBuild>; error?: string }>) => {
-                    if (event.data.id !== id) return;
-                    pendingWorkerRejectRef.current = null;
-                    if (event.data.error) reject(new Error(event.data.error));
-                    else if (event.data.result) resolve(event.data.result);
-                    else reject(new Error("The optimizer worker returned no result."));
-                };
-                worker.onerror = (event) => {
-                    pendingWorkerRejectRef.current = null;
-                    reject(new Error(event.message || "The optimizer worker failed."));
-                };
-                worker.postMessage({
-                    id,
+                options: NonNullable<Parameters<typeof optimizeBuild>[4]>,
+            ) => {
+                const task = {
                     weapon: candidateWeapon,
                     availableMods: candidateMods,
                     goal: candidateGoal,
                     slotCount,
                     options,
-                });
-            });
+                };
+                return optimizerResultCacheRef.current!.run(task, () => pool.run(task));
+            };
             const fillMode = optimizeMode === "fill";
             const optimizeArcaneForRun = optArcane && (!fillMode || !arcane1);
             const lockedMainSlots = fillMode ? [...slots] : Array(SLOT_COUNT).fill(null);
@@ -6228,18 +6201,26 @@ export default function ModBuilder() {
                     .sort(([left], [right]) => Number(left) - Number(right))
                     .map(([tier, option]) => `${tier}:${option}`)
                     .join("|")}`;
-            const baselineRuns: Array<Awaited<ReturnType<typeof runOptimizeForConfig>>> = [];
             let evaluatedConfigs = 0;
-            for (const candidateElement of valenceElementsToTry) {
-                if (optimizerCancelledRef.current) return;
-                setOptimizerProgress(`Evaluating baseline configuration ${evaluatedConfigs + 1} of ${valenceElementsToTry.length}…`);
-                baselineRuns.push(await runOptimizeForConfig(candidateElement, currentIncarnonCandidate));
+            setOptimizerProgress(`Evaluating ${valenceElementsToTry.length} baseline configuration(s)…`);
+            const baselineRuns = await Promise.all(valenceElementsToTry.map(async (candidateElement) => {
+                const run = await runOptimizeForConfig(candidateElement, currentIncarnonCandidate);
                 evaluatedConfigs += 1;
-                await new Promise((resolve) => setTimeout(resolve, 0));
-            }
+                setOptimizerProgress(`Evaluated ${evaluatedConfigs} of ${valenceElementsToTry.length} baseline configuration(s)…`);
+                return run;
+            }));
+            if (optimizerCancelledRef.current || optimizerPoolRef.current !== pool) return;
 
+            const isBetterRun = (
+                run: Awaited<ReturnType<typeof runOptimizeForConfig>>,
+                best: Awaited<ReturnType<typeof runOptimizeForConfig>>,
+            ) => goal === "windowDps"
+                ? isFiniteObjectiveBetter(goal,
+                    { score: run.score, timeToKillSeconds: run.appliedResult.encounterTimeToKillSeconds ?? null },
+                    { score: best.score, timeToKillSeconds: best.appliedResult.encounterTimeToKillSeconds ?? null })
+                : run.score > best.score;
             let bestRun = baselineRuns.reduce<Awaited<ReturnType<typeof runOptimizeForConfig>> | null>(
-                (best, run) => !best || run.score > best.score ? run : best,
+                (best, run) => !best || isBetterRun(run, best) ? run : best,
                 null,
             );
             if (!bestRun) {
@@ -6303,13 +6284,16 @@ export default function ModBuilder() {
                     INCARNON_PATH_REFINEMENT_LIMIT,
                 );
 
-                for (const candidate of selectedForRefinement) {
-                    if (optimizerCancelledRef.current) return;
-                    setOptimizerProgress(`Refining evolution path ${evaluatedConfigs + 1} of ${baselineRuns.length + selectedForRefinement.length}…`);
+                setOptimizerProgress(`Refining ${selectedForRefinement.length} evolution path(s)…`);
+                const refinedRuns = await Promise.all(selectedForRefinement.map(async (candidate) => {
                     const run = await runOptimizeForConfig(candidate.valenceElement, candidate.incarnonCandidate);
-                    if (run.score > bestRun.score) bestRun = run;
                     evaluatedConfigs += 1;
-                    await new Promise((resolve) => setTimeout(resolve, 0));
+                    setOptimizerProgress(`Evaluated ${evaluatedConfigs} of ${baselineRuns.length + selectedForRefinement.length} configuration(s)…`);
+                    return run;
+                }));
+                if (optimizerCancelledRef.current || optimizerPoolRef.current !== pool) return;
+                for (const run of refinedRuns) {
+                    if (isBetterRun(run, bestRun)) bestRun = run;
                 }
             }
             if (optimizerCancelledRef.current) return;
@@ -6484,11 +6468,12 @@ export default function ModBuilder() {
                 setOptimizerProgress(null);
             }
         } finally {
-            optimizerApplyingRef.current = false;
-            optimizerWorkerRef.current?.terminate();
-            optimizerWorkerRef.current = null;
-            pendingWorkerRejectRef.current = null;
-            setOptimizing(false);
+            activePool?.dispose();
+            if (optimizerPoolRef.current === activePool || !optimizerPoolRef.current) {
+                optimizerApplyingRef.current = false;
+                optimizerPoolRef.current = null;
+                setOptimizing(false);
+            }
         }
     }
 
@@ -8955,11 +8940,16 @@ export default function ModBuilder() {
                                                                             <div className="sm:col-span-2">
                                                                                 <span className="text-slate-500">Expected finite encounter:</span>{" "}
                                                                                 {activeTargetEncounter.timeToKillSeconds === null
-                                                                                    ? activeTargetEncounter.attackCountLimitReached
+                                                                                    ? activeTargetEncounter.simulationAttackLimitReached
+                                                                                        ? "simulation attack limit reached after " + fmt(activeTargetEncounter.evaluatedDurationSeconds, 1) + "s / " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel
+                                                                                        : activeTargetEncounter.attackCountLimitReached
                                                                                         ? "not defeated within one full Incarnon magazine / " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel
                                                                                         : "not defeated within " + fmt(activeTargetEncounter.evaluatedDurationSeconds, 1) + "s / " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel
                                                                                     : fmt(activeTargetEncounter.timeToKillSeconds, 2) + "s · " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel}{" "}
                                                                                 · {fmt(activeTargetEncounter.damagePerSecond)} damage/s · direct {fmt(activeTargetEncounter.directDamageByPool.health + activeTargetEncounter.directDamageByPool.shields + activeTargetEncounter.directDamageByPool.overguard)} + status {fmt(activeTargetEncounter.statusDamageByPool.health + activeTargetEncounter.statusDamageByPool.shields + activeTargetEncounter.statusDamageByPool.overguard)} damage{(encounterTargetMetrics?.modded.shatteringImpactBaseArmorPerHit ?? 0) > 0 ? ` · remaining base-stripped Armor ${fmt(activeTargetEncounter.remainingArmorAfterBaseStrip, 0)}` : ""}
+                                                                                {activeTargetEncounter.poolHistoryFallbackUsed && (
+                                                                                    <div className="text-amber-400">Pool histories exceeded the supported model or state budget. Later transitions use conditional average pools.</div>
+                                                                                )}
                                                                             </div>
                                                                         )}
                                                                         {activeTargetEncounter && activeTargetEncounter.blastCollateralEnemyCount > 0 && (
