@@ -28,6 +28,8 @@ not verified; the importer parsing and reconciliation were exercised locally.
 
 The read-only PR workflow regenerates from the approved contribution on a
 clean checkout, checks generated diffs, runs the focused checks and builds.
+Local regeneration at `3b618dd7` matched all committed generated files,
+including compressed payloads. The workflow also checks vendor and access tests.
 See the PR for the current commit's result. The paired optimizer report
 remains inconclusive for 22 timeouts; the exact baseline-matched assertion
 signatures and unapproved exception are retained in work status.

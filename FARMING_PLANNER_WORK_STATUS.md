@@ -3,7 +3,8 @@
 ## Final candidate review — December 16
 
 Branch `codex/farming-planner-overhaul`, draft
-[PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473). Keep unmerged and
+[PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473). Implementation
+checkpoint `3b618dd7` regenerated identically from the committed data. Keep unmerged and
 undeployed until explicit approval. The current audit and validation sections
 record the final candidate evidence; earlier checkpoints below are historical.
 
@@ -24,6 +25,15 @@ The proposed regression exception below remains unapproved: only the recorded
 baseline matched assertions and inconclusive paired timeouts qualify. New
 failures, changed signatures, material slowdowns and Farming Planner failures
 remain blockers.
+
+**Proposed limitations:** 553 candidates require owned vaulted relics; 1,198
+have unknown paths. The candidate denominator includes uncertain eligibility.
+Unknown progression can be recorded manually where the importer lacks explicit
+facts. These limits can hide useful routes or leave access unverified.
+
+**Follow-up:** reduce duplicated catalog loading and investigate the measured
+main-thread stalls. The 24-cycle run showed repeated heap collection, but
+does not prove that long sessions cannot leak. See the benchmark for timings.
 
 **Delivery and rollback:** after explicit approval, merge through the normal
 review and validation process. A push to main triggers `deploy.yml`; inspect
