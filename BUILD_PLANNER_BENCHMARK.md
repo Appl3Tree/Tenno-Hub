@@ -1,3 +1,7 @@
+# D459-FINITE-HIT-LOCATION-ORACLE-20261216
+
+Finite scoring now forwards the target hit-location and target flags to the shared calculator. A synthetic independent calculation checks 0%, 40% and 100% headshot shares with critical damage, area attack exclusion, and the finite health-cap boundary. Run `npx vitest run src/domain/logic/__tests__/finiteHitLocationOracle.test.ts --maxWorkers=1`. Focused calculator and optimizer tests pass. This is a shared-model check and does not establish native parity.
+
 # D458-LEX-NATIVE-STACK-COMPARISON-20261216
 
 Grineer / 2M Health / 2,700 Armor / five seconds / no Arcanes / up to three Forma. Underframe native Luck Averaged DPS scored its returned list 82,895 and the Tenno-Hub Fully Stacked candidate 162,328. Both native layouts fit the limit. Local strict-window scores for the same lists were 70,229.36 / 145,077.41 with maintained stacks and 6,158.90 / 10,800.12 with Realistic opening conditions. Native Galvanized Diffusion and Shot were at 4/4 and 3/3. This single comparison does not establish native objective parity or broad superiority. The scratch was restored.

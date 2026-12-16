@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## D459 - Finite encounter target hit locations
+
+Finite scoring now passes the selected headshot rate, head multipliers, weak-point setting and target flags into the shared build calculation. Previously these were omitted even when the target settings were supplied. The new oracle checks zero, mixed and all-headshot scoring, area attack exclusion and the health-cap boundary. Focused calculator and optimizer tests pass. This does not establish native Underframe parity.
+
 ## D458 - Matched Lex native stack comparison
 
 On Grineer / 2M Health / 2,700 Armor, Underframe's native Luck Averaged DPS was 82,895 for its returned list and 162,328 for the Tenno-Hub Fully Stacked candidate. Both fit within three Forma. The local strict-window scorer gives 70,229 / 145,077 DPS with maintained stacks and 6,159 / 10,800 with Realistic opening conditions. The different states and objectives limit this to one build-choice comparison. The Underframe scratch was restored. The replay script now accepts `--state=fullyStacked` or `--state=realistic`.

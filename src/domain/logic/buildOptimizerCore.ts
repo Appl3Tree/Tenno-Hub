@@ -3814,6 +3814,14 @@ function expectedEncounterScoreForEffectsAtKillRate(
     const encounterBuild = calculateBuildForExpectedEncounter(weapon, scoringEffects, targetFaction, {
         statusImmuneTypes: target.statusImmuneTypes,
         statusStackCaps: target.statusStackCaps,
+        hitLocation: {
+            headshotRate: target.pools.headshotHitRate,
+            headshotMultiplier: target.pools.headshotMultiplier,
+            criticalHeadshotMultiplier: target.pools.criticalHeadshotMultiplier,
+            headIsWeakPoint: target.pools.headIsWeakPoint,
+        },
+        isEximusTarget: target.pools.isEximusTarget,
+        targetHasOverguard: target.pools.overguard > 0,
         conditionalState: finiteConditionalState,
         targetStatusState: "initial",
         ...(Number.isFinite(expectedKillRatePerSecond) ? { expectedKillRatePerSecond } : {}),
