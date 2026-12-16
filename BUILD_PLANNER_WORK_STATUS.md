@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D434 - Independent mixed-status Overguard routing and kill-time oracle
+
+Extended the independent mixed-status validation with two exact 27-history enumerations. The first checks Viral, Toxin, and Slash DoTs moving through Overguard, Shields, and Health; it verifies that Toxin must clear Overguard but then bypasses Shields, while Slash continues through the active pool and Viral amplifies Health damage. The second checks finite kill-time weighting on a 2 / 2 / 2 Overguard / Shield / Health target and independently obtains **2.244444s**. Both match the shared encounter scorer and report no pool-history fallback. The oracle explicitly treats Health reaching zero as death even if bypassed Shields remain. No production formula changed. Regression and reproduction are in D434 in the benchmark.
+
 ## D433 - Independent mixed-status defense-pool oracle
 
 Added an independent 27-history enumeration for three attacks with a 100% single-proc roll among Viral, Toxin, and Slash. It checks the shared encounter model on a mixed Shield/Health target: 300 direct Impact damage and 120 Slash-tick damage remain on Shields, while Toxin ticks bypass Shields and total 155.555556 Health damage after Viral amplification. All three status application means equal one, and the bounded pool-history path stays exact (`poolHistoryFallbackUsed: false`). The exact oracle passes; TypeScript, focused ESLint, and `git diff --check` pass. This validates this bounded status/pool interaction only; it does not independently verify catalog damage seeds, critical outcomes, armor, broad optimizer quality, or native Underframe parity. Regression: `src/domain/logic/__tests__/encounterMixedStatusPoolOracle.test.ts`; reproduction is in D433 in the benchmark.
