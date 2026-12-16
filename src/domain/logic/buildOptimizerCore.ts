@@ -1896,6 +1896,7 @@ export function debugEvaluateFixedWindowDps(
     strictWindowBreakdown?: {
         damageInWindow: number;
         damagePerSecond: number;
+        timeToKillSeconds: number | null;
         directDamageByPool: ExpectedWeaponEncounterResult["directDamageByPool"];
         statusDamageByPool: ExpectedWeaponEncounterResult["statusDamageByPool"];
     } | null;
@@ -1935,6 +1936,7 @@ export function debugEvaluateFixedWindowDps(
             strictWindowBreakdown: strictWindowResult?.encounter ? {
                 damageInWindow: strictWindowResult.encounter.totalDamage,
                 damagePerSecond: strictWindowResult.score,
+                timeToKillSeconds: strictWindowResult.timeToKillSeconds,
                 directDamageByPool: strictWindowResult.encounter.directDamageByPool,
                 statusDamageByPool: strictWindowResult.encounter.statusDamageByPool,
             } : null,

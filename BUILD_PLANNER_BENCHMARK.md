@@ -1,3 +1,7 @@
+# D462-STRICT-WINDOW-KILL-TIME-20261216
+
+The fixed-window diagnostic now reports the strict-window kill time separately from its full-tail result. The neighborhood audit uses the strict value when comparing capped scores. Run `npx vitest run src/domain/logic/__tests__/finiteObjectiveOrdering.test.ts --maxWorkers=1`. The full suite was stopped after over an hour without completing the large optimizer file. World-state cache and quest catalog failures were reported before stopping.
+
 # D461-FIXED-WINDOW-AUDIT-TIE-ORDER-20261216
 
 The audit now sorts and checks legal neighbors using the same fixed-window ordering as the optimizer. Equal capped damage favors the shorter kill time when both times are available. The prior 2M Health D460 ranged runs reached the cap; the published 2B Health runs avoid it. Run `npx vitest run src/domain/logic/__tests__/finiteObjectiveOrdering.test.ts --maxWorkers=1` for the ordering regression.

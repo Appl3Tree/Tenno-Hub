@@ -312,6 +312,7 @@ function scoreBuild(mods: (ModEntry | null)[], ranks: number[]): ArcaneScore {
             ...evaluation,
             damagePerSecond: strictWindow.damagePerSecond,
             damageInWindow: strictWindow.damageInWindow,
+            timeToKillSeconds: strictWindow.timeToKillSeconds,
         };
     };
     let best: ArcaneScore = {

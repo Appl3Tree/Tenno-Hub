@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## D462 - Strict-window kill time in audits
+
+The audit now uses the strict-window kill time for its tie-break, avoiding a delayed status tail from the diagnostic full-tail result. A regression checks that a kill after the window is not reported as an in-window kill. Three ordering tests, TypeScript and focused lint pass. The full-suite run was stopped after over an hour in the large optimizer file and reported unrelated world-state cache and quest catalog failures. A complete full-suite result remains unverified.
+
 ## D461 - Fixed-window audit respects kill-time ties
 
 The full-pool audit now uses the optimizer's finite objective ordering, including faster kills when both builds exhaust the target within five seconds. It also applies that ordering when selecting an Arcane. Two ordering tests and the hit-location tests pass. Earlier capped-DPS audits should be interpreted as damage-only checks unless their tie handling was verified.
