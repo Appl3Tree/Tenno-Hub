@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D436 - Refreshed high-armor cross-class optimizer audit
+
+After the armor cap correction, Braton Prime, Lex Prime and Gram Prime score 74,861.90 / 39,179.50 / 12,015.06 strict-window DPS on Grineer / 2M Health / 3,000 requested armor / Realistic. Captured Underframe lists score 34,024.61 / 16,733.81 / 3,779.66 in the same model. Independent candidate neighborhood replays found no improvement across 223 / 293 / 374 legal one-mod moves. All candidates fit within three Forma. Braton and Lex captured-list scores use bounded pool-history fallback. Desktop optimizer calls took 100.6 / 127.2 / 331.8 seconds. These are local model results and do not establish native Underframe parity or browser latency. Reproduction is in D436 in the benchmark.
+
 ## D435 - Shared armor cap and partial stripping
 
 Corrected the shared armor multiplier to retain the standard 90% maximum reduction above 2,700 armor. Custom initial armor is capped before percentage stripping in the direct, timed, and optimizer paths. The planner displays the capped value for unscaled custom targets. Level-scaled targets retain their base armor for base-strip calculations. Updated status-history oracles to use the capped initial armor. Five focused test files passed (642 tests), along with the targeted optimizer assumption test, TypeScript and focused ESLint. Previous 3,000-armor benchmark scores require recalculation under the corrected rule. The custom-input cap follows the standard enemy rule. [Update 36](https://www.warframe.com/en/patch-notes/psn/36-0-0) and [Enemy Level Scaling](https://wiki.warframe.com/w/Enemy_Level_Scaling) document the cap.

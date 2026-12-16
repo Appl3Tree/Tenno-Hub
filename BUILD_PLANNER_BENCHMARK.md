@@ -1,3 +1,9 @@
+# D436-GRINEER-ARMOR-CAP-CROSS-CLASS-REPLAY-20261215
+
+On Grineer / 2M Health / 3,000 requested armor (capped to 2,700) / Realistic, strict [0,5s) captured-list versus optimizer DPS are Braton Prime 34,024.61 vs 74,861.90, Lex Prime 16,733.81 vs 39,179.50, and Gram Prime 3,779.66 vs 12,015.06. An independent candidate replay found no better legal one-mod neighbor in 223 / 293 / 374 moves. Best neighbors scored 72,037.62 / 38,391.14 / 11,723.42. All lists fit eight slots and three Forma. Captured Braton and Lex use bounded pool-history fallback. Desktop optimizer times were 100.6 / 127.2 / 331.8 seconds. These comparisons use the local scorer and do not establish native parity, global optimality or browser latency.
+
+Reproduce the candidate and captured-list replay with npx tsx scripts/replayFixedWindowComparisonFixture.ts --fixture=scripts/fixtures/tennohubD436GrineerArmorCapCrossClassReplay20261215.json --audit-candidate-neighbors. Original optimizer outputs are in the three tennohubD436*GrineerArmorCapFixedWindow20261215.json fixtures. Run scripts/auditFixedWindowDpsFullPool.ts with --weapon, --attack=Normal Attack, --faction=Grineer, --health=2000000, --armor=3000, --state=realistic, --slots=8, --forma=3 and --runs=1 to rerun the optimizer.
+
 # D435-SHARED-ARMOR-CAP-20261215
 
 The shared armor multiplier now uses 1 - 0.9 sqrt(min(armor, 2700) / 2700), with initial custom armor capped before percentage stripping. A regression checks that 3,000 custom armor behaves as 2,700 and that a 50% strip leaves 1,350. Direct and timed scoring agree. Updated mixed-status history tests use 2,700 initial armor. Five focused test files passed (642 tests) and the targeted optimizer assumption test passed. Existing 3,000-armor benchmark scores need recalculation. This correction does not establish native Underframe parity.

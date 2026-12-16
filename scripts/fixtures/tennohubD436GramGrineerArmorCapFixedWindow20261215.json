@@ -1,0 +1,394 @@
+{
+  "method": {
+    "objective": "deterministic single-target damage events resolved during the half-open [0, 5s) interval, divided by 5s",
+    "attackWindow": "attacks fire during [0, 5s); status and attached-damage events at or after the endpoint are excluded",
+    "oneModNeighborhood": "One max-rank mod addition, removal, or replacement; only legal unique-mod/incompatibility and capacity assignments within the configured Forma limit are scored.",
+    "arcanePolicy": "Arcanes are disabled unless --joint-arcane=true is supplied.",
+    "modelBoundary": "Tenno-Hub's deterministic target encounter; it is not Underframe's private simulator or live-game validation. When attack distance is omitted the selected profile assumes full damage. Sourced per-attack falloff and hard hit caps are applied where modeled; informational or conflicting range fields remain unenforced. Companion precepts, targeting, and multi-target behavior are outside this weapon-only score.",
+    "optimizerRuns": 1
+  },
+  "fixture": {
+    "weapon": "Gram Prime",
+    "category": "Melee",
+    "attack": "Normal Attack",
+    "attackFalloffDistanceMeters": null,
+    "maximumRangeMeters": null,
+    "maximumRangeSourceUrl": null,
+    "faction": "Grineer",
+    "target": {
+      "description": "Fixed-window full-pool one-mod neighborhood audit",
+      "health": 2000000,
+      "shields": 0,
+      "overguard": 0,
+      "armor": 3000
+    },
+    "state": "realistic",
+    "slots": 8,
+    "catalyst": true,
+    "formaLimit": 3,
+    "jointArcane": false,
+    "excludedConditionalTriggers": []
+  },
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "compatibleArcanes": 0,
+  "modeledArcaneRanks": 0,
+  "baseline": {
+    "source": "scripts/fixtures/underframeGramPrimeAutoBuild20261128.json",
+    "requestedMods": [
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Condition Overload",
+        "rank": 5
+      },
+      {
+        "name": "Berserker Fury",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Quickening",
+        "rank": 3
+      }
+    ],
+    "mods": [
+      {
+        "name": "Condition Overload",
+        "rank": 5
+      },
+      {
+        "name": "Berserker Fury",
+        "rank": 5
+      },
+      {
+        "name": "Primed Fever Strike",
+        "rank": 10
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Quickening",
+        "rank": 3
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "naramon",
+      "",
+      "",
+      "madurai",
+      "madurai",
+      ""
+    ],
+    "capacity": {
+      "used": 57,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 3
+    },
+    "score": {
+      "damagePerSecond": 3779.6598439638997,
+      "damageInWindow": 18898.2992198195,
+      "windowSeconds": 5,
+      "timeToKillSeconds": null,
+      "encounter": {
+        "attacks": 6,
+        "poolHistoryFallbackUsed": false,
+        "attackCountLimitReached": false,
+        "simulationAttackLimitReached": false,
+        "timeToKillSeconds": null,
+        "evaluatedDurationSeconds": 5,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 14118.208720196908
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 16085.124413101425
+        },
+        "statusApplicationsByType": {
+          "impact": 0.2060487804878049,
+          "puncture": 0.06868292682926831,
+          "slash": 0.8241951219512196,
+          "heat": 0.6524878048780489,
+          "viral": 2.4725853658536585
+        },
+        "blastCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "blastCollateralEnemyCount": 0,
+        "electricGasCollateralDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 0
+        },
+        "electricGasCollateralEnemyCount": 0,
+        "remainingPools": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 1969796.6668667
+        },
+        "remainingArmorAfterBaseStrip": 2700,
+        "totalDamage": 30203.333133298333,
+        "damagePerAttack": 5033.888855549722,
+        "damagePerSecond": 6040.666626659667
+      },
+      "strictWindowBreakdown": {
+        "damageInWindow": 18898.2992198195,
+        "damagePerSecond": 3779.6598439638997,
+        "directDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 14118.208720196908
+        },
+        "statusDamageByPool": {
+          "overguard": 0,
+          "shields": 0,
+          "health": 4780.090499622593
+        }
+      }
+    },
+    "arcane": null,
+    "runs": [
+      {
+        "durationMs": 331759.4,
+        "score": {
+          "damagePerSecond": 12015.058410252375,
+          "damageInWindow": 60075.29205126187,
+          "timeToKillSeconds": null,
+          "candidatesEvaluated": 1070,
+          "refined": true
+        }
+      }
+    ],
+    "deterministic": true,
+    "refined": true,
+    "optimizerCandidatesEvaluated": 1070
+  },
+  "tennoHubOptimizerBaseline": {
+    "mods": [
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      },
+      {
+        "name": "Primed Smite Grineer",
+        "rank": 10
+      },
+      {
+        "name": "Virulent Scourge",
+        "rank": 3
+      },
+      {
+        "name": "Vicious Frost",
+        "rank": 3
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "True Steel",
+        "rank": 5
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      }
+    ],
+    "slotPolarities": [
+      "madurai",
+      "madurai",
+      "",
+      "",
+      "",
+      "madurai",
+      "",
+      ""
+    ],
+    "capacity": {
+      "used": 60,
+      "limit": 60,
+      "legal": true,
+      "formaCount": 1
+    },
+    "score": {
+      "damagePerSecond": 12015.058410252375,
+      "damageInWindow": 60075.29205126187,
+      "timeToKillSeconds": null,
+      "candidatesEvaluated": 1070,
+      "refined": true
+    },
+    "runs": [
+      331759.4
+    ]
+  },
+  "exactLegalOneModNeighbors": 379,
+  "exactScoresComputed": 379,
+  "exactArcaneScoresComputed": 0,
+  "bestOneModNeighbor": {
+    "damagePerSecond": 6783.91393542315,
+    "damageInWindow": 33919.56967711575,
+    "timeToKillSeconds": null,
+    "arcane": null,
+    "change": {
+      "kind": "replace",
+      "outgoing": "Berserker Fury",
+      "incoming": "Primed Pressure Point"
+    }
+  },
+  "improvesBaseline": true,
+  "topExactNeighbors": [
+    {
+      "damagePerSecond": 6783.91393542315,
+      "damageInWindow": 33919.56967711575,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Primed Pressure Point"
+      }
+    },
+    {
+      "damagePerSecond": 6718.651842373169,
+      "damageInWindow": 33593.25921186584,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Primed Fury"
+      }
+    },
+    {
+      "damagePerSecond": 6646.786909262313,
+      "damageInWindow": 33233.93454631157,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Organ Shatter"
+      }
+    },
+    {
+      "damagePerSecond": 6487.502090824445,
+      "damageInWindow": 32437.510454122224,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Amalgam Organ Shatter"
+      }
+    },
+    {
+      "damagePerSecond": 6016.036173608515,
+      "damageInWindow": 30080.180868042575,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Carnis Mandible"
+      }
+    },
+    {
+      "damagePerSecond": 5964.571884414449,
+      "damageInWindow": 29822.859422072248,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Pressure Point"
+      }
+    },
+    {
+      "damagePerSecond": 5891.555535605447,
+      "damageInWindow": 29457.777678027236,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Molten Impact"
+      }
+    },
+    {
+      "damagePerSecond": 5797.41970406461,
+      "damageInWindow": 28987.098520323052,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Melee Prowess"
+      }
+    },
+    {
+      "damagePerSecond": 5691.0778938571875,
+      "damageInWindow": 28455.38946928594,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Gladiator Might"
+      }
+    },
+    {
+      "damagePerSecond": 5639.097911905577,
+      "damageInWindow": 28195.489559527887,
+      "timeToKillSeconds": null,
+      "arcane": null,
+      "change": {
+        "kind": "replace",
+        "outgoing": "Berserker Fury",
+        "incoming": "Magnetic Rush"
+      }
+    }
+  ]
+}
