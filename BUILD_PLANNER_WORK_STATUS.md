@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## D460 - Nonzero headshot cross-class audit
+
+With 35% headshots, 3× head damage and a 2× critical head multiplier, Braton Prime, Lex Prime and Gram Prime scored 1,480,571 / 514,975 / 12,015 strict-window DPS on Grineer with 2B Health and 2,700 Armor. No improving legal one-mod neighbor was found across 228 / 288 / 374 moves. All fit within three Forma. The melee profile remains unaffected by headshot selection. This bounded audit does not establish global optimality or native parity.
+
 ## D459 - Finite encounter target hit locations
 
 Finite scoring now passes the selected headshot rate, head multipliers, weak-point setting and target flags into the shared build calculation. Previously these were omitted even when the target settings were supplied. The new oracle checks zero, mixed and all-headshot scoring, area attack exclusion and the health-cap boundary. Focused calculator and optimizer tests pass. This does not establish native Underframe parity.

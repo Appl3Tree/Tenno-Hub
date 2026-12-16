@@ -68,6 +68,12 @@ const target: TargetProfileOverride = {
     shields: numericOption("shields", 0),
     overguard: numericOption("overguard", 0),
     armor: numericOption("armor", 3_000),
+    ...(process.argv.some((argument) => argument.startsWith("--headshot-rate=")) ? {
+        headshotHitRate: Math.min(1, numericOption("headshot-rate", 0)),
+        headshotMultiplier: numericOption("headshot-multiplier", 3),
+        criticalHeadshotMultiplier: numericOption("critical-headshot-multiplier", 2),
+        headIsWeakPoint: option("head-is-weak-point", "false").toLowerCase() === "true",
+    } : {}),
 };
 const slotCount = Math.max(1, Math.min(8, Math.floor(numericOption("slots", 8))));
 const formaLimit = Math.max(0, Math.min(slotCount, Math.floor(numericOption("forma", 3))));

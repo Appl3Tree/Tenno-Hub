@@ -1,3 +1,9 @@
+# D460-FINITE-HIT-LOCATION-CROSS-CLASS-20261216
+
+Grineer / 2B Health / 2,700 Armor / Realistic / 35% headshots / 3× head damage / 2× critical head multiplier. Braton Prime, Lex Prime and Gram Prime scored 1,480,571.24 / 514,975.34 / 12,015.06 strict [0,5s) DPS. No improving legal one-mod neighbor across 228 / 288 / 374 moves; all fit within three Forma. A preliminary 2M Health run hit the kill cap on the ranged profiles and was excluded. Desktop optimizer times were 47.6 / 51.4 / 228.0 seconds, not browser Worker latency. This is bounded local evidence.
+
+Fixture: `scripts/fixtures/tennohubD460FiniteHitLocationCrossClass20261216.json`. Run `node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --state=realistic --health=2000000000 --armor=2700 --slots=8 --forma=3 --runs=1 --headshot-rate=0.35 --headshot-multiplier=3 --critical-headshot-multiplier=2 --head-is-weak-point=true`, substituting Lex Prime or Gram Prime.
+
 # D459-FINITE-HIT-LOCATION-ORACLE-20261216
 
 Finite scoring now forwards the target hit-location and target flags to the shared calculator. A synthetic independent calculation checks 0%, 40% and 100% headshot shares with critical damage, area attack exclusion, and the finite health-cap boundary. Run `npx vitest run src/domain/logic/__tests__/finiteHitLocationOracle.test.ts --maxWorkers=1`. Focused calculator and optimizer tests pass. This is a shared-model check and does not establish native parity.
