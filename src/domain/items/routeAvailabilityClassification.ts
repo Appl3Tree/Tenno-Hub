@@ -20,6 +20,8 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Nightwave Offerings")
             ? "rotational" : "unknown";
     }
+    if (route.sourceKind === "market" && route.sourceId === "data:market/credits"
+        && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Market blueprints")) return "permanent";
     if (route.sourceKind === "invasion") return "rotational";
     if (route.sourceKind === "circuit" && route.context.rotation && route.context.difficulty === "Steel Path"
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "The Circuit")) return "rotational";

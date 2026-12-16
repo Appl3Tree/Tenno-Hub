@@ -1,8 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey } from "../../src/domain/items/internalFarmingRecord";
 import { buildFarmingCoverageReport } from "../lib/farmingCoverageReport";
+import { getAbilityOverrideResult } from "../../src/domain/items/internalFarmingRecord";
 
 describe("farming coverage classification", () => {
+    it("classifies ability results only when the override has no crafting dependency", () => {
+        const ids = ["A", "B", "C"].map((name) => `items:/Lotus/Types/Recipes/AbilityOverrides/${name}Blueprint`);
+        const raw = { data: { ProductCategory: "Recipes", resultItemType: "/Lotus/Powersuits/Ninja/Abilities/GlaiveAbility" } };
+        expect(getAbilityOverrideResult(ids[0]!, raw)).toBe(raw.data.resultItemType);
+        expect(getAbilityOverrideResult(ids[0]!, { data: { ...raw.data, resultItemType: "/Lotus/Types/Items/RealItem" } })).toBeNull();
+        const report = buildFarmingCoverageReport({ ids, items: Object.fromEntries(ids.map((id) => [id, { raw }])),
+            routes: [], recipeOutputs: new Set([ids[1]!]), recipeInputs: new Set([ids[2]!]), legacySources: new Map() });
+        expect(report.totals).toMatchObject({ internal: 1, craftableOnly: 1, unresolved: 1 });
+        expect(report.internalAbilityOverrides.records).toEqual([{ id: ids[0], resultItemType: raw.data.resultItemType }]);
+    });
+
     it("reports blueprint candidates without merging same name identities", () => {
         const ids = ["items:/Lotus/Test/A", "items:/Lotus/Test/B", "items:/Lotus/Test/C"];
         const report = buildFarmingCoverageReport({ ids,

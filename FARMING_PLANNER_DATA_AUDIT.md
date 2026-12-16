@@ -2,20 +2,38 @@
 
 ## Current audit: source and blueprint reconciliation
 
-The same 5,998 displayable IDs yield 2,948 direct, 979 craftable only,
-642 internal, 36 inherent, 23 explicitly unavailable and 1,370 unresolved.
+The same 5,998 displayable IDs yield 2,958 direct, 979 craftable only,
+722 internal, 36 inherent, 23 explicitly unavailable and 1,280 unresolved.
 Compared with commit `87778893` (2,872 direct and 1,445 unresolved), this
-adds 76 direct IDs and removes 75 unresolved IDs; one former craftable-only
+adds 86 direct IDs and removes 165 unresolved IDs. Of those removals, 80 are
+internal ability records, not new acquisition routes; one former craftable-only
 ID now has a direct route. Categories are exclusive; source-kind counts overlap.
-Production contains 42,316 routes and 1,829 recipes. The approved AlecaFrame
+Production contains 42,326 routes and 1,829 recipes. The approved AlecaFrame
 snapshot and personal-data boundary remain unchanged.
 
-The remaining unresolved IDs comprise 665 legacy hints without exact routes,
-565 without source evidence, 139 unclassified blueprints and one other blueprint.
-Blueprint diagnostics group 80 ability override records, 11 ambiguous names,
-3 names not ending in Blueprint, 24 same-name unresolved records, 9 same-name
+The remaining unresolved IDs comprise 664 legacy hints without exact routes,
+565 without source evidence, 50 unclassified blueprints and one other blueprint.
+Blueprint diagnostics group 11 ambiguous names,
+3 names not ending in Blueprint, 14 same-name unresolved records, 10 same-name
 records with another direct route and 12 unlinked blueprints. These are review
 groups, not proof of internal status or equivalence. The report retains IDs.
+
+The 80 ability override records have exact `resultItemType` values pointing to
+ability definitions, no acquisition route and no crafting input or output use.
+The report retains each result path. The [official Helminth description](https://www.warframe.com/en/patch-notes/switch/29-0-0)
+explains ability unlocks through subsuming and progression. This is a record
+classification, not a newly discovered blueprint acquisition method.
+
+Ten exact Market blueprint variants for Cipher and small squad restores now
+retain their distinct 1x or 10x outputs and 500 or 250,000 Credit prices.
+The [Market listings](https://wiki.warframe.com/w/Market) and individual item
+pages support the prices; the catalog result paths distinguish the variants.
+The 100x research variants are not assigned the Market route.
+
+Grendel's three generic component names remain unresolved. The [Grendel page](https://wiki.warframe.com/w/Grendel)
+describes distinct locator missions and the [Arbitration shop](https://wiki.warframe.com/w/Arbitrations)
+lists the locators. The current source catalog has no matching locator mission
+sources, so the component IDs have not been assigned a generic mission route.
 
 Nightwave alternate helmet listings now use exact identities and 35 Cred
 costs. For the documented legacy conversion/statless pairs, only the statless
@@ -32,8 +50,8 @@ more rows, and 10,923 remain. Residual groups: 5,142 ambiguous identities,
 The stricter context matching is not directly comparable to the older match count.
 Absence from the official tables does not establish unavailability.
 
-The availability audit counts 14,790 routes with inherited gates: 135 have
-known prerequisites, 15,239 partial and 26,942 unknown. Availability is 5,970
+The availability audit counts 14,790 routes with inherited gates: 145 have
+known prerequisites, 15,239 partial and 26,942 unknown. Availability is 5,980
 permanent, 18,428 vaulted, 1,173 event limited, 385 rotational, 23 retired,
 1 currently inaccessible and 16,336 unknown. Source gates establish necessary
 conditions only; they do not establish complete access.

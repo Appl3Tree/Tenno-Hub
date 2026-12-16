@@ -15,6 +15,11 @@ When no accessible overlap is available, it can show sources to verify without
 ranking them as accessible. Source and item spoiler filters also apply there.
 Detailed route evidence is loaded by item on demand; the full route snapshot
 is not needed for normal planning. Personal inventory remains browser local.
+Ability override records are classified as internal only when their result is
+an ability definition and they have no route or crafting use. The generated
+audit retains the exact result path and the runtime uses the internal ID index.
+Market blueprint variants use exact StoreItems paths and result identities to
+preserve their different output quantities and Credit prices.
 
 ## Production deployment model
 

@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5998,
     "legacyItemsWithHints": 4460,
-    "direct": 2948,
+    "direct": 2958,
     "craftableOnly": 979,
-    "internal": 642,
+    "internal": 722,
     "inherent": 36,
     "explicitlyUnavailable": 23,
-    "unresolved": 1370
+    "unresolved": 1280
   },
   "byCategory": {
     "Arch-Gun": {
@@ -59,10 +59,10 @@
     },
     "blueprint": {
       "total": 565,
-      "direct": 246,
+      "direct": 256,
       "craftableOnly": 0,
-      "unresolved": 315,
-      "internal": 1,
+      "unresolved": 225,
+      "internal": 81,
       "inherent": 0,
       "unavailable": 3
     },
@@ -77,9 +77,9 @@
     },
     "Components": {
       "total": 1936,
-      "direct": 1315,
+      "direct": 1316,
       "craftableOnly": 398,
-      "unresolved": 219,
+      "unresolved": 218,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -545,10 +545,10 @@
     },
     "Recipes": {
       "total": 213,
-      "direct": 28,
+      "direct": 37,
       "craftableOnly": 0,
-      "unresolved": 185,
-      "internal": 0,
+      "unresolved": 96,
+      "internal": 80,
       "inherent": 0,
       "unavailable": 0
     },
@@ -703,7 +703,7 @@
     "enemy": 268,
     "event": 58,
     "invasion": 49,
-    "market": 577,
+    "market": 587,
     "mission": 592,
     "nightwave": 61,
     "other": 118,
@@ -713,9 +713,9 @@
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 665,
+    "legacy-source-without-exact-route": 664,
     "no-source-evidence": 565,
-    "unclassified-blueprint": 139
+    "unclassified-blueprint": 50
   },
   "gaps": [
     {
@@ -23838,8 +23838,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23853,8 +23853,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23868,8 +23868,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23883,8 +23883,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23898,8 +23898,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23913,8 +23913,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23928,8 +23928,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23943,8 +23943,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23958,8 +23958,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23973,8 +23973,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -23988,8 +23988,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24003,8 +24003,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24018,8 +24018,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24033,8 +24033,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24048,8 +24048,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24063,8 +24063,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24078,8 +24078,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24093,8 +24093,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24108,8 +24108,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24123,8 +24123,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24138,8 +24138,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24153,8 +24153,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24168,8 +24168,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24183,8 +24183,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24198,8 +24198,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24213,8 +24213,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24228,8 +24228,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24243,8 +24243,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24258,8 +24258,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24273,8 +24273,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24288,8 +24288,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24303,8 +24303,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24318,8 +24318,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24333,8 +24333,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24348,8 +24348,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24363,8 +24363,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24378,8 +24378,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24393,8 +24393,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24408,8 +24408,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24423,8 +24423,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24438,8 +24438,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24453,8 +24453,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24468,8 +24468,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24483,8 +24483,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24498,8 +24498,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24513,8 +24513,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24528,8 +24528,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24543,8 +24543,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24558,8 +24558,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24573,8 +24573,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24588,8 +24588,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24603,8 +24603,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24618,8 +24618,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24633,8 +24633,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24648,8 +24648,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24663,8 +24663,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24678,8 +24678,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24693,8 +24693,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24708,8 +24708,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24723,8 +24723,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24738,8 +24738,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24753,8 +24753,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24768,8 +24768,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24783,8 +24783,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24798,8 +24798,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24813,8 +24813,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24828,8 +24828,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24843,8 +24843,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24858,8 +24858,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24873,8 +24873,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24888,8 +24888,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24903,8 +24903,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24918,8 +24918,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24933,8 +24933,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24948,8 +24948,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24963,8 +24963,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24978,8 +24978,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -24993,8 +24993,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -25008,8 +25008,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -25023,8 +25023,8 @@
         "Recipes",
         "blueprint"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -38454,21 +38454,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint",
-      "name": "Cipher Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint",
       "name": "Cipher Blueprint",
       "categories": [
@@ -38822,126 +38807,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint",
-      "name": "Squad Ammo Restore (Small) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint",
-      "name": "Squad Energy Restore (Small) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint",
-      "name": "Squad Health Restore (Small) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint",
-      "name": "Squad Shield Restore (Small) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint",
-      "name": "Squad Ammo Restore (Small) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint",
-      "name": "Squad Energy Restore (Small) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint",
-      "name": "Squad Health Restore (Small) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint",
-      "name": "Squad Shield Restore (Small) Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TitaniaQuest/SpecterSummonFeyarchOberonBlueprint",
       "name": "Sunrise Apothic Blueprint",
       "categories": [
@@ -39074,21 +38939,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint",
-      "name": "Cipher Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
       ]
     },
     {
@@ -47632,14 +47482,338 @@
       ]
     }
   ],
+  "internalAbilityOverrides": {
+    "evidence": "Exact recipe result is an ability definition, with no inventory acquisition or crafting dependency. Helminth unlocks abilities through subsuming or rank progression: https://www.warframe.com/en/patch-notes/switch/29-0-0",
+    "records": [
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/AlchemistVialBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Alchemist/Abilities/AlchemistVialAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/AshShurikenBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Ninja/Abilities/GlaiveAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/AtlasPetrifyBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Brawler/Abilities/BrawlerGazeAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/BansheeSilenceBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Banshee/Abilities/SilenceAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/BaruukLullBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Pacifist/Abilities/PacifistWaveAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ChoirEyesBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Choir/Abilities/ChoirEyesAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ChromaElementalWardBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Dragon/Abilities/DragonLuckAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ConcretePillarBlueprint",
+        "resultItemType": "/Lotus/Powersuits/ConcreteFrame/Abilities/ConcretePillarAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/DagathVolleyBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Dagath/Abilities/DagathVolleyAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/DemonFrameHealBlueprint",
+        "resultItemType": "/Lotus/Powersuits/DemonFrame/Abilities/DemonFrameHealAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/DuelistThrustBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Duelist/Abilities/DuelistThrustAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/EmberFireBlastBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Ember/Abilities/FireBlastAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/EquinoxRestAndRageBlueprint",
+        "resultItemType": "/Lotus/Powersuits/YinYang/Abilities/YinYangTargetAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ExcaliburRadialBlindBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Excalibur/Abilities/RadialBlindAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/FrostIceWaveBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Frost/Abilities/IceSpikeAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/FrumentariusCloakBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Frumentarius/Abilities/FrumentariusCloakAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GaraSpectrorageBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Glass/Abilities/GlassFragmentAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GarudaBloodAltarBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Garuda/Abilities/GarudaSiphonAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GaussThermalSunderBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Runner/Abilities/RunnerTransferAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GeodeShardsBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Geode/Abilities/GeodeShardsAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GrendelNourishBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Devourer/Abilities/DevourerConsumeAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GyreSphereBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Gyre/Abilities/GyreSphereAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HarrowCondemnBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Priest/Abilities/PriestCondemnAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthAmmoEfficiencyBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthEfficiencyAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthCompanionBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthCompanionAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthEnergyShareBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthEnergyShareAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthHackBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthHackAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthMaxStatusBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthMaxStatusAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthProcBlockBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthProcBlockAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldArmorBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthShieldArmorAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldsBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthShieldsAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthSpeedBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthSpeedAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthStatusBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthStatusAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthStrengthBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthStrengthAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthStunBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthStunAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthTreasureBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PowersuitAbilities/HelminthTreasureAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HildrynPillageBlueprint",
+        "resultItemType": "/Lotus/Powersuits/IronFrame/Abilities/IronFrameStripAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HopliteBashBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Hoplite/Abilities/HopliteBashAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HydroidTempestBarrageBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Pirate/Abilities/CannonBarrageAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/InarosDesiccationBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Sandman/Abilities/SandmanBlastAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/InkCloneBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Inkblot/Abilities/InkCloneAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/IvaraQuiverBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Ranger/Abilities/RangerQuiverAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/KhoraEnsnareBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Khora/Abilities/KhoraTwirlAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/KoumeiBlockBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Koumei/Abilities/KoumeiBlockAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/LimboBanishBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Magician/Abilities/BanishAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/LokiDecoyBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Loki/Abilities/DecoyAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/MagPullBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Mag/Abilities/PullAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/MesaShootingGalleryBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Cowgirl/Abilities/RussianRouletteAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/MirageEclipseBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Harlequin/Abilities/LightAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NekrosTerrifyBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Necro/Abilities/TerrorTotemAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NezhaFireWalkerBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Nezha/Abilities/NezhaTrailAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NidusLarvaBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Infestation/Abilities/InfestTendrilsAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NokkoPowerShroomBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Nokko/Abilities/NokkoPowerShroomAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NovaNullStarBlueprint",
+        "resultItemType": "/Lotus/Powersuits/AntiMatter/Abilities/NullStarAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NyxMindControlBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Jade/Abilities/MindControlAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OberonSmiteBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Paladin/Abilities/SmiteAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OctaviaResonatorBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Bard/Abilities/BardCharmAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OraxiaEntangleBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Oraxia/Abilities/OraxiaEntangleAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OrionBuffBlueprint",
+        "resultItemType": "/Lotus/Powersuits/SiriusOrion/Abilities/OrionBuffAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/PagemasterDeathBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Pagemaster/Abilities/PagemasterDeathAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/PaxTeleportBlueprint",
+        "resultItemType": "/Lotus/Powersuits/PaxDuviricus/Abilities/PaxTeleportAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ProteaDispenserBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Odalisk/Abilities/OdaliskDispensaryAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/RevenantReaveBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Revenant/Abilities/RevenantAfflictionAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/RhinoRoarBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Rhino/Abilities/RhinoRoarAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/SarynMoltBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Saryn/Abilities/ShedAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/SentientStompBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Sentient/Abilities/SentientStompAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/SiriusBuffBlueprint",
+        "resultItemType": "/Lotus/Powersuits/SiriusOrion/Abilities/SiriusBuffAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/TempleShredBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Temple/Abilities/TempleShredAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/TitaniaSpellbindBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Fairy/Abilities/FairyDustAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/TrinityWellOflifeBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Trinity/Abilities/WellOfLifeAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ValkyrWarcryBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Berserker/Abilities/BerserkerScreamAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/VaubanTeslaNervosBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Trapper/Abilities/ZapTrapAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/VoltShockBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Volt/Abilities/ShockAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WerewolfLeapBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Werewolf/Abilities/WerewolfLeapAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WispBreachSurgeBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Wisp/Abilities/WispHarnessAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WraithGloomBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Wraith/Abilities/WraithGloomAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WukongDefyBlueprint",
+        "resultItemType": "/Lotus/Powersuits/MonkeyKing/Abilities/MonkeyDeathNewAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/XakuVoidRotBlueprint",
+        "resultItemType": "/Lotus/Powersuits/BrokenFrame/Abilities/BrokenRotAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/YareliDisksBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Yareli/Abilities/YareliDisksAbility"
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ZephyrAirburstBlueprint",
+        "resultItemType": "/Lotus/Powersuits/Tengu/Abilities/TenguBurstAbility"
+      }
+    ]
+  },
   "blueprintDiagnostics": {
     "methodology": "Candidates for review only; matching names do not establish identical identities or availability.",
     "byReason": {
-      "ability-override-record": 80,
       "ambiguous-name": 11,
       "name-not-blueprint": 3,
-      "same-name-unresolved": 24,
-      "same-name-with-direct-route": 9,
+      "same-name-unresolved": 14,
+      "same-name-with-direct-route": 10,
       "unlinked-blueprint": 12
     },
     "records": [
@@ -47752,726 +47926,6 @@
         "id": "items:/Lotus/Types/Keys/NightmareRetrievalKeyBlueprint",
         "name": "Tethra Shield Cipher Blueprint",
         "reason": "unlinked-blueprint",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/AlchemistVialBlueprint",
-        "name": "Untranslated recipe: Alchemist Vial Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/AshShurikenBlueprint",
-        "name": "Untranslated recipe: Ash Shuriken Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/AtlasPetrifyBlueprint",
-        "name": "Untranslated recipe: Atlas Petrify Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/BansheeSilenceBlueprint",
-        "name": "Untranslated recipe: Banshee Silence Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/BaruukLullBlueprint",
-        "name": "Untranslated recipe: Baruuk Lull Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ChoirEyesBlueprint",
-        "name": "Untranslated recipe: Choir Eyes Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ChromaElementalWardBlueprint",
-        "name": "Untranslated recipe: Chroma Elemental Ward Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ConcretePillarBlueprint",
-        "name": "Untranslated recipe: Concrete Pillar Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/DagathVolleyBlueprint",
-        "name": "Untranslated recipe: Dagath Volley Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/DemonFrameHealBlueprint",
-        "name": "Untranslated recipe: Demon Frame Heal Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/DuelistThrustBlueprint",
-        "name": "Untranslated recipe: Duelist Thrust Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/EmberFireBlastBlueprint",
-        "name": "Untranslated recipe: Ember Fire Blast Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/EquinoxRestAndRageBlueprint",
-        "name": "Untranslated recipe: Equinox Rest And Rage Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ExcaliburRadialBlindBlueprint",
-        "name": "Untranslated recipe: Excalibur Radial Blind Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/FrostIceWaveBlueprint",
-        "name": "Untranslated recipe: Frost Ice Wave Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/FrumentariusCloakBlueprint",
-        "name": "Untranslated recipe: Frumentarius Cloak Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GaraSpectrorageBlueprint",
-        "name": "Untranslated recipe: Gara Spectrorage Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GarudaBloodAltarBlueprint",
-        "name": "Untranslated recipe: Garuda Blood Altar Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GaussThermalSunderBlueprint",
-        "name": "Untranslated recipe: Gauss Thermal Sunder Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GeodeShardsBlueprint",
-        "name": "Untranslated recipe: Geode Shards Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GrendelNourishBlueprint",
-        "name": "Untranslated recipe: Grendel Nourish Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GyreSphereBlueprint",
-        "name": "Untranslated recipe: Gyre Sphere Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HarrowCondemnBlueprint",
-        "name": "Untranslated recipe: Harrow Condemn Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthAmmoEfficiencyBlueprint",
-        "name": "Energized Munitions Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthCompanionBlueprint",
-        "name": "Master's Summons Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthEnergyShareBlueprint",
-        "name": "Voracious Metastasis Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthHackBlueprint",
-        "name": "Perspicacity Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthMaxStatusBlueprint",
-        "name": "Sickening Pulse Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthProcBlockBlueprint",
-        "name": "Hideous Resistance Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldArmorBlueprint",
-        "name": "Parasitic Armor Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldsBlueprint",
-        "name": "Rebuild Shields Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthSpeedBlueprint",
-        "name": "Infested Mobility Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthStatusBlueprint",
-        "name": "Expedite Suffering Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthStrengthBlueprint",
-        "name": "Empower Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthStunBlueprint",
-        "name": "Marked for Death Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthTreasureBlueprint",
-        "name": "Golden Instinct Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HildrynPillageBlueprint",
-        "name": "Untranslated recipe: Hildryn Pillage Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HopliteBashBlueprint",
-        "name": "Untranslated recipe: Hoplite Bash Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HydroidTempestBarrageBlueprint",
-        "name": "Untranslated recipe: Hydroid Tempest Barrage Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/InarosDesiccationBlueprint",
-        "name": "Untranslated recipe: Inaros Desiccation Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/InkCloneBlueprint",
-        "name": "Untranslated recipe: Ink Clone Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/IvaraQuiverBlueprint",
-        "name": "Untranslated recipe: Ivara Quiver Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/KhoraEnsnareBlueprint",
-        "name": "Untranslated recipe: Khora Ensnare Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/KoumeiBlockBlueprint",
-        "name": "Untranslated recipe: Koumei Block Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/LimboBanishBlueprint",
-        "name": "Untranslated recipe: Limbo Banish Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/LokiDecoyBlueprint",
-        "name": "Untranslated recipe: Loki Decoy Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/MagPullBlueprint",
-        "name": "Untranslated recipe: Mag Pull Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/MesaShootingGalleryBlueprint",
-        "name": "Untranslated recipe: Mesa Shooting Gallery Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/MirageEclipseBlueprint",
-        "name": "Untranslated recipe: Mirage Eclipse Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NekrosTerrifyBlueprint",
-        "name": "Untranslated recipe: Nekros Terrify Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NezhaFireWalkerBlueprint",
-        "name": "Untranslated recipe: Nezha Fire Walker Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NidusLarvaBlueprint",
-        "name": "Untranslated recipe: Nidus Larva Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NokkoPowerShroomBlueprint",
-        "name": "Untranslated recipe: Nokko Power Shroom Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NovaNullStarBlueprint",
-        "name": "Untranslated recipe: Nova Null Star Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NyxMindControlBlueprint",
-        "name": "Untranslated recipe: Nyx Mind Control Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OberonSmiteBlueprint",
-        "name": "Untranslated recipe: Oberon Smite Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OctaviaResonatorBlueprint",
-        "name": "Untranslated recipe: Octavia Resonator Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OraxiaEntangleBlueprint",
-        "name": "Untranslated recipe: Oraxia Entangle Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OrionBuffBlueprint",
-        "name": "Untranslated recipe: Orion Buff Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/PagemasterDeathBlueprint",
-        "name": "Untranslated recipe: Pagemaster Death Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/PaxTeleportBlueprint",
-        "name": "Untranslated recipe: Pax Teleport Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ProteaDispenserBlueprint",
-        "name": "Untranslated recipe: Protea Dispenser Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/RevenantReaveBlueprint",
-        "name": "Untranslated recipe: Revenant Reave Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/RhinoRoarBlueprint",
-        "name": "Untranslated recipe: Rhino Roar Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/SarynMoltBlueprint",
-        "name": "Untranslated recipe: Saryn Molt Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/SentientStompBlueprint",
-        "name": "Untranslated recipe: Sentient Stomp Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/SiriusBuffBlueprint",
-        "name": "Untranslated recipe: Sirius Buff Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/TempleShredBlueprint",
-        "name": "Untranslated recipe: Temple Shred Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/TitaniaSpellbindBlueprint",
-        "name": "Untranslated recipe: Titania Spellbind Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/TrinityWellOflifeBlueprint",
-        "name": "Untranslated recipe: Trinity Well Oflife Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ValkyrWarcryBlueprint",
-        "name": "Untranslated recipe: Valkyr Warcry Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/VaubanTeslaNervosBlueprint",
-        "name": "Untranslated recipe: Vauban Tesla Nervos Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/VoltShockBlueprint",
-        "name": "Untranslated recipe: Volt Shock Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WerewolfLeapBlueprint",
-        "name": "Untranslated recipe: Werewolf Leap Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WispBreachSurgeBlueprint",
-        "name": "Untranslated recipe: Wisp Breach Surge Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WraithGloomBlueprint",
-        "name": "Untranslated recipe: Wraith Gloom Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WukongDefyBlueprint",
-        "name": "Untranslated recipe: Wukong Defy Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/XakuVoidRotBlueprint",
-        "name": "Untranslated recipe: Xaku Void Rot Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/YareliDisksBlueprint",
-        "name": "Untranslated recipe: Yareli Disks Blueprint",
-        "reason": "ability-override-record",
-        "sameNameIds": [],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ZephyrAirburstBlueprint",
-        "name": "Untranslated recipe: Zephyr Airburst Blueprint",
-        "reason": "ability-override-record",
         "sameNameIds": [],
         "sameNameWithDirectRoute": [],
         "usedInRecipe": false,
@@ -50087,12 +49541,15 @@
       {
         "id": "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint",
         "name": "Cipher Blueprint",
-        "reason": "same-name-unresolved",
+        "reason": "same-name-with-direct-route",
         "sameNameIds": [
           "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint",
           "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint"
         ],
-        "sameNameWithDirectRoute": [],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint"
+        ],
         "usedInRecipe": false,
         "craftable": false
       },
@@ -50106,114 +49563,6 @@
         "sameNameWithDirectRoute": [
           "items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportBlueprint"
         ],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint",
-        "name": "Squad Ammo Restore (Small) Blueprint",
-        "reason": "same-name-unresolved",
-        "sameNameIds": [
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint"
-        ],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint",
-        "name": "Squad Energy Restore (Small) Blueprint",
-        "reason": "same-name-unresolved",
-        "sameNameIds": [
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint"
-        ],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint",
-        "name": "Squad Health Restore (Small) Blueprint",
-        "reason": "same-name-unresolved",
-        "sameNameIds": [
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint"
-        ],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint",
-        "name": "Squad Shield Restore (Small) Blueprint",
-        "reason": "same-name-unresolved",
-        "sameNameIds": [
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint"
-        ],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint",
-        "name": "Squad Ammo Restore (Small) Blueprint",
-        "reason": "same-name-unresolved",
-        "sameNameIds": [
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint"
-        ],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint",
-        "name": "Squad Energy Restore (Small) Blueprint",
-        "reason": "same-name-unresolved",
-        "sameNameIds": [
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint"
-        ],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint",
-        "name": "Squad Health Restore (Small) Blueprint",
-        "reason": "same-name-unresolved",
-        "sameNameIds": [
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint"
-        ],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint",
-        "name": "Squad Shield Restore (Small) Blueprint",
-        "reason": "same-name-unresolved",
-        "sameNameIds": [
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
-          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint"
-        ],
-        "sameNameWithDirectRoute": [],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint",
-        "name": "Cipher Blueprint",
-        "reason": "same-name-unresolved",
-        "sameNameIds": [
-          "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint",
-          "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint"
-        ],
-        "sameNameWithDirectRoute": [],
         "usedInRecipe": false,
         "craftable": false
       },

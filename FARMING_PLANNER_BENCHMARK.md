@@ -26,6 +26,8 @@ benchmark does not establish memory reclamation after leaving the page; that
 requires a browser memory trace. The build still produces large catalog chunks
 (approximately 22.5 MB and 23.8 MB uncompressed), so catalog loading remains a
 performance risk even when acquisition details are requested on demand.
+The subsequent Market blueprint correction added ten routes to the existing
+bucket format. The browser measurements above predate that correction.
 
 ## Earlier production build measurements (historical)
 

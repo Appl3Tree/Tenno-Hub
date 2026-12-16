@@ -5,8 +5,10 @@
 - Branch `codex/farming-planner-overhaul`, draft [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473); starting checkpoint `87778893`, validated implementation `3b493aaa`.
 - Maintainer-managed AlecaFrame production integration remains the architecture.
   Personal inventory stays local. No archive or personal save is committed.
-- Production: 2,948 / 5,998 direct IDs, 1,370 unresolved, 42,316 routes,
-  1,829 recipes and 139 unclassified blueprints. See the audit for comparable
+- Production: 2,958 / 5,998 direct IDs, 1,280 unresolved, 42,326 routes,
+  1,829 recipes and 50 unclassified blueprints. Eighty ability override records
+  were classified from their exact ability results and lack of inventory use.
+  See the audit for comparable
   counts, evidence and remaining root causes. The three targeted blueprint and
   four recipe-input gaps were resolved before this checkpoint.
 - Source gates are inherited conservatively. Unverified sources can be shown

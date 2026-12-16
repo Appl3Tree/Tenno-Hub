@@ -2,7 +2,7 @@
 
 ## Current validation checkpoint
 
-Production validation passes for 42,316 routes and 1,829 recipes, including
+Production validation passes for 42,326 routes and 1,829 recipes, including
 compact access parity, five scenario groups and six aggregate account groups.
 The local snapshot was read in memory; no personal records were written to
 shared data. The browser was checked using an isolated profile seeded through
@@ -22,6 +22,12 @@ rerun. The 22 paired timeouts remain inconclusive; matching baseline assertion
 failures remain separate regression debt. No release exception has been approved.
 After the final display and lint adjustments, 10 further focused tests passed
 in three files. Implementation checkpoint: `3b493aaa`.
+The ability result classification adds a focused test for valid and invalid
+results and for records used by crafting; all four coverage tests pass.
+The Market variant test checks exact paths, prices, and rejection of mismatched
+results. The two focused files pass five tests in total.
+The final four-file data and shared planner shard passes 11 tests. The final
+production build and aggregate account replay both pass with 42,326 routes.
 
 ## Earlier production data validation (historical)
 

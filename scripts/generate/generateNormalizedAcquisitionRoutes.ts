@@ -27,6 +27,7 @@ import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../../src/do
 import { buildReconciledRelicTables } from "../lib/buildReconciledRelicTables";
 import { buildAlecaFrameRouteDiagnostics } from "../lib/alecaFrameRouteDiagnostics";
 import { buildCuratedSyndicateVendorRoutes } from "../lib/curatedSyndicateVendorRoutes";
+import { buildCuratedMarketBlueprintRoutes } from "../lib/curatedMarketBlueprintRoutes";
 import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
 import { packFarmingRouteAccess } from "../../src/domain/items/compactFarmingRouteAccess";
 import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, normalizeOfficialMissionRows, reconcileOfficialDropTables, type OfficialRow } from "../lib/officialDropTables";
@@ -378,10 +379,13 @@ async function main(): Promise<void> {
         .map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
     const uniqueCuratedVendorRoutes = curatedVendorResult.routes.filter((route) =>
         !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
+    const uniqueMarketBlueprintRoutes = buildCuratedMarketBlueprintRoutes(effectiveCatalog.recordsById)
+        .filter((route) => !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
     const reconciliation = reconcileSemanticRouteDuplicates([
         ...routesBeforeMaintainer,
         ...uniqueMaintainerRoutes,
         ...uniqueCuratedVendorRoutes,
+        ...uniqueMarketBlueprintRoutes,
     ]);
     const prerequisiteRecords: Record<string, unknown> = {};
     for (const route of reconciliation.acquisitionRoutes) {

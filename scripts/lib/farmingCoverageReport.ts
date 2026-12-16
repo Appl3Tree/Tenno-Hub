@@ -1,5 +1,5 @@
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
-import { isInternalFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey } from "../../src/domain/items/internalFarmingRecord";
+import { getAbilityOverrideResult, isInternalFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey } from "../../src/domain/items/internalFarmingRecord";
 
 type CoverageItem = { displayName?: string | null; categories?: string[]; raw?: unknown };
 type CoverageInput = {
@@ -23,6 +23,7 @@ export function buildFarmingCoverageReport(input: CoverageInput) {
     const bySourceKind: Record<string, number> = {};
     const gaps: Array<{ id: string; name: string | null; categories: string[]; cause: string; rootCause: string; craftable: boolean; usedInRecipe: boolean; legacyHints: string[] }> = [];
     const unresolvedByCause: Record<string, number> = {};
+    const internalAbilityOverrides: Array<{ id: string; resultItemType: string }> = [];
     let direct = 0, craftableOnly = 0, unresolved = 0, internal = 0, inherent = 0, unavailable = 0, legacyHints = 0;
     for (const id of [...input.ids].sort()) {
         const item = input.items[id];
@@ -33,8 +34,11 @@ export function buildFarmingCoverageReport(input: CoverageInput) {
         if (hints.some((s) => !/^(?:data:unobtainable\/|data:system\/|data:crafting$|data:blueprint\/unclassified$)/.test(s))) legacyHints++;
         const kinds = routesByItem.get(id);
         const raw = item?.raw && typeof item.raw === "object" ? item.raw as Record<string, unknown> : {};
+        const abilityResult = !kinds?.size && !input.recipeOutputs.has(id) && !input.recipeInputs.has(id)
+            ? getAbilityOverrideResult(id, raw) : null;
         let cause: "direct" | "craftableOnly" | "internal" | "inherent" | "unavailable" | "unresolved";
-        if (internalHint) { cause = "internal"; internal++; }
+        if (abilityResult) { cause = "internal"; internal++; internalAbilityOverrides.push({ id, resultItemType: abilityResult }); }
+        else if (internalHint) { cause = "internal"; internal++; }
         else if (raw.type === "Exalted Weapon") { cause = "inherent"; inherent++; }
         else if (kinds?.size) { cause = "direct"; direct++; for (const kind of kinds) bySourceKind[kind] = (bySourceKind[kind] ?? 0) + 1; }
         else if (unavailableHint || isRetiredTowerKey(id, categories)) { cause = "unavailable"; unavailable++; }
@@ -83,6 +87,7 @@ export function buildFarmingCoverageReport(input: CoverageInput) {
         methodology: "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
         totals: { displayable: input.ids.length, legacyItemsWithHints: legacyHints, direct, craftableOnly, internal, inherent, explicitlyUnavailable: unavailable, unresolved },
         byCategory: sorted(byCategory), bySourceKind: sorted(bySourceKind), unresolvedByCause: sorted(unresolvedByCause), gaps,
+        internalAbilityOverrides: { evidence: "Exact recipe result is an ability definition, with no inventory acquisition or crafting dependency. Helminth unlocks abilities through subsuming or rank progression: https://www.warframe.com/en/patch-notes/switch/29-0-0", records: internalAbilityOverrides },
         blueprintDiagnostics: { methodology: "Candidates for review only; matching names do not establish identical identities or availability.",
             byReason: sorted(blueprintByReason), records: blueprintDiagnostics },
     };

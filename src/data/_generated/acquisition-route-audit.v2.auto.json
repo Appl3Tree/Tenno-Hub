@@ -405,9 +405,9 @@
     "resolvedSourceRows": 7597,
     "unmatchedLabels": -7860,
     "ambiguousLabels": 263,
-    "rawDropRouteCount": 6923,
-    "allRouteCount": 7932,
-    "routeRewardCatalogIds": 2427,
+    "rawDropRouteCount": 6933,
+    "allRouteCount": 7942,
+    "routeRewardCatalogIds": 2437,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 428,
     "duplicateRowsRemoved": 511,
-    "routeCount": 42316,
-    "routeRewardCatalogIds": 5019,
+    "routeCount": 42326,
+    "routeRewardCatalogIds": 5029,
     "routeRewardCatalogIdsOutsideDisplayable": 2047,
     "displayableCatalogItems": 5998,
-    "catalogItemsWithRoutes": 2972,
-    "catalogItemsWithoutRoutes": 3026,
+    "catalogItemsWithRoutes": 2982,
+    "catalogItemsWithoutRoutes": 3016,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 23,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 3019
+      "unclassifiedGap": 3009
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -460,8 +460,8 @@
       },
       "blueprint": {
         "total": 565,
-        "withRoutes": 250,
-        "withoutRoutes": 315
+        "withRoutes": 260,
+        "withoutRoutes": 305
       },
       "component": {
         "total": 1376,
@@ -470,8 +470,8 @@
       },
       "Components": {
         "total": 1936,
-        "withRoutes": 1325,
-        "withoutRoutes": 611
+        "withRoutes": 1326,
+        "withoutRoutes": 610
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -730,8 +730,8 @@
       },
       "Recipes": {
         "total": 213,
-        "withRoutes": 28,
-        "withoutRoutes": 185
+        "withRoutes": 37,
+        "withoutRoutes": 176
       },
       "resource": {
         "total": 323,
@@ -820,7 +820,7 @@
       "enemy": 5141,
       "event": 146,
       "invasion": 75,
-      "market": 582,
+      "market": 592,
       "mission": 12619,
       "nightwave": 136,
       "other": 143,
@@ -830,23 +830,23 @@
     },
     "byChanceKnowledge": {
       "conditional": 4704,
-      "known": 30794,
+      "known": 30804,
       "unknown": 6818
     },
     "byCostKnowledge": {
-      "known": 2364,
+      "known": 2374,
       "none": 20400,
       "partially-known": 36,
       "unknown": 19516
     },
     "byPrerequisiteKnowledge": {
-      "known": 131,
+      "known": 141,
       "none": 4,
       "partially-known": 993,
       "unknown": 41188
     },
     "byAvailability": {
-      "available": 164,
+      "available": 174,
       "retired": 23,
       "temporarily-unavailable": 1,
       "unknown": 42128
