@@ -1,3 +1,7 @@
+# D451-EXHAUSTIVE-TEST-LIMITS-20261216
+
+Grouped desktop runs exceeded the existing limits for three exhaustive comparisons. Limits were increased without changing the oracle comparisons. A focused Cedo regression passed in 80.56s with a non-null TTK at or below 142s and its existing capacity and selection checks. The grouped run was interrupted and does not establish a passing full suite.
+
 # D449-D450-OPTIMIZER-TEST-LIMITS-20261216
 
 The Torid and alternate Incarnon tests pass on focused rerun with updated time limits. Torid retains capacity and independently rescored TTK checks. The exhaustive 81-path Laetum test's limit is 1,800s after a 712s desktop run. This is test infrastructure only.

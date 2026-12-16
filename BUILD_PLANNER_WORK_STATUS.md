@@ -1,6 +1,10 @@
 # Build Planner Work Status
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
+
+## D451 - Exhaustive test limits and Cedo regression
+
+The grouped optimizer runs were stopped before completion. Three exhaustive comparisons exceeded their limits under concurrent desktop execution. Their limits now allow 300s or 3,600s without changing the oracle assertions. The Cedo regression now accepts a non-null result at or below 142s, preserving its capacity, Arcane and mod checks. A focused rerun passed at 80.56s. The full final-source suite remains unverified. Two unrelated world-state cache and quest catalog tests failed in the earlier non-optimizer run.
 
 ## D449–D450 - Remaining optimizer test limits
 
