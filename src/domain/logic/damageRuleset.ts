@@ -318,7 +318,7 @@ export function countStatusDamageTicks(type: StatusDamageType, durationSeconds: 
 }
 
 /**
- * Count periodic DoT ticks that land during a finite encounter when proc
+ * Count periodic DoT ticks in the half-open interval [0, encounterDurationSeconds) when proc
  * opportunities occur at a regular weapon cadence starting at t=0. Independent
  * Slash/Toxin instances can use this exact schedule sum without simulating each
  * proc. It intentionally does not model weapon-specific burst spacing.
@@ -343,10 +343,10 @@ export function countFiniteEncounterStatusTicks(
     for (let tickIndex = 0; tickIndex < tickCount; tickIndex++) {
         const tickAge = firstTick + tickIndex;
         const latestProcTime = encounterDurationSeconds - tickAge;
-        if (latestProcTime < 0) continue;
-        // Proc opportunities at 0, 1/r, 2/r, ...; preserve the inclusive
-        // encounter boundary without admitting a genuinely later tick.
-        total += Math.floor(snapTickBoundary(latestProcTime * procsPerSecond)) + 1;
+        if (latestProcTime <= 0) continue;
+        // Proc opportunities occur at 0, 1/r, 2/r, ... . A tick at the
+        // encounter endpoint is outside the window, including at integer cadence.
+        total += Math.ceil(snapTickBoundary(latestProcTime * procsPerSecond));
     }
     return total;
 }

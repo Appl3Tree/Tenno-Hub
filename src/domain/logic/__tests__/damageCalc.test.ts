@@ -4453,8 +4453,8 @@ describe("damage calculation status eligibility", () => {
         ).modded;
 
         expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 0.5)).toBe(0);
-        expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 1)).toBeCloseTo(14.35, 4);
-        expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 2)).toBeCloseTo(21.525, 4);
+        expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 1)).toBe(0);
+        expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 2)).toBeCloseTo(7.175, 4);
         expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 120)).toBeGreaterThan(80);
         expect(estimateFiniteIndependentDotDps(independentSlash, "slash", 120)).toBeLessThan(86.1);
     });

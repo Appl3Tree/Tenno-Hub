@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## D452 - Half-open finite status tick counts
+
+The shared finite independent-DoT helper now excludes ticks exactly at the encounter endpoint, matching the planner's strict window. This helper is currently exported for calculation checks and is not used by the optimizer's encounter scorer. Boundary tests, the damage calculator and mixed-pool oracles pass (242 tests), along with TypeScript and focused lint. The in-app browser completed a Braton Prime five-second optimization and populated seven slots. Underframe's selector did not offer Caustic Induction, preventing an exact native replay of that candidate.
+
 ## D451 - Exhaustive test limits and Cedo regression
 
 The grouped optimizer runs were stopped before completion. Three exhaustive comparisons exceeded their limits under concurrent desktop execution. Their limits now allow 300s or 3,600s without changing the oracle assertions. The Cedo regression now accepts a non-null result at or below 142s, preserving its capacity, Arcane and mod checks. A focused rerun passed at 80.56s. The full final-source suite remains unverified. Two unrelated world-state cache and quest catalog tests failed in the earlier non-optimizer run.

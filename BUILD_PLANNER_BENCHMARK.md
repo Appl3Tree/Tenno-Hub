@@ -1,3 +1,7 @@
+# D452-HALF-OPEN-STATUS-TICK-COUNTS-20261216
+
+The independent Slash/Toxin tick-count helper now uses [0, duration) like the fixed-window encounter scorer. At one shot per second, a two-second window includes the Slash tick at 1s and excludes the tick at 2s. Tests cover exact and nearby boundaries, including fractional cadence. The helper is not called by the optimizer's encounter scorer. Three focused files pass 242 tests. The in-app browser completed a Braton Prime five-second optimization with seven slots filled. Underframe's mod selector did not offer Caustic Induction for a matched replay.
+
 # D451-EXHAUSTIVE-TEST-LIMITS-20261216
 
 Grouped desktop runs exceeded the existing limits for three exhaustive comparisons. Limits were increased without changing the oracle comparisons. A focused Cedo regression passed in 80.56s with a non-null TTK at or below 142s and its existing capacity and selection checks. The grouped run was interrupted and does not establish a passing full suite.

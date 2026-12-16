@@ -265,10 +265,10 @@ describe("Damage 3.0 shared rules", () => {
 
     it("counts only scheduled ticks that land inside a finite encounter", () => {
         expect(countFiniteEncounterStatusTicks("slash", 6, 0.5, 1)).toBe(0);
-        expect(countFiniteEncounterStatusTicks("slash", 6, 1, 1)).toBe(1);
-        expect(countFiniteEncounterStatusTicks("slash", 6, 2, 1)).toBe(3);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 1, 1)).toBe(0);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 2, 1)).toBe(1);
         expect(countFiniteEncounterStatusTicks("electricity", 6, 0.5, 1)).toBe(1);
-        expect(countFiniteEncounterStatusTicks("toxin", 6, 100, 2)).toBe(1164);
+        expect(countFiniteEncounterStatusTicks("toxin", 6, 100, 2)).toBe(1158);
     });
 
     it("keeps genuinely distinct tick and encounter boundaries separate", () => {
@@ -279,9 +279,10 @@ describe("Damage 3.0 shared rules", () => {
         expect(countStatusDamageTicks("electricity", 6 + delta)).toBe(7);
         expect(countStatusDamageTicks("gas", Number.MIN_VALUE)).toBe(1);
         expect(countFiniteEncounterStatusTicks("slash", 6, 2 - delta, 1)).toBe(1);
-        expect(countFiniteEncounterStatusTicks("slash", 6, 2, 1)).toBe(3);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 2, 1)).toBe(1);
+        expect(countFiniteEncounterStatusTicks("slash", 6, 2 + delta, 1)).toBe(3);
         expect(countFiniteEncounterStatusTicks("slash", 6, 0.1 + 0.2, 10 / 3)).toBe(0);
-        expect(countFiniteEncounterStatusTicks("electricity", 6, 0.1 + 0.2, 10 / 3)).toBe(2);
+        expect(countFiniteEncounterStatusTicks("electricity", 6, 0.1 + 0.2, 10 / 3)).toBe(1);
     });
 
     it("normalizes faction names and exposes current faction type bonuses", () => {
