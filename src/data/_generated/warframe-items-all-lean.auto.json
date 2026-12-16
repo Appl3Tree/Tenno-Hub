@@ -42502,6 +42502,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneGlacier.png?2abb0",
     "wikiaUrl": "https://wiki.warframe.com/w/Arcane_Glacier",
     "levelStats": [
       {
@@ -43544,6 +43545,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneInvestment.png?3c5d9",
     "wikiaUrl": "https://wiki.warframe.com/w/Arcane_Investment",
     "levelStats": [
       {
@@ -45992,6 +45994,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneRapport.png?9c9c4",
     "wikiaUrl": "https://wiki.warframe.com/w/Arcane_Rapport",
     "levelStats": [
       {
@@ -47973,6 +47976,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneThermodynamic.png?d8cc6",
     "wikiaUrl": "https://wiki.warframe.com/w/Arcane_Thermodynamic",
     "levelStats": [
       {
@@ -48261,6 +48265,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneTransposition.png?66621",
     "wikiaUrl": "https://wiki.warframe.com/w/Arcane_Transposition",
     "levelStats": [
       {
@@ -315331,7 +315336,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Detective",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Types/Sentinels/SentinelWeapons/DethMachineRifle",
@@ -471533,7 +471542,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Gumshoe",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Upgrades/Mods/PvPMods/Rifle/MoreAccuracyLessRecoilSlidingMod",
@@ -493883,7 +493896,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Hawkshaw",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Upgrades/Skins/Fairy/TitaniaDeluxeIIArchwingSwordSkin",
@@ -514477,7 +514494,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Blood_in_the_Sand",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Types/Items/Titles/ClemTitle",
@@ -514926,7 +514947,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#The_Charitable",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Types/Items/Titles/HotwiredTitle",
@@ -515133,7 +515158,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Thorn_in_Hunra's_Side",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Types/Items/Titles/MinesweeperTitle",
@@ -590602,12 +590631,33 @@
     "type": "Warframe",
     "isPrime": false,
     "imageName": "BryskoHoundSkin.png",
+    "introduced": {
+      "name": "Update 45",
+      "url": "https://wiki.warframe.com/w/Update_45%3A_Warframe%3A_Tau",
+      "aliases": [
+        "45",
+        "45.0",
+        "Warframe: Tau"
+      ],
+      "parent": "45",
+      "date": "2026-12-09"
+    },
+    "releaseDate": "2026-12-09",
     "tradable": false,
     "description": "Brysko rescued her from the trash heap where Entrati had consigned her; a fellow experiment, discarded and left for dead. Laika knows who saved her, and her Stena-Zix claws will tear through anything to protect him.",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/Laika.png?67567",
+    "wikiaUrl": "https://wiki.warframe.com/w/Laika",
+    "masteryReq": 0,
     "health": 750,
     "shield": 275,
     "armor": 500,
     "power": 100,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "omni",
+      "penjaga"
+    ],
     "stamina": 8,
     "productCategory": "SpecialItems"
   },
@@ -664843,6 +664893,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/MagusPhase.png?f41bb",
     "wikiaUrl": "https://wiki.warframe.com/w/Magus_Phase",
     "levelStats": [
       {
@@ -677481,6 +677532,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/MeleeScourge.png?b7d2c",
     "wikiaUrl": "https://wiki.warframe.com/w/Melee_Scourge",
     "levelStats": [
       {
@@ -874670,7 +874722,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Perita's_Entomologist",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Upgrades/Skins/Cowgirl/MesaDeluxeDualPistolSkin",
@@ -901161,6 +901217,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/PrimaryDarkshot.png?e00e7",
     "wikiaUrl": "https://wiki.warframe.com/w/Primary_Darkshot",
     "levelStats": [
       {
@@ -929798,6 +929855,9 @@
     "description": "Deadly as a Fornax downpour, the only shine Brysko's signature fist weapons know is the bruises they leave behind.",
     "wikiaUrl": "https://wiki.warframe.com/w/Rain_%26_Shine",
     "masteryReq": 14,
+    "polarities": [
+      "madurai"
+    ],
     "damage": {
       "total": 225,
       "impact": 157.5,
@@ -929835,6 +929895,7 @@
     "heavyAttackDamage": 1125,
     "slamAttack": 675,
     "slideAttack": 675,
+    "stancePolarity": "vazarin",
     "productCategory": "Melee",
     "tags": [],
     "components": [
@@ -992277,6 +992338,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/SecondaryDauntless.png?47956",
     "wikiaUrl": "https://wiki.warframe.com/w/Secondary_Dauntless",
     "levelStats": [
       {
@@ -993363,6 +993425,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/SecondaryTarge.png?5bf19",
     "wikiaUrl": "https://wiki.warframe.com/w/Secondary_Targe",
     "levelStats": [
       {
@@ -1014999,6 +1015062,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ShotgunChipflip.png?9dbec",
     "wikiaUrl": "https://wiki.warframe.com/w/Shotgun_Chipflip",
     "levelStats": [
       {

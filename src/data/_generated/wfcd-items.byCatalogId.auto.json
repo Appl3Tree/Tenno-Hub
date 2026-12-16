@@ -65867,7 +65867,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -92437,7 +92439,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -95266,7 +95270,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -98545,7 +98551,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -99033,7 +99041,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -99265,7 +99275,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -113342,7 +113354,7 @@
     "productCategory": "SpecialItems",
     "type": "Warframe",
     "tags": [],
-    "masteryReq": null,
+    "masteryReq": 0,
     "masterable": false,
     "tradable": false,
     "wfcdFile": "Pets.json",
@@ -180296,7 +180308,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
