@@ -286,6 +286,31 @@ describe("Damage 3.0 shared rules", () => {
         expect(countFiniteEncounterStatusTicks("electricity", 6, 0.1 + 0.2, 10 / 3)).toBe(1);
     });
 
+    it("matches an independently enumerated half-open tick schedule at fractional cadences", () => {
+        // Integer quarter-seconds keep the oracle independent of floating-point
+        // rounding and exercise simultaneous attacks, ticks and window ends.
+        for (const type of ["slash", "toxin", "electricity", "gas"] as const) {
+            const immediate = type === "electricity" || type === "gas";
+            for (const durationQuarters of [2, 8, 24]) {
+                for (const intervalQuarters of [1, 2, 3, 4, 8]) {
+                    for (let windowQuarters = 1; windowQuarters <= 32; windowQuarters++) {
+                        let expected = 0;
+                        for (let attack = 0; attack < windowQuarters; attack += intervalQuarters) {
+                            for (let age = immediate ? 0 : 4;
+                                immediate ? age < durationQuarters : age <= durationQuarters;
+                                age += 4) {
+                                if (attack + age < windowQuarters) expected++;
+                            }
+                        }
+                        expect(countFiniteEncounterStatusTicks(
+                            type, durationQuarters / 4, windowQuarters / 4, 4 / intervalQuarters,
+                        )).toBe(expected);
+                    }
+                }
+            }
+        }
+    });
+
     it("normalizes faction names and exposes current faction type bonuses", () => {
         expect(factionDamageTypeModifier("  Scaldra (1999) ", "impact")).toBe(0.5);
         expect(factionDamageTypeModifier("Anarchs", "radiation")).toBe(-0.5);
