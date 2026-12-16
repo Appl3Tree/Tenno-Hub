@@ -389,7 +389,10 @@ async function main(): Promise<void> {
     const existingRoutePairs = new Set([...routesBeforeMaintainer, ...uniqueMaintainerRoutes]
         .map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
     const uniqueCuratedVendorRoutes = curatedVendorResult.routes.filter((route) =>
-        !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
+        !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`)
+        // The Cavalero listing supplies rank and cost details absent from the
+        // generic vendor rows. Reconcile those scoped records as well.
+        || route.evidence.some((e) => e.dataset === "Warframe Wiki: Cavalero"));
     const uniqueMarketBlueprintRoutes = buildCuratedMarketBlueprintRoutes(effectiveCatalog.recordsById)
         .filter((route) => !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
     const resourceRows: unknown = JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Resources.json"), "utf8"));

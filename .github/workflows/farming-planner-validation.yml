@@ -25,6 +25,7 @@ jobs:
       - run: npm ci
       - name: Regenerate from approved checked-in sources
         run: |
+          npx tsx scripts/generate/generateQuestProfileMap.ts
           npm run generate:normalized-acquisition
           npm run audit:farming-availability
           npm run audit:farming-obtainability
@@ -32,6 +33,7 @@ jobs:
       - name: Validate data and planner
         run: |
           npm run test:farming-data
+          npx vitest run --configLoader runner --pool=forks --maxWorkers=1 --no-file-parallelism scripts/__tests__/curatedSyndicateVendorRoutes.test.ts src/domain/logic/__tests__/sharedRequirementCatalog.test.ts src/domain/logic/__tests__/acquisitionAvailability.test.ts
           npm run validate:sources
           npm run validate:farming-production
           npm run validate:farming-recommendations

@@ -16,6 +16,9 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:zariman/melica-cache", label: "Deliver a Zarium Accolade to Cephalon Melica", type: "other", prereqIds: ["hub_zariman"] },
     { id: "data:zariman/quinn-bounties", label: "Complete a Zariman bounty for Quinn", type: "other", prereqIds: ["hub_zariman"] },
     { id: "data:fishing/deimos/caves", label: "Fish in Cambion Drift cave hotspots", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:fishing/deimos/surface", label: "Fish on the Cambion Drift surface", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:fishing/fortuna/cold-lakes", label: "Fish in Orb Vallis lakes during cold weather", type: "other", prereqIds: ["hub_fortuna"] },
+    { id: "data:zariman/dormant-void-angel", label: "Defeat a Dormant Void Angel in the Zariman", type: "other", prereqIds: ["hub_zariman"] },
     { id: "data:fishing/fortuna/warm-lakes", label: "Fish in Orb Vallis lakes during warm weather", type: "other", prereqIds: ["hub_fortuna"] },
     { id: "data:fishing/fortuna/warm-ponds", label: "Fish in Orb Vallis ponds during warm weather", type: "other", prereqIds: ["hub_fortuna"] },
     // Pets / companions
@@ -316,6 +319,9 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:openworld/deimos/entrati-lab", label: "Farm in Albrecht’s Laboratories (Deimos)", type: "drop", prereqIds: ["hub_sanctum_anatomica"] },
     { id: "data:openworld/cetus/vasca", label: "Earn Vasca Kavat imprints (Plains of Eidolon)", type: "drop", prereqIds: ["hub_cetus"] },
     { id: "data:openworld/duviri", label: "Farm in Duviri", type: "drop", prereqIds: ["quest_the_duviri_paradox"] },
+    { id: "data:duviri/sun-silph", label: "Harvest Sun Silph in Duviri", type: "other", prereqIds: ["quest_the_duviri_paradox"] },
+    { id: "data:duviri/tasoma-caves", label: "Collect Tasoma in Duviri caves", type: "other", prereqIds: ["quest_the_duviri_paradox"] },
+    { id: "data:orb-vallis/exploiter-deck-12", label: "Summon the Exploiter Orb at Deck 12", type: "drop", prereqIds: ["hub_fortuna"] },
     { id: "data:openworld/duviri/shrines", label: "Run Duviri shrines", type: "drop", prereqIds: ["quest_the_duviri_paradox"] },
     { id: "data:openworld/zariman", label: "Farm in the Zariman", type: "drop", prereqIds: ["hub_zariman"] },
 

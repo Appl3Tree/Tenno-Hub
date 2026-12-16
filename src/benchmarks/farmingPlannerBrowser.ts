@@ -1,6 +1,8 @@
 import { acquisitionBucketForId, acquisitionBucketPath } from "../domain/items/acquisitionRouteBuckets";
 import { NAV_ROUTES, WORK_MODE_META, type WorkModeKey } from "../app/routes";
 import type { PageKey } from "../domain/models/userState";
+import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
+import fixture from "./farmingProfileFixture.json";
 
 const names = ["Braton Prime", "Lex Prime", "Gram Prime", "Rhino Prime", "Saryn Prime", "Nova Prime", "Hek", "Ignis Wraith", "Trumna", "Laetum", "Cedo", "Fulmin Prime", "Acceltra Prime", "Aklex Prime", "Dual Zoren Prime", "Nataruk", "Torid", "Burston Prime", "Ocucor", "Innodem", "Xoris", "Wisp Prime", "Titania Prime", "Inaros Prime", "Soma Prime"];
 type Route = { id: string; rewardItemId: string };
@@ -112,12 +114,14 @@ const output = document.querySelector<HTMLElement>("#results")!;
 const workflowButton = document.querySelector<HTMLButtonElement>("#workflow")!;
 const navigationButton = document.querySelector<HTMLButtonElement>("#navigation")!;
 
-async function measureNavigationCycles() {
+async function measureNavigationCycles(goalCount = 0) {
     // A real, isolated application instance exercises mounting and unmounting the pages.
     const app = document.createElement("iframe");
     app.title = "Disposable navigation benchmark";
     app.style.cssText = "display:block;width:1280px;height:800px;border:1px solid #888";
-    app.src = new URL("./farming-navigation-app.html", location.href).href;
+    const appUrl = new URL("./farming-navigation-app.html", location.href);
+    if (goalCount) appUrl.searchParams.set("goals", String(goalCount));
+    app.src = appUrl.href;
     document.body.append(app);
     const waitFor = async <T>(read: () => T | null | undefined): Promise<T> => {
         const until = performance.now() + 60000;
@@ -150,7 +154,9 @@ async function measureNavigationCycles() {
             .find((button) => button.textContent?.trim() === "Not now");
         if (dismiss) click(dismiss);
         const sequence: PageKey[] = ["inventory", "goals", "requirements", "relic_planner", "requirements"];
-        for (let cycle = 1; cycle <= 5; cycle++) {
+        let expansions = 0, searches = 0, goalChanges = 0, inspections = 0;
+        const cycles = goalCount === 50 ? 24 : goalCount ? 8 : 5;
+        for (let cycle = 1; cycle <= cycles; cycle++) {
             for (const page of sequence) {
                 const route = NAV_ROUTES.find((entry) => entry.key === page)!;
                 const at = performance.now();
@@ -169,10 +175,70 @@ async function measureNavigationCycles() {
                     return selected && heading === headings[page] && !doc()?.querySelector('main [aria-busy="true"]') ? true : null;
                 });
                 samples.push({ cycle, page, ms: ms(performance.now() - at), heapBytes: frameHeap() });
+                if (goalCount && (page === "inventory" || page === "requirements")) {
+                    const win = app.contentWindow! as Window & typeof globalThis;
+                    const input = Array.from(doc()!.querySelectorAll<HTMLInputElement>("main input[placeholder]"))
+                        .find((entry) => /search/i.test(entry.placeholder));
+                    if (input) {
+                        const setter = Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, "value")!.set!;
+                        for (const value of ["prime", ""]) {
+                            setter.call(input, value);
+                            input.dispatchEvent(new win.Event("input", { bubbles: true }));
+                            input.dispatchEvent(new win.Event("change", { bubbles: true }));
+                            await new Promise((resolve) => setTimeout(resolve, 100));
+                            searches++;
+                        }
+                    }
+                    if (page === "requirements") {
+                        const mode = Array.from(doc()!.querySelectorAll<HTMLButtonElement>("main button"))
+                            .find((entry) => entry.textContent?.trim() === "Targeted Farming");
+                        if (mode) { click(mode); await frame(); await frame(); }
+                        const evidence = Array.from(doc()!.querySelectorAll<HTMLButtonElement>("main button"))
+                            .find((entry) => entry.textContent?.includes("Show route evidence"));
+                        if (evidence?.textContent?.includes("route evidence")) {
+                            click(evidence);
+                            await frame(); await frame();
+                            await waitFor(() => !doc()?.body.textContent?.includes("Loading route evidence…") ? true : null);
+                            click(evidence);
+                            expansions++;
+                        }
+                        const overlap = Array.from(doc()!.querySelectorAll<HTMLButtonElement>("main button"))
+                            .find((entry) => entry.textContent?.trim() === "Overlap & Top Routes");
+                        if (overlap) click(overlap);
+                    }
+                }
+            }
+            if (goalCount) {
+                const win = app.contentWindow! as Window & typeof globalThis;
+                win.dispatchEvent(new win.Event("benchmark-change-goal"));
+                goalChanges++;
+                win.location.hash = buildSearchDetailHash({ kind: "item", id: fixture.goals[0]! });
+                await waitFor(() => doc()?.querySelector("#search-detail-title"));
+                inspections++;
+                win.location.hash = "";
+                await waitFor(() => !doc()?.querySelector("#search-detail-title") ? true : null);
             }
         }
-        return { cycles: 5, samples, maxTimerLagMs: ms(maxTimerLag), longTasksMs: longTasks,
-            note: "Real production pages with a disposable empty profile. Times include 50 ms polling. Heap is browser-reported and may include other same-process pages; garbage collection is not forced. Use the planning workflow benchmark for populated goals and detail requests." };
+        const beforeLeaving = frameHeap();
+        if (goalCount) {
+            const route = NAV_ROUTES.find((entry) => entry.key === "goals")!;
+            const sidebar = () => doc()?.querySelector('aside[aria-label="Workspace controls"]');
+            const mode = await waitFor(() => Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>("button[aria-pressed]") ?? [])
+                .find((button) => button.title === WORK_MODE_META[route.mode].desc));
+            if (mode.getAttribute("aria-pressed") !== "true") click(mode);
+            const goals = await waitFor(() => Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>("nav button") ?? [])
+                .find((button) => button.title === route.desc));
+            click(goals);
+            await waitFor(() => doc()?.querySelector("main h1")?.textContent?.trim() === "Goals" ? true : null);
+            await new Promise((resolve) => setTimeout(resolve, 1500));
+        }
+        const resources = (app.contentWindow?.performance.getEntriesByType("resource") ?? []) as PerformanceResourceTiming[];
+        const catalogChunks = resources.filter((entry) => /loadFullCatalog|warframe-items-all-lean|sharedRequirementCatalog/.test(entry.name))
+            .map((entry) => ({ name: entry.name.split("/").pop(), bytes: entry.decodedBodySize, ms: ms(entry.duration) }));
+        return { goalCount, cycles, samples, interactions: { expansions, searches, goalChanges, inspections },
+            memoryAfterLeaving: { before: beforeLeaving, after: frameHeap(), idleMs: goalCount ? 1500 : 0 }, catalogChunks,
+            maxTimerLagMs: ms(maxTimerLag), longTasksMs: longTasks,
+            note: "Production pages with disposable public synthetic inventory. Times include 50 ms polling. Heap may include same-process pages; garbage collection is not forced." };
     } finally { clearInterval(timer); observer?.disconnect(); app.remove(); }
 }
 
@@ -181,6 +247,16 @@ navigationButton.addEventListener("click", () => {
     void measureNavigationCycles().then((result) => { output.textContent = JSON.stringify(result, null, 2); },
         (error: unknown) => { output.textContent = error instanceof Error ? error.message : String(error); })
         .finally(() => { navigationButton.disabled = false; });
+});
+
+const populatedButton = document.querySelector<HTMLButtonElement>("#populated")!;
+populatedButton.addEventListener("click", () => {
+    populatedButton.disabled = true;
+    output.textContent = "Running…";
+    const count = Number(document.querySelector<HTMLSelectElement>("#goal-count")!.value);
+    void measureNavigationCycles(count).then((result) => { output.textContent = JSON.stringify(result, null, 2); },
+        (error: unknown) => { output.textContent = error instanceof Error ? error.message : String(error); })
+        .finally(() => { populatedButton.disabled = false; });
 });
 
 async function measurePlanningWorkflow() {

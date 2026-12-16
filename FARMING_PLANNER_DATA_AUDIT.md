@@ -1,5 +1,56 @@
 # Farming Planner data audit
 
+## Final candidate audit — December 16
+
+The exact ID recursive audit supports **3,313 / 5,215 candidates (63.53%)**,
+up from 3,252 / 5,215 (62.36%). Another 553 require an owned vaulted relic.
+The remaining candidates are 110 missing blueprint paths, 11 missing ingredient
+paths, 29 unresolved recipes, 1,198 unknown and one currently inaccessible.
+The 723 internal, 37 inherent and 23 explicitly unavailable records are
+excluded. Unknown eligibility prevents a definitive rate for all legitimate
+player items. Supported does not imply unlocked now.
+
+| Category | Total | Supported | Owned vaulted relic |
+| --- | ---: | ---: | ---: |
+| Warframes | 125 | 89 | 33 |
+| Prime Warframes | 53 | 19 | 33 |
+| Primary | 223 | 159 | 18 |
+| Secondary | 149 | 113 | 17 |
+| Melee | 274 | 226 | 24 |
+| Sentinels | 17 | 13 | 4 |
+| Pets | 67 | 54 | 0 |
+| Resources | 257 | 183 | 0 |
+
+Categories overlap. All 70 standalone non Prime Warframes have paths; Helminth
+is internal, Orion is an inherent alternate form, and Excalibur Prime is
+unavailable. The generated audit contains exact proofs and blocker identities.
+Direct coverage rose from 3,023 to 3,035 of 5,998 displayable IDs; routes rose
+from 46,513 to 46,588, with 1,829 recipes unchanged. The recursive gain also
+includes dependency paths unlocked by the new routes.
+
+Documented families now cover Star Crimzian Blueprint at Suumbaat, Deimos
+fish processing for Pustulent Cognitive Nodule and Sporulate Sac, Recaster
+processing for Neural Relay, and Dormant Void Angels for Voidplume Pinion.
+Waxen Sebum Deposit uses its documented fishing input. Four coolant
+contributions during recurring Thermia Fractures award Diluted Thermia,
+unlocking the Exploiter Orb input path. Related fish, plants and Exploiter
+Orb routes retain their inputs and source evidence.
+See `scripts/lib/priorityResourceRoutes.ts` for exact identities and links.
+
+The highest remaining blocker is Orion Scythe Blade Blueprint (4 affected
+paths); several vaulted relic or blueprint identities affect three each.
+The Thermia correction resolves five previously blocked paths. Its recurring
+event availability is distinct from the Exploiter summon availability.
+
+Availability remains incomplete: 27,818 routes have unknown prerequisites,
+18,407 partially known and 363 known. Cavalero's documented wares now retain
+rank and Standing costs, with the Zariman gate inherited from the source.
+Registered Star Chart mission nodes can establish permanent availability;
+their progression gates still apply. Unknown is never treated as accessible.
+See the generated availability audit for timing and source details.
+
+## Previous audit — historical
+
 ## Current recursive audit — functional release candidate
 
 The exact-ID fixed-point audit covers 5,998 displayable records. Of 5,215

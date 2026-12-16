@@ -32,7 +32,7 @@
     "generate:approved-alecaframe": "tsx scripts/generate/generateApprovedAlecaFrame.ts",
     "generate:production-crafting": "tsx scripts/generate/generateProductionCrafting.ts",
     "generate:source-catalog": "tsx scripts/generate/generateSourceCatalog.ts",
-    "pregenerate:data": "npm run generate:approved-alecaframe",
+    "pregenerate:data": "npm run generate:approved-alecaframe && tsx scripts/generate/generateQuestProfileMap.ts",
     "postgenerate:data": "npm run audit:farming-availability && npm run audit:farming-obtainability",
     "pregenerate:normalized-acquisition": "npm run generate:approved-alecaframe && npm run generate:source-catalog && npm run generate:production-crafting",
     "generate:data": "npm run generate:warframe-items-all && npm run generate:normalized-crafting && tsx scripts/generate/generateLeanItems.ts && tsx scripts/generate/generatePublicExportIdentityCatalog.ts && tsx scripts/generate/generateLegacyUpgradeCatalog.ts && tsx scripts/generate/generateLeanWarframeAll.ts && tsx scripts/generate/generateLeanMods.ts && tsx scripts/generate/generateLeanRelicCatalog.ts && tsx scripts/generate/generateWfcdItems.ts && tsx scripts/generate/generateWfcdRequirements.ts && tsx scripts/generate/generateRelicMissionIndex.ts && tsx scripts/generate/generateWfcdAcquisition.ts && tsx scripts/generate/generateSourceLabelMap.ts && tsx scripts/generate/generateUnifiedItemAcquisition.ts && npm run generate:normalized-acquisition && tsx scripts/generate/generateRelicGoalIndex.ts && tsx scripts/generate/generatePrimeAvailabilityIndex.ts",

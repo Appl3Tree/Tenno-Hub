@@ -34,7 +34,8 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Market blueprints")) return "permanent";
     if (route.sourceKind === "vendor" && route.evidence.some((e) => e.source === "warframe-wiki"
         && ((route.sourceId === "data:vendor/fortuna/smokefinger" && e.dataset === "Warframe Wiki: Smokefinger")
-            || (route.sourceId === "data:vendor/deimos/otak" && e.dataset === "Warframe Wiki: Otak")))) return "permanent";
+            || (route.sourceId === "data:vendor/deimos/otak" && e.dataset === "Warframe Wiki: Otak")
+            || (route.sourceId === "data:vendor/syndicate/the-holdfasts" && e.dataset === "Warframe Wiki: Cavalero")))) return "permanent";
     if (route.sourceKind === "invasion") return "rotational";
     if (route.sourceKind === "circuit" && route.context.rotation && route.context.difficulty === "Steel Path"
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "The Circuit")) return "rotational";

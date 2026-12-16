@@ -15,9 +15,13 @@ type VendorRouteSource = {
     sourceUrl: string;
     field: string;
     offeringType?: "nightwave-alt-helmet" | "prospecting-blueprint";
+    completeRankedVendor?: boolean;
 };
 
 const WIKI_VENDOR_SOURCES: readonly VendorRouteSource[] = [
+    { syndicateId: SY.THE_HOLDFASTS, vendorId: "cavalero", sourceId: "data:vendor/syndicate/the-holdfasts",
+        dataset: "Warframe Wiki: Cavalero", recordKey: "Wares", sourceUrl: "https://wiki.warframe.com/w/Cavalero",
+        field: "Cavalero wares, rank and Standing cost", completeRankedVendor: true },
     { syndicateId: SY.SOLARIS_UNITED, vendorId: "smokefinger", sourceId: "data:vendor/fortuna/smokefinger",
         dataset: "Warframe Wiki: Smokefinger", recordKey: "Wares", sourceUrl: "https://wiki.warframe.com/w/Smokefinger",
         field: "rank and Standing cost", offeringType: "prospecting-blueprint" },
@@ -197,7 +201,7 @@ export function buildCuratedSyndicateVendorRoutes(
                 || Number(a.amount) - Number(b.amount));
             const rank = offering.rankRequired ?? 0;
             const prerequisites: AcquisitionRoute["prerequisites"] = rank > 0
-                ? configuredSource.offeringType === "prospecting-blueprint"
+                ? configuredSource.offeringType === "prospecting-blueprint" || configuredSource.completeRankedVendor
                     ? [{ kind: "syndicate-rank", id: `${configuredSource.syndicateId}_rank${rank}` }]
                     : [{ kind: "syndicate-rank", id: configuredSource.syndicateId, minimum: rank }]
                 : [];
@@ -231,7 +235,8 @@ export function buildCuratedSyndicateVendorRoutes(
                 inputs: normalizedInputs,
                 costsDisposition: normalizedCosts.length ? "known" : "none",
                 costs: normalizedCosts,
-                prerequisitesDisposition: rank > 0 && configuredSource.offeringType !== "prospecting-blueprint" ? "partially-known" : "known",
+                prerequisitesDisposition: rank > 0 && configuredSource.offeringType !== "prospecting-blueprint"
+                    && !configuredSource.completeRankedVendor ? "partially-known" : "known",
                 prerequisites,
                 availability: "available",
                 evidence: [evidence, reward.candidate.evidence, ...(excludedLegacyConversion ? [{

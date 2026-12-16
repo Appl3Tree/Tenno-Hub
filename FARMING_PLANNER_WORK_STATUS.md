@@ -1,5 +1,43 @@
 # Farming Planner overhaul work status
 
+## Final candidate review — December 16
+
+Branch `codex/farming-planner-overhaul`, draft
+[PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473). Keep unmerged and
+undeployed until explicit approval. The current audit and validation sections
+record the final candidate evidence; earlier checkpoints below are historical.
+
+The maintainer managed production contribution remains the only global
+AlecaFrame integration. Resource family corrections and explicit personal
+quest/rank import improve planning without inferring progression. The local
+snapshot replay and populated preview are documented in validation and
+benchmark. Review the generated audit for remaining exact ID blockers.
+
+**Release blockers:** current PR validation must pass on the final commit;
+the browser file selection workflow still needs a successful manual check.
+No deployment or merge has been authorized.
+
+**Limitations requiring review:** unknown acquisition and prerequisite evidence
+remains visible as unknown. Owned vaulted relic paths are conditional.
+The browser still loads large catalog chunks and can block the main thread.
+The proposed regression exception below remains unapproved: only the recorded
+baseline matched assertions and inconclusive paired timeouts qualify. New
+failures, changed signatures, material slowdowns and Farming Planner failures
+remain blockers.
+
+**Delivery and rollback:** after explicit approval, merge through the normal
+review and validation process. A push to main triggers `deploy.yml`; inspect
+the Pages deployment and smoke check Inventory, Goals, Farming and Relic
+Planner. If the release fails, revert the release commit or merge on main
+through a reviewed revert PR, preserving the prior approved contribution and
+its generated datasets together. The normal Pages workflow rebuilds the
+previous behavior. Do not force push or regenerate without the approved input.
+
+**Next task:** review the final PR checks and the browser import limitation,
+then request the user's decision on the narrowly scoped exception and delivery.
+
+## Previous candidate — historical
+
 ## Current functional release candidate — December 16
 
 Branch `codex/farming-planner-overhaul`, draft

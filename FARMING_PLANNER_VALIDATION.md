@@ -1,5 +1,39 @@
 # Farming Planner validation
 
+## Final candidate validation — December 16
+
+Local production validation and source validation pass. The focused farming
+data shard passed 99 tests in 22 files. Progression, profile import,
+inventory reconciliation, progress pack and World State tests passed 46 tests
+in six files. The shared planning and access suite passed 56 tests in eight
+files; the vendor generator passed five tests. TypeScript and the production
+build passed. The source validator
+reports the existing unused Grendel leaf warning.
+
+The real local snapshot replay used 3,938 inventory identities without writing
+personal data. It mapped 46 explicit completed quests and 20 syndicate ranks.
+For five representative goals, unknown progression yielded zero targeted items
+and 22 unverified sources, including 14 relic sources. With explicit imported
+progression, accessible-only yielded one targeted item; prioritize and ignore
+each yielded two. Unknown routes remain visible under the default mode.
+This is a local replay, not a completed browser file import.
+
+The synthetic five-goal scenario produced 36 outstanding item identities,
+eight shared relic tables and ten shared farming sources. For example,
+Helene, Piscinas and Titan each serve four goals through three needed items
+when their gates are marked complete. The in-app production preview showed
+populated goals, distinct unverified sources, and route evidence with a
+6.49% reward and 15.41 expected eligible rolls. Browser file selection was
+not verified; the importer parsing and reconciliation were exercised locally.
+
+The read-only PR workflow regenerates from the approved contribution on a
+clean checkout, checks generated diffs, runs the focused checks and builds.
+See the PR for the current commit's result. The paired optimizer report
+remains inconclusive for 22 timeouts; the exact baseline-matched assertion
+signatures and unapproved exception are retained in work status.
+
+## Previous validation — historical
+
 ## Current release-candidate validation — December 16
 
 Production validation passes for 46,513 routes and 1,829 recipes. The focused

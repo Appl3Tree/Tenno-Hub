@@ -1,5 +1,31 @@
 # Farming Planner data architecture
 
+## Final candidate architecture — December 16
+
+The approved AlecaFrame global contribution is a build input, never a browser
+import. Production features share exact item, recipe, acquisition, relic and
+reverse dependency identities. Official drop tables take precedence over
+AlecaFrame and Wiki evidence within the same context; additional valid routes
+are retained. Scoped maintainer corrections carry evidence.
+
+Maintainers run `npm run refresh:alecaframe` to discover the installed archive,
+or `npm run refresh:alecaframe -- --archive <path-to-json.7z>` for an explicit
+path. The command compares the archive hash, reports changes and warnings,
+validates generated data and restores managed files on failure. Use
+`--force` to reprocess an unchanged archive. Review the generated diff and
+validation output before committing the approved contribution and datasets.
+The scheduled refresh uses the checked-in approved contribution when no
+archive is installed; it must not replace it with public-only data.
+
+The personal `lastData.dat` importer remains local. Its optional progression
+preview accepts explicit completed quest flags and recognized syndicate ranks.
+It does not infer node or junction completion from introductions, claimed
+rewards or inventory, or infer Steel Path access. Players can record these
+through Prerequisites, Star Chart and Syndicates. Personal data is never a
+production generation input.
+
+## Previous architecture notes — historical
+
 ## Current release-candidate architecture — December 16
 
 The approved AlecaFrame contribution remains a maintainer-managed build input.

@@ -8,6 +8,8 @@ import { readFile } from "node:fs/promises";
 import { decryptAlecaFrameDat, parseAlecaFrameInventory } from "../src/utils/alecaFrameImport";
 import { exactAlecaFrameCatalogMatch } from "../src/utils/alecaFrameCatalogMatch";
 import { parseAlecaFrameRiven } from "../src/domain/rivenFingerprint";
+import { parseExplicitAlecaFrameProgression } from "../src/utils/alecaFrameProgression";
+import { deriveCompletedMap } from "../src/domain/logic/syndicatePrereqs";
 
 const ids = {
     rhino: "items:/Lotus/Powersuits/Rhino/RhinoPrime",
@@ -43,7 +45,8 @@ if (!overlap.length) console.log(JSON.stringify({ targeted: farming.targeted.len
     goals: plan.goals.map((row) => ({ id: row.goalId, status: row.status })) }, null, 2));
 assert(overlap.length > 0, "Unlocked multi-goal planning should identify shared farming opportunities.");
 console.log(JSON.stringify({ goals: plan.goals.length, outstandingItems: plan.itemNeeds.filter((row) => row.remainingToPlan > 0).length,
-    sharedRelicTables: shared.length, sharedFarmingSources: overlap.length, targetedItems: farming.targeted.length }, null, 2));
+    sharedRelicTables: shared.length, sharedFarmingSources: overlap.length, targetedItems: farming.targeted.length,
+    examples: overlap.slice(0, 5).map((row) => ({ source: row.sourceLabel, goals: row.goalCount, items: row.accessibleItemCount })) }, null, 2));
 
 const snapshotIndex = process.argv.indexOf("--snapshot");
 if (snapshotIndex >= 0) {
@@ -58,7 +61,20 @@ if (snapshotIndex >= 0) {
     assert(inventory.importable);
     const counts: Record<string, number> = {};
     for (const row of inventory.records) counts[row.catalogId] = (counts[row.catalogId] ?? 0) + row.quantity;
-    // The snapshot supplies inventory here. Progression is deliberately left unknown.
+    const explicit = parseExplicitAlecaFrameProgression(decrypted);
+    const completed = Object.fromEntries(explicit.completedQuestIds.map((id) => [id, true]));
+    const effective = deriveCompletedMap(completed, explicit.syndicateRanks, inventory.playerLevel, {}, {}, counts);
+    const modes = ["accessible-only", "prioritize-accessible", "ignore-prerequisites"] as const;
+    const progressionResults = modes.map((accessibilityMode) => {
+        const requirements = buildRequirementsSnapshot({ goals, inventory: { counts }, syndicates: explicit.syndicateRanks,
+            completedPrereqs: effective, explicitCompletedPrereqs: completed, spoilerProtection: true, accessibilityMode });
+        const farming = buildFarmingSnapshot({ requirements, completedPrereqs: effective, explicitCompletedPrereqs: completed,
+            spoilerProtection: true, accessibilityMode });
+        return { mode: accessibilityMode, targeted: farming.targeted.length,
+            overlap: farming.overlap.length, unverified: farming.hidden.filter((item) => (item.unverifiedSources?.length ?? 0) > 0).length };
+    });
+    assert(progressionResults[1]!.targeted > 0 || progressionResults[1]!.unverified > 0);
+    // Keep a separate unknown progression baseline for comparison.
     const account = { goals, inventory: { counts }, completedPrereqs: {}, spoilerProtection: true,
         accessibilityMode: "prioritize-accessible" as const };
     const accountPlan = buildCatalogSharedRequirementPlan(account);
@@ -73,5 +89,7 @@ if (snapshotIndex >= 0) {
     console.log(JSON.stringify({ localAccountGoals: accountPlan.goals.length, outstandingItems: accountPlan.itemNeeds.filter((row) => row.remainingToPlan > 0).length,
         targetedItems: accountFarming.targeted.length, unverifiedSources: unverifiedSources.size,
         unverifiedRelicSources: [...unverifiedSources].filter((id) => id.startsWith("data:relic/")).length,
-        progression: "unknown" }, null, 2));
+        inventoryIdentities: Object.keys(counts).length, explicitQuests: explicit.completedQuestIds.length,
+        explicitSyndicateRanks: explicit.syndicateRanks.length, progressionResults,
+        baselineProgression: "unknown" }, null, 2));
 }

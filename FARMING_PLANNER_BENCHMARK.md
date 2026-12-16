@@ -1,5 +1,45 @@
 # Farming Planner correctness and performance benchmark
 
+## Populated production navigation — December 16
+
+The benchmark mounts the production app with disposable storage, 3,931
+synthetic public catalog identities and 5, 25 or 50 active goals. Quantities
+and ownership are synthetic, not copied from the personal snapshot. Each
+cycle visits Inventory, Goals, Farming, Relic Planner and Farming, searches,
+expands evidence, changes a goal and opens an item detail. Timings include
+50 ms polling. Browser heap is process dependent and collection is not forced.
+
+At desktop width the 5-goal run (8 cycles) measured first Inventory / Goals /
+Farming / Relic visits at 1,939 / 323 / 349 / 362 ms; final visits at
+414 / 63 / 74 / 92 ms. It expanded 16 evidence panels, searched 48 times,
+changed goals and inspected items eight times. Heap after leaving was
+437 to 438 MB over 1.5 seconds; maximum timer lag was 579 ms.
+
+The 25-goal run (8 cycles) measured first visits at 2,450 / 320 / 336 / 340 ms
+and final visits at 284 / 65 / 74 / 100 ms. It expanded 16 panels, searched
+48 times and made eight goal changes and inspections. Heap after leaving
+was 486 to 487 MB; maximum timer lag was 667 ms.
+
+Both runs loaded the full catalog (22.5 MB decoded), lean catalog (23.8 MB)
+and shared requirements catalog (3.48 MB). These are separate representations;
+large initial tasks remain a performance limitation. The earlier empty profile
+measurements below are historical and do not describe populated workloads.
+
+The 50-goal run extended to 24 cycles. First visits were 1,701 / 320 / 321 /
+243 ms; final visits were 402 / 63 / 120 / 146 ms. It expanded 48 panels,
+searched 144 times and made 24 goal changes and inspections. Heap ranged
+from 313 to 550 MB, dropping repeatedly during the run, and was 492 to
+494 MB after leaving. Maximum timer lag was 524 ms. This does not establish
+absence of a leak or physical phone performance; it does show collection
+between cycles. The benchmark now verifies and seeds the live store after
+application initialization.
+
+These measurements precede the final Cavalero rank and Star Chart availability
+corrections. The large catalog representations are still both loaded by the
+Inventory workflow: the full catalog contains identity and raw record data,
+while the lean data is also imported by Inventory and other catalog features.
+Removing either requires changing their consumers; no broad rewrite was made.
+
 ## Current navigation measurement — December 16
 
 The production benchmark includes **Measure navigation cycles** at

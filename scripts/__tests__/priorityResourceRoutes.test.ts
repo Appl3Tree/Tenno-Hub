@@ -36,3 +36,27 @@ describe("priority resource routes", () => {
         expect(buildPriorityResourceRoutes({})).toEqual([]);
     });
 });
+
+describe("priority resource evidence", () => {
+    it("keeps processing inputs, size yields, vendor rank and summon cost distinct", () => {
+        const deimos = "items:/Lotus/Types/Items/Fish/Deimos/";
+        const fish = ["HybridRareAFishItem", "HybridRareAFishItemMedium", "HybridRareAFishItemLarge"].map((id) => deimos + id);
+        const nodule = deimos + "FishParts/DeimosInfestedFishAPartItem";
+        const blueprint = "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareGemACutABlueprint";
+        const toroid = "items:/Lotus/Types/Gameplay/Venus/Resources/ArachnoidCamperTerraItem";
+        const thermia = "items:/Lotus/Types/Items/MiscItems/Fissureum";
+        const catalog = Object.fromEntries([...fish, nodule, blueprint, toroid, thermia].map((id) => [id, {}]));
+        const routes = buildPriorityResourceRoutes(catalog);
+        expect(routes.filter((route) => route.rewardItemId === nodule).map((route) => [route.inputs[0]?.itemId, route.quantityMin]))
+            .toEqual(fish.map((id, index) => [id, index === 2 ? 2 : 1]));
+        expect(routes.find((route) => route.rewardItemId === blueprint)?.prerequisites)
+            .toContainEqual({ kind: "syndicate-rank", id: "syndicate_ostron_rank3" });
+        expect(routes.find((route) => route.rewardItemId === toroid)).toMatchObject({
+            sourceId: "data:orb-vallis/exploiter-deck-12", inputs: [{ itemId: thermia, count: 1 }],
+        });
+        expect(routes.find((route) => route.rewardItemId === thermia)).toMatchObject({
+            sourceId: "data:events/thermia-fractures", sourceKind: "event", quantityMin: 1,
+            context: { availabilityWindow: "Recurring Thermia Fractures event" },
+        });
+    });
+});

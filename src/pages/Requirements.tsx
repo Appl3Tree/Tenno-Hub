@@ -1374,6 +1374,12 @@ export default function Requirements() {
             )}
             {platView === "farming" && mode === "overlap" && accessibilityMode !== "accessible-only" && unverifiedGroups.length > 0 && (
                 <Section title="Sources to verify" subtitle="These ranked alternatives may help with your goals. Check access and availability before farming.">
+                    <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                        <span>Record your progress to check access:</span>
+                        <WorkspaceAction onClick={() => setActivePage("prereqs")}>Prerequisites</WorkspaceAction>
+                        <WorkspaceAction onClick={() => setActivePage("starchart")}>Star Chart</WorkspaceAction>
+                        <WorkspaceAction onClick={() => setActivePage("syndicates")}>Syndicates</WorkspaceAction>
+                    </div>
                     <div className="grid gap-2 sm:grid-cols-2">
                         {unverifiedGroups.slice(0, showHidden ? undefined : 8).map(([sourceId, group]) => (
                             <div key={sourceId} className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2">

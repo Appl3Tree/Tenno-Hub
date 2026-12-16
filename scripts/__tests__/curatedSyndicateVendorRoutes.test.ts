@@ -19,6 +19,22 @@ function candidate(catalogId: string, alias: string): CatalogAliasCandidate {
 }
 
 describe("curated syndicate vendor route generation", () => {
+    it("keeps Cavalero's exact rank and Standing cost", () => {
+        const aliases = buildExactCatalogAliasIndex([
+            candidate("items:/Lotus/Types/Items/MiscItems/WeaponAmpArcaneUnlocker", "Amp Arcane Adapter"),
+        ]);
+        const id = "data:vendor/syndicate/the-holdfasts";
+        const result = buildCuratedSyndicateVendorRoutes(aliases, {
+            [id]: { id, label: "Buy from the Holdfasts (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
+        });
+        const route = result.routes.find((row) => row.rewardAlias.value === "Amp Arcane Adapter");
+        expect(route).toMatchObject({
+            sourceId: id, prerequisitesDisposition: "known",
+            prerequisites: [{ kind: "syndicate-rank", id: "syndicate_holdfasts_rank5" }],
+            costs: [{ currencyId: "currency:standing/holdfasts", amount: 20000 }],
+        });
+        expect(classifyRouteAvailability(route!)).toBe("permanent");
+    });
     it("projects exact Nightwave alternate helmets as rotating offers with series Cred costs", () => {
         const aliases = buildExactCatalogAliasIndex([
             candidate("items:/Lotus/Types/Recipes/AshScorpion", "Ash Scorpion Helmet Blueprint"),

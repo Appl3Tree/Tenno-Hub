@@ -3,13 +3,13 @@
   "methodology": "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
   "totals": {
     "displayable": 5998,
-    "legacyItemsWithHints": 4460,
-    "direct": 3023,
+    "legacyItemsWithHints": 4457,
+    "direct": 3035,
     "craftableOnly": 982,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1210
+    "unresolved": 1198
   },
   "byCategory": {
     "Arch-Gun": {
@@ -68,18 +68,18 @@
     },
     "component": {
       "total": 1376,
-      "direct": 794,
+      "direct": 805,
       "craftableOnly": 455,
-      "unresolved": 120,
+      "unresolved": 109,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
     },
     "Components": {
       "total": 1936,
-      "direct": 1332,
+      "direct": 1333,
       "craftableOnly": 401,
-      "unresolved": 199,
+      "unresolved": 198,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -383,9 +383,9 @@
     },
     "Misc": {
       "total": 1320,
-      "direct": 391,
+      "direct": 398,
       "craftableOnly": 119,
-      "unresolved": 539,
+      "unresolved": 532,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -554,18 +554,18 @@
     },
     "resource": {
       "total": 323,
-      "direct": 196,
+      "direct": 206,
       "craftableOnly": 45,
-      "unresolved": 76,
+      "unresolved": 66,
       "internal": 0,
       "inherent": 0,
       "unavailable": 6
     },
     "Resources": {
       "total": 257,
-      "direct": 158,
+      "direct": 162,
       "craftableOnly": 32,
-      "unresolved": 67,
+      "unresolved": 63,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -700,20 +700,20 @@
   "bySourceKind": {
     "circuit": 56,
     "clan": 196,
-    "enemy": 268,
-    "event": 58,
+    "enemy": 269,
+    "event": 59,
     "invasion": 49,
     "market": 587,
     "mission": 600,
     "nightwave": 61,
-    "other": 163,
+    "other": 172,
     "quest": 61,
     "relic": 607,
-    "vendor": 679
+    "vendor": 680
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 601,
+    "legacy-source-without-exact-route": 589,
     "no-source-evidence": 561,
     "unclassified-blueprint": 47
   },
@@ -8265,22 +8265,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomItem",
-      "name": "Tasoma Extract",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/duviri"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomSeed",
       "name": "Tasoma Spore",
       "categories": [
@@ -8290,22 +8274,6 @@
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
       "usedInRecipe": false,
-      "legacyHints": [
-        "data:openworld/duviri"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriPlantItemE",
-      "name": "Silphsela",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
       "legacyHints": [
         "data:openworld/duviri"
       ]
@@ -9219,22 +9187,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Gameplay/Venus/Resources/ArachnoidCamperTerraItem",
-      "name": "Lazulite Toroid",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:heist/exploiter-orb"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Gameplay/Venus/Resources/OrokinSensorItem",
       "name": "Orokin Monitor",
       "categories": [
@@ -9274,21 +9226,6 @@
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
       "usedInRecipe": false,
-      "legacyHints": [
-        "data:openworld/zariman"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/Zariman/Resources/VoidAngelItem",
-      "name": "Voidplume Pinion",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
       "legacyHints": [
         "data:openworld/zariman"
       ]
@@ -10083,54 +10020,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishAPartItem",
-      "name": "Pustulent Cognitive Nodule",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishDPartItem",
-      "name": "Waxen Sebum Deposit",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishEPartItem",
-      "name": "Sporulate Sac",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishFPartItem",
       "name": "Ocular Stem-Root",
       "categories": [
@@ -10149,22 +10038,6 @@
     {
       "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishGPartItem",
       "name": "Parasitic Tethermaw",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishCPartItem",
-      "name": "Cranial Foremount",
       "categories": [
         "Misc",
         "component",
@@ -10208,38 +10081,6 @@
       "legacyHints": [
         "data:unobtainable/legacy",
         "data:vendor/syndicate/ostron"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishVenedoCaseItem",
-      "name": "Sapcaddy Venedo Case",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishNeuralRelayItem",
-      "name": "Recaster Neural Relay",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
       ]
     },
     {
@@ -11122,22 +10963,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/Fissureum",
-      "name": "Diluted Thermia",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:events/thermia-fractures"
       ]
     },
     {
@@ -24939,20 +24764,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareGemACutABlueprint",
-      "name": "Star Crimzian Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/cetus/suumbaat"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareOreAAlloyABlueprint",
       "name": "Auroxium Alloy Blueprint",
       "categories": [
@@ -28322,7 +28133,7 @@
       "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:arbitrations/grendel"
+        "data:crafting"
       ]
     },
     {
@@ -28337,7 +28148,7 @@
       "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:arbitrations/grendel"
+        "data:crafting"
       ]
     },
     {
@@ -28409,7 +28220,7 @@
       "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:arbitrations/grendel"
+        "data:crafting"
       ]
     },
     {
