@@ -4,8 +4,9 @@
 
 Branch `codex/farming-planner-overhaul`, draft
 [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473). Starting checkpoint
-`83eeacb7`. The approved maintainer-managed production architecture and personal
-inventory boundary remain unchanged.
+`83eeacb7`. Validated implementation checkpoint `0d3dd62e`. The approved
+maintainer-managed production architecture and personal inventory boundary
+remain unchanged.
 
 1. Recursive support is 3,181 / 5,217 candidates (60.97%). Another 553 depend
    on owned vaulted relics. Unknown eligibility prevents a definitive percentage
