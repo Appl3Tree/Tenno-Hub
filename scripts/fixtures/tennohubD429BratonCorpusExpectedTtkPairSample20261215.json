@@ -1,0 +1,115 @@
+{
+  "weapon": "Braton Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 2-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "baselineSource": "savedCandidateFixture",
+  "seed": 20261219,
+  "candidatePool": 110,
+  "eligibleFullPoolCandidates": 60,
+  "swapSize": 2,
+  "optimizerBuild": [
+    {
+      "name": "Malignant Force",
+      "rank": 3
+    },
+    {
+      "name": "Rime Rounds",
+      "rank": 3
+    },
+    {
+      "name": "Rifle Elementalist",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Aptitude",
+      "rank": 10
+    },
+    {
+      "name": "Magnetic Capacity",
+      "rank": 3
+    },
+    {
+      "name": "Primed Bane Of Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Chamber",
+      "rank": 10
+    },
+    {
+      "name": "Vile Acceleration",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 3.1426216899241695,
+  "optimizerDps": 954616.97143457,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": null,
+  "rawProposalUniverse": 49560,
+  "rawProposalsExamined": 167,
+  "rawProposalCoveragePercent": 0.337,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "sampledLegalPairs": 64,
+  "legalAcceptanceRatePercent": 38.323,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 3.9516850581568805,
+  "bestSampledDps": 759169.8113207526,
+  "maximumSampledDps": 759169.8113207526,
+  "maximumDpsSampleTtkSeconds": 3.9516850581568805,
+  "bestSampledRemovedMods": [
+    "Rifle Elementalist",
+    "Vile Acceleration"
+  ],
+  "bestSampledAddedMods": [
+    "Caustic Induction",
+    "High Voltage"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Malignant Force",
+        "rank": 3
+      },
+      {
+        "name": "Rime Rounds",
+        "rank": 3
+      },
+      {
+        "name": "High Voltage",
+        "rank": 3
+      },
+      {
+        "name": "Galvanized Aptitude",
+        "rank": 10
+      },
+      {
+        "name": "Magnetic Capacity",
+        "rank": 3
+      },
+      {
+        "name": "Primed Bane Of Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Chamber",
+        "rank": 10
+      },
+      {
+        "name": "Caustic Induction",
+        "rank": 3
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

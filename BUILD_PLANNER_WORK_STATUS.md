@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D429 - Seeded Braton mixed-defense Expected TTK two-mod sample
+
+Seed `20261219` sampled 64 exact legal two-mod replacements around the saved D425 Braton Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. Loading the saved candidate reproduced its 3.142622s Expected TTK baseline; none of the sampled pairs improved it. The sample examined 167 of 49,560 raw proposals (0.337%); the best sampled build scored 3.951685s and all 64 builds were legal within three Forma. The pair-sample helper now accepts `--baseline-fixture` to validate and reuse a saved candidate without rerunning the optimizer. This is a sparse neighborhood check, not exhaustive optimality, independent scorer validation, or native Underframe parity. Result and reproduction are in `scripts/fixtures/tennohubD429BratonCorpusExpectedTtkPairSample20261215.json` and D429 in the benchmark.
+
 ## D428 - Seeded Lex mixed-defense Expected TTK two-mod sample
 
 Seed `20261218` sampled 64 exact legal two-mod replacements around the D423 Lex Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The optimizer reproduced the D423 build at 3.771255s Expected TTK; none of the sampled pairs improved it. The sample examined 164 of 54,684 raw pairs (0.300%); the best sampled build scored 4.884615s. This is a sparse miss check, not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction assumptions are in `scripts/fixtures/tennohubD428LexCorpusExpectedTtkPairSample20261215.json` and D428 in the benchmark.

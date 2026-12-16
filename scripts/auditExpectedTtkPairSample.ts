@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { performance } from "node:perf_hooks";
 import { resolve } from "node:path";
@@ -315,10 +315,79 @@ function runFixture(): void {
         optimizeExilus: false,
         optimizeArcane: false,
     };
-    const startedAt = performance.now();
-    const optimized = optimizeBuild(weapon, candidates, "timeToKill", slotCount, optimizerOptions);
-    const optimizerElapsedMs = Math.round((performance.now() - startedAt) * 10) / 10;
-    if (!optimized.capacityValid) throw new Error("Optimizer returned an illegal baseline build");
+    const baselineFixturePath = option("baseline-fixture", "").trim();
+    let baselineEntries: Array<{ mod: ModEntry; rank: number }>;
+    let baselineFormaUsed: number;
+    let optimizerElapsedMs: number | null;
+    let baselineSource: "currentOptimizer" | "savedCandidateFixture";
+    if (baselineFixturePath) {
+        const savedFixture = JSON.parse(readFileSync(resolve(baselineFixturePath), "utf8")) as {
+            method?: {
+                conditionalState?: string;
+                profiles?: Array<{
+                    weapon: string;
+                    attack: string;
+                    targetFaction: string;
+                    target: { health: number; shields: number; overguard: number; armor: number };
+                    tennoHubCandidate: { mods: Array<{ name: string; rank: number }> };
+                }>;
+            };
+        };
+        const savedProfile = savedFixture.method?.profiles?.find((profile) =>
+            profile.weapon.toLowerCase() === weaponName.toLowerCase(),
+        );
+        if (!savedProfile) throw new Error(`Saved candidate missing for ${weaponName}`);
+        if (savedProfile.attack !== attackName || savedProfile.targetFaction.toLowerCase() !== faction.toLowerCase()) {
+            throw new Error("Saved candidate weapon attack or faction does not match the pair-sample options");
+        }
+        const targetKeys = ["health", "shields", "overguard", "armor"] as const;
+        if (targetKeys.some((key) => Math.abs(savedProfile.target[key] - target[key]) > 1e-9)) {
+            throw new Error("Saved candidate target pools do not match the pair-sample options");
+        }
+        if (savedFixture.method?.conditionalState &&
+            savedFixture.method.conditionalState.toLowerCase().replace(/[^a-z]/g, "") !==
+                stateMode.toLowerCase()) {
+            throw new Error("Saved candidate conditionals do not match the pair-sample options");
+        }
+        baselineEntries = savedProfile.tennoHubCandidate.mods.map(({ name, rank }) => {
+            const variants = candidates.filter((candidate) => candidate.name.toLowerCase() === name.toLowerCase());
+            const mod = variants.find((candidate) =>
+                !/\/(Beginner|Intermediate|Expert)\//i.test(candidate.path) &&
+                !/(Beginner|Intermediate|Expert)$/i.test(candidate.path),
+            ) ?? variants[0];
+            if (!mod) throw new Error(`Saved candidate mod is unavailable: ${name}`);
+            if (!Number.isInteger(rank) || rank < 0 || rank > mod.fusionLimit) {
+                throw new Error(`Saved candidate rank is invalid for ${name}: ${rank}`);
+            }
+            return { mod, rank };
+        });
+        const assignment = assignModsToSlots(
+            baselineEntries.map(({ mod }) => mod),
+            baselineEntries.map(({ rank }) => rank),
+            defaultPolarities,
+            slotCount,
+            true,
+            formaLimit,
+        );
+        baselineFormaUsed = countPolarityChanges(defaultPolarities, assignment.resultPolarities);
+        if (
+            assignment.slotMods.filter(Boolean).length !== baselineEntries.length ||
+            baselineFormaUsed > formaLimit ||
+            !fitsWithinCapacity(capacityConfig, assignment.resultPolarities, assignment.slotMods, assignment.slotRanks)
+        ) throw new Error("Saved candidate is not legal under the pair-sample slot/Forma budget");
+        optimizerElapsedMs = null;
+        baselineSource = "savedCandidateFixture";
+    } else {
+        const startedAt = performance.now();
+        const optimized = optimizeBuild(weapon, candidates, "timeToKill", slotCount, optimizerOptions);
+        optimizerElapsedMs = Math.round((performance.now() - startedAt) * 10) / 10;
+        if (!optimized.capacityValid) throw new Error("Optimizer returned an illegal baseline build");
+        baselineFormaUsed = countPolarityChanges(defaultPolarities, optimized.slotPolarities);
+        baselineEntries = optimized.slots.flatMap((mod, index) => mod
+            ? [{ mod, rank: optimized.slotRanks[index] ?? mod.fusionLimit }]
+            : []);
+        baselineSource = "currentOptimizer";
+    }
 
     const scoreBuild = (mods: (ModEntry | null)[], ranks: number[]) => debugScoreExpectedEncounter(
         scoringWeapon,
@@ -329,10 +398,10 @@ function runFixture(): void {
         target,
         conditionalState,
     );
-    const baseline = scoreBuild(optimized.slots, optimized.slotRanks);
-    const baselineEntries = optimized.slots.flatMap((mod, index) => mod
-        ? [{ mod, rank: optimized.slotRanks[index] ?? mod.fusionLimit }]
-        : []);
+    const baseline = scoreBuild(
+        baselineEntries.map(({ mod }) => mod),
+        baselineEntries.map(({ rank }) => rank),
+    );
     const random = mulberry32(seed);
     const baselineNames = new Set(baselineEntries.map(({ mod }) => mod.uniqueName));
     const outgoingSets = combinations(baselineEntries.map((_, index) => index), swapSize);
@@ -421,14 +490,15 @@ function runFixture(): void {
         faction,
         target,
         conditionalState: stateMode,
+        baselineSource,
         seed,
         candidatePool: candidates.length,
         eligibleFullPoolCandidates: eligibleCandidates.length,
         swapSize,
-        optimizerBuild: formatBuild(optimized.slots, optimized.slotRanks),
+        optimizerBuild: baselineEntries.map(({ mod, rank }) => ({ name: mod.name, rank })),
         optimizerTtkSeconds: baseline.timeToKillSeconds,
         optimizerDps: baseline.damagePerSecond,
-        optimizerFormaUsed: countPolarityChanges(defaultPolarities, optimized.slotPolarities),
+        optimizerFormaUsed: baselineFormaUsed,
         optimizerElapsedMs,
         rawProposalUniverse,
         rawProposalsExamined,
