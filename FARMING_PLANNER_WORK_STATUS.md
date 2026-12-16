@@ -11,7 +11,10 @@ record the final candidate evidence; earlier checkpoints below are historical.
 Current `main` introduced a Vite configuration conflict that prevented GitHub
 from starting pull-request validation. The feature branch incorporates `main`
 and retains both ES worker output and the benchmark entry points. The combined
-production build passed locally. Check the new pull-request run before release.
+production build, 99 farming data tests, 13 focused tests, production data
+validation and recommendation checks passed locally at `872e5a80`. GitHub
+reports the PR is now mergeable, but no new validation run was visible for that
+commit at the last check. Verify the new PR run before release.
 
 The maintainer managed production contribution remains the only global
 AlecaFrame integration. Resource family corrections and explicit personal
