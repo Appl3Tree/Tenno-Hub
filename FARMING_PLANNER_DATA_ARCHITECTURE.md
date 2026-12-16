@@ -1,5 +1,16 @@
 # Farming Planner data architecture
 
+## Acceptance corrections — December 16
+
+Goals uses the shared catalog requirement plan for its tree and allocated
+inventory counts. Crafted components terminate their branches when owned.
+Blueprints remain separate identities. Relic Planner uses the exact generated
+inventory identity map across refinement levels and keeps owned vaulted relics
+visible by default. Browsing all relics remains available without goals.
+
+These runtime changes do not alter the maintainer-managed AlecaFrame
+contribution, source precedence, generated catalog or personal-data boundary.
+
 ## Final candidate architecture — December 16
 
 The approved AlecaFrame global contribution is a build input, never a browser

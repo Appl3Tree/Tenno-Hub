@@ -1,6 +1,35 @@
 # Farming Planner validation
 
-## Final candidate validation — December 16
+## Production browser acceptance — December 16
+
+The actual file chooser opened the local personal snapshot. Import review
+reported catalog matches, unresolved records and no validation errors. Optional
+explicit quest and syndicate progression was reviewed and applied. The merge
+preserved unrelated local records. No snapshot, account values or personal
+identifiers were added to the repository.
+
+After reload, three temporary goals persisted. The goal tree allocated owned
+resources and stopped at an owned crafted component while keeping blueprint
+requirements distinct. A weapon crafting tree showed its weapon ingredients.
+Changing goal quantity and active state updated the plan. Farming showed shared
+relic opportunities for two goals with access explicitly unverified. Relic
+Planner showed five outstanding relic targets and retained owned vaulted relics
+in the default view. All three progression modes and the spoiler toggle were
+exercised, then the original preferences and goal list were restored.
+
+Two preview defects were corrected and covered by focused allocation and
+relic-identity tests. The empty-goal relic view also provides a browse-all
+action. The production build passed after integrating current main. The
+baseline-matched optimizer and damage assertions remain separate from the
+focused results. The 22 paired process timeouts remain inconclusive.
+
+At the integrated checkpoint, deterministic regeneration matched the checked-in
+data, 99 farming data tests and 15 focused vendor, access and acceptance tests
+passed. Source validation passed with the existing unused Grendel leaf warning.
+Production and recommendation validation passed. Changed-module ESLint and
+TypeScript passed. The production build retains the large-chunk warning.
+
+## Previous candidate validation — historical, December 16
 
 Local production validation and source validation pass. The focused farming
 data shard passed 99 tests in 22 files. Progression, profile import,

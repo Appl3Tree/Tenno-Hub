@@ -1,5 +1,15 @@
 # Farming Planner correctness and performance benchmark
 
+## Acceptance scope — December 16
+
+The populated production navigation measurements below remain the performance
+baseline. The final browser pass verified goal edits, reload persistence,
+shared tree allocation and relic filtering using the imported local profile.
+It did not collect new controlled timing or heap measurements. Large catalog
+chunks and initial main-thread work remain documented follow-up limitations.
+The goal tree now consumes the shared plan, so its cost should be included in
+any future navigation benchmark.
+
 ## Populated production navigation — December 16
 
 The benchmark mounts the production app with disposable storage, 3,931

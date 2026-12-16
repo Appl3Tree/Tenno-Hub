@@ -1,5 +1,14 @@
 # Farming Planner data audit
 
+## Acceptance scope — December 16
+
+The browser corrections change presentation and allocation consumption only.
+The recursive obtainability counts below retain their previous denominators
+and evidence. No acquisition routes were added in this acceptance pass.
+Owned vaulted relics remain conditional on inventory and do not become
+ordinary mission drops. The outstanding catalog limitations remain as
+documented in the candidate audit.
+
 ## Final candidate audit — December 16
 
 The exact ID recursive audit supports **3,313 / 5,215 candidates (63.53%)**,

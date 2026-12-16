@@ -1,6 +1,31 @@
 # Farming Planner overhaul work status
 
-## Final candidate review — December 16
+## Production acceptance — December 16
+
+The in-app production preview accepted a personal inventory file through the
+actual file selector. The review and merge preserved local-only records and
+unrelated progress. Optional explicit quest and syndicate progression was
+applied. Inventory and goal state survived reload. Temporary test goals were
+removed and the original accessibility and spoiler preferences restored.
+
+Preview testing exposed two defects. Goal trees now use the same globally
+allocated requirements as the planners, and Relic Planner shows owned vaulted
+relics by default while filtering to outstanding targets. The production build
+and focused tests passed at implementation checkpoint `8f3d3ff0`. Current
+`main` was integrated at `2ee67150`, including the World State and Tau changes.
+Final validation and the PR checks are recorded with the candidate commit.
+
+**Release blockers** Any new regression or failed final check remains blocking.
+PR #473 stays draft, unmerged and undeployed pending explicit approval.
+
+**Approval requested** The exact inherited assertion and inconclusive timeout
+scope below remains unapproved. Unknown routes and the documented catalog
+loading costs remain limitations for review. No personal snapshot is committed.
+
+**Next task** Review final checks and request the user's decision on the
+proposed exception and delivery.
+
+## Previous candidate review — historical, December 16
 
 Branch `codex/farming-planner-overhaul`, draft
 [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473). Implementation

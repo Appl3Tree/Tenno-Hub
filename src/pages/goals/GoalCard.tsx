@@ -17,13 +17,10 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
     previewInactiveGoal: (goalId: string) => RequirementPlanNode | undefined;
 }) {
     const d = useTrackerStore(useShallow((s) => {
-        const goals = (s.state as any).goals;
+        const goals = s.state.goals;
         if (!Array.isArray(goals)) return null;
 
-        let g: any = null;
-        for (let i = 0; i < goals.length; i++) {
-            if (String(goals[i]?.id) === goalId) { g = goals[i]; break; }
-        }
+        const g = goals.find((goal) => String(goal?.id) === goalId);
         if (!g) return null;
 
         const cid = String(g.catalogId) as CatalogId;
