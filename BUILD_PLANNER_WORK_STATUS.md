@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D423 - Current-source Lex mixed-defense Expected TTK replay
+
+On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the captured Lex Prime list scored 60.0s Expected TTK and the current optimizer candidate scored 3.7713s. Both builds are legal at 60/60 with three Forma. The full optimizer evaluated 725 candidates in 176.3s; an exact legal one-mod audit found no improvement across 279 neighbors. The best neighbor is the optimizer build at the same score. This is a bounded common-model comparison, not native Underframe parity, independent scorer validation, or global optimality. Reproduction output is in `scripts/fixtures/tennohubD423LexCorpusCurrentSourceExpectedTtkReplay20261215.json`; commands and limits are recorded in the benchmark.
+
 ## D422 - Seeded two-mod cross-class holdout
 
 Sampled 64 exact legal two-mod replacements around each D401 Braton Prime, Lex Prime, and Gram Prime optimizer candidate under its saved target and Realistic strict `[0,5s)` objective. None of 192 sampled builds improved the 72,455.87 / 320,619.35 / 12,015.06 DPS baselines. The sample examined 372 of 129,612 raw proposals (0.287%); best samples scored 54,158.90 / 217,996.13 / 8,671.86 DPS. Full optimizer results reproduced each saved baseline. Desktop Node optimizer/scoring times were 100.8s/33.7s, 131.1s/2.8s, and 444.8s/45.1s, respectively; these are not browser Worker timings. This is a sparse miss check, not exhaustive optimality, independent damage validation, or native Underframe parity. Seeded results and reproduction assumptions are in `scripts/fixtures/tennohubD422SharedCandidatePairSample20261215.json` and D422 in the benchmark.
