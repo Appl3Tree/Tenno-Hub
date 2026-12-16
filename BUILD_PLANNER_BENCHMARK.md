@@ -1,3 +1,7 @@
+# D463-FINAL-VALIDATION-20261216
+
+The suite excluding `buildOptimizer.test.ts` completed with 67 files passing, two failing, and 1,156 tests passing. The failures were in world-state cache and quest catalog. Six focused optimizer tests passed separately. The full run was stopped after over an hour in the large optimizer file. TypeScript, focused lint and the production build passed. The in-app browser completed a local Braton Prime 5s optimization with four slots at its default capacity; the run took several minutes. Browser timing was not controlled. Shared histories remain bounded and native Underframe evidence is limited to the recorded comparisons.
+
 # D462-STRICT-WINDOW-KILL-TIME-20261216
 
 The fixed-window diagnostic now reports the strict-window kill time separately from its full-tail result. The neighborhood audit uses the strict value when comparing capped scores. Run `npx vitest run src/domain/logic/__tests__/finiteObjectiveOrdering.test.ts --maxWorkers=1`. The full suite was stopped after over an hour without completing the large optimizer file. World-state cache and quest catalog failures were reported before stopping.

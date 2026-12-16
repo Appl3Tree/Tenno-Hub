@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-16
 
+## D463 - Final validation and remaining limits
+
+The production build, TypeScript and focused lint pass. The shared calculator and hit-location oracles pass, as do six focused optimizer regressions. The separate suite excluding the large optimizer test file completed with 1,156 passing tests and two failures in world-state cache and quest catalog. A full-suite attempt was stopped after over an hour in the optimizer file, so a complete passing suite is unverified. The in-app browser completed a local Braton Prime five-second optimization with four slots under its default 30-capacity settings. That run took several minutes and does not establish typical Worker latency.
+
+The shared encounter model retains bounded histories and can fall back to mean-field estimates. Native Underframe comparisons remain limited to the documented matched cases, with different native scoring assumptions. The cross-class neighborhood audits do not prove global optimality or broad superiority. Weapon-specific mechanic work remains paused.
+
 ## D462 - Strict-window kill time in audits
 
 The audit now uses the strict-window kill time for its tie-break, avoiding a delayed status tail from the diagnostic full-tail result. A regression checks that a kill after the window is not reported as an in-window kill. Three ordering tests, TypeScript and focused lint pass. The full-suite run was stopped after over an hour in the large optimizer file and reported unrelated world-state cache and quest catalog failures. A complete full-suite result remains unverified.
