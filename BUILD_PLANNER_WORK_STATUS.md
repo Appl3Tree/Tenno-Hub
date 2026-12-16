@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## D461 - Fixed-window audit respects kill-time ties
+
+The full-pool audit now uses the optimizer's finite objective ordering, including faster kills when both builds exhaust the target within five seconds. It also applies that ordering when selecting an Arcane. Two ordering tests and the hit-location tests pass. Earlier capped-DPS audits should be interpreted as damage-only checks unless their tie handling was verified.
+
 ## D460 - Nonzero headshot cross-class audit
 
 With 35% headshots, 3× head damage and a 2× critical head multiplier, Braton Prime, Lex Prime and Gram Prime scored 1,480,571 / 514,975 / 12,015 strict-window DPS on Grineer with 2B Health and 2,700 Armor. No improving legal one-mod neighbor was found across 228 / 288 / 374 moves. All fit within three Forma. The melee profile remains unaffected by headshot selection. This bounded audit does not establish global optimality or native parity.

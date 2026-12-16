@@ -1,3 +1,7 @@
+# D461-FIXED-WINDOW-AUDIT-TIE-ORDER-20261216
+
+The audit now sorts and checks legal neighbors using the same fixed-window ordering as the optimizer. Equal capped damage favors the shorter kill time when both times are available. The prior 2M Health D460 ranged runs reached the cap; the published 2B Health runs avoid it. Run `npx vitest run src/domain/logic/__tests__/finiteObjectiveOrdering.test.ts --maxWorkers=1` for the ordering regression.
+
 # D460-FINITE-HIT-LOCATION-CROSS-CLASS-20261216
 
 Grineer / 2B Health / 2,700 Armor / Realistic / 35% headshots / 3× head damage / 2× critical head multiplier. Braton Prime, Lex Prime and Gram Prime scored 1,480,571.24 / 514,975.34 / 12,015.06 strict [0,5s) DPS. No improving legal one-mod neighbor across 228 / 288 / 374 moves; all fit within three Forma. A preliminary 2M Health run hit the kill cap on the ranged profiles and was excluded. Desktop optimizer times were 47.6 / 51.4 / 228.0 seconds, not browser Worker latency. This is bounded local evidence.
