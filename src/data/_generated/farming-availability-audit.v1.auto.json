@@ -9,8 +9,8 @@
     "permanent": 11976,
     "retired": 23,
     "rotational": 397,
-    "unknown": 13976,
-    "vaulted": 18428
+    "unknown": 13952,
+    "vaulted": 18452
   },
   "byPrerequisites": {
     "known": 363,
@@ -61,8 +61,8 @@
     "relic": {
       "permanent": 1368,
       "rotational": 120,
-      "unknown": 456,
-      "vaulted": 18428
+      "unknown": 432,
+      "vaulted": 18452
     },
     "vendor": {
       "permanent": 52,
