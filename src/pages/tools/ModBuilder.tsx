@@ -54,6 +54,7 @@ import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
 import ModRankInventoryEditor from "../../components/ModRankInventoryEditor";
 import type { SavedBuild, SavedBuildPlannerConfig, SavedBuildTargetConfig } from "../../domain/models/userState";
 import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
+import { getOptimizerWorkerCount, OptimizerResultCache, OptimizerWorkerPool } from "../../workers/optimizerWorkerPool";
 
 function getTargetHitLocationProfile(
     targetFaction: string,
@@ -4306,18 +4307,16 @@ export default function ModBuilder() {
     const [optimizing, setOptimizing]  = useState(false);
     const [optimizerProgress, setOptimizerProgress] = useState<string | null>(null);
     const [optimizerNotice, setOptimizerNotice] = useState<string | null>(null);
-    const optimizerWorkerRef = useRef<Worker | null>(null);
-    const pendingWorkerRejectRef = useRef<((reason?: unknown) => void) | null>(null);
-    const optimizerRequestIdRef = useRef(0);
+    const optimizerPoolRef = useRef<OptimizerWorkerPool | null>(null);
+    const optimizerResultCacheRef = useRef<OptimizerResultCache | null>(null);
+    if (!optimizerResultCacheRef.current) optimizerResultCacheRef.current = new OptimizerResultCache();
     const optimizerCancelledRef = useRef(false);
     const optimizerApplyingRef = useRef(false);
     const cancelOptimization = useCallback(() => {
-        if (optimizerApplyingRef.current || (!optimizerWorkerRef.current && !optimizing)) return;
+        if (optimizerApplyingRef.current || (!optimizerPoolRef.current && !optimizing)) return;
         optimizerCancelledRef.current = true;
-        optimizerWorkerRef.current?.terminate();
-        optimizerWorkerRef.current = null;
-        pendingWorkerRejectRef.current?.(new Error("Optimization cancelled."));
-        pendingWorkerRejectRef.current = null;
+        optimizerPoolRef.current?.dispose(new Error("Optimization cancelled."));
+        optimizerPoolRef.current = null;
         setOptimizerProgress(null);
         setOptimizerNotice("Optimization cancelled.");
         setOptimizing(false);
@@ -4504,9 +4503,8 @@ export default function ModBuilder() {
 
     useEffect(() => () => {
         optimizerCancelledRef.current = true;
-        optimizerWorkerRef.current?.terminate();
-        optimizerWorkerRef.current = null;
-        pendingWorkerRejectRef.current?.(new Error("Build optimizer was closed."));
+        optimizerPoolRef.current?.dispose(new Error("Build optimizer was closed."));
+        optimizerPoolRef.current = null;
     }, []);
 
     useEffect(() => {
@@ -5971,39 +5969,31 @@ export default function ModBuilder() {
         setOptimizerProgress("Preparing optimizer…");
         setOptimizing(true);
         await new Promise(r => setTimeout(r, 10));
+        let activePool: OptimizerWorkerPool | null = null;
         try {
             if (optimizerCancelledRef.current) return;
-            const worker = new Worker(new URL("../../workers/buildOptimizer.worker.ts", import.meta.url), { type: "module" });
-            optimizerWorkerRef.current = worker;
+            const pool = new OptimizerWorkerPool(
+                () => new Worker(new URL("../../workers/buildOptimizer.worker.ts", import.meta.url), { type: "module" }),
+                getOptimizerWorkerCount(navigator.hardwareConcurrency),
+            );
+            activePool = pool;
+            optimizerPoolRef.current = pool;
             const optimizeInWorker = (
                 candidateWeapon: WeaponEntry,
                 candidateMods: ModEntry[],
                 candidateGoal: OptimizeGoal,
                 slotCount: number,
-                options: Parameters<typeof optimizeBuild>[4],
-            ) => new Promise<ReturnType<typeof optimizeBuild>>((resolve, reject) => {
-                const id = ++optimizerRequestIdRef.current;
-                pendingWorkerRejectRef.current = reject;
-                worker.onmessage = (event: MessageEvent<{ id: number; result?: ReturnType<typeof optimizeBuild>; error?: string }>) => {
-                    if (event.data.id !== id) return;
-                    pendingWorkerRejectRef.current = null;
-                    if (event.data.error) reject(new Error(event.data.error));
-                    else if (event.data.result) resolve(event.data.result);
-                    else reject(new Error("The optimizer worker returned no result."));
-                };
-                worker.onerror = (event) => {
-                    pendingWorkerRejectRef.current = null;
-                    reject(new Error(event.message || "The optimizer worker failed."));
-                };
-                worker.postMessage({
-                    id,
+                options: NonNullable<Parameters<typeof optimizeBuild>[4]>,
+            ) => {
+                const task = {
                     weapon: candidateWeapon,
                     availableMods: candidateMods,
                     goal: candidateGoal,
                     slotCount,
                     options,
-                });
-            });
+                };
+                return optimizerResultCacheRef.current!.run(task, () => pool.run(task));
+            };
             const fillMode = optimizeMode === "fill";
             const optimizeArcaneForRun = optArcane && (!fillMode || !arcane1);
             const lockedMainSlots = fillMode ? [...slots] : Array(SLOT_COUNT).fill(null);
@@ -6211,15 +6201,15 @@ export default function ModBuilder() {
                     .sort(([left], [right]) => Number(left) - Number(right))
                     .map(([tier, option]) => `${tier}:${option}`)
                     .join("|")}`;
-            const baselineRuns: Array<Awaited<ReturnType<typeof runOptimizeForConfig>>> = [];
             let evaluatedConfigs = 0;
-            for (const candidateElement of valenceElementsToTry) {
-                if (optimizerCancelledRef.current) return;
-                setOptimizerProgress(`Evaluating baseline configuration ${evaluatedConfigs + 1} of ${valenceElementsToTry.length}…`);
-                baselineRuns.push(await runOptimizeForConfig(candidateElement, currentIncarnonCandidate));
+            setOptimizerProgress(`Evaluating ${valenceElementsToTry.length} baseline configuration(s)…`);
+            const baselineRuns = await Promise.all(valenceElementsToTry.map(async (candidateElement) => {
+                const run = await runOptimizeForConfig(candidateElement, currentIncarnonCandidate);
                 evaluatedConfigs += 1;
-                await new Promise((resolve) => setTimeout(resolve, 0));
-            }
+                setOptimizerProgress(`Evaluated ${evaluatedConfigs} of ${valenceElementsToTry.length} baseline configuration(s)…`);
+                return run;
+            }));
+            if (optimizerCancelledRef.current || optimizerPoolRef.current !== pool) return;
 
             const isBetterRun = (
                 run: Awaited<ReturnType<typeof runOptimizeForConfig>>,
@@ -6294,13 +6284,16 @@ export default function ModBuilder() {
                     INCARNON_PATH_REFINEMENT_LIMIT,
                 );
 
-                for (const candidate of selectedForRefinement) {
-                    if (optimizerCancelledRef.current) return;
-                    setOptimizerProgress(`Refining evolution path ${evaluatedConfigs + 1} of ${baselineRuns.length + selectedForRefinement.length}…`);
+                setOptimizerProgress(`Refining ${selectedForRefinement.length} evolution path(s)…`);
+                const refinedRuns = await Promise.all(selectedForRefinement.map(async (candidate) => {
                     const run = await runOptimizeForConfig(candidate.valenceElement, candidate.incarnonCandidate);
-                    if (isBetterRun(run, bestRun)) bestRun = run;
                     evaluatedConfigs += 1;
-                    await new Promise((resolve) => setTimeout(resolve, 0));
+                    setOptimizerProgress(`Evaluated ${evaluatedConfigs} of ${baselineRuns.length + selectedForRefinement.length} configuration(s)…`);
+                    return run;
+                }));
+                if (optimizerCancelledRef.current || optimizerPoolRef.current !== pool) return;
+                for (const run of refinedRuns) {
+                    if (isBetterRun(run, bestRun)) bestRun = run;
                 }
             }
             if (optimizerCancelledRef.current) return;
@@ -6475,11 +6468,12 @@ export default function ModBuilder() {
                 setOptimizerProgress(null);
             }
         } finally {
-            optimizerApplyingRef.current = false;
-            optimizerWorkerRef.current?.terminate();
-            optimizerWorkerRef.current = null;
-            pendingWorkerRejectRef.current = null;
-            setOptimizing(false);
+            activePool?.dispose();
+            if (optimizerPoolRef.current === activePool || !optimizerPoolRef.current) {
+                optimizerApplyingRef.current = false;
+                optimizerPoolRef.current = null;
+                setOptimizing(false);
+            }
         }
     }
 

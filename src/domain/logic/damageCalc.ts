@@ -638,6 +638,8 @@ export interface DamageCalculationOptions {
     includeDoTTickDetails?: boolean;
     /** Include the qualifying-group metadata needed by finite-encounter timed stack progression. */
     includeTimedConditionalHitStackDetails?: boolean;
+    /** Omit preview-only Burst and Sustained summaries when only modded encounter stats are needed. */
+    includeDpsSummaries?: boolean;
     /** Target-specific identical-enemy kill rate for realistic Galvanized per-status stack estimates. */
     expectedKillRatePerSecond?: number;
     /** Wiki-backed target hit-location profile plus the player's assumed headshot share. */
@@ -3791,7 +3793,7 @@ export function calculateBuild(
         hitLocation,
         vigilanteCritTierEnhancementChance,
     );
-    const expectedHitDamageMultiplierWithoutDeadlyManeuvers = deadlyManeuversHeadshotCritChanceBonus > 0
+    const expectedHitDamageMultiplierWithoutDeadlyManeuvers = options.includeDpsSummaries !== false && deadlyManeuversHeadshotCritChanceBonus > 0
         ? avgHitDamageMultiplier(
             critChance,
             critMultiplier,
@@ -4230,7 +4232,7 @@ export function calculateBuild(
         }
     }
 
-    const burstDPS = ammoGateSatisfied
+    const burstDPS = options.includeDpsSummaries !== false && ammoGateSatisfied
         ? averageShotDamage * burstFireRate * damageRampMultipliers.freshMagazineAverageWithMagazineBonuses
         : 0;
     const hasActiveBurstOnlyDamageSnapshot = modded.strainInfectionCritDamageBonus > 0 ||
@@ -4243,13 +4245,14 @@ export function calculateBuild(
         modded.criticalMutationBonus > 0 ||
         modded.fluxOverdriveOscillatingStatusChanceBonus > 0;
     const hasActiveBattacorAltFireSnapshot = isBattacorAltFireAttack && battacorAltFireChargeCount > 0;
-    const sustainedSnapshotFreeDps = hasActiveBurstOnlyDamageSnapshot || hasActiveBattacorAltFireSnapshot
+    const sustainedSnapshotFreeDps = options.includeDpsSummaries !== false &&
+        (hasActiveBurstOnlyDamageSnapshot || hasActiveBattacorAltFireSnapshot)
         ? calculateBuild(weapon, mods, targetFaction, {
             ...options,
             conditionalState: withoutBurstOnlyConditionalAssumptions(conditionalState),
         }).sustainedDPS
         : undefined;
-    const sustainedDPS = ammoGateSatisfied
+    const sustainedDPS = options.includeDpsSummaries !== false && ammoGateSatisfied
         ? sustainedSnapshotFreeDps ??
             averageShotDamageWithoutDeadlyManeuvers * fireRate * magazineDutyCycle *
                 damageRampMultipliers.sustainedAverageWithMagazineBonuses

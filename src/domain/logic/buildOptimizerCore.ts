@@ -3814,6 +3814,7 @@ function expectedEncounterScoreForEffectsAtKillRate(
         ? effects
         : getFixedWindowScoringEffects(effects, finiteConditionalState);
     const encounterBuild = calculateBuildForExpectedEncounter(weapon, scoringEffects, targetFaction, {
+        includeDpsSummaries: false,
         statusImmuneTypes: target.statusImmuneTypes,
         statusStackCaps: target.statusStackCaps,
         hitLocation: {

@@ -45,6 +45,17 @@ function makeWeapon(damage: Partial<WeaponEntry["damage"]>): WeaponEntry {
     };
 }
 
+it("keeps all encounter stats unchanged when preview summaries are omitted", () => {
+    const weapon = makeWeapon({ slash: 70, heat: 30 });
+    const effects = [{ ...emptyEffect(), critChanceBonus: 0.5, statusChanceBonus: 0.6 }];
+    const full = calculateBuildForExpectedEncounter(weapon, effects);
+    const encounterOnly = calculateBuildForExpectedEncounter(weapon, effects, "", { includeDpsSummaries: false });
+    expect(encounterOnly.modded).toEqual(full.modded);
+    expect(encounterOnly.burstDPS).toBe(0);
+    expect(encounterOnly.sustainedDPS).toBe(0);
+    expect(full.burstDPS).toBeGreaterThan(0);
+});
+
 describe("held beam status damage", () => {
     it("applies forced status effects once per merged beam tick", () => {
         const weapon = {

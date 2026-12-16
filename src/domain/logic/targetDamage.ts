@@ -1809,6 +1809,37 @@ export function simulateExpectedWeaponEncounter(
         states: EncounterPoolState[],
         newlyActiveDotStatusSlots: readonly number[] = [],
     ): EncounterPoolState[] => {
+        // A single history cannot merge with another. Avoid sorting status slots
+        // and allocating key maps on the common unbranched encounter path.
+        if (states.length === 0) return [];
+        if (states.length === 1) {
+            const state = states[0];
+            return state.probability <= 0 || isEncounterTargetDefeated(initialHealth, state.pools)
+                ? []
+                : [{ ...state, pools: { ...state.pools } }];
+        }
+        if (states.length <= 8) {
+            let distinctPools = true;
+            for (let i = 1; i < states.length && distinctPools; i++) {
+                const pools = states[i].pools;
+                for (let j = 0; j < i; j++) {
+                    const other = states[j].pools;
+                    if (pools.health === other.health && pools.shields === other.shields &&
+                        pools.overguard === other.overguard) {
+                        distinctPools = false;
+                        break;
+                    }
+                }
+            }
+            if (distinctPools) {
+                const copies: EncounterPoolState[] = [];
+                for (const state of states) {
+                    if (state.probability <= 0 || isEncounterTargetDefeated(initialHealth, state.pools)) continue;
+                    copies.push({ ...state, pools: { ...state.pools } });
+                }
+                return copies;
+            }
+        }
         const sortedActiveDotStatusSlots = getSortedActiveDotStatusSlots();
         const hasAdditionalActiveDotStatusSlot = newlyActiveDotStatusSlots.some((slot) =>
             !activeDotStatusSlots.has(slot),
