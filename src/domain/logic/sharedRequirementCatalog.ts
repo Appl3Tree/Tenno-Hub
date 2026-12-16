@@ -1,6 +1,6 @@
 import acquisitionRouteSourcesJson from "../../data/_generated/acquisition-route-sources.v2.auto.json";
 import routeAccessJson from "../../data/_generated/farming-route-access.v2.auto.json";
-import relicInventoryIds from "../../data/_generated/farming-relic-inventory-ids.v1.auto.json";
+import { getRelicInventoryIds } from "../items/relicInventory";
 import acquisitionInputsJson from "../../data/_generated/farming-acquisition-inputs.v1.auto.json";
 import { getCompactFarmingRouteAccess, type CompactFarmingRouteAccess } from "../items/compactFarmingRouteAccess";
 import { PR } from "../ids/prereqIds";
@@ -116,7 +116,7 @@ function sourceOptionsForCatalogId(
         }
         nonSpoilerSourceCount += 1;
         const relic = sourceId.match(/^data:relic\/(lith|meso|neo|axi)\/([a-z0-9]+)$/i);
-        const relicIds = relic ? (relicInventoryIds as Record<string, string[]>)[sourceId] ?? [] : [];
+        const relicIds = relic ? getRelicInventoryIds(sourceId) : [];
         const accessKey = `${catalogId}\0${sourceId}`;
         let sourceAccess = accessCache.get(accessKey);
         if (!sourceAccess) {

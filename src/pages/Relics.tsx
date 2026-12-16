@@ -16,6 +16,7 @@ import { useVaultTraderData } from "../lib/useVaultTraderData";
 import { WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
 import { buildRelicGoalItemIds } from "../domain/logic/relicGoalExpansion";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
+import { getOwnedRelicCount } from "../domain/items/relicInventory";
 
 const VoidTraceCalc = lazy(() => import("./relics/VoidTraceCalc"));
 const RelicFarming = lazy(() => import("./relics/RelicFarming"));
@@ -176,12 +177,13 @@ function MissionList({ relic, availability }: { relic: RelicEntry; availability:
 }
 
 function RelicCard({
-    scored, goalItems, availability, searchQuery, showAllRewardsByDefault,
+    scored, goalItems, availability, ownedCount, searchQuery, showAllRewardsByDefault,
     isSelectedForFarming, onToggleFarming,
 }: {
     scored: ScoredRelic;
     goalItems: Set<string>;
     availability: RelicAvailabilityStatus;
+    ownedCount: number;
     searchQuery: string;
     showAllRewardsByDefault: boolean;
     isSelectedForFarming: boolean;
@@ -233,6 +235,7 @@ function RelicCard({
                         VAULTED
                     </span>
                 )}
+                {ownedCount > 0 && <span className="text-[10px] text-emerald-300">Owned ×{ownedCount.toLocaleString()}</span>}
                 <span className="text-[10px] text-slate-500">
                     {matchedItems.length}/{allRewards.length} slots match
                 </span>
@@ -331,7 +334,7 @@ export default function RelicPlanner() {
     const [farmingSelectedKeys, setFarmingSelectedKeys] = useState<Set<string>>(new Set());
     const [tierFilter, setTierFilter] = useState<string>("all");
     const [showVaulted, setShowVaulted] = useState(false);
-    const [limitToGoalItems, setLimitToGoalItems] = useState(false);
+    const [limitToGoalItems, setLimitToGoalItems] = useState(true);
     const [showAllOtherRewards, setShowAllOtherRewards] = useState(false);
     const [showNeededItems, setShowNeededItems] = useState(true);
     const [relicSearch, setRelicSearch] = useState("");
@@ -373,6 +376,10 @@ export default function RelicPlanner() {
 
     const relicPool = limitToGoalItems ? scoredRelics : browsableRelics;
 
+    const ownedByRelicKey = useMemo(() => new Map(relicPool.map(({ relic }) => [
+        relic.key, getOwnedRelicCount(relic.key, inventory.counts ?? EMPTY_NUMBER_RECORD),
+    ])), [relicPool, inventory.counts]);
+
     const availabilityByRelicKey = useMemo(() => {
         const entries = relicPool.map((sr) => [
             sr.relic.key,
@@ -385,7 +392,7 @@ export default function RelicPlanner() {
         const query = relicSearch.trim().toLowerCase();
         return relicPool.filter((sr) => {
             const availability = availabilityByRelicKey.get(sr.relic.key) ?? "vaulted";
-            if (!showVaulted && availability === "vaulted") return false;
+            if (!showVaulted && availability === "vaulted" && !ownedByRelicKey.get(sr.relic.key)) return false;
             if (tierFilter !== "all" && sr.relic.tier.toLowerCase() !== tierFilter) return false;
             if (!query) return true;
 
@@ -393,7 +400,7 @@ export default function RelicPlanner() {
             if (sr.relic.relicName.toLowerCase().includes(query)) return true;
             return sr.relic.rewards.some((reward) => reward.itemName.toLowerCase().includes(query));
         });
-    }, [availabilityByRelicKey, relicPool, relicSearch, showVaulted, tierFilter]);
+    }, [availabilityByRelicKey, ownedByRelicKey, relicPool, relicSearch, showVaulted, tierFilter]);
 
     const relicStats = useMemo(() => {
         let active = 0;
@@ -403,10 +410,10 @@ export default function RelicPlanner() {
             const availability = availabilityByRelicKey.get(sr.relic.key) ?? "vaulted";
             if (availability === "available") active += 1;
             else if (availability === "prime_resurgence") resurgence += 1;
-            else if (availability === "vaulted") vaulted += 1;
+            else if (availability === "vaulted" && !ownedByRelicKey.get(sr.relic.key)) vaulted += 1;
         }
         return { active, resurgence, vaulted };
-    }, [availabilityByRelicKey, relicPool]);
+    }, [availabilityByRelicKey, ownedByRelicKey, relicPool]);
 
     // Items that appear in the currently-visible (filtered) relics
     const filteredGoalItemNames = useMemo(() => {
@@ -419,7 +426,7 @@ export default function RelicPlanner() {
         return names;
     }, [filteredRelics]);
 
-    const hasActiveGoals = goals.some((g) => g.isActive);
+    const hasActiveGoals = goals.some((g) => g.isActive !== false);
     const hasRelicItems = scoredRelics.length > 0;
     const browseModeLabel = limitToGoalItems ? "Goal relics only" : "All relics";
 
@@ -483,6 +490,7 @@ export default function RelicPlanner() {
                         <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-6 text-center">
                             <div className="text-slate-400 text-sm">No active goals set.</div>
                             <div className="text-slate-600 text-xs mt-1">Add goals in the Goals page or turn off Goal relics only to browse every relic.</div>
+                            <button className="mt-3 rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300" onClick={() => setLimitToGoalItems(false)}>Browse all relics</button>
                         </div>
                     ) : limitToGoalItems && !hasRelicItems ? (
                         <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-6 text-center">
@@ -490,6 +498,7 @@ export default function RelicPlanner() {
                             <div className="text-slate-600 text-xs mt-1">
                                 Your goals may require crafting, trading, or vendor purchases rather than relic cracking. Turn off Goal relics only to browse every relic anyway.
                             </div>
+                            <button className="mt-3 rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300" onClick={() => setLimitToGoalItems(false)}>Browse all relics</button>
                         </div>
                     ) : (
                         <>
@@ -650,6 +659,7 @@ export default function RelicPlanner() {
                                             scored={sr}
                                             goalItems={goalItemIds}
                                             availability={availabilityByRelicKey.get(sr.relic.key) ?? "vaulted"}
+                                            ownedCount={ownedByRelicKey.get(sr.relic.key) ?? 0}
                                             searchQuery={relicSearch}
                                             showAllRewardsByDefault={showAllOtherRewards}
                                             isSelectedForFarming={farmingSelectedKeys.has(sr.relic.key)}

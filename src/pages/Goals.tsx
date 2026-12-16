@@ -5,7 +5,7 @@
 //   GoalCard.tsx        — individual goal expansion card
 //   GoalsModal.tsx      — full-screen overlay tree modal
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
@@ -19,6 +19,9 @@ import { GoalCard } from "./goals/GoalCard";
 import { TreeStyles } from "./goals/GoalsTreeView";
 import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
 import { getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
+import { buildCatalogSharedRequirementPlan, type SharedCatalogGoal } from "../domain/logic/sharedRequirementCatalog";
+import { canShowFarmingCatalogItem } from "../domain/logic/farmingPlannerAccess";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 
 const EMPTY_NUMBER_MAP: Record<string, number> = {};
 
@@ -150,6 +153,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
 
 export default function Goals() {
     const worldState = useWorldStateData();
+    const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
     const setActivePage = useTrackerStore((s) => s.setActivePage);
 
     const { goals, syndicates, completedPrereqs, inventory, masteryRank, nodeCompletedMap, railjackIntrinsics } = useTrackerStore(
@@ -168,6 +172,22 @@ export default function Goals() {
         () => deriveCompletedMap(completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts),
         [completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts],
     );
+    const visiblePlanGoals = useMemo<SharedCatalogGoal[]>(() => (goals ?? [])
+        .filter((goal: any) => goal && ["item", "mod", "arcane"].includes(goal.type)
+            && canShowFarmingCatalogItem(String(goal.catalogId), completedPrereqs, spoilerProtection))
+        .map((goal: any) => ({ id: String(goal.id), type: goal.type, catalogId: String(goal.catalogId),
+            qty: goal.qty, isActive: goal.isActive !== false, priority: goal.priority })),
+    [goals, completedPrereqs, spoilerProtection]);
+    const planContext = useMemo(() => ({ inventory, completedPrereqs: effectiveCompletedPrereqs,
+        explicitCompletedPrereqs: completedPrereqs, accessibilityMode, spoilerProtection,
+        vaultTrader: worldState?.vaultTrader }),
+    [inventory, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
+    const goalRoots = useMemo(() => new Map(buildCatalogSharedRequirementPlan({ ...planContext, goals: visiblePlanGoals })
+        .goals.map((goal) => [goal.goalId, goal.root])), [planContext, visiblePlanGoals]);
+    const previewInactiveGoal = useCallback((goalId: string) => {
+        const goal = visiblePlanGoals.find((entry) => entry.id === goalId);
+        return goal ? buildCatalogSharedRequirementPlan({ ...planContext, goals: [{ ...goal, isActive: true }] }).goals[0]?.root : undefined;
+    }, [planContext, visiblePlanGoals]);
 
     const [tab, setTab] = useState<GoalsTab>("personal");
 
@@ -188,11 +208,14 @@ export default function Goals() {
             syndicates,
             goals: [],
             completedPrereqs: effectiveCompletedPrereqs,
+            explicitCompletedPrereqs: completedPrereqs,
             inventory,
+            accessibilityMode,
+            spoilerProtection,
             vaultTrader: worldState?.vaultTrader,
             syndicateScope: reqScope
         });
-    }, [needsRequirements, syndicates, effectiveCompletedPrereqs, inventory, reqScope, worldState?.vaultTrader]);
+    }, [needsRequirements, syndicates, effectiveCompletedPrereqs, completedPrereqs, inventory, reqScope, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
 
     // Sorted + filtered goal IDs — GoalCard fetches its own data from the store
     const { sortedGoalIds, totalGoalCount } = useMemo(() => {
@@ -200,6 +223,7 @@ export default function Goals() {
 
         const raw = (goals as any[])
             .filter((g) => g && (g.type === "item" || g.type === "mod" || g.type === "arcane"))
+            .filter((g) => canShowFarmingCatalogItem(String(g.catalogId), completedPrereqs, spoilerProtection))
             .map((g) => {
                 const cid = String(g.catalogId) as CatalogId;
                 const name = FULL_CATALOG.recordsById[cid]?.displayName ?? cid;
@@ -241,7 +265,7 @@ export default function Goals() {
         });
 
         return { sortedGoalIds: filtered.map((x) => x.id), totalGoalCount };
-    }, [goals, inventory, search, filterStatus, filterDone, sortBy]);
+    }, [goals, inventory, search, filterStatus, filterDone, sortBy, completedPrereqs, spoilerProtection]);
 
     // Requirements goals lines (actionable items; remaining > 0 already filtered by engine)
     const requirementsLines = useMemo(() => {
@@ -485,7 +509,7 @@ export default function Goals() {
                     ) : (
                         <div className="space-y-2">
                             {sortedGoalIds.map((goalId) => (
-                                <GoalCard key={goalId} goalId={goalId} />
+                                <GoalCard key={goalId} goalId={goalId} planRoot={goalRoots.get(goalId)} previewInactiveGoal={previewInactiveGoal} />
                             ))}
                         </div>
                     )}

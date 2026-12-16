@@ -6,11 +6,16 @@ import { createPortal } from "react-dom";
 import { useTrackerStore } from "../../store/store";
 import { useShallow } from "zustand/react/shallow";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { CARD_STYLE, getCachedIngredients, safeInt } from "./goalsUtils";
+import { CARD_STYLE, safeInt } from "./goalsUtils";
 import { TreeModal } from "./GoalsModal";
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
+import type { RequirementPlanNode } from "../../domain/logic/sharedRequirementEngine";
 
-export const GoalCard = memo(function GoalCard({ goalId }: { goalId: string }) {
+export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInactiveGoal }: {
+    goalId: string;
+    planRoot?: RequirementPlanNode;
+    previewInactiveGoal: (goalId: string) => RequirementPlanNode | undefined;
+}) {
     const d = useTrackerStore(useShallow((s) => {
         const goals = (s.state as any).goals;
         if (!Array.isArray(goals)) return null;
@@ -22,43 +27,17 @@ export const GoalCard = memo(function GoalCard({ goalId }: { goalId: string }) {
         if (!g) return null;
 
         const cid = String(g.catalogId) as CatalogId;
-        const counts = (s.state.inventory?.counts ?? {}) as Record<string, number>;
         const have = getOwnedCountForGoal(g, s.state.inventory);
         const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
         const goalKind = getGoalCatalogKind(g);
 
-        // Blueprint sibling: "AcceltraBlueprint" for "Acceltra", etc.
-        const bpCid = `${cid}Blueprint` as CatalogId;
-        const hasBp = goalKind === "item" && Boolean(FULL_CATALOG.recordsById[bpCid]);
-
-        let blueprintObtained = false;
-        let resourcesReady = 0;
-        let resourcesTotal = 0;
-
-        if (hasBp) {
-            // Blueprint is obtained if we have one in inventory, OR if the item is already built
-            blueprintObtained = safeInt(counts[bpCid] ?? 0, 0) >= 1 || have >= qty;
-
-            const ingredients = getCachedIngredients(bpCid);
-            for (const ing of ingredients) {
-                const needed = ing.count * qty;
-                resourcesTotal++;
-                if (safeInt(counts[String(ing.catalogId)] ?? 0, 0) >= needed) resourcesReady++;
-            }
-        }
-
         return {
             catalogId: cid,
             goalKind,
-            bpCid: hasBp ? bpCid : null as CatalogId | null,
             qty,
             note: String(g.note ?? ""),
             isActive: g.isActive !== false,
             have,
-            hasBp,
-            blueprintObtained,
-            resourcesReady,
-            resourcesTotal,
         };
     }));
 
@@ -67,24 +46,20 @@ export const GoalCard = memo(function GoalCard({ goalId }: { goalId: string }) {
     const setGoalQty = useTrackerStore((s) => s.setGoalQty);
     const setGoalNote = useTrackerStore((s) => s.setGoalNote);
 
-    const [expandedEdges, setExpandedEdges] = useState<Record<string, boolean>>({});
+    const [inactiveRoot, setInactiveRoot] = useState<RequirementPlanNode>();
     const [isTreeOpen, setIsTreeOpen] = useState(false);
     const [showDetails, setShowDetails] = useState(false);
 
     const openTree = useCallback(() => {
         if (!d?.catalogId) return;
-        const rootEdgeId = `root=>${d.catalogId}`;
-        setExpandedEdges((prev) => prev[rootEdgeId] ? prev : { ...prev, [rootEdgeId]: true });
+        if (!planRoot && !d.isActive) setInactiveRoot(previewInactiveGoal(goalId));
         setIsTreeOpen(true);
-    }, [d?.catalogId]);
-
-    const toggleEdge = useCallback((edgeId: string) => {
-        setExpandedEdges((prev) => ({ ...prev, [edgeId]: !prev[edgeId] }));
-    }, []);
+    }, [d, goalId, planRoot, previewInactiveGoal]);
 
     if (!d) return null;
 
-    const { catalogId, goalKind, qty, note, isActive, have, hasBp, blueprintObtained, resourcesReady, resourcesTotal } = d;
+    const { catalogId, goalKind, qty, note, isActive } = d;
+    const have = planRoot?.owned ?? d.have;
     const name = FULL_CATALOG.recordsById[catalogId]?.displayName ?? catalogId;
     const remaining = Math.max(0, qty - have);
     const pct = qty > 0 ? Math.min(100, Math.round((have / qty) * 100)) : 100;
@@ -136,25 +111,9 @@ export const GoalCard = memo(function GoalCard({ goalId }: { goalId: string }) {
                 <div className="mt-1 text-[10px] text-amber-400/80 font-medium">{pct}% — almost done</div>
             )}
 
-            {/* Crafting pipeline status — derived from inventory, not manual checkboxes */}
-            {hasBp && (
-                <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[11px]">
-                    <span className={blueprintObtained ? "text-emerald-400" : "text-slate-500"}>
-                        {blueprintObtained ? "✓" : "○"} Blueprint
-                    </span>
-                    {resourcesTotal > 0 && (
-                        <span className={
-                            resourcesReady === resourcesTotal ? "text-emerald-400" :
-                            resourcesReady > 0 ? "text-amber-400" : "text-slate-500"
-                        }>
-                            {resourcesReady === resourcesTotal ? "✓" : `${resourcesReady}/${resourcesTotal}`} Resources
-                        </span>
-                    )}
-                    <span className={done ? "text-emerald-400" : "text-slate-500"}>
-                        {done ? "✓" : "○"} Built
-                    </span>
-                </div>
-            )}
+            {planRoot && <div className="mt-1.5 text-[11px] text-slate-400">
+                Planning status · {planRoot.status.replace(/-/g, " ")}
+            </div>}
 
             {/* Actions row */}
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -221,17 +180,13 @@ export const GoalCard = memo(function GoalCard({ goalId }: { goalId: string }) {
                 </div>
             )}
 
-            {goalKind === "item" && isTreeOpen && createPortal(
+            {goalKind === "item" && isTreeOpen && (planRoot ?? inactiveRoot) && createPortal(
                 <TreeModal
                     isOpen={true}
                     title={name}
                     subtitle={`Need ${qty.toLocaleString()} · Have ${have.toLocaleString()} · Remaining ${remaining.toLocaleString()}`}
                     onClose={() => setIsTreeOpen(false)}
-                    rootCatalogId={catalogId}
-                    rootNeed={Math.max(1, qty)}
-                    inventoryCounts={{} as Record<string, number>}
-                    expandedEdges={expandedEdges}
-                    onToggleEdge={toggleEdge}
+                    root={(planRoot ?? inactiveRoot)!}
                 />,
                 document.body
             )}
