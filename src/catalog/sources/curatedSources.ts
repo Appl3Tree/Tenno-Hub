@@ -128,7 +128,6 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
 
     // Dagath / Arbitrations
     { id: "data:abyssal-zone/dagath", label: "Farm Dagath in the Abyssal Zone", type: "drop", prereqIds: ["activity_abyssal_zone", "system_clan_dojo_access"] },
-    { id: "data:arbitrations/grendel", label: "Farm Grendel via Arbitration locators", type: "drop", prereqIds: ["activity_arbitrations"] },
     { id: "data:grendel/icefields-of-riddah", label: "Europa / Icefields of Riddah (Grendel Chassis Locator)", type: "drop" },
     { id: "data:grendel/archaeo-freighter", label: "Europa / Archaeo-freighter (Grendel Neuroptics Locator)", type: "drop" },
     { id: "data:grendel/mines-of-karishh", label: "Europa / Mines of Karishh (Grendel Systems Locator)", type: "drop" },
