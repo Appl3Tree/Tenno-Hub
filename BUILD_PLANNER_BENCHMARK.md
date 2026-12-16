@@ -1,3 +1,7 @@
+# D457-HEAT-RAMP-THREE-CLASS-AUDIT-20261216
+
+On Grineer / 2M Health / 2,700 Armor / Realistic, the post-D456 Braton Prime, Lex Prime and Gram Prime candidates scored 74,861.90 / 39,179.50 / 12,015.06 strict [0,5s) DPS. No improving legal one-mod neighbor occurred across 223 / 293 / 374 moves. Each build fits within three Forma. This bounded common-model audit does not establish global optimality or native Underframe parity. Fixture: `scripts/fixtures/tennohubD457HeatRampThreeClassAudit20261216.json`. Reproduce each with `node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --state=realistic --health=2000000 --armor=2700 --slots=8 --forma=3 --runs=1`, substituting Lex Prime or Gram Prime.
+
 # D456-RAPID-HEAT-REFRESH-ARMOR-ORACLE-20261216
 
 The exact encounter history now retains an active Heat proc during the initial zero-strip step. At 0.5-second attack intervals and double status duration, six 100-damage hits against 2,700 armor deal 103.449395 direct damage, matching the independent ramp calculation. Previously they dealt 60 because each refresh restarted the ramp. The oracle also checks 81 mixed Viral/Corrosive/Heat histories at three armor values, separate expirations and the Corrosive cap. Run `npx vitest run src/domain/logic/__tests__/sharedArmorStatusOracle.test.ts --maxWorkers=1`. Four focused calculator/oracle files pass 613 tests. This is a bounded model check and does not establish native Underframe parity.

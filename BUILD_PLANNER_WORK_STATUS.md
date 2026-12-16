@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## D457 - Heat-ramp cross-class audit
+
+After the Heat refresh fix, Braton Prime, Lex Prime and Gram Prime scored 74,861.90 / 39,179.50 / 12,015.06 strict-window DPS on Grineer with 2M Health and 2,700 Armor. No improving legal one-mod neighbor was found across 223 / 293 / 374 moves. All three builds fit within three Forma. The bounded audit does not prove global optimality or native Underframe parity. The production build passed with the existing large-chunk warning.
+
 ## D456 - Rapid Heat refresh and armor-status oracle
 
 Fixed a shared encounter bug that discarded the start of an active Heat proc during its initial zero-strip phase. Rapid refreshes now preserve the ramp start, including with increased status duration. Independent enumerations cover Viral, Corrosive and Heat at three armor values, independent status expiry, Corrosive's ten-stack cap and the duration-scaled Heat ramp. Four calculator/oracle files pass 613 tests. The rejected Magnetic eligibility experiment was reverted because the available sources do not establish the precise proc-selection behavior. This change does not establish native Underframe parity.
