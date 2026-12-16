@@ -9,6 +9,7 @@ import { evaluateSourcePrerequisiteAccess } from "../sourcePrerequisiteAccess";
 import { canAccessCatalogItem } from "../plannerEngine";
 import { buildFarmingSnapshot, type RequirementsResult } from "../requirementEngine";
 import { deriveCompletedMap } from "../syndicatePrereqs";
+import { getCraftingBlueprintCatalogIdForOutput } from "../../../catalog/items/itemRequirements";
 
 describe("source prerequisite access", () => {
     it("honors explicit gates on registered drop routes", () => {
@@ -266,9 +267,12 @@ describe("source prerequisite access", () => {
 
     it("keeps source locks route-specific when another acquisition route is open", () => {
         const ivaraChassis = "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisComponent" as CatalogId;
-        const acquisition = getAcquisitionByCatalogId(ivaraChassis);
-        expect(acquisition?.sources).toContain("data:drop:node:ceres:bode");
-        expect(acquisition?.sources).toContain("data:drop:node:saturn:aegaeon");
+        const blueprint = getCraftingBlueprintCatalogIdForOutput(ivaraChassis);
+        expect(blueprint).toBe("items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint");
+        expect(getAcquisitionByCatalogId(ivaraChassis)).toBeNull();
+        const acquisition = getAcquisitionByCatalogId(blueprint!);
+        expect(acquisition?.sources).toContain("data:node/ceres/bode");
+        expect(acquisition?.sources).toContain("data:node/saturn/aegaeon");
 
         const ceresRoute = evaluateSourcePrerequisiteAccess(
             normalizeSourceId("data:drop:node:ceres:bode"),
@@ -281,8 +285,10 @@ describe("source prerequisite access", () => {
 
     it("reports a blocked single-route component in farming requirements and item access", () => {
         const valkyrChassis = "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisComponent" as CatalogId;
-        const sourceId = "data:drop:node:jupiter:themisto";
-        expect(getAcquisitionByCatalogId(valkyrChassis)?.sources).toEqual([sourceId]);
+        const blueprint = getCraftingBlueprintCatalogIdForOutput(valkyrChassis);
+        expect(blueprint).toBe("items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint");
+        expect(getAcquisitionByCatalogId(valkyrChassis)).toBeNull();
+        expect(getAcquisitionByCatalogId(blueprint!)?.sources).toEqual(["data:node/jupiter/themisto"]);
 
         expect(canAccessCatalogItem(valkyrChassis, {}, 30)).toMatchObject({
             allowed: false,
@@ -317,11 +323,24 @@ describe("source prerequisite access", () => {
         const locked = buildFarmingSnapshot({ requirements, completedPrereqs: {} });
         expect(locked.targeted).toHaveLength(0);
         expect(locked.hidden).toEqual(expect.arrayContaining([
-            expect.objectContaining({ key: aggristone, reason: "missing-prereqs" }),
+            expect.objectContaining({ key: aggristone, name: "Spoiler-protected item", reason: "unknown-acquisition" }),
         ]));
 
-        const unlocked = buildFarmingSnapshot({ requirements, completedPrereqs: { [PR.DUVIRI_PARADOX]: true } });
+        const questOnly = buildFarmingSnapshot({ requirements, completedPrereqs: { [PR.DUVIRI_PARADOX]: true } });
+        expect(questOnly.targeted).toHaveLength(0);
+
+        const unlocked = buildFarmingSnapshot({ requirements, completedPrereqs: {
+            [PR.DUVIRI_PARADOX]: true,
+            [PR.JUNCTION_SATURN_URANUS]: true,
+        } });
         expect(unlocked.targeted).toHaveLength(1);
         expect(unlocked.targeted[0]?.sources.length).toBeGreaterThan(0);
+
+        const spoilersDisabled = buildFarmingSnapshot({
+            requirements,
+            completedPrereqs: { [PR.DUVIRI_PARADOX]: true },
+            spoilerProtection: false,
+        });
+        expect(spoilersDisabled.targeted).toHaveLength(1);
     });
 });

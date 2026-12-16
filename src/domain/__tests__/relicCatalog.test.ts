@@ -1,23 +1,20 @@
 import { describe, expect, it } from "vitest";
 
-import { expandRelicGoalItemNames, getRelicByKey } from "../catalog/relicCatalog";
+import { getAllRelicRewardItemIds, getRelicByKey, scoreRelicsForItems } from "../catalog/relicCatalog";
 
-describe("expandRelicGoalItemNames", () => {
-    it("expands a Prime frame goal into its crackable relic parts", () => {
-        const expanded = expandRelicGoalItemNames(new Set(["Trinity Prime"]));
+describe("exact relic reward identities", () => {
+    it("loads canonical reward IDs and scores them without matching display labels", () => {
+        const relic = getRelicByKey("axi a20");
+        expect(relic).toBeTruthy();
+        expect(getAllRelicRewardItemIds().length).toBeGreaterThan(0);
 
-        expect(expanded.has("Trinity Prime Blueprint")).toBe(true);
-        expect(expanded.has("Trinity Prime Chassis Blueprint")).toBe(true);
-        expect(expanded.has("Trinity Prime Neuroptics Blueprint")).toBe(true);
-        expect(expanded.has("Trinity Prime Systems Blueprint")).toBe(true);
-    });
+        const reward = relic!.rewards.find((row) => row.itemName === "Cedo Prime Stock");
+        expect(reward?.catalogId).toMatch(/^items:\/Lotus\//);
+        expect(scoreRelicsForItems(new Set([reward!.itemName]))).toEqual([]);
 
-    it("keeps exact reward goals intact without over-expanding unrelated names", () => {
-        const expanded = expandRelicGoalItemNames(new Set(["Trinity Prime Systems Blueprint"]));
-
-        expect(expanded.has("Trinity Prime Systems Blueprint")).toBe(true);
-        expect(expanded.has("Trinity Prime Blueprint")).toBe(false);
-        expect(expanded.has("Trinity Prime Chassis Blueprint")).toBe(false);
+        const scored = scoreRelicsForItems(new Set([reward!.catalogId!]))
+            .find((row) => row.relic.key === relic!.key);
+        expect(scored?.matchedItems).toContainEqual(expect.objectContaining({ catalogId: reward!.catalogId }));
     });
 
     it("derives slot rarity from odds so common slots are not mislabeled", () => {

@@ -236,7 +236,7 @@ function QuestOrderSection() {
             </div>
 
             <p className="text-xs text-slate-500">
-                Requirements are the direct access gates recorded for each quest. The Prologue to Tau group lists its two released permanent chapters: Lua and Vessel.
+                Requirements are the direct access gates recorded for each quest. The Prologue to Tau group lists its three permanent chapters: Lua, Vessel, and Eris Mortem.
             </p>
 
             {/* Quest identity and requirements come from the shared progression registry. */}

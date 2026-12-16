@@ -11,6 +11,7 @@ import { isAutoTrackedPrereq } from "./syndicatePrereqs";
 import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
+import { getProductionRecipesForOutput } from "../items/productionFarmingRecipes";
 import { evaluateSourcePrerequisiteAccess } from "./sourcePrerequisiteAccess";
 import type { SourceId } from "../ids/sourceIds";
 import { normalizeSourceId } from "../ids/sourceIds";
@@ -345,6 +346,17 @@ export function canAccessCatalogItem(
         };
     }
 
+    return canAccessCatalogItemThroughRecipes(catalogId, completedMap, masteryRank, new Set());
+}
+
+function canAccessCatalogItemThroughRecipes(
+    catalogId: CatalogId, completedMap: Record<string, boolean>, masteryRank: number | null | undefined,
+    visited: Set<CatalogId>,
+): ItemAccessResult {
+    if (visited.has(catalogId) || visited.size >= 20) {
+        return { allowed: false, missingPrereqs: [], missingMr: null, reasons: ["Cyclic or excessively deep recipe."] };
+    }
+    const nextVisited = new Set(visited).add(catalogId);
     const rec = FULL_CATALOG.recordsById[catalogId];
     if (!rec?.displayName) {
         return {
@@ -356,15 +368,6 @@ export function canAccessCatalogItem(
     }
 
     const acq = getAcquisitionByCatalogId(catalogId);
-    if (!acq) {
-        return {
-            allowed: false,
-            missingPrereqs: [],
-            missingMr: null,
-            reasons: ["Acquisition mapping missing."]
-        };
-    }
-
     const missing = new Set<PrereqId>();
     const reasons: string[] = [];
     let maxMissingMr: number | null = null;
@@ -372,7 +375,7 @@ export function canAccessCatalogItem(
     // IMPORTANT:
     // - Acquisition layers return string SourceIds.
     // - Access checks require branded SourceId and must fail-closed if invalid.
-    for (const rawSource of (acq.sources ?? [])) {
+    for (const rawSource of (acq?.sources ?? [])) {
         let s: SourceId;
         try {
             s = normalizeSourceId(String(rawSource));
@@ -390,6 +393,23 @@ export function canAccessCatalogItem(
         }
         reasons.push(check.reason ?? `${String(s)}: inaccessible`);
     }
+
+    // A blueprint describes a craft; its ingredients cannot produce the blueprint itself.
+    const recipes = getProductionRecipesForOutput(catalogId);
+    for (const recipe of recipes) {
+        // This check reports access to the recipe's acquisition route. The shared
+        // allocator separately checks the material requirements for the craft.
+        const inputs = recipe.blueprintRequirements.length ? recipe.blueprintRequirements : recipe.ingredients;
+        if (!inputs.length) continue;
+        const parts = inputs.map((input) => canAccessCatalogItemThroughRecipes(input.itemId as CatalogId, completedMap, masteryRank, nextVisited));
+        if (parts.every((part) => part.allowed)) return { allowed: true, missingPrereqs: [], missingMr: null, reasons: [] };
+        for (const part of parts) {
+            part.missingPrereqs.forEach((id) => missing.add(id));
+            if (part.missingMr !== null) maxMissingMr = maxMissingMr === null ? part.missingMr : Math.max(maxMissingMr, part.missingMr);
+            reasons.push(...part.reasons);
+        }
+    }
+    if (!acq && !recipes.length) reasons.push("Acquisition mapping missing.");
 
     return {
         allowed: false,

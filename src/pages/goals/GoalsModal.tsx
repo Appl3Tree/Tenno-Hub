@@ -1,22 +1,48 @@
 // TreeModal — full-screen goal tree overlay.
 // Extracted from Goals.tsx (Phase 5 decomposition).
 
-import { useEffect, useRef } from "react";
-import { type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { ZoomableTreeViewport, TreeNode } from "./GoalsTreeView";
+import { useEffect, useRef, useState } from "react";
+import type { RequirementPlanNode } from "../../domain/logic/sharedRequirementEngine";
+import { ZoomableTreeViewport } from "./GoalsTreeView";
+
+export function PlannedTreeNode({ node, depth = 0 }: { node: RequirementPlanNode; depth?: number }) {
+    const [expanded, setExpanded] = useState(depth === 0);
+    return (
+        <li className={`wf-tree-li ${expanded && node.children.length ? "wf-tree-li-has-children" : ""}`}>
+            <div className="wf-tree-node">
+                {node.children.length ? <button className="wf-tree-node-btn" data-wf-no-pan="true"
+                    aria-label={`${expanded ? "Collapse" : "Expand"} ${node.name} requirements`}
+                    aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? "▾" : "▸"}</button>
+                    : <div className="h-7 w-7" />}
+                <div className="wf-tree-node-main">
+                    <div className="wf-tree-node-title">{node.name}</div>
+                    <div className="wf-tree-node-subtitle">{node.status.replace(/-/g, " ")}</div>
+                    <div className="wf-tree-node-metrics">
+                        {[["Need", node.requested], ["Allocated", node.owned], ["Remaining", node.remaining]].map(([label, value]) => (
+                            <div key={label} className={`wf-tree-node-stat ${label === "Remaining" && value === 0 ? "is-clear" : ""}`}>
+                                <span className="wf-tree-node-stat-label">{label}</span>
+                                <span className="wf-tree-node-stat-value">{Number(value).toLocaleString()}</span>
+                            </div>
+                        ))}
+                    </div>
+                    {node.uncertainties.map((note, index) => <div key={index} className="wf-tree-node-subtitle">{note}</div>)}
+                </div>
+            </div>
+            {expanded && node.children.length > 0 && <ul className="wf-tree-ul wf-tree-ul-children">
+                {node.children.map((child, index) => <PlannedTreeNode key={`${child.itemId}:${index}`} node={child} depth={depth + 1} />)}
+            </ul>}
+        </li>
+    );
+}
 
 export function TreeModal(props: {
     isOpen: boolean;
     title: string;
     subtitle: string;
     onClose: () => void;
-    rootCatalogId: CatalogId;
-    rootNeed: number;
-    inventoryCounts: Record<string, number>;
-    expandedEdges: Record<string, boolean>;
-    onToggleEdge: (edgeId: string) => void;
+    root: RequirementPlanNode;
 }) {
-    const { isOpen, title, subtitle, onClose, rootCatalogId, rootNeed, inventoryCounts, expandedEdges, onToggleEdge } =
+    const { isOpen, title, subtitle, onClose, root } =
         props;
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -84,8 +110,6 @@ export function TreeModal(props: {
 
     if (!isOpen) return null;
 
-    const rootEdgeId = `root=>${String(rootCatalogId)}`;
-
     return (
         <div className="wf-tree-overlay" onMouseDown={onClose}>
             <div ref={dialogRef} className="wf-tree-modal" role="dialog" aria-modal="true" aria-labelledby="goal-tree-title" aria-describedby="goal-tree-subtitle" tabIndex={-1} onMouseDown={(e) => e.stopPropagation()}>
@@ -111,16 +135,7 @@ export function TreeModal(props: {
                     <ZoomableTreeViewport>
                         <div className="wf-tree-root">
                             <ul className="wf-tree-ul">
-                                <TreeNode
-                                    nodeCatalogId={rootCatalogId}
-                                    nodeNeed={rootNeed}
-                                    inventoryCounts={inventoryCounts}
-                                    depth={0}
-                                    edgeId={rootEdgeId}
-                                    expandedEdges={expandedEdges}
-                                    onToggleEdge={onToggleEdge}
-                                    maxDepth={12}
-                                />
+                                <PlannedTreeNode node={root} />
                             </ul>
                         </div>
                     </ZoomableTreeViewport>

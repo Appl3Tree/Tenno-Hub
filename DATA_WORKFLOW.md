@@ -97,6 +97,149 @@ Each generated file is written to a sibling temporary file and atomically
 replaced after serialization completes, so a failed write does not truncate an
 existing artifact.
 
+The shared Farming Planner recipe adapter also consumes a versioned exact-ID
+product snapshot:
+
+- `npm run generate:normalized-crafting`
+- `npm run generate:data` runs the normalizer immediately after rebuilding
+  WFCD `All.json`.
+- Output: `src/data/_generated/wfcd-crafting-products.v1.auto.json`. It stores
+  exact output and component IDs, aggregated component quantities, batch yield,
+  credits, build time, blueprint consumption and source category. Root and
+  nested recipes remain separate output actions.
+- The runtime adapter joins an output to an exact blueprint through the
+  explicit item requirement graph. The production compiler combines these
+  records with the approved AlecaFrame contribution and permitted Wiki
+  blueprint data. It reads the checked-in snapshot.
+- Validate the result with the shared requirement adapter tests and
+  `npm run build`; the public recipe schema is checked before use. Recipe
+  identities, exact graph links and source gaps are documented in
+  `FARMING_PLANNER_DATA_ARCHITECTURE.md` and
+  `FARMING_PLANNER_VALIDATION.md`.
+
+The Farming Planner's normalized acquisition routes use a separate generator:
+
+- `npm run generate:normalized-acquisition`
+- `npm run generate:data` runs it after the existing unified item-acquisition
+  snapshot.
+- The output is a gzip-compressed, schema-versioned route dataset at
+  `public/data/acquisition-routes.v2.auto.json.gz`. Runtime code fetches and
+  decompresses it only when structured routes are requested; it is not a large
+  static JSON import in the main TypeScript graph.
+- Small exact-ID companion indexes under `src/data/_generated/` support
+  synchronous source lookup and relic reward identity matching.
+- Exact reward-label resolution draws on the current WFCD `All.json` identity
+  array and exact catalog IDs, alongside the scoped Public Export Plus and
+  Overframe supplements. Parenthesized vendor annotations are retained in
+  context and removed from the match string only when the base label resolves
+  to exactly one catalog identity.
+- Route rows retain source dataset, record key, exact reward identity,
+  probability semantics, costs, inputs and context. Unmatched and ambiguous
+  reward labels are reported and omitted rather than assigned to an enclosing
+  item.
+- The generator reads the approved, checked-in AlecaFrame snapshot and never
+  requires an installed archive. Its source inputs and coverage limits are
+  recorded in `FARMING_PLANNER_DATA_AUDIT.md` and
+  `FARMING_PLANNER_VALIDATION.md`.
+- The earlier public-only pass resolved 42,246 of 55,840 considered WFCD/Wiki reward rows
+  into 41,736 semantic routes; it adds 581 explicit Overframe Market price
+  routes and 429 exact maintainer source routes, for 42,746 total. Unmatched
+  and ambiguous labels remain in per-dataset diagnostics. Prerequisites and
+  live availability stay unknown unless evidence is available. Trading remains
+  unsupported because no exact listing/price feed is checked in. The generated
+  `src/data/_generated/acquisition-route-audit.v2.auto.json` records provenance,
+  before/after resolution, no-route classifications and all 76 catalog-category
+  coverage counts, including the approved AlecaFrame contribution.
+
+## Versioned Farming Planner corrections
+
+Maintainer corrections live in `scripts/data/farmingPlannerOverrides.v1.json`.
+The current versioned set is intentionally empty. Supported entities are
+`item`, `alias`, `recipe`, `source`, `prerequisite`, and `route`; supported
+operations are `add`, `remove`, and `replace`.
+
+Each entry requires a unique ID, an exact `targetKey`, a nonempty `scope` of
+exact field-path/value matches, a specific rationale of at least 16 characters,
+and one or more evidence records (`source`, `dataset`, `recordKey`, `field`,
+`confidence`, and optional `sourceUrl`). Add operations require an absent
+target and a `value` that matches the declared scope. Replace and remove
+operations require `expectedBeforeSha256`, computed from the current target
+with `farmingOverrideValueSha256` in `scripts/lib/farmingPlannerOverrides.ts`.
+This detects drift: if the record disappears, changes, or leaves its exact
+scope, generation prints a stale diagnostic and stops instead of applying the
+correction to a changed record.
+
+Illustrative replace skeleton (replace the angle-bracket placeholders and
+provide a complete schema-valid replacement record before using it):
+
+```json
+{
+  "id": "maintainer.correct-known-route",
+  "entity": "route",
+  "operation": "replace",
+  "targetKey": "<exact stable route ID>",
+  "scope": { "rewardItemId": "items:/Lotus/<exact reward path>" },
+  "rationale": "Correct the documented reward identity for this exact route.",
+  "evidence": [{
+    "source": "wiki",
+    "dataset": "wiki-drop-table-snapshot",
+    "recordKey": "<exact source record key>",
+    "field": "rewardItemId",
+    "sourceUrl": "https://wiki.warframe.com/w/<page>",
+    "confidence": "verified"
+  }],
+  "expectedBeforeSha256": "<64 hex characters from farmingOverrideValueSha256>",
+  "value": { "<route field>": "<corrected value>" }
+}
+```
+
+The normalized-crafting generator applies recipe entries. The normalized
+acquisition generator applies item identity corrections before alias matching,
+then source/prerequisite/alias and route operations at their post-reconciliation
+stages. It writes versioned item/source overlay artifacts and records the
+override revision/count in generated snapshots. `npm run generate:data` runs
+both normalized generators; run `npm run generate:normalized-crafting` and
+`npm run generate:normalized-acquisition` directly to review only those
+outputs. Any stale entry blocks regeneration.
+
+On 2026-12-14 the user explicitly confirmed permission to publish derived
+routes from Overframe, Public Export Plus, and Wiki supplements. Keep source
+provenance in every route and limit that permission to these derived routes.
+The maintainer also confirmed written permission to publish the normalized
+AlecaFrame global game-data contribution. Raw archives and personal saves
+remain local. The approved snapshot and checksum are tracked under
+`scripts/data/`.
+
+Run `npm run refresh:alecaframe` to refresh the installed global archive.
+Use `npm.cmd run refresh:alecaframe -- --archive <json.7z>` in PowerShell
+for an explicit path. Add `--force` to reprocess an unchanged archive.
+The command validates and normalizes global members, reports changes, rebuilds
+and checks production data, runs `test:farming-data`, and restores managed
+outputs on failure. Review the
+Git diff before committing. The scheduled refresh uses the checked-in approved
+snapshot and checks that it remains unchanged.
+
+`npm run refresh:official` downloads the Digital Extremes drop-table page and
+validates its parsed sections before replacing the compressed official snapshot.
+Use `npm.cmd run refresh:official -- --html <page.html>` for a local copy.
+`npm run refresh:wiki-circuit` refreshes the pinned Wiki Steel Path Circuit
+reward identities and weeks. Supply a saved MediaWiki parse response as the
+first argument to reproduce a revision. Ambiguous identities are reported.
+`npm run refresh:data` refreshes upstream feeds, official tables and the Circuit table, then builds
+from the approved AlecaFrame contribution. It never requires an AlecaFrame
+installation. `generate:source-catalog` compiles the runtime source index as
+part of `generate:data`.
+
+Run `npm run validate:farming-production` to check production references and
+shared planner behavior. For a private account replay use
+`node --import tsx scripts/validateProductionFarming.ts --snapshot <lastData.dat>`.
+The snapshot is read in memory and only aggregate results are printed.
+
+WFCD drop-data rows retain their source attribution. The production generator
+compares them with the versioned Digital Extremes table snapshot and promotes
+only matched official contexts and fields. The reconciliation report records
+unmatched and conflicting rows for review.
+
 The legacy upgrade identity fallback is pinned to the 2018-01-20
 `IhToN/warframe-item-data` snapshot. Its generator emits only exact records
 absent from Overframe, WFCD, and Public Export Plus, and runs after the

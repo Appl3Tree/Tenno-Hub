@@ -235,11 +235,99 @@ export function buildWfcdRequirements(files: WarframeItemsFileMap): Record<strin
     return output;
 }
 
-export async function writeFileAtomically(targetPath: string, contents: string): Promise<void> {
+export type WfcdCraftingProduct = {
+    id: string;
+    outputItemId: string;
+    outputQuantity: number | null;
+    components: Array<{ itemId: string; count: number }>;
+    buildCredits: number | null;
+    buildTimeSeconds: number | null;
+    blueprintConsumed: boolean | null;
+    sourceCategory: string;
+};
+
+function nullableNonnegativeNumber(value: unknown, label: string): number | null {
+    if (value === undefined || value === null) return null;
+    if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+        throw new Error(`${label} must be a nonnegative finite number or null (received ${String(value)})`);
+    }
+    return value;
+}
+
+function nullablePositiveInteger(value: unknown, label: string): number | null {
+    if (value === undefined || value === null) return null;
+    if (typeof value !== "number" || !Number.isSafeInteger(value) || value <= 0) {
+        throw new Error(`${label} must be a positive integer or null (received ${String(value)})`);
+    }
+    return value;
+}
+
+/**
+ * Preserve public WFCD Foundry product facts without mixing them into the
+ * legacy flat requirements index. Exact component paths, output yield, price,
+ * time and blueprint consumption are retained; missing source facts stay null.
+ */
+export function buildWfcdCraftingProducts(files: WarframeItemsFileMap): WfcdCraftingProduct[] {
+    const resolved = buildResolvedWarframeItemsAll(files);
+    const resolvedIds = new Set(resolved.map((item) => item.uniqueName));
+    const records = entriesSortedByFile(files);
+    const output: WfcdCraftingProduct[] = [];
+
+    for (const { file, record } of records) {
+        if (!Array.isArray(record.components) || record.components.length === 0) continue;
+        const componentCounts = new Map<string, number>();
+
+        for (const [index, rawComponent] of record.components.entries()) {
+            if (!isRecord(rawComponent) || !nonEmptyString(rawComponent.uniqueName)) {
+                throw new Error(`${file} (${record.uniqueName}).components[${index}] has no valid uniqueName`);
+            }
+            const itemPath = rawComponent.uniqueName;
+            let count: number;
+            try {
+                count = positiveQuantity(rawComponent.itemCount);
+            } catch (error) {
+                throw new Error(`${file} (${record.uniqueName}) component ${itemPath}: ${(error as Error).message}`);
+            }
+            if (!Number.isSafeInteger(count)) {
+                throw new Error(`${file} (${record.uniqueName}) component ${itemPath}: count must be an integer`);
+            }
+            if (!resolvedIds.has(itemPath)) {
+                throw new Error(`${file} (${record.uniqueName}) references unresolved component ${itemPath}`);
+            }
+            componentCounts.set(itemPath, (componentCounts.get(itemPath) ?? 0) + count);
+        }
+
+        const components = Array.from(componentCounts, ([itemPath, count]) => ({
+            itemId: `items:${itemPath}`,
+            count,
+        })).sort((a, b) => a.itemId.localeCompare(b.itemId));
+
+        const outputQuantity = nullablePositiveInteger(record.buildQuantity, `${file} (${record.uniqueName}).buildQuantity`);
+        const buildCredits = nullableNonnegativeNumber(record.buildPrice, `${file} (${record.uniqueName}).buildPrice`);
+        const buildTimeSeconds = nullableNonnegativeNumber(record.buildTime, `${file} (${record.uniqueName}).buildTime`);
+        const blueprintConsumed = typeof record.consumeOnBuild === "boolean" ? record.consumeOnBuild : null;
+
+        output.push({
+            id: `wfcd:${record.uniqueName}`,
+            outputItemId: `items:${record.uniqueName}`,
+            outputQuantity,
+            components,
+            buildCredits,
+            buildTimeSeconds,
+            blueprintConsumed,
+            sourceCategory: file,
+        });
+    }
+
+    output.sort((a, b) => a.outputItemId.localeCompare(b.outputItemId));
+    return output;
+}
+
+export async function writeFileAtomically(targetPath: string, contents: string | Uint8Array): Promise<void> {
     await mkdir(path.dirname(targetPath), { recursive: true });
     const tempPath = `${targetPath}.${process.pid}.${randomUUID()}.tmp`;
     try {
-        await writeFile(tempPath, contents, { encoding: "utf8", flag: "wx" });
+        await writeFile(tempPath, contents, { ...(typeof contents === "string" ? { encoding: "utf8" as const } : {}), flag: "wx" });
         await rename(tempPath, targetPath);
     } finally {
         await rm(tempPath, { force: true });

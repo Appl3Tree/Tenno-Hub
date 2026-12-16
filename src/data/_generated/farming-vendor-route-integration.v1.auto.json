@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "generatedRoutes": 202,
+  "alreadyRepresented": 9,
+  "bySource": {
+    "data:vendor/syndicate/the-holdfasts": 28,
+    "data:vendor/fortuna/smokefinger": 10,
+    "data:vendor/deimos/otak": 9,
+    "data:nightwave/cred-offerings": 100,
+    "data:vendor/fortuna/nightcap": 43,
+    "data:vendor/deimos/grandmother": 21
+  },
+  "unresolvedByReason": {
+    "reward-missing": 2,
+    "reward-ambiguous": 2,
+    "unsupported-cost": 11
+  },
+  "unresolvedOffers": [
+    {
+      "sourceId": "data:nightwave/cred-offerings",
+      "offer": "Equinox Clisthert Helm Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:nightwave/cred-offerings",
+      "offer": "Wukong Macak Helmet Blueprint",
+      "reason": "reward-ambiguous"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/nightcap",
+      "offer": "Vapor Specter x10 Blueprint",
+      "reason": "reward-missing"
+    },
+    {
+      "sourceId": "data:vendor/fortuna/nightcap",
+      "offer": "Kuva",
+      "reason": "reward-ambiguous"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Ansophys",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Auroron",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Glynort",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Groptic",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Kybus",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Lychnus",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Rolizor",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Spilosect",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Sprongi",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Veforg",
+      "reason": "unsupported-cost"
+    },
+    {
+      "sourceId": "data:vendor/deimos/grandmother",
+      "offer": "Orokin Tree Planter",
+      "reason": "unsupported-cost"
+    }
+  ]
+}

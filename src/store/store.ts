@@ -22,9 +22,11 @@ import type {
 import type { PageKey, PlatformKey, UserGoalV1, UserStateV2 } from "../domain/models/userState";
 import { migrateToUserStateV2, normalizeWorldStateProgress } from "./migrations";
 import type { ProfileImportResult } from "../utils/profileImport";
+import type { ExplicitAlecaFrameProgression } from "../utils/alecaFrameProgression";
 import { SY } from "../domain/ids/syndicateIds";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { PERSIST_KEY, PERSIST_VERSION } from "./persistence";
+import { resetFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import {
     nowIso, uid,
     getCurrentPrimaryDailyResetKey,
@@ -101,7 +103,7 @@ export interface TrackerStore {
     exportProgressPackJson: () => string;
     importProgressPackJson: (json: string) => { ok: boolean; error?: string };
     restoreProgressPackJson: (json: string) => { ok: boolean; error?: string };
-    applyAlecaFrameInventory: (inventory: Inventory, progress?: AlecaFrameProgressSnapshot) => { ok: boolean; error?: string };
+    applyAlecaFrameInventory: (inventory: Inventory, progress?: AlecaFrameProgressSnapshot, progression?: ExplicitAlecaFrameProgression) => { ok: boolean; error?: string };
 
     resetToDefaults: () => void;
     resetAllLocalData: () => void;
@@ -804,9 +806,11 @@ export const useTrackerStore = create<TrackerStore>()(
                 }
             },
 
-            applyAlecaFrameInventory: (inventory, progress) => {
+            applyAlecaFrameInventory: (inventory, progress, progression) => {
                 const previous = get().state.inventory;
                 const previousProgress = get().state.alecaFrameProgress;
+                const previousPrereqs = get().state.prereqs;
+                const previousSyndicates = get().state.syndicates;
                 try {
                     const updatedAtIso = nowIso();
                     const validated = ProgressPackSchemaV2.safeParse({
@@ -831,6 +835,16 @@ export const useTrackerStore = create<TrackerStore>()(
                     set((s) => {
                         s.state.inventory = nextInventory;
                         if (nextProgress) s.state.alecaFrameProgress = nextProgress;
+                        if (progression) {
+                            for (const id of progression.completedQuestIds) s.state.prereqs.completed[id] = true;
+                            for (const { id, rank } of progression.syndicateRanks) {
+                                const existing = s.state.syndicates.find((entry) => entry.id === id);
+                                if (existing) {
+                                    if (existing.rank !== rank) existing.standing = 0;
+                                    existing.rank = rank;
+                                } else s.state.syndicates.push({ id, name: id, rank, standing: 0 });
+                            }
+                        }
                         s.state.meta.updatedAtIso = updatedAtIso;
                     });
                     return { ok: true };
@@ -839,6 +853,8 @@ export const useTrackerStore = create<TrackerStore>()(
                         set((s) => {
                             s.state.inventory = previous;
                             s.state.alecaFrameProgress = previousProgress;
+                            s.state.prereqs = previousPrereqs;
+                            s.state.syndicates = previousSyndicates;
                         });
                     } catch {
                         // The downloaded Progress Pack remains available for recovery.
@@ -857,6 +873,7 @@ export const useTrackerStore = create<TrackerStore>()(
                 } catch (_e) {
                     // ignore storage errors
                 }
+                resetFarmingPlannerPreferences();
                 set(() => ({ state: makeDefaultState() }));
             },
 

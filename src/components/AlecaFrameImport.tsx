@@ -15,6 +15,7 @@ import {
   type AlecaFrameReconciliationMode,
 } from "../utils/alecaFrameReconcile";
 import { exactAlecaFrameCatalogMatch } from "../utils/alecaFrameCatalogMatch";
+import { parseExplicitAlecaFrameProgression, type ExplicitAlecaFrameProgression } from "../utils/alecaFrameProgression";
 import { parseAlecaFrameRiven } from "../domain/rivenFingerprint";
 import { formatRivenStatValue, getCustomRivenStatDef } from "../domain/rivens";
 import { WorkspacePanel } from "./workspace/WorkspaceChrome";
@@ -79,6 +80,8 @@ export default function AlecaFrameImport() {
   const [keepLocalIds, setKeepLocalIds] = useState<Set<string>>(new Set());
   const [unresolvedAcknowledged, setUnresolvedAcknowledged] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [explicitProgression, setExplicitProgression] = useState<ExplicitAlecaFrameProgression | null>(null);
+  const [importProgression, setImportProgression] = useState(false);
   const [downloadBackupBeforeImport, setDownloadBackupBeforeImport] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -98,6 +101,8 @@ export default function AlecaFrameImport() {
 
   async function readFile(file: File): Promise<void> {
     setPreview(null);
+    setExplicitProgression(null);
+    setImportProgression(false);
     setFileName(file.name);
     setQuery("");
     setPage(0);
@@ -114,6 +119,7 @@ export default function AlecaFrameImport() {
     }
     try {
       const decrypted = await decryptAlecaFrameDat(await file.arrayBuffer());
+      setExplicitProgression(parseExplicitAlecaFrameProgression(decrypted));
       const result = await parseAlecaFrameInventory(
         decrypted,
         exactAlecaFrameCatalogMatch,
@@ -228,7 +234,7 @@ export default function AlecaFrameImport() {
     const progress: AlecaFrameProgressSnapshot | undefined = preview.weeklyGuildVaultBonusInfo !== undefined
       ? { importedAtIso, weeklyGuildVaultBonusInfo: preview.weeklyGuildVaultBonusInfo }
       : undefined;
-    const result = applyAlecaFrameInventory(reconciled, progress);
+    const result = applyAlecaFrameInventory(reconciled, progress, importProgression ? explicitProgression ?? undefined : undefined);
     setConfirmOpen(false);
     setMessage(result.ok
       ? "Applied " + plannedChanges.toLocaleString() + " reviewed changes. Local-only records and unrelated progress were preserved."
@@ -375,6 +381,20 @@ export default function AlecaFrameImport() {
               ))}
             </section>
 
+            {explicitProgression && (explicitProgression.completedQuestIds.length > 0 || explicitProgression.syndicateRanks.length > 0) && (
+              <section className="rounded-lg border border-[color:var(--wf-border-subtle)] p-3">
+                <h3 className="font-semibold">Explicit progression</h3>
+                <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                  {explicitProgression.completedQuestIds.length} completed quests and {explicitProgression.syndicateRanks.length} syndicate ranks match the tracker.
+                  Node introductions and junction reward claims do not establish completion. Use Star Chart to mark nodes and junctions, and Prerequisites for Steel Path access.
+                </p>
+                <label className="mt-2 flex gap-2 text-sm">
+                  <input type="checkbox" checked={importProgression} onChange={(event) => setImportProgression(event.currentTarget.checked)} />
+                  Apply these quest completions and replace matching syndicate ranks
+                </label>
+                <p className="text-xs text-[color:var(--wf-text-muted)]">Standing within a changed rank is reset to zero. Other progress is preserved.</p>
+              </section>
+            )}
             {preview.weeklyGuildVaultBonusInfo !== undefined ? (
               <section className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
                 <h3 className="font-semibold text-[color:var(--wf-text-strong)]">Weekly Personal Rewards</h3>
@@ -729,7 +749,8 @@ export default function AlecaFrameImport() {
               <section role="dialog" aria-labelledby="alecaframe-confirm-title" className="rounded-lg border border-[color:var(--wf-accent)] bg-[color:var(--wf-surface-1)] p-4">
                 <h3 id="alecaframe-confirm-title" className="font-semibold text-[color:var(--wf-text-strong)]">Confirm AlecaFrame import</h3>
                 <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                  Apply {plannedChanges.toLocaleString()} reviewed changes using “{mode}”. Existing local-only inventory, mastery, goals, saved builds, and unrelated progress remain unchanged.
+                  Apply {plannedChanges.toLocaleString()} reviewed inventory changes using “{mode}”. Mastery, goals, saved builds, and unrelated progress remain unchanged.
+                  {importProgression ? " Reviewed quest completions and syndicate ranks will also be applied." : ""}
                   {emptyWeeklyImportWouldClearSavedProgress
                     ? " No new Weekly Personal Rewards records were found; your previously saved weekly progress will be kept."
                     : preview.weeklyGuildVaultBonusInfo !== undefined

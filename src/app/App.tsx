@@ -271,7 +271,7 @@ export default function App() {
             </Shell>
             {searchDetailRef ? (
                 <SearchDetailPanel
-                    detailRef={searchDetailRef}
+                        detailRef={searchDetailRef}
                     onClose={closeSearchDetail}
                     onNavigate={(ref) => navigateSearchDetail(ref)}
                     canGoBack={canGoBackSearchDetail}

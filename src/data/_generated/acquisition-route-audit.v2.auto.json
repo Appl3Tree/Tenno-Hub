@@ -1,0 +1,1891 @@
+{
+  "schemaVersion": 2,
+  "sources": [
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+      "sha256": "7cd3a26dbc2c4183b4b80780d5e7ef04558f08cad7b447d48f56ab79e75cc40e",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/transientRewards.json",
+      "sha256": "53a04e59b6fe1fd84c26cdc8139c14d7ee85c34485963f0f4dce74190bc522a4",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/cetusBountyRewards.json",
+      "sha256": "95996f2a0e71577dae96a78bdac70159e677f0438692666f34efcdc490554d8f",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/solarisBountyRewards.json",
+      "sha256": "84be4ff6a6f96fced8284447f9d447f31db8a90aec3116f8ab4cd70080a0f5c9",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/deimosRewards.json",
+      "sha256": "adb0e2d9934de71b40e2197718ae8686939120aa47db2559712120ea180ead44",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/entratiLabRewards.json",
+      "sha256": "a4ae0da62e6f72cddbef5c31b279a8cffa8fe1db1d01f569585f8eb8ddb728b1",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/hexRewards.json",
+      "sha256": "87287deb729dd0eef8a9b3dfcbc810213a41ebf85969dd519699e94d3068c63e",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/zarimanRewards.json",
+      "sha256": "c60e7164ac383e94edc5baa9c6a1e26eeca00861816e5aa4f3e89616471a80c7",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/keyRewards.json",
+      "sha256": "fce875c02140b9c64df506a20495689801767f7ec662992b3a3d7c9b038f0f12",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/sortieRewards.json",
+      "sha256": "65cccf1640cde4f3d0cbcb12aa085ea4b317b44e588ac60df4652c5b99e34441",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/relics.json",
+      "sha256": "3e800ed9acbb4e8ce2ac316c2665db7d4aa0050b1ec25ca74c44bef2a177e5bf",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/miscItems.json",
+      "sha256": "5451e2ae1e4ad326f7dc1f63202f361b9908e570ccedce6c24442a6c7084daab",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/resourceByAvatar.json",
+      "sha256": "b5eb278252053f165a7988131faa2ba5690c47b831c688d5a5b31b250d762d93",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/additionalItemByAvatar.json",
+      "sha256": "235698b978e288b69de9278d295113cd9d5014824fc651d6c46de68907248238",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/blueprintLocations.json",
+      "sha256": "9fc716b4fcf6b4642800f8f134b1a7aa394e5595c3d6f5d49d78aeb09c815b5d",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/enemyBlueprintTables.json",
+      "sha256": "34d2c40c076a631a0ee3959670792e46617f357882583b31868355f8559d677a",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/modLocations.json",
+      "sha256": "1831b80b568fdff37099d4694793f05b7fd088ed7156d6a0e644acf26efd3181",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-drop-data/raw/enemyModTables.json",
+      "sha256": "9120393289c541be6655925566417118362b94d60714995108625311e6738385",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "warframe-wiki",
+      "dataset": "external/warframe-drop-data/raw/syndicates.json",
+      "sha256": "2e933bc95035fb25ef24ed33c99032089930c6428a2fdd760985f81d8753b9c2",
+      "observedDate": "2026-12-12",
+      "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-items/raw/Mods.json",
+      "sha256": "e203cedf4838c349f97f45ef50e52d9513f2aa3c85fc9ddf0c618d5721689031",
+      "observedDate": "2026-12-13",
+      "sourceUrl": "https://github.com/WFCD/warframe-items",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-items/raw/Arcanes.json",
+      "sha256": "6c5ef1f072ac3caa3e52a30ce153ebe8a61e80b78f4a815335a157bfd565d373",
+      "observedDate": "2026-12-13",
+      "sourceUrl": "https://github.com/WFCD/warframe-items",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "wfcd",
+      "dataset": "external/warframe-items/raw/All.json",
+      "sha256": "ac1532918d540a21a65d925bb8a2d26fe838ebb10ca597791233b5eeee25a348",
+      "observedDate": "2026-12-13",
+      "sourceUrl": "https://github.com/WFCD/warframe-items",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "overframe",
+      "dataset": "external/overframe-gg/items.json",
+      "sha256": "d3c59a66f1d11de9f3e9761058e3dd3f74decf4599a74e51f2d6611dfda044d2",
+      "observedDate": "2026-04-17",
+      "sourceUrl": "https://overframe.gg",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "overframe",
+      "dataset": "external/overframe-gg/mods.json",
+      "sha256": "01c1d471c71d513374e3e69701c46f93b460d0bfd052da1344f9d3a7fda4e88b",
+      "observedDate": "2026-04-17",
+      "sourceUrl": "https://overframe.gg",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "public-export",
+      "dataset": "src/data/_generated/public-export-items.auto.json",
+      "sha256": "79fbca65b47f90d2f256ed9d2c1d67a3385937f085b63be5077d923621fad5e6",
+      "observedDate": "2026-12-09",
+      "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "public-export",
+      "dataset": "src/data/_generated/public-export-mods.auto.json",
+      "sha256": "f7d1460cb93a84d856e549f1e81d89915f14525c3aabe10fab33a997fb8a67c6",
+      "observedDate": "2026-12-09",
+      "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "maintainer",
+      "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
+      "sha256": "a6f407c37941206effa16430e1a92ddc6e04b3f7fd995807ac0a90e6ba645770",
+      "observedDate": "2026-12-14",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "maintainer",
+      "dataset": "src/catalog/sources/curatedSources.ts",
+      "sha256": "4782a81fc8f11bd3be190451c5f445dc33f4d4d5580f7160533013de9fabb93b",
+      "observedDate": "2026-12-14",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "maintainer",
+      "dataset": "scripts/data/farmingPlannerOverrides.v1.json",
+      "sha256": "cd700c0a282e332461cdf241c2cec1d32c4e1bea80f5bd10a61adf0a65a1585f",
+      "observedDate": "2026-12-14",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "official",
+      "dataset": "Digital Extremes published drop tables",
+      "sha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "observedDate": "2026-12-14",
+      "sourceUrl": "https://www.warframe.com/droptables",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "custom/crafting.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "custom/basic.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Arcanes.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Arch-Gun.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Arch-Melee.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Archwing.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Components.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Fish.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Gear.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Glyphs.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Honoria.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Melee.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Misc.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Mods.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Pets.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Primary.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Railjack.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Relics.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Resources.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Secondary.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/SentinelWeapons.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Sentinels.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Sigils.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Skins.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    },
+    {
+      "source": "alecaframe",
+      "dataset": "json/Warframes.json",
+      "sha256": "31944791a2dbfe2336c742d3942550d35abf608250ba53609aa8561001faa23e",
+      "licenseDisposition": "permitted"
+    }
+  ],
+  "baseline": {
+    "label": "First exact-ID route pass before All.json alias expansion and structured supplements",
+    "sourceRows": 55840,
+    "resolvedSourceRows": 34665,
+    "unmatchedLabels": 12753,
+    "ambiguousLabels": 8422,
+    "duplicateRowsRemoved": 281,
+    "routeCount": 34384,
+    "routeRewardCatalogIds": 2592,
+    "displayableCatalogItemsWithRoutes": null,
+    "displayableCoverageNote": "The first pass compared all reward IDs to the displayable catalog denominator without checking membership; a comparable subset count is not available."
+  },
+  "deltaFromBaseline": {
+    "resolvedSourceRows": 7597,
+    "unmatchedLabels": -7860,
+    "ambiguousLabels": 263,
+    "rawDropRouteCount": 11199,
+    "allRouteCount": 12204,
+    "routeRewardCatalogIds": 2575,
+    "displayableCoverage": null
+  },
+  "current": {
+    "rawSourceRows": 55840,
+    "resolvedSourceRows": 42262,
+    "unmatchedLabels": 4893,
+    "ambiguousLabels": 8685,
+    "addedMarketRoutes": 581,
+    "addedMaintainerRoutes": 424,
+    "duplicateRowsRemoved": 511,
+    "routeCount": 46588,
+    "routeRewardCatalogIds": 5167,
+    "routeRewardCatalogIdsOutsideDisplayable": 2108,
+    "displayableCatalogItems": 5998,
+    "catalogItemsWithRoutes": 3059,
+    "catalogItemsWithoutRoutes": 2939,
+    "explicitlyUnavailableCatalogItems": 14,
+    "catalogItemsWithRetiredRoutes": 23,
+    "internalCatalogItems": 4,
+    "noRouteItemsByStatus": {
+      "internal": 0,
+      "explicitlyUnavailable": 7,
+      "unclassifiedGap": 2932
+    },
+    "byCatalogCategory": {
+      "Arch-Gun": {
+        "total": 20,
+        "withRoutes": 14,
+        "withoutRoutes": 6
+      },
+      "Arch-Melee": {
+        "total": 8,
+        "withRoutes": 7,
+        "withoutRoutes": 1
+      },
+      "archgun": {
+        "total": 21,
+        "withRoutes": 15,
+        "withoutRoutes": 6
+      },
+      "archwing": {
+        "total": 5,
+        "withRoutes": 3,
+        "withoutRoutes": 2
+      },
+      "Archwing": {
+        "total": 5,
+        "withRoutes": 3,
+        "withoutRoutes": 2
+      },
+      "blueprint": {
+        "total": 565,
+        "withRoutes": 260,
+        "withoutRoutes": 305
+      },
+      "component": {
+        "total": 1376,
+        "withRoutes": 812,
+        "withoutRoutes": 564
+      },
+      "Components": {
+        "total": 1936,
+        "withRoutes": 1343,
+        "withoutRoutes": 593
+      },
+      "CrewShipWeapons": {
+        "total": 12,
+        "withRoutes": 0,
+        "withoutRoutes": 12
+      },
+      "DrifterMelee": {
+        "total": 2,
+        "withRoutes": 0,
+        "withoutRoutes": 2
+      },
+      "FlavourItems": {
+        "total": 7,
+        "withRoutes": 0,
+        "withoutRoutes": 7
+      },
+      "Gear": {
+        "total": 184,
+        "withRoutes": 106,
+        "withoutRoutes": 78
+      },
+      "kitgun": {
+        "total": 6,
+        "withRoutes": 0,
+        "withoutRoutes": 6
+      },
+      "LevelKeys": {
+        "total": 513,
+        "withRoutes": 3,
+        "withoutRoutes": 510
+      },
+      "mech": {
+        "total": 2,
+        "withRoutes": 2,
+        "withoutRoutes": 0
+      },
+      "melee": {
+        "total": 268,
+        "withRoutes": 144,
+        "withoutRoutes": 124
+      },
+      "Melee": {
+        "total": 274,
+        "withRoutes": 142,
+        "withoutRoutes": 132
+      },
+      "melee-bignikana": {
+        "total": 5,
+        "withRoutes": 3,
+        "withoutRoutes": 2
+      },
+      "melee-bladewhip": {
+        "total": 5,
+        "withRoutes": 4,
+        "withoutRoutes": 1
+      },
+      "melee-claw": {
+        "total": 6,
+        "withRoutes": 3,
+        "withoutRoutes": 3
+      },
+      "melee-dagger": {
+        "total": 9,
+        "withRoutes": 4,
+        "withoutRoutes": 5
+      },
+      "melee-dualdagger": {
+        "total": 6,
+        "withRoutes": 2,
+        "withoutRoutes": 4
+      },
+      "melee-dualsword": {
+        "total": 20,
+        "withRoutes": 13,
+        "withoutRoutes": 7
+      },
+      "melee-fist": {
+        "total": 8,
+        "withRoutes": 5,
+        "withoutRoutes": 3
+      },
+      "melee-glaive": {
+        "total": 12,
+        "withRoutes": 6,
+        "withoutRoutes": 6
+      },
+      "melee-gunblade": {
+        "total": 5,
+        "withRoutes": 4,
+        "withoutRoutes": 1
+      },
+      "melee-hammer": {
+        "total": 16,
+        "withRoutes": 12,
+        "withoutRoutes": 4
+      },
+      "melee-heavyblade": {
+        "total": 14,
+        "withRoutes": 6,
+        "withoutRoutes": 8
+      },
+      "melee-machete": {
+        "total": 10,
+        "withRoutes": 7,
+        "withoutRoutes": 3
+      },
+      "melee-nikana": {
+        "total": 6,
+        "withRoutes": 3,
+        "withoutRoutes": 3
+      },
+      "melee-nunchaku": {
+        "total": 4,
+        "withRoutes": 3,
+        "withoutRoutes": 1
+      },
+      "melee-polearm": {
+        "total": 15,
+        "withRoutes": 13,
+        "withoutRoutes": 2
+      },
+      "melee-rapier": {
+        "total": 3,
+        "withRoutes": 2,
+        "withoutRoutes": 1
+      },
+      "melee-scythes": {
+        "total": 11,
+        "withRoutes": 6,
+        "withoutRoutes": 5
+      },
+      "melee-sparring": {
+        "total": 7,
+        "withRoutes": 6,
+        "withoutRoutes": 1
+      },
+      "melee-staff": {
+        "total": 8,
+        "withRoutes": 4,
+        "withoutRoutes": 4
+      },
+      "melee-sword": {
+        "total": 16,
+        "withRoutes": 6,
+        "withoutRoutes": 10
+      },
+      "melee-swordshield": {
+        "total": 9,
+        "withRoutes": 5,
+        "withoutRoutes": 4
+      },
+      "melee-tonfa": {
+        "total": 8,
+        "withRoutes": 5,
+        "withoutRoutes": 3
+      },
+      "melee-warfan": {
+        "total": 6,
+        "withRoutes": 3,
+        "withoutRoutes": 3
+      },
+      "melee-whip": {
+        "total": 7,
+        "withRoutes": 6,
+        "withoutRoutes": 1
+      },
+      "Misc": {
+        "total": 1320,
+        "withRoutes": 402,
+        "withoutRoutes": 918
+      },
+      "MiscItems": {
+        "total": 2,
+        "withRoutes": 0,
+        "withoutRoutes": 2
+      },
+      "MoaPets": {
+        "total": 3,
+        "withRoutes": 0,
+        "withoutRoutes": 3
+      },
+      "Peely Pix": {
+        "total": 25,
+        "withRoutes": 0,
+        "withoutRoutes": 25
+      },
+      "pet": {
+        "total": 41,
+        "withRoutes": 26,
+        "withoutRoutes": 15
+      },
+      "pet-hound": {
+        "total": 3,
+        "withRoutes": 0,
+        "withoutRoutes": 3
+      },
+      "pet-kavat": {
+        "total": 8,
+        "withRoutes": 8,
+        "withoutRoutes": 0
+      },
+      "pet-kubrow": {
+        "total": 9,
+        "withRoutes": 9,
+        "withoutRoutes": 0
+      },
+      "pet-moa": {
+        "total": 4,
+        "withRoutes": 0,
+        "withoutRoutes": 4
+      },
+      "pet-sentinel": {
+        "total": 17,
+        "withRoutes": 9,
+        "withoutRoutes": 8
+      },
+      "Pets": {
+        "total": 67,
+        "withRoutes": 17,
+        "withoutRoutes": 50
+      },
+      "primary": {
+        "total": 194,
+        "withRoutes": 106,
+        "withoutRoutes": 88
+      },
+      "Primary": {
+        "total": 223,
+        "withRoutes": 112,
+        "withoutRoutes": 111
+      },
+      "primary-bow": {
+        "total": 24,
+        "withRoutes": 15,
+        "withoutRoutes": 9
+      },
+      "primary-rifle": {
+        "total": 118,
+        "withRoutes": 62,
+        "withoutRoutes": 56
+      },
+      "primary-shotgun": {
+        "total": 37,
+        "withRoutes": 23,
+        "withoutRoutes": 14
+      },
+      "primary-sniper": {
+        "total": 15,
+        "withRoutes": 6,
+        "withoutRoutes": 9
+      },
+      "Railjack": {
+        "total": 143,
+        "withRoutes": 108,
+        "withoutRoutes": 35
+      },
+      "Recipes": {
+        "total": 213,
+        "withRoutes": 37,
+        "withoutRoutes": 176
+      },
+      "resource": {
+        "total": 323,
+        "withRoutes": 212,
+        "withoutRoutes": 111
+      },
+      "Resources": {
+        "total": 257,
+        "withRoutes": 169,
+        "withoutRoutes": 88
+      },
+      "secondary": {
+        "total": 163,
+        "withRoutes": 91,
+        "withoutRoutes": 72
+      },
+      "Secondary": {
+        "total": 149,
+        "withRoutes": 91,
+        "withoutRoutes": 58
+      },
+      "sentinel-weapon": {
+        "total": 16,
+        "withRoutes": 1,
+        "withoutRoutes": 15
+      },
+      "Sentinels": {
+        "total": 17,
+        "withRoutes": 9,
+        "withoutRoutes": 8
+      },
+      "speargun": {
+        "total": 6,
+        "withRoutes": 4,
+        "withoutRoutes": 2
+      },
+      "thrown": {
+        "total": 15,
+        "withRoutes": 12,
+        "withoutRoutes": 3
+      },
+      "tome": {
+        "total": 2,
+        "withRoutes": 0,
+        "withoutRoutes": 2
+      },
+      "unclassified": {
+        "total": 444,
+        "withRoutes": 401,
+        "withoutRoutes": 43
+      },
+      "unique": {
+        "total": 22,
+        "withRoutes": 10,
+        "withoutRoutes": 12
+      },
+      "warframe": {
+        "total": 114,
+        "withRoutes": 65,
+        "withoutRoutes": 49
+      },
+      "Warframes": {
+        "total": 125,
+        "withRoutes": 67,
+        "withoutRoutes": 58
+      },
+      "weapon": {
+        "total": 662,
+        "withRoutes": 357,
+        "withoutRoutes": 305
+      },
+      "WeaponSkins": {
+        "total": 20,
+        "withRoutes": 0,
+        "withoutRoutes": 20
+      },
+      "zaw": {
+        "total": 11,
+        "withRoutes": 0,
+        "withoutRoutes": 11
+      }
+    },
+    "bySourceKind": {
+      "circuit": 56,
+      "clan": 198,
+      "enemy": 5142,
+      "event": 147,
+      "invasion": 75,
+      "market": 592,
+      "mission": 16635,
+      "nightwave": 136,
+      "other": 319,
+      "quest": 61,
+      "relic": 20372,
+      "vendor": 2855
+    },
+    "byChanceKnowledge": {
+      "conditional": 4704,
+      "known": 34944,
+      "unknown": 6940
+    },
+    "byCostKnowledge": {
+      "known": 2423,
+      "none": 24415,
+      "partially-known": 36,
+      "unknown": 19714
+    },
+    "byPrerequisiteKnowledge": {
+      "known": 359,
+      "none": 4,
+      "partially-known": 1070,
+      "unknown": 45155
+    },
+    "byAvailability": {
+      "available": 4218,
+      "retired": 23,
+      "temporarily-unavailable": 1,
+      "unknown": 42346
+    },
+    "maintainerOverrides": {
+      "schemaVersion": 1,
+      "revision": "2026-12-15",
+      "configuredCount": 14,
+      "appliedInAcquisitionGenerator": 1,
+      "staleCount": 0,
+      "staleIds": [],
+      "byEntity": {
+        "item": 0,
+        "alias": 0,
+        "recipe": 0,
+        "source": 1,
+        "prerequisite": 0,
+        "route": 13
+      }
+    },
+    "conflicts": {
+      "probability": 69,
+      "probabilityResolvedByPriority": 0,
+      "cost": 0,
+      "costResolvedByPriority": 0,
+      "prerequisites": 0,
+      "prerequisitesResolvedByPriority": 0,
+      "availability": 0,
+      "availabilityResolvedByPriority": 0
+    },
+    "unresolvedByDataset": {
+      "external/warframe-drop-data/raw/missionRewards.json": {
+        "rows": 11186,
+        "resolved": 7804,
+        "missing": 1198,
+        "ambiguous": 2184,
+        "missingLabelCounts": {
+          "2,000 Credits Cache": 38,
+          "100 Endo": 132,
+          "200 Endo": 67,
+          "2,500 Credits Cache": 54,
+          "400 Endo": 243,
+          "80 Endo": 22,
+          "150 Endo": 41,
+          "160 Endo": 4,
+          "Xiphos Fuselage Blueprint": 4,
+          "1,500 Credits Cache": 17,
+          "3,000 Credits Cache": 78,
+          "1000 Endo": 4,
+          "10,000 Credits Cache": 21,
+          "3000 Endo": 8,
+          "450 Endo": 37,
+          "5,000 Credits Cache": 39,
+          "600 Endo": 107,
+          "Xiphos Engines Blueprint": 7,
+          "50 Endo": 5,
+          "300 Endo": 57,
+          "4,000 Credits Cache": 5,
+          "Equinox Day Aspect Blueprint": 1,
+          "Equinox Night Aspect Blueprint": 1,
+          "Xiphos Avionics Blueprint": 10,
+          "250 Endo": 13,
+          "2X 10,000 Credits Cache": 1,
+          "3X 10,000 Credits Cache": 1,
+          "5X 10,000 Credits Cache": 1,
+          "Return: 105,000": 4,
+          "Return: 175,000": 4,
+          "Return: 250,000": 4,
+          "900 Endo": 8,
+          "7,500 Credits Cache": 6,
+          "1200 Endo": 10,
+          "Ruvox Glove Blueprint": 1,
+          "750 Endo": 1,
+          "Clashing Forest": 2,
+          "500 Endo": 5,
+          "50,000 Credits Cache": 2,
+          "6000 Endo": 3,
+          "3 Day Affinity Booster": 2,
+          "3 Day Resource Drop Chance Booster": 2,
+          "3 Day Mod Drop Chance Booster": 2,
+          "1600 Endo": 2,
+          "10,000 Höllars Cache": 3,
+          "2500 Endo": 21,
+          "Zid-An Haras": 4,
+          "Zid-An Uskos": 4,
+          "Zid-An Asheir": 4,
+          "Zid-An Osbok": 4,
+          "Zid-An Sek-Eel": 4,
+          "5X 10,000 Bits Cache": 6,
+          "2X 10,000 Bits Cache": 11,
+          "1500 Endo": 16,
+          "4X 10,000 Bits Cache": 17,
+          "6X 10,000 Bits Cache": 11,
+          "3500 Endo": 14,
+          "5X 5,000 Bits Cache": 3
+        },
+        "ambiguousLabelCounts": {
+          "Parry": 29,
+          "Steel Fiber": 39,
+          "Serration": 73,
+          "Incendiary Coat": 15,
+          "Hornet Strike": 85,
+          "Intensify": 24,
+          "Arrow Mutation": 33,
+          "Rifle Ammo Mutation": 32,
+          "Sniper Ammo Mutation": 33,
+          "Shotgun Ammo Mutation": 33,
+          "Pistol Ammo Mutation": 32,
+          "Cleanse Grineer": 13,
+          "Magazine Warp": 74,
+          "Trick Mag": 74,
+          "Pressure Point": 59,
+          "Ammo Drum": 49,
+          "Reflex Coil": 50,
+          "Cryo Rounds": 21,
+          "Hell's Chamber": 59,
+          "Shocking Touch": 53,
+          "Metal Auger": 44,
+          "Ravage": 35,
+          "Continuity": 22,
+          "Master Thief": 23,
+          "Vitality": 65,
+          "Fast Deflection": 58,
+          "Rush": 47,
+          "Fast Hands": 51,
+          "Quickdraw": 25,
+          "North Wind": 56,
+          "Molten Impact": 36,
+          "Stretch": 67,
+          "240X Polymer Bundle": 4,
+          "Speed Trigger": 22,
+          "Target Cracker": 27,
+          "No Return": 27,
+          "Deep Freeze": 27,
+          "Reflection": 18,
+          "Heavy Impact": 10,
+          "5X Isos": 24,
+          "Point Strike": 16,
+          "Vital Sense": 37,
+          "Piercing Hit": 16,
+          "Pistol Gambit": 16,
+          "Blunderbuss": 15,
+          "Point Blank": 21,
+          "Fury": 21,
+          "Hellfire": 11,
+          "Heated Charge": 11,
+          "Barrel Diffusion": 11,
+          "Streamline": 28,
+          "Thunderbolt": 11,
+          "Provoked": 12,
+          "Charged Shell": 12,
+          "Arcane Steadfast": 1,
+          "300X Polymer Bundle": 10,
+          "Stormbringer": 13,
+          "Cleanse Corpus": 8,
+          "500X Polymer Bundle": 14,
+          "600X Salvage": 14,
+          "10X Salvage": 2,
+          "Handspring": 12,
+          "Convulsion": 13,
+          "Split Chamber": 29,
+          "Flow": 18,
+          "Stabilizer": 26,
+          "Cleanse Infested": 15,
+          "Lightning Dash": 5,
+          "Steady Hands": 10,
+          "Power Throw": 17,
+          "Scorch": 8,
+          "Wrath Blade Blueprint": 1,
+          "Thief's Wit": 6,
+          "Contagious Spread": 7,
+          "Pathogen Rounds": 7,
+          "Infected Clip": 7,
+          "Fever Strike": 7,
+          "Enemy Sense": 8,
+          "Bane Of Infested": 3,
+          "Smite Infested": 3,
+          "Expel Infested": 3,
+          "Entrati Lanthorn": 8,
+          "100X Kuva": 1,
+          "200X Kuva": 1,
+          "350X Kuva": 1,
+          "Antitoxin": 2,
+          "Diamond Skin": 2,
+          "Equilibrium": 2,
+          "Concussion Rounds": 2,
+          "Expel Corpus": 2,
+          "Expel Grineer": 2,
+          "Gunslinger": 2,
+          "Razor Shot": 2,
+          "Sure Shot": 2,
+          "Bane Of Corpus": 2,
+          "Bane Of Grineer": 2,
+          "Rifle Aptitude": 2,
+          "Ammo Stock": 2,
+          "Chilling Grasp": 2,
+          "Shell Compression": 2,
+          "Shotgun Savvy": 2,
+          "Shotgun Barrage": 2,
+          "Tactical Pump": 2,
+          "Charged Chamber": 2,
+          "Finishing Touch": 2,
+          "Smite Corpus": 2,
+          "Smite Grineer": 2,
+          "Sundering Strike": 2,
+          "Rage": 2,
+          "Shock Absorbers": 2,
+          "Retribution": 2,
+          "Sure Footed": 2,
+          "Seeker": 2,
+          "Seeking Force": 2,
+          "Berserker Fury": 2,
+          "Energy Channel": 2,
+          "Whirlwind": 2,
+          "6000X Kuva": 3,
+          "Melee Riven Mod": 3,
+          "Pistol Riven Mod": 3,
+          "Rifle Riven Mod": 3,
+          "Zaw Riven Mod": 3,
+          "Kitgun Riven Mod": 3,
+          "Shotgun Riven Mod": 3,
+          "25X Steel Essence": 1,
+          "500X Kuva": 5,
+          "Sagek Prime Barrel Blueprint": 4,
+          "Coleoptera Lashalus": 5
+        }
+      },
+      "external/warframe-drop-data/raw/transientRewards.json": {
+        "rows": 781,
+        "resolved": 658,
+        "missing": 81,
+        "ambiguous": 42,
+        "missingLabelCounts": {
+          "900 Endo": 3,
+          "1200 Endo": 2,
+          "1500 Endo": 1,
+          "400 Endo": 6,
+          "100 Endo": 1,
+          "7,500 Credits Cache": 4,
+          "600 Endo": 7,
+          "10,000 Credits Cache": 7,
+          "2,000 Credits Cache": 1,
+          "3,000 Credits Cache": 2,
+          "200 Endo": 1,
+          "5,000 Credits Cache": 1,
+          "300 Endo": 2,
+          "Earth Resource Bundle": 1,
+          "Venus Resource Bundle": 1,
+          "Saturn Resource Bundle": 1,
+          "Neptune Resource Bundle": 1,
+          "Pluto Resource Bundle": 1,
+          "Veil Resource Bundle": 1,
+          "2100 Endo": 4,
+          "2400 Endo": 4,
+          "1000 Endo": 3,
+          "3X 5,000 Credits Cache": 3,
+          "2000 Endo": 3,
+          "2X 10,000 Credits Cache": 3,
+          "3500 Endo": 3,
+          "3X 10,000 Credits Cache": 3,
+          "4000 Endo": 3,
+          "3 Day Affinity Booster": 2,
+          "3 Day Resource Drop Chance Booster": 2,
+          "3 Day Mod Drop Chance Booster": 1,
+          "Forma Bundle": 1,
+          "3 Day Resource Booster": 1,
+          "3 Day Credit Booster": 1
+        },
+        "ambiguousLabelCounts": {
+          "Adaptation": 2,
+          "125X Kuva": 2,
+          "Norg": 2,
+          "Boot": 2,
+          "175X Kuva": 2,
+          "225X Kuva": 2,
+          "Kavat Genetic Code": 2,
+          "150X Kuva": 2,
+          "200X Kuva": 2,
+          "250X Kuva": 2,
+          "Melee Riven Mod": 3,
+          "Pistol Riven Mod": 3,
+          "Rifle Riven Mod": 3,
+          "Shotgun Riven Mod": 3,
+          "Zaw Riven Mod": 1,
+          "Kitgun Riven Mod": 1,
+          "25X Steel Essence": 1,
+          "Archgun Riven Mod": 1,
+          "7500X Kuva": 2,
+          "17500X Kuva": 1,
+          "100000X Kuva": 1,
+          "1750X Kuva": 1,
+          "3500X Kuva": 1
+        }
+      },
+      "external/warframe-drop-data/raw/cetusBountyRewards.json": {
+        "rows": 711,
+        "resolved": 531,
+        "missing": 117,
+        "ambiguous": 63,
+        "missingLabelCounts": {
+          "1,500 Credits Cache": 9,
+          "50 Endo": 9,
+          "2,500 Credits Cache": 9,
+          "100 Endo": 9,
+          "200 Endo": 9,
+          "300 Endo": 18,
+          "400 Endo": 18,
+          "600 Endo": 9,
+          "900 Endo": 9,
+          "1200 Endo": 6,
+          "3,000 Credits Cache": 6,
+          "Encrypted Journal Fragment": 6
+        },
+        "ambiguousLabelCounts": {
+          "Redirection": 3,
+          "Point Blank": 6,
+          "Streamline": 3,
+          "Pressure Point": 3,
+          "Hornet Strike": 3,
+          "Stretch": 3,
+          "Vitality": 3,
+          "Intensify": 3,
+          "Steel Fiber": 3,
+          "Charged Chamber": 3,
+          "Speed Trigger": 3,
+          "Point Strike": 3,
+          "100X Kuva": 6,
+          "300X Kuva": 18
+        }
+      },
+      "external/warframe-drop-data/raw/solarisBountyRewards.json": {
+        "rows": 474,
+        "resolved": 375,
+        "missing": 96,
+        "ambiguous": 3,
+        "missingLabelCounts": {
+          "1,500 Credits Cache": 9,
+          "50 Endo": 9,
+          "2,500 Credits Cache": 9,
+          "100 Endo": 9,
+          "200 Endo": 9,
+          "300 Endo": 9,
+          "400 Endo": 18,
+          "600 Endo": 9,
+          "900 Endo": 9,
+          "1200 Endo": 6
+        },
+        "ambiguousLabelCounts": {
+          "200X Kuva": 3
+        }
+      },
+      "external/warframe-drop-data/raw/deimosRewards.json": {
+        "rows": 893,
+        "resolved": 785,
+        "missing": 99,
+        "ambiguous": 9,
+        "missingLabelCounts": {
+          "3X 1,500 Credits Cache": 9,
+          "150 Endo": 9,
+          "2X 3,000 Credits Cache": 18,
+          "250 Endo": 27,
+          "600 Endo": 9,
+          "500 Endo": 9,
+          "750 Endo": 12,
+          "1000 Endo": 6
+        },
+        "ambiguousLabelCounts": {
+          "5X Fass Residue": 3,
+          "750X Kuva": 6
+        }
+      },
+      "external/warframe-drop-data/raw/entratiLabRewards.json": {
+        "rows": 41,
+        "resolved": 29,
+        "missing": 12,
+        "ambiguous": 0,
+        "missingLabelCounts": {
+          "15,000 Credits": 1,
+          "500 Endo": 1,
+          "30,000 Credits": 1,
+          "750 Endo": 1,
+          "1000 Endo": 1,
+          "1500 Endo": 1,
+          "2000 Endo": 1,
+          "3000 Endo": 3,
+          "4000 Endo": 2
+        },
+        "ambiguousLabelCounts": {}
+      },
+      "external/warframe-drop-data/raw/hexRewards.json": {
+        "rows": 59,
+        "resolved": 47,
+        "missing": 12,
+        "ambiguous": 0,
+        "missingLabelCounts": {
+          "600 Endo": 1,
+          "900 Endo": 1,
+          "1200 Endo": 1,
+          "1500 Endo": 1,
+          "1800 Endo": 1,
+          "2100 Endo": 1,
+          "2400 Endo": 1,
+          "2700 Endo": 1,
+          "3300 Endo": 2,
+          "4200 Endo": 2
+        },
+        "ambiguousLabelCounts": {}
+      },
+      "external/warframe-drop-data/raw/zarimanRewards.json": {
+        "rows": 43,
+        "resolved": 28,
+        "missing": 12,
+        "ambiguous": 3,
+        "missingLabelCounts": {
+          "15,000 Credits": 1,
+          "500 Endo": 1,
+          "30,000 Credits": 1,
+          "750 Endo": 1,
+          "1000 Endo": 1,
+          "1500 Endo": 1,
+          "2000 Endo": 1,
+          "3000 Endo": 3,
+          "4000 Endo": 2
+        },
+        "ambiguousLabelCounts": {
+          "Entrati Lanthorn": 1,
+          "3X Entrati Lanthorn": 2
+        }
+      },
+      "external/warframe-drop-data/raw/keyRewards.json": {
+        "rows": 668,
+        "resolved": 380,
+        "missing": 18,
+        "ambiguous": 270,
+        "missingLabelCounts": {
+          "5,000 Credits Cache": 4,
+          "100 Endo": 2,
+          "500 Endo": 1,
+          "750 Endo": 2,
+          "1000 Endo": 4,
+          "2000 Endo": 3,
+          "1500 Endo": 1,
+          "2250 Endo": 1
+        },
+        "ambiguousLabelCounts": {
+          "Vitality": 8,
+          "Fast Deflection": 16,
+          "Rush": 8,
+          "Magazine Warp": 8,
+          "Trick Mag": 8,
+          "Pressure Point": 16,
+          "Ammo Drum": 8,
+          "Fast Hands": 16,
+          "Speed Trigger": 8,
+          "Point Strike": 8,
+          "Vital Sense": 8,
+          "Piercing Hit": 8,
+          "Metal Auger": 8,
+          "Pistol Gambit": 8,
+          "Target Cracker": 8,
+          "No Return": 8,
+          "Ravage": 8,
+          "Blunderbuss": 8,
+          "Point Blank": 8,
+          "Serration": 8,
+          "Hornet Strike": 8,
+          "Fury": 8,
+          "Reflex Coil": 8,
+          "Convulsion": 8,
+          "Shocking Touch": 8,
+          "Stormbringer": 8,
+          "Split Chamber": 8,
+          "Stretch": 8,
+          "Continuity": 8,
+          "Master Thief": 8,
+          "Rifle Riven Mod": 1,
+          "Pistol Riven Mod": 1,
+          "Shotgun Riven Mod": 1,
+          "Melee Riven Mod": 1,
+          "Zaw Riven Mod": 1,
+          "Kitgun Riven Mod": 1
+        }
+      },
+      "external/warframe-drop-data/raw/sortieRewards.json": {
+        "rows": 17,
+        "resolved": 5,
+        "missing": 5,
+        "ambiguous": 7,
+        "missingLabelCounts": {
+          "4000 Endo": 1,
+          "Legendary Core": 1,
+          "Affinity Booster": 1,
+          "Resource Drop Chance Booster": 1,
+          "Mod Drop Chance Booster": 1
+        },
+        "ambiguousLabelCounts": {
+          "6000X Kuva": 1,
+          "Rifle Riven Mod": 1,
+          "Pistol Riven Mod": 1,
+          "Shotgun Riven Mod": 1,
+          "Melee Riven Mod": 1,
+          "Zaw Riven Mod": 1,
+          "Kitgun Riven Mod": 1
+        }
+      },
+      "external/warframe-drop-data/raw/relics.json": {
+        "rows": 20144,
+        "resolved": 20128,
+        "missing": 0,
+        "ambiguous": 16,
+        "missingLabelCounts": {},
+        "ambiguousLabelCounts": {
+          "1200X Kuva": 16
+        }
+      },
+      "external/warframe-drop-data/raw/miscItems.json": {
+        "rows": 84,
+        "resolved": 84,
+        "missing": 0,
+        "ambiguous": 0,
+        "missingLabelCounts": {},
+        "ambiguousLabelCounts": {}
+      },
+      "external/warframe-drop-data/raw/resourceByAvatar.json": {
+        "rows": 1872,
+        "resolved": 983,
+        "missing": 812,
+        "ambiguous": 77,
+        "missingLabelCounts": {
+          "Region Resource": 811,
+          "Powercell": 1
+        },
+        "ambiguousLabelCounts": {
+          "Isos": 59,
+          "Kuva": 4,
+          "Steel Essence": 13,
+          "Coleoptera Lashalus": 1
+        }
+      },
+      "external/warframe-drop-data/raw/additionalItemByAvatar.json": {
+        "rows": 76,
+        "resolved": 52,
+        "missing": 22,
+        "ambiguous": 2,
+        "missingLabelCounts": {
+          "Gas Can": 2,
+          "Powercell": 11,
+          "Credit Booster": 1,
+          "Resource Booster": 1,
+          "Resource Drop Chance Booster": 1,
+          "Affinity Booster": 1,
+          "Mod Drop Chance Booster": 1,
+          "10X Universal Medallions": 1,
+          "1000X Ducats": 1,
+          "15000 Endo": 1,
+          "Legendary Core": 1
+        },
+        "ambiguousLabelCounts": {
+          "Entrati Lanthorn": 1,
+          "35000X Kuva": 1
+        }
+      },
+      "external/warframe-drop-data/raw/blueprintLocations.json": {
+        "rows": 575,
+        "resolved": 559,
+        "missing": 13,
+        "ambiguous": 3,
+        "missingLabelCounts": {
+          "Mantis Engines Blueprint": 2,
+          "Mantis Avionics Blueprint": 1,
+          "Mantis Fuselage Blueprint": 1,
+          "Parallax Avionics Blueprint": 1,
+          "Parallax Fuselage Blueprint": 1,
+          "Parallax Engines Blueprint": 1,
+          "Scimitar Avionics Blueprint": 1,
+          "Scimitar Engines Blueprint": 4,
+          "Scimitar Fuselage Blueprint": 1
+        },
+        "ambiguousLabelCounts": {
+          "Detron Blueprint": 1,
+          "Brakk Blueprint": 1,
+          "Steel Essence": 1
+        }
+      },
+      "external/warframe-drop-data/raw/enemyBlueprintTables.json": {
+        "rows": 1150,
+        "resolved": 1118,
+        "missing": 26,
+        "ambiguous": 6,
+        "missingLabelCounts": {
+          "Scimitar Fuselage Blueprint": 2,
+          "Scimitar Engines Blueprint": 8,
+          "Mantis Fuselage Blueprint": 2,
+          "Mantis Engines Blueprint": 4,
+          "Mantis Avionics Blueprint": 2,
+          "Scimitar Avionics Blueprint": 2,
+          "Parallax Avionics Blueprint": 2,
+          "Parallax Engines Blueprint": 2,
+          "Parallax Fuselage Blueprint": 2
+        },
+        "ambiguousLabelCounts": {
+          "Steel Essence": 2,
+          "Brakk Blueprint": 2,
+          "Detron Blueprint": 2
+        }
+      },
+      "external/warframe-drop-data/raw/modLocations.json": {
+        "rows": 7375,
+        "resolved": 3338,
+        "missing": 1085,
+        "ambiguous": 2952,
+        "missingLabelCounts": {
+          "Clashing Forest": 1,
+          "80 Endo": 380,
+          "50 Endo": 316,
+          "Blattodea Skitter": 1,
+          "Mantodea Imperatrix": 1,
+          "15 Endo": 386
+        },
+        "ambiguousLabelCounts": {
+          "Warm Coat": 12,
+          "Redirection": 20,
+          "Point Blank": 3,
+          "Melee Prowess": 103,
+          "Infected Clip": 140,
+          "Split Chamber": 47,
+          "Reflection": 1,
+          "True Steel": 25,
+          "Sure Shot": 5,
+          "Cleanse Infested": 6,
+          "Razor Shot": 15,
+          "Fast Deflection": 7,
+          "Steel Fiber": 3,
+          "Stormbringer": 11,
+          "Whirlwind": 4,
+          "Fast Hands": 16,
+          "Gunslinger": 12,
+          "Point Strike": 65,
+          "Cleanse Grineer": 56,
+          "Blunderbuss": 15,
+          "Ravage": 49,
+          "Expel Infested": 9,
+          "Flow": 30,
+          "Slip Magazine": 16,
+          "Magazine Warp": 31,
+          "Rupture": 9,
+          "Intruder": 4,
+          "Seeking Force": 3,
+          "Aviator": 6,
+          "Sawtooth Clip": 10,
+          "Bane Of Corpus": 5,
+          "Disruptor": 14,
+          "Ammo Stock": 4,
+          "Vital Sense": 34,
+          "Stretch": 76,
+          "North Wind": 72,
+          "Shock Absorbers": 26,
+          "Hornet Strike": 3,
+          "Sundering Strike": 4,
+          "Energy Channel": 14,
+          "Flame Repellent": 11,
+          "Rifle Aptitude": 8,
+          "Serration": 8,
+          "Parry": 3,
+          "Tactical Pump": 10,
+          "Smite Corpus": 7,
+          "Organ Shatter": 52,
+          "Rush": 2,
+          "Equilibrium": 3,
+          "Stabilizer": 1,
+          "Chilling Grasp": 34,
+          "Heavy Trauma": 27,
+          "Antitoxin": 2,
+          "Smite Infested": 9,
+          "Intensify": 8,
+          "Expel Grineer": 18,
+          "Power Throw": 2,
+          "Barrel Diffusion": 25,
+          "Eagle Eye": 1,
+          "Fever Strike": 45,
+          "Heavy Impact": 11,
+          "Shell Compression": 10,
+          "Metal Auger": 18,
+          "Contagious Spread": 3,
+          "Insulation": 4,
+          "Master Thief": 20,
+          "Convulsion": 40,
+          "Flechette": 9,
+          "Reach": 63,
+          "Handspring": 48,
+          "Pathogen Rounds": 12,
+          "Steady Hands": 1,
+          "Reflex Coil": 60,
+          "Bane Of Infested": 9,
+          "Shredder": 64,
+          "Fury": 125,
+          "Bane Of Grineer": 13,
+          "Piercing Hit": 12,
+          "Diamond Skin": 31,
+          "Streamline": 31,
+          "Speed Trigger": 10,
+          "Thief's Wit": 25,
+          "Seeker": 5,
+          "Hell's Chamber": 20,
+          "Pistol Gambit": 49,
+          "Lightning Rod": 9,
+          "Cleanse Corpus": 9,
+          "No Return": 109,
+          "Molten Impact": 50,
+          "Ammo Drum": 55,
+          "Finishing Touch": 2,
+          "Trick Mag": 38,
+          "Thunderbolt": 10,
+          "Provoked": 3,
+          "Lightning Dash": 1,
+          "Charged Shell": 47,
+          "Heated Charge": 38,
+          "Deep Freeze": 6,
+          "Smite Grineer": 44,
+          "Charged Chamber": 6,
+          "Retribution": 4,
+          "Enemy Sense": 5,
+          "Target Cracker": 5,
+          "Quickdraw": 18,
+          "Jagged Edge": 77,
+          "Sure Footed": 6,
+          "Vitality": 59,
+          "Expel Corpus": 5,
+          "Hellfire": 12,
+          "Continuity": 4,
+          "Pressure Point": 62,
+          "Cryo Rounds": 24,
+          "Berserker Fury": 12,
+          "Shotgun Savvy": 42,
+          "Hawk Eye": 24,
+          "Shotgun Barrage": 25,
+          "Incendiary Coat": 52,
+          "Shocking Touch": 55,
+          "Rage": 15,
+          "Concussion Rounds": 65
+        }
+      },
+      "external/warframe-drop-data/raw/enemyModTables.json": {
+        "rows": 7414,
+        "resolved": 3357,
+        "missing": 1092,
+        "ambiguous": 2965,
+        "missingLabelCounts": {
+          "80 Endo": 384,
+          "50 Endo": 319,
+          "15 Endo": 388,
+          "Clashing Forest": 1
+        },
+        "ambiguousLabelCounts": {
+          "Pressure Point": 62,
+          "Vitality": 59,
+          "Heated Charge": 38,
+          "Diamond Skin": 31,
+          "Heavy Trauma": 27,
+          "Streamline": 31,
+          "Berserker Fury": 12,
+          "Master Thief": 20,
+          "Rage": 15,
+          "Flow": 31,
+          "Magazine Warp": 31,
+          "Thief's Wit": 25,
+          "Shocking Touch": 55,
+          "Reflex Coil": 61,
+          "Barrel Diffusion": 25,
+          "Split Chamber": 47,
+          "Hell's Chamber": 20,
+          "Point Strike": 65,
+          "Charged Shell": 47,
+          "Cleanse Grineer": 56,
+          "Handspring": 48,
+          "Stretch": 77,
+          "Fury": 125,
+          "No Return": 109,
+          "Infected Clip": 140,
+          "Jagged Edge": 77,
+          "Melee Prowess": 103,
+          "Shredder": 64,
+          "Concussion Rounds": 65,
+          "Incendiary Coat": 52,
+          "Ravage": 49,
+          "Ammo Drum": 55,
+          "North Wind": 72,
+          "Smite Grineer": 44,
+          "Energy Channel": 14,
+          "Pathogen Rounds": 12,
+          "Shotgun Savvy": 42,
+          "Pistol Gambit": 49,
+          "Chilling Grasp": 34,
+          "Vital Sense": 34,
+          "Trick Mag": 38,
+          "Charged Chamber": 6,
+          "Reach": 63,
+          "Hawk Eye": 24,
+          "Shotgun Barrage": 25,
+          "Shock Absorbers": 26,
+          "Piercing Hit": 12,
+          "Cryo Rounds": 25,
+          "Convulsion": 40,
+          "Smite Corpus": 7,
+          "Antitoxin": 2,
+          "Rush": 2,
+          "Organ Shatter": 52,
+          "Molten Impact": 51,
+          "Fever Strike": 45,
+          "Fast Hands": 16,
+          "Deep Freeze": 6,
+          "Rupture": 9,
+          "Speed Trigger": 10,
+          "Intruder": 4,
+          "Whirlwind": 4,
+          "Sawtooth Clip": 10,
+          "Redirection": 20,
+          "Expel Grineer": 18,
+          "Bane Of Grineer": 13,
+          "Smite Infested": 9,
+          "Expel Infested": 9,
+          "Bane Of Infested": 9,
+          "Cleanse Infested": 6,
+          "Expel Corpus": 5,
+          "Bane Of Corpus": 5,
+          "Cleanse Corpus": 9,
+          "Quickdraw": 18,
+          "Razor Shot": 15,
+          "Thunderbolt": 10,
+          "Disruptor": 14,
+          "Insulation": 4,
+          "Gunslinger": 12,
+          "Ammo Stock": 4,
+          "True Steel": 25,
+          "Warm Coat": 12,
+          "Tactical Pump": 10,
+          "Sure Footed": 6,
+          "Flechette": 9,
+          "Retribution": 4,
+          "Hellfire": 12,
+          "Fast Deflection": 7,
+          "Flame Repellent": 11,
+          "Rifle Aptitude": 8,
+          "Enemy Sense": 5,
+          "Stormbringer": 11,
+          "Continuity": 4,
+          "Point Blank": 3,
+          "Sundering Strike": 4,
+          "Aviator": 6,
+          "Heavy Impact": 11,
+          "Lightning Rod": 9,
+          "Seeker": 5,
+          "Twitch": 6,
+          "Target Cracker": 5,
+          "Metal Auger": 18,
+          "Crash Course": 1,
+          "Slip Magazine": 16,
+          "Hornet Strike": 3,
+          "Serration": 8,
+          "Intensify": 8,
+          "Steel Fiber": 3,
+          "Reflection": 1,
+          "Steady Hands": 1,
+          "Finishing Touch": 2,
+          "Power Throw": 2,
+          "Sure Shot": 5,
+          "Seeking Force": 3,
+          "Stabilizer": 1,
+          "Parry": 3,
+          "Provoked": 3,
+          "Equilibrium": 3,
+          "Blunderbuss": 15,
+          "Shell Compression": 10,
+          "Contagious Spread": 3,
+          "Eagle Eye": 1,
+          "Lightning Dash": 1,
+          "Scorch": 1
+        }
+      },
+      "external/warframe-drop-data/raw/syndicates.json": {
+        "rows": 2277,
+        "resolved": 2001,
+        "missing": 193,
+        "ambiguous": 83,
+        "missingLabelCounts": {
+          "Syndicate Relic Pack (3 X Random Void Relics)": 3,
+          "Surging Dash (Excalibur)": 2,
+          "Meridian Armor Set": 1,
+          "Vosfor Cache (200x)": 6,
+          "Liberated Grineer": 1,
+          "Arbiter Of Hexis Sigil": 1,
+          "Syndicate Relic Pack (3 x Random Void Relics)": 3,
+          "Hexis Armor Set": 1,
+          "Seeker of Truth": 1,
+          "Resonating Quake (Banshee)": 2,
+          "Repelling Bastille (Vauban)": 2,
+          "Suda Armor Set": 1,
+          "Thirst for Knowledge": 1,
+          "The Perrin Sequence Stencil": 1,
+          "Perrin Armor Set": 1,
+          "Diplomatic Merchant": 1,
+          "Red Veil Armor Set": 1,
+          "Eradicator of Corruption": 1,
+          "Lokan Armor Set": 1,
+          "Defender of the Earth": 1,
+          "Syndicate Void Relic Pack (3 X Random Void Relics)": 1,
+          "Conclave Loadout Slot": 1,
+          "Simaris Offerings Console": 1,
+          "Simaris Research Console": 1,
+          "Ostron Armor Set": 1,
+          "Tear Azurite x10 Blueprint": 2,
+          "Pyrotic Alloy x20 Blueprint": 2,
+          "Esher Devar x10 Blueprint": 2,
+          "Coprite Alloy x20 Blueprint": 2,
+          "Marquise Veridos x10 Blueprint": 2,
+          "Fersteel Alloy x20 Blueprint": 2,
+          "Relic Pack (3 x Random Void Relics)": 4,
+          "Star Crimzian x6 Blueprint": 2,
+          "Auroxium Alloy x20 Blueprint": 2,
+          "Radian Sentirum x3 Blueprint": 2,
+          "Heart Nyth x3 Blueprint": 2,
+          "Tear Azurite x10 Blueprint(Old Man Suumbaat)": 4,
+          "Pyrotic Alloy x20 Blueprint(Old Man Suumbaat)": 4,
+          "Mawfish Trophy Blueprint(Hai-Luk)": 4,
+          "Khut-Khut Trophy Blueprint(Hai-Luk)": 4,
+          "Yogwun Trophy Blueprint(Hai-Luk)": 4,
+          "Charc Eel Trophy Blueprint(Hai-Luk)": 4,
+          "Goopolla Trophy Blueprint(Hai-Luk)": 4,
+          "Esher Devar x10 Blueprint(Old Man Suumbaat)": 4,
+          "Coprite Alloy x20 Blueprint(Old Man Suumbaat)": 4,
+          "Tralok Trophy Blueprint(Hai-Luk)": 4,
+          "Mortus Lungfish Trophy Blueprint(Hai-Luk)": 4,
+          "Marquise Veridos x10 Blueprint(Old Man Suumbaat)": 4,
+          "Fersteel Alloy x20 Blueprint(Old Man Suumbaat)": 4,
+          "Sharrac Trophy Blueprint(Hai-Luk)": 4,
+          "Karkina Trophy Blueprint(Hai-Luk)": 4,
+          "Star Crimzian x6 Blueprint(Old Man Suumbaat)": 4,
+          "Auroxium Alloy x20 Blueprint(Old Man Suumbaat)": 4,
+          "Murkray Trophy Blueprint(Hai-Luk)": 4,
+          "Norg Trophy Blueprint(Hai-Luk)": 4,
+          "Cuthol Trophy Blueprint(Hai-Luk)": 4,
+          "Boot Trophy Blueprint(Hai-Luk)": 4,
+          "Radian Sentirum x3 Blueprint(Old Man Suumbaat)": 4,
+          "Heart Nyth x3 Blueprint(Old Man Suumbaat)": 4,
+          "Glappid Trophy Blueprint(Hai-Luk)": 4,
+          "Mote Amp Blueprint": 1,
+          "Exceptional Sentient Core Conversion": 1,
+          "Glowing Sentient Core": 1,
+          "Hood Display Black": 1,
+          "Hood Display Teal": 1,
+          "Hood Display Grey": 1,
+          "Solaris Armor Set": 1,
+          "AstralBond (companion)": 1,
+          "Smooth Phasmin X10 Blueprint": 1,
+          "Travocyte Alloy X20 Blueprint": 1,
+          "Heart Noctrul X10 Blueprint": 1,
+          "Axidrol Alloy X20 Blueprint": 1,
+          "Goblite Tears X10 Blueprint": 1,
+          "Venerdo Alloy X20 Blueprint": 1,
+          "Star Amarast X6 Blueprint": 1,
+          "Hespazym Alloy X20 Blueprint": 1,
+          "Radiant Zodian X3 Blueprint": 1,
+          "Marquise Thyst X3 Blueprint": 1,
+          "Keratinos Blade Blueprint": 1,
+          "Faceted Tiametrite X10 Blueprint": 1,
+          "Purged Dagonic X10 Blueprint": 1,
+          "Adramal Alloy X20 Blueprint": 1,
+          "Tempered Bapholite X20 Blueprint": 1,
+          "Purified Heciphron X10 Blueprint": 1,
+          "Devolved Namalon X20 Blueprint": 1,
+          "Stellated Necrathene X10 Blueprint": 1,
+          "Thaumic Distillate X20 Blueprint": 1,
+          "Trapezium Xenorhast X3 Blueprint": 1,
+          "Cabochon Embolos X3 Blueprint": 1,
+          "Voidrig Necramech Blueprint": 1,
+          "Fosfor Blau (x20) Blueprint": 1,
+          "Fosfor Rahd (x20) Blueprint": 1,
+          "Eidolon Phylaxis (x5) Blueprint": 1,
+          "Ghoulsaw Engine Blueprint": 1,
+          "Omni Forma*": 1,
+          "Umbra Forma*": 1
+        },
+        "ambiguousLabelCounts": {
+          "Twitch": 1,
+          "Mag": 1,
+          "Volt": 1,
+          "Excalibur": 1,
+          "Health Conversion": 1,
+          "Nataruk": 1,
+          "Rumblejack": 1,
+          "Sun & Moon": 1,
+          "Syam": 1,
+          "Sampotes": 1,
+          "Edun": 1,
+          "Azothane": 1,
+          "Mawfish Trophy Blueprint": 3,
+          "Khut-Khut Trophy Blueprint": 3,
+          "Yogwun Trophy Blueprint": 3,
+          "Charc Eel Trophy Blueprint": 3,
+          "Goopolla Trophy Blueprint": 3,
+          "Tralok Trophy Blueprint": 3,
+          "Mortus Lungfish Trophy Blueprint": 3,
+          "Sharrac Trophy Blueprint": 3,
+          "Karkina Trophy Blueprint": 3,
+          "Murkray Trophy Blueprint": 3,
+          "Norg Trophy Blueprint": 3,
+          "Cuthol Trophy Blueprint": 3,
+          "Boot Trophy Blueprint": 4,
+          "Glappid Trophy Blueprint": 3,
+          "Sapcaddy Trophy Blueprint": 1,
+          "Echowinder Trophy Blueprint": 1,
+          "Brickie Trophy Blueprint": 1,
+          "Scrubber Trophy Blueprint": 1,
+          "Tink Trophy Blueprint": 1,
+          "Eye-Eye Trophy Blueprint": 1,
+          "Kriller Trophy Blueprint": 1,
+          "Recaster Trophy Blueprint": 1,
+          "Mirewinder Trophy Blueprint": 1,
+          "Longwinder Trophy Blueprint": 1,
+          "Charamote Trophy Blueprint": 1,
+          "Tromyzon Trophy Blueprint": 1,
+          "Synathid Trophy Blueprint": 1,
+          "Cryptosuctus Trophy Blueprint": 1,
+          "Barbisteo Trophy Blueprint": 1,
+          "Kymaeros Trophy Blueprint": 1,
+          "Amniophysi Trophy Blueprint": 1,
+          "Lobotriscid Trophy Blueprint": 1,
+          "Glutinox Trophy Blueprint": 1,
+          "Ostimyr Trophy Blueprint": 1,
+          "Vitreospina Trophy Blueprint": 1,
+          "Chondricord Trophy Blueprint": 1,
+          "Duroid Trophy Blueprint": 1,
+          "Aquapulmo Trophy Blueprint": 1,
+          "Flagellocanth Trophy Blueprint": 1,
+          "Myxostomata Trophy Blueprint": 1,
+          "Verd-Ie Sentinel Wings": 1,
+          "Snipetron Blueprint": 1
+        }
+      }
+    }
+  }
+}

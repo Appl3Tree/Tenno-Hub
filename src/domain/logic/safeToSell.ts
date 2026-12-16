@@ -355,12 +355,18 @@ export function getSafeToSellProtectionKeys(args: SafeToSellProtectionArgs): Saf
 export type WeaponIngredientUse = {
     outputCatalogId: string;
     outputName: string;
+    /** Largest known recipe requirement; retained for older consumers. */
     count: number;
+    minCount: number;
+    maxCount: number;
+    alternativeCount: number;
 };
 
 export type BuildWeaponIngredientIndexArgs = {
     outputCatalogIds: string[];
     getRequirements: (outputCatalogId: string) => Array<{ catalogId: string; count: number }>;
+    /** Each array is one alternative recipe. Quantities are summed only within a recipe. */
+    getRequirementAlternatives?: (outputCatalogId: string) => Array<Array<{ catalogId: string; count: number }>>;
     isWeaponCatalogId: (catalogId: string) => boolean;
     getDisplayName: (catalogId: string) => string | null | undefined;
 };
@@ -372,13 +378,23 @@ export function buildWeaponIngredientIndex(args: BuildWeaponIngredientIndexArgs)
         if (!args.isWeaponCatalogId(outputCatalogId)) continue;
 
         const outputName = args.getDisplayName(outputCatalogId) ?? outputCatalogId;
-        const requirements = args.getRequirements(outputCatalogId);
+        const alternatives = args.getRequirementAlternatives?.(outputCatalogId) ?? [args.getRequirements(outputCatalogId)];
+        const perAlternative = alternatives.map((requirements) => {
+            const counts = new Map<string, number>();
+            for (const requirement of requirements) {
+                const ingredientCatalogId = String(requirement.catalogId);
+                if (!args.isWeaponCatalogId(ingredientCatalogId) || ingredientCatalogId === outputCatalogId) continue;
+                counts.set(ingredientCatalogId, (counts.get(ingredientCatalogId) ?? 0) + Math.max(1, Math.floor(requirement.count ?? 1)));
+            }
+            return counts;
+        });
+        const ingredientIds = new Set(perAlternative.flatMap((counts) => [...counts.keys()]));
 
-        for (const requirement of requirements) {
-            const ingredientCatalogId = String(requirement.catalogId);
-            if (!args.isWeaponCatalogId(ingredientCatalogId)) continue;
-            if (ingredientCatalogId === outputCatalogId) continue;
-
+        for (const ingredientCatalogId of ingredientIds) {
+            const quantities = perAlternative.map((counts) => counts.get(ingredientCatalogId) ?? 0);
+            const minCount = Math.min(...quantities);
+            const maxCount = Math.max(...quantities);
+            if (maxCount <= 0) continue;
             let ingredientUses = byIngredient.get(ingredientCatalogId);
             if (!ingredientUses) {
                 ingredientUses = new Map<string, WeaponIngredientUse>();
@@ -387,14 +403,19 @@ export function buildWeaponIngredientIndex(args: BuildWeaponIngredientIndexArgs)
 
             const existing = ingredientUses.get(outputCatalogId);
             if (existing) {
-                existing.count += Math.max(1, Math.floor(requirement.count ?? 1));
+                existing.minCount = Math.min(existing.minCount, minCount);
+                existing.maxCount = Math.max(existing.maxCount, maxCount);
+                existing.count = existing.maxCount;
                 continue;
             }
 
             ingredientUses.set(outputCatalogId, {
                 outputCatalogId,
                 outputName,
-                count: Math.max(1, Math.floor(requirement.count ?? 1)),
+                count: maxCount,
+                minCount,
+                maxCount,
+                alternativeCount: Math.max(1, perAlternative.length),
             });
         }
     }

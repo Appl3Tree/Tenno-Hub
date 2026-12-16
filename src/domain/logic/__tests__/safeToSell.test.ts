@@ -199,17 +199,38 @@ describe("buildWeaponIngredientIndex", () => {
         });
 
         expect(index.get("items:furis")).toEqual([
-            { outputCatalogId: "items:afuris", outputName: "Afuris", count: 2 },
+            { outputCatalogId: "items:afuris", outputName: "Afuris", count: 2, minCount: 2, maxCount: 2, alternativeCount: 1 },
         ]);
         expect(index.get("items:lex")).toEqual([
-            { outputCatalogId: "items:aklex", outputName: "Aklex", count: 2 },
+            { outputCatalogId: "items:aklex", outputName: "Aklex", count: 2, minCount: 2, maxCount: 2, alternativeCount: 1 },
         ]);
         expect(index.get("items:akbolto")).toEqual([
-            { outputCatalogId: "items:akjagara", outputName: "Akjagara", count: 1 },
+            { outputCatalogId: "items:akjagara", outputName: "Akjagara", count: 1, minCount: 1, maxCount: 1, alternativeCount: 1 },
         ]);
         expect(index.get("items:dual-skana")).toEqual([
-            { outputCatalogId: "items:akjagara", outputName: "Akjagara", count: 1 },
+            { outputCatalogId: "items:akjagara", outputName: "Akjagara", count: 1, minCount: 1, maxCount: 1, alternativeCount: 1 },
         ]);
         expect(index.has("items:salvage")).toBe(false);
+    });
+
+    it("keeps alternative recipe quantities as a range rather than summing them", () => {
+        const index = buildWeaponIngredientIndex({
+            outputCatalogIds: ["items:dualweapon"],
+            getRequirements: () => [],
+            getRequirementAlternatives: () => [
+                [{ catalogId: "items:lex", count: 2 }],
+                [{ catalogId: "items:lex", count: 1 }, { catalogId: "items:lex", count: 1 }],
+                [{ catalogId: "items:furis", count: 1 }],
+            ],
+            isWeaponCatalogId: (catalogId) => ["items:dualweapon", "items:lex", "items:furis"].includes(catalogId),
+            getDisplayName: (catalogId) => ({ "items:dualweapon": "Dual Weapon", "items:lex": "Lex", "items:furis": "Furis" }[catalogId] ?? null),
+        });
+
+        expect(index.get("items:lex")).toEqual([
+            { outputCatalogId: "items:dualweapon", outputName: "Dual Weapon", count: 2, minCount: 0, maxCount: 2, alternativeCount: 3 },
+        ]);
+        expect(index.get("items:furis")).toEqual([
+            { outputCatalogId: "items:dualweapon", outputName: "Dual Weapon", count: 1, minCount: 0, maxCount: 1, alternativeCount: 3 },
+        ]);
     });
 });

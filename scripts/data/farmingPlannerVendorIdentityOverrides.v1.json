@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "rationale": "Syndicate listings name the ten-pack blueprints. Clan research has distinct hundred-pack blueprints with the same display names.",
+  "byLabel": {
+    "Squad Ammo Restore (Large) Blueprint": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamAmmoTenPackBlueprint",
+    "Squad Energy Restore (Large) Blueprint": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamEnergyTenPackBlueprint",
+    "Squad Health Restore (Large) Blueprint": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamHealTenPackBlueprint",
+    "Squad Shield Restore (Large) Blueprint": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamShieldTenPackBlueprint"
+  }
+}

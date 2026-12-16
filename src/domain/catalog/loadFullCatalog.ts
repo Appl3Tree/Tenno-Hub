@@ -6,6 +6,8 @@ import lotusItemsJson from "../../data/_generated/items-lean.auto.json";
 import publicExportItemsJson from "../../data/_generated/public-export-items.auto.json";
 import publicExportUpgradesJson from "../../data/_generated/public-export-mods.auto.json";
 import legacyUpgradesJson from "../../data/_generated/legacy-upgrades.auto.json";
+import farmingItemOverrides from "../../data/_generated/farming-item-overrides.v1.auto.json";
+import approvedFarmingItems from "../../data/_generated/farming-items.v1.auto.json";
 
 import modsJson from "../../data/_generated/mods-lean.auto.json";
 
@@ -42,6 +44,7 @@ export interface CatalogRecordBase {
     path: string;
     displayName: string;
     isDisplayable: boolean;
+    isInventoryItem?: boolean;
     categories: string[];
     raw: unknown;
 }
@@ -71,6 +74,90 @@ export interface FullCatalog {
         inventoryAllowCount: number;
         inventoryItemCount: number;
         displayableInventoryItemCount: number;
+    };
+}
+
+const CATALOG_SOURCES: CatalogSource[] = ["items", "mods", "modsets", "rivens", "moddescriptions"];
+
+/** Rebuild all derived catalog indexes after a validated maintainer item patch. */
+export function rebuildFullCatalogFromRecords(input: Record<string, unknown>): FullCatalog {
+    const recordsById: Record<CatalogId, CatalogRecordBase> = {} as Record<CatalogId, CatalogRecordBase>;
+    const idsBySource: Record<CatalogSource, CatalogId[]> = {
+        items: [], mods: [], modsets: [], rivens: [], moddescriptions: [],
+    };
+    const displayableIdsBySource: Record<CatalogSource, CatalogId[]> = {
+        items: [], mods: [], modsets: [], rivens: [], moddescriptions: [],
+    };
+    const nameIndex: Record<string, CatalogId[]> = {};
+    const categoryIndex: Record<string, CatalogId[]> = {};
+    const missingNameBySource: Record<CatalogSource, number> = {
+        items: 0, mods: 0, modsets: 0, rivens: 0, moddescriptions: 0,
+    };
+
+    for (const [key, value] of Object.entries(input)) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) {
+            throw new Error(`Maintainer catalog override ${key} must be a catalog record.`);
+        }
+        const record = value as CatalogRecordBase;
+        if (record.id !== key || !CATALOG_SOURCES.includes(record.source) || record.path !== key.slice(key.indexOf(":") + 1)) {
+            throw new Error(`Maintainer catalog override ${key} has inconsistent id, source, or path fields.`);
+        }
+        if (key !== `${record.source}:${record.path}`
+            || typeof record.displayName !== "string"
+            || typeof record.isDisplayable !== "boolean"
+            || !Array.isArray(record.categories)
+            || !record.categories.every((category) => typeof category === "string")
+            || record.isDisplayable !== (record.displayName !== record.path)
+            || (record.source === "items" && typeof record.isInventoryItem !== "boolean")) {
+            throw new Error(`Maintainer catalog override ${key} has an invalid catalog record shape.`);
+        }
+        recordsById[key as CatalogId] = record;
+    }
+
+    for (const record of Object.values(recordsById)) {
+        const { id, source, displayName, categories } = record;
+        idsBySource[source].push(id);
+        if (record.isDisplayable) displayableIdsBySource[source].push(id);
+        else missingNameBySource[source] += 1;
+        if (displayName.trim()) pushIndex(nameIndex, normalizeName(displayName), id);
+        for (const category of categories) {
+            if (typeof category === "string" && category.trim()) pushIndex(categoryIndex, category, id);
+        }
+    }
+    for (const source of CATALOG_SOURCES) {
+        idsBySource[source].sort((a, b) => recordsById[a].displayName.localeCompare(recordsById[b].displayName));
+        displayableIdsBySource[source].sort((a, b) => recordsById[a].displayName.localeCompare(recordsById[b].displayName));
+    }
+
+    const itemIds = idsBySource.items.slice();
+    const inventoryItemIds = itemIds.filter((id) => recordsById[id].isInventoryItem === true);
+    const displayableItemIds = displayableIdsBySource.items.slice();
+    const displayableInventoryItemIds = displayableItemIds.filter((id) => recordsById[id].isInventoryItem === true);
+    const countsBySource = Object.fromEntries(CATALOG_SOURCES.map((source) => [source, idsBySource[source].length])) as Record<CatalogSource, number>;
+    const displayableCountsBySource = Object.fromEntries(CATALOG_SOURCES.map((source) => [source, displayableIdsBySource[source].length])) as Record<CatalogSource, number>;
+    const totalCount = Object.values(countsBySource).reduce((total, count) => total + count, 0);
+    const totalDisplayableCount = Object.values(displayableCountsBySource).reduce((total, count) => total + count, 0);
+
+    return {
+        recordsById,
+        idsBySource,
+        displayableIdsBySource,
+        itemIds,
+        inventoryItemIds,
+        displayableItemIds,
+        displayableInventoryItemIds,
+        nameIndex,
+        categoryIndex,
+        stats: {
+            countsBySource,
+            displayableCountsBySource,
+            missingNameBySource,
+            totalCount,
+            totalDisplayableCount,
+            inventoryAllowCount: inventoryItemIds.length,
+            inventoryItemCount: inventoryItemIds.length,
+            displayableInventoryItemCount: displayableInventoryItemIds.length,
+        },
     };
 }
 
@@ -286,7 +373,8 @@ const GENERIC_COMPONENT_SLOT_NAMES = new Set<string>([
 
 function buildFoundryOverrides(
     wfdataRaw: any,
-    wfcdItemsByPath: Record<string, { name?: unknown }>
+    wfcdItemsByPath: Record<string, { name?: unknown }>,
+    lotusItemsByPath: Record<string, { name?: unknown }>
 ): FoundryOverrides {
     const byPath: Record<string, string> = {};
     const byResultItemType: Record<string, string> = {};
@@ -319,11 +407,18 @@ function buildFoundryOverrides(
                         : slotName;
 
             byPath[path] = baseLabel;
-
-            if (path.startsWith("/Lotus/Types/Recipes/Weapons/WeaponParts/")) {
-                byResultItemType[path] = baseLabel;
-            }
+            byResultItemType[path] = baseLabel;
         }
+    }
+
+    for (const [recipePath, recipe] of Object.entries(lotusItemsByPath)) {
+        if (!isRecipeItem(recipe)) continue;
+        const resultPath = getResultItemType(recipe);
+        if (!resultPath || resultPath === recipePath) continue;
+        const resultLabel = byPath[resultPath]
+            ?? safeString(wfcdItemsByPath[resultPath]?.name)
+            ?? safeString(lotusItemsByPath[resultPath]?.name);
+        if (resultLabel) byPath[recipePath] = /\bblueprint$/i.test(resultLabel) ? resultLabel : `${resultLabel} Blueprint`;
     }
 
     return { byPath, byResultItemType };
@@ -335,9 +430,6 @@ function isRecipeItem(rec: any): boolean {
 
     const pc = safeString(rec?.data?.ProductCategory);
     if (pc === "Recipes") return true;
-
-    const path = safeString(rec?.path) ?? "";
-    if (path && path.toLowerCase().startsWith("/lotus/types/recipes/")) return true;
 
     return false;
 }
@@ -352,10 +444,6 @@ function getResultItemType(rec: any): string | null {
     return null;
 }
 
-function isWeaponPartRecipePath(pathKey: string): boolean {
-    return String(pathKey).startsWith("/Lotus/Types/Recipes/Weapons/WeaponParts/");
-}
-
 function applyFoundryOverrideName(
     pathKey: string,
     wfcdRec: any | null,
@@ -365,12 +453,6 @@ function applyFoundryOverrideName(
     // 1) Direct path match
     const direct = ov.byPath[pathKey];
     if (direct) {
-        // Critical: WeaponParts recipe-path records must NOT be forced into "... Blueprint".
-        // These are treated as craftable outputs in the farming layer (data:crafting).
-        if (isWeaponPartRecipePath(pathKey)) {
-            return direct;
-        }
-
         const srcName =
             safeString(wfcdRec?.name) ??
             safeString(lotusRec?.name) ??
@@ -391,17 +473,11 @@ function applyFoundryOverrideName(
     // 2) Recipe items: name as "<ResultLabel> Blueprint" when safe
     const merged = lotusRec ?? wfcdRec;
     if (merged && isRecipeItem(merged)) {
-        // Critical: Do NOT auto-name WeaponParts recipe records as "... Blueprint".
-        // That breaks the farming crafted-output rule and reintroduces unknown-acquisition.
-        if (isWeaponPartRecipePath(pathKey)) {
-            return null;
-        }
-
         const r = getResultItemType(merged);
-        if (r) {
+        if (r && r !== pathKey) {
             const resultLabel = ov.byResultItemType[r];
             if (resultLabel) {
-                return `${resultLabel} Blueprint`;
+                return /\bblueprint$/i.test(resultLabel) ? resultLabel : `${resultLabel} Blueprint`;
             }
         }
     }
@@ -493,7 +569,7 @@ function extendAllowWithRecipesProducingAllowed(
     return out;
 }
 
-export function buildFullCatalog(): FullCatalog {
+export function buildFullCatalog(includeApproved = true): FullCatalog {
     const wfcdMapRaw = parseJsonMap("_generated/wfcd-items.byCatalogId.auto", wfcdItemsJson);
 
     const wfcdItemsByPath: Record<string, any> = {};
@@ -512,7 +588,7 @@ export function buildFullCatalog(): FullCatalog {
     const legacyUpgradesByPath = parseJsonMap("legacy upgrade identities", legacyUpgradesJson);
 
     const wfdataJson = buildWfdataFromExternal();
-    const foundryOverrides = buildFoundryOverrides(wfdataJson, wfcdItemsByPath);
+    const foundryOverrides = buildFoundryOverrides(wfdataJson, wfcdItemsByPath, lotusItemsByPath);
 
     const allowBase = buildInventoryAllowSetFromWfdata(wfdataJson);
     const inventoryAllow = extendAllowWithRecipesProducingAllowed(allowBase, lotusItemsByPath);
@@ -628,6 +704,7 @@ export function buildFullCatalog(): FullCatalog {
                 path: pathKey,
                 displayName,
                 isDisplayable,
+                isInventoryItem: source === "items" && inventoryAllow.has(pathKey),
                 categories,
                 raw: rec
             };
@@ -656,79 +733,80 @@ export function buildFullCatalog(): FullCatalog {
     ingestMap("rivens", rivensMap);
     ingestMap("moddescriptions", moddescriptionsMap);
 
-    const itemIds = idsBySource.items.slice();
-
-    const inventoryItemIds = itemIds.filter((id) => {
-        const rec = recordsById[id];
-        if (!rec) return false;
-        return inventoryAllow.has(rec.path);
-    });
-
-    const displayableItemIds = displayableIdsBySource.items.slice();
-
-    const displayableInventoryItemIds = displayableItemIds.filter((id) => {
-        const rec = recordsById[id];
-        if (!rec) return false;
-        return inventoryAllow.has(rec.path);
-    });
-
-    const countsBySource: Record<CatalogSource, number> = {
-        items: idsBySource.items.length,
-        mods: idsBySource.mods.length,
-        modsets: idsBySource.modsets.length,
-        rivens: idsBySource.rivens.length,
-        moddescriptions: idsBySource.moddescriptions.length
-    };
-
-    const displayableCountsBySource: Record<CatalogSource, number> = {
-        items: displayableIdsBySource.items.length,
-        mods: displayableIdsBySource.mods.length,
-        modsets: displayableIdsBySource.modsets.length,
-        rivens: displayableIdsBySource.rivens.length,
-        moddescriptions: displayableIdsBySource.moddescriptions.length
-    };
-
-    const totalCount =
-        countsBySource.items +
-        countsBySource.mods +
-        countsBySource.modsets +
-        countsBySource.rivens +
-        countsBySource.moddescriptions;
-
-    const totalDisplayableCount =
-        displayableCountsBySource.items +
-        displayableCountsBySource.mods +
-        displayableCountsBySource.modsets +
-        displayableCountsBySource.rivens +
-        displayableCountsBySource.moddescriptions;
-
-    return {
-        recordsById,
-        idsBySource,
-        displayableIdsBySource,
-
-        itemIds,
-        inventoryItemIds,
-
-        displayableItemIds,
-        displayableInventoryItemIds,
-
-        nameIndex,
-        categoryIndex,
-
-        stats: {
-            countsBySource,
-            displayableCountsBySource,
-            missingNameBySource,
-            totalCount,
-            totalDisplayableCount,
-
-            inventoryAllowCount: inventoryAllow.size,
-            inventoryItemCount: inventoryItemIds.length,
-            displayableInventoryItemCount: displayableInventoryItemIds.length
-        }
-    };
+    // Exact Lotus identities from the approved build input join the catalog
+    // before indexes and maintainer overrides are applied.
+    for (const item of includeApproved ? approvedFarmingItems : []) {
+        const source = item.catalogId.startsWith("mods:") ? "mods" : item.catalogId.startsWith("items:") ? "items" : null;
+        if (!source || item.catalogId !== `${source}:${item.lotusPath}`) continue;
+        const id = item.catalogId as CatalogId;
+        const current = recordsById[id];
+        const raw = current?.raw && typeof current.raw === "object" && !Array.isArray(current.raw)
+            ? current.raw as Record<string, unknown> : {};
+        const pathLabel = item.lotusPath.slice(item.lotusPath.lastIndexOf("/") + 1).toLowerCase();
+        const weakName = !item.displayName || item.displayName.toLowerCase().replace(/[^a-z0-9]/g, "") === pathLabel.replace(/[^a-z0-9]/g, "");
+        const normalizeLabel = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const currentIsMoreSpecific = current?.isDisplayable && (
+            (item.aliases.some((alias) => normalizeLabel(alias) === normalizeLabel(current.displayName))
+                && current.displayName.length > (item.displayName?.length ?? 0))
+            || (item.kind === "component" && /\bblueprint$/i.test(item.displayName ?? "")
+                && !/\bblueprint$/i.test(current.displayName))
+        );
+        const displayName = (weakName || currentIsMoreSpecific) && current?.isDisplayable ? current.displayName
+            : item.displayName ?? current?.displayName ?? item.lotusPath;
+        recordsById[id] = {
+            id, source, path: item.lotusPath, displayName, isDisplayable: displayName !== item.lotusPath,
+            ...(source === "items" ? { isInventoryItem: current?.isInventoryItem ?? inventoryAllow.has(item.lotusPath) } : {}),
+            categories: current?.categories.length ? current.categories : item.categories,
+            raw: { ...raw, rawAlecaFrame: item },
+        };
+    }
+    return rebuildFullCatalogFromRecords(recordsById);
 }
 
-export const FULL_CATALOG: FullCatalog = buildFullCatalog();
+function applyGeneratedItemOverrides(base: FullCatalog, rawOverrides: unknown): FullCatalog {
+    if (!rawOverrides || typeof rawOverrides !== "object" || Array.isArray(rawOverrides)) {
+        throw new Error("Generated Farming Planner item overrides must be an object.");
+    }
+    const document = rawOverrides as Record<string, unknown>;
+    if (document.schemaVersion !== 1 || typeof document.revision !== "string" || !Array.isArray(document.overrides)) {
+        throw new Error("Generated Farming Planner item overrides have an unsupported schema.");
+    }
+    const records: Record<string, unknown> = { ...base.recordsById };
+    for (const rawOverride of document.overrides) {
+        if (!rawOverride || typeof rawOverride !== "object" || Array.isArray(rawOverride)) {
+            throw new Error("Generated Farming Planner item override is not an object.");
+        }
+        const override = rawOverride as Record<string, unknown>;
+        const targetKey = typeof override.targetKey === "string" ? override.targetKey : "";
+        const operation = override.operation;
+        const current = records[targetKey];
+        if (override.entity !== "item" || !targetKey.startsWith("items:")
+            || !["add", "remove", "replace"].includes(String(operation))) {
+            throw new Error(`Generated item override ${String(override.id)} has an invalid entity, target, or operation.`);
+        }
+        if (operation === "add" && current !== undefined) {
+            throw new Error(`Generated item override ${String(override.id)} adds an existing item: ${targetKey}`);
+        }
+        if (operation !== "add" && current === undefined) {
+            throw new Error(`Generated item override ${String(override.id)} targets a missing item: ${targetKey}`);
+        }
+        if (operation === "remove") {
+            delete records[targetKey];
+            continue;
+        }
+        const value = override.value;
+        if (!value || typeof value !== "object" || Array.isArray(value)) {
+            throw new Error(`Generated item override ${String(override.id)} has no catalog record value.`);
+        }
+        const record = value as CatalogRecordBase;
+        if (record.id !== targetKey || record.source !== "items" || record.path !== targetKey.slice("items:".length)) {
+            throw new Error(`Generated item override ${String(override.id)} has an inconsistent canonical identity.`);
+        }
+        records[targetKey] = record;
+    }
+    return rebuildFullCatalogFromRecords(records);
+}
+
+export const FULL_CATALOG_BASE: FullCatalog = buildFullCatalog();
+export const FULL_CATALOG: FullCatalog = applyGeneratedItemOverrides(FULL_CATALOG_BASE, farmingItemOverrides);
 

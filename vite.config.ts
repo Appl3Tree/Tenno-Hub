@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { execSync } from "node:child_process";
+import { resolve } from "node:path";
 
 function getBuildId(): string {
     try {
@@ -27,6 +28,15 @@ const buildId = getBuildId();
 export default defineConfig({
     base: "/Tenno-Hub/",
     worker: { format: "es" },
+    build: {
+        rollupOptions: {
+            input: {
+                main: resolve("index.html"),
+                farmingPlannerBenchmark: resolve("benchmarks/farming-planner.html"),
+                farmingNavigationApp: resolve("benchmarks/farming-navigation-app.html"),
+            },
+        },
+    },
     plugins: [
         injectBuildId(buildId),
         tailwindcss(),

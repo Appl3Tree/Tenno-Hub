@@ -10,6 +10,17 @@ export type CuratedRawSource = {
 };
 
 export const CURATED_SOURCES: CuratedRawSource[] = [
+    { id: "data:openworld/deimos/fass-residue", label: "Collect Fass Residue in Cambion Drift during Vome", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:fishing/fortuna/cold-ponds", label: "Fish in Orb Vallis ponds during cold weather", type: "other", prereqIds: ["hub_fortuna"] },
+    { id: "data:activity/cetus/shrine-defense", label: "Run Shrine Defense at Saya’s Visions", type: "drop", prereqIds: ["quest_once_awake", "quest_sayas_vigil"] },
+    { id: "data:zariman/melica-cache", label: "Deliver a Zarium Accolade to Cephalon Melica", type: "other", prereqIds: ["hub_zariman"] },
+    { id: "data:zariman/quinn-bounties", label: "Complete a Zariman bounty for Quinn", type: "other", prereqIds: ["hub_zariman"] },
+    { id: "data:fishing/deimos/caves", label: "Fish in Cambion Drift cave hotspots", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:fishing/deimos/surface", label: "Fish on the Cambion Drift surface", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:fishing/fortuna/cold-lakes", label: "Fish in Orb Vallis lakes during cold weather", type: "other", prereqIds: ["hub_fortuna"] },
+    { id: "data:zariman/dormant-void-angel", label: "Defeat a Dormant Void Angel in the Zariman", type: "other", prereqIds: ["hub_zariman"] },
+    { id: "data:fishing/fortuna/warm-lakes", label: "Fish in Orb Vallis lakes during warm weather", type: "other", prereqIds: ["hub_fortuna"] },
+    { id: "data:fishing/fortuna/warm-ponds", label: "Fish in Orb Vallis ponds during warm weather", type: "other", prereqIds: ["hub_fortuna"] },
     // Pets / companions
     { id: "data:pets/kavat", label: "Breed a Kavat (Incubator)", type: "other", prereqIds: ["segment_incubator"] },
     { id: "data:pets/kubrow", label: "Breed a Kubrow (Incubator)", type: "other", prereqIds: ["quest_howl_of_the_kubrow", "segment_incubator"] },
@@ -118,6 +129,9 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     // Dagath / Arbitrations
     { id: "data:abyssal-zone/dagath", label: "Farm Dagath in the Abyssal Zone", type: "drop", prereqIds: ["activity_abyssal_zone", "system_clan_dojo_access"] },
     { id: "data:arbitrations/grendel", label: "Farm Grendel via Arbitration locators", type: "drop", prereqIds: ["activity_arbitrations"] },
+    { id: "data:grendel/icefields-of-riddah", label: "Europa / Icefields of Riddah (Grendel Chassis Locator)", type: "drop" },
+    { id: "data:grendel/archaeo-freighter", label: "Europa / Archaeo-freighter (Grendel Neuroptics Locator)", type: "drop" },
+    { id: "data:grendel/mines-of-karishh", label: "Europa / Mines of Karishh (Grendel Systems Locator)", type: "drop" },
     { id: "data:vendor/arbitrations/galatea", label: "Buy from Arbitration Honors (Arbiters of Hexis)", type: "vendor", prereqIds: ["activity_arbitrations"] },
 
     // Invasions
@@ -157,6 +171,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/deimos/daughter", label: "Buy from Daughter (Deimos)", type: "vendor", prereqIds: ["hub_necralisk"] },
     { id: "data:vendor/deimos/otak", label: "Buy from Otak (Deimos)", type: "vendor", prereqIds: ["hub_necralisk"] },
     { id: "data:vendor/deimos/mother", label: "Buy from Mother (Deimos)", type: "vendor", prereqIds: ["hub_necralisk"] },
+    { id: "data:vendor/deimos/grandmother", label: "Buy from Grandmother (Necralisk)", type: "vendor", prereqIds: ["hub_necralisk"] },
 
     { id: "data:vendor/zariman/holdfasts", label: "Buy from the Holdfasts (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
     { id: "data:vendor/zariman/cavalero", label: "Buy from Cavalero (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
@@ -175,6 +190,21 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/relay/varzia", label: "Buy from Varzia (Prime Resurgence)", type: "vendor", prereqIds: ["hub_relay"] },
     { id: "data:vendor/relay/legs", label: "Buy from Legs (Fortuna)", type: "vendor", prereqIds: ["hub_fortuna"] },
     { id: "data:vendor/fortuna/nightcap", label: "Buy from Nightcap (Fortuna Airlock)", type: "vendor", prereqIds: ["hub_fortuna", "quest_the_new_war"] },
+
+    // Update 45: Tau resources documented by Digital Extremes.
+    { id: "data:activity/tau/fornax-resources", label: "Farm resources in Fornax missions and bounties", type: "drop", prereqIds: ["quest_tau"] },
+    { id: "data:enemy/tau/hive-drowned", label: "Defeat Fornax Vulchies and Black Rain-affected enemies", type: "drop", prereqIds: ["quest_tau"] },
+    { id: "data:quest/tau", label: "Complete The Tau Quest", type: "other", prereqIds: ["quest_tau_prologue_eris_mortem"] },
+    { id: "data:bounty/tau/lastbloom-lounge", label: "Fornax bounties — Lastbloom Lounge", type: "other", prereqIds: ["quest_tau"] },
+    { id: "data:bounty/tau/manifold-90bf", label: "Fornax bounties — Manifold 90-BF", type: "other", prereqIds: ["quest_tau"] },
+    { id: "data:bounty/tau/elder-rustgarden", label: "Fornax bounties — Elder Rustgarden", type: "other", prereqIds: ["quest_tau"] },
+    { id: "data:vendor/tau/takkatamma", label: "Buy from Takkatamma (Lastbloom Lounge)", type: "vendor", prereqIds: ["quest_tau"] },
+    { id: "data:quest/jade-shadows-constellations", label: "Earn from completing Jade Shadows: Constellations", type: "other", prereqIds: ["quest_jade_shadows_constellations"] },
+    { id: "data:activity/kuva-siphon", label: "Harvest Kuva Siphons", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
+    { id: "data:activity/kuva-flood", label: "Harvest Kuva Floods", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
+    { id: "data:activity/kuva-survival", label: "Defend Kuva harvesters on Taveuni", type: "other", prereqIds: ["quest_the_war_within"] },
+    { id: "data:vendor/uranus-proxima/hunhow", label: "Buy from Hunhow at Pontis Tower", type: "vendor", prereqIds: ["quest_jade_shadows_constellations", "system_uranus_proxima"] },
+    { id: "data:activity/fables-frontiers/weekly-exterminate", label: "Complete the Fables & Frontiers weekly Exterminate mission with Amir", type: "drop" },
 
     // Lich systems
     { id: "data:lich/kuva", label: "Earn from Kuva Liches", type: "other", prereqIds: ["activity_kuva_lich"] },
@@ -219,7 +249,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:tokens/deimos/son", label: "Earn Son Tokens in the Necralisk", type: "other", prereqIds: ["hub_necralisk"] },
     { id: "data:tokens/deimos/daughter", label: "Earn Daughter Tokens in the Necralisk", type: "other", prereqIds: ["hub_necralisk"] },
     { id: "data:tokens/deimos/otak", label: "Earn Otak Tokens in the Necralisk", type: "other", prereqIds: ["hub_necralisk"] },
-    { id: "data:tokens/deimos/grandmother", label: "Earn Grandmother Tokens in the Necralisk", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:tokens/deimos/grandmother", label: "Exchange family tokens with Grandmother (Necralisk)", type: "other", prereqIds: ["hub_necralisk"] },
 
     { id: "data:syndicate/arbiters-medallions", label: "Find Arbiters of Hexis medallions in syndicate missions", type: "drop", prereqIds: ["hub_relay"] },
     { id: "data:syndicate/cephalon-suda-medallions", label: "Find Cephalon Suda medallions in syndicate missions", type: "drop", prereqIds: ["hub_relay"] },
@@ -269,6 +299,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:legacy/railjack-resource/pustrels", label: "Farm Pustrels in legacy Empyrean missions or from Infested Eximus on Eris (removed in Update 29.10)", type: "drop" },
 
     // Fishing processing: include the NPC name (so the user does not have to leave the app)
+    { id: "data:fishing/cetus/charc-eel", label: "Fish for Charc Eel at Gara Toht Lake (Cetus)", type: "drop", prereqIds: ["hub_cetus"] },
+    { id: "data:fishing/fortuna/caves", label: "Fish in Orb Vallis cave pools", type: "drop", prereqIds: ["hub_fortuna"] },
     // (Open world fishing NPCs: Hai-Luk, The Business, Daughter)
     { id: "data:fishing/cetus/processing", label: "Process fish with Hai-Luk (Cetus)", type: "drop", prereqIds: ["hub_cetus"] },
     { id: "data:fishing/fortuna/processing", label: "Process fish with The Business (Fortuna)", type: "drop", prereqIds: ["hub_fortuna"] },
@@ -287,6 +319,9 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:openworld/deimos/entrati-lab", label: "Farm in Albrecht’s Laboratories (Deimos)", type: "drop", prereqIds: ["hub_sanctum_anatomica"] },
     { id: "data:openworld/cetus/vasca", label: "Earn Vasca Kavat imprints (Plains of Eidolon)", type: "drop", prereqIds: ["hub_cetus"] },
     { id: "data:openworld/duviri", label: "Farm in Duviri", type: "drop", prereqIds: ["quest_the_duviri_paradox"] },
+    { id: "data:duviri/sun-silph", label: "Harvest Sun Silph in Duviri", type: "other", prereqIds: ["quest_the_duviri_paradox"] },
+    { id: "data:duviri/tasoma-caves", label: "Collect Tasoma in Duviri caves", type: "other", prereqIds: ["quest_the_duviri_paradox"] },
+    { id: "data:orb-vallis/exploiter-deck-12", label: "Summon the Exploiter Orb at Deck 12", type: "drop", prereqIds: ["hub_fortuna"] },
     { id: "data:openworld/duviri/shrines", label: "Run Duviri shrines", type: "drop", prereqIds: ["quest_the_duviri_paradox"] },
     { id: "data:openworld/zariman", label: "Farm in the Zariman", type: "drop", prereqIds: ["hub_zariman"] },
 

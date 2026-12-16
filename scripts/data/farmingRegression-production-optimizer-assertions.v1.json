@@ -1,0 +1,314 @@
+[
+  {
+    "shard": 103,
+    "originalShard": 19,
+    "name": "build optimizer scoring drops a rank-zero Cedo mod when its removal improves finite Expected TTK",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > drops a rank-zero Cedo mod when its removal improves finite Expected TTK"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "assertionMessages": [
+      "expected 141.99923841256611 to be close to 142, received difference is 0.0007615874338853246, but expected 5e-9"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > drops a rank-zero Cedo mod when its removal improves finite Expected TTK"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ],
+      "assertionMessages": [
+        "expected 141.99923841256611 to be close to 142, received difference is 0.0007615874338853246, but expected 5e-9"
+      ]
+    }
+  },
+  {
+    "shard": 104,
+    "originalShard": 26,
+    "name": "build optimizer scoring keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "assertionMessages": [
+      "expected false to be true // Object.is equality"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ],
+      "assertionMessages": [
+        "expected false to be true // Object.is equality"
+      ]
+    }
+  },
+  {
+    "shard": 105,
+    "originalShard": 26,
+    "name": "build optimizer scoring keeps a finite-TTK elemental and fire-rate pair with an alternate outgoing slot choice",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a finite-TTK elemental and fire-rate pair with an alternate outgoing slot choice"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "assertionMessages": [
+      "expected 0.6844861220438762 to be close to 1.49682908575255, received difference is 0.8123429637086738, but expected 5e-9"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps a finite-TTK elemental and fire-rate pair with an alternate outgoing slot choice"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ],
+      "assertionMessages": [
+        "expected 0.6844861220438762 to be close to 1.49682908575255, received difference is 0.8123429637086738, but expected 5e-9"
+      ]
+    }
+  },
+  {
+    "shard": 106,
+    "originalShard": 28,
+    "name": "build optimizer scoring keeps slot alternatives across outgoing effect families in melee Expected TTK refinement",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps slot alternatives across outgoing effect families in melee Expected TTK refinement"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "assertionMessages": [
+      "expected false to be true // Object.is equality"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps slot alternatives across outgoing effect families in melee Expected TTK refinement"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ],
+      "assertionMessages": [
+        "expected false to be true // Object.is equality"
+      ]
+    }
+  },
+  {
+    "shard": 107,
+    "originalShard": 29,
+    "name": "build optimizer scoring keeps the exact best Laetum full-pool finite-TTK score",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the exact best Laetum full-pool finite-TTK score"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "assertionMessages": [
+      "expected 1.2800000000000051 to be close to 1.8, received difference is 0.5199999999999949, but expected 5e-9"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > keeps the exact best Laetum full-pool finite-TTK score"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ],
+      "assertionMessages": [
+        "expected 1.2800000000000051 to be close to 1.8, received difference is 0.5199999999999949, but expected 5e-9"
+      ]
+    }
+  },
+  {
+    "shard": 108,
+    "originalShard": 36,
+    "name": "build optimizer scoring retains a long-duration multi-element DoT package in mixed-defense Expected TTK",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains a long-duration multi-element DoT package in mixed-defense Expected TTK"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "assertionMessages": [
+      "expected false to be true // Object.is equality"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains a long-duration multi-element DoT package in mixed-defense Expected TTK"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ],
+      "assertionMessages": [
+        "expected false to be true // Object.is equality"
+      ]
+    }
+  },
+  {
+    "shard": 109,
+    "originalShard": 36,
+    "name": "build optimizer scoring retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "assertionMessages": [
+      "expected 1.9110184690510876 to be close to 2.3052605635735737, received difference is 0.39424209452248604, but expected 5e-9"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > build optimizer scoring > retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ],
+      "assertionMessages": [
+        "expected 1.9110184690510876 to be close to 2.3052605635735737, received difference is 0.39424209452248604, but expected 5e-9"
+      ]
+    }
+  },
+  {
+    "shard": 110,
+    "originalShard": 54,
+    "name": "fixed-window DPS objective runs the exact fixed-window closeout after mixed-pool proxy convergence",
+    "code": 1,
+    "timedOut": false,
+    "summary": [
+      "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+      "Test Files  1 failed (1)",
+      "Tests  1 failed | 301 skipped (302)"
+    ],
+    "failedTests": [
+      "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > runs the exact fixed-window closeout after mixed-pool proxy convergence"
+    ],
+    "failureTypes": [
+      "AssertionError"
+    ],
+    "assertionMessages": [
+      "expected 295147.46665174887 to be close to 266381.7673871528, received difference is 28765.69926459604, but expected 5e-7"
+    ],
+    "baseline": {
+      "code": 1,
+      "timedOut": false,
+      "summary": [
+        "Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        "Test Files  1 failed (1)",
+        "Tests  1 failed | 301 skipped (302)"
+      ],
+      "failedTests": [
+        "src/domain/logic/__tests__/buildOptimizer.test.ts > fixed-window DPS objective > runs the exact fixed-window closeout after mixed-pool proxy convergence"
+      ],
+      "failureTypes": [
+        "AssertionError"
+      ],
+      "assertionMessages": [
+        "expected 295147.46665174887 to be close to 266381.7673871528, received difference is 28765.69926459604, but expected 5e-7"
+      ]
+    }
+  }
+]

@@ -5,11 +5,13 @@
 //   GoalCard.tsx        — individual goal expansion card
 //   GoalsModal.tsx      — full-screen overlay tree modal
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
-import { buildRequirementsSnapshot, type SyndicateScopeMode } from "../domain/logic/requirementEngine";
+import { buildRequirementsSnapshot, type ItemRequirementLine, type SyndicateScopeMode } from "../domain/logic/requirementEngine";
+import type { UserGoalV1 } from "../domain/models/userState";
+import { useWorldStateData } from "../lib/useWorldStateData";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getItemRequirements } from "../catalog/items/itemRequirements";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
@@ -18,8 +20,13 @@ import { GoalCard } from "./goals/GoalCard";
 import { TreeStyles } from "./goals/GoalsTreeView";
 import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
 import { getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
+import { buildCatalogSharedRequirementPlan, type SharedCatalogGoal } from "../domain/logic/sharedRequirementCatalog";
+import type { RequirementPlanNode } from "../domain/logic/sharedRequirementEngine";
+import { canShowFarmingCatalogItem } from "../domain/logic/farmingPlannerAccess";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 
 const EMPTY_NUMBER_MAP: Record<string, number> = {};
+const EMPTY_GOALS: UserGoalV1[] = [];
 
 function Section(props: { title: string; subtitle?: string; children: ReactNode }) {
     return <WorkspaceSection title={props.title} subtitle={props.subtitle}>{props.children}</WorkspaceSection>;
@@ -85,11 +92,11 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
         const comps = getItemRequirements(catalogId);
         if (!Array.isArray(comps) || comps.length === 0) return [];
         return comps
-            .filter((c) => c?.catalogId && safeInt((c as any).count ?? 0, 0) > 0)
+            .filter((c) => c?.catalogId && safeInt(c.count ?? 0, 0) > 0)
             .map((c) => {
                 const cid = c.catalogId as CatalogId;
                 const dispName = FULL_CATALOG.recordsById[cid]?.displayName ?? String(cid);
-                return { catalogId: cid, name: dispName, count: safeInt((c as any).count ?? 0, 0) };
+                return { catalogId: cid, name: dispName, count: safeInt(c.count ?? 0, 0) };
             });
     }, [catalogId]);
 
@@ -148,11 +155,13 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
 }
 
 export default function Goals() {
+    const worldState = useWorldStateData();
+    const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
     const setActivePage = useTrackerStore((s) => s.setActivePage);
 
     const { goals, syndicates, completedPrereqs, inventory, masteryRank, nodeCompletedMap, railjackIntrinsics } = useTrackerStore(
         useShallow((s) => ({
-            goals: Array.isArray((s.state as any).goals) ? (s.state as any).goals : EMPTY_ARR,
+            goals: Array.isArray(s.state.goals) ? s.state.goals : EMPTY_GOALS,
             syndicates: s.state.syndicates ?? EMPTY_ARR,
             completedPrereqs: s.state.prereqs?.completed ?? EMPTY_OBJ,
             inventory: s.state.inventory,
@@ -166,6 +175,24 @@ export default function Goals() {
         () => deriveCompletedMap(completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts),
         [completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts],
     );
+    const visiblePlanGoals = useMemo<SharedCatalogGoal[]>(() => (goals ?? [])
+        .filter((goal) => goal && ["item", "mod", "arcane"].includes(goal.type)
+            && canShowFarmingCatalogItem(String(goal.catalogId), completedPrereqs, spoilerProtection))
+        .map((goal) => ({ id: String(goal.id), type: goal.type, catalogId: String(goal.catalogId),
+            qty: goal.qty, isActive: goal.isActive !== false,
+            ...("priority" in goal && typeof goal.priority === "number" ? { priority: goal.priority } : {}) })),
+    [goals, completedPrereqs, spoilerProtection]);
+    const planContext = useMemo(() => ({ inventory, completedPrereqs: effectiveCompletedPrereqs,
+        explicitCompletedPrereqs: completedPrereqs, accessibilityMode, spoilerProtection,
+        vaultTrader: worldState?.vaultTrader }),
+    [inventory, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
+    const goalRoots = useMemo(() => visiblePlanGoals.length === 0 ? new Map<string, RequirementPlanNode>() : new Map(
+        buildCatalogSharedRequirementPlan({ ...planContext, goals: visiblePlanGoals })
+            .goals.map((goal) => [goal.goalId, goal.root])), [planContext, visiblePlanGoals]);
+    const previewInactiveGoal = useCallback((goalId: string) => {
+        const goal = visiblePlanGoals.find((entry) => entry.id === goalId);
+        return goal ? buildCatalogSharedRequirementPlan({ ...planContext, goals: [{ ...goal, isActive: true }] }).goals[0]?.root : undefined;
+    }, [planContext, visiblePlanGoals]);
 
     const [tab, setTab] = useState<GoalsTab>("personal");
 
@@ -181,23 +208,27 @@ export default function Goals() {
     // Requirements-only snapshot — only computed when the tab needs it
     const needsRequirements = tab === "requirements" || tab === "total";
     const requirementsOnly = useMemo(() => {
-        if (!needsRequirements) return { itemLines: [] as any[] };
+        if (!needsRequirements) return { itemLines: [] as ItemRequirementLine[] };
         return buildRequirementsSnapshot({
             syndicates,
             goals: [],
             completedPrereqs: effectiveCompletedPrereqs,
+            explicitCompletedPrereqs: completedPrereqs,
             inventory,
+            accessibilityMode,
+            spoilerProtection,
+            vaultTrader: worldState?.vaultTrader,
             syndicateScope: reqScope
         });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [needsRequirements, syndicates, effectiveCompletedPrereqs, inventory, reqScope]);
+    }, [needsRequirements, syndicates, effectiveCompletedPrereqs, completedPrereqs, inventory, reqScope, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
 
     // Sorted + filtered goal IDs — GoalCard fetches its own data from the store
     const { sortedGoalIds, totalGoalCount } = useMemo(() => {
         if (!Array.isArray(goals)) return { sortedGoalIds: [] as string[], totalGoalCount: 0 };
 
-        const raw = (goals as any[])
+        const raw = goals
             .filter((g) => g && (g.type === "item" || g.type === "mod" || g.type === "arcane"))
+            .filter((g) => canShowFarmingCatalogItem(String(g.catalogId), completedPrereqs, spoilerProtection))
             .map((g) => {
                 const cid = String(g.catalogId) as CatalogId;
                 const name = FULL_CATALOG.recordsById[cid]?.displayName ?? cid;
@@ -239,7 +270,7 @@ export default function Goals() {
         });
 
         return { sortedGoalIds: filtered.map((x) => x.id), totalGoalCount };
-    }, [goals, inventory, search, filterStatus, filterDone, sortBy]);
+    }, [goals, inventory, search, filterStatus, filterDone, sortBy, completedPrereqs, spoilerProtection]);
 
     // Requirements goals lines (actionable items; remaining > 0 already filtered by engine)
     const requirementsLines = useMemo(() => {
@@ -255,7 +286,7 @@ export default function Goals() {
     const totalLines = useMemo<GoalRow[]>(() => {
         const map: Record<string, { catalogId: CatalogId; name: string; personalNeed: number; requirementsNeed: number }> = {};
 
-        for (const g of goals ?? []) {
+        for (const g of visiblePlanGoals) {
             if (!g || g.isActive === false) continue;
             const cid = String(g.catalogId) as CatalogId;
             const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
@@ -271,6 +302,7 @@ export default function Goals() {
 
         for (const l of requirementsOnly.itemLines ?? []) {
             const cid = l.key;
+            if (!canShowFarmingCatalogItem(String(cid), completedPrereqs, spoilerProtection)) continue;
             if (!map[cid]) {
                 map[cid] = { catalogId: cid, name: l.name, personalNeed: 0, requirementsNeed: 0 };
             }
@@ -278,7 +310,7 @@ export default function Goals() {
         }
 
         const out: GoalRow[] = Object.values(map).map((x) => {
-            const have = safeInt(inventory?.counts?.[String(x.catalogId)] ?? 0, 0);
+            const have = getOwnedCountForCatalogId(x.catalogId, inventory);
             const totalNeed = x.personalNeed + x.requirementsNeed;
             const remaining = Math.max(0, totalNeed - have);
 
@@ -301,10 +333,10 @@ export default function Goals() {
         });
 
         return filtered;
-    }, [goals, requirementsOnly.itemLines, inventory]);
+    }, [visiblePlanGoals, requirementsOnly.itemLines, inventory, completedPrereqs, spoilerProtection]);
 
-    const activeGoalCount = goals.filter((goal: any) => goal && goal.isActive !== false).length;
-    const completedGoalCount = (goals ?? []).filter((goal: any) => {
+    const activeGoalCount = goals.filter((goal) => goal && goal.isActive !== false).length;
+    const completedGoalCount = (goals ?? []).filter((goal) => {
         if (!goal) return false;
         const cid = String(goal.catalogId) as CatalogId;
         const qty = Math.max(1, safeInt(goal.qty ?? 1, 1));
@@ -483,7 +515,7 @@ export default function Goals() {
                     ) : (
                         <div className="space-y-2">
                             {sortedGoalIds.map((goalId) => (
-                                <GoalCard key={goalId} goalId={goalId} />
+                                <GoalCard key={goalId} goalId={goalId} planRoot={goalRoots.get(goalId)} previewInactiveGoal={previewInactiveGoal} />
                             ))}
                         </div>
                     )}
@@ -519,8 +551,8 @@ export default function Goals() {
                             {requirementsLines.map((l) => {
                                 // Build a short label showing which syndicate(s) need this item.
                                 const synLabels = l.sources
-                                    .filter((s: any) => s.type === "syndicate")
-                                    .map((s: any) => `${s.name} ${s.label}`)
+                                    .filter((s) => s.type === "syndicate")
+                                    .map((s) => `${s.name} ${s.label}`)
                                     .filter((v: string, i: number, arr: string[]) => arr.indexOf(v) === i)
                                     .slice(0, 3)
                                     .join(" · ");

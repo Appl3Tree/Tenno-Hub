@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+dist-benchmark
 *.local
 .jython_cache
 tmp/
@@ -25,3 +26,4 @@ tmp/
 *.njsproj
 *.sln
 *.sw?
+.local-data/

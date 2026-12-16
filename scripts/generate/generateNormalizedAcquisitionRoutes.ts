@@ -1,0 +1,983 @@
+import { readFile } from "node:fs/promises";
+import { gunzipSync, gzipSync } from "node:zlib";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildFullCatalog, FULL_CATALOG_BASE, rebuildFullCatalogFromRecords } from "../../src/domain/catalog/loadFullCatalog";
+import {
+    AcquisitionRouteSchema,
+    NormalizedAcquisitionRoutesSchema,
+    type FarmingSource,
+    type SourceEvidence,
+} from "../../src/domain/items/normalizedFarmingData";
+import { SOURCE_INDEX_BASE } from "../../src/catalog/sources/sourceCatalogBuilder";
+import { MANUAL_ACQUISITION_BY_CATALOG_ID } from "../../src/catalog/items/manualAcquisitionByCatalogId";
+import publicExportItems from "../../src/data/_generated/public-export-items.auto.json";
+import publicExportMods from "../../src/data/_generated/public-export-mods.auto.json";
+import overframeItems from "../../src/data/_generated/items-lean.auto.json";
+import legacyAcquisitionIndex from "../../src/data/_generated/item-acquisition.byCatalogId.auto.json";
+import craftingProducts from "../../src/data/_generated/wfcd-crafting-products.v1.auto.json";
+import { buildFarmingCoverageReport } from "../lib/farmingCoverageReport";
+import { readApprovedAlecaFrame } from "../lib/alecaFrameApproved";
+import { prepareAlecaFrameRoutes, reconcileProductionAcquisition } from "../lib/reconcileProductionAcquisition";
+import { projectRecipeStoreRoutes } from "../lib/projectRecipeStoreRoutes";
+import wikiCircuitSnapshot from "../data/wiki-circuit-rewards.v1.json";
+import { buildWikiCircuitRoutes, type WikiCircuitSnapshot } from "../lib/wikiCircuitRewards";
+import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../../src/domain/items/internalFarmingRecord";
+import { buildReconciledRelicTables } from "../lib/buildReconciledRelicTables";
+import { buildAlecaFrameRouteDiagnostics } from "../lib/alecaFrameRouteDiagnostics";
+import { buildCuratedSyndicateVendorRoutes } from "../lib/curatedSyndicateVendorRoutes";
+import { buildCuratedMarketBlueprintRoutes } from "../lib/curatedMarketBlueprintRoutes";
+import { buildCuratedGrendelRoutes } from "../lib/curatedGrendelRoutes";
+import { buildOfficialRelicAcquisitionRoutes } from "../lib/officialRelicAcquisition";
+import { resolveVerifiedOfficialIdentity } from "../lib/officialRewardIdentityOverrides";
+import { buildCetusFishProcessingRoutes, buildFortunaFishProcessingRoutes, buildOpenWorldMiningRoutes } from "../lib/openWorldResourceRoutes";
+import { buildAcquisitionInputIndex } from "../lib/buildAcquisitionInputIndex";
+import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
+import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosResourceRoutes";
+import { buildEntratiTokenExchangeRoutes } from "../lib/entratiTokenExchangeRoutes";
+import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
+import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
+import { sha256SourceText } from "../lib/sourceTextHash";
+import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
+import relicVaultStatus from "../../src/data/_generated/relic-vault-status.v1.auto.json";
+import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
+import { packFarmingRouteAccess } from "../../src/domain/items/compactFarmingRouteAccess";
+import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, normalizeOfficialMissionRows, reconcileOfficialDropTables, type OfficialRow } from "../lib/officialDropTables";
+import { ACQUISITION_BUCKET_COUNT, acquisitionBucketForId, acquisitionBucketPath } from "../../src/domain/items/acquisitionRouteBuckets";
+import { classifyRouteAvailability, type AcquisitionAvailability } from "../../src/domain/items/routeAvailabilityClassification";
+import { writeFileAtomically } from "../lib/warframeItemsData";
+import {
+    applyFarmingPlannerOverrides,
+    FARMING_OVERRIDE_ENTITY_KINDS,
+    FarmingPlannerOverrideSetSchema,
+} from "../lib/farmingPlannerOverrides";
+import {
+    buildExactCatalogAliasIndex,
+    resolveExactCatalogAlias,
+    buildNormalizedMarketRoutes,
+    buildNormalizedResearchRoutes,
+    buildMaintainerSourceRoutes,
+    buildNormalizedAcquisitionRoutes,
+    reconcileSemanticRouteDuplicates,
+    type CatalogAliasCandidate,
+    OFFICIAL_DROP_TABLE_URL,
+    WARFRAME_WIKI_SYNDICATE_URL,
+    WFCD_REPOSITORY_URL,
+} from "../lib/normalizedAcquisitionRoutes";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "../..");
+const RAW_DROP_DIR = path.join(ROOT, "external/warframe-drop-data/raw");
+const OUTPUT = path.join(ROOT, "public/data/acquisition-routes.v2.auto.json.gz");
+const RELIC_REWARD_IDS_OUTPUT = path.join(ROOT, "src/data/_generated/relic-reward-identities.v2.auto.json");
+const ROUTE_SOURCE_INDEX_OUTPUT = path.join(ROOT, "src/data/_generated/acquisition-route-sources.v2.auto.json");
+const ROUTE_AUDIT_OUTPUT = path.join(ROOT, "src/data/_generated/acquisition-route-audit.v2.auto.json");
+const FARMING_OVERRIDE_FILE = path.join(ROOT, "scripts/data/farmingPlannerOverrides.v1.json");
+const FARMING_SOURCE_OVERRIDES_OUTPUT = path.join(ROOT, "src/data/_generated/farming-source-overrides.v1.auto.json");
+const FARMING_ITEM_OVERRIDES_OUTPUT = path.join(ROOT, "src/data/_generated/farming-item-overrides.v1.auto.json");
+
+const DROP_FILES = [
+    "missionRewards.json",
+    "transientRewards.json",
+    "cetusBountyRewards.json",
+    "solarisBountyRewards.json",
+    "deimosRewards.json",
+    "entratiLabRewards.json",
+    "hexRewards.json",
+    "zarimanRewards.json",
+    "keyRewards.json",
+    "sortieRewards.json",
+    "relics.json",
+    "miscItems.json",
+    "resourceByAvatar.json",
+    "additionalItemByAvatar.json",
+    "blueprintLocations.json",
+    "enemyBlueprintTables.json",
+    "modLocations.json",
+    "enemyModTables.json",
+    "syndicates.json",
+] as const;
+
+const DROP_SOURCE_URLS: Partial<Record<typeof DROP_FILES[number], string>> = {
+    "syndicates.json": WARFRAME_WIKI_SYNDICATE_URL,
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function nonEmptyString(value: unknown): value is string {
+    return typeof value === "string" && value.trim().length > 0;
+}
+
+function normalizeRewardAlias(value: string): string {
+    return value.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function sourceEvidence(source: FarmingSource, dataset: string, pathKey: string, field: string): SourceEvidence {
+    return {
+        source,
+        dataset,
+        recordPath: pathKey,
+        field,
+        confidence: "inferred",
+        sourceUrl: source === "wfcd"
+            ? "https://github.com/WFCD/warframe-items"
+            : "https://github.com/Appl3Tree/Tenno-Hub",
+    };
+}
+
+function catalogAliases(
+    wfcdCatalogFiles: Array<{ name: string; records: unknown }>,
+    publicExportMaps: Array<{ name: string; value: unknown }>,
+    catalog: typeof FULL_CATALOG_BASE,
+): CatalogAliasCandidate[] {
+    const candidates: CatalogAliasCandidate[] = [];
+    const catalogIds = new Set(Object.keys(catalog.recordsById));
+    for (const [catalogId, rawRecord] of Object.entries(catalog.recordsById)) {
+        if (!isRecord(rawRecord)) continue;
+        const lotusPath = catalogId.slice(catalogId.indexOf(":") + 1);
+        if (!lotusPath.startsWith("/Lotus/")) continue;
+        const raw = isRecord(rawRecord.raw) ? rawRecord.raw : {};
+        const wfcd = isRecord(raw.rawWfcd) ? raw.rawWfcd : {};
+        const overframe = isRecord(raw.rawLotus) ? raw.rawLotus : {};
+        const hasExactSourceIdentity =
+            (wfcd.uniqueName === lotusPath) ||
+            (overframe.path === lotusPath) ||
+            (overframe.uniqueName === lotusPath);
+
+        if (wfcd.uniqueName === lotusPath && nonEmptyString(wfcd.name)) {
+            candidates.push({
+                catalogId,
+                lotusPath,
+                alias: wfcd.name,
+                evidence: sourceEvidence("wfcd", "external/warframe-items/raw/All.json", lotusPath, "name"),
+            });
+        }
+        if (wfcd.uniqueName !== lotusPath
+            && (overframe.path === lotusPath || overframe.uniqueName === lotusPath)
+            && nonEmptyString(overframe.name)) {
+            candidates.push({
+                catalogId,
+                lotusPath,
+                alias: overframe.name,
+                evidence: sourceEvidence("overframe", "external/overframe-gg/items.json", lotusPath, "name"),
+            });
+        }
+        if (hasExactSourceIdentity && nonEmptyString(rawRecord.displayName)) {
+            const evidenceSource = wfcd.uniqueName === lotusPath ? "wfcd" : "overframe";
+            candidates.push({
+                catalogId,
+                lotusPath,
+                alias: rawRecord.displayName,
+                evidence: sourceEvidence(evidenceSource, "Tenno-Hub canonical catalog", lotusPath, "displayName"),
+            });
+        }
+        candidates.push({
+            catalogId,
+            lotusPath,
+            alias: lotusPath,
+            evidence: sourceEvidence("wfcd", "exact Lotus-path identity", lotusPath, "uniqueName"),
+        });
+    }
+
+    for (const { name: fileName, records } of wfcdCatalogFiles) {
+        if (!Array.isArray(records)) continue;
+        for (const rawRecord of records) {
+            if (!isRecord(rawRecord) || !nonEmptyString(rawRecord.uniqueName) || !nonEmptyString(rawRecord.name)) continue;
+            const lotusPath = rawRecord.uniqueName;
+            const catalogId = catalogIds.has(`mods:${lotusPath}`)
+                ? `mods:${lotusPath}`
+                : catalogIds.has(`items:${lotusPath}`)
+                    ? `items:${lotusPath}`
+                    : null;
+            if (!catalogId) continue;
+            candidates.push({
+                catalogId,
+                lotusPath,
+                alias: rawRecord.name,
+                evidence: sourceEvidence("wfcd", `external/warframe-items/raw/${fileName}`, lotusPath, "name"),
+            });
+        }
+    }
+
+    for (const { name: fileName, value } of publicExportMaps) {
+        if (!isRecord(value)) continue;
+        for (const [lotusPath, rawRecord] of Object.entries(value)) {
+            if (!isRecord(rawRecord) || !nonEmptyString(rawRecord.name) || !lotusPath.startsWith("/Lotus/")) continue;
+            const catalogId = catalogIds.has(`mods:${lotusPath}`)
+                ? `mods:${lotusPath}`
+                : catalogIds.has(`items:${lotusPath}`)
+                    ? `items:${lotusPath}`
+                    : null;
+            if (!catalogId) continue;
+            candidates.push({
+                catalogId,
+                lotusPath,
+                alias: rawRecord.name,
+                evidence: {
+                    source: "public-export",
+                    dataset: fileName,
+                    recordPath: lotusPath,
+                    field: "name",
+                    confidence: "inferred",
+                    sourceUrl: "https://github.com/calamity-inc/warframe-public-export-plus",
+                },
+            });
+        }
+    }
+    return candidates;
+}
+
+async function sha256File(filePath: string): Promise<string> {
+    return sha256SourceText(await readFile(filePath, "utf8"));
+}
+
+async function main(): Promise<void> {
+    const officialSnapshot = JSON.parse(gunzipSync(await readFile(path.join(ROOT, "scripts/data/official-drop-rows.v1.json.gz"))).toString("utf8")) as {
+        schemaVersion: number; sha256: string; rows: OfficialRow[];
+    };
+    if (officialSnapshot.schemaVersion !== 1 || !officialSnapshot.rows.length || !/^[a-f0-9]{64}$/.test(officialSnapshot.sha256)) {
+        throw new Error("The approved official drop-table snapshot is invalid.");
+    }
+    const officialRows = normalizeOfficialMissionRows(officialSnapshot.rows);
+    const rawFiles: Record<string, unknown> = {};
+    const sourceManifests = [];
+    const wfcdCatalogFiles = [] as Array<{ name: string; records: unknown }>;
+    for (const name of DROP_FILES) {
+        const filePath = path.join(RAW_DROP_DIR, name);
+        const content = await readFile(filePath, "utf8");
+        rawFiles[name] = JSON.parse(content) as unknown;
+        sourceManifests.push({
+            source: name === "syndicates.json" ? "warframe-wiki" as const : "wfcd" as const,
+            dataset: `external/warframe-drop-data/raw/${name}`,
+            sha256: sha256SourceText(content),
+            observedDate: "2026-12-12",
+            sourceUrl: DROP_SOURCE_URLS[name] ?? WFCD_REPOSITORY_URL,
+            licenseDisposition: "permitted" as const,
+        });
+    }
+
+    for (const name of ["Mods.json", "Arcanes.json"] as const) {
+        const filePath = path.join(ROOT, "external/warframe-items/raw", name);
+        const content = await readFile(filePath, "utf8");
+        const records: unknown = JSON.parse(content);
+        wfcdCatalogFiles.push({ name, records });
+        sourceManifests.push({
+            source: "wfcd" as const,
+            dataset: `external/warframe-items/raw/${name}`,
+            sha256: sha256SourceText(content),
+            observedDate: "2026-12-13",
+            sourceUrl: "https://github.com/WFCD/warframe-items",
+            licenseDisposition: "permitted" as const,
+        });
+    }
+
+    const identitiesPath = path.join(ROOT, "external/warframe-items/raw/All.json");
+    const identitiesContent = await readFile(identitiesPath, "utf8");
+    const identitiesRecords: unknown = JSON.parse(identitiesContent);
+    wfcdCatalogFiles.push({ name: "All.json", records: identitiesRecords });
+    sourceManifests.push({
+        source: "wfcd" as const,
+        dataset: "external/warframe-items/raw/All.json",
+        sha256: sha256SourceText(identitiesContent),
+        observedDate: "2026-12-13",
+        sourceUrl: "https://github.com/WFCD/warframe-items",
+        licenseDisposition: "permitted" as const,
+    });
+
+    for (const name of ["items.json", "mods.json"] as const) {
+        const filePath = path.join(ROOT, "external/overframe-gg", name);
+        sourceManifests.push({
+            source: "overframe" as const,
+            dataset: `external/overframe-gg/${name}`,
+            sha256: await sha256File(filePath),
+            observedDate: "2026-04-17",
+            sourceUrl: "https://overframe.gg",
+            licenseDisposition: "permitted" as const,
+        });
+    }
+    for (const name of [
+        "src/data/_generated/public-export-items.auto.json",
+        "src/data/_generated/public-export-mods.auto.json",
+    ]) {
+        sourceManifests.push({
+            source: "public-export" as const,
+            dataset: name,
+            sha256: await sha256File(path.join(ROOT, name)),
+            observedDate: "2026-12-09",
+            sourceUrl: "https://github.com/calamity-inc/warframe-public-export-plus",
+            licenseDisposition: "permitted" as const,
+        });
+    }
+    for (const name of [
+        "src/catalog/items/manualAcquisitionByCatalogId.ts",
+        "src/catalog/sources/curatedSources.ts",
+        "scripts/data/farmingPlannerOverrides.v1.json",
+    ]) {
+        sourceManifests.push({
+            source: "maintainer" as const,
+            dataset: name,
+            sha256: await sha256File(path.join(ROOT, name)),
+            observedDate: "2026-12-14",
+            licenseDisposition: "permitted" as const,
+        });
+    }
+    sourceManifests.push({
+        source: "official" as const,
+        dataset: "Digital Extremes published drop tables",
+        sha256: officialSnapshot.sha256,
+        observedDate: "2026-12-14",
+        sourceUrl: OFFICIAL_DROP_TABLE_URL,
+        licenseDisposition: "permitted" as const,
+    });
+    const approvedAlecaFrame = await readApprovedAlecaFrame(ROOT);
+    sourceManifests.push(...approvedAlecaFrame.sources);
+
+    const overrideSet = FarmingPlannerOverrideSetSchema.parse(JSON.parse(await readFile(FARMING_OVERRIDE_FILE, "utf8")));
+    for (const override of overrideSet.overrides.filter((entry) => entry.entity === "item")) {
+        if (!override.targetKey.startsWith("items:/Lotus/")) {
+            throw new Error(`Item override ${override.id} must target an exact Lotus item catalog ID.`);
+        }
+    }
+    const itemOverrideResult = applyFarmingPlannerOverrides({
+        item: FULL_CATALOG_BASE.recordsById as Record<string, unknown>,
+    }, overrideSet, { onlyEntities: ["item"] });
+    const itemOverrideDiagnostics = itemOverrideResult.diagnostics;
+    const staleItemOverrides = itemOverrideDiagnostics.filter((entry) => entry.status === "stale");
+    if (staleItemOverrides.length > 0) {
+        for (const diagnostic of staleItemOverrides) {
+            console.error(`Stale Farming Planner override ${diagnostic.id}: ${diagnostic.message}`);
+        }
+        throw new Error(`${staleItemOverrides.length} item override(s) are stale; review the versioned override file before regenerating planner data.`);
+    }
+    const effectiveCatalog = rebuildFullCatalogFromRecords(itemOverrideResult.collections.item ?? {});
+    // Preserve the public feed's identity joins and official verification IDs.
+    // Approved AlecaFrame routes are already joined by exact Lotus identity.
+    const publicCatalog = buildFullCatalog(false);
+    const aliasIndex = buildExactCatalogAliasIndex(catalogAliases(wfcdCatalogFiles, [
+        { name: "src/data/_generated/public-export-items.auto.json", value: publicExportItems },
+        { name: "src/data/_generated/public-export-mods.auto.json", value: publicExportMods },
+    ], publicCatalog));
+    const built = buildNormalizedAcquisitionRoutes(rawFiles, aliasIndex);
+    const marketRoutes = buildNormalizedMarketRoutes(overframeItems, new Set(Object.keys(publicCatalog.recordsById)));
+    const existingRewardSources = new Set(built.acquisitionRoutes.map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
+    const uniqueMarketRoutes = marketRoutes.filter((route) => !existingRewardSources.has(`${route.rewardItemId}\u0000${route.sourceId}`));
+    const researchInput: unknown = JSON.parse(await readFile(path.join(ROOT, "external/overframe-gg/items.json"), "utf8"));
+    const researchRoutes = buildNormalizedResearchRoutes(researchInput, new Set(Object.keys(effectiveCatalog.recordsById)));
+    const uniqueResearchRoutes = researchRoutes.filter((route) => !existingRewardSources.has(`${route.rewardItemId}\u0000${route.sourceId}`));
+    const routesBeforeMaintainer = [...built.acquisitionRoutes, ...uniqueMarketRoutes, ...uniqueResearchRoutes];
+    const exactRewardSources = new Set(routesBeforeMaintainer.map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
+    const sourceLabelsByReward = new Set(routesBeforeMaintainer.flatMap((route) => {
+        const label = SOURCE_INDEX_BASE[route.sourceId as keyof typeof SOURCE_INDEX_BASE]?.label;
+        return label ? [`${route.rewardItemId}\u0000${label.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase()}`] : [];
+    }));
+    const maintainerRoutes = buildMaintainerSourceRoutes(
+        MANUAL_ACQUISITION_BY_CATALOG_ID,
+        SOURCE_INDEX_BASE,
+        effectiveCatalog.recordsById,
+    );
+    const uniqueMaintainerRoutes = maintainerRoutes.filter((route) => {
+        if (exactRewardSources.has(`${route.rewardItemId}\u0000${route.sourceId}`)) return false;
+        const label = SOURCE_INDEX_BASE[route.sourceId as keyof typeof SOURCE_INDEX_BASE]?.label;
+        const labelKey = label
+            ? `${route.rewardItemId}\u0000${label.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase()}`
+            : "";
+        return !labelKey || !sourceLabelsByReward.has(labelKey);
+    });
+    const curatedVendorResult = buildCuratedSyndicateVendorRoutes(aliasIndex, SOURCE_INDEX_BASE);
+    const existingRoutePairs = new Set([...routesBeforeMaintainer, ...uniqueMaintainerRoutes]
+        .map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
+    const uniqueCuratedVendorRoutes = curatedVendorResult.routes.filter((route) =>
+        !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`)
+        // The Cavalero listing supplies rank and cost details absent from the
+        // generic vendor rows. Reconcile those scoped records as well.
+        || route.evidence.some((e) => e.dataset === "Warframe Wiki: Cavalero"));
+    const uniqueMarketBlueprintRoutes = buildCuratedMarketBlueprintRoutes(effectiveCatalog.recordsById)
+        .filter((route) => !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
+    const resourceRows: unknown = JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Resources.json"), "utf8"));
+    const miningRoutes = buildOpenWorldMiningRoutes(resourceRows, effectiveCatalog.recordsById)
+        .filter((route) => !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
+    const reconciliation = reconcileSemanticRouteDuplicates([
+        ...routesBeforeMaintainer.filter((route) => !(route.rewardItemId === "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA"
+            && route.sourceId === "data:tokens/deimos/grandmother")),
+        ...uniqueMaintainerRoutes,
+        ...uniqueCuratedVendorRoutes,
+        ...uniqueMarketBlueprintRoutes,
+        ...buildCuratedGrendelRoutes(effectiveCatalog.recordsById),
+        ...miningRoutes,
+        ...buildCetusFishProcessingRoutes(effectiveCatalog.recordsById),
+        ...buildFortunaFishProcessingRoutes(effectiveCatalog.recordsById),
+        ...buildPlanetaryResourceRoutes(effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
+        ...buildZarimanAndDeimosResourceRoutes(effectiveCatalog.recordsById),
+        ...buildEntratiTokenExchangeRoutes(effectiveCatalog.recordsById),
+        ...buildSpecialWarframeRoutes(effectiveCatalog.recordsById),
+        ...buildHighImpactResourceRoutes(effectiveCatalog.recordsById),
+        ...buildPriorityResourceRoutes(effectiveCatalog.recordsById),
+    ]);
+    const prerequisiteRecords: Record<string, unknown> = {};
+    for (const route of reconciliation.acquisitionRoutes) {
+        route.prerequisites.forEach((prerequisite, order) => {
+            prerequisiteRecords[`${route.id}#${order}`] = { routeId: route.id, order, ...prerequisite };
+        });
+    }
+    const aliasRecords = Object.fromEntries(reconciliation.acquisitionRoutes.map((route) => [
+        `${route.id}#rewardAlias`,
+        { routeId: route.id, ...route.rewardAlias },
+    ]));
+    const sourcePrerequisiteOverrideResult = applyFarmingPlannerOverrides({
+        source: SOURCE_INDEX_BASE,
+        prerequisite: prerequisiteRecords,
+        alias: aliasRecords,
+    }, overrideSet, { onlyEntities: ["source", "prerequisite", "alias"] });
+    const effectiveSourceIndex = sourcePrerequisiteOverrideResult.collections.source as typeof SOURCE_INDEX_BASE;
+    const prerequisitesByRoute = new Map<string, Array<{ order: number; value: Record<string, unknown> }>>();
+    for (const value of Object.values(sourcePrerequisiteOverrideResult.collections.prerequisite ?? {})) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) continue;
+        const record = value as Record<string, unknown>;
+        if (typeof record.routeId !== "string" || typeof record.order !== "number") continue;
+        const rows = prerequisitesByRoute.get(record.routeId) ?? [];
+        rows.push({ order: record.order, value: record });
+        prerequisitesByRoute.set(record.routeId, rows);
+    }
+    const routesWithPrerequisiteOverrides = reconciliation.acquisitionRoutes.map((route) => ({
+        ...route,
+        prerequisites: (prerequisitesByRoute.get(route.id) ?? [])
+            .sort((a, b) => a.order - b.order)
+            .map(({ value }) => ({ kind: value.kind, id: value.id, ...(value.minimum !== undefined ? { minimum: value.minimum } : {}) })),
+    }));
+    const aliasesByRoute = new Map<string, Record<string, unknown>>();
+    for (const value of Object.values(sourcePrerequisiteOverrideResult.collections.alias ?? {})) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) continue;
+        const record = value as Record<string, unknown>;
+        if (typeof record.routeId !== "string") continue;
+        aliasesByRoute.set(record.routeId, record);
+    }
+    const routesWithAliasOverrides = routesWithPrerequisiteOverrides.map((route) => {
+        const alias = aliasesByRoute.get(route.id);
+        if (!alias) return { ...route, rewardAlias: undefined };
+        return {
+            ...route,
+            rewardAlias: {
+                value: alias.value,
+                scope: alias.scope,
+                sourceDataset: alias.sourceDataset,
+                rationale: alias.rationale,
+                evidence: alias.evidence,
+            },
+        };
+    });
+    const overrideDiagnostics = [
+        ...itemOverrideDiagnostics,
+        ...sourcePrerequisiteOverrideResult.diagnostics,
+    ];
+    const staleOverrides = overrideDiagnostics.filter((entry) => entry.status === "stale");
+    if (staleOverrides.length > 0) {
+        for (const diagnostic of staleOverrides) {
+            console.error(`Stale Farming Planner override ${diagnostic.id}: ${diagnostic.message}`);
+        }
+        throw new Error(`${staleOverrides.length} Farming Planner override(s) are stale; review the versioned override file before regenerating planner data.`);
+    }
+    const overriddenRoutes = routesWithAliasOverrides
+        .map((route) => AcquisitionRouteSchema.parse(route))
+        .sort((a, b) => a.id.localeCompare(b.id));
+    const preparedAlecaRoutes = prepareAlecaFrameRoutes(approvedAlecaFrame.acquisitionRoutes, effectiveSourceIndex);
+    const unresolvedAlecaRoutes = preparedAlecaRoutes.filter((route) => route.sourceKind === "unknown").length;
+    const eligibleAlecaRoutes = approvedAlecaFrame.acquisitionRoutes.filter((route) => !route.context.tableId?.startsWith("relic-location/")
+        || (route.context.refinement === "intact" && route.rewardItemId === route.context.baseRelicId));
+    const originalUnclassifiedAlecaRoutes = eligibleAlecaRoutes.filter((route) => route.sourceKind === "unknown");
+    const preparedAlecaById = new Map(preparedAlecaRoutes.map((route) => [route.id, route]));
+    const alecaSourceNormalization = new Map<string, { before: number; resolved: number; remaining: number; resolvedBySourceKind: Record<string, number> }>();
+    for (const route of originalUnclassifiedAlecaRoutes) {
+        const family = route.context.tableId?.replace(/^json\//, "") ?? "missing source family";
+        const report = alecaSourceNormalization.get(family) ?? { before: 0, resolved: 0, remaining: 0, resolvedBySourceKind: {} };
+        report.before++;
+        const prepared = preparedAlecaById.get(route.id);
+        if (prepared && prepared.sourceKind !== "unknown") {
+            report.resolved++;
+            report.resolvedBySourceKind[prepared.sourceKind] = (report.resolvedBySourceKind[prepared.sourceKind] ?? 0) + 1;
+        } else report.remaining++;
+        alecaSourceNormalization.set(family, report);
+    }
+    const wikiCircuit = buildWikiCircuitRoutes(wikiCircuitSnapshot as WikiCircuitSnapshot,
+        Object.values(effectiveCatalog.recordsById).map((item) => ({ catalogId: item.id, displayName: item.displayName })));
+    console.log(`Wiki Circuit rewards: ${wikiCircuit.routes.length} routes, ${wikiCircuit.unresolved.length} unresolved identities.`);
+    const productionReconciliation = reconcileProductionAcquisition([
+        ...overriddenRoutes, ...preparedAlecaRoutes.filter((route) => route.sourceKind !== "unknown"), ...wikiCircuit.routes,
+    ]);
+    const names = new Map<string, Map<string, typeof effectiveCatalog.recordsById[string]>>();
+    for (const record of Object.values(effectiveCatalog.recordsById)) {
+        if (!record.isDisplayable || !["items", "mods"].includes(record.source) || record.path.startsWith("/Lotus/StoreItems/")) continue;
+        const name = record.displayName.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+        const paths = names.get(name) ?? new Map();
+        if (!paths.has(record.path) || record.source === "mods") paths.set(record.path, record);
+        names.set(name, paths);
+    }
+    const officialCatalogIdMatchesSection = (catalogId: string, section: string) => {
+        if (section === "Mod Drops by Source") return catalogId.startsWith("mods:/");
+        if (["Blueprint/Item Drops by Source", "Resource Drops by Source", "Additional Item Drops by Source", "Additional Item Drops by Avatar"].includes(section)) {
+            return catalogId.startsWith("items:/");
+        }
+        return true;
+    };
+    const resolveOfficialName = (name: string, row: OfficialRow) => {
+        const paths = names.get(name.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase());
+        const eligiblePaths = [...(paths?.values() ?? [])].filter((record) => officialCatalogIdMatchesSection(record.id, row.section));
+        if (eligiblePaths.length === 1) {
+            const record = eligiblePaths[0] ?? null;
+            if (record) {
+                const raw = record.raw as { rawWfcd?: unknown; rawAlecaFrame?: unknown };
+                const evidence: SourceEvidence = { source: raw.rawWfcd ? "wfcd" : raw.rawAlecaFrame ? "alecaframe" : "public-export",
+                    dataset: "Tenno-Hub canonical catalog", recordPath: record.path, field: "displayName", confidence: "verified" };
+                return { status: "resolved" as const, id: record.id, evidence };
+            }
+        }
+        if (eligiblePaths.length > 1) {
+            const verified = resolveVerifiedOfficialIdentity(name, row, eligiblePaths.map((record) => record.id));
+            if (verified) return { status: "resolved" as const, ...verified };
+            return { status: "ambiguous" as const, candidateIds: [...new Set(eligiblePaths.map((record) => record.id))].sort() };
+        }
+
+        // Official reward labels sometimes use a verified source alias rather
+        // than the catalog's display name. Resolve only a unique exact alias;
+        // ambiguous labels remain unassigned for review.
+        const alias = resolveExactCatalogAlias(aliasIndex, name,
+            (candidate) => officialCatalogIdMatchesSection(candidate.catalogId, row.section));
+        if (alias.kind === "resolved") return { status: "resolved" as const, id: alias.candidate.catalogId, evidence: alias.candidate.evidence };
+        if (alias.kind === "ambiguous") return { status: "ambiguous" as const, candidateIds: alias.candidateIds };
+        return { status: "missing" as const };
+    };
+    const resolveOfficial = (name: string, row: OfficialRow) => {
+        const resolution = resolveOfficialName(name, row);
+        return resolution.status === "resolved" ? { id: resolution.id, evidence: resolution.evidence } : null;
+    };
+    const resolveOfficialIdentity = (name: string, row: OfficialRow) => {
+        const resolution = resolveOfficialName(name, row);
+        return resolution.status === "resolved"
+            ? { status: "resolved" as const, id: resolution.id }
+            : resolution.status === "ambiguous"
+                ? { status: "ambiguous" as const, candidateIds: resolution.candidateIds }
+                : { status: "missing" as const };
+    };
+    const officialCheck = reconcileOfficialDropTables(productionReconciliation.routes, officialRows, resolveOfficialIdentity,
+        (sourceId) => Boolean(effectiveSourceIndex[sourceId]));
+    const officialConflicts = new Set(officialCheck.gaps.filter((gap) => gap.reason === "conflicting-official-rows")
+        .flatMap((gap) => gap.candidateIds ?? []));
+    const verifiedRoutes = applyOfficialDropPatches(productionReconciliation.routes, officialCheck.patches, officialCheck.verified)
+        .map((route) => officialConflicts.has(route.id) ? {
+            ...route, chance: { kind: "unknown" as const, reason: "Official rows disagree for this exact context." },
+            evidence: [...route.evidence, { source: "official" as const, dataset: "Digital Extremes published drop tables",
+                field: "drop chance conflict", sourceUrl: OFFICIAL_DROP_TABLE_URL, confidence: "verified" as const }],
+        } : route);
+    const unmatchedRowIndexes = new Set(officialCheck.gaps.filter((gap) => gap.rowIndex !== undefined).map((gap) => gap.rowIndex!));
+    const officialAdditionReport = buildOfficialRouteAdditionReport(verifiedRoutes, officialRows, resolveOfficial, effectiveSourceIndex, unmatchedRowIndexes);
+    const officialAdditions = officialAdditionReport.routes;
+    const additionRowIndexes = new Set(officialAdditionReport.coveredRowIndexes);
+    const conflictingAdditionRowIndexes = new Set(officialAdditionReport.conflictingRowIndexes);
+    const rowsResolvedByAddition = officialAdditionReport.coveredRowIndexes.filter((rowIndex) => unmatchedRowIndexes.has(rowIndex)).length;
+    const unresolvedOfficialGaps = officialCheck.gaps
+        .filter((gap) => gap.rowIndex === undefined || !additionRowIndexes.has(gap.rowIndex))
+        .map((gap) => gap.rowIndex !== undefined && conflictingAdditionRowIndexes.has(gap.rowIndex)
+            ? { ...gap, reason: "conflicting-official-rows" } : gap);
+    const unresolvedOfficialGapCounts = unresolvedOfficialGaps.reduce<Record<string, number>>((counts, gap) => {
+        counts[gap.reason] = (counts[gap.reason] ?? 0) + 1;
+        return counts;
+    }, {});
+    const officialRoutes = [...verifiedRoutes, ...officialAdditions];
+    const storeRoutes = projectRecipeStoreRoutes(officialRoutes, Object.values(effectiveCatalog.recordsById));
+    const relicAcquisitionRoutes = buildOfficialRelicAcquisitionRoutes(officialRows, officialRoutes, effectiveSourceIndex,
+        new Set(relicVaultStatus.vaulted), new Set(relicVaultStatus.baro));
+    const finalReconciliation = reconcileProductionAcquisition([...officialRoutes, ...storeRoutes, ...relicAcquisitionRoutes]);
+    const finalRouteOverrides = applyFarmingPlannerOverrides({
+        route: Object.fromEntries(finalReconciliation.routes.map((route) => [route.id, route])),
+    }, overrideSet, { onlyEntities: ["route"] });
+    const staleRoutes = finalRouteOverrides.diagnostics.filter((entry) => entry.status === "stale");
+    if (staleRoutes.length) throw new Error(`Stale route overrides: ${staleRoutes.map((entry) => `${entry.id}: ${entry.message}`).join("; ")}`);
+    const publishableRoutes = Object.values(finalRouteOverrides.collections.route ?? {})
+        .map((route) => AcquisitionRouteSchema.parse(route)).sort((a, b) => a.id.localeCompare(b.id));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-inputs.v1.auto.json"),
+        JSON.stringify(buildAcquisitionInputIndex(publishableRoutes)));
+    const relicTables = buildReconciledRelicTables(publishableRoutes, effectiveCatalog.recordsById);
+    const relicInventoryIds: Record<string, string[]> = {};
+    const relicBaseIds = new Map<string, string>();
+    for (const route of publishableRoutes) {
+        if (route.sourceKind !== "relic" || !route.context.baseRelicId) continue;
+        const previousBase = relicBaseIds.get(route.sourceId);
+        if (previousBase && previousBase !== route.context.baseRelicId && /^data:relic\//.test(route.sourceId))
+            throw new Error(`Conflicting base relic identities for ${route.sourceId}`);
+        relicBaseIds.set(route.sourceId, route.context.baseRelicId);
+        const ids = relicInventoryIds[route.sourceId] ??= [];
+        for (const id of [route.context.baseRelicId, ...route.inputs.map((input) => input.itemId)]) {
+            if (!ids.includes(id)) ids.push(id);
+        }
+    }
+    for (const [sourceId, ids] of Object.entries(relicInventoryIds)) {
+        const base = relicBaseIds.get(sourceId);
+        ids.sort((a, b) => Number(b === base) - Number(a === base) || a.localeCompare(b));
+    }
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-relic-inventory-ids.v1.auto.json"),
+        JSON.stringify(Object.fromEntries(Object.entries(relicInventoryIds).sort(([a], [b]) => a.localeCompare(b)))));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-relics.v1.auto.json"), JSON.stringify(relicTables));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-route-access.v2.auto.json"), JSON.stringify(packFarmingRouteAccess(buildFarmingRouteAccess(publishableRoutes, effectiveSourceIndex))));
+    console.log(`AlecaFrame reconciliation: ${unresolvedAlecaRoutes} unclassified source rows retained in the build report, ${productionReconciliation.merged} duplicate contexts merged, ${productionReconciliation.conflicts} unresolved field conflicts, ${productionReconciliation.resolvedConflicts} conflicts resolved by priority.`);
+
+    const catalogIds = new Set(Object.keys(effectiveCatalog.recordsById));
+    const sourceIds = new Set(Object.keys(effectiveSourceIndex));
+    const routeIds = new Set<string>();
+    const rewardCategories = new Map<string, Set<string>>();
+    const routeCountsByKind = new Map<string, number>();
+    const routeCountsByChance = new Map<string, number>();
+    const routeCountsByCostKnowledge = new Map<string, number>();
+    const routeCountsByPrerequisiteKnowledge = new Map<string, number>();
+    const routeCountsByAvailability = new Map<string, number>();
+    for (const route of publishableRoutes) {
+        if (!catalogIds.has(route.rewardItemId)) {
+            throw new Error(`Normalized route ${route.id} references an unknown exact reward catalog ID.`);
+        }
+        for (const input of route.inputs) {
+            if (!catalogIds.has(input.itemId)) throw new Error(`Normalized route ${route.id} references an unknown exact input catalog ID.`);
+        }
+        for (const cost of route.costs) {
+            if (cost.currencyId && !cost.currencyId.startsWith("currency:") && !catalogIds.has(cost.currencyId)) {
+                throw new Error(`Normalized route ${route.id} references an unknown exact currency catalog ID.`);
+            }
+        }
+        if (!sourceIds.has(route.sourceId)) {
+            throw new Error(`Normalized route ${route.id} references unknown source ${route.sourceId}: ${JSON.stringify({ rewardItemId: route.rewardItemId, context: route.context, evidence: route.evidence[0] })}`);
+        }
+        if (routeIds.has(route.id)) {
+            throw new Error(`Duplicate normalized route ID ${route.id}: ${JSON.stringify({ rewardItemId: route.rewardItemId, sourceId: route.sourceId, context: route.context, evidence: route.evidence[0] })}`);
+        }
+        routeIds.add(route.id);
+        const record = effectiveCatalog.recordsById[route.rewardItemId];
+        const categories = record && Array.isArray(record.categories)
+            ? record.categories.filter(nonEmptyString)
+            : [];
+        const fallbackCategory = route.rewardItemId.startsWith("mods:") ? "Mods" : "unclassified";
+        for (const category of categories.length > 0 ? categories : [fallbackCategory]) {
+            const categoryRewards = rewardCategories.get(category) ?? new Set<string>();
+            categoryRewards.add(route.rewardItemId);
+            rewardCategories.set(category, categoryRewards);
+        }
+        routeCountsByKind.set(route.sourceKind, (routeCountsByKind.get(route.sourceKind) ?? 0) + 1);
+        routeCountsByChance.set(route.chance.kind, (routeCountsByChance.get(route.chance.kind) ?? 0) + 1);
+        routeCountsByCostKnowledge.set(route.costsDisposition, (routeCountsByCostKnowledge.get(route.costsDisposition) ?? 0) + 1);
+        routeCountsByPrerequisiteKnowledge.set(route.prerequisitesDisposition, (routeCountsByPrerequisiteKnowledge.get(route.prerequisitesDisposition) ?? 0) + 1);
+        routeCountsByAvailability.set(route.availability, (routeCountsByAvailability.get(route.availability) ?? 0) + 1);
+    }
+
+    const resolutionTotals = Object.values(built.diagnosticsByDataset).reduce((totals, stats) => ({
+        rows: totals.rows + stats.rows,
+        resolved: totals.resolved + stats.resolved,
+        missing: totals.missing + stats.missing,
+        ambiguous: totals.ambiguous + stats.ambiguous,
+    }), { rows: 0, resolved: 0, missing: 0, ambiguous: 0 });
+    const routedCatalogIds = new Set(publishableRoutes.map((route) => route.rewardItemId));
+    const displayableCatalogIds = effectiveCatalog.displayableInventoryItemIds;
+    const routedDisplayableCatalogIds = new Set(displayableCatalogIds.filter((catalogId) => routedCatalogIds.has(catalogId)));
+    const displayableByCategory = new Map<string, Set<string>>();
+    for (const catalogId of displayableCatalogIds) {
+        const record = effectiveCatalog.recordsById[catalogId];
+        const categories = record && Array.isArray(record.categories)
+            ? record.categories.filter(nonEmptyString)
+            : [catalogId.startsWith("mods:") ? "Mods" : "unclassified"];
+        for (const category of categories.length > 0 ? categories : ["unclassified"]) {
+            const categoryItems = displayableByCategory.get(category) ?? new Set<string>();
+            categoryItems.add(catalogId);
+            displayableByCategory.set(category, categoryItems);
+        }
+    }
+    const catalogCoverageByCategory = Object.fromEntries([...displayableByCategory.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([category, catalogIdsInCategory]) => {
+            const withRoutes = [...catalogIdsInCategory].filter((catalogId) => routedCatalogIds.has(catalogId)).length;
+            return [category, {
+                total: catalogIdsInCategory.size,
+                withRoutes,
+                withoutRoutes: catalogIdsInCategory.size - withRoutes,
+            }];
+        }));
+    const explicitlyUnavailableIds = new Set<string>();
+    const internalIds = new Set<string>();
+    const legacySourcesById = new Map<string, string[]>();
+    if (isRecord(legacyAcquisitionIndex)) {
+        const legacySourcePool = Array.isArray(legacyAcquisitionIndex.sourcePool)
+            ? legacyAcquisitionIndex.sourcePool.filter(nonEmptyString)
+            : [];
+        const legacyByCatalogId = isRecord(legacyAcquisitionIndex.byCatalogId)
+            ? legacyAcquisitionIndex.byCatalogId
+            : {};
+        for (const [catalogId, rawIndices] of Object.entries(legacyByCatalogId)) {
+            if (!displayableCatalogIds.includes(catalogId) || !Array.isArray(rawIndices)) continue;
+            const sourceIds = rawIndices
+                .filter((index): index is number => typeof index === "number" && Number.isInteger(index) && index >= 0)
+                .map((index) => legacySourcePool[index])
+                .filter(nonEmptyString);
+            legacySourcesById.set(catalogId, sourceIds);
+            if (sourceIds.some((sourceId) => sourceId === "data:system/set-bonus-record" || sourceId === "data:unobtainable/dev-only")) {
+                internalIds.add(catalogId);
+            } else if (sourceIds.some((sourceId) => sourceId.startsWith("data:unobtainable/"))) {
+                explicitlyUnavailableIds.add(catalogId);
+            }
+        }
+    }
+    const noRouteIds = displayableCatalogIds.filter((catalogId) => !routedCatalogIds.has(catalogId));
+    const coverageReport = buildFarmingCoverageReport({
+        ids: displayableCatalogIds,
+        items: effectiveCatalog.recordsById,
+        routes: publishableRoutes,
+        recipeOutputs: new Set([...craftingProducts.recipes.map((recipe) => recipe.outputItemId), ...approvedAlecaFrame.recipes.map((recipe) => recipe.outputItemId)]),
+        recipeInputs: new Set([...craftingProducts.recipes.flatMap((recipe) => recipe.components.map((component) => component.itemId)),
+            ...approvedAlecaFrame.recipes.flatMap((recipe) => recipe.ingredients.map((component) => component.itemId))]),
+        legacySources: legacySourcesById,
+    });
+    const noRouteClassifications = {
+        internal: noRouteIds.filter((catalogId) => internalIds.has(catalogId)).length,
+        explicitlyUnavailable: noRouteIds.filter((catalogId) => !internalIds.has(catalogId) && explicitlyUnavailableIds.has(catalogId)).length,
+        unclassifiedGap: noRouteIds.filter((catalogId) => !internalIds.has(catalogId) && !explicitlyUnavailableIds.has(catalogId)).length,
+    };
+    const retiredRouteCatalogIds = new Set(publishableRoutes
+        .filter((route) => route.availability === "retired")
+        .map((route) => route.rewardItemId));
+    const routeAudit = {
+        schemaVersion: 2,
+        sources: sourceManifests,
+        baseline: {
+            label: "First exact-ID route pass before All.json alias expansion and structured supplements",
+            sourceRows: 55840,
+            resolvedSourceRows: 34665,
+            unmatchedLabels: 12753,
+            ambiguousLabels: 8422,
+            duplicateRowsRemoved: 281,
+            routeCount: 34384,
+            routeRewardCatalogIds: 2592,
+            displayableCatalogItemsWithRoutes: null,
+            displayableCoverageNote: "The first pass compared all reward IDs to the displayable catalog denominator without checking membership; a comparable subset count is not available.",
+        },
+        deltaFromBaseline: {
+            resolvedSourceRows: resolutionTotals.resolved - 34665,
+            unmatchedLabels: resolutionTotals.missing - 12753,
+            ambiguousLabels: resolutionTotals.ambiguous - 8422,
+            rawDropRouteCount: (publishableRoutes.length - uniqueMarketRoutes.length - uniqueMaintainerRoutes.length) - 34384,
+            allRouteCount: publishableRoutes.length - 34384,
+            routeRewardCatalogIds: routedCatalogIds.size - 2592,
+            displayableCoverage: null,
+        },
+        current: {
+            rawSourceRows: resolutionTotals.rows,
+            resolvedSourceRows: resolutionTotals.resolved,
+            unmatchedLabels: resolutionTotals.missing,
+            ambiguousLabels: resolutionTotals.ambiguous,
+            addedMarketRoutes: uniqueMarketRoutes.length,
+            addedMaintainerRoutes: uniqueMaintainerRoutes.length,
+            duplicateRowsRemoved: reconciliation.duplicateRowsRemoved,
+            routeCount: publishableRoutes.length,
+            routeRewardCatalogIds: routedCatalogIds.size,
+            routeRewardCatalogIdsOutsideDisplayable: routedCatalogIds.size - routedDisplayableCatalogIds.size,
+            displayableCatalogItems: displayableCatalogIds.length,
+            catalogItemsWithRoutes: routedDisplayableCatalogIds.size,
+            catalogItemsWithoutRoutes: noRouteIds.length,
+            explicitlyUnavailableCatalogItems: explicitlyUnavailableIds.size,
+            catalogItemsWithRetiredRoutes: retiredRouteCatalogIds.size,
+            internalCatalogItems: internalIds.size,
+            noRouteItemsByStatus: noRouteClassifications,
+            byCatalogCategory: catalogCoverageByCategory,
+            bySourceKind: Object.fromEntries([...routeCountsByKind.entries()].sort(([a], [b]) => a.localeCompare(b))),
+            byChanceKnowledge: Object.fromEntries([...routeCountsByChance.entries()].sort(([a], [b]) => a.localeCompare(b))),
+            byCostKnowledge: Object.fromEntries([...routeCountsByCostKnowledge.entries()].sort(([a], [b]) => a.localeCompare(b))),
+            byPrerequisiteKnowledge: Object.fromEntries([...routeCountsByPrerequisiteKnowledge.entries()].sort(([a], [b]) => a.localeCompare(b))),
+            byAvailability: Object.fromEntries([...routeCountsByAvailability.entries()].sort(([a], [b]) => a.localeCompare(b))),
+            maintainerOverrides: {
+                schemaVersion: overrideSet.schemaVersion,
+                revision: overrideSet.revision,
+                configuredCount: overrideSet.overrides.length,
+                appliedInAcquisitionGenerator: overrideDiagnostics.filter((entry) => entry.status === "applied").length,
+                staleCount: staleOverrides.length,
+                staleIds: staleOverrides.map((entry) => entry.id),
+                byEntity: Object.fromEntries(FARMING_OVERRIDE_ENTITY_KINDS.map((entity) => [
+                    entity,
+                    overrideSet.overrides.filter((entry) => entry.entity === entity).length,
+                ])),
+            },
+            conflicts: {
+                probability: reconciliation.probabilityConflicts,
+                probabilityResolvedByPriority: reconciliation.probabilityConflictsResolvedByPriority,
+                cost: reconciliation.costConflicts,
+                costResolvedByPriority: reconciliation.costConflictsResolvedByPriority,
+                prerequisites: reconciliation.prerequisiteConflicts,
+                prerequisitesResolvedByPriority: reconciliation.prerequisiteConflictsResolvedByPriority,
+                availability: reconciliation.availabilityConflicts,
+                availabilityResolvedByPriority: reconciliation.availabilityConflictsResolvedByPriority,
+            },
+            unresolvedByDataset: built.diagnosticsByDataset,
+        },
+    };
+
+    const normalized = NormalizedAcquisitionRoutesSchema.parse({
+        schemaVersion: 2,
+        sources: sourceManifests,
+        acquisitionRoutes: publishableRoutes,
+    });
+    const serialized = JSON.stringify(normalized);
+    const compressed = gzipSync(Buffer.from(serialized, "utf8"));
+    await writeFileAtomically(OUTPUT, compressed);
+    const availabilityBySource = new Map<string, Set<AcquisitionAvailability>>();
+    for (const route of publishableRoutes) {
+        const states = availabilityBySource.get(route.sourceId) ?? new Set<AcquisitionAvailability>();
+        states.add(classifyRouteAvailability(route)); availabilityBySource.set(route.sourceId, states);
+    }
+    const bySource = Object.fromEntries([...availabilityBySource.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, states]) => {
+        // A known route does not establish availability for other rewards from
+        // the same source. Only promote a unanimous, fully known source.
+        const values = [...states];
+        return [id, values.length === 1 ? values[0] : "unknown"];
+    }).filter(([, state]) => state !== "unknown"));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/acquisition-source-availability.v1.auto.json"), JSON.stringify({ schemaVersion: 1, bySource }));
+    const missionModes = new Map<string, Map<string, [string, boolean]>>();
+    for (const route of publishableRoutes) {
+        const context = route.context;
+        if (route.sourceKind !== "mission" || context.nodeId !== route.sourceId || !context.gameMode || context.difficulty || context.variant) continue;
+        const modes = missionModes.get(route.sourceId) ?? new Map<string, [string, boolean]>();
+        const mode: [string, boolean] = [context.gameMode, context.isEvent ?? false];
+        modes.set(JSON.stringify(mode), mode); missionModes.set(route.sourceId, modes);
+    }
+    const byNode = Object.fromEntries([...missionModes].sort(([a], [b]) => a.localeCompare(b))
+        .map(([id, modes]) => [id, [...modes.values()].sort(([a, x], [b, y]) => a.localeCompare(b) || Number(x) - Number(y))]));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/acquisition-mission-identities.v1.auto.json"), JSON.stringify({ schemaVersion: 1, byNode }));
+    const buckets: typeof publishableRoutes[] = Array.from({ length: ACQUISITION_BUCKET_COUNT }, () => []);
+    for (const route of publishableRoutes) buckets[acquisitionBucketForId(route.rewardItemId)]!.push(route);
+    for (let bucket = 0; bucket < buckets.length; bucket++) {
+        const payload = JSON.stringify({ schemaVersion: 1, bucket, routes: buckets[bucket] });
+        await writeFileAtomically(path.join(ROOT, "public", acquisitionBucketPath(bucket)), gzipSync(Buffer.from(payload, "utf8")));
+    }
+    const relicRewardIdentities = new Map<string, [string, string, string]>();
+    for (const route of publishableRoutes) {
+        if (route.sourceKind !== "relic" || route.context.refinement !== "intact") continue;
+        const normalizedAlias = normalizeRewardAlias(route.rewardAlias.value);
+        const identity = [route.sourceId, normalizedAlias, route.rewardItemId] as [string, string, string];
+        relicRewardIdentities.set(JSON.stringify(identity), identity);
+    }
+    const relicRewardIdentityRows = [...relicRewardIdentities.values()].sort((a, b) =>
+        a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]) || a[2].localeCompare(b[2]));
+    await writeFileAtomically(RELIC_REWARD_IDS_OUTPUT, JSON.stringify(relicRewardIdentityRows));
+    const sourcePool = [...new Set(publishableRoutes.map((route) => route.sourceId))].sort((a, b) => a.localeCompare(b));
+    const sourceIndexById = new Map(sourcePool.map((sourceId, index) => [sourceId, index]));
+    const sourceIdsByReward = new Map<string, Set<string>>();
+    for (const route of publishableRoutes) {
+        const sourceIds = sourceIdsByReward.get(route.rewardItemId) ?? new Set<string>();
+        sourceIds.add(route.sourceId);
+        sourceIdsByReward.set(route.rewardItemId, sourceIds);
+    }
+    const compactSourcesByCatalogId = Object.fromEntries([...sourceIdsByReward.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([catalogId, sourceIds]) => [catalogId, [...sourceIds]
+            .map((sourceId) => sourceIndexById.get(sourceId)!)
+            .sort((a, b) => a - b)]));
+    const routeSourceIndex = { sourcePool, byCatalogId: compactSourcesByCatalogId };
+    await writeFileAtomically(ROUTE_SOURCE_INDEX_OUTPUT, JSON.stringify(routeSourceIndex));
+    await writeFileAtomically(ROUTE_AUDIT_OUTPUT, JSON.stringify(routeAudit, null, 2));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-gaps.v1.auto.json"), JSON.stringify(coverageReport, null, 2));
+    const unclassifiedByLabel = new Map<string, { count: number; examples: string[] }>();
+    for (const route of preparedAlecaRoutes) {
+        if (route.sourceKind !== "unknown") continue;
+        const key = route.context.locationLabel ?? "Missing location";
+        const row = unclassifiedByLabel.get(key) ?? { count: 0, examples: [] };
+        row.count++;
+        if (row.examples.length < 5) row.examples.push(route.id);
+        unclassifiedByLabel.set(key, row);
+    }
+    const alternateRewardIds = new Set(productionReconciliation.routes.map((route) => route.rewardItemId));
+    const alecaFrameRouteDiagnostics = buildAlecaFrameRouteDiagnostics(
+        preparedAlecaRoutes, new Set(Object.keys(effectiveCatalog.recordsById)), alternateRewardIds,
+    );
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-alecaframe-reconciliation.v1.auto.json"), JSON.stringify({
+        schemaVersion: 1,
+        archiveSha256: approvedAlecaFrame.sources[0]?.sha256,
+        counts: { items: approvedAlecaFrame.items.length, recipes: approvedAlecaFrame.recipes.length,
+            inputRoutes: approvedAlecaFrame.acquisitionRoutes.length, unclassifiedRoutes: unresolvedAlecaRoutes,
+            unclassifiedRoutesBeforeNormalization: originalUnclassifiedAlecaRoutes.length,
+            sourceRoutesResolvedByExactIdentity: originalUnclassifiedAlecaRoutes.length - unresolvedAlecaRoutes,
+            sourceNormalizationByFamily: Object.fromEntries([...alecaSourceNormalization].sort(([a], [b]) => a.localeCompare(b))),
+            excludedRelicLocationVariants: approvedAlecaFrame.acquisitionRoutes.length - preparedAlecaRoutes.length,
+            mergedContexts: productionReconciliation.merged, conflicts: productionReconciliation.conflicts,
+            conflictsResolvedByPriority: productionReconciliation.resolvedConflicts },
+        unclassified: Object.fromEntries([...unclassifiedByLabel].sort(([a], [b]) => a.localeCompare(b))),
+        unclassifiedDiagnostics: alecaFrameRouteDiagnostics,
+    }, null, 2));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-official-reconciliation.v1.auto.json"), JSON.stringify({
+        schemaVersion: 1, sourceSha256: officialSnapshot.sha256, parsedBySection: officialSnapshot.sections,
+        ...officialCheck.report, addedRoutes: officialAdditions.length,
+        additionsWithheldForOfficialConflicts: officialAdditionReport.conflictingRowIndexes.length,
+        rowsResolvedByOfficialAdditions: rowsResolvedByAddition,
+        rowsCoveredByOfficialEvidence: officialCheck.report.matched + rowsResolvedByAddition,
+        unmatchedAfterOfficialAdditions: Math.max(0, officialCheck.report.unmatched - rowsResolvedByAddition),
+        unresolvedGapCountsByReason: unresolvedOfficialGapCounts,
+        limitations: ["Only exact reward identities and matching source contexts are verified.",
+            "Unmatched official rows do not establish unavailability."],
+    }, null, 2));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-official-gaps.v1.auto.json.gz"),
+        gzipSync(JSON.stringify({ schemaVersion: 1, sourceSha256: officialSnapshot.sha256, gaps: unresolvedOfficialGaps }), { level: 9 }));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-vendor-route-integration.v1.auto.json"), JSON.stringify({
+        schemaVersion: 1,
+        generatedRoutes: uniqueCuratedVendorRoutes.length,
+        alreadyRepresented: curatedVendorResult.routes.length - uniqueCuratedVendorRoutes.length,
+        bySource: curatedVendorResult.bySource,
+        unresolvedByReason: curatedVendorResult.diagnostics.reduce<Record<string, number>>((counts, row) => {
+            counts[row.reason] = (counts[row.reason] ?? 0) + 1;
+            return counts;
+        }, {}),
+        unresolvedOffers: curatedVendorResult.diagnostics,
+    }, null, 2));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/internal-farming-exceptions.v1.auto.json"), JSON.stringify({
+        schemaVersion: 1, ids: coverageReport.gaps.filter((gap) => gap.cause === "internal"
+            && !isInternalFarmingRecord(gap.id, gap.name) && !isMissionLaunchDescriptor(gap.id, gap.categories)).map((gap) => gap.id).sort(),
+    }));
+    await writeFileAtomically(FARMING_SOURCE_OVERRIDES_OUTPUT, JSON.stringify({
+        schemaVersion: 1,
+        revision: overrideSet.revision,
+        overrides: overrideSet.overrides.filter((entry) => entry.entity === "source"),
+    }));
+    await writeFileAtomically(FARMING_ITEM_OVERRIDES_OUTPUT, JSON.stringify({
+        schemaVersion: 1,
+        revision: overrideSet.revision,
+        overrides: overrideSet.overrides.filter((entry) => entry.entity === "item"),
+    }));
+
+    console.log(`Normalized acquisition routes: ${publishableRoutes.length} exact-ID routes written.`);
+    console.log(`Compressed route snapshot: ${compressed.byteLength} bytes; exact intact-relic reward identities: ${relicRewardIdentityRows.length}.`);
+    console.log(`Compact source index: ${sourcePool.length} unique source IDs across ${sourceIdsByReward.size} rewards.`);
+    console.log(`Distinct route reward IDs: ${routedCatalogIds.size} total; ${routedDisplayableCatalogIds.size}/${displayableCatalogIds.length} displayable; ${routedCatalogIds.size - routedDisplayableCatalogIds.size} outside the displayable inventory set.`);
+    for (const [category, rewards] of [...rewardCategories.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+        console.log(`  reward category ${category}: ${rewards.size} distinct exact IDs.`);
+    }
+    console.log(`Routes by source kind: ${JSON.stringify(Object.fromEntries([...routeCountsByKind.entries()].sort(([a], [b]) => a.localeCompare(b))))}`);
+    console.log(`Routes by chance knowledge: ${JSON.stringify(Object.fromEntries([...routeCountsByChance.entries()].sort(([a], [b]) => a.localeCompare(b))))}`);
+    console.log(`Routes by cost knowledge: ${JSON.stringify(Object.fromEntries([...routeCountsByCostKnowledge.entries()].sort(([a], [b]) => a.localeCompare(b))))}`);
+    console.log(`Routes by prerequisite knowledge: ${JSON.stringify(Object.fromEntries([...routeCountsByPrerequisiteKnowledge.entries()].sort(([a], [b]) => a.localeCompare(b))))}`);
+    console.log(`Routes by availability knowledge: ${JSON.stringify(Object.fromEntries([...routeCountsByAvailability.entries()].sort(([a], [b]) => a.localeCompare(b))))}`);
+    console.log(`Semantic route reconciliation: ${reconciliation.duplicateRowsRemoved} duplicate rows removed; conflicts left unknown: ${reconciliation.probabilityConflicts} probability, ${reconciliation.costConflicts} cost, ${reconciliation.prerequisiteConflicts} prerequisite, ${reconciliation.availabilityConflicts} availability; resolved by source priority: ${reconciliation.probabilityConflictsResolvedByPriority} probability, ${reconciliation.costConflictsResolvedByPriority} cost, ${reconciliation.prerequisiteConflictsResolvedByPriority} prerequisite, ${reconciliation.availabilityConflictsResolvedByPriority} availability.`);
+    console.log(`Explicit Overframe Market price routes: ${uniqueMarketRoutes.length} added (${marketRoutes.length - uniqueMarketRoutes.length} already covered by a richer exact source route).`);
+    console.log(`Explicit Overframe Clan research routes: ${uniqueResearchRoutes.length} added (${researchRoutes.length - uniqueResearchRoutes.length} already covered).`);
+    console.log(`Evidence-backed curated vendor routes: ${uniqueCuratedVendorRoutes.length} added (${curatedVendorResult.routes.length - uniqueCuratedVendorRoutes.length} already represented).`);
+    console.log(`Curated vendor routes by source: ${JSON.stringify(curatedVendorResult.bySource)}; unresolved offers: ${curatedVendorResult.diagnostics.length}.`);
+    console.log(`Explicit maintainer source routes: ${uniqueMaintainerRoutes.length} added (${maintainerRoutes.length - uniqueMaintainerRoutes.length} already represented by an exact source or source label).`);
+    console.log(`Reward label resolution: ${resolutionTotals.resolved}/${resolutionTotals.rows} resolved; ${resolutionTotals.missing} unmatched; ${resolutionTotals.ambiguous} ambiguous.`);
+    console.log(`Dataset-wide audit report: ${ROUTE_AUDIT_OUTPUT}`);
+    for (const [dataset, stats] of Object.entries(built.diagnosticsByDataset).sort(([a], [b]) => a.localeCompare(b))) {
+        console.log(`  ${dataset}: ${stats.resolved}/${stats.rows} resolved; ${stats.missing} unmatched; ${stats.ambiguous} ambiguous.`);
+        const topLabels = (counts: Record<string, number>) => Object.entries(counts)
+            .sort(([labelA, countA], [labelB, countB]) => countB - countA || labelA.localeCompare(labelB))
+            .slice(0, 8)
+            .map(([label, count]) => `${label} (${count})`);
+        const missingSamples = topLabels(stats.missingLabelCounts);
+        const ambiguousSamples = topLabels(stats.ambiguousLabelCounts);
+        if (missingSamples.length > 0) console.log(`    unmatched labels: ${missingSamples.join("; ")}`);
+        if (ambiguousSamples.length > 0) console.log(`    ambiguous labels: ${ambiguousSamples.join("; ")}`);
+    }
+    console.log(`Written to ${OUTPUT}`);
+}
+
+main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+});

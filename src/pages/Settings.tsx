@@ -12,6 +12,10 @@ import {
     useAppTheme,
     type AppTheme,
 } from "../lib/settingsPreferences";
+import {
+    setFarmingPlannerPreferences,
+    useFarmingPlannerPreferences,
+} from "../lib/farmingPlannerPreferences";
 
 // Common timezone options
 const TIMEZONE_OPTIONS = [
@@ -122,6 +126,7 @@ export default function Settings() {
     const hiddenCategories = getHiddenWorldStateCategories();
 
     const theme = useAppTheme();
+    const farmingPreferences = useFarmingPlannerPreferences();
     const [compact, setCompact]     = useState(getCompactRows);
     const [timezone, setTimezone]   = useState(getStoredTimezone);
 
@@ -194,6 +199,38 @@ export default function Settings() {
                                 />
                                 <CompactPreview compact={compact} />
                             </div>
+                        </div>
+                    </SettingsSection>
+
+                    <SettingsSection
+                        title="Farming Planner"
+                        description="Control how farming recommendations handle progression locks and spoiler-sensitive regions."
+                    >
+                        <div className="space-y-4">
+                            <div>
+                                <label htmlFor="farming-accessibility-mode" className="text-sm text-[color:var(--wf-text)]">
+                                    Progression access
+                                </label>
+                                <select
+                                    id="farming-accessibility-mode"
+                                    value={farmingPreferences.accessibilityMode}
+                                    onChange={(event) => setFarmingPlannerPreferences({ accessibilityMode: event.target.value as typeof farmingPreferences.accessibilityMode })}
+                                    className="mt-1.5 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    <option value="accessible-only">Accessible only</option>
+                                    <option value="prioritize-accessible">Prioritize accessible</option>
+                                    <option value="ignore-prerequisites">Ignore prerequisites</option>
+                                </select>
+                                <p className="mt-1.5 text-xs text-[color:var(--wf-text-muted)]">
+                                    Accessible only hides locked routes. Prioritize accessible shows them after routes you can use now. Ignore prerequisites includes known locked routes and labels their gates.
+                                </p>
+                            </div>
+                            <Toggle
+                                checked={farmingPreferences.spoilerProtection}
+                                onChange={(spoilerProtection) => setFarmingPlannerPreferences({ spoilerProtection })}
+                                label="Spoiler protection"
+                                description="Keep Tau and Duviri charts and route details hidden until their existing quest gates are marked complete. Turning this off never changes progression requirements."
+                            />
                         </div>
                     </SettingsSection>
 

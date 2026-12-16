@@ -10,7 +10,7 @@ import { STAR_CHART_SOURCE_ID_TO_NODE_ID } from "../domain/catalog/starChart/nod
 // uses internal canonical IDs (e.g. "syndicate_arbiters_of_hexis"). Unknown
 // tags are skipped during import.
 // ---------------------------------------------------------------------------
-const AFFILIATION_TAG_TO_SYNDICATE_ID: Record<string, string> = {
+export const AFFILIATION_TAG_TO_SYNDICATE_ID: Record<string, string> = {
     // Relay faction syndicates
     "SteelMeridianSyndicate":   "syndicate_steel_meridian",
     "ArbitersSyndicate":        "syndicate_arbiters_of_hexis",
@@ -94,14 +94,14 @@ const DAILY_STANDING_KEY_MAP: Array<{
 ];
 
 /** Maximum achievable rank per canonical syndicate ID. */
-const SYNDICATE_MAX_RANK: Record<string, number> = {    "syndicate_nightwave":          180,
+export const SYNDICATE_MAX_RANK: Record<string, number> = {    "syndicate_nightwave":          180,
     "syndicate_necraloid":          3,
     "syndicate_kahls_garrison":     5,
     // All others default to 5 (handled below)
 };
 
 /** Minimum rank per canonical syndicate ID (relay factions can go negative). */
-const SYNDICATE_MIN_RANK: Record<string, number> = {
+export const SYNDICATE_MIN_RANK: Record<string, number> = {
     "syndicate_steel_meridian":     -2,
     "syndicate_arbiters_of_hexis":  -2,
     "syndicate_cephalon_suda":      -2,
