@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D422 - Seeded two-mod cross-class holdout
+
+Sampled 64 exact legal two-mod replacements around each D401 Braton Prime, Lex Prime, and Gram Prime optimizer candidate under its saved target and Realistic strict `[0,5s)` objective. None of 192 sampled builds improved the 72,455.87 / 320,619.35 / 12,015.06 DPS baselines. The sample examined 372 of 129,612 raw proposals (0.287%); best samples scored 54,158.90 / 217,996.13 / 8,671.86 DPS. Full optimizer results reproduced each saved baseline. Desktop Node optimizer/scoring times were 100.8s/33.7s, 131.1s/2.8s, and 444.8s/45.1s, respectively; these are not browser Worker timings. This is a sparse miss check, not exhaustive optimality, independent damage validation, or native Underframe parity. Seeded results and reproduction assumptions are in `scripts/fixtures/tennohubD422SharedCandidatePairSample20261215.json` and D422 in the benchmark.
+
 ## D421 - Exact one-mod neighborhood audit for saved candidates
 
 Checked the D401 Braton Prime, Lex Prime, and Gram Prime candidates against all legal one-mod additions, removals, and replacements in the supported damage-mod pool using the current Realistic strict `[0,5s)` scorer. The 72,455.87 / 320,619.35 / 12,015.06 DPS candidates had no improving neighbor across 223 / 353 / 374 legal builds. Best neighbors scored 69,722.38 (Serration → Amalgam Serration), 320,615.31 (Creeping Bullseye → Primed Pistol Gambit), and 11,723.42 (Organ Shatter → Amalgam Organ Shatter), respectively. Gram's 374-neighbor run took about 5m51s in local Node. This is bounded one-mod stability evidence for three saved lists, not global optimality, a full rank/Arcane/Exilus search, or native Underframe parity. The captured list replays and target profiles are in D401; reproduce with `npx tsx scripts/replayFixedWindowComparisonFixture.ts --fixture=scripts/fixtures/tennohubD401UnderframeSharedReplay20261215.json --audit-candidate-neighbors`.
