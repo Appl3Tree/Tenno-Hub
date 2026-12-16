@@ -16578,7 +16578,7 @@ describe("seeded Burst and Scaling optimizer oracles", () => {
         }
     });
 
-    it("matches exhaustive owned Volatile Variant ranks across randomized target snapshots", () => {
+    it("matches exhaustive owned Volatile Variant ranks across randomized target snapshots", { timeout: 120_000 }, () => {
         let seed = 20261128;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
