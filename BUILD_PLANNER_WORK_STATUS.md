@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D425 - Current-source Braton mixed-defense Expected TTK replay and neighborhood
+
+On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the captured Braton Prime Underframe list scored 32.0000s Expected TTK and the current optimizer candidate scored 3.1426217s (90.18% lower). Both builds fit eight slots and three Forma. The optimizer evaluated 557 candidates in 633.207s. A current-source exact legal one-mod audit scored all 224 additions, removals, and max-rank replacements; none improved the candidate, and the best neighbor is the same build and score. This is one bounded common-model build-choice result, not native Underframe parity, independent scorer validation, or global optimality. The replay and audit summary are in `scripts/fixtures/tennohubD425BratonCorpusCurrentSourceExpectedTtkReplay20261215.json`; reproduction is under D425 in the benchmark.
+
 ## D423 - Current-source Lex mixed-defense Expected TTK replay
 
 On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the captured Lex Prime list scored 60.0s Expected TTK and the current optimizer candidate scored 3.7713s. Both builds are legal at 60/60 with three Forma. The full optimizer evaluated 725 candidates in 176.3s; an exact legal one-mod audit found no improvement across 279 neighbors. The best neighbor is the optimizer build at the same score. This is a bounded common-model comparison, not native Underframe parity, independent scorer validation, or global optimality. Reproduction output is in `scripts/fixtures/tennohubD423LexCorpusCurrentSourceExpectedTtkReplay20261215.json`; commands and limits are recorded in the benchmark.
