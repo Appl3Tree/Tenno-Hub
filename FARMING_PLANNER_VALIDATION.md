@@ -21,7 +21,7 @@ matching Relic Planner goal targets.
 The PR validation workflow checks deterministic generation, source and
 production integrity, the focused shard, recommendation validation and the
 build. Earlier missing checks came from workflows limited to main deployment
-or scheduled/manual refresh. Verify the new remote run on the checkpoint.
+or scheduled/manual refresh. The clean Linux run passed after the checksum correction.
 
 The paired optimizer report retains 22 process timeouts as inconclusive.
 Eight matching assertion failures are enumerated with exact messages in
@@ -31,11 +31,13 @@ in `scripts/data/farmingRegression-failure-signatures.v1.json`. No optimizer
 timeouts were rerun. The proposed exception in work status requires approval
 and excludes changed signatures, material slowdowns and all farming failures.
 
-Git checkpoint `427201c0` contains the implementation. The first two GitHub
-checks failed during regeneration. The second identified source checksums
-that differed with Git line endings. Source text hashes now normalize CRLF
-to LF, with a focused regression test. Workflows also pin Node 22.16.0.
-Verify the next clean Linux run before release review.
+Implementation checkpoint `427201c0` and checksum correction `d3eca67e`.
+The first two GitHub checks failed during regeneration. The second identified
+source checksums that differed with Git line endings. Source text hashes now
+normalize CRLF to LF. Node 22.16.0 is pinned in the workflows.
+[Run 49777665431](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49777665431) passed
+clean checkout regeneration, data and planner validation, and the production
+build on Linux without an installed AlecaFrame application.
 
 ## Previous checkpoint — December 16 (historical)
 

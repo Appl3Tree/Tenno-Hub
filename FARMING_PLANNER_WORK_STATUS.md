@@ -25,9 +25,9 @@ functional acceptance report and explicitly approves delivery.
    inconclusive. The proposed exception below remains unapproved.
 6. Clean checkout generation uses the approved contribution. A read-only
    pull-request workflow was added because existing workflows did not run
-   on this branch. Confirm the remote check for the new checkpoint.
+   on this branch. The clean Linux validation check passed at `d3eca67e`.
 7. Remaining acquisition gaps and unknown gates are documented in the audit.
-   The next task is to verify remote CI, review populated navigation memory,
+   The next task is to review populated navigation memory,
    and investigate high-impact blockers when new evidence exists. Review the
    proposed exception and player-facing limitations before release approval.
 
@@ -56,11 +56,13 @@ The 22 paired process timeouts and 16 explicit test timeouts remain inconclusive
 Their exact cases are recorded in `scripts/data/farmingRegression-production-optimizer-extended.v1.json`.
 No new failure, changed signature, material slowdown or Farming Planner regression is covered.
 
-Git checkpoint `427201c0` contains the implementation. The first two GitHub
-checks failed during regeneration. The second identified source checksums
-that differed with Git line endings. Source text hashes now normalize CRLF
-to LF, with a focused regression test. Workflows also pin Node 22.16.0.
-Verify the next clean Linux run before release review.
+Implementation checkpoint `427201c0` and checksum correction `d3eca67e`.
+The first two GitHub checks failed during regeneration. The second identified
+source checksums that differed with Git line endings. Source text hashes now
+normalize CRLF to LF. Node 22.16.0 is pinned in the workflows.
+[Run 49777665431](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49777665431) passed
+clean checkout regeneration, data and planner validation, and the production
+build on Linux without an installed AlecaFrame application.
 
 ## Previous checkpoint — December 16 (historical)
 
