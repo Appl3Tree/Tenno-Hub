@@ -1,0 +1,554 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Corpus audit target: 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300,
+    "toxinBypassesShields": true
+  },
+  "state": "realistic",
+  "slotCount": 8,
+  "formaLimit": 3,
+  "baseline": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Molten Impact",
+        "rank": 5
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      }
+    ],
+    "score": {
+      "ttkSeconds": 23.999986284274666,
+      "damagePerSecond": 125000.07143611011
+    },
+    "legal": true,
+    "formaUsed": 3
+  },
+  "legalNeighborhoodCount": 293,
+  "bestNeighbor": {
+    "mods": [
+      {
+        "name": "Galvanized Steel",
+        "rank": 10
+      },
+      {
+        "name": "Primed Pressure Point",
+        "rank": 10
+      },
+      {
+        "name": "Volcanic Edge",
+        "rank": 3
+      },
+      {
+        "name": "Molten Impact",
+        "rank": 5
+      },
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Primed Fury",
+        "rank": 10
+      }
+    ],
+    "score": {
+      "ttkSeconds": 23.999986284274666,
+      "damagePerSecond": 125000.07143611011
+    },
+    "change": null
+  },
+  "improved": false,
+  "topNeighbors": [
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 25.610319517571636,
+        "damagePerSecond": 117140.28003210397
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fury",
+        "incoming": "Melee Prowess"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Melee Prowess",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 25.923954425613232,
+        "damagePerSecond": 115723.0857124157
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Organ Shatter",
+        "incoming": "Melee Prowess"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Gladiator Might",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 26,
+        "damagePerSecond": 115384.61538461535
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Organ Shatter",
+        "incoming": "Gladiator Might"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 26.24228995885217,
+        "damagePerSecond": 114319.29167401117
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Organ Shatter",
+        "incoming": "Magnetic Rush"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Magnetic Rush",
+          "rank": 3
+        }
+      ],
+      "score": {
+        "ttkSeconds": 26.82598612745865,
+        "damagePerSecond": 111831.86279699324
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fury",
+        "incoming": "Magnetic Rush"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Berserker Fury",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 26.97616725862525,
+        "damagePerSecond": 111209.27488469626
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fury",
+        "incoming": "Berserker Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Fury",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 26.97616725862525,
+        "damagePerSecond": 111209.27488469626
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fury",
+        "incoming": "Fury"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Gladiator Vice",
+          "rank": 5
+        }
+      ],
+      "score": {
+        "ttkSeconds": 26.97616725862525,
+        "damagePerSecond": 111209.27488469626
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Fury",
+        "incoming": "Gladiator Vice"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "True Steel",
+          "rank": 5
+        },
+        {
+          "name": "Primed Pressure Point",
+          "rank": 10
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 26.99982371642367,
+        "damagePerSecond": 111111.83656266391
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Galvanized Steel",
+        "incoming": "True Steel"
+      }
+    },
+    {
+      "mods": [
+        {
+          "name": "Galvanized Steel",
+          "rank": 10
+        },
+        {
+          "name": "Pressure Point",
+          "rank": 5
+        },
+        {
+          "name": "Volcanic Edge",
+          "rank": 3
+        },
+        {
+          "name": "Molten Impact",
+          "rank": 5
+        },
+        {
+          "name": "Primed Smite Corpus",
+          "rank": 10
+        },
+        {
+          "name": "Galvanized Elementalist",
+          "rank": 10
+        },
+        {
+          "name": "Organ Shatter",
+          "rank": 5
+        },
+        {
+          "name": "Primed Fury",
+          "rank": 10
+        }
+      ],
+      "score": {
+        "ttkSeconds": 26.999823716423673,
+        "damagePerSecond": 111111.83656266375
+      },
+      "change": {
+        "kind": "replace",
+        "outgoing": "Primed Pressure Point",
+        "incoming": "Pressure Point"
+      }
+    }
+  ],
+  "exactScoringElapsedMs": 36013
+}

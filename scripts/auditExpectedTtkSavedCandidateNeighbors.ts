@@ -111,7 +111,11 @@ const eligibleCandidates = candidates.filter((mod) => {
 });
 
 const baselineEntries = profile.tennoHubCandidate.mods.map(({ name, rank }) => {
-    const mod = candidates.find((candidate) => candidate.name.toLowerCase() === name.toLowerCase());
+    const variants = candidates.filter((candidate) => candidate.name.toLowerCase() === name.toLowerCase());
+    const mod = variants.find((candidate) =>
+        !/\/(Beginner|Intermediate|Expert)\//i.test(candidate.path) &&
+        !/(Beginner|Intermediate|Expert)$/i.test(candidate.path),
+    ) ?? variants[0];
     if (!mod) throw new Error(`Candidate mod is unavailable for ${profile.weapon}: ${name}`);
     if (!Number.isInteger(rank) || rank < 0 || rank > mod.fusionLimit) {
         throw new Error(`Candidate rank is invalid for ${name}: ${rank}`);

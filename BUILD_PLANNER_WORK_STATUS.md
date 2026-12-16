@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D426 - Current-source Gram mixed-defense Expected TTK replay and neighborhood
+
+On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the captured Gram Prime Underframe list scored 70.000s Expected TTK and the current optimizer candidate scored 23.99999s (65.71% lower). Both builds fit eight slots and three Forma. The optimizer evaluated 561 candidates in 92.789s. A current-source exact legal one-mod audit scored all 293 additions, removals, and max-rank replacements; none improved the candidate, and the best neighbor is the same build and score. This is a bounded common-model melee-class build-choice signal, not native Underframe parity, independent scorer validation, or global optimality. Replay and audit outputs are `scripts/fixtures/tennohubD426GramCorpusCurrentSourceExpectedTtkReplay20261215.json` and `scripts/fixtures/tennohubD426GramCorpusCurrentSourceExpectedTtkOneModAudit20261215.json`; reproduction is under D426 in the benchmark.
+
 ## D425 - Current-source Braton mixed-defense Expected TTK replay and neighborhood
 
 On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the captured Braton Prime Underframe list scored 32.0000s Expected TTK and the current optimizer candidate scored 3.1426217s (90.18% lower). Both builds fit eight slots and three Forma. The optimizer evaluated 557 candidates in 633.207s. A current-source exact legal one-mod audit scored all 224 additions, removals, and max-rank replacements; none improved the candidate, and the best neighbor is the same build and score. This is one bounded common-model build-choice result, not native Underframe parity, independent scorer validation, or global optimality. The replay and audit summary are in `scripts/fixtures/tennohubD425BratonCorpusCurrentSourceExpectedTtkReplay20261215.json`; reproduction is under D425 in the benchmark.
