@@ -13,6 +13,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { writeFileAtomically } from "../lib/warframeItemsData";
 import { WARFRAME_ALL_COMPONENT_FIELDS, WARFRAME_ALL_TOP_LEVEL_FIELDS } from "./leanFieldContracts";
+import { buildArcaneBrowseEntries, isBrowsableWfcdArcane, type ArcaneBrowseSource } from "../../src/domain/catalog/arcaneBrowseCatalog";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
@@ -130,6 +131,21 @@ async function main(): Promise<void> {
   console.log("Reading", INPUT);
   const raw = JSON.parse(await readFile(INPUT, "utf-8")) as unknown[];
   const lean = raw.map(pruneEntry).filter(Boolean);
+
+  // The Arcanes page uses this snapshot to supplement the legacy Overframe list.
+  // Fail the refresh before publishing if a usable WFCD arcane disappears in aggregation.
+  const arcaneSources = JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Arcanes.json"), "utf-8")) as ArcaneBrowseSource[];
+  if (!Array.isArray(arcaneSources)) throw new Error("WFCD Arcanes.json must be an array");
+  const leanSources = lean.filter((entry): entry is Record<string, unknown> => entry !== null) as ArcaneBrowseSource[];
+  const browsePaths = new Set(buildArcaneBrowseEntries({}, leanSources).map((entry) => entry.path));
+  const missingArcanes = arcaneSources.filter(isBrowsableWfcdArcane).filter((entry) => !browsePaths.has(entry.uniqueName as string));
+  if (missingArcanes.length > 0) {
+    throw new Error(`Lean catalog is missing ${missingArcanes.length} WFCD arcanes: ${missingArcanes.map((entry) => entry.name).join(", ")}`);
+  }
+  if (process.argv.includes("--check")) {
+    console.log(`Arcane browse coverage passed for ${arcaneSources.filter(isBrowsableWfcdArcane).length} WFCD records.`);
+    return;
+  }
 
   const json = JSON.stringify(lean, null, 2);
   await writeFileAtomically(OUTPUT, json);

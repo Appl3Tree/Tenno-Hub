@@ -97,6 +97,12 @@ Each generated file is written to a sibling temporary file and atomically
 replaced after serialization completes, so a failed write does not truncate an
 existing artifact.
 
+The Arcanes page supplements the Overframe list with usable WFCD arcane
+records by their Lotus paths. It uses WFCD names, categories and rank data as
+they change. The lean catalog generator checks that every usable record in
+`Arcanes.json` can appear in the page and fails the refresh if one is missing.
+This check runs as part of `generate:data` and the scheduled data refresh.
+
 The shared Farming Planner recipe adapter also consumes a versioned exact-ID
 product snapshot:
 

@@ -26,6 +26,7 @@ import { useCollectionVirtualWindow } from "../components/collection/useCollecti
 import { getEntityImageUrl } from "../utils/entityImage";
 import { GroupedSourceList } from "../components/sources/GroupedSourceList";
 import { buildCatalogSourceEntries } from "../components/sources/catalogSourceEntries";
+import { buildArcaneBrowseEntries, type ArcaneBrowseEntry as ModEntry, type ArcaneBrowseUpgrade as ModUpgrade } from "../domain/catalog/arcaneBrowseCatalog";
 
 type TagFilterState = "include" | "exclude";
 type OwnershipFilter = "all" | "owned" | "unowned";
@@ -77,27 +78,6 @@ interface AllModEntry {
   description?: string;
   imageName?: string;
   wikiaThumbnail?: string;
-}
-
-interface ModUpgrade {
-  UpgradeType?: string;
-  Value?: number;
-  DisplayAsPercent?: number;
-  LocKeyWordScript?: Record<string, number[] | string | unknown>;
-}
-
-interface ModData {
-  FusionLimit?: string;
-  ItemCompatibility?: string;
-  Upgrades?: ModUpgrade[];
-  ExtraUpgrades?: ModUpgrade[];
-}
-
-interface ModEntry {
-  path: string;
-  name: string;
-  categories?: string[];
-  data?: ModData;
 }
 
 type EnemyDrop = {
@@ -262,16 +242,7 @@ if (Array.isArray(rawLocations)) {
   }
 }
 
-const ALL_ENTRIES: ModEntry[] = Object.entries(MODS_RAW as Record<string, unknown>)
-  .map(([path, value]) => ({ path, ...(value as Record<string, unknown>) }) as ModEntry)
-  .filter((entry) => entry.name && typeof entry.name === "string");
-
-const ARCANE_ENTRIES: ModEntry[] = ALL_ENTRIES.filter(
-  (entry) =>
-    entry.categories?.[0] === "arcane" ||
-    (entry.categories?.[0] === "mod" &&
-      entry.data?.ItemCompatibility === "/Lotus/Powersuits/Operator/OperatorSuit"),
-);
+const ARCANE_ENTRIES = buildArcaneBrowseEntries(MODS_RAW as Record<string, unknown>, ALL_RAW as AllModEntry[]);
 
 function modKey(path: string) {
   return `mods:${path}`;
@@ -312,6 +283,10 @@ function decodeMaxRank(qa: string | undefined): number {
     default:
       return 5;
   }
+}
+
+function getArcaneMaxRank(entry: ModEntry): number {
+  return entry.maxRank ?? decodeMaxRank(entry.data?.FusionLimit);
 }
 
 function labelForUpgradeType(type: string | undefined) {
@@ -607,7 +582,8 @@ function CatalogAcquisitionSection({ catalogId, fallbackDrops, name }: { catalog
   return <DropsSection drops={fallbackDrops} name={name} />;
 }
 
-function classifyArcaneCategory(entry: ModEntry): ArcaneCategory | null {
+function classifyArcaneCategory(entry: ModEntry): ArcaneFilterCategory | null {
+  if (entry.arcaneCategory) return entry.arcaneCategory;
   const compat = entry.data?.ItemCompatibility ?? "";
   if (compat.includes("PlayerPowerSuit")) return "warframe";
   if (compat.includes("OperatorSuit")) return "operator";
@@ -749,7 +725,7 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
   const rankCounts = arcaneRanks[entry.path] ?? {};
   const unknownRankCopies = arcaneUnknownRankCounts[entry.path] ?? 0;
   const data = entry.data;
-  const maxRank = decodeMaxRank(data?.FusionLimit);
+  const maxRank = getArcaneMaxRank(entry);
   const highestOwnedRank = getHighestOwnedArcaneRank(rankCounts);
   const exactCopyCount = Object.values(arcaneRankCounts[entry.path] ?? {})
     .reduce((sum, count) => sum + Math.max(0, Math.floor(Number(count) || 0)), 0);
@@ -992,9 +968,9 @@ export default function ArcanesPage() {
   const filteredArcanes = useMemo(() => {
     const q = normalize(query.trim());
     let list = ARCANE_ENTRIES.filter((entry) => {
-      const category = classifyArcaneCategory(entry) as ArcaneFilterCategory;
-      if (includedCategories.length > 0 && !includedCategories.includes(category)) return false;
-      if (excludedCategories.includes(category)) return false;
+      const category = classifyArcaneCategory(entry);
+      if (includedCategories.length > 0 && (!category || !includedCategories.includes(category))) return false;
+      if (category && excludedCategories.includes(category)) return false;
       return true;
     });
 
@@ -1028,8 +1004,8 @@ export default function ArcanesPage() {
         if (leftRarity !== rightRarity) return sortKey === "rarity-asc" ? leftRarity - rightRarity : rightRarity - leftRarity;
       }
       if (sortKey === "rank-asc" || sortKey === "rank-desc") {
-        const leftRank = ALL_ARCANES_BY_NAME[left.name]?.fusionLimit ?? 0;
-        const rightRank = ALL_ARCANES_BY_NAME[right.name]?.fusionLimit ?? 0;
+        const leftRank = getArcaneMaxRank(left);
+        const rightRank = getArcaneMaxRank(right);
         if (leftRank !== rightRank) return sortKey === "rank-asc" ? leftRank - rightRank : rightRank - leftRank;
       }
       if (sortKey === "owned-rank-asc" || sortKey === "owned-rank-desc") {
@@ -1285,4 +1261,3 @@ export default function ArcanesPage() {
     </div>
   );
 }
-
