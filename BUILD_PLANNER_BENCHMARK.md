@@ -1,3 +1,7 @@
+# D440-OPTIMIZER-TEST-FIXTURES-20261216
+
+Fixed-window tests now allow for observed search runtimes. The five-slot R1 rank oracle uses Serration in place of Piercing Caliber, whose new Puncture-cap effect is unmodeled. The revised fixture passes independently. The full optimizer run started before these test-only edits.
+
 # D439-COORDINATED-FACTION-ELEMENT-CAPACITY-20261216
 
 On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the Acceltra Prime Rocket Explosion fixed-window search previously returned 412,756.90 DPS. A coordinated faction and elemental replacement reaches the 600,000 DPS pool ceiling within eight slots and three Forma. The search screens legal coordinated proposals and exact-scores up to 512 proxy leaders. This is a bounded local regression, not evidence of global optimality or native Underframe parity. Focused Acceltra, Braton, Kuva Ogris and Nataruk tests pass. The complete optimizer suite did not finish. The non-optimizer suite had two failures in unchanged quest and cache tests.

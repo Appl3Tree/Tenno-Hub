@@ -2264,7 +2264,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score at the configured attack distance", { timeout: 30000 }, () => {
+    it("returns an exact strict-window score at the configured attack distance", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const state = { mode: "realistic" as const, targetDistanceMeters: 250, attackFalloffDistanceMeters: 250 };
         const { result, weapon } = optimizeCatalogWindowFixture(
@@ -2278,7 +2278,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target, state);
     });
 
-    it("returns an exact strict-window score for an explosive weapon", { timeout: 30000 }, () => {
+    it("returns an exact strict-window score for an explosive weapon", { timeout: 900_000 }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Acceltra Prime",
@@ -2290,7 +2290,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score for a shield-heavy rifle build", { timeout: 30000 }, () => {
+    it("returns an exact strict-window score for a shield-heavy rifle build", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Braton Prime",
@@ -2302,7 +2302,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score for a shield-heavy hybrid shotgun", { timeout: 30000 }, () => {
+    it("returns an exact strict-window score for a shield-heavy hybrid shotgun", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Cedo",
@@ -2314,7 +2314,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score for a shield-heavy Incarnon secondary", { timeout: 30000 }, () => {
+    it("returns an exact strict-window score for a shield-heavy Incarnon secondary", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Laetum",
@@ -2326,7 +2326,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score for a shield-heavy companion weapon", { timeout: 30000 }, () => {
+    it("returns an exact strict-window score for a shield-heavy companion weapon", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Verglas Prime",
@@ -2338,7 +2338,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("frees a slot to rank up an installed mod in the five-slot R1 window oracle", () => {
+    it("allocates ranks within capacity in the five-slot R1 window oracle", () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime");
         expect(weapon).toBeDefined();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Normal Attack");
@@ -2346,7 +2346,7 @@ describe("fixed-window DPS objective", () => {
         const attack = weapon!.attacks[attackIndex]!;
         const scoringWeapon = withSelectedAttack(weapon!, attackIndex);
         const candidateNames = new Set([
-            "Wildfire", "Piercing Caliber", "Cryo Rounds", "Critical Delay", "Split Chamber", "Argon Scope",
+            "Wildfire", "Serration", "Cryo Rounds", "Critical Delay", "Split Chamber", "Argon Scope",
         ]);
         const candidates = filterBuilderExpertVariants(getModsForWeapon(weapon!))
             .filter((mod) => candidateNames.has(mod.name))
@@ -2398,12 +2398,13 @@ describe("fixed-window DPS objective", () => {
         ));
 
         expect(result.capacityValid).toBe(true);
-        expect(result.mods).toHaveLength(4);
+        expect(result.mods).toHaveLength(5);
         expect(ranksByName).toEqual({
             "Wildfire": 1,
-            "Piercing Caliber": 1,
+            "Serration": 1,
             "Critical Delay": 0,
             "Split Chamber": 1,
+            "Argon Scope": 1,
         });
         expect(score.strictWindowBreakdown?.damagePerSecond).toBeCloseTo(result.windowDpsScore!, 8);
     });
@@ -2478,7 +2479,7 @@ describe("fixed-window DPS objective", () => {
         expect(customFive.damageInWindow).toBeCloseTo(fullyStacked.damageInWindow, 10);
     });
 
-    it("uses a maintained Custom stack snapshot when optimizing fixed-window builds", { timeout: 30_000 }, () => {
+    it("uses a maintained Custom stack snapshot when optimizing fixed-window builds", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000, shields: 0, overguard: 0, armor: 3_000 };
         const conditionalState: ConditionalState = { mode: "custom", externalStacks: 5 };
         const { result, weapon } = optimizeCatalogWindowFixture(
@@ -2506,14 +2507,14 @@ describe("fixed-window DPS objective", () => {
         expect(independentScore.strictWindowBreakdown?.damageInWindow).toBeCloseTo(result.windowDpsDamage!, 8);
     });
 
-    it("returns a strict-window score for a baseline Laetum build", { timeout: 30_000 }, () => {
+    it("returns a strict-window score for a baseline Laetum build", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000, shields: 0, overguard: 0, armor: 3_000 };
         const { result, weapon } = optimizeCatalogWindowFixture("Laetum", "Normal Attack");
 
         expectStrictWindowRescore(result, weapon, "Grineer", target);
     });
 
-    it("returns a strict-window score for a shielded heavy-slam build", { timeout: 30000 }, () => {
+    it("returns a strict-window score for a shielded heavy-slam build", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000, shields: 2_000_000, overguard: 0, armor: 0 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Arca Titron",

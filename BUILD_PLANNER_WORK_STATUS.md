@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D440 - Optimizer regression test maintenance
+
+The full optimizer run passed the corrected fixed-window quality checks and exposed short timeouts on several expensive searches. Updated their limits and replaced the rank-allocation fixture’s unscored Piercing Caliber with Serration. The revised rank oracle passes independently. The full run began before these test-only changes, so its timeout results do not validate the revised suite.
+
 ## D439 - Coordinated faction and elemental capacity changes
 
 Fixed a mixed-defense fixed-window search miss by checking coordinated faction and elemental replacements when the current build lacks a faction mod. Proposals must fit the configured capacity and Forma budget and are accepted only after exact encounter scoring. The Acceltra Prime regression now reaches the 600,000 DPS five-second pool ceiling with a legal build. Updated the Braton quality floor after the armor cap correction, retained the Kuva Ogris quality floor, and increased the Nataruk test timeout for its observed runtime. Focused regressions, TypeScript and ESLint pass. The wider non-optimizer suite had two unrelated failures in unchanged quest and cache tests. The full optimizer suite did not finish, so full-suite validation remains open.
