@@ -6339,6 +6339,22 @@ function refineBuildByExpectedEncounter(
                     "status-duration", "elemental-electricity",
                     "elemental-heat", "elemental-cold", "elemental-toxin", "weapon-tempo", "elemental",
                 ];
+                // Status duration and several distinct elements can jointly
+                // outperform direct damage even when each swap scores poorly.
+                // Reserve these families whenever the candidate pool supports
+                // a duration mod and at least three distinct primary elements.
+                const availableFamilies = new Set(rankedCandidateMoves.flatMap((move) =>
+                    expectedEncounterCandidateFamilies(move.candidate)));
+                if (availableFamilies.has("status-duration") &&
+                    ["elemental-heat", "elemental-cold", "elemental-electricity", "elemental-toxin"]
+                        .filter((family) => availableFamilies.has(family)).length >= 3) {
+                    for (const family of ["status-duration", "elemental-electricity", "elemental-cold", "elemental-toxin", "elemental-heat"]) {
+                        const entry = rankedCandidateMoves.find((move) =>
+                            !highOrderCandidateNames.has(move.candidate.mod.uniqueName) &&
+                            expectedEncounterCandidateFamilies(move.candidate).includes(family));
+                        if (entry) addHighOrderCandidate(entry);
+                    }
+                }
                 for (const family of familyPriority) {
                     for (const candidate of rankedCandidateMoves) {
                         if (!expectedEncounterCandidateFamilies(candidate.candidate).includes(family) ||

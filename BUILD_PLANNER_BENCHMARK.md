@@ -1,3 +1,7 @@
+# D447-D448-DURATION-ELEMENT-PACKAGES-20261216
+
+On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, Broken War previously scored 38.9845s. A bounded legal replay of duration and elemental replacements reached 28s. The shared high-order search now reserves these families when at least three primary elements are available, and the focused optimizer regression passes at or below 28s. Five focused TTK tests pass with the revised search. The current Helstrum Grineer 100k Health / 3,000 requested Armor audit scored 59s with no better one-mod neighbor in 288 legal moves. Earlier 58s results predate the current shared model. These results do not establish global optimality or native parity.
+
 # D446-SOMA-MIXED-DEFENSE-TTK-20261216
 
 The Soma Prime mixed-defense fixture returned 3.9998s against the prior 4.7542s expectation. The regression retains independent rescoring and capacity checks with a 4.7542s upper bound. The desktop test took 1,115s and its timeout was extended.
