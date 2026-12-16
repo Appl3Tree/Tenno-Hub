@@ -1,5 +1,30 @@
 # Farming Planner overhaul work status
 
+## Release approval — December 16, 2026
+
+The user explicitly approved release through PR #473 and the narrow regression
+exception documented below. It covers only the recorded baseline-matched
+assertions and inconclusive timeouts. New failures, changed signatures, material
+performance regressions and Farming Planner regressions remain release blockers.
+The 22 paired process timeouts and 16 explicit test timeouts remain inconclusive.
+
+The candidate at `56db7eae` passed [PR validation](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49866441979)
+and [push validation](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49866420659).
+The branch included `main` at `4dfb572a` when approval was recorded. Check the
+new commit's required checks and current base again before merging.
+
+### Separate follow-up work
+
+- **Acquisition coverage** — investigate unsupported paths by player impact.
+  Unknown evidence and owned-vaulted paths remain explicitly distinguished.
+- **Catalog performance** — reduce duplicated large catalog representations and
+  measure cold main-thread stalls and long-session memory retention.
+- **Build Planner regression debt** — investigate the exact inherited assertion
+  signatures and inconclusive timeouts separately. The exception does not waive
+  new failures or material slowdowns.
+
+After merge, verify the Pages deployment and smoke-test the production workflows.
+
 ## Production acceptance — December 16
 
 The in-app production preview accepted a personal inventory file through the
@@ -16,14 +41,10 @@ and focused tests passed at implementation checkpoint `8f3d3ff0`. Current
 Final validation and the PR checks are recorded with the candidate commit.
 
 **Release blockers** Any new regression or failed final check remains blocking.
-PR #473 stays draft, unmerged and undeployed pending explicit approval.
+The user has approved the exception and authorized delivery.
 
-**Approval requested** The exact inherited assertion and inconclusive timeout
-scope below remains unapproved. Unknown routes and the documented catalog
-loading costs remain limitations for review. No personal snapshot is committed.
-
-**Next task** Review final checks and request the user's decision on the
-proposed exception and delivery.
+**Next task** Verify the release checks, merge PR #473 and validate the deployed
+workflows. No personal snapshot is committed.
 
 ## Previous candidate review — historical, December 16
 
@@ -113,9 +134,9 @@ functional acceptance report and explicitly approves delivery.
    and investigate high-impact blockers when new evidence exists. Review the
    proposed exception and player-facing limitations before release approval.
 
-## Proposed exception scope — approval required
+## Approved exception scope
 
-Only the following baseline-matched assertions are proposed for exception.
+Only the following baseline-matched assertions are covered by the exception.
 Exact messages are recorded in the linked reports.
 
 Optimizer assertions
