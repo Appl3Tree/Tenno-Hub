@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D428 - Seeded Lex mixed-defense Expected TTK two-mod sample
+
+Seed `20261218` sampled 64 exact legal two-mod replacements around the D423 Lex Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The optimizer reproduced the D423 build at 3.771255s Expected TTK; none of the sampled pairs improved it. The sample examined 164 of 54,684 raw pairs (0.300%); the best sampled build scored 4.884615s. This is a sparse miss check, not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction assumptions are in `scripts/fixtures/tennohubD428LexCorpusExpectedTtkPairSample20261215.json` and D428 in the benchmark.
+
 ## D427 - Seeded Gram mixed-defense Expected TTK two-mod sample
 
 Seed `20261216` sampled 64 exact legal two-mod replacements around the D426 Gram Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. None improved the 23.999986s Expected TTK baseline. The sample examined 119 of 47,908 raw pairs (0.248%) and the optimizer reproduced the D426 build at 23.999986s. This is a sparse miss check, not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction assumptions are in `scripts/fixtures/tennohubD427GramCorpusExpectedTtkPairSample20261215.json` and D427 in the benchmark.

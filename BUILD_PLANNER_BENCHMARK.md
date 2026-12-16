@@ -1,3 +1,9 @@
+# D428-SEEDED-LEX-MIXED-DEFENSE-EXPECTED-TTK-PAIR-SAMPLE-20261215
+
+Seed `20261218` sampled 64 exact legal two-mod replacements around the D423 Lex Prime / Normal Attack candidate on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The optimizer reproduced the D423 build at 3.771255s Expected TTK (180.098s local Node optimizer time). No sampled pair improved. The sampler examined 164 of 54,684 possible pairs (0.300%); all 64 selected builds were legal within three Forma. The best sampled build scored 4.884615s and is not an improvement. Fixture: `scripts/fixtures/tennohubD428LexCorpusExpectedTtkPairSample20261215.json`.
+
+Reproduce with `npx tsx scripts/auditExpectedTtkPairSample.ts --worker --weapon="Lex Prime" --attack="Normal Attack" --samples=64 --swap-size=2 --seed=20261218 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD428LexCorpusExpectedTtkPairSample20261215.json`. The sample is sparse local evidence, not exhaustive optimality, independent validation of the shared scorer, native Underframe parity, or a broad superiority claim.
+
 # D427-SEEDED-GRAM-MIXED-DEFENSE-EXPECTED-TTK-PAIR-SAMPLE-20261215
 
 Seed `20261216` sampled 64 exact legal two-mod replacements around the D426 Gram Prime / Normal Attack candidate under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The optimizer reproduced the D426 build at 23.999986s Expected TTK (93.101s local Node optimizer time). No sampled pair improved. The sampler examined 119 of 47,908 possible pairs (0.248%); all 64 selected builds were legal within three Forma. The best sampled build scored 32.000000s and is not an improvement. Fixture: `scripts/fixtures/tennohubD427GramCorpusExpectedTtkPairSample20261215.json`.
