@@ -1,3 +1,7 @@
+# D442-D444-FINITE-TTK-QUALITY-ASSERTIONS-20261216
+
+Updated finite-TTK regression fixtures to retain independent time and capacity checks while allowing better legal mod combinations. Gram Prime scored 6.4983s and Cedo 2.1447s against prior thresholds of 6.9698s and 3.0772s. The Braton tempo fixture scored 0.2738s against its 0.60s threshold. Focused reruns are in progress. These changes affect tests only.
+
 # D441-LEGAL-WINNER-QUALITY-ASSERTIONS-20261216
 
 The Helstrum Overguard and Kuva Nukor mixed-defense fixed-window fixtures now retain quality floors and independent rescoring without requiring particular mod names. Current legal winners score 1,296.07 and 1,281,376.42 DPS respectively. Both focused tests and the revised rank oracle pass. These are fixture-specific results.

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D442–D444 - Finite TTK regression expectations
+
+The Gram Prime, Braton Prime and Cedo tests selected legal builds that meet or improve their prior TTK thresholds. The tests now check the independently rescored time and capacity without requiring particular mods. Observed Gram and Cedo times were 6.4983s and 2.1447s against previous thresholds of 6.9698s and 3.0772s. Expensive tests have longer limits. The full run began with older expectations and remains in progress.
+
 ## D441 - Quality assertions follow legal winners
 
 Two fixed-window tests required specific mods despite higher-scoring legal builds. Helstrum now scores 1,296.07 DPS and Kuva Nukor 1,281,376.42 DPS in their respective fixtures. Their tests retain capacity and independent score checks with quality floors. The rank oracle and both revised quality tests pass in a focused run. The earlier full run started before these corrections.
