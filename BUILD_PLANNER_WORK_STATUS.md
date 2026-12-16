@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D417 - Joint owned-rank and Arcane optimizer oracle
+
+The shared optimizer now has an exhaustive small-pool holdout for choosing mods, their owned ranks, slot order and one Arcane together. Braton Prime, Lex Prime and Gram Prime are each checked under Expected TTK and strict five-second DPS on the same mixed Corpus defenses. The oracle enumerates every legal choice from three candidate mods, owned ranks 0 and 2, both slot orders, and two custom Arcane effects; it also verifies the locked slot and capacity. The new test passes (1/1, 50.76s). This is an exact search-space comparison using Tenno-Hub's scorer, not an independent validation of the damage formulas or a global optimizer proof.
+
 ## D416 - Forced proc counts on merged beam ticks
 
 Weapon and critical-triggered forced effects now count once per held merged beam tick instead of once per beam. Ordinary projectile attacks retain multishot scaling. Calculator regressions cover Hunter's Munitions-style Slash, a weapon forced proc, and ordinary-projectile controls. Quanta and Amprex retained their prior mixed-defense builds with no improving legal one-mod neighbor across 291 and 243 checks. The four shared test files pass 615 tests, and TypeScript, focused lint, diff validation and the production build pass. In the local port-80 checkout, target-damage tests pass 392/392 and damage-calculation tests pass 219/220. Its one failure is a Nagantaka Prime quantization expectation on an ordinary projectile path, outside this merged-beam calculation.

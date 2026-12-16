@@ -310,4 +310,130 @@ describe("shared optimizer sparse owned-rank oracle", () => {
             }
         }
     });
+
+    it("jointly matches an exact owned-rank and Arcane oracle across three weapon classes", { timeout: 300_000 }, () => {
+        const scenarios = [
+            { weapon: "Braton Prime", category: "Primary", locked: "Serration", mods: ["Split Chamber", "Point Strike", "Malignant Force"] },
+            { weapon: "Lex Prime", category: "Secondary", locked: "Hornet Strike", mods: ["Barrel Diffusion", "Pistol Gambit", "Pistol Pestilence"] },
+            { weapon: "Gram Prime", category: "Melee", locked: "Pressure Point", mods: ["Organ Shatter", "True Steel", "Fever Strike"] },
+        ] as const;
+        const target = { health: 2_000, shields: 700, overguard: 300, armor: 600 };
+        const conditionalState = { mode: "realistic" as const };
+        const capacityConfig = { weaponRank: 30, hasCatalyst: false, masteryRank: 30, canOverLevel: false };
+        const slotPolarities = ["madurai", "naramon", ""];
+
+        for (const scenario of scenarios) {
+            const weapon = getWeaponCatalog().find((entry) => entry.name === scenario.weapon)!;
+            const available = getModsForWeapon(weapon);
+            const locked = available.find((mod) => mod.name === scenario.locked)!;
+            const candidates = scenario.mods.map((name) => available.find((mod) => mod.name === name)!);
+            expect([locked, ...candidates].every(Boolean), scenario.weapon).toBe(true);
+            const makeArcane = (name: string, effect: Partial<typeof locked.effect>): ArcaneEntry => ({
+                uniqueName: `/Test/SharedRankArcane/${scenario.category}/${name}`,
+                name,
+                rarity: "Common",
+                weaponType: scenario.category,
+                maxRank: 0,
+                statsByRank: [""],
+                statsLabel: "",
+                baseBonus: "",
+                procBonus: "",
+                permanentEffectByRank: [effect],
+                optimizerEffectByRank: [effect],
+            });
+            const arcanes = [
+                makeArcane("Damage", { damageBonus: 1.1 }),
+                makeArcane("Critical Damage", { critMultBonus: 1.5 }),
+            ];
+            const ownedModUniqueNames = new Set(candidates.map((mod) => mod.uniqueName));
+            const ownedModRankCountsByUniqueName = Object.fromEntries(candidates.map((mod) => [
+                mod.uniqueName,
+                { "0": 1, "2": 1 },
+            ]));
+
+            for (const goal of ["timeToKill", "windowDps"] as const) {
+                const result = optimizeBuildCore(weapon, candidates, goal, 3, {
+                    lockedSlots: [locked, null, null],
+                    lockedSlotRanks: [locked.fusionLimit, 0, 0],
+                    lockedSlotMask: [true, false, false],
+                    optimizeArcane: true,
+                    arcaneCandidates: arcanes,
+                    targetFaction: "Corpus",
+                    targetProfileOverride: target,
+                    conditionalState,
+                    capacityConfig,
+                    slotPolarities,
+                    defaultSlotPolarities: slotPolarities,
+                    allowForma: false,
+                    maxFormaCount: 0,
+                    allowNonMaxRank: true,
+                    ownedModUniqueNames,
+                    ownedModRankCountsByUniqueName,
+                    optimizeExilus: false,
+                });
+                expect(result.capacityValid, `${scenario.weapon} ${goal} capacity`).toBe(true);
+                expect(result.slots[0]?.uniqueName, `${scenario.weapon} locked slot`).toBe(locked.uniqueName);
+
+                let bestTtk: { damagePerSecond: number; timeToKillSeconds: number | null } | null = null;
+                let bestWindowDps = 0;
+                const candidateChoices = [null, ...candidates];
+                for (const first of candidateChoices) for (const second of candidateChoices) {
+                    if (first && second && (first.uniqueName === second.uniqueName ||
+                        (first.incompatibilityGroup && first.incompatibilityGroup === second.incompatibilityGroup))) continue;
+                    for (const firstRank of first ? [0, 2] : [0]) for (const secondRank of second ? [0, 2] : [0]) {
+                        const mods = [locked, first, second];
+                        const orders = first && second ? [mods, [locked, second, first]] : [mods];
+                        for (const orderedMods of orders) {
+                            const orderedRanks = orderedMods.map((mod) => mod === first ? firstRank
+                                : mod === second ? secondRank
+                                    : locked.fusionLimit);
+                            if (computeCapacity(capacityConfig, slotPolarities.map((polarity) => ({ polarity }),),
+                                orderedMods, orderedRanks).overCapacity) continue;
+                            const effects = orderedMods.map((mod, index) => mod
+                                ? mod.effectsByRank[orderedRanks[index]] ?? mod.effect
+                                : null);
+                            for (const arcane of [null, ...arcanes]) {
+                                const arcaneEffect = arcane ? getArcaneEffectAtRank(arcane, 0, undefined, true) : null;
+                                if (goal === "timeToKill") {
+                                    const score = debugEvaluateExpectedEncounter(
+                                        weapon, effects, "Corpus", target, conditionalState, arcaneEffect,
+                                    );
+                                    const candidate = { damagePerSecond: score.damagePerSecond, timeToKillSeconds: score.timeToKillSeconds };
+                                    if (!bestTtk || isExpectedEncounterBetter(candidate, bestTtk)) bestTtk = candidate;
+                                } else {
+                                    const score = debugEvaluateFixedWindowDps(
+                                        weapon, effects, "Corpus", target, conditionalState, arcaneEffect,
+                                        { includeStrictWindowBreakdown: true },
+                                    ).strictWindowBreakdown?.damagePerSecond ?? 0;
+                                    bestWindowDps = Math.max(bestWindowDps, score);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                const resultEffects = result.slots.map((mod, index) => {
+                    if (!mod) return null;
+                    if (index > 0) expect([0, 2], `${scenario.weapon} owned rank`).toContain(result.slotRanks[index]);
+                    return mod.effectsByRank[result.slotRanks[index]] ?? mod.effect;
+                });
+                const resultArcaneEffect = result.arcane
+                    ? getArcaneEffectAtRank(result.arcane, result.arcaneRank, undefined, true)
+                    : null;
+                if (goal === "timeToKill") {
+                    const actual = debugEvaluateExpectedEncounter(
+                        weapon, resultEffects, "Corpus", target, conditionalState, resultArcaneEffect,
+                    );
+                    expect(bestTtk, `${scenario.weapon} exhaustive TTK oracle`).not.toBeNull();
+                    expect(isExpectedEncounterBetter(bestTtk!, actual), `${scenario.weapon} TTK`).toBe(false);
+                } else {
+                    const actual = debugEvaluateFixedWindowDps(
+                        weapon, resultEffects, "Corpus", target, conditionalState, resultArcaneEffect,
+                        { includeStrictWindowBreakdown: true },
+                    ).strictWindowBreakdown?.damagePerSecond ?? 0;
+                    expect(actual, `${scenario.weapon} five-second DPS`).toBeCloseTo(bestWindowDps, 7);
+                }
+            }
+        }
+    });
 });
