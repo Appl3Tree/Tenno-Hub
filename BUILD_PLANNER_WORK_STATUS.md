@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D419 - Current-source full-catalog Underframe build-choice replay
+
+Reran the full-catalog optimizer on the saved Braton Prime / Grineer, Lex Prime / mixed Corpus, and Gram Prime / Grineer profiles from D401. The current optimizer reproduced the saved Tenno-Hub lists and scores: 72,455.87 / 320,619.35 / 12,015.06 strict-window DPS versus captured Underframe lists at 30,700.01 / 99,561.30 / 3,779.66 (+136.0% / +222.0% / +217.9%). All lists fit eight slots within three Forma; the candidate used 59/60, 58/60, and 60/60 capacity (the Gram candidate used one Forma). Runs evaluated 375 / 2,692 / 1,070 candidates in 102.2s / 132.3s / 457.6s of desktop Node time. `--optimizer-only` skips exact neighborhood checks; this confirms current-source reproducibility, not a new local-optimum or native Underframe comparison. The captured Braton and Lex results report bounded pool-history fallback; Gram does not. See D401 for list details and D419 in the benchmark for reproduction.
+
 ## D418 - Current-source saved Underframe list replay
 
 Replayed the saved Braton Prime, Lex Prime and Gram Prime lists from D401 with the current source and identical Realistic, strict `[0,5s)` targets. Captured vs. Tenno-Hub candidate scores reproduce exactly: 30,700 vs. 72,456 DPS (+136.0%), 99,561 vs. 320,619 (+222.0%), and 3,780 vs. 12,015 (+217.9%). All six lists remain legal within three Forma. This confirms the saved shared-model comparisons survive the intervening status/beam updates; those changes did not affect these normal-attack cases. Targets and native objective/conditional states remain unmatched to Underframe's native Auto Build, so the replay is not a native parity or superiority claim. Reproduce with `npx tsx scripts/replayFixedWindowComparisonFixture.ts --fixture=scripts/fixtures/tennohubD401UnderframeSharedReplay20261215.json`.
