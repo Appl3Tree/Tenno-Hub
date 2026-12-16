@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-14",
+  "revision": "2026-12-15",
   "overrides": [
     {
       "id": "source.cavalero-incarnon-market",
@@ -16,6 +16,260 @@
       "value": {
         "id": "data:vendor/zariman/cavalero/incarnon-market", "label": "Cavalero — Incarnon Market", "type": "vendor",
         "prereqIds": ["hub_zariman", "quest_the_duviri_paradox", "quest_angels_of_the_zariman", "activity_circuit_steel_path"]
+      }
+    },
+    {
+      "id": "route.official.tau.fornax-resource.chimeric-distillate", "entity": "route", "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/chimeric-distillate", "scope": { "id": "route:official/tau/fornax-resource/chimeric-distillate" },
+      "rationale": "Digital Extremes documents Chimeric Distillate among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
+      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
+      "value": { "id": "route:official/tau/fornax-resource/chimeric-distillate", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate", "rewardAlias": { "value": "Chimeric Distillate", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+    },
+    {
+      "id": "route.official.tau.fornax-resource.sentient-vitalizer", "entity": "route", "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/sentient-vitalizer", "scope": { "id": "route:official/tau/fornax-resource/sentient-vitalizer" },
+      "rationale": "Digital Extremes documents Sentient Vitalizer among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
+      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
+      "value": { "id": "route:official/tau/fornax-resource/sentient-vitalizer", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer", "rewardAlias": { "value": "Sentient Vitalizer", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+    },
+    {
+      "id": "route.official.tau.fornax-resource.universal-amniotika", "entity": "route", "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/universal-amniotika", "scope": { "id": "route:official/tau/fornax-resource/universal-amniotika" },
+      "rationale": "Digital Extremes documents Universal Amniotika among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
+      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
+      "value": { "id": "route:official/tau/fornax-resource/universal-amniotika", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika", "rewardAlias": { "value": "Universal Amniotika", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+    },
+    {
+      "id": "route.official.tau.fornax-resource.lastbloom-signet", "entity": "route", "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/lastbloom-signet", "scope": { "id": "route:official/tau/fornax-resource/lastbloom-signet" },
+      "rationale": "Digital Extremes documents Lastbloom Signet among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
+      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
+      "value": { "id": "route:official/tau/fornax-resource/lastbloom-signet", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet", "rewardAlias": { "value": "Lastbloom Signet", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+    },
+    {
+      "id": "route.official.tau.fornax-resource.hydraulystic-fluid", "entity": "route", "operation": "add",
+      "targetKey": "route:official/tau/fornax-resource/hydraulystic-fluid", "scope": { "id": "route:official/tau/fornax-resource/hydraulystic-fluid" },
+      "rationale": "Digital Extremes documents Hydraulystic Fluid among resources acquired in Fornax missions and bounties, with chances from containers, crates, and enemies.",
+      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
+      "value": { "id": "route:official/tau/fornax-resource/hydraulystic-fluid", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid", "rewardAlias": { "value": "Hydraulystic Fluid", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official Fornax resource list names this exact resource.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:activity/tau/fornax-resources", "sourceKind": "mission", "context": { "gameMode": "Fornax missions and bounties", "locationLabel": "Fornax missions and bounties; containers, crates, and enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the acquisition activity but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Fornax Resources", "field": "acquisition activity; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+    },
+    {
+      "id": "route.official.tau.hive-drowned-core", "entity": "route", "operation": "add",
+      "targetKey": "route:official/tau/hive-drowned-core", "scope": { "id": "route:official/tau/hive-drowned-core" },
+      "rationale": "Digital Extremes states Hive-Drowned Cores drop exclusively from Fornax Vulchies and enemies affected by Black Rain in Fornax missions.",
+      "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Hive-Drowned Core", "field": "exclusive enemy sources; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }],
+      "value": { "id": "route:official/tau/hive-drowned-core", "rewardItemId": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore", "rewardAlias": { "value": "Hive-Drowned Core", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)", "rationale": "The official resource entry names the exact item and its exclusive enemy sources.", "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Hive-Drowned Core", "field": "exclusive enemy sources; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" } }, "sourceId": "data:enemy/tau/hive-drowned", "sourceKind": "enemy", "context": { "enemyId": "data:enemy/tau/hive-drowned", "locationLabel": "Fornax Vulchies and Black Rain-affected enemies", "availabilityWindow": "During Fornax missions when Black Rain affects enemies" }, "quantityMin": null, "quantityMax": null, "chance": { "kind": "unknown", "reason": "Digital Extremes documents the exclusive enemy source but does not publish a numeric probability here." }, "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [], "prerequisitesDisposition": "known", "prerequisites": [{ "kind": "quest", "id": "quest_tau" }], "availability": "available", "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Hive-Drowned Core", "field": "exclusive enemy sources; numeric probability not published", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }] }
+    },
+    {
+      "id": "route.wiki.recipe-input.greater-focus-lens-market",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:wiki/greater-focus-lens-market",
+      "scope": { "id": "route:wiki/greater-focus-lens-market" },
+      "rationale": "The Wiki documents the completed Greater Focus Lens as a direct 40 Platinum Market purchase; this does not treat its separately purchasable blueprint as the completed item.",
+      "evidence": [{
+        "source": "wiki", "dataset": "Focus Lens", "recordKey": "Greater Focus Lens", "field": "Acquisition",
+        "sourceUrl": "https://wiki.warframe.com/w/Focus_Lens", "confidence": "verified"
+      }],
+      "value": {
+        "id": "route:wiki/greater-focus-lens-market",
+        "rewardItemId": "items:/Lotus/Types/Items/MiscItems/FocusLensGreater",
+        "rewardAlias": {
+          "value": "Greater Focus Lens", "scope": "exact-source", "sourceDataset": "Focus Lens",
+          "rationale": "The Wiki identifies this completed lens as a Market purchase for 40 Platinum.",
+          "evidence": { "source": "warframe-wiki", "dataset": "Focus Lens", "recordKey": "Greater Focus Lens", "field": "Acquisition", "sourceUrl": "https://wiki.warframe.com/w/Focus_Lens", "confidence": "verified" }
+        },
+        "sourceId": "data:market/platinum", "sourceKind": "market", "context": {},
+        "quantityMin": 1, "quantityMax": 1,
+        "chance": { "kind": "known", "value": 1, "semantics": "guaranteed" },
+        "inputDisposition": "none", "inputs": [], "costsDisposition": "known",
+        "costs": [{ "currencyId": "currency:platinum", "amount": 40 }],
+        "prerequisitesDisposition": "none", "prerequisites": [], "availability": "available",
+        "evidence": [{ "source": "warframe-wiki", "dataset": "Focus Lens", "recordKey": "Greater Focus Lens", "field": "completed lens Market price", "sourceUrl": "https://wiki.warframe.com/w/Focus_Lens", "confidence": "verified" }]
+      }
+    },
+    {
+      "id": "route.wiki.recipe-input.antiserum-fragment-oestrus",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:wiki/antiserum-fragment-oestrus",
+      "scope": { "id": "route:wiki/antiserum-fragment-oestrus" },
+      "rationale": "The Wiki resource entry identifies Oestrus on Eris as the Antiserum Injector Fragment location. Exact node mapping follows the current Tenno-Hub chart identity; no probability or quantity is added.",
+      "evidence": [{
+        "source": "wiki", "dataset": "Module:Resources/data", "recordKey": "Antiserum Injector Fragment", "field": "Description location",
+        "sourceUrl": "https://wiki.warframe.com/w/Module%3AResources/data", "confidence": "verified"
+      }],
+      "value": {
+        "id": "route:wiki/antiserum-fragment-oestrus",
+        "rewardItemId": "items:/Lotus/Types/Items/MiscItems/SyringeComponent",
+        "rewardAlias": {
+          "value": "Antiserum Injector Fragment", "scope": "exact-source", "sourceDataset": "Module:Resources/data",
+          "rationale": "The Wiki resource record names this exact item and Oestrus location.",
+          "evidence": { "source": "warframe-wiki", "dataset": "Module:Resources/data", "recordKey": "Antiserum Injector Fragment", "field": "Description location", "sourceUrl": "https://wiki.warframe.com/w/Module%3AResources/data", "confidence": "verified" }
+        },
+        "sourceId": "data:node/eris-mortem/oestrus", "sourceKind": "mission",
+        "context": { "nodeId": "data:node/eris-mortem/oestrus", "gameMode": "Infested Salvage", "locationLabel": "Oestrus, Eris" },
+        "quantityMin": null, "quantityMax": null,
+        "chance": { "kind": "unknown", "reason": "The cited Wiki resource record identifies Oestrus but does not provide a numeric drop probability." },
+        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
+        "prerequisitesDisposition": "none", "prerequisites": [], "availability": "available",
+        "evidence": [{ "source": "warframe-wiki", "dataset": "Module:Resources/data", "recordKey": "Antiserum Injector Fragment", "field": "Description location", "sourceUrl": "https://wiki.warframe.com/w/Module%3AResources/data", "confidence": "verified" }]
+      }
+    },
+    {
+      "id": "route.wiki.recipe-input.trembera-pyrus-project",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:wiki/trembera-essence-pyrus-project",
+      "scope": { "id": "route:wiki/trembera-essence-pyrus-project" },
+      "rationale": "The Wiki identifies Trembera Essence as a Pyrus Project event enemy drop and states that the event has concluded on all platforms. Preserve the historical method while marking it currently inaccessible; do not imply recurrence.",
+      "evidence": [{
+        "source": "wiki", "dataset": "The Pyrus Project", "recordKey": "Trembera Essence", "field": "Event enemy drop and event status",
+        "sourceUrl": "https://wiki.warframe.com/w/The_Pyrus_Project", "confidence": "verified"
+      }],
+      "value": {
+        "id": "route:wiki/trembera-essence-pyrus-project",
+        "rewardItemId": "items:/Lotus/Types/Items/RelayRebuild/PhaseThreeEarthEssence",
+        "rewardAlias": {
+          "value": "Trembera Essence", "scope": "exact-source", "sourceDataset": "The Pyrus Project",
+          "rationale": "The Wiki identifies the exact event resource and its enemy-drop activity.",
+          "evidence": { "source": "warframe-wiki", "dataset": "The Pyrus Project", "recordKey": "Trembera Essence", "field": "Event enemy drop", "sourceUrl": "https://wiki.warframe.com/w/The_Pyrus_Project", "confidence": "verified" }
+        },
+        "sourceId": "data:events/pyrus-project", "sourceKind": "event",
+        "context": { "isEvent": true, "locationLabel": "Pyrus Project enemy drops on Earth, Mercury, Ceres, and Saturn" },
+        "quantityMin": null, "quantityMax": null,
+        "chance": { "kind": "unknown", "reason": "The cited Wiki event page does not provide a numeric enemy-drop probability." },
+        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
+        "prerequisitesDisposition": "unknown", "prerequisites": [], "availability": "temporarily-unavailable",
+        "evidence": [{ "source": "warframe-wiki", "dataset": "The Pyrus Project", "recordKey": "Trembera Essence", "field": "Event ended; enemy drop location", "sourceUrl": "https://wiki.warframe.com/w/The_Pyrus_Project", "confidence": "verified" }]
+      }
+    },
+    {
+      "id": "route.wiki.recipe-input.proof-fragment-limbo-theorem",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:wiki/proof-fragment-limbo-theorem",
+      "scope": { "id": "route:wiki/proof-fragment-limbo-theorem" },
+      "rationale": "The Wiki documents Proof Fragments dropping from enemies during the Syrtis stage of The Limbo Theorem and allows repeating that stage until enough fragments are collected. The current data model cannot detect active quest stage, so access remains unknown.",
+      "evidence": [{
+        "source": "wiki", "dataset": "The Limbo Theorem", "recordKey": "Nonsense: Syrtis, Mars", "field": "Proof Fragment enemy drops while quest is active",
+        "sourceUrl": "https://wiki.warframe.com/w/The_Limbo_Theorem", "confidence": "verified"
+      }],
+      "value": {
+        "id": "route:wiki/proof-fragment-limbo-theorem",
+        "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Beacon",
+        "rewardAlias": {
+          "value": "Proof Fragment", "scope": "exact-source", "sourceDataset": "The Limbo Theorem",
+          "rationale": "The Wiki identifies Proof Fragments as enemy drops in the Syrtis quest stage.",
+          "evidence": { "source": "warframe-wiki", "dataset": "The Limbo Theorem", "recordKey": "Nonsense: Syrtis, Mars", "field": "Proof Fragment enemy drops while quest is active", "sourceUrl": "https://wiki.warframe.com/w/The_Limbo_Theorem", "confidence": "verified" }
+        },
+        "sourceId": "data:quest/the-limbo-theorem", "sourceKind": "quest",
+        "context": { "gameMode": "Archwing Interception", "stageLabel": "Nonsense: Syrtis, Mars", "locationLabel": "The Limbo Theorem quest stage at Syrtis, Mars" },
+        "quantityMin": null, "quantityMax": null,
+        "chance": { "kind": "unknown", "reason": "The cited Wiki quest walkthrough identifies enemy drops but does not provide a numeric probability or pickup quantity." },
+        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
+        "prerequisitesDisposition": "unknown", "prerequisites": [], "availability": "unknown",
+        "evidence": [{ "source": "warframe-wiki", "dataset": "The Limbo Theorem", "recordKey": "Nonsense: Syrtis, Mars", "field": "Proof Fragment enemy drops while quest is active", "sourceUrl": "https://wiki.warframe.com/w/The_Limbo_Theorem", "confidence": "verified" }]
+      }
+    },
+    {
+      "id": "route.official.tau.brysko-blueprint",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:official/tau/brysko-blueprint",
+      "scope": { "id": "route:official/tau/brysko-blueprint" },
+      "rationale": "Digital Extremes identifies the exact Brysko Main Blueprint as a reward for completing the Tau Quest. Quest availability/reclaim state is left unknown because the source does not establish repeatability.",
+      "evidence": [{
+        "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Brysko", "field": "Main Blueprint acquisition",
+        "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified"
+      }],
+      "value": {
+        "id": "route:official/tau/brysko-blueprint",
+        "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
+        "rewardAlias": {
+          "value": "Brysko Blueprint", "scope": "exact-source", "sourceDataset": "Warframe Update 45: Tau (PC)",
+          "rationale": "The official patch names Brysko's Main Blueprint as the Tau Quest completion reward.",
+          "evidence": { "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Brysko", "field": "Main Blueprint acquisition", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }
+        },
+        "sourceId": "data:quest/tau", "sourceKind": "quest",
+        "context": { "stageLabel": "Complete The Tau Quest", "availabilityWindow": "Main Blueprint completion reward", "locationLabel": "The Tau Quest" },
+        "quantityMin": 1, "quantityMax": 1,
+        "chance": { "kind": "known", "value": 1, "semantics": "guaranteed" },
+        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
+        "prerequisitesDisposition": "none", "prerequisites": [], "availability": "unknown",
+        "evidence": [{ "source": "official", "dataset": "Warframe Update 45: Tau (PC)", "recordKey": "Brysko", "field": "Main Blueprint acquisition; repeatability not stated", "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/45-0-0", "confidence": "verified" }]
+      }
+    },
+    {
+      "id": "route.wiki.hunhow-trinket-pontis-tower",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:wiki/hunhow-trinket-pontis-tower",
+      "scope": { "id": "route:wiki/hunhow-trinket-pontis-tower" },
+      "rationale": "The Wiki documents Hunhow selling the blueprint at Pontis Tower after Jade Shadows: Constellations for 12 Emerald and 12 Crimson Talents.",
+      "evidence": [{
+        "source": "wiki", "dataset": "War Prime", "recordKey": "Acquisition", "field": "Hunhow vendor and talent costs",
+        "sourceUrl": "https://wiki.warframe.com/w/War_Prime", "confidence": "verified"
+      }, {
+        "source": "wiki", "dataset": "Pontis Tower", "recordKey": "Hunhow's inventory", "field": "Hunhow's Trinket Blueprint listing",
+        "sourceUrl": "https://wiki.warframe.com/w/Pontis_Tower", "confidence": "verified"
+      }],
+      "value": {
+        "id": "route:wiki/hunhow-trinket-pontis-tower",
+        "rewardItemId": "items:/Lotus/Types/Recipes/HunhowTrinketBlueprint",
+        "rewardAlias": {
+          "value": "Hunhow's Trinket Blueprint", "scope": "exact-source", "sourceDataset": "War Prime",
+          "rationale": "The Wiki names this exact blueprint as Hunhow's Pontis Tower offering.",
+          "evidence": { "source": "warframe-wiki", "dataset": "War Prime", "recordKey": "Acquisition", "field": "Hunhow vendor and talent costs", "sourceUrl": "https://wiki.warframe.com/w/War_Prime", "confidence": "verified" }
+        },
+        "sourceId": "data:vendor/uranus-proxima/hunhow", "sourceKind": "vendor",
+        "context": { "vendorId": "data:vendor/uranus-proxima/hunhow", "locationLabel": "Hunhow, Pontis Tower" },
+        "quantityMin": 1, "quantityMax": 1,
+        "chance": { "kind": "known", "value": 1, "semantics": "guaranteed" },
+        "inputDisposition": "none", "inputs": [], "costsDisposition": "known",
+        "costs": [
+          { "currencyId": "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/AshFavor", "amount": 12 },
+          { "currencyId": "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/GarudaFavor", "amount": 12 }
+        ],
+        "prerequisitesDisposition": "none", "prerequisites": [], "availability": "available",
+        "evidence": [
+          { "source": "warframe-wiki", "dataset": "War Prime", "recordKey": "Acquisition", "field": "Hunhow vendor and talent costs", "sourceUrl": "https://wiki.warframe.com/w/War_Prime", "confidence": "verified" },
+          { "source": "warframe-wiki", "dataset": "Pontis Tower", "recordKey": "Hunhow's inventory", "field": "Hunhow's Trinket Blueprint listing", "sourceUrl": "https://wiki.warframe.com/w/Pontis_Tower", "confidence": "verified" }
+        ]
+      }
+    },
+    {
+      "id": "route.wiki.surge-eximus-specter-weekly-mission",
+      "entity": "route",
+      "operation": "add",
+      "targetKey": "route:wiki/surge-eximus-specter-weekly-mission",
+      "scope": { "id": "route:wiki/surge-eximus-specter-weekly-mission" },
+      "rationale": "The Wiki documents a weekly Fables & Frontiers Exterminate mission after its six-day campaign. This source is recorded with unknown prerequisites and availability because the local progression model does not track that campaign state.",
+      "evidence": [{
+        "source": "wiki", "dataset": "Specter", "recordKey": "Surge Eximus", "field": "Blueprint reward after campaign progression",
+        "sourceUrl": "https://wiki.warframe.com/w/Specter", "confidence": "verified"
+      }, {
+        "source": "wiki", "dataset": "Fables & Frontiers", "recordKey": "Oops! All Eximus!", "field": "weekly mission frequency and location",
+        "sourceUrl": "https://wiki.warframe.com/w/Fables_%26_Frontiers", "confidence": "verified"
+      }],
+      "value": {
+        "id": "route:wiki/surge-eximus-specter-weekly-mission",
+        "rewardItemId": "items:/Lotus/Types/Recipes/Components/SurgeEximusBallBlueprint",
+        "rewardAlias": {
+          "value": "Surge Eximus Specter Blueprint", "scope": "exact-source", "sourceDataset": "Specter",
+          "rationale": "The Wiki identifies this exact blueprint as a reward from the weekly Exterminate mission.",
+          "evidence": { "source": "warframe-wiki", "dataset": "Specter", "recordKey": "Surge Eximus", "field": "Blueprint reward after campaign progression", "sourceUrl": "https://wiki.warframe.com/w/Specter", "confidence": "verified" }
+        },
+        "sourceId": "data:activity/fables-frontiers/weekly-exterminate", "sourceKind": "mission",
+        "context": { "gameMode": "Exterminate", "stageLabel": "Oops! All Eximus!", "availabilityWindow": "Unlocked after six campaign days; once per week", "locationLabel": "Amir, Höllvania Central Mall" },
+        "quantityMin": 1, "quantityMax": 1,
+        "chance": { "kind": "known", "value": 1, "semantics": "guaranteed" },
+        "inputDisposition": "none", "inputs": [], "costsDisposition": "none", "costs": [],
+        "prerequisitesDisposition": "unknown", "prerequisites": [], "availability": "unknown",
+        "evidence": [
+          { "source": "warframe-wiki", "dataset": "Specter", "recordKey": "Surge Eximus", "field": "Blueprint reward after campaign progression", "sourceUrl": "https://wiki.warframe.com/w/Specter", "confidence": "verified" },
+          { "source": "warframe-wiki", "dataset": "Fables & Frontiers", "recordKey": "Oops! All Eximus!", "field": "weekly mission frequency and location", "sourceUrl": "https://wiki.warframe.com/w/Fables_%26_Frontiers", "confidence": "verified" }
+        ]
       }
     }
   ]

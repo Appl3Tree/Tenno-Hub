@@ -11,4 +11,14 @@ describe("local mission source identity", () => {
         expect(resolveAlecaFrameMissionLocation("Event: Ceres/Bode (Spy), Rotation A")).toBeNull();
         expect(resolveAlecaFrameMissionLocation("Bode")).toBeNull();
     });
+    it("uses the recorded event flag when the archive omits an Event prefix", () => {
+        expect(resolveAlecaFrameMissionLocation("Uranus/Trinculo (Capture)")).toMatchObject({
+            sourceId: "data:node/uranus/trinculo", context: { gameMode: "Capture", isEvent: true },
+        });
+    });
+    it("uses the dedicated cache node identity when cache mode is explicit", () => {
+        expect(resolveAlecaFrameMissionLocation("Venus/Beacon Shield Ring (Caches), Rotation B")).toMatchObject({
+            sourceId: "data:node/venus/beacon-shield-ring-caches", context: { gameMode: "Caches", rotation: "B" },
+        });
+    });
 });

@@ -3,6 +3,17 @@ import { isInternalFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey }
 import { buildFarmingCoverageReport } from "../lib/farmingCoverageReport";
 
 describe("farming coverage classification", () => {
+    it("reports blueprint candidates without merging same name identities", () => {
+        const ids = ["items:/Lotus/Test/A", "items:/Lotus/Test/B", "items:/Lotus/Test/C"];
+        const report = buildFarmingCoverageReport({ ids,
+            items: Object.fromEntries(ids.map((id, index) => [id, { displayName: index < 2 ? "Example Blueprint" : "Recipe token" }])),
+            routes: [], recipeOutputs: new Set(), recipeInputs: new Set(),
+            legacySources: new Map([[ids[0]!, ["data:blueprint/unclassified"]], [ids[2]!, ["data:blueprint/unclassified"]]]),
+        });
+        expect(report.totals.unresolved).toBe(3);
+        expect(report.blueprintDiagnostics.byReason).toEqual({ "name-not-blueprint": 1, "same-name-unresolved": 1 });
+        expect(report.blueprintDiagnostics.records[0]?.sameNameIds).toEqual([ids[1]]);
+    });
     it("distinguishes mission launch descriptors and retired Tower keys from inventory keys", () => {
         expect(isInternalFarmingRecord("items:/Lotus/Types/Challenges/Seasons/Daily/SeasonDailyAimGlide", "Glider")).toBe(true);
         expect(isInternalFarmingRecord("items:/Lotus/StoreItems/Types/Items/SeasonCredits", "Nightwave Cred")).toBe(false);

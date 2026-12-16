@@ -107,6 +107,56 @@ async function run() {
 
 const button = document.querySelector<HTMLButtonElement>("#run")!;
 const output = document.querySelector<HTMLElement>("#results")!;
+const workflowButton = document.querySelector<HTMLButtonElement>("#workflow")!;
+
+async function measurePlanningWorkflow() {
+    const longTasks: number[] = [];
+    const observer = PerformanceObserver.supportedEntryTypes?.includes("longtask")
+        ? new PerformanceObserver((list) => longTasks.push(...list.getEntries().map((entry) => ms(entry.duration)))) : null;
+    observer?.observe({ type: "longtask" });
+    let last = performance.now(), maxTimerLag = 0;
+    const timer = setInterval(() => { const now = performance.now(); maxTimerLag = Math.max(maxTimerLag, now - last - 16); last = now; }, 16);
+    const start = performance.now(), before = heap();
+    const resourceStart = performance.getEntriesByType("resource").length;
+    try {
+        const [catalog, planner, acquisition] = await Promise.all([
+            import("../domain/catalog/loadFullCatalog"), import("../domain/logic/requirementEngine"), import("../catalog/items/itemAcquisition"),
+        ]);
+        const moduleMs = ms(performance.now() - start);
+        const ids = names.map((name) => catalog.FULL_CATALOG.nameIndex[name.toLowerCase()]
+            ?.find((id) => catalog.FULL_CATALOG.recordsById[id]?.displayName === name));
+        if (ids.some((id) => !id)) throw new Error("A benchmark goal is missing from the catalog.");
+        const plan = (count: number) => {
+            const requirements = planner.buildRequirementsSnapshot({ syndicates: [],
+                goals: ids.slice(0, count).map((id, i) => ({ id: `bench-${i}`, type: "item", catalogId: id!, qty: 1, isActive: true })),
+                completedPrereqs: {}, explicitCompletedPrereqs: {}, inventory: { counts: {}, credits: 0, platinum: 0 },
+                accessibilityMode: "prioritize-accessible", spoilerProtection: true });
+            planner.buildFarmingSnapshot({ requirements, completedPrereqs: {}, explicitCompletedPrereqs: {},
+                accessibilityMode: "prioritize-accessible", spoilerProtection: true });
+        };
+        let t = performance.now(); plan(3); const firstPlanMs = ms(performance.now() - t);
+        const afterFirstPlan = heap();
+        const detailId = ids.find((id) => id && acquisition.getAcquisitionByCatalogId(id));
+        if (!detailId) throw new Error("No acquisition detail for benchmark goals.");
+        t = performance.now(); const detail = await acquisition.getAcquisitionRoutesByCatalogId(detailId); const coldDetailMs = ms(performance.now() - t);
+        t = performance.now(); await acquisition.getAcquisitionRoutesByCatalogId(detailId); const warmDetailMs = ms(performance.now() - t);
+        const recompute = [1, 3, 25].map((count) => { const at = performance.now(); plan(count); return { goals: count, ms: ms(performance.now() - at) }; });
+        await frame();
+        const resources = performance.getEntriesByType("resource").slice(resourceStart).map((entry) => entry.name);
+        return { viewport: { width: innerWidth, height: innerHeight }, moduleMs, firstPlanMs, coldDetailMs, warmDetailMs,
+            detailRoutes: detail.length, recompute, acquisitionBuckets: resources.filter((url) => url.includes("acquisition-buckets/")).length,
+            fullDatasetRequests: resources.filter((url) => url.includes("acquisition-routes.v2.auto.json.gz")).length,
+            heapBytes: { before, afterFirstPlan, afterChangingGoals: heap() }, maxTimerLagMs: ms(maxTimerLag), longTasksMs: longTasks,
+            note: "Production planning and detail functions with synthetic goals. Heap is browser reported; garbage collection is not forced. No full parity stress is run." };
+    } finally { clearInterval(timer); observer?.disconnect(); }
+}
+
+workflowButton.addEventListener("click", () => {
+    workflowButton.disabled = true; output.textContent = "Running…";
+    void measurePlanningWorkflow().then((result) => { output.textContent = JSON.stringify(result, null, 2); },
+        (error: unknown) => { output.textContent = error instanceof Error ? error.message : String(error); })
+        .finally(() => { workflowButton.disabled = false; });
+});
 button.addEventListener("click", () => {
     button.disabled = true; output.textContent = "Running…";
     void run().then((result) => { output.textContent = JSON.stringify(result, null, 2); }, (error: unknown) => { output.textContent = error instanceof Error ? error.message : String(error); }).finally(() => { button.disabled = false; });

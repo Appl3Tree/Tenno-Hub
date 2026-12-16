@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5998,
     "legacyItemsWithHints": 4460,
-    "direct": 2872,
-    "craftableOnly": 980,
+    "direct": 2948,
+    "craftableOnly": 979,
     "internal": 642,
     "inherent": 36,
     "explicitlyUnavailable": 23,
-    "unresolved": 1445
+    "unresolved": 1370
   },
   "byCategory": {
     "Arch-Gun": {
@@ -59,27 +59,27 @@
     },
     "blueprint": {
       "total": 565,
-      "direct": 215,
+      "direct": 246,
       "craftableOnly": 0,
-      "unresolved": 346,
+      "unresolved": 315,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
     },
     "component": {
       "total": 1376,
-      "direct": 724,
-      "craftableOnly": 453,
-      "unresolved": 192,
+      "direct": 754,
+      "craftableOnly": 452,
+      "unresolved": 163,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
     },
     "Components": {
       "total": 1936,
-      "direct": 1310,
+      "direct": 1315,
       "craftableOnly": 398,
-      "unresolved": 224,
+      "unresolved": 219,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -149,18 +149,18 @@
     },
     "melee": {
       "total": 268,
-      "direct": 143,
+      "direct": 144,
       "craftableOnly": 92,
-      "unresolved": 9,
+      "unresolved": 8,
       "internal": 0,
       "inherent": 24,
       "unavailable": 0
     },
     "Melee": {
       "total": 274,
-      "direct": 141,
+      "direct": 142,
       "craftableOnly": 124,
-      "unresolved": 9,
+      "unresolved": 8,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -194,9 +194,9 @@
     },
     "melee-dagger": {
       "total": 9,
-      "direct": 3,
+      "direct": 4,
       "craftableOnly": 5,
-      "unresolved": 1,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -383,9 +383,9 @@
     },
     "Misc": {
       "total": 1320,
-      "direct": 344,
+      "direct": 373,
       "craftableOnly": 119,
-      "unresolved": 586,
+      "unresolved": 557,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -482,27 +482,27 @@
     },
     "primary": {
       "total": 194,
-      "direct": 105,
+      "direct": 106,
       "craftableOnly": 78,
-      "unresolved": 8,
+      "unresolved": 7,
       "internal": 0,
       "inherent": 3,
       "unavailable": 0
     },
     "Primary": {
       "total": 223,
-      "direct": 111,
+      "direct": 112,
       "craftableOnly": 88,
-      "unresolved": 24,
+      "unresolved": 23,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
     "primary-bow": {
       "total": 24,
-      "direct": 14,
+      "direct": 15,
       "craftableOnly": 7,
-      "unresolved": 1,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 2,
       "unavailable": 0
@@ -545,27 +545,27 @@
     },
     "Recipes": {
       "total": 213,
-      "direct": 1,
+      "direct": 28,
       "craftableOnly": 0,
-      "unresolved": 212,
+      "unresolved": 185,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
     "resource": {
       "total": 323,
-      "direct": 143,
-      "craftableOnly": 46,
-      "unresolved": 128,
+      "direct": 156,
+      "craftableOnly": 45,
+      "unresolved": 116,
       "internal": 0,
       "inherent": 0,
       "unavailable": 6
     },
     "Resources": {
       "total": 257,
-      "direct": 121,
-      "craftableOnly": 33,
-      "unresolved": 103,
+      "direct": 134,
+      "craftableOnly": 32,
+      "unresolved": 91,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -671,9 +671,9 @@
     },
     "weapon": {
       "total": 662,
-      "direct": 354,
+      "direct": 356,
       "craftableOnly": 238,
-      "unresolved": 34,
+      "unresolved": 32,
       "internal": 0,
       "inherent": 36,
       "unavailable": 0
@@ -700,23 +700,22 @@
   "bySourceKind": {
     "circuit": 56,
     "clan": 196,
-    "enemy": 255,
-    "event": 57,
+    "enemy": 268,
+    "event": 58,
     "invasion": 49,
-    "market": 576,
-    "mission": 585,
-    "nightwave": 34,
+    "market": 577,
+    "mission": 592,
+    "nightwave": 61,
     "other": 118,
-    "quest": 58,
+    "quest": 60,
     "relic": 607,
-    "vendor": 619
+    "vendor": 651
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 678,
-    "no-source-evidence": 577,
-    "recipe-input-without-source": 20,
-    "unclassified-blueprint": 169
+    "legacy-source-without-exact-route": 665,
+    "no-source-evidence": 565,
+    "unclassified-blueprint": 139
   },
   "gaps": [
     {
@@ -9162,84 +9161,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
-      "name": "Chimeric Distillate",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
-      "name": "Hive-Drowned Core",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid",
-      "name": "Hydraulystic Fluid",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet",
-      "name": "Lastbloom Signet",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer",
-      "name": "Sentient Vitalizer",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika",
-      "name": "Universal Amniotika",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
       "name": "Coleoptera Lashalus",
       "categories": [
@@ -9998,20 +9919,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Deimos/SeriglassShard",
-      "name": "Seriglass Shard",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Types/Items/Deimos/WoundedInfestedCritterCommonRewardItem",
       "name": "Sly Vulpaphyla",
       "categories": [
@@ -10563,26 +10470,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem",
-      "name": "Seram Beetle Shell",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemy/narmer-thumper-bull",
-        "data:enemy/narmer-thumper-doma",
-        "data:enemy/tusk-thumper-bull",
-        "data:enemy/tusk-thumper-doma",
-        "data:fishing/cetus/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishAnoscopicSensorItem",
       "name": "Echowinder Anoscopic Sensor",
       "categories": [
@@ -10711,57 +10598,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/OrokinFishEcosynthAnalyzerItem",
-      "name": "Synathid Ecosynth Analyzer",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemy/exploiter-orb",
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/OrokinFishEntroplasmaItem",
-      "name": "Tromyzon Entroplasma",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemy/exploiter-orb",
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/OrokinFishSaganModuleItem",
-      "name": "Charamote Sagan Module",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemy/exploiter-orb",
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishDissipatorCoilItem",
       "name": "Tink Dissipator Coil",
       "categories": [
@@ -10774,23 +10610,6 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishLatheCoogulantItem",
-      "name": "Longwinder Lathe Coagulant",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemy/exploiter-orb",
         "data:fishing/fortuna/processing"
       ]
     },
@@ -10813,18 +10632,6 @@
     {
       "id": "items:/Lotus/Types/Items/FusionTreasures/OroFusexH",
       "name": "Ayatan Zambuka Sculpture",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/FusionTreasures/OroFusexI",
-      "name": "Ayatan Chattraka Sculpture",
       "categories": [
         "Misc"
       ],
@@ -11183,48 +10990,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Eidolon/EidolonGemAItem",
-      "name": "Sentirum",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemy/narmer-thumper-bull",
-        "data:enemy/narmer-thumper-doma",
-        "data:enemy/tusk-thumper-bull",
-        "data:enemy/tusk-thumper-doma",
-        "data:openworld/cetus/mining",
-        "data:wfitems:loc:operational-supply-neutral"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Eidolon/EidolonGemBItem",
-      "name": "Nyth",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemy/narmer-thumper-bull",
-        "data:enemy/narmer-thumper-doma",
-        "data:enemy/tusk-thumper-bull",
-        "data:enemy/tusk-thumper-doma",
-        "data:openworld/cetus/mining",
-        "data:wfitems:loc:operational-supply-neutral"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Eidolon/RareGemACutAItem",
       "name": "Star Crimzian",
       "categories": [
@@ -11385,23 +11150,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisEidolonGemAItem",
-      "name": "Zodian",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemy/exploiter-orb",
-        "data:openworld/fortuna/mining"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisEidolonGemBCutItem",
       "name": "Marquise Thyst",
       "categories": [
@@ -11415,23 +11163,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisEidolonGemBItem",
-      "name": "Thyst",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemy/exploiter-orb",
-        "data:openworld/fortuna/mining"
       ]
     },
     {
@@ -11642,20 +11373,6 @@
       "rootCause": "no-source-evidence",
       "craftable": false,
       "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/Beacon",
-      "name": "Proof Fragment",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
       "legacyHints": []
     },
     {
@@ -12114,19 +11831,6 @@
       "legacyHints": [
         "data:events/thermia-fractures"
       ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/FocusLensGreater",
-      "name": "Greater Focus Lens",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
     },
     {
       "id": "items:/Lotus/Types/Items/MiscItems/FocusLensLua",
@@ -13605,30 +13309,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBouncy",
-      "name": "Deimos Vault Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBreakthrough",
-      "name": "Deimos Breakthrough Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBurialChamber",
       "name": "Deimos Crypt Scene",
       "categories": [
@@ -13653,32 +13333,8 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosCatacombs",
-      "name": "Deimos Catacombs Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosCenote",
       "name": "Deimos Cenote Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosDownfall",
-      "name": "Deimos Downfall Scene",
       "categories": [
         "Misc"
       ],
@@ -13725,18 +13381,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosObsession",
-      "name": "Deimos Underground Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosSchism",
       "name": "Deimos Membrane Scene",
       "categories": [
@@ -13751,18 +13395,6 @@
     {
       "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosSpawn",
       "name": "Deimos Verge Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosTunnels",
-      "name": "Deimos Tunnels Scene",
       "categories": [
         "Misc"
       ],
@@ -14945,20 +14577,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/MiscItems/SyringeComponent",
-      "name": "Antiserum Injector Fragment",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Types/Items/MiscItems/TNWArchonItemBase",
       "name": "Tnwarchonitembase",
       "categories": [
@@ -15065,185 +14683,8 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/MushroomJournal/ColdMushroomJournalItem",
-      "name": "Winter Spear",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MushroomJournal/ElectricMushroomJournalItem",
-      "name": "Thunder-Button",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MushroomJournal/HeatMushroomJournalItem",
-      "name": "Blister Stalk",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MushroomJournal/ImpactMushroomJournalItem",
-      "name": "Ironwood",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MushroomJournal/PunctureMushroomJournalItem",
-      "name": "Thorn Tooth",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MushroomJournal/SlashMushroomJournalItem",
-      "name": "Devil's Cap",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MushroomJournal/TauMushroomJournalItem",
-      "name": "Vomval Trumpet",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MushroomJournal/ToxinMushroomJournalItem",
-      "name": "Muck Bonnet",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MushroomJournal/VoidMushroomJournalItem",
-      "name": "Nonono",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothFiveFates",
       "name": "Five Fates Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoBase",
-      "name": "Deepmines Forward Base Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoColony",
-      "name": "Deepmines Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoColonyEntrance",
-      "name": "Deepmines Caves Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoLab",
-      "name": "Deepmines Lab Scene",
-      "categories": [
-        "Misc"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoPlant",
-      "name": "Deepmines Nutrient Plant Scene",
       "categories": [
         "Misc"
       ],
@@ -16259,103 +15700,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-      "name": "Isos",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "craftableOnly",
-      "rootCause": "craftableOnly",
-      "craftable": true,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:crafting",
-        "data:node/neptune/arva-vector-extra",
-        "data:node/neptune/brom-cluster-extra",
-        "data:node/neptune/enkidu-ice-drifts-extra",
-        "data:node/neptune/mammons-prospect-extra",
-        "data:node/neptune/nugua-mines-extra",
-        "data:node/neptune/sovereign-grasp-extra",
-        "data:node/pluto/fentons-field-extra",
-        "data:node/pluto/khufu-envoy-extra",
-        "data:node/pluto/obol-crossing-extra",
-        "data:node/pluto/peregrine-axis-extra",
-        "data:node/pluto/profit-margin-extra",
-        "data:node/pluto/seven-sirens-extra",
-        "data:node/veil-proxima/arc-silver-extra",
-        "data:node/veil-proxima/calabash-extra",
-        "data:node/veil-proxima/erato-extra",
-        "data:node/veil-proxima/luyan-extra",
-        "data:node/veil-proxima/numina-extra",
-        "data:node/veil-proxima/sabmir-cloud-extra",
-        "data:node/venus/beacon-shield-ring-extra",
-        "data:node/venus/bifrost-echo-extra",
-        "data:node/venus/falling-glory-extra",
-        "data:node/venus/luckless-expanse-extra",
-        "data:node/venus/orvinhaarc-extra",
-        "data:node/venus/vesper-strait-extra",
-        "data:resourcebyavatar/apex-membroid-level-0-50",
-        "data:resourcebyavatar/axio-basilisk",
-        "data:resourcebyavatar/axio-crewship",
-        "data:resourcebyavatar/axio-gox",
-        "data:resourcebyavatar/axio-harpi",
-        "data:resourcebyavatar/axio-weaver",
-        "data:resourcebyavatar/bladeswarm-basilisk",
-        "data:resourcebyavatar/bladeswarm-cannon-battery",
-        "data:resourcebyavatar/bladeswarm-crewship",
-        "data:resourcebyavatar/bladeswarm-dreg",
-        "data:resourcebyavatar/bladeswarm-gox",
-        "data:resourcebyavatar/bladeswarm-outrider",
-        "data:resourcebyavatar/bladeswarm-ramsled",
-        "data:resourcebyavatar/bladeswarm-weaver",
-        "data:resourcebyavatar/cannon-battery",
-        "data:resourcebyavatar/corpus-cargo-ship",
-        "data:resourcebyavatar/corpus-ramsled",
-        "data:resourcebyavatar/elite-axio-basilisk",
-        "data:resourcebyavatar/elite-axio-harpi",
-        "data:resourcebyavatar/elite-axio-weaver",
-        "data:resourcebyavatar/elite-bladeswarm-basilisk",
-        "data:resourcebyavatar/elite-bladeswarm-weaver",
-        "data:resourcebyavatar/elite-orm-basilisk",
-        "data:resourcebyavatar/elite-orm-harpi",
-        "data:resourcebyavatar/elite-orm-weaver",
-        "data:resourcebyavatar/elite-taro-basilisk",
-        "data:resourcebyavatar/elite-taro-harpi",
-        "data:resourcebyavatar/elite-vorac-basilisk",
-        "data:resourcebyavatar/elite-vorac-harpi",
-        "data:resourcebyavatar/elite-vorac-weaver",
-        "data:resourcebyavatar/gox-scavenger",
-        "data:resourcebyavatar/juvenile-membroid-level-0-50",
-        "data:resourcebyavatar/kosma-taktis",
-        "data:resourcebyavatar/mature-membroid-level-0-50",
-        "data:resourcebyavatar/nascent-membroid-level-0-50",
-        "data:resourcebyavatar/orm-basilisk",
-        "data:resourcebyavatar/orm-crewship",
-        "data:resourcebyavatar/orm-gox",
-        "data:resourcebyavatar/orm-harpi",
-        "data:resourcebyavatar/orm-weaver",
-        "data:resourcebyavatar/orokin-storage-container-level-0-50",
-        "data:resourcebyavatar/orokin-storage-container-level-76-100",
-        "data:resourcebyavatar/rare-corpus-storage-container",
-        "data:resourcebyavatar/rare-orokin-storage-container-level-0-50",
-        "data:resourcebyavatar/reinforced-grineer-storage-container",
-        "data:resourcebyavatar/reinforced-orokin-storage-container-level-0-50",
-        "data:resourcebyavatar/taro-basilisk",
-        "data:resourcebyavatar/taro-crewship",
-        "data:resourcebyavatar/taro-gox",
-        "data:resourcebyavatar/taro-harpi",
-        "data:resourcebyavatar/taro-weaver",
-        "data:resourcebyavatar/uncommon-corpus-storage-container",
-        "data:resourcebyavatar/vorac-basilisk",
-        "data:resourcebyavatar/vorac-crewship",
-        "data:resourcebyavatar/vorac-gox",
-        "data:resourcebyavatar/vorac-harpi",
-        "data:resourcebyavatar/vorac-weaver"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/RailjackMiscItems/KesslersRailjackItem",
       "name": "Kesslers",
       "categories": [
@@ -16446,19 +15790,6 @@
       "rootCause": "no-source-evidence",
       "craftable": false,
       "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Items/RelayRebuild/PhaseThreeEarthEssence",
-      "name": "Trembera Essence",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
-      "usedInRecipe": true,
       "legacyHints": []
     },
     {
@@ -26119,21 +25450,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Components/SurgeEximusBallBlueprint",
-      "name": "Surge Eximus Specter Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint",
       "name": "Echoes Of Umbra Blueprint",
       "categories": [
@@ -26663,411 +25979,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessAshAltHelmetBlueprint",
-      "name": "Ash Scorpion Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessBansheeAltHelmetBlueprint",
-      "name": "Banshee Reverb Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessEmberAltHelmetBlueprint",
-      "name": "Ember Phoenix Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessExcaliburAltHelmetBlueprint",
-      "name": "Excalibur Avalon Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessFrostAltHelmetBlueprint",
-      "name": "Frost Aurora Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessLokiAltHelmetBlueprint",
-      "name": "Loki Essence Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessMagAltHelmetBlueprint",
-      "name": "Mag Coil Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessNovaAltHelmetBlueprint",
-      "name": "Nova Flux Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessNyxAltHelmetBlueprint",
-      "name": "Nyx Menticide Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessRhinoAltHelmetBlueprint",
-      "name": "Rhino Thrak Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessSarynAltHelmetBlueprint",
-      "name": "Saryn Hemlock Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessTrinityAltHelmetBlueprint",
-      "name": "Trinity Aura Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2AshAltHelmetBlueprint",
-      "name": "Ash Locust Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2BansheeAltHelmetBlueprint",
-      "name": "Banshee Chorus Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2EmberAltHelmetBlueprint",
-      "name": "Ember Backdraft Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2ExcaliburAltHelmetBlueprint",
-      "name": "Excalibur Pendragon Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2FrostAltHelmetBlueprint",
-      "name": "Frost Squall Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2LokiAltHelmetBlueprint",
-      "name": "Loki Swindle Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2MagAltHelmetBlueprint",
-      "name": "Mag Gauss Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2NyxAltHelmetBlueprint",
-      "name": "Nyx Vespa Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2RhinoAltHelmetBlueprint",
-      "name": "Rhino Vanguard Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2SarynAltHelmetBlueprint",
-      "name": "Saryn Chlora Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2TrinityAltHelmetBlueprint",
-      "name": "Trinity Meridian Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2VaubanAltHelmetBlueprint",
-      "name": "Vauban Gambit Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessV2VoltAltHelmetBlueprint",
-      "name": "Volt Pulse Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessVaubanAltHelmetBlueprint",
-      "name": "Vauban Esprit Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Helmets/StatlessVoltAltHelmetBlueprint",
-      "name": "Volt Storm Helmet Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Helmets/WukongAltBHelmetBlueprint",
       "name": "Wukong Macak Helmet Blueprint",
       "categories": [
@@ -27078,21 +25989,6 @@
       "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/HunhowTrinketBlueprint",
-      "name": "Hunhow's Trinket Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": true,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -29265,21 +28161,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:bounty/deimos/level-30-40-cambion-drift-bounty"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
-      "name": "Brysko Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:blueprint/unclassified"
       ]
     },
     {
@@ -34743,22 +33624,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Weapons/BrakkBlueprint",
-      "name": "Brakk Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemydrop/vem-tabook",
-        "data:market/credits",
-        "data:wfitems:loc:vem-tabook"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Weapons/BratonBlueprint",
       "name": "Braton Blueprint",
       "categories": [
@@ -34843,22 +33708,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/DetronBlueprint",
-      "name": "Detron Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:enemydrop/zanuka-hunter",
-        "data:wfitems:loc:zanuka-hunter"
       ]
     },
     {
@@ -44590,25 +43439,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/Operator/Melee/DrifterTazer/DrifterTazerPlayerWep",
-      "name": "Rumblejack",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-dagger",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:drop:fb7bdea041",
-        "data:vendor/syndicate/cephalon-simaris",
-        "data:wfitems:loc:cephalon-simaris-complete-the-new-war"
-      ]
-    },
-    {
       "id": "items:/Lotus/Weapons/Orokin/BallasSword/BallasSwordWeapon",
       "name": "Paracesis",
       "categories": [
@@ -46204,25 +45034,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Tenno/Bows/Omicrus/OmicrusPlayerWep",
-      "name": "Nataruk",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-bow",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:drop:fb7bdea041",
-        "data:vendor/syndicate/cephalon-simaris",
-        "data:wfitems:loc:cephalon-simaris-complete-the-new-war"
       ]
     },
     {
@@ -48820,5 +47631,2628 @@
         "data:drop:169e33def9"
       ]
     }
-  ]
+  ],
+  "blueprintDiagnostics": {
+    "methodology": "Candidates for review only; matching names do not establish identical identities or availability.",
+    "byReason": {
+      "ability-override-record": 80,
+      "ambiguous-name": 11,
+      "name-not-blueprint": 3,
+      "same-name-unresolved": 24,
+      "same-name-with-direct-route": 9,
+      "unlinked-blueprint": 12
+    },
+    "records": [
+      {
+        "id": "items:/Lotus/Powersuits/Brysko/BryskoRevolver",
+        "name": "Corecracker",
+        "reason": "name-not-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Friendly/Pets/CreaturePets/LotusGildCreaturePetBlueprint",
+        "name": "Vizier Predasite Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Friendly/Pets/MoaPets/LotusGildMoaPetBlueprint",
+        "name": "Moa Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Game/CatbrowPet/CatbrowPetRecipe",
+        "name": "Adarza Kavat Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Game/CatbrowPet/CatbrowPetUpgradedRecipe"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Game/CatbrowPet/CatbrowPetUpgradedRecipe",
+        "name": "Adarza Kavat Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Game/CatbrowPet/CatbrowPetRecipe"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Game/KubrowPet/KubrowPetRecipe",
+        "name": "Sahasa Kubrow Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Game/KubrowPet/KubrowPetUpgradedRecipe",
+          "items:/Lotus/Types/Game/KubrowPet/KubrowQuestPetRecipe"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Game/KubrowPet/KubrowPetUpgradedRecipe",
+        "name": "Sahasa Kubrow Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Game/KubrowPet/KubrowPetRecipe",
+          "items:/Lotus/Types/Game/KubrowPet/KubrowQuestPetRecipe"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Game/KubrowPet/KubrowQuestPetRecipe",
+        "name": "Sahasa Kubrow Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Game/KubrowPet/KubrowPetRecipe",
+          "items:/Lotus/Types/Game/KubrowPet/KubrowPetUpgradedRecipe"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Items/RelayRebuild/PhaseOneClanItemBlueprint",
+        "name": "Relay Strut Component Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Components/RelayThermicStrutBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Items/Research/CaptureKeyBlueprint",
+        "name": "Corpus Void Key Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Keys/NightmareRetrievalKeyBlueprint",
+        "name": "Tethra Shield Cipher Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/AlchemistVialBlueprint",
+        "name": "Untranslated recipe: Alchemist Vial Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/AshShurikenBlueprint",
+        "name": "Untranslated recipe: Ash Shuriken Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/AtlasPetrifyBlueprint",
+        "name": "Untranslated recipe: Atlas Petrify Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/BansheeSilenceBlueprint",
+        "name": "Untranslated recipe: Banshee Silence Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/BaruukLullBlueprint",
+        "name": "Untranslated recipe: Baruuk Lull Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ChoirEyesBlueprint",
+        "name": "Untranslated recipe: Choir Eyes Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ChromaElementalWardBlueprint",
+        "name": "Untranslated recipe: Chroma Elemental Ward Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ConcretePillarBlueprint",
+        "name": "Untranslated recipe: Concrete Pillar Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/DagathVolleyBlueprint",
+        "name": "Untranslated recipe: Dagath Volley Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/DemonFrameHealBlueprint",
+        "name": "Untranslated recipe: Demon Frame Heal Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/DuelistThrustBlueprint",
+        "name": "Untranslated recipe: Duelist Thrust Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/EmberFireBlastBlueprint",
+        "name": "Untranslated recipe: Ember Fire Blast Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/EquinoxRestAndRageBlueprint",
+        "name": "Untranslated recipe: Equinox Rest And Rage Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ExcaliburRadialBlindBlueprint",
+        "name": "Untranslated recipe: Excalibur Radial Blind Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/FrostIceWaveBlueprint",
+        "name": "Untranslated recipe: Frost Ice Wave Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/FrumentariusCloakBlueprint",
+        "name": "Untranslated recipe: Frumentarius Cloak Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GaraSpectrorageBlueprint",
+        "name": "Untranslated recipe: Gara Spectrorage Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GarudaBloodAltarBlueprint",
+        "name": "Untranslated recipe: Garuda Blood Altar Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GaussThermalSunderBlueprint",
+        "name": "Untranslated recipe: Gauss Thermal Sunder Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GeodeShardsBlueprint",
+        "name": "Untranslated recipe: Geode Shards Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GrendelNourishBlueprint",
+        "name": "Untranslated recipe: Grendel Nourish Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/GyreSphereBlueprint",
+        "name": "Untranslated recipe: Gyre Sphere Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HarrowCondemnBlueprint",
+        "name": "Untranslated recipe: Harrow Condemn Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthAmmoEfficiencyBlueprint",
+        "name": "Energized Munitions Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthCompanionBlueprint",
+        "name": "Master's Summons Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthEnergyShareBlueprint",
+        "name": "Voracious Metastasis Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthHackBlueprint",
+        "name": "Perspicacity Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthMaxStatusBlueprint",
+        "name": "Sickening Pulse Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthProcBlockBlueprint",
+        "name": "Hideous Resistance Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldArmorBlueprint",
+        "name": "Parasitic Armor Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldsBlueprint",
+        "name": "Rebuild Shields Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthSpeedBlueprint",
+        "name": "Infested Mobility Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthStatusBlueprint",
+        "name": "Expedite Suffering Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthStrengthBlueprint",
+        "name": "Empower Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthStunBlueprint",
+        "name": "Marked for Death Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HelminthTreasureBlueprint",
+        "name": "Golden Instinct Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HildrynPillageBlueprint",
+        "name": "Untranslated recipe: Hildryn Pillage Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HopliteBashBlueprint",
+        "name": "Untranslated recipe: Hoplite Bash Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/HydroidTempestBarrageBlueprint",
+        "name": "Untranslated recipe: Hydroid Tempest Barrage Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/InarosDesiccationBlueprint",
+        "name": "Untranslated recipe: Inaros Desiccation Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/InkCloneBlueprint",
+        "name": "Untranslated recipe: Ink Clone Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/IvaraQuiverBlueprint",
+        "name": "Untranslated recipe: Ivara Quiver Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/KhoraEnsnareBlueprint",
+        "name": "Untranslated recipe: Khora Ensnare Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/KoumeiBlockBlueprint",
+        "name": "Untranslated recipe: Koumei Block Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/LimboBanishBlueprint",
+        "name": "Untranslated recipe: Limbo Banish Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/LokiDecoyBlueprint",
+        "name": "Untranslated recipe: Loki Decoy Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/MagPullBlueprint",
+        "name": "Untranslated recipe: Mag Pull Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/MesaShootingGalleryBlueprint",
+        "name": "Untranslated recipe: Mesa Shooting Gallery Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/MirageEclipseBlueprint",
+        "name": "Untranslated recipe: Mirage Eclipse Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NekrosTerrifyBlueprint",
+        "name": "Untranslated recipe: Nekros Terrify Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NezhaFireWalkerBlueprint",
+        "name": "Untranslated recipe: Nezha Fire Walker Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NidusLarvaBlueprint",
+        "name": "Untranslated recipe: Nidus Larva Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NokkoPowerShroomBlueprint",
+        "name": "Untranslated recipe: Nokko Power Shroom Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NovaNullStarBlueprint",
+        "name": "Untranslated recipe: Nova Null Star Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/NyxMindControlBlueprint",
+        "name": "Untranslated recipe: Nyx Mind Control Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OberonSmiteBlueprint",
+        "name": "Untranslated recipe: Oberon Smite Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OctaviaResonatorBlueprint",
+        "name": "Untranslated recipe: Octavia Resonator Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OraxiaEntangleBlueprint",
+        "name": "Untranslated recipe: Oraxia Entangle Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/OrionBuffBlueprint",
+        "name": "Untranslated recipe: Orion Buff Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/PagemasterDeathBlueprint",
+        "name": "Untranslated recipe: Pagemaster Death Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/PaxTeleportBlueprint",
+        "name": "Untranslated recipe: Pax Teleport Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ProteaDispenserBlueprint",
+        "name": "Untranslated recipe: Protea Dispenser Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/RevenantReaveBlueprint",
+        "name": "Untranslated recipe: Revenant Reave Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/RhinoRoarBlueprint",
+        "name": "Untranslated recipe: Rhino Roar Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/SarynMoltBlueprint",
+        "name": "Untranslated recipe: Saryn Molt Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/SentientStompBlueprint",
+        "name": "Untranslated recipe: Sentient Stomp Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/SiriusBuffBlueprint",
+        "name": "Untranslated recipe: Sirius Buff Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/TempleShredBlueprint",
+        "name": "Untranslated recipe: Temple Shred Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/TitaniaSpellbindBlueprint",
+        "name": "Untranslated recipe: Titania Spellbind Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/TrinityWellOflifeBlueprint",
+        "name": "Untranslated recipe: Trinity Well Oflife Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ValkyrWarcryBlueprint",
+        "name": "Untranslated recipe: Valkyr Warcry Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/VaubanTeslaNervosBlueprint",
+        "name": "Untranslated recipe: Vauban Tesla Nervos Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/VoltShockBlueprint",
+        "name": "Untranslated recipe: Volt Shock Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WerewolfLeapBlueprint",
+        "name": "Untranslated recipe: Werewolf Leap Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WispBreachSurgeBlueprint",
+        "name": "Untranslated recipe: Wisp Breach Surge Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WraithGloomBlueprint",
+        "name": "Untranslated recipe: Wraith Gloom Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/WukongDefyBlueprint",
+        "name": "Untranslated recipe: Wukong Defy Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/XakuVoidRotBlueprint",
+        "name": "Untranslated recipe: Xaku Void Rot Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/YareliDisksBlueprint",
+        "name": "Untranslated recipe: Yareli Disks Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/AbilityOverrides/ZephyrAirburstBlueprint",
+        "name": "Untranslated recipe: Zephyr Airburst Blueprint",
+        "reason": "ability-override-record",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint",
+        "name": "Grustrag Bolt Release Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem",
+        "name": "Grustrag Bolt Release",
+        "reason": "name-not-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint",
+        "name": "Ascaris Negator Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem",
+        "name": "Ascaris Negator",
+        "reason": "name-not-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Helmets/WukongAltBHelmetBlueprint",
+        "name": "Wukong Macak Helmet Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+        "name": "Nightwave Avionics Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+        "name": "Nightwave Engines Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+        "name": "Nightwave Fuselage Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/AttackLensOstronConvertBlueprint",
+        "name": "Eidolon Madurai Lens Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Lens/AttackLensOstronBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Lens/AttackLensOstronBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/DefenseLensOstronConvertBlueprint",
+        "name": "Eidolon Vazarin Lens Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Lens/DefenseLensOstronBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Lens/DefenseLensOstronBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/PowerLensOstronConvertBlueprint",
+        "name": "Eidolon Zenurik Lens Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Lens/PowerLensOstronBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Lens/PowerLensOstronBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/TacticLensOstronConvertBlueprint",
+        "name": "Eidolon Naramon Lens Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Lens/TacticLensOstronBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Lens/TacticLensOstronBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/WardLensOstronConvertBlueprint",
+        "name": "Eidolon Unairu Lens Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Lens/WardLensOstronBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Lens/WardLensOstronBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/OperatorArmour/Hood/OperatorWolfHoodBlueprint",
+        "name": "Arcane Scorpion Helmet Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisBlueprint",
+        "name": "Chassis Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetBlueprint",
+        "name": "Neuroptics Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsBlueprint",
+        "name": "Systems Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
+        "name": "Chassis Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint",
+        "name": "Neuroptics Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint",
+        "name": "Systems Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisBlueprint",
+        "name": "Chassis Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetBlueprint",
+        "name": "Neuroptics Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsBlueprint",
+        "name": "Systems Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Weapons/LowKatanaBlueprint",
+        "name": "Dragon Nikana Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowGripBlueprint",
+        "name": "Grip Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowGripBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawHandleBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawHandleBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowLowerLimbBlueprint",
+        "name": "Lower Limb Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowLowerLimbBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowStringBlueprint",
+        "name": "String Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowStringBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SpinnerexStringBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipStringBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SpinnerexStringBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowUpperLimbBlueprint",
+        "name": "Upper Limb Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowUpperLimbBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsBarrelBlueprint",
+        "name": "Barrel Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/AmbassadorBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooAKPlayerWeaponBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooPistolPlayerWeaponBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasrianNoxPlayerWeaponBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ScyotidBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusBarrelBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/AmbassadorBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ScyotidBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolBarrelBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusBarrelBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsLinkBlueprint",
+        "name": "Link Blueprint",
+        "reason": "unlinked-blueprint",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsReceiverBlueprint",
+        "name": "Receiver Blueprint",
+        "reason": "ambiguous-name",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/AmbassadorReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooAKPlayerWeaponReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooPistolPlayerWeaponReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasrianNoxPlayerWeaponReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusReceiverBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/AmbassadorReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolReceiverBlueprint",
+          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusReceiverBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadABlueprint",
+        "name": "Hound Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadBBlueprint",
+          "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadCBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadBBlueprint",
+        "name": "Hound Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadABlueprint",
+          "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadCBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadCBlueprint",
+        "name": "Hound Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadABlueprint",
+          "items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadBBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint",
+        "name": "Cipher Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint",
+        "name": "Air Support Charges Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint",
+        "name": "Squad Ammo Restore (Small) Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint",
+        "name": "Squad Energy Restore (Small) Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint",
+        "name": "Squad Health Restore (Small) Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint",
+        "name": "Squad Shield Restore (Small) Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint",
+        "name": "Squad Ammo Restore (Small) Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint",
+        "name": "Squad Energy Restore (Small) Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint",
+        "name": "Squad Health Restore (Small) Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint",
+        "name": "Squad Shield Restore (Small) Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint",
+        "name": "Cipher Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint",
+          "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Weapons/Ostron/Melee/LotusGildWeaponBlueprint",
+        "name": "Zaw Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Weapons/SolarisUnited/LotusGildInfestedKitgunBlueprint",
+          "items:/Lotus/Weapons/SolarisUnited/LotusGildKitgunBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Weapons/SolarisUnited/LotusGildInfestedKitgunBlueprint",
+        "name": "Zaw Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Weapons/Ostron/Melee/LotusGildWeaponBlueprint",
+          "items:/Lotus/Weapons/SolarisUnited/LotusGildKitgunBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Weapons/SolarisUnited/LotusGildKitgunBlueprint",
+        "name": "Zaw Blueprint",
+        "reason": "same-name-unresolved",
+        "sameNameIds": [
+          "items:/Lotus/Weapons/Ostron/Melee/LotusGildWeaponBlueprint",
+          "items:/Lotus/Weapons/SolarisUnited/LotusGildInfestedKitgunBlueprint"
+        ],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": false,
+        "craftable": false
+      }
+    ]
+  }
 }

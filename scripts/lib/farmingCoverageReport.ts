@@ -57,11 +57,33 @@ export function buildFarmingCoverageReport(input: CoverageInput) {
             gaps.push({ id, name: item?.displayName ?? null, categories, cause, rootCause, craftable: input.recipeOutputs.has(id), usedInRecipe: input.recipeInputs.has(id), legacyHints: hints });
         }
     }
+    // Diagnostic candidates are not identity merges. A shared display name or
+    // a recipe path alone cannot establish that a record is internal or obsolete.
+    const idsByName = new Map<string, string[]>();
+    for (const id of [...input.ids].sort()) {
+        const name = input.items[id]?.displayName?.normalize("NFKC").trim().toLowerCase();
+        if (name) idsByName.set(name, [...(idsByName.get(name) ?? []), id]);
+    }
+    const blueprintByReason: Record<string, number> = {};
+    const blueprintDiagnostics = gaps.filter((gap) => gap.rootCause === "unclassified-blueprint").map((gap) => {
+        const name = gap.name?.normalize("NFKC").trim().toLowerCase();
+        const candidates = (name ? idsByName.get(name) ?? [] : []).filter((id) => id !== gap.id);
+        const withDirectRoute = candidates.filter((id) => routesByItem.has(id));
+        const reason = gap.usedInRecipe ? "recipe-input" : gap.id.includes("/Recipes/AbilityOverrides/") ? "ability-override-record"
+            : candidates.length > 3 ? "ambiguous-name"
+            : withDirectRoute.length ? "same-name-with-direct-route"
+            : candidates.length ? "same-name-unresolved" : !/\bblueprint$/i.test(gap.name ?? "") ? "name-not-blueprint" : "unlinked-blueprint";
+        blueprintByReason[reason] = (blueprintByReason[reason] ?? 0) + 1;
+        return { id: gap.id, name: gap.name, reason, sameNameIds: candidates, sameNameWithDirectRoute: withDirectRoute,
+            usedInRecipe: gap.usedInRecipe, craftable: gap.craftable };
+    });
     const sorted = <T>(value: Record<string, T>) => Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)));
     return {
         schemaVersion: 1,
         methodology: "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
         totals: { displayable: input.ids.length, legacyItemsWithHints: legacyHints, direct, craftableOnly, internal, inherent, explicitlyUnavailable: unavailable, unresolved },
         byCategory: sorted(byCategory), bySourceKind: sorted(bySourceKind), unresolvedByCause: sorted(unresolvedByCause), gaps,
+        blueprintDiagnostics: { methodology: "Candidates for review only; matching names do not establish identical identities or availability.",
+            byReason: sorted(blueprintByReason), records: blueprintDiagnostics },
     };
 }

@@ -1,0 +1,226 @@
+import { createHash } from "node:crypto";
+import { SY, type SyndicateId } from "../../src/domain/ids/syndicateIds";
+import { SYNDICATE_VENDOR_CATALOG, type SyndicateCostLine } from "../../src/domain/catalog/syndicates/syndicateVendorCatalog";
+import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { resolveExactCatalogAlias, type CatalogAliasCandidate } from "./normalizedAcquisitionRoutes";
+
+type SourceRecord = { id: string; label: string; type: string; prereqIds?: string[] };
+type VendorRouteSource = {
+    syndicateId: SyndicateId;
+    vendorId: string | null;
+    sourceId: string;
+    dataset: string;
+    recordKey: string;
+    sourceUrl: string;
+    field: string;
+    offeringType?: "nightwave-alt-helmet";
+};
+
+const WIKI_VENDOR_SOURCES: readonly VendorRouteSource[] = [
+    {
+        syndicateId: SY.NIGHTWAVE,
+        vendorId: null,
+        sourceId: "data:nightwave/cred-offerings",
+        dataset: "Warframe Wiki: Nightwave Offerings",
+        recordKey: "Alternate helmet blueprints",
+        sourceUrl: "https://wiki.warframe.com/w/Nightwave/Offerings",
+        field: "rotating offering and Cred cost",
+        offeringType: "nightwave-alt-helmet",
+    },
+    {
+        syndicateId: SY.NIGHTCAP,
+        vendorId: null,
+        sourceId: "data:vendor/fortuna/nightcap",
+        dataset: "Warframe Wiki: Nightcap",
+        recordKey: "Nightcap offerings",
+        sourceUrl: "https://wiki.warframe.com/w/Nightcap",
+        field: "vendor, rank, and offering cost",
+    },
+    {
+        syndicateId: SY.ENTRATI,
+        vendorId: "grandmother",
+        sourceId: "data:vendor/deimos/grandmother",
+        dataset: "Warframe Wiki: Entrati",
+        recordKey: "Grandmother wares",
+        sourceUrl: "https://wiki.warframe.com/w/Entrati",
+        field: "vendor, availability, and token cost",
+    },
+];
+
+type VendorRouteDiagnostic = { sourceId: string; offer: string; reason: "reward-missing" | "reward-ambiguous" | "cost-missing" | "cost-ambiguous" | "unsupported-cost" | "invalid-source" };
+
+function isExactSource(source: SourceRecord | undefined): source is SourceRecord {
+    return Boolean(source && source.type === "vendor" && source.id);
+}
+
+function sourceEvidence(source: VendorRouteSource): SourceEvidence {
+    return {
+        source: "warframe-wiki",
+        dataset: source.dataset,
+        recordKey: source.recordKey,
+        field: source.field,
+        sourceUrl: source.sourceUrl,
+        confidence: "verified",
+    };
+}
+
+function currencySlug(value: string): string {
+    return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+function resolveCost(
+    cost: SyndicateCostLine,
+    aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
+    syndicateId: SyndicateId,
+): { input?: { itemId: string; count: number }; currency?: { currencyId: string; amount: number } } | VendorRouteDiagnostic["reason"] {
+    if (cost.kind === "credits") return { currency: { currencyId: "currency:credits", amount: cost.amount } };
+    if (cost.kind === "standing") return { currency: { currencyId: `currency:standing/${currencySlug(syndicateId.replace(/^syndicate_/, ""))}`, amount: cost.amount } };
+    if (cost.kind === "currency") {
+        const currency = cost.name.trim().toLowerCase();
+        if (currency === "credit" || currency === "credits") return { currency: { currencyId: "currency:credits", amount: cost.amount } };
+        if (currency === "platinum") return { currency: { currencyId: "currency:platinum", amount: cost.amount } };
+        const resolution = resolveExactCatalogAlias(aliasIndex, cost.name);
+        if (resolution.kind === "missing") return "cost-missing";
+        if (resolution.kind === "ambiguous") return "cost-ambiguous";
+        return { input: { itemId: resolution.candidate.catalogId, count: cost.amount } };
+    }
+    if (cost.kind === "item") {
+        // Series-specific Cred items are not interchangeable inventory identities.
+        if (syndicateId === SY.NIGHTWAVE && cost.name === "Nightwave Cred") {
+            return { currency: { currencyId: "currency:nightwave-cred", amount: cost.qty } };
+        }
+        const resolution = resolveExactCatalogAlias(aliasIndex, cost.name);
+        if (resolution.kind === "missing") return "cost-missing";
+        if (resolution.kind === "ambiguous") return "cost-ambiguous";
+        return { input: { itemId: resolution.candidate.catalogId, count: cost.qty } };
+    }
+    return "unsupported-cost";
+}
+
+function selectOfferings(source: VendorRouteSource) {
+    const syndicate = SYNDICATE_VENDOR_CATALOG.find((entry) => entry.id === source.syndicateId);
+    if (!syndicate) return null;
+    if (source.vendorId === null) return { displayName: syndicate.name, offerings: syndicate.offerings ?? [] };
+    const vendor = syndicate.vendors?.find((entry) => entry.id === source.vendorId);
+    return vendor ? { displayName: vendor.name, offerings: vendor.offerings } : null;
+}
+
+/**
+ * Project explicitly sourced, maintained vendor listings into the canonical
+ * production route model. An offer is omitted unless both the reward and every
+ * cost resolve to exact catalog identities or supported currencies.
+ */
+export function buildCuratedSyndicateVendorRoutes(
+    aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
+    sourceIndex: Record<string, SourceRecord>,
+): { routes: AcquisitionRoute[]; diagnostics: VendorRouteDiagnostic[]; bySource: Record<string, number> } {
+    const routes: AcquisitionRoute[] = [];
+    const diagnostics: VendorRouteDiagnostic[] = [];
+    const bySource: Record<string, number> = {};
+
+    for (const configuredSource of WIKI_VENDOR_SOURCES) {
+        const source = sourceIndex[configuredSource.sourceId];
+        const selected = selectOfferings(configuredSource);
+        if (!isExactSource(source) || !selected) {
+            diagnostics.push({ sourceId: configuredSource.sourceId, offer: "*", reason: "invalid-source" });
+            continue;
+        }
+        const evidence = sourceEvidence(configuredSource);
+        for (const offering of selected.offerings) {
+            if (configuredSource.offeringType === "nightwave-alt-helmet"
+                && (offering.notes !== "Alt Helmet Blueprint (Temporary)" || offering.costs.length !== 1
+                    || offering.costs[0].kind !== "item" || offering.costs[0].name !== "Nightwave Cred"
+                    || offering.costs[0].qty !== 35)) continue;
+            let reward = resolveExactCatalogAlias(aliasIndex, offering.name);
+            let excludedLegacyConversion = false;
+            if (configuredSource.offeringType === "nightwave-alt-helmet" && reward.kind === "ambiguous") {
+                // Legacy conversion recipes share the cosmetic blueprint's name.
+                // Those recipes were removed; Nightwave sells the statless helmet.
+                // Only resolve this documented pair of path families.
+                const candidates = aliasIndex.get(offering.name.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase()) ?? [];
+                if (candidates.length > 1 && candidates.every((candidate) =>
+                    /^\/Lotus\/Types\/Recipes\/Helmets\/(?:Statless|Conversion)/.test(candidate.lotusPath))) {
+                    reward = resolveExactCatalogAlias(aliasIndex, offering.name, (candidate) =>
+                        /^\/Lotus\/Types\/Recipes\/Helmets\/Statless/.test(candidate.lotusPath));
+                    excludedLegacyConversion = reward.kind === "resolved";
+                }
+            }
+            if (reward.kind !== "resolved") {
+                diagnostics.push({
+                    sourceId: configuredSource.sourceId,
+                    offer: offering.name,
+                    reason: reward.kind === "missing" ? "reward-missing" : "reward-ambiguous",
+                });
+                continue;
+            }
+
+            const inputs: AcquisitionRoute["inputs"] = [];
+            const costs: AcquisitionRoute["costs"] = [];
+            let unresolvedCost: VendorRouteDiagnostic["reason"] | null = null;
+            for (const line of offering.costs) {
+                const resolved = resolveCost(line, aliasIndex, configuredSource.syndicateId);
+                if (typeof resolved === "string") { unresolvedCost = resolved; break; }
+                if (resolved.input) inputs.push(resolved.input);
+                if (resolved.currency) costs.push(resolved.currency);
+            }
+            if (unresolvedCost) {
+                diagnostics.push({ sourceId: configuredSource.sourceId, offer: offering.name, reason: unresolvedCost });
+                continue;
+            }
+
+            const normalizedInputs = [...inputs.reduce((map, input) => {
+                map.set(input.itemId, (map.get(input.itemId) ?? 0) + input.count);
+                return map;
+            }, new Map<string, number>())].map(([itemId, count]) => ({ itemId, count }))
+                .sort((a, b) => a.itemId.localeCompare(b.itemId));
+            const normalizedCosts = costs.sort((a, b) => String(a.currencyId).localeCompare(String(b.currencyId))
+                || Number(a.amount) - Number(b.amount));
+            const rank = offering.rankRequired ?? 0;
+            const prerequisites: AcquisitionRoute["prerequisites"] = rank > 0
+                ? [{ kind: "syndicate-rank", id: configuredSource.syndicateId, minimum: rank }]
+                : [];
+            const routeContext: AcquisitionRoute["context"] = {
+                vendorId: configuredSource.sourceId,
+                locationLabel: source.label,
+                ...(rank > 0 ? { variant: `Syndicate rank ${rank}` } : {}),
+                ...(offering.notes ? { availabilityWindow: offering.notes } : {}),
+                ...(configuredSource.offeringType === "nightwave-alt-helmet" ? { rotation: "Nightwave Cred Offerings" } : {}),
+            };
+            const id = `route:syndicate-vendor/${createHash("sha256").update(JSON.stringify([
+                reward.candidate.catalogId, configuredSource.sourceId, offering.name, rank, normalizedInputs, normalizedCosts,
+            ])).digest("hex").slice(0, 24)}`;
+            routes.push(AcquisitionRouteSchema.parse({
+                id,
+                rewardItemId: reward.candidate.catalogId,
+                rewardAlias: {
+                    value: offering.name,
+                    scope: "exact-source",
+                    sourceDataset: configuredSource.dataset,
+                    rationale: "The named vendor listing resolves to one exact catalog identity.",
+                    evidence,
+                },
+                sourceId: configuredSource.sourceId,
+                sourceKind: configuredSource.offeringType === "nightwave-alt-helmet" ? "nightwave" : "vendor",
+                context: routeContext,
+                quantityMin: null,
+                quantityMax: null,
+                chance: { kind: "known", value: 1, semantics: "guaranteed" },
+                inputDisposition: normalizedInputs.length ? "known" : "none",
+                inputs: normalizedInputs,
+                costsDisposition: normalizedCosts.length ? "known" : "none",
+                costs: normalizedCosts,
+                prerequisitesDisposition: rank > 0 ? "partially-known" : "known",
+                prerequisites,
+                availability: "available",
+                evidence: [evidence, reward.candidate.evidence, ...(excludedLegacyConversion ? [{
+                    source: "warframe-wiki" as const, dataset: "Warframe Wiki: Arcane Helmet",
+                    recordKey: "Legacy conversion blueprints", field: "statless replacement and removed conversion",
+                    sourceUrl: "https://wiki.warframe.com/w/Arcane_Helmet", confidence: "verified" as const,
+                }] : [])],
+            }));
+            bySource[configuredSource.sourceId] = (bySource[configuredSource.sourceId] ?? 0) + 1;
+        }
+    }
+    return { routes: routes.sort((a, b) => a.id.localeCompare(b.id)), diagnostics, bySource };
+}

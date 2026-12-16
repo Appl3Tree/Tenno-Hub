@@ -18,17 +18,32 @@
     "Resource Drops by Source": 1711,
     "Additional Item Drops by Source": 76
   },
-  "matched": 33532,
-  "unchangedRoutes": 31388,
-  "unmatched": 10628,
-  "ambiguous": 9,
-  "correctedRoutes": 1376,
-  "conflictingOfficialContexts": 143,
+  "matched": 33141,
+  "unchangedRoutes": 30904,
+  "unmatched": 11028,
+  "ambiguous": 0,
+  "correctedRoutes": 1395,
+  "conflictingOfficialContexts": 185,
+  "gapCountsByReason": {
+    "reward-label-not-mapped": 4283,
+    "ambiguous-reward-identity": 5142,
+    "context-mismatch": 244,
+    "source-route-missing": 1252,
+    "reward-route-missing": 97,
+    "source-identity-unregistered": 10,
+    "conflicting-official-rows": 185
+  },
+  "gapCountsByIdentityResolution": {
+    "canonical-missing": 5105,
+    "canonical-ambiguous": 5574,
+    "source-alias-exact": 283,
+    "canonical-exact": 251
+  },
   "bySection": {
     "Missions": {
-      "matched": 6007,
-      "unmatched": 4544,
-      "ambiguous": 9
+      "matched": 5626,
+      "unmatched": 4934,
+      "ambiguous": 0
     },
     "Relics": {
       "matched": 20032,
@@ -51,13 +66,13 @@
       "ambiguous": 0
     },
     "Cetus Bounty Rewards": {
-      "matched": 531,
-      "unmatched": 180,
+      "matched": 523,
+      "unmatched": 188,
       "ambiguous": 0
     },
     "Orb Vallis Bounty Rewards": {
-      "matched": 339,
-      "unmatched": 135,
+      "matched": 329,
+      "unmatched": 145,
       "ambiguous": 0
     },
     "Cambion Drift Bounty Rewards": {
@@ -81,13 +96,13 @@
       "ambiguous": 0
     },
     "Mod Drops by Source": {
-      "matched": 3402,
-      "unmatched": 4110,
+      "matched": 3408,
+      "unmatched": 4104,
       "ambiguous": 0
     },
     "Blueprint/Item Drops by Source": {
-      "matched": 559,
-      "unmatched": 16,
+      "matched": 561,
+      "unmatched": 14,
       "ambiguous": 0
     },
     "Resource Drops by Source": {
@@ -101,7 +116,20 @@
       "ambiguous": 0
     }
   },
-  "addedRoutes": 10,
+  "addedRoutes": 75,
+  "additionsWithheldForOfficialConflicts": 98,
+  "rowsResolvedByOfficialAdditions": 105,
+  "rowsCoveredByOfficialEvidence": 33246,
+  "unmatchedAfterOfficialAdditions": 10923,
+  "unresolvedGapCountsByReason": {
+    "ambiguous-reward-identity": 5142,
+    "conflicting-official-rows": 283,
+    "context-mismatch": 130,
+    "reward-label-not-mapped": 4283,
+    "reward-route-missing": 8,
+    "source-identity-unregistered": 10,
+    "source-route-missing": 1252
+  },
   "limitations": [
     "Only exact reward identities and matching source contexts are verified.",
     "Unmatched official rows do not establish unavailability."

@@ -171,9 +171,19 @@ describe("normalized acquisition routes", () => {
             alias("items:/Lotus/Test/Unique", "Unique Part"),
         ]);
 
-        expect(resolveExactCatalogAlias(aliases, "Shared Part")).toEqual({ kind: "ambiguous", candidateCount: 2 });
+        expect(resolveExactCatalogAlias(aliases, "Shared Part")).toEqual({
+            kind: "ambiguous", candidateCount: 2,
+            candidateIds: ["items:/Lotus/Test/First", "items:/Lotus/Test/Second"],
+        });
         expect(resolveExactCatalogAlias(aliases, "Unique Part")).toMatchObject({ kind: "resolved", candidate: { catalogId: "items:/Lotus/Test/Unique" } });
         expect(resolveExactCatalogAlias(aliases, "unique-part")).toEqual({ kind: "missing" });
+        const crossCategory = buildExactCatalogAliasIndex([
+            alias("items:/Lotus/Test/SharedReward", "Shared Reward"),
+            alias("mods:/Lotus/Test/SharedRewardMod", "Shared Reward"),
+        ]);
+        expect(resolveExactCatalogAlias(crossCategory, "Shared Reward").kind).toBe("ambiguous");
+        expect(resolveExactCatalogAlias(crossCategory, "Shared Reward", (candidate) => candidate.catalogId.startsWith("mods:/")))
+            .toMatchObject({ kind: "resolved", candidate: { catalogId: "mods:/Lotus/Test/SharedRewardMod" } });
         expect(dataSourceId(["node", "Earth", "Hydron"])).toBe("data:node/earth/hydron");
     });
 

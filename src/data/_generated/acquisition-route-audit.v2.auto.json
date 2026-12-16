@@ -219,14 +219,14 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "d388d5ae23193b8f150db92e8337e76bfb68ca44db1e20361a3351dec3ff3338",
+      "sha256": "be11b95cd80a6dc6f0dfc98e6783b7ab78aeeca885c8940eb37c839aaa982595",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
     {
       "source": "maintainer",
       "dataset": "scripts/data/farmingPlannerOverrides.v1.json",
-      "sha256": "64d4038bd369b8440b77dd2e4dc1c6c4032d6c4fd0f9e7b936fbcfd973dc9b50",
+      "sha256": "99137187dbc8e6a9d203b7cfb0da254bd51b5278a5f5689b7ef5808fed53cdd1",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 7597,
     "unmatchedLabels": -7860,
     "ambiguousLabels": 263,
-    "rawDropRouteCount": 6458,
-    "allRouteCount": 7467,
-    "routeRewardCatalogIds": 2234,
+    "rawDropRouteCount": 6923,
+    "allRouteCount": 7932,
+    "routeRewardCatalogIds": 2427,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 428,
     "duplicateRowsRemoved": 511,
-    "routeCount": 41851,
-    "routeRewardCatalogIds": 4826,
-    "routeRewardCatalogIdsOutsideDisplayable": 1930,
+    "routeCount": 42316,
+    "routeRewardCatalogIds": 5019,
+    "routeRewardCatalogIdsOutsideDisplayable": 2047,
     "displayableCatalogItems": 5998,
-    "catalogItemsWithRoutes": 2896,
-    "catalogItemsWithoutRoutes": 3102,
+    "catalogItemsWithRoutes": 2972,
+    "catalogItemsWithoutRoutes": 3026,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 23,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 3095
+      "unclassifiedGap": 3019
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -460,18 +460,18 @@
       },
       "blueprint": {
         "total": 565,
-        "withRoutes": 219,
-        "withoutRoutes": 346
+        "withRoutes": 250,
+        "withoutRoutes": 315
       },
       "component": {
         "total": 1376,
-        "withRoutes": 731,
-        "withoutRoutes": 645
+        "withRoutes": 761,
+        "withoutRoutes": 615
       },
       "Components": {
         "total": 1936,
-        "withRoutes": 1320,
-        "withoutRoutes": 616
+        "withRoutes": 1325,
+        "withoutRoutes": 611
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -510,13 +510,13 @@
       },
       "melee": {
         "total": 268,
-        "withRoutes": 143,
-        "withoutRoutes": 125
+        "withRoutes": 144,
+        "withoutRoutes": 124
       },
       "Melee": {
         "total": 274,
-        "withRoutes": 141,
-        "withoutRoutes": 133
+        "withRoutes": 142,
+        "withoutRoutes": 132
       },
       "melee-bignikana": {
         "total": 5,
@@ -535,8 +535,8 @@
       },
       "melee-dagger": {
         "total": 9,
-        "withRoutes": 3,
-        "withoutRoutes": 6
+        "withRoutes": 4,
+        "withoutRoutes": 5
       },
       "melee-dualdagger": {
         "total": 6,
@@ -640,8 +640,8 @@
       },
       "Misc": {
         "total": 1320,
-        "withRoutes": 348,
-        "withoutRoutes": 972
+        "withRoutes": 377,
+        "withoutRoutes": 943
       },
       "MiscItems": {
         "total": 2,
@@ -695,18 +695,18 @@
       },
       "primary": {
         "total": 194,
-        "withRoutes": 105,
-        "withoutRoutes": 89
+        "withRoutes": 106,
+        "withoutRoutes": 88
       },
       "Primary": {
         "total": 223,
-        "withRoutes": 111,
-        "withoutRoutes": 112
+        "withRoutes": 112,
+        "withoutRoutes": 111
       },
       "primary-bow": {
         "total": 24,
-        "withRoutes": 14,
-        "withoutRoutes": 10
+        "withRoutes": 15,
+        "withoutRoutes": 9
       },
       "primary-rifle": {
         "total": 118,
@@ -730,18 +730,18 @@
       },
       "Recipes": {
         "total": 213,
-        "withRoutes": 1,
-        "withoutRoutes": 212
+        "withRoutes": 28,
+        "withoutRoutes": 185
       },
       "resource": {
         "total": 323,
-        "withRoutes": 149,
-        "withoutRoutes": 174
+        "withRoutes": 162,
+        "withoutRoutes": 161
       },
       "Resources": {
         "total": 257,
-        "withRoutes": 128,
-        "withoutRoutes": 129
+        "withRoutes": 141,
+        "withoutRoutes": 116
       },
       "secondary": {
         "total": 163,
@@ -800,8 +800,8 @@
       },
       "weapon": {
         "total": 662,
-        "withRoutes": 355,
-        "withoutRoutes": 307
+        "withRoutes": 357,
+        "withoutRoutes": 305
       },
       "WeaponSkins": {
         "total": 20,
@@ -817,40 +817,44 @@
     "bySourceKind": {
       "circuit": 56,
       "clan": 198,
-      "enemy": 4886,
+      "enemy": 5141,
       "event": 146,
       "invasion": 75,
-      "market": 581,
-      "mission": 13102,
-      "nightwave": 36,
-      "other": 142,
-      "quest": 58,
+      "market": 582,
+      "mission": 12619,
+      "nightwave": 136,
+      "other": 143,
+      "quest": 60,
       "relic": 20372,
-      "vendor": 2199
+      "vendor": 2788
     },
     "byChanceKnowledge": {
-      "conditional": 4648,
-      "known": 30611,
-      "unknown": 6592
+      "conditional": 4704,
+      "known": 30794,
+      "unknown": 6818
     },
     "byCostKnowledge": {
-      "known": 2262,
-      "none": 20334,
+      "known": 2364,
+      "none": 20400,
       "partially-known": 36,
-      "unknown": 19219
+      "unknown": 19516
     },
     "byPrerequisiteKnowledge": {
-      "partially-known": 963,
-      "unknown": 40888
+      "known": 131,
+      "none": 4,
+      "partially-known": 993,
+      "unknown": 41188
     },
     "byAvailability": {
+      "available": 164,
       "retired": 23,
-      "unknown": 41828
+      "temporarily-unavailable": 1,
+      "unknown": 42128
     },
     "maintainerOverrides": {
       "schemaVersion": 1,
-      "revision": "2026-12-14",
-      "configuredCount": 1,
+      "revision": "2026-12-15",
+      "configuredCount": 14,
       "appliedInAcquisitionGenerator": 1,
       "staleCount": 0,
       "staleIds": [],
@@ -860,7 +864,7 @@
         "recipe": 0,
         "source": 1,
         "prerequisite": 0,
-        "route": 0
+        "route": 13
       }
     },
     "conflicts": {

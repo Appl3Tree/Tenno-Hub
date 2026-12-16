@@ -8,7 +8,7 @@ import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
 import { PRODUCTION_CRAFTING_RECIPES } from "../items/productionFarmingRecipes";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../items/internalFarmingRecord";
-import { evaluateSourcePrerequisiteAccess } from "./sourcePrerequisiteAccess";
+import { evaluateSourcePrerequisiteAccess, evaluateScopedFarmingPrerequisites } from "./sourcePrerequisiteAccess";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
 import type { VaultTrader } from "../../lib/worldStateCache";
@@ -122,26 +122,16 @@ function sourceOptionsForCatalogId(
                 : knownWindows.includes("permanent") ? "permanent"
                 : knownWindows.length && knownWindows.every((value) => value === knownWindows[0]) ? knownWindows[0]!
                 : "unknown");
-            const routeGates = scoped.map((row) => {
-                const supported = row.prerequisites.filter((gate) => trackedPrerequisites.has(gate.id)
-                    && (gate.minimum == null || gate.minimum <= 1));
-                const missing = supported.map((gate) => gate.id).filter((id) => completedPrereqs[id] !== true);
-                const known = (row.prerequisitesDisposition === "known" || row.prerequisitesDisposition === "none")
-                    && supported.length === row.prerequisites.length;
-                return { known, missing };
-            });
-            const accessibleRoute = routeGates.some((gate) => gate.known && gate.missing.length === 0);
-            const scopedMissing = routeGates.length && routeGates.every((gate) => gate.missing.length > 0)
-                ? [...new Set(routeGates.flatMap((gate) => gate.missing))] : [];
+            const routeGates = evaluateScopedFarmingPrerequisites(scoped, completedPrereqs, trackedPrerequisites);
             const sourceGatesKnown = source?.prereqIds !== undefined;
-            const missingPrereqs = [...new Set([...access.missingPrereqs, ...scopedMissing])];
+            const missingPrereqs = [...new Set([...access.missingPrereqs, ...routeGates.missing])];
             const relic = sourceId.match(/^data:relic\/(lith|meso|neo|axi)\/([a-z0-9]+)$/i);
             const relicName = relic ? `${relic[1]} ${relic[2]} relic`.toLowerCase() : null;
             const relicIds = relicName ? (FULL_CATALOG.nameIndex[relicName] ?? []).filter((id) =>
                 FULL_CATALOG.recordsById[id]?.displayName.toLowerCase() === relicName) : [];
             const ownedRelic = relicIds.length === 1 ? counts[relicIds[0]!] : undefined;
-            let state: RequirementAcquisitionOption["state"] = missingPrereqs.length ? "progression-locked"
-                : (sourceGatesKnown || accessibleRoute) && access.known ? "available" : "unknown";
+            let state: RequirementAcquisitionOption["state"] = access.missingPrereqs.length || routeGates.locked ? "progression-locked"
+                : (routeGates.completeAccessible || (sourceGatesKnown && routeGates.supportedAccessible)) && access.known ? "available" : "unknown";
             if (availability === "retired" || availability === "currently-inaccessible") state = "unavailable";
             else if (availability === "vaulted") {
                 if (ownedRelic === 0) state = "unavailable";

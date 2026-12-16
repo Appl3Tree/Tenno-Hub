@@ -56,10 +56,10 @@ async function main() {
     const data = JSON.parse(gunzipSync(compressed).toString("utf8")) as NormalizedAcquisitionRouteDataset;
     const access = JSON.parse(await readFile(path.join(root, "src/data/_generated/farming-route-access.v2.auto.json"), "utf8")) as CompactFarmingRouteAccess;
     assert(access.schemaVersion === 2, "Invalid compact access schema.");
-    const expandedAccess = buildFarmingRouteAccess(data.acquisitionRoutes);
+    const expandedAccess = buildFarmingRouteAccess(data.acquisitionRoutes, SOURCE_INDEX);
     assert(Object.keys(access.byItem).length === Object.keys(expandedAccess).length, "Compact access item coverage differs.");
     for (const [item, rows] of Object.entries(expandedAccess)) {
-        assert(JSON.stringify(getCompactFarmingRouteAccess(access, item)) === JSON.stringify(rows), "Compact access differs from production routes.");
+        assert(JSON.stringify(getCompactFarmingRouteAccess(access, item)) === JSON.stringify(rows), `Compact access differs from production routes for ${item}.`);
     }
     const metadata = JSON.parse(await readFile(path.join(root, "scripts/data/alecaframe-approved.v1.json.gz.meta.json"), "utf8")) as { snapshotSha256: string };
     const snapshot = await readFile(path.join(root, "scripts/data/alecaframe-approved.v1.json.gz"));

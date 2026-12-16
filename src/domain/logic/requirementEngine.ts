@@ -30,8 +30,8 @@ import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferenc
 
 const PROGRESSION_ITEM_ID_SET = new Set<CatalogId>(PROGRESSION_ITEM_IDS);
 
-function getRecordPlatinumPrice(rec: any): number | null {
-    const raw: any = rec?.raw as any;
+function getRecordPlatinumPrice(rec: (typeof FULL_CATALOG.recordsById)[CatalogId]): number | null {
+    const raw = rec.raw as { rawLotus?: { storeData?: { PremiumPrice?: unknown }; data?: { PremiumPrice?: unknown } }; data?: { PremiumPrice?: unknown }; marketCost?: unknown } | undefined;
     const rawLotus = raw?.rawLotus ?? null;
     const storeData = rawLotus?.storeData ?? null;
     const data = rawLotus?.data ?? raw?.data ?? null;
@@ -160,7 +160,7 @@ function lookupCatalogIdByDisplayName(displayName: string): CatalogId | null {
  * Actionability is handled by buildFarmingSnapshot().
  */
 export function buildRequirementsSnapshot(args: {
-    syndicates: any[];
+    syndicates: Array<{ id?: unknown; name?: unknown; rank?: unknown }>;
     goals: GoalLike[];
     completedPrereqs: Record<string, boolean>;
     inventory: InventoryLike;
@@ -469,6 +469,8 @@ export type HiddenFarmingItem = {
         | "no-accessible-sources";
     missingPrereqs?: PrereqId[];
     blockedBySources?: SourceId[];
+    unverifiedSources?: Array<{ sourceId: string; label: string }>;
+    goalIds?: string[];
     blockedByRecipeComponents?: Array<{
         catalogId: CatalogId;
         name: string;
@@ -602,7 +604,8 @@ function isIngredientLikeCatalogItem(catalogId: CatalogId): boolean {
 
     if (path.startsWith("/Lotus/Types/Items/")) return true;
 
-    const rawType = typeof (rec as any)?.raw?.type === "string" ? String((rec as any).raw.type).toLowerCase() : "";
+    const raw = rec?.raw as { type?: unknown } | undefined;
+    const rawType = typeof raw?.type === "string" ? raw.type.toLowerCase() : "";
     if (rawType === "resource") return true;
 
     return false;
@@ -1016,8 +1019,11 @@ export function buildFarmingSnapshot(args: {
             if (item.reason === "missing-prereqs") existing.reason = item.reason;
             existing.missingPrereqs = [...new Set([...(existing.missingPrereqs ?? []), ...(item.missingPrereqs ?? [])])].sort() as PrereqId[];
             existing.blockedBySources = [...new Set([...(existing.blockedBySources ?? []), ...(item.blockedBySources ?? [])])];
+            existing.goalIds = [...new Set([...(existing.goalIds ?? []), ...(item.goalIds ?? [])])].sort();
+            existing.unverifiedSources = [...new Map([...(existing.unverifiedSources ?? []), ...(item.unverifiedSources ?? [])]
+                .map((source) => [source.sourceId, source])).values()];
         };
-        const walkPlanNode = (node: SharedRequirementPlan["goals"][number]["root"]): void => {
+        const walkPlanNode = (node: SharedRequirementPlan["goals"][number]["root"], goalId: string): void => {
             if (node.remainingToPlan > 0 && node.action === "blocked") {
                 const lockedSources = node.sources.filter((source) =>
                     source.state === "progression-locked" && canShowFarmingSource(source.sourceId, source.label, explicitCompletedPrereqs, spoilerProtection),
@@ -1027,7 +1033,7 @@ export function buildFarmingSnapshot(args: {
                     const seen = new Set(existing.sources.map((source) => source.sourceId));
                     for (const source of lockedSources) if (!seen.has(source.sourceId)) existing.sources.push(source);
                     lockedSourcesByItemId.set(node.itemId, existing);
-                    for (const child of node.children) walkPlanNode(child);
+                    for (const child of node.children) walkPlanNode(child, goalId);
                     return;
                 }
                 const reason: HiddenFarmingItem["reason"] = node.status === "internal"
@@ -1044,16 +1050,19 @@ export function buildFarmingSnapshot(args: {
                     reason,
                     ...(reason === "missing-prereqs" ? { missingPrereqs: node.missingPrereqs as PrereqId[] } : {}),
                     blockedBySources: node.sources.map((source) => source.sourceId as SourceId),
+                    goalIds: [goalId],
+                    unverifiedSources: node.sources.filter((source) => source.state === "unknown")
+                        .map(({ sourceId, label }) => ({ sourceId, label })),
                 };
                 addHidden(hiddenItem);
             }
-            for (const child of node.children) walkPlanNode(child);
+            for (const child of node.children) walkPlanNode(child, goalId);
         };
 
         for (const goal of requirements.sharedPlan.goals) {
             if (goal.status === "craftable-now" && goal.root.planned > 0) craftableNow.push({ key: goal.itemId as CatalogId, name: goal.root.name, quantity: goal.root.planned, goalId: goal.goalId });
             if (goal.pending > 0) pending.push({ key: goal.itemId as CatalogId, name: goal.root.name, quantity: goal.pending, goalId: goal.goalId });
-            walkPlanNode(goal.root);
+            walkPlanNode(goal.root, goal.goalId);
         }
 
         for (const [itemId, locked] of lockedSourcesByItemId) {

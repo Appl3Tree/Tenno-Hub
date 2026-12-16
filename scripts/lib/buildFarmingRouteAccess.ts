@@ -1,12 +1,17 @@
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import { classifyRouteAvailability, type FarmingRouteAccess } from "../../src/domain/items/routeAvailabilityClassification";
+import { inheritFarmingSourcePrerequisites } from "./inheritFarmingSourcePrerequisites";
 
-export function buildFarmingRouteAccess(routes: AcquisitionRoute[]): Record<string, FarmingRouteAccess[]> {
+export function buildFarmingRouteAccess(
+    routes: AcquisitionRoute[],
+    sources: Readonly<Record<string, { prereqIds?: string[] }>>,
+): Record<string, FarmingRouteAccess[]> {
     const byItem = new Map<string, Map<string, FarmingRouteAccess>>();
     for (const route of routes) {
         const availability = classifyRouteAvailability(route);
+        const inherited = inheritFarmingSourcePrerequisites(route, sources[route.sourceId]);
         const row: FarmingRouteAccess = { sourceId: route.sourceId, availability,
-            prerequisitesDisposition: route.prerequisitesDisposition, prerequisites: route.prerequisites };
+            prerequisitesDisposition: inherited.prerequisitesDisposition, prerequisites: inherited.prerequisites };
         const items = byItem.get(route.rewardItemId) ?? new Map<string, FarmingRouteAccess>();
         items.set(JSON.stringify(row), row);
         byItem.set(route.rewardItemId, items);

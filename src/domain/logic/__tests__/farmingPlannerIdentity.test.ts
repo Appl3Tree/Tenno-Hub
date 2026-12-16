@@ -51,14 +51,19 @@ describe("Rhino Prime exact component blueprint identities", () => {
             expect(ticorRoutes.length).toBeGreaterThan(0);
             expect(ticorRoutes.every((route) => route.rewardItemId === ticorPlateId)).toBe(true);
             expect(ticorRoutes.some((route) => route.rewardAlias.value === "Ticor Plate"
-                && route.rewardAlias.evidence.dataset === "external/warframe-items/raw/All.json")).toBe(true);
+                && route.rewardAlias.evidence.source === "alecaframe"
+                && route.rewardAlias.evidence.recordPath === ticorPlateId.slice("items:".length)
+                && route.rewardAlias.evidence.field === "items display metadata")).toBe(true);
 
             const amberStarId = "items:/Lotus/Types/Items/FusionTreasures/OroFusexOrnamentB";
             const amberStarRoutes = await getAcquisitionRoutesByCatalogId(amberStarId as never);
             expect(amberStarRoutes.length).toBeGreaterThan(0);
             expect(amberStarRoutes.every((route) => route.rewardItemId === amberStarId)).toBe(true);
             expect(amberStarRoutes.some((route) => route.rewardAlias.value === "Ayatan Amber Star"
-                && route.rewardAlias.evidence.dataset === "external/warframe-items/raw/All.json")).toBe(true);
+                && route.rewardAlias.evidence.source === "alecaframe"
+                && route.rewardAlias.evidence.dataset === "json/Relics.json"
+                && /^rewards\[\d+\]\.item\.uniqueName$/.test(route.rewardAlias.evidence.field)
+                && route.context.refinement === "intact")).toBe(true);
 
             const lavosId = "items:/Lotus/Powersuits/Alchemist/Alchemist";
             const lavosMarketRoutes = await getAcquisitionRoutesByCatalogId(lavosId as never);

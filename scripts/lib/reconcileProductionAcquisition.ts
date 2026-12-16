@@ -14,15 +14,40 @@ export function resolveAlecaFrameVendorLocation(
     sources: Record<string, { label: string }>,
 ): { sourceId: string; sourceKind: "vendor"; context: AcquisitionRoute["context"] } | null {
     if (!label) return null;
-    const normalized = label.trim().toLowerCase();
+    const normalized = label.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
     let sourceId: string | undefined;
     const conclave = normalized.match(/^conclave, (mistral|tempest|typhoon|whirlwind|hurricane)$/);
     const holdfast = normalized.match(/^the holdfasts [(](hombask|cavalero)[)], (neutral|watcher|guardian|angel|seraph|fallen)$/);
     if (conclave) sourceId = `data:conclave/${conclave[1]}`;
     else if (holdfast) sourceId = `data:syndicate/holdfasts/${holdfast[1]}/${holdfast[2]}`;
     else if (normalized === "cephalon simaris") sourceId = "data:vendor/simaris";
+    let vendorRank: string | undefined;
+    if (!sourceId) {
+        const namedSeller = normalized.match(/^([^(),]+)\s*\(([^()]+)\),\s*([^,]+)$/);
+        const syndicate = normalized.match(/^([^,]+),\s*([^,]+)$/);
+        if (namedSeller) {
+            const seller = namedSeller[2]!.trim();
+            vendorRank = namedSeller[3]!.trim();
+            const matches = Object.entries(sources).filter(([id, source]) => id.startsWith("data:vendor/")
+                && (new RegExp(`^buy from (?:the )?${escapeRegExp(seller)}(?: \\(.*\\))?$`, "i").test(source.label.trim())
+                    || source.label.trim().toLowerCase() === `buy from ${seller.toLowerCase()}`));
+            if (matches.length === 1) sourceId = matches[0]![0];
+        } else if (syndicate) {
+            const name = syndicate[1]!.trim();
+            vendorRank = syndicate[2]!.trim();
+            const matches = Object.entries(sources).filter(([id, source]) => id.startsWith("data:vendor/syndicate/")
+                && (source.label.trim().toLowerCase() === `syndicate vendor: ${name.toLowerCase()}`
+                    || source.label.trim().toLowerCase() === `buy from ${name.toLowerCase()}`));
+            if (matches.length === 1) sourceId = matches[0]![0];
+        }
+    }
     if (!sourceId || !sources[sourceId]) return null;
-    return { sourceId, sourceKind: "vendor", context: { vendorId: sourceId } };
+    return { sourceId, sourceKind: "vendor", context: { vendorId: sourceId, locationLabel: label,
+        ...(vendorRank ? { variant: vendorRank } : {}) } };
+}
+
+function escapeRegExp(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function fieldRank(route: AcquisitionRoute, field: string): number {
     const specific = route.evidence.filter((entry) => entry.field && (
@@ -40,15 +65,43 @@ export function prepareAlecaFrameRoutes(routes: AcquisitionRoute[], sources?: Re
     return routes.filter((route) => !route.context.tableId?.startsWith("relic-location/")
         || (route.context.refinement === "intact" && route.rewardItemId === route.context.baseRelicId)).map((route) => {
         if (route.sourceKind === "unknown" && route.context.locationLabel) {
-            const mission = resolveAlecaFrameMissionLocation(route.context.locationLabel);
-            if (mission) return { ...route, sourceId: mission.sourceId, sourceKind: "mission", context: mission.context };
+            const mission = resolveAlecaFrameMissionLocation(route.context.locationLabel, sources);
+            if (mission) return { ...route, sourceId: mission.sourceId, sourceKind: "mission", context: { ...route.context, ...mission.context } };
             const bounty = bounties && resolveAlecaFrameBountyLocation(route.context.locationLabel, bounties);
-            if (bounty) return { ...route, ...bounty };
+            if (bounty) return { ...route, sourceId: bounty.sourceId, sourceKind: bounty.sourceKind, context: { ...route.context, ...bounty.context } };
             const vendor = sources && resolveAlecaFrameVendorLocation(route.context.locationLabel, sources);
-            if (vendor) return { ...route, ...vendor };
+            if (vendor) return { ...route, sourceId: vendor.sourceId, sourceKind: vendor.sourceKind, context: { ...route.context, ...vendor.context } };
+            const exactEnemy = sources && resolveAlecaFrameEnemyLocation(route, sources);
+            if (exactEnemy) return { ...route, ...exactEnemy };
         }
         return { ...route, sourceId: canonicalAlecaFrameSourceId(route) };
     });
+}
+
+function sourceToken(value: string): string {
+    return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9 ]+/g, "").replace(/\s+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+function resolveAlecaFrameEnemyLocation(
+    route: AcquisitionRoute,
+    sources: Record<string, { label: string }>,
+): { sourceId: string; sourceKind: "enemy"; context: AcquisitionRoute["context"] } | null {
+    const label = route.context.locationLabel?.trim();
+    if (!label) return null;
+    const family = route.context.tableId?.replace(/^json\//, "");
+    const sourcePrefixes = family === "Mods.json" ? ["data:enemymod/"]
+        : family === "Resources.json" ? ["data:resourcebyavatar/", "data:enemydrop/"]
+            : ["Components.json", "Fish.json", "Gear.json", "Misc.json", "Railjack.json", "Skins.json", "Sigils.json", "Arcanes.json"]
+                .includes(family ?? "") ? ["data:enemydrop/"] : [];
+    for (const prefix of sourcePrefixes) {
+        const sourceId = `${prefix}${sourceToken(label)}`;
+        if (!sources[sourceId]) continue;
+        return { sourceId, sourceKind: "enemy", context: {
+            ...route.context, enemyId: sourceId,
+        } };
+    }
+    return null;
 }
 
 function contextKey(route: AcquisitionRoute): string {

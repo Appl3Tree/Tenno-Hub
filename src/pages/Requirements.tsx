@@ -185,6 +185,13 @@ function formatRouteChance(chance: AcquisitionRoute["chance"]): string {
     return `${percent} of this reward table`;
 }
 
+function formatRouteCostId(id: string | null): string {
+    if (id === "currency:nightwave-cred") return "Nightwave Cred";
+    if (id === "currency:credits") return "Credits";
+    if (id === "currency:platinum") return "Platinum";
+    return id ?? "currency unknown";
+}
+
 function formatRouteContext(route: AcquisitionRoute): string[] {
     const context = route.context;
     return [
@@ -262,7 +269,7 @@ function SourceRouteDetails(props: { catalogId: string; sourceIds: string[] }) {
                                     <div className="mt-1 text-slate-400">
                                         {route.costsDisposition === "known" || route.costsDisposition === "partially-known"
                                             ? route.costs.length > 0
-                                                ? route.costs.map((cost) => `${cost.amount === null ? "?" : cost.amount.toLocaleString()} ${cost.currencyId ?? "currency unknown"}`).join(" · ")
+                                                ? route.costs.map((cost) => `${cost.amount === null ? "?" : cost.amount.toLocaleString()} ${formatRouteCostId(cost.currencyId)}`).join(" · ")
                                                 : "Vendor cost details are incomplete."
                                             : route.costsDisposition === "unknown" ? "Vendor cost unknown." : "No price is recorded in this source row."}
                                     </div>
@@ -480,21 +487,13 @@ export default function Requirements() {
     const [query, setQuery] = useState("");
     const [showHidden, setShowHidden] = useState(false);
     const worldState = useWorldStateData();
-    const [hiddenSourceFilters, setHiddenSourceFilters] = useState<Set<string>>(() => loadHiddenSourceFilters());
+    const [storedHiddenSourceFilters, setHiddenSourceFilters] = useState<Set<string>>(() => loadHiddenSourceFilters());
     const [sourceMenuOpen, setSourceMenuOpen] = useState(false);
     const [sourceFilterGranularity, setSourceFilterGranularity] = useState<SourceFilterGranularity>(() => loadSourceFilterGranularity());
     const [targetFamily, setTargetFamily] = useState<FarmingRouteFamily>("all");
     // "farming" = default farming view (platinum excluded from overlap/targeted display)
     // "platinum" = platinum cost summary view
     const [platView, setPlatView] = useState<"farming" | "platinum">("farming");
-
-    useEffect(() => {
-        if (typeof window === "undefined") return;
-        window.localStorage.setItem(
-            FARMING_SOURCE_FILTER_STORAGE_KEY,
-            JSON.stringify(Array.from(hiddenSourceFilters)),
-        );
-    }, [hiddenSourceFilters]);
 
     useEffect(() => {
         if (typeof window === "undefined") return;
@@ -550,8 +549,17 @@ export default function Requirements() {
             }
         }
 
+        for (const item of farming.hidden) for (const source of item.unverifiedSources ?? []) {
+            if (!canShowFarmingCatalogItem(String(item.key), completedPrereqs, spoilerProtection)
+                || !canShowFarmingSource(source.sourceId, source.label, completedPrereqs, spoilerProtection)) continue;
+            const key = getSourceFilterKey(source.sourceId, source.label, sourceFilterGranularity);
+            const existing = seen.get(key);
+            if (existing) existing.count += 1;
+            else seen.set(key, { key, label: getSourceFilterLabel(source.sourceId, source.label, sourceFilterGranularity), count: 1 });
+        }
+
         return Array.from(seen.values()).sort((a, b) => a.label.localeCompare(b.label));
-    }, [farming.targeted, sourceFilterGranularity]);
+    }, [farming.targeted, farming.hidden, sourceFilterGranularity, completedPrereqs, spoilerProtection]);
 
     const allValidSourceFilterKeys = useMemo(() => {
         const keys = new Set<string>();
@@ -562,20 +570,20 @@ export default function Requirements() {
                 keys.add(getSourceFilterKey(sourceId, source.sourceLabel, "source"));
             }
         }
+        for (const item of farming.hidden) for (const source of item.unverifiedSources ?? []) {
+            keys.add(getSourceFilterKey(source.sourceId, source.label, "category"));
+            keys.add(getSourceFilterKey(source.sourceId, source.label, "source"));
+        }
         return keys;
-    }, [farming.targeted]);
+    }, [farming.targeted, farming.hidden]);
+
+    const hiddenSourceFilters = useMemo(() => new Set([...storedHiddenSourceFilters]
+        .filter((key) => allValidSourceFilterKeys.has(key))), [storedHiddenSourceFilters, allValidSourceFilterKeys]);
 
     useEffect(() => {
-        setHiddenSourceFilters((current) => {
-            let changed = false;
-            const next = new Set<string>();
-            for (const key of current) {
-                if (allValidSourceFilterKeys.has(key)) next.add(key);
-                else changed = true;
-            }
-            return changed ? next : current;
-        });
-    }, [allValidSourceFilterKeys]);
+        if (typeof window === "undefined") return;
+        window.localStorage.setItem(FARMING_SOURCE_FILTER_STORAGE_KEY, JSON.stringify(Array.from(hiddenSourceFilters)));
+    }, [hiddenSourceFilters]);
 
     const sourceFilteredTargeted = useMemo(() => {
         return farming.targeted
@@ -593,6 +601,25 @@ export default function Requirements() {
             (group) => !sourceMatchesHiddenFilter(String(group.sourceId), group.sourceLabel, hiddenSourceFilters),
         );
     }, [farming.overlap, hiddenSourceFilters]);
+
+    const unverifiedGroups = useMemo(() => {
+        const groups = new Map<string, { label: string; goalIds: Set<string>; items: Map<string, { name: string; remaining: number }> }>();
+        const q = normalize(query);
+        for (const item of farming.hidden) {
+            if (item.reason !== "unknown-acquisition" || !canShowFarmingCatalogItem(String(item.key), completedPrereqs, spoilerProtection)) continue;
+            for (const source of item.unverifiedSources ?? []) {
+                if (!canShowFarmingSource(source.sourceId, source.label, completedPrereqs, spoilerProtection)
+                    || sourceMatchesHiddenFilter(source.sourceId, source.label, hiddenSourceFilters)) continue;
+                if (q && !normalize(item.name).includes(q) && !normalize(source.label).includes(q) && !normalize(source.sourceId).includes(q)) continue;
+                const group = groups.get(source.sourceId) ?? { label: source.label, goalIds: new Set<string>(), items: new Map() };
+                group.items.set(String(item.key), { name: item.name, remaining: item.remaining });
+                for (const id of item.goalIds ?? []) group.goalIds.add(id);
+                groups.set(source.sourceId, group);
+            }
+        }
+        return [...groups.entries()].sort((a, b) => b[1].goalIds.size - a[1].goalIds.size
+            || b[1].items.size - a[1].items.size || a[1].label.localeCompare(b[1].label));
+    }, [farming.hidden, completedPrereqs, spoilerProtection, hiddenSourceFilters, query]);
 
     // Build a lookup map from requirements so targeted cards can show have/totalNeed.
     const reqLineByKey = useMemo(() => {
@@ -956,6 +983,26 @@ export default function Requirements() {
                                 })}
                         </div>
                     )}
+                </Section>
+            )}
+
+            {platView === "farming" && mode === "overlap" && sourceFilteredOverlap.length === 0 && unverifiedGroups.length > 0 && (
+                <Section title="Sources to verify" subtitle="These sources may help with your goals, but access or availability is unverified. They are not ranked as accessible routes.">
+                    <div className="grid gap-2 sm:grid-cols-2">
+                        {unverifiedGroups.slice(0, showHidden ? undefined : 8).map(([sourceId, group]) => (
+                            <div key={sourceId} className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2">
+                                <div className="text-sm font-semibold">{formatSourceDisplayLabel(group.label)}</div>
+                                <div className="mt-1 text-xs text-amber-200/80">Access unverified · {group.goalIds.size} goal{group.goalIds.size === 1 ? "" : "s"}</div>
+                                {[...group.items].map(([id, item]) => (
+                                    <div key={id} className="mt-1 text-xs text-slate-300">
+                                        {item.name} · need {item.remaining.toLocaleString()}
+                                        <SourceRouteDetails catalogId={id} sourceIds={[sourceId]} />
+                                    </div>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+                    {!showHidden && unverifiedGroups.length > 8 && <div className="mt-2 text-xs text-slate-400">Showing 8 of {unverifiedGroups.length} sources. Show hidden items to see all.</div>}
                 </Section>
             )}
 

@@ -52,6 +52,22 @@ describe("production acquisition reconciliation", () => {
         expect(resolved).toMatchObject({ sourceKind: "mission", sourceId: "data:node/europa/paimon", context: { rotation: "B" } });
         expect(unknown?.sourceKind).toBe("unknown");
     });
+    it("maps only exact enemy locations allowed by the source table family", () => {
+        const sources = {
+            "data:enemydrop/conculyst": { label: "Enemy Drop: Conculyst" },
+            "data:enemymod/conculyst": { label: "Enemy Mod Drop: Conculyst" },
+            "data:resourcebyavatar/conculyst": { label: "Resource Drop (Avatar): Conculyst" },
+        };
+        const base = { ...route("enemy", "alecaframe"), sourceKind: "unknown" as const, sourceId: "alecaframe:location:enemy" };
+        expect(prepareAlecaFrameRoutes([{ ...base, context: { tableId: "json/Components.json", locationLabel: "Conculyst" } }], sources)[0])
+            .toMatchObject({ sourceKind: "enemy", sourceId: "data:enemydrop/conculyst", context: { enemyId: "data:enemydrop/conculyst" } });
+        expect(prepareAlecaFrameRoutes([{ ...base, context: { tableId: "json/Mods.json", locationLabel: "Conculyst" } }], sources)[0]?.sourceId)
+            .toBe("data:enemymod/conculyst");
+        expect(prepareAlecaFrameRoutes([{ ...base, context: { tableId: "json/Resources.json", locationLabel: "Conculyst" } }], sources)[0]?.sourceId)
+            .toBe("data:resourcebyavatar/conculyst");
+        expect(prepareAlecaFrameRoutes([{ ...base, context: { tableId: "json/Primary.json", locationLabel: "Conculyst" } }], sources)[0]?.sourceKind)
+            .toBe("unknown");
+    });
     it("only assigns location drops to intact base relics", () => {
         const base = "items:/Lotus/Test/RelicBronze";
         const location = { ...route("base", "alecaframe"), rewardItemId: base, sourceKind: "unknown" as const,
@@ -68,6 +84,9 @@ describe("production acquisition reconciliation", () => {
             "data:conclave/mistral": { label: "Conclave: Mistral" },
             "data:syndicate/holdfasts/hombask/neutral": { label: "Buy from Hombask (Neutral rank)" },
             "data:vendor/simaris": { label: "Buy from Cephalon Simaris" },
+            "data:vendor/cetus/hok": { label: "Buy from Hok (Cetus)" },
+            "data:vendor/deimos/son": { label: "Buy from Son (Deimos)" },
+            "data:vendor/syndicate/cephalon-suda": { label: "Syndicate Vendor: Cephalon Suda" },
         };
         expect(resolveAlecaFrameVendorLocation("The Holdfasts (Hombask), Neutral", sources)).toMatchObject({
             sourceId: "data:syndicate/holdfasts/hombask/neutral", sourceKind: "vendor",
@@ -76,5 +95,10 @@ describe("production acquisition reconciliation", () => {
         expect(resolveAlecaFrameVendorLocation("Cephalon Simaris", sources)?.sourceId).toBe("data:vendor/simaris");
         expect(resolveAlecaFrameVendorLocation("The Holdfasts (Hombask), Angel", sources)).toBeNull();
         expect(resolveAlecaFrameVendorLocation("The Holdfasts (Unknown), Neutral", sources)).toBeNull();
+        expect(resolveAlecaFrameVendorLocation("Ostron (Hok), Kin", sources)).toMatchObject({
+            sourceId: "data:vendor/cetus/hok", context: { variant: "kin", locationLabel: "Ostron (Hok), Kin" },
+        });
+        expect(resolveAlecaFrameVendorLocation("Entrati (Son), Associate", sources)?.sourceId).toBe("data:vendor/deimos/son");
+        expect(resolveAlecaFrameVendorLocation("Cephalon Suda, Genius", sources)?.sourceId).toBe("data:vendor/syndicate/cephalon-suda");
     });
 });

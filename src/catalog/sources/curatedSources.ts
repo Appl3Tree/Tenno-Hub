@@ -157,6 +157,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/deimos/daughter", label: "Buy from Daughter (Deimos)", type: "vendor", prereqIds: ["hub_necralisk"] },
     { id: "data:vendor/deimos/otak", label: "Buy from Otak (Deimos)", type: "vendor", prereqIds: ["hub_necralisk"] },
     { id: "data:vendor/deimos/mother", label: "Buy from Mother (Deimos)", type: "vendor", prereqIds: ["hub_necralisk"] },
+    { id: "data:vendor/deimos/grandmother", label: "Buy from Grandmother (Necralisk)", type: "vendor", prereqIds: ["hub_necralisk"] },
 
     { id: "data:vendor/zariman/holdfasts", label: "Buy from the Holdfasts (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
     { id: "data:vendor/zariman/cavalero", label: "Buy from Cavalero (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
@@ -175,6 +176,13 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/relay/varzia", label: "Buy from Varzia (Prime Resurgence)", type: "vendor", prereqIds: ["hub_relay"] },
     { id: "data:vendor/relay/legs", label: "Buy from Legs (Fortuna)", type: "vendor", prereqIds: ["hub_fortuna"] },
     { id: "data:vendor/fortuna/nightcap", label: "Buy from Nightcap (Fortuna Airlock)", type: "vendor", prereqIds: ["hub_fortuna", "quest_the_new_war"] },
+
+    // Update 45: Tau resources documented by Digital Extremes.
+    { id: "data:activity/tau/fornax-resources", label: "Farm resources in Fornax missions and bounties", type: "drop", prereqIds: ["quest_tau"] },
+    { id: "data:enemy/tau/hive-drowned", label: "Defeat Fornax Vulchies and Black Rain-affected enemies", type: "drop", prereqIds: ["quest_tau"] },
+    { id: "data:quest/tau", label: "Complete The Tau Quest", type: "other", prereqIds: ["quest_tau_prologue_eris_mortem"] },
+    { id: "data:vendor/uranus-proxima/hunhow", label: "Buy from Hunhow at Pontis Tower", type: "vendor", prereqIds: ["quest_jade_shadows_constellations", "system_uranus_proxima"] },
+    { id: "data:activity/fables-frontiers/weekly-exterminate", label: "Complete the Fables & Frontiers weekly Exterminate mission with Amir", type: "drop" },
 
     // Lich systems
     { id: "data:lich/kuva", label: "Earn from Kuva Liches", type: "other", prereqIds: ["activity_kuva_lich"] },

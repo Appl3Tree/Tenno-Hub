@@ -19,7 +19,7 @@ export type CatalogAliasCandidate = {
 export type AliasResolution =
     | { kind: "resolved"; candidate: CatalogAliasCandidate }
     | { kind: "missing" }
-    | { kind: "ambiguous"; candidateCount: number };
+    | { kind: "ambiguous"; candidateCount: number; candidateIds: string[] };
 
 /** Scope verified same-name blueprint corrections to syndicate listings. */
 export function vendorListingAliasCandidates(
@@ -351,10 +351,12 @@ export function buildExactCatalogAliasIndex(
 export function resolveExactCatalogAlias(
     index: ReadonlyMap<string, CatalogAliasCandidate[]>,
     alias: string,
+    acceptCandidate?: (candidate: CatalogAliasCandidate) => boolean,
 ): AliasResolution {
-    const rows = index.get(normalizeAlias(alias)) ?? [];
+    const allRows = index.get(normalizeAlias(alias)) ?? [];
+    const rows = acceptCandidate ? allRows.filter(acceptCandidate) : allRows;
     if (rows.length === 0) return { kind: "missing" };
-    if (rows.length !== 1) return { kind: "ambiguous", candidateCount: rows.length };
+    if (rows.length !== 1) return { kind: "ambiguous", candidateCount: rows.length, candidateIds: rows.map((row) => row.catalogId) };
     return { kind: "resolved", candidate: rows[0]! };
 }
 

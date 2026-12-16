@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
+import missionIdentities from "../../src/data/_generated/acquisition-mission-identities.v1.auto.json";
 import { dataSourceId, OFFICIAL_DROP_TABLE_URL } from "./normalizedAcquisitionRoutes";
 
 export type OfficialRow = {
@@ -15,6 +16,11 @@ export type OfficialRow = {
     trigger?: number;
 };
 
+export type OfficialRewardIdentityResolution =
+    | { status: "resolved"; id: string }
+    | { status: "ambiguous"; candidateIds: string[] }
+    | { status: "missing" };
+
 const clean = (value: string) => value.replace(/<[^>]*>/g, " ")
     .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
     .replace(/&#x([\da-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
@@ -26,6 +32,120 @@ const bountyRegions: Record<string, string> = {
     "Cambion Drift Bounty Rewards": "deimos", "Albrecht's Laboratories Bounty Rewards": "entrati-lab",
     "Hex Bounty Rewards": "hex", "Zariman Bounty Rewards": "zariman",
 };
+
+type OfficialSourceIdentity = { label: string; prereqIds?: string[] };
+
+function parseQuantityLabel(label: string): { quantity: number; rewardLabel: string } | null {
+    const match = label.trim().match(/^([\d,]+)(?:\s*[xX]\s*|\s+)(.+)$/);
+    if (!match) return null;
+    const quantity = Number(match[1]!.replace(/,/g, ""));
+    const rewardLabel = match[2]!.trim();
+    return Number.isSafeInteger(quantity) && quantity > 0 && rewardLabel ? { quantity, rewardLabel } : null;
+}
+
+function sourceKindForOfficialSection(section: string): AcquisitionRoute["sourceKind"] | null {
+    if (section === "Missions" || section === "Sorties" || bountyRegions[section]) return "mission";
+    if (section === "Mod Drops by Source" || section === "Blueprint/Item Drops by Source"
+        || section === "Resource Drops by Source" || section === "Additional Item Drops by Source") return "enemy";
+    if (section === "Keys") return "mission";
+    if (section === "Dynamic Location Rewards") return "other";
+    return null;
+}
+
+function officialContextIdentity(route: Pick<AcquisitionRoute, "sourceId" | "sourceKind" | "context">): string {
+    const context = route.context;
+    return JSON.stringify([route.sourceId, route.sourceKind, {
+        nodeId: context.nodeId, enemyId: context.enemyId, vendorId: context.vendorId,
+        baseRelicId: context.baseRelicId, refinement: context.refinement, rotation: context.rotation,
+        bountyStage: context.bountyStage, bountyTier: context.bountyTier, stageLabel: context.stageLabel,
+        gameMode: context.gameMode, isEvent: context.isEvent, difficulty: context.difficulty,
+        availabilityWindow: context.availabilityWindow,
+        ...(!context.baseRelicId ? { variant: context.variant } : {}),
+    }]);
+}
+
+function officialRowContext(row: OfficialRow, source: OfficialSourceIdentity, sourceKind: AcquisitionRoute["sourceKind"]): AcquisitionRoute["context"] | null {
+    const context: AcquisitionRoute["context"] = { locationLabel: source.label };
+    if (row.section === "Missions") {
+        if (!row.sourceId.startsWith("data:node/") || !row.gameMode) return null;
+        context.nodeId = row.sourceId;
+        context.gameMode = row.gameMode;
+        context.isEvent = row.isEvent ?? false;
+        if (row.rotation) context.rotation = row.rotation;
+        return context;
+    }
+    if (bountyRegions[row.section]) {
+        const tier = source.label.replace(/^[^:]+:\s*/, "").trim();
+        if (!tier) return null;
+        context.bountyTier = tier;
+        if (row.stage) {
+            context.stageLabel = row.stage;
+            const stageNumber = row.stage.match(/^Stage\s+(\d+)\b/i)?.[1];
+            if (stageNumber) context.bountyStage = Number(stageNumber);
+        }
+        if (row.rotation) context.rotation = row.rotation;
+        return context;
+    }
+    if (sourceKind === "enemy") {
+        context.enemyId = row.sourceId;
+        context.tableId = `official/${row.section}/${row.sourceId}`;
+        if (row.rotation) context.rotation = row.rotation;
+        if (row.stage) context.stageLabel = row.stage;
+        return context;
+    }
+    if (row.section === "Sorties") {
+        context.tableId = "sortieRewards";
+        if (row.rotation) context.rotation = row.rotation;
+        if (row.stage) context.stageLabel = row.stage;
+        return context;
+    }
+    if (row.section === "Keys") {
+        context.tableId = `keyRewards/${row.sourceId}`;
+        context.variant = source.label.replace(/^Key Rewards:\s*/i, "").trim() || source.label;
+        if (row.rotation) context.rotation = row.rotation;
+        if (row.stage) context.stageLabel = row.stage;
+        return context;
+    }
+    if (row.section === "Dynamic Location Rewards") {
+        context.tableId = `dynamic-location/${row.sourceId}`;
+        context.variant = source.label.replace(/^Transient Reward:\s*/i, "").trim() || source.label;
+        if (row.rotation) context.rotation = row.rotation;
+        if (row.stage) context.stageLabel = row.stage;
+        return context;
+    }
+    return null;
+}
+
+function missionToken(value: string): string {
+    return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9 ]+/g, "").replace(/\s+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+function officialMissionSourceId(region: string, node: string, gameMode: string, isEvent: boolean): string | null {
+    const base = `data:node/${missionToken(region)}/${missionToken(node)}`;
+    const suffix = missionToken(gameMode);
+    const candidates = [...new Set([base, `${base}-${suffix}`])];
+    const byNode = missionIdentities.byNode as unknown as Record<string, Array<[string, boolean]>>;
+    const matches = candidates.filter((sourceId) => (byNode[sourceId] ?? []).some(([mode, event]) =>
+        mode.toLowerCase() === gameMode.trim().toLowerCase() && event === isEvent));
+    return matches.length === 1 ? matches[0]! : null;
+}
+
+/** Canonicalize mission IDs already present in the checked-in parsed snapshot. */
+export function normalizeOfficialMissionRows(rows: OfficialRow[]): OfficialRow[] {
+    const byNode = missionIdentities.byNode as unknown as Record<string, Array<[string, boolean]>>;
+    return rows.map((row) => {
+        if (row.section !== "Missions" || !row.gameMode || !row.sourceId.startsWith("data:node/")) return row;
+        const [, region, ...nodeParts] = row.sourceId.split("/");
+        if (!region || !nodeParts.length) return row;
+        const base = `data:node/${region}/${nodeParts.join("/")}`;
+        const suffix = missionToken(row.gameMode);
+        const candidates = [...new Set([base, `${base}-${suffix}`])];
+        const matches = candidates.filter((sourceId) => (byNode[sourceId] ?? []).some(([mode, event]) =>
+            mode.toLowerCase() === row.gameMode!.trim().toLowerCase() && event === (row.isEvent ?? false)));
+        return matches.length === 1 ? { ...row, sourceId: matches[0]! } : row;
+    });
+}
 
 /** Parse only contexts whose identity can be mapped to a normalized source without guessing. */
 export function parseOfficialDropTables(html: string): { rows: OfficialRow[]; sections: Record<string, number> } {
@@ -61,7 +181,12 @@ export function parseOfficialDropTables(html: string): { rows: OfficialRow[]; se
                 sourceId = undefined; rotation = undefined; refinement = undefined; stage = undefined; trigger = undefined; gameMode = undefined; isEvent = undefined;
                 if (section === "Missions") {
                     const m = header.match(/^(Event:\s*)?([^/]+)\/(.+?)\s+\(([^)]+)\)$/i);
-                    if (m) { sourceId = dataSourceId(["node", m[2], m[3]]); gameMode = m[4]; isEvent = Boolean(m[1]); }
+                    if (m) {
+                        gameMode = m[4];
+                        isEvent = Boolean(m[1]);
+                        sourceId = officialMissionSourceId(m[2]!, m[3]!, gameMode, isEvent)
+                            ?? dataSourceId(["node", m[2], m[3]]);
+                    }
                 } else if (section === "Relics") {
                     const m = header.match(/^(Lith|Meso|Neo|Axi|Requiem)\s+(\S+)\s+Relic\s+\((Intact|Exceptional|Flawless|Radiant)\)$/i);
                     if (m) { sourceId = dataSourceId(["relic", m[1], m[2]]); refinement = m[3].toLowerCase() as OfficialRow["refinement"]; }
@@ -91,16 +216,14 @@ type RouteQuantity = { quantityMin: number | null; quantityMax: number | null };
 export type OfficialRoutePatch = { id: string; fingerprint: string; previousChance: AcquisitionRoute["chance"]; chance: AcquisitionRoute["chance"]; section: string; quantity?: RouteQuantity; previousQuantity?: RouteQuantity };
 export type OfficialRouteVerification = [id: string, fingerprint: string, section: string];
 
-/**
- * Add official mission or bounty rewards only when both the canonical display
- * name and an existing source context identify exactly one target. Relic
- * variants and unregistered sources need their own identity evidence.
- */
-export function buildOfficialRouteAdditions(
+/** Add official rewards when exact item and registered source identities establish their context. */
+export function buildOfficialRouteAdditionReport(
     routes: AcquisitionRoute[],
     official: OfficialRow[],
-    resolveName: (name: string) => { id: string; evidence: AcquisitionRoute["rewardAlias"]["evidence"] } | null,
-): AcquisitionRoute[] {
+    resolveName: (name: string, row: OfficialRow) => { id: string; evidence: AcquisitionRoute["rewardAlias"]["evidence"] } | null,
+    sources?: Record<string, OfficialSourceIdentity>,
+    onlyRowIndexes?: ReadonlySet<number>,
+): { routes: AcquisitionRoute[]; coveredRowIndexes: number[]; conflictingRowIndexes: number[] } {
     const bySource = new Map<string, AcquisitionRoute[]>();
     for (const route of routes) {
         const list = bySource.get(route.sourceId) ?? [];
@@ -108,39 +231,47 @@ export function buildOfficialRouteAdditions(
     }
     const additions = new Map<string, AcquisitionRoute>();
     const conflicts = new Set<string>();
-    for (const row of official) {
-        const flatSection = ["Sorties", "Dynamic Location Rewards", "Additional Item Drops by Source"].includes(row.section);
-        if (row.section !== "Missions" && !bountyRegions[row.section] && !flatSection) continue;
-        const quantityLabel = row.label.match(/^([\d,]+)\s*[xX]\s*(.+)$/);
-        const quantity = quantityLabel ? Number(quantityLabel[1]!.replace(/,/g, "")) : null;
-        const label = quantityLabel?.[2]?.trim() ?? row.label;
-        const identity = resolveName(label);
-        if (!identity || (quantity !== null && (!Number.isSafeInteger(quantity) || quantity < 1))) continue;
+    const rowIndexesByRoute = new Map<string, number[]>();
+    const conflictingRowIndexes = new Set<number>();
+    for (const [rowIndex, row] of official.entries()) {
+        if (onlyRowIndexes && !onlyRowIndexes.has(rowIndex)) continue;
+        const sourceKind = sourceKindForOfficialSection(row.section);
+        if (!sourceKind) continue;
+        const directIdentity = resolveName(row.label, row);
+        const sourceRoutes = bySource.get(row.sourceId) ?? [];
+        const exactAliases = sourceRoutes.filter((route) => route.rewardAlias.scope === "exact-source"
+            && norm(route.rewardAlias.value) === norm(row.label));
+        const exactAliasIds = [...new Set(exactAliases.map((route) => route.rewardItemId))];
+        const quantityLabel = directIdentity || exactAliasIds.length ? null : parseQuantityLabel(row.label);
+        const quantityIdentity = quantityLabel ? resolveName(quantityLabel.rewardLabel, row) : null;
+        const quantityAliases = quantityLabel ? sourceRoutes.filter((route) => route.rewardAlias.scope === "exact-source"
+            && norm(route.rewardAlias.value) === norm(quantityLabel.rewardLabel)) : [];
+        const quantityAliasIds = [...new Set(quantityAliases.map((route) => route.rewardItemId))];
+        const identity = directIdentity ?? (exactAliasIds.length === 1
+            ? { id: exactAliasIds[0]!, evidence: exactAliases.find((route) => route.rewardItemId === exactAliasIds[0])!.rewardAlias.evidence }
+            : exactAliasIds.length > 1 ? null : quantityIdentity ?? (quantityAliasIds.length === 1
+                ? { id: quantityAliasIds[0]!, evidence: quantityAliases.find((route) => route.rewardItemId === quantityAliasIds[0])!.rewardAlias.evidence }
+                : null));
+        if (!identity || exactAliasIds.length > 1 || (quantityLabel && !quantityIdentity && quantityAliasIds.length > 1)) continue;
+        const quantity = !directIdentity && !exactAliasIds.length && quantityLabel ? quantityLabel.quantity : null;
+        const label = quantity !== null ? quantityLabel!.rewardLabel : row.label;
+        const source = sources?.[row.sourceId];
+        if (sources && !source) continue;
+        const directContext = source ? officialRowContext(row, source, sourceKind) : null;
         const anchors = (bySource.get(row.sourceId) ?? []).filter((route) => {
             const c = route.context;
             if ((c.rotation ?? "") !== (row.rotation ?? "")) return false;
-            if (flatSection) return Boolean(c.tableId) && !row.stage && !row.gameMode;
+            if (["Sorties", "Dynamic Location Rewards", "Additional Item Drops by Source", "Mod Drops by Source",
+                "Blueprint/Item Drops by Source", "Resource Drops by Source"].includes(row.section)) return Boolean(c.tableId) && !row.stage && !row.gameMode;
             if (row.section === "Missions") return route.sourceKind === "mission" && c.nodeId
                 && norm(c.gameMode ?? "") === norm(row.gameMode ?? "") && (c.isEvent ?? false) === row.isEvent;
             return Boolean(c.bountyTier && row.stage && norm(c.stageLabel ?? "") === norm(row.stage));
         });
-        if (!anchors.length || anchors.some((route) => route.rewardItemId === identity.id)) continue;
-        const contexts = anchors.map((route) => {
-            const c = route.context;
-            if (flatSection) return { sourceKind: route.sourceKind, context: c };
-            return { sourceKind: route.sourceKind, context: {
-                ...(c.nodeId ? { nodeId: c.nodeId } : {}),
-                ...(c.gameMode ? { gameMode: c.gameMode } : {}),
-                ...(c.isEvent !== undefined ? { isEvent: c.isEvent } : {}),
-                ...(c.rotation ? { rotation: c.rotation } : {}),
-                ...(c.bountyTier ? { bountyTier: c.bountyTier } : {}),
-                ...(c.bountyStage ? { bountyStage: c.bountyStage } : {}),
-                ...(c.stageLabel ? { stageLabel: c.stageLabel } : {}),
-            } };
-        });
-        if (new Set(contexts.map((context) => JSON.stringify(context))).size !== 1) continue;
-        const { sourceKind, context } = contexts[0]!;
-        const id = "official-route:" + createHash("sha256").update(JSON.stringify([row.sourceId, identity.id, context])).digest("hex").slice(0, 24);
+        const context = directContext ?? (anchors.length === 1 ? anchors[0]!.context : null);
+        if (!context) continue;
+        const candidateIdentity = { sourceId: row.sourceId, sourceKind, context };
+        if (routes.some((route) => route.rewardItemId === identity.id && officialContextIdentity(route) === officialContextIdentity(candidateIdentity))) continue;
+        const id = "official-route:" + createHash("sha256").update(officialContextIdentity({ ...candidateIdentity, context })).digest("hex").slice(0, 24);
         const evidence = { source: "official" as const, dataset: "Digital Extremes published drop tables", recordKey: row.section, sourceUrl: OFFICIAL_DROP_TABLE_URL, confidence: "verified" as const };
         const chance: AcquisitionRoute["chance"] = row.trigger === undefined
             ? { kind: "known", value: row.chance, semantics: "table-slot" }
@@ -148,7 +279,7 @@ export function buildOfficialRouteAdditions(
         const candidate: AcquisitionRoute = {
             id, rewardItemId: identity.id, sourceId: row.sourceId, sourceKind, context,
             rewardAlias: { value: label, scope: "exact-source", sourceDataset: evidence.dataset,
-                rationale: "Official reward label matches one canonical display name.", evidence: identity.evidence },
+                rationale: "Official reward label or exact source alias resolves to one canonical item identity.", evidence: identity.evidence },
             quantityMin: quantity, quantityMax: quantity, chance, inputDisposition: "unknown", inputs: [],
             costsDisposition: "unknown", costs: [], prerequisitesDisposition: "unknown", prerequisites: [],
             availability: "unknown", evidence: [evidence, identity.evidence],
@@ -158,9 +289,30 @@ export function buildOfficialRouteAdditions(
         if (previous && JSON.stringify([previous.chance, previous.quantityMin]) !== JSON.stringify([chance, quantity])) {
             additions.delete(id);
             conflicts.add(id);
-        } else if (!conflicts.has(id)) additions.set(id, candidate);
+            for (const conflictingIndex of rowIndexesByRoute.get(id) ?? []) conflictingRowIndexes.add(conflictingIndex);
+            conflictingRowIndexes.add(rowIndex);
+            rowIndexesByRoute.delete(id);
+        } else if (!conflicts.has(id)) {
+            additions.set(id, candidate);
+            const indexes = rowIndexesByRoute.get(id) ?? [];
+            indexes.push(rowIndex);
+            rowIndexesByRoute.set(id, indexes);
+        }
     }
-    return [...additions.values()].sort((a, b) => a.id.localeCompare(b.id));
+    return {
+        routes: [...additions.values()].sort((a, b) => a.id.localeCompare(b.id)),
+        coveredRowIndexes: [...rowIndexesByRoute.values()].flat().sort((a, b) => a - b),
+        conflictingRowIndexes: [...conflictingRowIndexes].sort((a, b) => a - b),
+    };
+}
+
+export function buildOfficialRouteAdditions(
+    routes: AcquisitionRoute[], official: OfficialRow[],
+    resolveName: (name: string, row: OfficialRow) => { id: string; evidence: AcquisitionRoute["rewardAlias"]["evidence"] } | null,
+    sources?: Record<string, OfficialSourceIdentity>,
+    onlyRowIndexes?: ReadonlySet<number>,
+): AcquisitionRoute[] {
+    return buildOfficialRouteAdditionReport(routes, official, resolveName, sources, onlyRowIndexes).routes;
 }
 
 // WFCD can expose the same enemy table through several named views. A shared
@@ -179,7 +331,9 @@ function sameEnemyTable(candidates: AcquisitionRoute[]): boolean {
 
 /** Match by exact source and context before considering labels; ambiguous identities are never patched. */
 export function reconcileOfficialDropTables(
-    routes: AcquisitionRoute[], official: OfficialRow[], resolveRewardId?: (name: string) => string | null,
+    routes: AcquisitionRoute[], official: OfficialRow[],
+    resolveRewardIdentity?: (name: string, row: OfficialRow) => OfficialRewardIdentityResolution,
+    sourceExists?: (sourceId: string) => boolean,
 ) {
     const bySource = new Map<string, AcquisitionRoute[]>();
     for (const route of routes) {
@@ -187,18 +341,45 @@ export function reconcileOfficialDropTables(
         list.push(route); bySource.set(route.sourceId, list);
     }
     const proposals = new Map<string, { route: AcquisitionRoute; chance: AcquisitionRoute["chance"]; quantity?: RouteQuantity; section: string; conflicting: boolean }>();
-    const report = { matched: 0, unchangedRoutes: 0, unmatched: 0, ambiguous: 0, correctedRoutes: 0, conflictingOfficialContexts: 0, bySection: {} as Record<string, { matched: number; unmatched: number; ambiguous: number }> };
-    const gaps: Array<{ reason: string; row: OfficialRow; candidateIds?: string[] }> = [];
-    for (const row of official) {
+    const report = { matched: 0, unchangedRoutes: 0, unmatched: 0, ambiguous: 0, correctedRoutes: 0, conflictingOfficialContexts: 0,
+        gapCountsByReason: {} as Record<string, number>, gapCountsByIdentityResolution: {} as Record<string, number>,
+        bySection: {} as Record<string, { matched: number; unmatched: number; ambiguous: number }> };
+    const gaps: Array<{ reason: string; identityResolution: "canonical-exact" | "source-alias-exact" | "canonical-ambiguous" | "canonical-missing";
+        sourceRouteCount: number; rewardRouteCount: number; contextRouteCount: number; row: OfficialRow; rowIndex?: number; candidateIds?: string[] }> = [];
+    const addGap = (gap: typeof gaps[number]) => {
+        gaps.push(gap);
+        report.gapCountsByReason[gap.reason] = (report.gapCountsByReason[gap.reason] ?? 0) + 1;
+        report.gapCountsByIdentityResolution[gap.identityResolution] = (report.gapCountsByIdentityResolution[gap.identityResolution] ?? 0) + 1;
+    };
+    for (const [rowIndex, row] of official.entries()) {
         const counts = report.bySection[row.section] ??= { matched: 0, unmatched: 0, ambiguous: 0 };
         const sourceRoutes = bySource.get(row.sourceId) ?? [];
-        const quantityLabel = row.label.match(/^([\d,]+)\s*[xX]\s*(.+)$/);
-        const quantityValue = quantityLabel ? Number(quantityLabel[1]!.replace(/,/g, "")) : 0;
-        const explicitQuantity = Number.isSafeInteger(quantityValue) && quantityValue > 0 ? quantityValue : null;
-        const rewardId = resolveRewardId?.(quantityLabel?.[2]?.trim() ?? row.label);
-        const labelRoutes = sourceRoutes.filter((route) => rewardId ? route.rewardItemId === rewardId
-            : norm(route.rewardAlias.value) === norm(row.label)
-                || (explicitQuantity !== null && norm(route.rewardAlias.value) === norm(quantityLabel![2]!)));
+        const directResolution = resolveRewardIdentity?.(row.label, row) ?? { status: "missing" as const };
+        const fullSourceAlias = sourceRoutes.some((route) => route.rewardAlias.scope === "exact-source"
+            && norm(route.rewardAlias.value) === norm(row.label));
+        const parsedQuantity = directResolution.status === "resolved" || fullSourceAlias ? null : parseQuantityLabel(row.label);
+        const quantityResolution = parsedQuantity
+            ? resolveRewardIdentity?.(parsedQuantity.rewardLabel, row) ?? { status: "missing" as const }
+            : { status: "missing" as const };
+        const quantitySourceAlias = parsedQuantity && sourceRoutes.some((route) => route.rewardAlias.scope === "exact-source"
+            && norm(route.rewardAlias.value) === norm(parsedQuantity.rewardLabel));
+        const useQuantity = quantityResolution.status === "resolved" || Boolean(quantitySourceAlias);
+        const resolution = parsedQuantity && quantityResolution.status !== "missing" ? quantityResolution : directResolution;
+        const explicitQuantity = useQuantity ? parsedQuantity!.quantity : null;
+        const rewardLabel = useQuantity ? parsedQuantity!.rewardLabel : row.label;
+        const aliasMatches = (route: AcquisitionRoute) => norm(route.rewardAlias.value) === norm(row.label)
+            || (explicitQuantity !== null && norm(route.rewardAlias.value) === norm(rewardLabel));
+        // A collision in the global display-name catalog may still have one exact
+        // source-scoped alias at this context. Keep that evidence; never guess a
+        // preferred canonical identity from the name alone.
+        const canonicalRoutes = resolution.status === "resolved"
+            ? sourceRoutes.filter((route) => route.rewardItemId === resolution.id) : [];
+        const sourceAliasRoutes = sourceRoutes.filter(aliasMatches);
+        const labelRoutes = resolution.status === "resolved" ? canonicalRoutes : sourceAliasRoutes;
+        const identityResolution = canonicalRoutes.length ? "canonical-exact"
+            : labelRoutes.length ? "source-alias-exact"
+                : resolution.status === "resolved" ? "canonical-exact"
+                    : resolution.status === "ambiguous" ? "canonical-ambiguous" : "canonical-missing";
         const candidates = labelRoutes.filter((route) => {
             const c = route.context;
             if ((c.rotation ?? "") !== (row.rotation ?? "")) return false;
@@ -210,25 +391,33 @@ export function reconcileOfficialDropTables(
         });
         if (!candidates.length) {
             report.unmatched++; counts.unmatched++;
-            gaps.push({ reason: !sourceRoutes.length ? "source-not-mapped" : !labelRoutes.length ? "reward-label-not-mapped" : "context-mismatch", row });
+            const reason = !sourceRoutes.length ? sourceExists && !sourceExists(row.sourceId) ? "source-identity-unregistered" : "source-route-missing"
+                : !labelRoutes.length ? resolution.status === "resolved" ? "reward-route-missing"
+                    : resolution.status === "ambiguous" ? "ambiguous-reward-identity" : "reward-label-not-mapped"
+                    : "context-mismatch";
+            addGap({ reason, identityResolution, sourceRouteCount: sourceRoutes.length,
+                rewardRouteCount: labelRoutes.length, contextRouteCount: candidates.length, row, rowIndex,
+                ...(resolution.status === "ambiguous" ? { candidateIds: resolution.candidateIds } : {}) });
             continue;
         }
         if (candidates.length !== 1 && !sameEnemyTable(candidates)) {
             report.ambiguous++; counts.ambiguous++;
-            gaps.push({ reason: "multiple-route-candidates", row, candidateIds: candidates.map((r) => r.id).sort() });
+            addGap({ reason: "multiple-route-candidates", identityResolution, sourceRouteCount: sourceRoutes.length,
+                rewardRouteCount: labelRoutes.length, contextRouteCount: candidates.length, row, rowIndex, candidateIds: candidates.map((r) => r.id).sort() });
             continue;
         }
         // Maintainer corrections remain authoritative. Official table percentages are rounded to two decimals.
         if (candidates.some((route) => route.evidence.some((e) => e.source === "maintainer"))) {
             report.ambiguous++; counts.ambiguous++;
-            gaps.push({ reason: "maintainer-override", row, candidateIds: candidates.map((route) => route.id).sort() }); continue;
+            addGap({ reason: "maintainer-override", identityResolution, sourceRouteCount: sourceRoutes.length,
+                rewardRouteCount: labelRoutes.length, contextRouteCount: candidates.length, row, rowIndex, candidateIds: candidates.map((route) => route.id).sort() }); continue;
         }
         report.matched++; counts.matched++;
         const next: AcquisitionRoute["chance"] = row.trigger === undefined
             ? { kind: "known", value: row.chance, semantics: "table-slot" }
             : { kind: "conditional", value: row.chance, semantics: "table-slot", condition: "Source drop roll", trigger: { kind: "known", value: row.trigger, semantics: "independent-roll" } };
         for (const route of candidates) {
-            const quantity = explicitQuantity !== null && norm(route.rewardAlias.value) === norm(quantityLabel![2]!)
+            const quantity = explicitQuantity !== null && norm(route.rewardAlias.value) === norm(rewardLabel)
                 ? { quantityMin: explicitQuantity, quantityMax: explicitQuantity } : undefined;
             const prior = proposals.get(route.id);
             if (prior) {
@@ -241,7 +430,9 @@ export function reconcileOfficialDropTables(
     for (const { route, chance: next, quantity, section, conflicting } of proposals.values()) {
         if (conflicting) {
             report.conflictingOfficialContexts++;
-            gaps.push({ reason: "conflicting-official-rows", row: { section, sourceId: route.sourceId, label: route.rewardAlias.value, chance: next.kind === "known" || next.kind === "conditional" ? next.value : 0 }, candidateIds: [route.id] });
+            addGap({ reason: "conflicting-official-rows", identityResolution: "source-alias-exact", sourceRouteCount: 1,
+                rewardRouteCount: 1, contextRouteCount: 1,
+                row: { section, sourceId: route.sourceId, label: route.rewardAlias.value, chance: next.kind === "known" || next.kind === "conditional" ? next.value : 0 }, candidateIds: [route.id] });
             continue;
         }
         verified.push([route.id, officialRouteFingerprint(route), section]);

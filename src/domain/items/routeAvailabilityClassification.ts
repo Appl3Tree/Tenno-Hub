@@ -15,7 +15,11 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.sourceKind === "event") return "event-limited";
     // The generic Nightwave source contains both permanent and rotating offerings.
     // A source-wide rotation label would incorrectly hide the permanent ones.
-    if (route.sourceKind === "nightwave") return "unknown";
+    if (route.sourceKind === "nightwave") {
+        return route.context.rotation === "Nightwave Cred Offerings"
+            && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Nightwave Offerings")
+            ? "rotational" : "unknown";
+    }
     if (route.sourceKind === "invasion") return "rotational";
     if (route.sourceKind === "circuit" && route.context.rotation && route.context.difficulty === "Steel Path"
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "The Circuit")) return "rotational";

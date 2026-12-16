@@ -1,5 +1,11 @@
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import type { SourceId } from "../ids/sourceIds";
+import type { FarmingRouteAccess } from "../items/routeAvailabilityClassification";
+
+export function isTrackedFarmingGate(gate: FarmingRouteAccess["prerequisites"][number], tracked: ReadonlySet<string>): boolean {
+    return tracked.has(gate.id) && (gate.minimum == null || gate.minimum <= 1
+        || (gate.kind === "mastery" && gate.id === `mastery_rank_${gate.minimum}`));
+}
 
 export interface SourcePrerequisiteAccess {
     known: boolean;
@@ -28,4 +34,26 @@ export function evaluateSourcePrerequisiteAccess(
         accessible: missingPrereqs.length === 0,
         missingPrereqs,
     };
+}
+
+/** Route alternatives are OR choices; gates within each route are AND requirements. */
+export function evaluateScopedFarmingPrerequisites(
+    rows: FarmingRouteAccess[],
+    completed: Record<string, boolean>,
+    tracked: ReadonlySet<string>,
+): { locked: boolean; missing: string[]; completeAccessible: boolean; supportedAccessible: boolean } {
+    const alternatives = rows.map((row) => {
+        const supported = row.prerequisites.filter((gate) => isTrackedFarmingGate(gate, tracked));
+        const missing = supported.map((gate) => gate.id).filter((id) => completed[id] !== true);
+        return {
+            missing: new Set(missing),
+            supported: supported.length === row.prerequisites.length,
+            complete: row.prerequisitesDisposition === "known" || row.prerequisitesDisposition === "none",
+        };
+    });
+    const locked = alternatives.length > 0 && alternatives.every((row) => row.missing.size > 0);
+    // Only common missing gates are mandatory across all alternatives.
+    const missing = locked ? [...alternatives[0]!.missing].filter((id) => alternatives.every((row) => row.missing.has(id))) : [];
+    return { locked, missing, completeAccessible: alternatives.some((row) => row.complete && row.supported && row.missing.size === 0),
+        supportedAccessible: alternatives.some((row) => row.supported && row.missing.size === 0) };
 }
