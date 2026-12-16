@@ -1,3 +1,7 @@
+# D449-D450-OPTIMIZER-TEST-LIMITS-20261216
+
+The Torid and alternate Incarnon tests pass on focused rerun with updated time limits. Torid retains capacity and independently rescored TTK checks. The exhaustive 81-path Laetum test's limit is 1,800s after a 712s desktop run. This is test infrastructure only.
+
 # D447-D448-DURATION-ELEMENT-PACKAGES-20261216
 
 On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, Broken War previously scored 38.9845s. A bounded legal replay of duration and elemental replacements reached 28s. The shared high-order search now reserves these families when at least three primary elements are available, and the focused optimizer regression passes at or below 28s. Five focused TTK tests pass with the revised search. The current Helstrum Grineer 100k Health / 3,000 requested Armor audit scored 59s with no better one-mod neighbor in 288 legal moves. Earlier 58s results predate the current shared model. These results do not establish global optimality or native parity.

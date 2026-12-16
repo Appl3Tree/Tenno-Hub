@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D449–D450 - Remaining optimizer test limits
+
+The Torid and alternate Incarnon checks pass with longer limits. The Torid test checks legal capacity and independently rescored TTK without pinning specific mods. The exhaustive 81-path Laetum comparison took about 712 seconds, so its limit is now 1,800 seconds. TypeScript and focused ESLint pass. The grouped remainder run began before these test-only changes.
+
 ## D447–D448 - Shared duration and elemental TTK packages
 
 An exact legal four-mod replay found a 28s Broken War build against the previous 38.98s result. The shared high-order search now reserves duration and primary-element families when at least three elements are available. The focused regression recovers a result within 28s. Updated finite-TTK tests to retain quality bounds and independent rescoring as legal winners change. The five focused checks pass. A Helstrum full-pool one-mod audit found no improvement on 59s across 288 legal neighbors. The broad run was interrupted after 187 tests and used older expectations. Two unrelated quest/cache tests also failed in the non-optimizer suite. Complete final-source suite validation and native Underframe parity remain open.
