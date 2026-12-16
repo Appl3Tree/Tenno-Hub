@@ -50,7 +50,7 @@ describe("Wiki-derived quest coverage", () => {
         }
 
         expect(QUEST_GUIDE_GROUPS.map((group) => [group.id, group.entries.length])).toEqual([
-            ["main", 30],
+            ["main", 31],
             ["side", 6],
             ["warframe", 12],
         ]);

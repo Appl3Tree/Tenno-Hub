@@ -62,6 +62,7 @@ const QUEST_PRESENTATION: Partial<Record<PrereqId, QuestPresentation>> = {
     [PR.TAU_PROLOGUE_LUA]: { classification: "main", order: 360, subgroup: "Arc 4: Void War Saga · Prologue to Tau", summary: "First released, permanent, replayable Prologue to Tau chapter." },
     [PR.TAU_PROLOGUE_VESSEL]: { classification: "main", order: 370, subgroup: "Arc 4: Void War Saga · Prologue to Tau", summary: "Second released, permanent, replayable Prologue to Tau chapter; follows Lua." },
     [PR.TAU_PROLOGUE_ERIS_MORTEM]: { classification: "main", order: 380, subgroup: "Arc 4: Void War Saga · Prologue to Tau", summary: "Third released, permanent, replayable Prologue to Tau chapter; follows Vessel." },
+    [PR.TAU_QUEST]: { classification: "main", order: 385, subgroup: "Arc 4: Void War Saga", summary: "Completing Tau opens the Tau System after the three Prologue chapters." },
     [PR.JADE_SHADOWS]: { classification: "main", order: 390, subgroup: "Arc 4: Void War Saga · Jade Shadows Arc", summary: "Stalker story quest that awards Jade's main blueprint." },
     [PR.JADE_SHADOWS_CONSTELLATIONS]: { classification: "main", order: 400, subgroup: "Arc 4: Void War Saga · Jade Shadows Arc", summary: "Update 43 quest that opens Uranus Proxima, two Railjack missions, and Pontis Tower." },
     [PR.ANGELS_ZARIMAN]: { classification: "main", order: 410, subgroup: "Arc 4: Void War Saga · One-Offs", summary: "Post-New War quest that opens Zariman missions, the Chrysalith, and Holdfasts." },
