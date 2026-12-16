@@ -1,0 +1,118 @@
+{
+  "weapon": "Gram Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "baselineSource": "savedCandidateFixture",
+  "seed": 20261221,
+  "candidatePool": 112,
+  "eligibleFullPoolCandidates": 59,
+  "swapSize": 4,
+  "optimizerBuild": [
+    {
+      "name": "Galvanized Steel",
+      "rank": 10
+    },
+    {
+      "name": "Primed Pressure Point",
+      "rank": 10
+    },
+    {
+      "name": "Volcanic Edge",
+      "rank": 3
+    },
+    {
+      "name": "Molten Impact",
+      "rank": 5
+    },
+    {
+      "name": "Primed Smite Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Elementalist",
+      "rank": 10
+    },
+    {
+      "name": "Organ Shatter",
+      "rank": 5
+    },
+    {
+      "name": "Primed Fury",
+      "rank": 10
+    }
+  ],
+  "optimizerTtkSeconds": 23.999986284274666,
+  "optimizerDps": 125000.07143611011,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": null,
+  "rawProposalUniverse": 31858820,
+  "rawProposalsExamined": 206,
+  "rawProposalCoveragePercent": 0.001,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 31.068,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 55.9997565576642,
+  "bestSampledDps": 53571.66145732852,
+  "maximumSampledDps": 53571.66145732852,
+  "maximumDpsSampleTtkSeconds": 55.9997565576642,
+  "bestSampledRemovedMods": [
+    "Galvanized Steel",
+    "Primed Pressure Point",
+    "Volcanic Edge",
+    "Primed Fury"
+  ],
+  "bestSampledAddedMods": [
+    "Berserker Fury",
+    "Primed Reach",
+    "Spoiled Strike",
+    "True Steel"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Smite Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Organ Shatter",
+        "rank": 5
+      },
+      {
+        "name": "Molten Impact",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Elementalist",
+        "rank": 10
+      },
+      {
+        "name": "Berserker Fury",
+        "rank": 5
+      },
+      {
+        "name": "Primed Reach",
+        "rank": 10
+      },
+      {
+        "name": "Spoiled Strike",
+        "rank": 3
+      },
+      {
+        "name": "True Steel",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

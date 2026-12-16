@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D431 - Seeded Gram mixed-defense Expected TTK four-mod sample
+
+Seed `20261221` sampled 64 exact legal four-mod replacements around the saved D426 Gram Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The saved candidate reproduced at 23.999986s Expected TTK; none of the sampled builds improved it. The sample examined 206 of 31,858,820 raw proposals (0.000647%); its best build scored 55.999757s. All 64 builds were legal within three Forma. This sparse package sample is not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction are in `scripts/fixtures/tennohubD431GramCorpusExpectedTtkFourModSample20261215.json` and D431 in the benchmark.
+
 ## D430 - Seeded Braton mixed-defense Expected TTK four-mod sample
 
 Seed `20261220` sampled 64 exact legal four-mod replacements around the saved D425 Braton Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The saved candidate reproduced at 3.142622s Expected TTK; none of the sampled builds improved it. The sample examined 323 of 34,134,450 raw proposals (0.001%); its best build scored 18.445792s. All 64 builds were legal within three Forma. This very sparse package sample is not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction are in `scripts/fixtures/tennohubD430BratonCorpusExpectedTtkFourModSample20261215.json` and D430 in the benchmark.
