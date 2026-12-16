@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D421 - Exact one-mod neighborhood audit for saved candidates
+
+Checked the D401 Braton Prime, Lex Prime, and Gram Prime candidates against all legal one-mod additions, removals, and replacements in the supported damage-mod pool using the current Realistic strict `[0,5s)` scorer. The 72,455.87 / 320,619.35 / 12,015.06 DPS candidates had no improving neighbor across 223 / 353 / 374 legal builds. Best neighbors scored 69,722.38 (Serration → Amalgam Serration), 320,615.31 (Creeping Bullseye → Primed Pistol Gambit), and 11,723.42 (Organ Shatter → Amalgam Organ Shatter), respectively. Gram's 374-neighbor run took about 5m51s in local Node. This is bounded one-mod stability evidence for three saved lists, not global optimality, a full rank/Arcane/Exilus search, or native Underframe parity. The captured list replays and target profiles are in D401; reproduce with `npx tsx scripts/replayFixedWindowComparisonFixture.ts --fixture=scripts/fixtures/tennohubD401UnderframeSharedReplay20261215.json --audit-candidate-neighbors`.
+
 ## D420 - Reduce pool-state key allocation
 
 The shared encounter-state merge now counts exact Overguard/Shield/Health tuples with nested numeric Maps instead of allocating a delimited string for every tuple. A prior Braton CPU profile placed substantial sampled time in this duplicate-detection path and garbage collection. All 392 `targetDamage.test.ts` cases pass; TypeScript, focused lint, diff validation and the 1,003-module production build pass. Braton's full-catalog run returned the identical 72,455.8688 DPS build (375 candidates); one run measured 98.011s versus the prior 102.172s run. This is a small, uncontrolled directional change, not a measured general speedup. The six saved Braton/Lex/Gram builds reproduce their exact prior scores and legality. Browser Worker latency and native Underframe parity remain unmeasured.
