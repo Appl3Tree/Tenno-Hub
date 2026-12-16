@@ -1,3 +1,7 @@
+# D446-SOMA-MIXED-DEFENSE-TTK-20261216
+
+The Soma Prime mixed-defense fixture returned 3.9998s against the prior 4.7542s expectation. The regression retains independent rescoring and capacity checks with a 4.7542s upper bound. The desktop test took 1,115s and its timeout was extended.
+
 # D445-LAETUM-MIXED-DEFENSE-TTK-20261216
 
 The Laetum mixed-defense fixture returned 3.6842s against the prior 4s expectation. The regression retains independent rescoring and capacity checks and now uses 4s as an upper bound.

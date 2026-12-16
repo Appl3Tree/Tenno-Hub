@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D446 - Soma mixed-defense TTK threshold
+
+The full-run Soma Prime result was 3.9998s against the prior 4.7542s expectation. The test now retains the prior time as an upper bound with independent score and capacity checks. The desktop run took about 19 minutes, so its test limit was extended. Browser latency remains unmeasured.
+
 ## D445 - Laetum mixed-defense TTK threshold
 
 The full-run Laetum result was 3.6842s against the prior 4s expectation. The test now retains the 4s upper bound and independent score and capacity checks, allowing an improved legal result. The full run still uses earlier expectations.
