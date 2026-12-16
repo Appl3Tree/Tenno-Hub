@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D418 - Current-source saved Underframe list replay
+
+Replayed the saved Braton Prime, Lex Prime and Gram Prime lists from D401 with the current source and identical Realistic, strict `[0,5s)` targets. Captured vs. Tenno-Hub candidate scores reproduce exactly: 30,700 vs. 72,456 DPS (+136.0%), 99,561 vs. 320,619 (+222.0%), and 3,780 vs. 12,015 (+217.9%). All six lists remain legal within three Forma. This confirms the saved shared-model comparisons survive the intervening status/beam updates; those changes did not affect these normal-attack cases. Targets and native objective/conditional states remain unmatched to Underframe's native Auto Build, so the replay is not a native parity or superiority claim. Reproduce with `npx tsx scripts/replayFixedWindowComparisonFixture.ts --fixture=scripts/fixtures/tennohubD401UnderframeSharedReplay20261215.json`.
+
 ## D417 - Joint owned-rank and Arcane optimizer oracle
 
 The shared optimizer now has an exhaustive small-pool holdout for choosing mods, their owned ranks, slot order and one Arcane together. Braton Prime, Lex Prime and Gram Prime are each checked under Expected TTK and strict five-second DPS on the same mixed Corpus defenses. The oracle enumerates every legal choice from three candidate mods, owned ranks 0 and 2, both slot orders, and two custom Arcane effects; it also verifies the locked slot and capacity. The new test passes (1/1, 50.76s). This is an exact search-space comparison using Tenno-Hub's scorer, not an independent validation of the damage formulas or a global optimizer proof.
