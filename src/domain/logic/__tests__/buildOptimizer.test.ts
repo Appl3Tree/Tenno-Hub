@@ -3455,6 +3455,7 @@ describe("build optimizer scoring", () => {
     });
 
     it("applies active Overguard status rules to target assumptions", () => {
+        expect(getTargetProfileAssumptions("Grineer", { armor: 3_000 }).armor).toBe(2_700);
         const overguardTarget = getTargetProfileAssumptions("Corpus", {
             health: 100,
             shields: 100,

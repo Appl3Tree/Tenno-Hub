@@ -40,7 +40,7 @@ import { calculateVileDischargeTimeline } from "../../domain/logic/vileDischarge
 import { EXTERNAL_STATUS_TYPE_OPTIONS, normalizeExternalStatusTypes, type ExternalStatusType } from "../../domain/logic/uniqueStatusRules";
 import { getWikiMeleeStanceCombo, WIKI_MELEE_STANCE_SOURCE_URL, WIKI_MELEE_STANCE_VERIFIED_AT, type WikiMeleeStanceCombo } from "../../domain/catalog/meleeStanceCombos";
 import { optimizeBuild, explainBuild, getFactionFocusOptions, getTargetProfileAssumptions, isFiniteObjectiveBetter, normalizeOptimizeGoal, scoreOptimizerResultForConfiguration, FIXED_WINDOW_DPS_SECONDS, type OptimizeGoal, type BuildReasoning, type LegacyOptimizeGoal, type TargetProfileOverride } from "../../domain/logic/buildOptimizer";
-import { normalizeElectricGasNeighborCounts, STATUS_DAMAGE_TYPES, type StatusDamageType } from "../../domain/logic/damageRuleset";
+import { normalizeElectricGasNeighborCounts, STANDARD_ENEMY_ARMOR_CAP, STATUS_DAMAGE_TYPES, type StatusDamageType } from "../../domain/logic/damageRuleset";
 import { EXIMUS_BASE_OVERGUARD, applyEximusHealthBaseAdjustment, applyEximusShieldBaseAdjustment, applySteelPathStatMultiplier, enemyStatLevelMultiplier, getSteelPathEnemyLevel, scaleEnemyOverguard, scaleEnemyStat, type EnemyScalingFaction } from "../../domain/logic/enemyScaling";
 import { calculateDirectDamageToInitialPools, simulateDirectAttackSequence, simulateExpectedWeaponEncounter, type DirectTargetDamageInput } from "../../domain/logic/targetDamage";
 import { buildCustomRivenEntry, customRivenSupportsWeapon, type CustomRivenRecord } from "../../domain/rivens";
@@ -4141,6 +4141,7 @@ export default function ModBuilder() {
         if (!scaleCustomTargetByLevel) {
             return {
                 ...customTargetStats,
+                armor: Math.min(STANDARD_ENEMY_ARMOR_CAP, customTargetStats.armor),
                 overguard: isEximus
                     ? scaleEnemyOverguard(EXIMUS_BASE_OVERGUARD, effectiveLevel)
                     : customTargetStats.overguard,
@@ -4231,7 +4232,9 @@ export default function ModBuilder() {
                 criticalHeadshotMultiplier: selectedProfile.criticalHeadshotMultiplier,
                 headIsWeakPoint: selectedProfile.headIsWeakPoint,
             } : {}),
-            armorBaseValue: customTargetStats.armor,
+            armorBaseValue: scaleCustomTargetByLevel
+                ? customTargetStats.armor
+                : Math.min(STANDARD_ENEMY_ARMOR_CAP, customTargetStats.armor),
             armorLevelMultiplier: scaleCustomTargetByLevel
                 ? enemyStatLevelMultiplier(
                     "armor",

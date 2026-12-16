@@ -1809,6 +1809,26 @@ describe("target damage progress across defense pools", () => {
         expect(afterHeatExpires.statusDamageByPool.health).toBeCloseTo(192, 8);
     });
 
+    it("caps initial custom armor before applying percentage strips", () => {
+        const input = {
+            damageByType: { impact: 1_000 },
+            health: 10_000,
+            shields: 0,
+            overguard: 0,
+            armor: 3_000,
+            faction: "",
+        };
+        const stripped = calculateDirectDamageToInitialPools({ ...input, armorDamageReductionMultiplier: 0.5 });
+        // 2700 initial armor, then 50% strip, gives 1350 armor.
+        expect(stripped.uncappedDamageByPool.health).toBeCloseTo(1_000 * (1 - 0.9 * Math.sqrt(0.5)), 10);
+        const encounter = simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 1, maxAttacks: 1 });
+        const sequence = simulateDirectAttackSequence({ ...input, attackIntervalSeconds: 1, attackCountLimit: 1 });
+        expect(encounter.directDamageByPool.health).toBeCloseTo(100, 10);
+        expect(sequence.damageByPool.health).toBeCloseTo(100, 10);
+        expect(encounter.remainingArmorAfterBaseStrip).toBe(2_700);
+        expect(sequence.remainingArmorAfterBaseStrip).toBe(2_700);
+    });
+
     it("strips persistent base armor on each Impact hit before percentage strips", () => {
         const sequence = simulateDirectAttackSequence({
             damageByType: { impact: 2_000 },
@@ -5941,7 +5961,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 1_000_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             expectedProjectiles: 1,
             expectedDamageMultiplier: 1,
@@ -5956,7 +5976,7 @@ describe("finite expected-value weapon encounters", () => {
         };
         const result = simulateExpectedWeaponEncounter(input);
         const healthCap = 3.1;
-        const exactDamagePerProc = (100 / 6) * enemyArmorDamageMultiplier(2_100);
+        const exactDamagePerProc = (100 / 6) * enemyArmorDamageMultiplier(1_890);
         const capped = simulateExpectedWeaponEncounter({ ...input, health: healthCap });
 
         // One Heat proc occurs with probability 1/2. Its first t=1 tick sees
@@ -6227,7 +6247,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 10_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             attackIntervalSeconds: 1,
             maxAttacks: 2,
@@ -6235,10 +6255,10 @@ describe("finite expected-value weapon encounters", () => {
             statusProcWeightsByType: { corrosive: 1, heat: 1 },
             statusRollsPerAttack: 1,
         });
-        const expectedFirstHit = 1_000 * enemyArmorDamageMultiplier(3_000);
+        const expectedFirstHit = 1_000 * enemyArmorDamageMultiplier(2_700);
         const expectedSecondHit = 1_000 * 0.5 * (
-            enemyArmorDamageMultiplier(3_000 * (1 - 0.26)) +
-            enemyArmorDamageMultiplier(3_000 * (1 - 0.3))
+            enemyArmorDamageMultiplier(2_700 * (1 - 0.26)) +
+            enemyArmorDamageMultiplier(2_700 * (1 - 0.3))
         );
 
         expect(result.directDamageByPool.health).toBeCloseTo(expectedFirstHit + expectedSecondHit, 10);
@@ -6250,7 +6270,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 1_000_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             expectedProjectiles: 2,
             expectedDamageMultiplier: 2,
@@ -6265,18 +6285,17 @@ describe("finite expected-value weapon encounters", () => {
         });
         const damagePerToxinProcAtFirstTick = 100 / 6;
         const exactDamage = damagePerToxinProcAtFirstTick * (
-            (2 / 9) * enemyArmorDamageMultiplier(2_100) +
-            (2 / 9) * enemyArmorDamageMultiplier(2_220) +
-            (2 / 9) * enemyArmorDamageMultiplier(3_000)
+            (2 / 9) * enemyArmorDamageMultiplier(1_890) +
+            (2 / 9) * enemyArmorDamageMultiplier(1_998) +
+            (2 / 9) * enemyArmorDamageMultiplier(2_700)
         );
 
         // Each of two projectiles independently selects Heat, Corrosive, or
         // Toxin. Among the nine histories, one Heat+Toxin ordering pair has
         // 30% Heat strip, one Corrosive+Toxin pair has 26% Corrosive strip,
         // and the double-Toxin history contributes two procs at full armor.
-        // The prior mean-armor path returned 2.245400589936425 damage here.
         expect(result.statusDamageByPool.health).toBeCloseTo(exactDamage, 12);
-        expect(result.statusDamageByPool.health).toBeCloseTo(1.781835063205878, 12);
+        expect(result.statusDamageByPool.health).toBeCloseTo(2.121469266983316, 12);
         expect(result.statusApplicationsByType.heat).toBeCloseTo(2 / 3, 12);
         expect(result.statusApplicationsByType.corrosive).toBeCloseTo(2 / 3, 12);
         expect(result.statusApplicationsByType.toxin).toBeCloseTo(2 / 3, 12);
@@ -6287,7 +6306,7 @@ describe("finite expected-value weapon encounters", () => {
             health: healthCap,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             expectedProjectiles: 2,
             expectedDamageMultiplier: 2,
@@ -6301,9 +6320,9 @@ describe("finite expected-value weapon encounters", () => {
             maxDurationSeconds: 1.1,
         });
         const exactCappedDamage = (
-            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(2_100)) +
-            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(2_220)) +
-            Math.min(healthCap, 2 * damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(3_000))
+            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(1_890)) +
+            2 * Math.min(healthCap, damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(1_998)) +
+            Math.min(healthCap, 2 * damagePerToxinProcAtFirstTick * enemyArmorDamageMultiplier(2_700))
         ) / 9;
 
         expect(cappedResult.statusDamageByPool.health).toBeCloseTo(exactCappedDamage, 12);
@@ -6316,7 +6335,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 10_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             attackIntervalSeconds: 1,
             maxAttacks: 2,
@@ -6326,11 +6345,11 @@ describe("finite expected-value weapon encounters", () => {
             statusRollsPerAttack: 0.5,
         });
         const damageAtArmor = (armor: number) => 1_000 * enemyArmorDamageMultiplier(armor);
-        const expectedFirstHit = damageAtArmor(3_000);
-        const expectedSecondHit = 0.5 * damageAtArmor(3_000) +
-            (1 / 6) * 2 * damageAtArmor(3_000) +
-            (1 / 6) * damageAtArmor(3_000 * (1 - 0.26)) +
-            (1 / 6) * damageAtArmor(3_000 * (1 - 0.3));
+        const expectedFirstHit = damageAtArmor(2_700);
+        const expectedSecondHit = 0.5 * damageAtArmor(2_700) +
+            (1 / 6) * 2 * damageAtArmor(2_700) +
+            (1 / 6) * damageAtArmor(2_700 * (1 - 0.26)) +
+            (1 / 6) * damageAtArmor(2_700 * (1 - 0.3));
 
         // One half of the first attack has no proc. The other half is split
         // evenly among Viral, Corrosive, and Heat; each affects only hit two.
@@ -7870,7 +7889,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 100_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             expectedProjectiles: 1,
             expectedDamageMultiplier: 1,
@@ -7884,7 +7903,7 @@ describe("finite expected-value weapon encounters", () => {
         const expected = [0, 1, 2].reduce((sum, stacks) => {
             const strip = stacks === 0 ? 0 : 0.26 + 0.06 * (stacks - 1);
             const viral = stacks === 0 ? 1 : 2 + 0.25 * (stacks - 1);
-            return sum + 1_000 * enemyArmorDamageMultiplier(3_000 * (1 - strip)) * viral;
+            return sum + 1_000 * enemyArmorDamageMultiplier(2_700 * (1 - strip)) * viral;
         }, 0);
         expect(result.directDamageByPool.health).toBeCloseTo(expected, 9);
     });
@@ -7919,7 +7938,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 100_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             expectedProjectiles: 1,
             expectedDamageMultiplier: 1,
@@ -7930,8 +7949,8 @@ describe("finite expected-value weapon encounters", () => {
             forcedStatusApplicationsPerAttackByType: { corrosive: 1 },
             guaranteedForcedStatusApplicationsPerAttackByType: { corrosive: 1 },
         });
-        const expected = 1_000 * enemyArmorDamageMultiplier(3_000) +
-            1.5 * 1_000 * enemyArmorDamageMultiplier(3_000 * 0.74);
+        const expected = 1_000 * enemyArmorDamageMultiplier(2_700) +
+            1.5 * 1_000 * enemyArmorDamageMultiplier(2_700 * 0.74);
         expect(result.directDamageByPool.health).toBeCloseTo(expected, 9);
     });
 
@@ -8607,7 +8626,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 10_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             attackIntervalSeconds: 1.5,
             maxAttacks: 2,
@@ -8619,11 +8638,11 @@ describe("finite expected-value weapon encounters", () => {
             dotDamagePerApplicationByType: { slash: 60 },
         });
         const damageAtArmor = (armor: number) => 1_000 * enemyArmorDamageMultiplier(armor);
-        const expectedFirstHit = damageAtArmor(3_000);
-        const expectedSecondHit = 0.5 * damageAtArmor(3_000) +
-            (1 / 6) * 2 * damageAtArmor(3_000) +
-            (1 / 6) * damageAtArmor(3_000 * (1 - 0.26)) +
-            (1 / 6) * damageAtArmor(3_000);
+        const expectedFirstHit = damageAtArmor(2_700);
+        const expectedSecondHit = 0.5 * damageAtArmor(2_700) +
+            (1 / 6) * 2 * damageAtArmor(2_700) +
+            (1 / 6) * damageAtArmor(2_700 * (1 - 0.26)) +
+            (1 / 6) * damageAtArmor(2_700);
 
         // Slash is mutually exclusive with Viral and Corrosive on hit one.
         // Its first 10-damage tick lands before hit two only in the Slash branch.
@@ -8641,7 +8660,7 @@ describe("finite expected-value weapon encounters", () => {
             health: 10_000,
             shields: 0,
             overguard: 0,
-            armor: 3_000,
+            armor: 2_700,
             faction: "",
             attackIntervalSeconds: 1,
             maxAttacks: 3,
@@ -8652,7 +8671,7 @@ describe("finite expected-value weapon encounters", () => {
         });
         const damageAtStacks = (stacks: number) => {
             const strip = stacks > 0 ? 0.26 + 0.06 * (stacks - 1) : 0;
-            return 1_000 * enemyArmorDamageMultiplier(3_000 * (1 - strip));
+            return 1_000 * enemyArmorDamageMultiplier(2_700 * (1 - strip));
         };
         const expectedDamage = damageAtStacks(0) +
             0.5 * damageAtStacks(0) + 0.5 * damageAtStacks(1) +

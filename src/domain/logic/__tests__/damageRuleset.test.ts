@@ -212,11 +212,12 @@ describe("Damage 3.0 shared rules", () => {
         expect(probabilityAtLeastOneStatusProc(1, 2, 0.5)).toBeCloseTo(0.75, 12);
     });
 
-    it("uses the standard square-root armor curve through 2700 and the over-cap curve above it", () => {
+    it("uses the standard square-root armor curve with a 90% reduction cap", () => {
         expect(enemyArmorDamageMultiplier(0)).toBe(1);
         expect(enemyArmorDamageMultiplier(300)).toBeCloseTo(0.7, 12);
         expect(enemyArmorDamageMultiplier(2700)).toBeCloseTo(0.1, 12);
-        expect(enemyArmorDamageMultiplier(3000)).toBeCloseTo(300 / 3300, 12);
+        expect(enemyArmorDamageMultiplier(3000)).toBeCloseTo(0.1, 12);
+        expect(enemyArmorDamageMultiplier(1e9)).toBeCloseTo(0.1, 12);
         expect(enemyArmorDamageMultiplier(-1)).toBe(1);
         expect(enemyArmorDamageMultiplier(Number.NaN)).toBe(1);
     });

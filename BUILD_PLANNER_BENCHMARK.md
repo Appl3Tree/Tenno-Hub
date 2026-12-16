@@ -1,3 +1,9 @@
+# D435-SHARED-ARMOR-CAP-20261215
+
+The shared armor multiplier now uses 1 - 0.9 sqrt(min(armor, 2700) / 2700), with initial custom armor capped before percentage stripping. A regression checks that 3,000 custom armor behaves as 2,700 and that a 50% strip leaves 1,350. Direct and timed scoring agree. Updated mixed-status history tests use 2,700 initial armor. Five focused test files passed (642 tests) and the targeted optimizer assumption test passed. Existing 3,000-armor benchmark scores need recalculation. This correction does not establish native Underframe parity.
+
+Reproduce with npx vitest run src/domain/logic/__tests__/damageRuleset.test.ts src/domain/logic/__tests__/targetDamage.test.ts src/domain/logic/__tests__/damageCalc.test.ts src/domain/logic/__tests__/enemyScaling.test.ts src/domain/logic/__tests__/encounterMixedStatusPoolOracle.test.ts --maxWorkers=2.
+
 # D434-INDEPENDENT-MIXED-STATUS-OVERGUARD-ROUTING-AND-KILL-TIME-ORACLE-20261215
 
 `src/domain/logic/__tests__/encounterMixedStatusPoolOracle.test.ts` independently enumerates all 27 Viral/Toxin/Slash status histories across three attacks in two configurations. The first starts with 5 Overguard, 100 Shields, and 1,000 Health; three 1-damage Impact hits and 12-damage Slash/Toxin procs verify pool-specific DoT routing as Overguard is depleted, including Toxin's Overguard requirement and subsequent Shield bypass. The second starts with 2 / 2 / 2 Overguard / Shields / Health, applies three 2-damage Impact attacks at 0 / 2.3 / 4.6 seconds, and enumerates early DoT kills versus direct-hit kills. Its independent Expected TTK is **2.244444s**. Both match the shared encounter scorer with `poolHistoryFallbackUsed: false`; the oracle treats zero Health as defeat even when Shields remain. These bounded checks validate status/pool event ordering and finite kill-time weighting, not damage-seed derivation, armor, broad optimizer quality, or native Underframe parity. No production formula changed.

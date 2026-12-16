@@ -8,6 +8,7 @@ import {
     ENEMY_SHIELD_GATE_BODY_DAMAGE_MULTIPLIER,
     ENEMY_SHIELD_GATE_DURATION_SECONDS,
     enemyArmorDamageMultiplier,
+    STANDARD_ENEMY_ARMOR_CAP,
     factionDamageTypeModifier,
     gasCloudOuterAnnulusCoverage,
     gasCloudRadiusFromStacks,
@@ -450,7 +451,7 @@ export function calculateDirectDamageToInitialPools(
     const health = finiteNonNegative(input.health);
     const shields = finiteNonNegative(input.shields);
     const overguard = finiteNonNegative(input.overguard);
-    const armor = finiteNonNegative(input.armor) * Math.max(0, finiteNonNegative(input.armorDamageReductionMultiplier ?? 1));
+    const armor = Math.min(STANDARD_ENEMY_ARMOR_CAP, finiteNonNegative(input.armor)) * Math.max(0, finiteNonNegative(input.armorDamageReductionMultiplier ?? 1));
     const projectileCount = finiteNonNegative(input.expectedProjectiles ?? 1);
     const expectedDamageMultiplier = finiteNonNegative(input.expectedDamageMultiplier ?? projectileCount);
     const hitDamageMultiplier = finiteNonNegative(input.expectedHitDamageMultiplier ?? (
@@ -1232,7 +1233,7 @@ export function simulateExpectedWeaponEncounter(
         health: finiteNonNegative(input.health),
     };
     const initialHealth = remainingPools.health;
-    const initialArmor = finiteNonNegative(input.armor);
+    const initialArmor = Math.min(STANDARD_ENEMY_ARMOR_CAP, finiteNonNegative(input.armor));
     const armorLevelMultiplier = finiteNonNegative(input.armorLevelMultiplier ?? 1);
     let remainingBaseArmor = finiteNonNegative(input.baseArmorValue ?? initialArmor);
     let armorAfterBaseStrip = initialArmor;
@@ -7890,7 +7891,7 @@ export function simulateDirectAttackSequence(
     };
     const remainingPools = { ...initialPools };
     const damageByPool: Record<TargetDamagePool, number> = { overguard: 0, shields: 0, health: 0 };
-    const initialArmor = finiteNonNegative(input.armor);
+    const initialArmor = Math.min(STANDARD_ENEMY_ARMOR_CAP, finiteNonNegative(input.armor));
     const armorLevelMultiplier = finiteNonNegative(input.armorLevelMultiplier ?? 1);
     let remainingBaseArmor = finiteNonNegative(input.baseArmorValue ?? initialArmor);
     let armorAfterBaseStrip = initialArmor;

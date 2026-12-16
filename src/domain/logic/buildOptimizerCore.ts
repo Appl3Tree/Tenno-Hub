@@ -42,6 +42,7 @@ import {
     normalizeElectricGasNeighborCounts,
     factionDamageTypeModifier,
     enemyArmorDamageMultiplier,
+    STANDARD_ENEMY_ARMOR_CAP,
     type DamageType,
     type StatusDamageType,
 } from "./damageRuleset";
@@ -691,7 +692,7 @@ export function getTargetProfileAssumptions(
     const effectiveHealth = Math.max(0, target.effectiveHealth);
     const overguardShare = target.overguardShare ?? 0;
     return {
-        armor: Math.max(0, target.armor),
+        armor: Math.min(STANDARD_ENEMY_ARMOR_CAP, Math.max(0, target.armor)),
         health: Math.max(0, target.health ?? effectiveHealth * target.healthShare),
         shields: Math.max(0, target.shields ?? effectiveHealth * target.shieldShare),
         overguard: Math.max(0, target.overguard ?? effectiveHealth * overguardShare),

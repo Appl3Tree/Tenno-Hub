@@ -431,10 +431,9 @@ export function statusDotTickDamage(
 export function enemyArmorDamageMultiplier(netArmor: number): number {
     const armor = Number.isFinite(netArmor) ? Math.max(0, netArmor) : 0;
     if (armor <= 0) return 1;
-    if (armor <= STANDARD_ENEMY_ARMOR_CAP) {
-        return Math.max(0, 1 - 0.9 * Math.sqrt(armor / STANDARD_ENEMY_ARMOR_CAP));
-    }
-    return 300 / (armor + 300);
+    // Standard enemy armor is capped by level scaling. Keep custom values above
+    // that cap on the same maximum 90% damage reduction curve.
+    return 1 - 0.9 * Math.sqrt(Math.min(armor, STANDARD_ENEMY_ARMOR_CAP) / STANDARD_ENEMY_ARMOR_CAP);
 }
 
 /** Apply the standard armor rule to per-type health damage, including its 1-point floor. */
