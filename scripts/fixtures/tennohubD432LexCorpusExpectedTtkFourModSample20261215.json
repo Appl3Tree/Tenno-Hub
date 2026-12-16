@@ -1,0 +1,118 @@
+{
+  "weapon": "Lex Prime",
+  "attack": "Normal Attack",
+  "faction": "Corpus",
+  "target": {
+    "description": "Seeded full-pool legal 4-mod replacement sample: Corpus, 2000000 Health / 500000 Shields / 500000 Overguard / 300 Armor",
+    "health": 2000000,
+    "shields": 500000,
+    "overguard": 500000,
+    "armor": 300
+  },
+  "conditionalState": "realistic",
+  "baselineSource": "savedCandidateFixture",
+  "seed": 20261222,
+  "candidatePool": 113,
+  "eligibleFullPoolCandidates": 63,
+  "swapSize": 4,
+  "optimizerBuild": [
+    {
+      "name": "Primed Expel Corpus",
+      "rank": 10
+    },
+    {
+      "name": "Jolt",
+      "rank": 3
+    },
+    {
+      "name": "Frostbite",
+      "rank": 3
+    },
+    {
+      "name": "Primed Convulsion",
+      "rank": 10
+    },
+    {
+      "name": "Galvanized Shot",
+      "rank": 10
+    },
+    {
+      "name": "Anemic Agility",
+      "rank": 5
+    },
+    {
+      "name": "Galvanized Diffusion",
+      "rank": 10
+    },
+    {
+      "name": "Pistol Elementalist",
+      "rank": 5
+    }
+  ],
+  "optimizerTtkSeconds": 3.771255060728738,
+  "optimizerDps": 795491.1433172323,
+  "optimizerFormaUsed": 3,
+  "optimizerElapsedMs": null,
+  "rawProposalUniverse": 41696550,
+  "rawProposalsExamined": 224,
+  "rawProposalCoveragePercent": 0.001,
+  "requestedSample": 64,
+  "sampledLegalMoves": 64,
+  "legalAcceptanceRatePercent": 28.571,
+  "improvementsFound": 0,
+  "bestSampledTtkSeconds": 25.25961513461541,
+  "bestSampledDps": 118766.65515338132,
+  "maximumSampledDps": 118766.65515338132,
+  "maximumDpsSampleTtkSeconds": 25.25961513461541,
+  "bestSampledRemovedMods": [
+    "Frostbite",
+    "Primed Convulsion",
+    "Galvanized Shot",
+    "Anemic Agility"
+  ],
+  "bestSampledAddedMods": [
+    "Augur Seeker",
+    "Deep Freeze",
+    "Maim",
+    "Saxum Spittle"
+  ],
+  "bestSampledBuild": {
+    "mods": [
+      {
+        "name": "Primed Expel Corpus",
+        "rank": 10
+      },
+      {
+        "name": "Jolt",
+        "rank": 3
+      },
+      {
+        "name": "Deep Freeze",
+        "rank": 5
+      },
+      {
+        "name": "Galvanized Diffusion",
+        "rank": 10
+      },
+      {
+        "name": "Pistol Elementalist",
+        "rank": 5
+      },
+      {
+        "name": "Augur Seeker",
+        "rank": 5
+      },
+      {
+        "name": "Maim",
+        "rank": 5
+      },
+      {
+        "name": "Saxum Spittle",
+        "rank": 5
+      }
+    ],
+    "formaUsed": 3,
+    "capacityLegal": true
+  },
+  "topImprovements": []
+}

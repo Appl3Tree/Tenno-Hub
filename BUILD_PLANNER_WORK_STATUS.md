@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D432 - Seeded Lex mixed-defense Expected TTK four-mod sample
+
+Seed `20261222` sampled 64 exact legal four-mod replacements around the saved D423 Lex Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The saved candidate reproduced at 3.771255s Expected TTK; none of the sampled builds improved it. The sample examined 224 of 41,696,550 raw proposals (0.000537%); its best build scored 25.259615s. All 64 builds were legal within three Forma. This sparse package sample is not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction are in `scripts/fixtures/tennohubD432LexCorpusExpectedTtkFourModSample20261215.json` and D432 in the benchmark.
+
 ## D431 - Seeded Gram mixed-defense Expected TTK four-mod sample
 
 Seed `20261221` sampled 64 exact legal four-mod replacements around the saved D426 Gram Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The saved candidate reproduced at 23.999986s Expected TTK; none of the sampled builds improved it. The sample examined 206 of 31,858,820 raw proposals (0.000647%); its best build scored 55.999757s. All 64 builds were legal within three Forma. This sparse package sample is not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction are in `scripts/fixtures/tennohubD431GramCorpusExpectedTtkFourModSample20261215.json` and D431 in the benchmark.
