@@ -1,6 +1,35 @@
 # Farming Planner correctness and performance benchmark
 
-## Current production preview — December 16
+## Current navigation measurement — December 16
+
+The production benchmark includes **Measure navigation cycles** at
+`/Tenno-Hub/benchmarks/farming-planner.html`. It mounts the actual app with
+disposable in-memory storage and navigates Inventory, Goals, Farming,
+Relic Planner and Farming five times. It waits for the selected page heading.
+The profile is empty and timings include 50 ms polling. It does not measure
+populated-account rendering or force garbage collection.
+
+In the in-app browser at desktop width, the first Inventory visit took
+1,176 ms. Warm Inventory visits took 199–210 ms, Goals 55–63 ms, Farming
+63–65 ms and Relic Planner 63 ms. The first Farming and Relic visits took
+about 320 ms each. Browser-reported heap ranged from roughly 397 to 435 MB
+after the first visit, ending near 435 MB. Maximum timer lag was 373 ms,
+with long tasks up to 295 ms. Another run fell to 282 MB during collection.
+These short, browser-wide readings cannot prove absence of a long-session leak.
+Item evidence requests are measured separately by **Measure planning workflow**.
+
+The build still emits 22.5 MB full-catalog and 23.8 MB lean-catalog chunks
+and a 3.47 MB shared requirements chunk before compression. The prior
+populated synthetic workflow measured one detail bucket and no full route
+snapshot, 1,170 ms cold module load, 82 ms first plan and 10 ms cold detail.
+Those timings precede the current corrections. Phone viewport checks remain
+historical and do not represent physical phone performance.
+
+Next measure a populated isolated profile over a longer session and inspect
+catalog import duplication before changing representation. Requirements
+recomputation has not been identified as the bottleneck.
+
+## Previous checkpoint — December 16 (historical)
 
 At 1280 × 720 the rebuilt preview measured 1,170 ms cold module load, 82 ms
 first plan, 10 ms cold detail and under 1 ms warm detail. The 1/3/25-goal

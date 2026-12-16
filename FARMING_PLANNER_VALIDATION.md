@@ -1,6 +1,37 @@
 # Farming Planner validation
 
-## Current validation — December 16
+## Current release-candidate validation — December 16
+
+Production validation passes for 46,513 routes and 1,829 recipes. The focused
+farming data shard passes 97 tests in 21 files. Shared requirements and source
+access tests passed 21 tests. Expected eligible-roll estimates have focused tests. Source validation, changed-module lint,
+TypeScript and the production build pass. Earlier same-platform regeneration
+matched 198 checked files byte for byte. Final regeneration verification is
+also part of the PR workflow. No personal data was written.
+
+The local inventory replay checks representative Prime goals, shared relics,
+resource and weapon dependencies, blueprint versus crafted ownership, and
+cross-feature requirements. Account progression remains unknown. The default
+shows unverified opportunities separately instead of presenting them as
+accessible. The replay found no verified targeted sources and 22 unverified
+sources, including 14 relic sources. Synthetic scenarios exercise verified
+and locked access. The in-app browser confirmed unverified guidance and
+matching Relic Planner goal targets.
+
+The PR validation workflow checks deterministic generation, source and
+production integrity, the focused shard, recommendation validation and the
+build. Earlier missing checks came from workflows limited to main deployment
+or scheduled/manual refresh. Verify the new remote run on the checkpoint.
+
+The paired optimizer report retains 22 process timeouts as inconclusive.
+Eight matching assertion failures are enumerated with exact messages in
+`scripts/data/farmingRegression-production-optimizer-assertions.v1.json`.
+Four matching damage failures and three isolated optimizer signatures are
+in `scripts/data/farmingRegression-failure-signatures.v1.json`. No optimizer
+timeouts were rerun. The proposed exception in work status requires approval
+and excludes changed signatures, material slowdowns and all farming failures.
+
+## Previous checkpoint — December 16 (historical)
 
 Production validation passes for 46,450 routes and 1,829 recipes, including
 compact access parity, five deterministic scenario groups and six local-account

@@ -938,15 +938,25 @@ function analyzeCatalogIdForFarming(args: {
  * - Crafting (Foundry) — everyone knows they need to build things; it's not an overlap "spot"
  * - Market / store / vendor / platinum-purchase sources — not farmable in-mission
  */
-export function isFarmableOverlapSource(sourceId: string): boolean {
+export function isFarmableOverlapSource(sourceId: string, sourceLabel = ""): boolean {
     const sid = String(sourceId).toLowerCase();
+    if (/\bconclave\b/i.test(sourceLabel)) return false;
     if (sid === "data:crafting") return false;
     if (sid.startsWith("src:market") || sid.startsWith("data:market")) return false;
     if (sid.startsWith("src:store") || sid.startsWith("data:store")) return false;
     if (sid.startsWith("src:vendor") || sid.startsWith("data:vendor")) return false;
+    if (sid.startsWith("data:tokens/") || sid.startsWith("data:quest/")) return false;
     if (sid === "data:blueprint/unclassified") return false;
     if (sid.includes("relic") || sid.startsWith("data:relic")) return false;
     return true;
+}
+
+/** Alternatives worth checking when access is unknown, including relics and vendors. */
+export function isUsefulUnverifiedFarmingSource(sourceId: string, sourceLabel = ""): boolean {
+    const sid = sourceId.toLowerCase();
+    return !/\bconclave\b/i.test(sourceLabel)
+        && !/^(?:data|src):(?:market|store)(?:\/|$)/.test(sid)
+        && sid !== "data:blueprint/unclassified" && sid !== "data:crafting";
 }
 
 export function buildFarmingSnapshot(args: {
@@ -1157,7 +1167,7 @@ export function buildFarmingSnapshot(args: {
             if (!s?.sourceId) continue;
             // Only include actual farmable locations in overlap groupings.
             // Crafting, market, vendor sources are excluded — they aren't mission "spots" worth grouping.
-            if (!isFarmableOverlapSource(String(s.sourceId))) continue;
+            if (!isFarmableOverlapSource(String(s.sourceId), s.sourceLabel)) continue;
             overlapInputs.push({
                 sourceId: String(s.sourceId),
                 sourceLabel: s.sourceLabel,

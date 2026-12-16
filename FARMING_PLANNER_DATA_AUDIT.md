@@ -1,6 +1,68 @@
 # Farming Planner data audit
 
-## Current recursive audit — December 16
+## Current recursive audit — functional release candidate
+
+The exact-ID fixed-point audit covers 5,998 displayable records. Of 5,215
+candidates, 3,252 (62.36%) have a supported recursive path. Another 553 require
+an owned vaulted relic. Remaining candidates include 117 missing blueprint
+paths, 53 missing ingredient paths, 29 unresolved recipes, 1,210 unknown and
+one currently inaccessible record. The 723 internal, 37 inherent and 23
+explicitly unavailable records are excluded. Unknown eligibility prevents a
+definitive percentage of all legitimate player-obtainable items. Supported
+paths can still be conditional on progression, rotation or event timing.
+
+The previous checkpoint supported 3,181 / 5,217 candidates (60.97%). Two
+records were reclassified as internal or inherent, so denominators differ.
+Direct coverage increased from 3,013 to 3,023 IDs and routes from 46,450 to
+46,513. Recipes remain 1,829. Classification changes are not new routes.
+
+| Category | Total | Supported | Owned vaulted relic required |
+| --- | ---: | ---: | ---: |
+| Warframes | 125 | 89 | 33 |
+| Primary | 223 | 153 | 18 |
+| Secondary | 149 | 111 | 17 |
+| Melee | 274 | 223 | 24 |
+| Sentinels | 17 | 13 | 4 |
+| Pets | 67 | 45 | 0 |
+| Resources | 257 | 177 | 0 |
+
+Categories overlap. The generated audit contains exact per-ID proofs,
+blockers and category counts. Of 72 non-Prime Warframe catalog records, 70
+are supported. Helminth is an internal ability record and Orion is the
+inherent alternate form of Sirius & Orion. Of 53 Prime records, 19 are
+supported, 33 require owned vaulted relics, and Excalibur Prime is unavailable.
+No permanent resurgence or trading route is assumed for vaulted relics.
+
+Grandmother exchanges use the documented family-token inputs. Kuva,
+Brysko's component missions and Sirius & Orion's quest and Hunhow exchanges
+have scoped evidence. Fish processing now covers Spinal Core Section,
+Brickie Muon Battery, Tink Dissipator Coil, Dendrite Blastoma, Tubercular Gill
+System and Ferment Bladder. Shrine Defense awards Fate Pearls. The exact
+Fass Residue inventory path used by Desus Antigen is supported separately
+from Wyrm Blood. Blueprint and crafted component identities remain distinct.
+
+Sources include [Update 29](https://www.warframe.com/en/patch-notes/pc/29-0-0),
+[Update 37](https://www.warframe.com/en/patch-notes/pc/37-0-0),
+[Update 41](https://www.warframe.com/en/patch-notes/pc/41-0-0),
+[Update 43](https://www.warframe.com/en/patch-notes/pc/43-0-0),
+[Update 45](https://www.warframe.com/en/patch-notes/pc/45-0-0),
+[Wiki Fishing](https://wiki.warframe.com/w/Fishing),
+[Resources data](https://wiki.warframe.com/w/Module:Resources/data),
+[Grandmother](https://wiki.warframe.com/w/Grandmother) and
+[Hunhow](https://wiki.warframe.com/w/Hunhow).
+
+The earlier grouping of 5,212 unclassified AlecaFrame records found 238
+with no other supported route. Official collisions and unmatched labels
+still need source-specific evidence. Those counts precede this correction.
+The highest remaining transitive blockers include Star Crimzian Blueprint
+(8), Pustulent Cognitive Nodule and Recaster Neural Relay (7 each), then
+Voidplume Pinion, Waxen Sebum Deposit and Sporulate Sac (6 each).
+These are catalog paths, not observed player goals.
+
+There are 27,818 unknown, 18,381 partially known and 314 known route
+prerequisite records. Missing gates remain unknown.
+
+## Previous checkpoint — December 16 (historical)
 
 `npm run audit:farming-obtainability` produces the deterministic exact-ID report
 in `src/data/_generated/farming-obtainability-audit.v1.auto.json`. It follows

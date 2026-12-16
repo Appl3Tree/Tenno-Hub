@@ -1,9 +1,19 @@
 /** Mission keys and Nightwave challenge definitions are internal game records. */
 export function isInternalFarmingRecord(id: string, displayName?: string | null, sources: readonly string[] = []): boolean {
     return /^\[HC\]/i.test(displayName?.trim() ?? "")
+        || id === "items:/Lotus/Powersuits/PowersuitAbilities/Helminth"
         || id === "items:/Lotus/Types/Keys/1999Quest/1999QuestBaseKey"
         || /^items:\/Lotus\/Types\/Challenges\/Seasons\//.test(id)
         || sources.some((source) => source === "data:system/set-bonus-record" || source === "data:unobtainable/dev-only");
+}
+
+/** Orion is the alternate primary form of the same Sirius & Orion Warframe.
+ * The two form IDs are retained for identity fidelity. Update 43 describes one
+ * shared Warframe slot and a selectable primary son.
+ * https://www.warframe.com/en/patch-notes/pc/43-0-0
+ */
+export function isInherentFarmingRecord(id: string): boolean {
+    return id === "items:/Lotus/Powersuits/SiriusOrion/OrionSuit";
 }
 
 /** Ability override recipes target ability definitions, not inventory items. */

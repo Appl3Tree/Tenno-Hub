@@ -1,6 +1,40 @@
 # Farming Planner data architecture
 
-## Current recursive production model — December 16
+## Current release-candidate architecture — December 16
+
+The approved AlecaFrame contribution remains a maintainer-managed build input.
+All deployed features consume the same canonical identities, recipes, sources,
+relics and reverse dependencies. No game-data import is required. Personal
+inventory and progression remain local and never enter shared datasets.
+
+Source precedence remains official drop tables, AlecaFrame, then Wiki, with
+scoped maintainer corrections. Evidence is reconciled per field and context.
+Grandmother exchanges carry exact item-denominated input quantities.
+Special Warframe routes retain exact blueprint identities and unknown
+prices where no price is established. Fish processing retains species,
+size, input and yield. Internal and inherent records have explicit evidence.
+
+Source prerequisites are inherited conservatively. Explicit completed gates
+can verify access, explicit incomplete gates can lock a route, and missing
+or incomplete evidence remains unverified. Alternatives are evaluated
+independently. The default planner ranks verified opportunities first and
+displays useful unverified sources separately. Accessible-only excludes
+unverified routes. Ignore-prerequisites remains available. Owned vaulted
+relics are usable without assuming current acquisition.
+
+Expanded route evidence shows expected eligible rolls for a single success
+when a known probability supports the calculation. The estimate assumes
+independent repeats of the same reward table. Conditional and unknown
+probabilities remain unestimated, and no mission duration is assumed.
+
+The disposable navigation benchmark mounts the actual app with in-memory
+storage before loading it. It never reads or changes a player profile.
+The regular application has no benchmark-specific storage behavior.
+CI regenerates from the approved checked-in contribution and validates
+production data without an installed AlecaFrame application. Compressed
+files are compared by decoded payload if platform compression differs.
+
+## Previous checkpoint — December 16 (historical)
 
 The approved maintainer-managed AlecaFrame contribution remains a build input.
 All features share exact catalog, recipe and acquisition identities. Personal

@@ -35,6 +35,10 @@ import { buildCetusFishProcessingRoutes, buildFortunaFishProcessingRoutes, build
 import { buildAcquisitionInputIndex } from "../lib/buildAcquisitionInputIndex";
 import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
 import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosResourceRoutes";
+import { buildEntratiTokenExchangeRoutes } from "../lib/entratiTokenExchangeRoutes";
+import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
+import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
+import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
 import relicVaultStatus from "../../src/data/_generated/relic-vault-status.v1.auto.json";
 import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
 import { packFarmingRouteAccess } from "../../src/domain/items/compactFarmingRouteAccess";
@@ -393,7 +397,8 @@ async function main(): Promise<void> {
     const miningRoutes = buildOpenWorldMiningRoutes(resourceRows, effectiveCatalog.recordsById)
         .filter((route) => !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
     const reconciliation = reconcileSemanticRouteDuplicates([
-        ...routesBeforeMaintainer,
+        ...routesBeforeMaintainer.filter((route) => !(route.rewardItemId === "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA"
+            && route.sourceId === "data:tokens/deimos/grandmother")),
         ...uniqueMaintainerRoutes,
         ...uniqueCuratedVendorRoutes,
         ...uniqueMarketBlueprintRoutes,
@@ -403,6 +408,10 @@ async function main(): Promise<void> {
         ...buildFortunaFishProcessingRoutes(effectiveCatalog.recordsById),
         ...buildPlanetaryResourceRoutes(effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
         ...buildZarimanAndDeimosResourceRoutes(effectiveCatalog.recordsById),
+        ...buildEntratiTokenExchangeRoutes(effectiveCatalog.recordsById),
+        ...buildSpecialWarframeRoutes(effectiveCatalog.recordsById),
+        ...buildHighImpactResourceRoutes(effectiveCatalog.recordsById),
+        ...buildPriorityResourceRoutes(effectiveCatalog.recordsById),
     ]);
     const prerequisiteRecords: Record<string, unknown> = {};
     for (const route of reconciliation.acquisitionRoutes) {

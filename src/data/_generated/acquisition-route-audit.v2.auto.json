@@ -219,7 +219,7 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "f32a9330c44ba90dd119eeb6253ce761f27f35ab7df95686a15259a7a6c798f5",
+      "sha256": "61d86d3cd3d4e6aba887753b4912f7bc429d82a0e7e72b7c5a9809f96eea6ece",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 7597,
     "unmatchedLabels": -7860,
     "ambiguousLabels": 263,
-    "rawDropRouteCount": 11061,
-    "allRouteCount": 12066,
-    "routeRewardCatalogIds": 2517,
+    "rawDropRouteCount": 11124,
+    "allRouteCount": 12129,
+    "routeRewardCatalogIds": 2542,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 511,
-    "routeCount": 46450,
-    "routeRewardCatalogIds": 5109,
-    "routeRewardCatalogIdsOutsideDisplayable": 2072,
+    "routeCount": 46513,
+    "routeRewardCatalogIds": 5134,
+    "routeRewardCatalogIdsOutsideDisplayable": 2087,
     "displayableCatalogItems": 5998,
-    "catalogItemsWithRoutes": 3037,
-    "catalogItemsWithoutRoutes": 2961,
+    "catalogItemsWithRoutes": 3047,
+    "catalogItemsWithoutRoutes": 2951,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 23,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2954
+      "unclassifiedGap": 2944
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -465,8 +465,8 @@
       },
       "component": {
         "total": 1376,
-        "withRoutes": 791,
-        "withoutRoutes": 585
+        "withRoutes": 801,
+        "withoutRoutes": 575
       },
       "Components": {
         "total": 1936,
@@ -490,8 +490,8 @@
       },
       "Gear": {
         "total": 184,
-        "withRoutes": 105,
-        "withoutRoutes": 79
+        "withRoutes": 106,
+        "withoutRoutes": 78
       },
       "kitgun": {
         "total": 6,
@@ -640,8 +640,8 @@
       },
       "Misc": {
         "total": 1320,
-        "withRoutes": 388,
-        "withoutRoutes": 932
+        "withRoutes": 395,
+        "withoutRoutes": 925
       },
       "MiscItems": {
         "total": 2,
@@ -735,13 +735,13 @@
       },
       "resource": {
         "total": 323,
-        "withRoutes": 194,
-        "withoutRoutes": 129
+        "withRoutes": 202,
+        "withoutRoutes": 121
       },
       "Resources": {
         "total": 257,
-        "withRoutes": 163,
-        "withoutRoutes": 94
+        "withRoutes": 165,
+        "withoutRoutes": 92
       },
       "secondary": {
         "total": 163,
@@ -821,32 +821,32 @@
       "event": 146,
       "invasion": 75,
       "market": 592,
-      "mission": 16627,
+      "mission": 16635,
       "nightwave": 136,
-      "other": 237,
-      "quest": 60,
+      "other": 274,
+      "quest": 61,
       "relic": 20372,
-      "vendor": 2810
+      "vendor": 2827
     },
     "byChanceKnowledge": {
       "conditional": 4704,
-      "known": 34844,
-      "unknown": 6902
+      "known": 34891,
+      "unknown": 6918
     },
     "byCostKnowledge": {
       "known": 2396,
-      "none": 24309,
+      "none": 24368,
       "partially-known": 36,
-      "unknown": 19709
+      "unknown": 19713
     },
     "byPrerequisiteKnowledge": {
-      "known": 265,
+      "known": 310,
       "none": 4,
-      "partially-known": 1025,
+      "partially-known": 1043,
       "unknown": 45156
     },
     "byAvailability": {
-      "available": 4079,
+      "available": 4142,
       "retired": 23,
       "temporarily-unavailable": 1,
       "unknown": 42347

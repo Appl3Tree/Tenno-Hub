@@ -57,3 +57,29 @@ export function evaluateScopedFarmingPrerequisites(
     return { locked, missing, completeAccessible: alternatives.some((row) => row.complete && row.supported && row.missing.size === 0),
         supportedAccessible: alternatives.some((row) => row.supported && row.missing.size === 0) };
 }
+
+/** Evaluate recorded progression without interpreting an absent checkbox as false. */
+export function evaluateFarmingRouteAccess(
+    sourceGates: readonly string[] | undefined,
+    rows: FarmingRouteAccess[],
+    completed: Record<string, boolean>,
+    tracked: ReadonlySet<string>,
+): { state: "available" | "progression-locked" | "unknown"; missing: string[] } {
+    const sourceMissing = (sourceGates ?? []).filter((id) => completed[id] === false);
+    if (sourceMissing.length) return { state: "progression-locked", missing: sourceMissing };
+    const alternatives = rows.map((row) => {
+        const supported = row.prerequisites.filter((gate) => isTrackedFarmingGate(gate, tracked));
+        const missing = supported.map((gate) => gate.id).filter((id) => completed[id] === false);
+        const complete = supported.length === row.prerequisites.length
+            && (row.prerequisitesDisposition === "known" || row.prerequisitesDisposition === "none")
+            && supported.every((gate) => completed[gate.id] === true);
+        return { missing, complete };
+    });
+    if (alternatives.length && alternatives.every((row) => row.missing.length > 0)) {
+        const common = alternatives[0]!.missing.filter((id) => alternatives.every((row) => row.missing.includes(id)));
+        return { state: "progression-locked", missing: common };
+    }
+    const sourceComplete = sourceGates !== undefined && sourceGates.every((id) => completed[id] === true);
+    const routeComplete = rows.length ? alternatives.some((row) => row.complete) : sourceGates !== undefined;
+    return { state: sourceComplete && routeComplete ? "available" : "unknown", missing: [] };
+}

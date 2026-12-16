@@ -32,6 +32,7 @@ export default defineConfig({
             input: {
                 main: resolve("index.html"),
                 farmingPlannerBenchmark: resolve("benchmarks/farming-planner.html"),
+                farmingNavigationApp: resolve("benchmarks/farming-navigation-app.html"),
             },
         },
     },

@@ -1,4 +1,6 @@
 import { acquisitionBucketForId, acquisitionBucketPath } from "../domain/items/acquisitionRouteBuckets";
+import { NAV_ROUTES, WORK_MODE_META, type WorkModeKey } from "../app/routes";
+import type { PageKey } from "../domain/models/userState";
 
 const names = ["Braton Prime", "Lex Prime", "Gram Prime", "Rhino Prime", "Saryn Prime", "Nova Prime", "Hek", "Ignis Wraith", "Trumna", "Laetum", "Cedo", "Fulmin Prime", "Acceltra Prime", "Aklex Prime", "Dual Zoren Prime", "Nataruk", "Torid", "Burston Prime", "Ocucor", "Innodem", "Xoris", "Wisp Prime", "Titania Prime", "Inaros Prime", "Soma Prime"];
 type Route = { id: string; rewardItemId: string };
@@ -108,6 +110,78 @@ async function run() {
 const button = document.querySelector<HTMLButtonElement>("#run")!;
 const output = document.querySelector<HTMLElement>("#results")!;
 const workflowButton = document.querySelector<HTMLButtonElement>("#workflow")!;
+const navigationButton = document.querySelector<HTMLButtonElement>("#navigation")!;
+
+async function measureNavigationCycles() {
+    // A real, isolated application instance exercises mounting and unmounting the pages.
+    const app = document.createElement("iframe");
+    app.title = "Disposable navigation benchmark";
+    app.style.cssText = "display:block;width:1280px;height:800px;border:1px solid #888";
+    app.src = new URL("./farming-navigation-app.html", location.href).href;
+    document.body.append(app);
+    const waitFor = async <T>(read: () => T | null | undefined): Promise<T> => {
+        const until = performance.now() + 60000;
+        while (performance.now() < until) {
+            const value = read();
+            if (value != null) return value;
+            await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+        throw new Error("Timed out waiting for the benchmark application.");
+    };
+    const doc = () => app.contentDocument;
+    const frameHeap = () => {
+        const perf = app.contentWindow?.performance as (Performance & Memory) | undefined;
+        return perf?.memory?.usedJSHeapSize ?? null;
+    };
+    const click = (button: HTMLButtonElement) => button.click();
+    const longTasks: number[] = [];
+    const observer = PerformanceObserver.supportedEntryTypes?.includes("longtask")
+        ? new PerformanceObserver((list) => longTasks.push(...list.getEntries().map((entry) => ms(entry.duration)))) : null;
+    observer?.observe({ type: "longtask" });
+    let last = performance.now(), maxTimerLag = 0;
+    const timer = setInterval(() => { const now = performance.now(); maxTimerLag = Math.max(maxTimerLag, now - last - 16); last = now; }, 16);
+    const samples: { cycle: number; page: PageKey; ms: number; heapBytes: number | null }[] = [];
+    const headings: Partial<Record<PageKey, string>> = {
+        inventory: "Inventory", goals: "Goals", requirements: "Farming Planner", relic_planner: "Relic Planner",
+    };
+    try {
+        await waitFor(() => doc()?.querySelector('aside[aria-label="Workspace controls"] nav'));
+        const dismiss = Array.from(doc()!.querySelectorAll<HTMLButtonElement>('[role="dialog"] button'))
+            .find((button) => button.textContent?.trim() === "Not now");
+        if (dismiss) click(dismiss);
+        const sequence: PageKey[] = ["inventory", "goals", "requirements", "relic_planner", "requirements"];
+        for (let cycle = 1; cycle <= 5; cycle++) {
+            for (const page of sequence) {
+                const route = NAV_ROUTES.find((entry) => entry.key === page)!;
+                const at = performance.now();
+                const sidebar = () => doc()?.querySelector('aside[aria-label="Workspace controls"]');
+                const findMode = (mode: WorkModeKey) => Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>("button[aria-pressed]") ?? [])
+                    .find((button) => button.title === WORK_MODE_META[mode].desc);
+                const mode = await waitFor(() => findMode(route.mode));
+                if (mode.getAttribute("aria-pressed") !== "true") click(mode);
+                const routeButton = await waitFor(() => Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>("nav button") ?? [])
+                    .find((button) => button.title === route.desc));
+                if (routeButton.getAttribute("aria-current") !== "page") click(routeButton);
+                await waitFor(() => {
+                    const selected = Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>('nav button[aria-current="page"]') ?? [])
+                        .some((button) => button.title === route.desc);
+                    const heading = doc()?.querySelector("main h1")?.textContent?.trim();
+                    return selected && heading === headings[page] && !doc()?.querySelector('main [aria-busy="true"]') ? true : null;
+                });
+                samples.push({ cycle, page, ms: ms(performance.now() - at), heapBytes: frameHeap() });
+            }
+        }
+        return { cycles: 5, samples, maxTimerLagMs: ms(maxTimerLag), longTasksMs: longTasks,
+            note: "Real production pages with a disposable empty profile. Times include 50 ms polling. Heap is browser-reported and may include other same-process pages; garbage collection is not forced. Use the planning workflow benchmark for populated goals and detail requests." };
+    } finally { clearInterval(timer); observer?.disconnect(); app.remove(); }
+}
+
+navigationButton.addEventListener("click", () => {
+    navigationButton.disabled = true; output.textContent = "Running…";
+    void measureNavigationCycles().then((result) => { output.textContent = JSON.stringify(result, null, 2); },
+        (error: unknown) => { output.textContent = error instanceof Error ? error.message : String(error); })
+        .finally(() => { navigationButton.disabled = false; });
+});
 
 async function measurePlanningWorkflow() {
     const longTasks: number[] = [];

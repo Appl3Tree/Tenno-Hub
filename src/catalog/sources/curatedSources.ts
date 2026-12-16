@@ -10,6 +10,9 @@ export type CuratedRawSource = {
 };
 
 export const CURATED_SOURCES: CuratedRawSource[] = [
+    { id: "data:openworld/deimos/fass-residue", label: "Collect Fass Residue in Cambion Drift during Vome", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:fishing/fortuna/cold-ponds", label: "Fish in Orb Vallis ponds during cold weather", type: "other", prereqIds: ["hub_fortuna"] },
+    { id: "data:activity/cetus/shrine-defense", label: "Run Shrine Defense at Saya’s Visions", type: "drop", prereqIds: ["quest_once_awake", "quest_sayas_vigil"] },
     { id: "data:zariman/melica-cache", label: "Deliver a Zarium Accolade to Cephalon Melica", type: "other", prereqIds: ["hub_zariman"] },
     { id: "data:zariman/quinn-bounties", label: "Complete a Zariman bounty for Quinn", type: "other", prereqIds: ["hub_zariman"] },
     { id: "data:fishing/deimos/caves", label: "Fish in Cambion Drift cave hotspots", type: "other", prereqIds: ["hub_necralisk"] },
@@ -189,6 +192,14 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:activity/tau/fornax-resources", label: "Farm resources in Fornax missions and bounties", type: "drop", prereqIds: ["quest_tau"] },
     { id: "data:enemy/tau/hive-drowned", label: "Defeat Fornax Vulchies and Black Rain-affected enemies", type: "drop", prereqIds: ["quest_tau"] },
     { id: "data:quest/tau", label: "Complete The Tau Quest", type: "other", prereqIds: ["quest_tau_prologue_eris_mortem"] },
+    { id: "data:bounty/tau/lastbloom-lounge", label: "Fornax bounties — Lastbloom Lounge", type: "other", prereqIds: ["quest_tau"] },
+    { id: "data:bounty/tau/manifold-90bf", label: "Fornax bounties — Manifold 90-BF", type: "other", prereqIds: ["quest_tau"] },
+    { id: "data:bounty/tau/elder-rustgarden", label: "Fornax bounties — Elder Rustgarden", type: "other", prereqIds: ["quest_tau"] },
+    { id: "data:vendor/tau/takkatamma", label: "Buy from Takkatamma (Lastbloom Lounge)", type: "vendor", prereqIds: ["quest_tau"] },
+    { id: "data:quest/jade-shadows-constellations", label: "Earn from completing Jade Shadows: Constellations", type: "other", prereqIds: ["quest_jade_shadows_constellations"] },
+    { id: "data:activity/kuva-siphon", label: "Harvest Kuva Siphons", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
+    { id: "data:activity/kuva-flood", label: "Harvest Kuva Floods", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
+    { id: "data:activity/kuva-survival", label: "Defend Kuva harvesters on Taveuni", type: "other", prereqIds: ["quest_the_war_within"] },
     { id: "data:vendor/uranus-proxima/hunhow", label: "Buy from Hunhow at Pontis Tower", type: "vendor", prereqIds: ["quest_jade_shadows_constellations", "system_uranus_proxima"] },
     { id: "data:activity/fables-frontiers/weekly-exterminate", label: "Complete the Fables & Frontiers weekly Exterminate mission with Amir", type: "drop" },
 
@@ -235,7 +246,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:tokens/deimos/son", label: "Earn Son Tokens in the Necralisk", type: "other", prereqIds: ["hub_necralisk"] },
     { id: "data:tokens/deimos/daughter", label: "Earn Daughter Tokens in the Necralisk", type: "other", prereqIds: ["hub_necralisk"] },
     { id: "data:tokens/deimos/otak", label: "Earn Otak Tokens in the Necralisk", type: "other", prereqIds: ["hub_necralisk"] },
-    { id: "data:tokens/deimos/grandmother", label: "Earn Grandmother Tokens in the Necralisk", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:tokens/deimos/grandmother", label: "Exchange family tokens with Grandmother (Necralisk)", type: "other", prereqIds: ["hub_necralisk"] },
 
     { id: "data:syndicate/arbiters-medallions", label: "Find Arbiters of Hexis medallions in syndicate missions", type: "drop", prereqIds: ["hub_relay"] },
     { id: "data:syndicate/cephalon-suda-medallions", label: "Find Cephalon Suda medallions in syndicate missions", type: "drop", prereqIds: ["hub_relay"] },

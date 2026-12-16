@@ -8,7 +8,8 @@ import { formatSourceDisplayLabel } from "../utils/sourceLabels";
 import {
     buildRequirementsSnapshot,
     buildFarmingSnapshot,
-    type RequirementViewMode
+    type RequirementViewMode,
+    isUsefulUnverifiedFarmingSource,
 } from "../domain/logic/requirementEngine";
 import type { CurrencyRequirementLine } from "../domain/logic/requirementEngine";
 import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
@@ -24,6 +25,7 @@ import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "../domain/logic/farmingPlannerAccess";
 import { getVisibleFarmingGoalLabelsById } from "../domain/logic/farmingGoalLabels";
 import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
+import { expectedEligibleRolls } from "../domain/items/expectedAcquisitionRolls";
 import type { CatalogId } from "../domain/catalog/loadFullCatalog";
 
 function normalize(s: string): string {
@@ -185,6 +187,15 @@ function formatRouteChance(chance: AcquisitionRoute["chance"]): string {
     return `${percent} of this reward table`;
 }
 
+function ExpectedRolls({ chance }: { chance: AcquisitionRoute["chance"] }) {
+    const rolls = expectedEligibleRolls(chance);
+    if (rolls === null || rolls <= 1) return null;
+    return <div className="mt-1 text-slate-400">
+        Expected {rolls.toLocaleString(undefined, { maximumFractionDigits: 2 })} eligible rolls for one success,
+        assuming independent repeats of this reward table.
+    </div>;
+}
+
 function formatRouteCostId(id: string | null): string {
     if (id === "currency:nightwave-cred") return "Nightwave Cred";
     if (id === "currency:credits") return "Credits";
@@ -254,6 +265,7 @@ function SourceRouteDetails(props: { catalogId: string; sourceIds: string[] }) {
                                 <div className="font-medium text-slate-100">{route.sourceKind[0].toUpperCase() + route.sourceKind.slice(1)}</div>
                                 {context.length > 0 && <div className="mt-1 text-slate-300">{context.join(" · ")}</div>}
                                 <div className="mt-1 text-slate-300">{formatRouteChance(route.chance)}</div>
+                                <ExpectedRolls chance={route.chance} />
                                 {(route.quantityMin !== null || route.quantityMax !== null) && (
                                     <div className="mt-1 text-slate-400">
                                         Quantity: {route.quantityMin ?? "?"}{route.quantityMax !== null && route.quantityMax !== route.quantityMin ? `–${route.quantityMax}` : ""}
@@ -347,6 +359,7 @@ function OverlapRouteDetails(props: {
                             <div key={`${route.id}:${itemName}`} className="rounded-lg border border-slate-700/80 bg-slate-900/50 px-3 py-2 text-xs">
                                 <div className="font-medium text-slate-100">{itemName}</div>
                                 <div className="mt-1 text-slate-300">{formatRouteChance(route.chance)}</div>
+                                <ExpectedRolls chance={route.chance} />
                                 {context.length > 0 && <div className="mt-1 text-slate-400">{context.join(" · ")}</div>}
                                 <div className="mt-1 text-slate-500">Availability: {route.availability.replaceAll("-", " ")}</div>
                                 {evidence.length > 0 && (
@@ -609,6 +622,7 @@ export default function Requirements() {
             if (item.reason !== "unknown-acquisition" || !canShowFarmingCatalogItem(String(item.key), completedPrereqs, spoilerProtection)) continue;
             for (const source of item.unverifiedSources ?? []) {
                 if (!canShowFarmingSource(source.sourceId, source.label, completedPrereqs, spoilerProtection)
+                    || !isUsefulUnverifiedFarmingSource(source.sourceId, source.label)
                     || sourceMatchesHiddenFilter(source.sourceId, source.label, hiddenSourceFilters)) continue;
                 if (q && !normalize(item.name).includes(q) && !normalize(source.label).includes(q) && !normalize(source.sourceId).includes(q)) continue;
                 const group = groups.get(source.sourceId) ?? { label: source.label, goalIds: new Set<string>(), items: new Map() };
@@ -986,26 +1000,6 @@ export default function Requirements() {
                 </Section>
             )}
 
-            {platView === "farming" && mode === "overlap" && sourceFilteredOverlap.length === 0 && unverifiedGroups.length > 0 && (
-                <Section title="Sources to verify" subtitle="These sources may help with your goals, but access or availability is unverified. They are not ranked as accessible routes.">
-                    <div className="grid gap-2 sm:grid-cols-2">
-                        {unverifiedGroups.slice(0, showHidden ? undefined : 8).map(([sourceId, group]) => (
-                            <div key={sourceId} className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2">
-                                <div className="text-sm font-semibold">{formatSourceDisplayLabel(group.label)}</div>
-                                <div className="mt-1 text-xs text-amber-200/80">Access unverified · {group.goalIds.size} goal{group.goalIds.size === 1 ? "" : "s"}</div>
-                                {[...group.items].map(([id, item]) => (
-                                    <div key={id} className="mt-1 text-xs text-slate-300">
-                                        {item.name} · need {item.remaining.toLocaleString()}
-                                        <SourceRouteDetails catalogId={id} sourceIds={[sourceId]} />
-                                    </div>
-                                ))}
-                            </div>
-                        ))}
-                    </div>
-                    {!showHidden && unverifiedGroups.length > 8 && <div className="mt-2 text-xs text-slate-400">Showing 8 of {unverifiedGroups.length} sources. Show hidden items to see all.</div>}
-                </Section>
-            )}
-
             {/* Hidden items */}
             {showHidden && (
                 <Section title="Locked, unavailable & unknown" subtitle="These needs have no currently selected route or the source data is incomplete; they are not mission recommendations.">
@@ -1378,6 +1372,27 @@ export default function Requirements() {
                     )}
                 </Section>
             )}
+            {platView === "farming" && mode === "overlap" && accessibilityMode !== "accessible-only" && unverifiedGroups.length > 0 && (
+                <Section title="Sources to verify" subtitle="These ranked alternatives may help with your goals. Check access and availability before farming.">
+                    <div className="grid gap-2 sm:grid-cols-2">
+                        {unverifiedGroups.slice(0, showHidden ? undefined : 8).map(([sourceId, group]) => (
+                            <div key={sourceId} className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2">
+                                <div className="text-sm font-semibold">{formatSourceDisplayLabel(group.label)}</div>
+                                <div className="mt-1 text-xs text-amber-200/80">{sourceId.startsWith("data:relic/") ? "Check relic ownership and availability" : "Access unverified"} · {group.goalIds.size} goal{group.goalIds.size === 1 ? "" : "s"}</div>
+                                {[...group.items].map(([id, item]) => (
+                                    <div key={id} className="mt-1 text-xs text-slate-300">
+                                        {item.name} · need {item.remaining.toLocaleString()}
+                                        <SourceRouteDetails catalogId={id} sourceIds={[sourceId]} />
+                                    </div>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+                    {!showHidden && unverifiedGroups.length > 8 && <div className="mt-2 text-xs text-slate-400">Showing 8 of {unverifiedGroups.length} sources. Show hidden items to see all.</div>}
+                </Section>
+            )}
+
+
         </div>
     );
 }

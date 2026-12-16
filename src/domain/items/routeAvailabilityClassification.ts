@@ -19,6 +19,10 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     }
     if (route.sourceKind === "other" && ["data:zariman/melica-cache", "data:zariman/quinn-bounties"].includes(route.sourceId)
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Voidplume Quill")) return "permanent";
+    if (route.evidence.some((e) => e.source === "warframe-wiki")
+        && ["data:tokens/deimos/grandmother", "data:tokens/deimos/mother", "data:activity/kuva-survival"].includes(route.sourceId)) return "permanent";
+    if (route.sourceKind === "mission" && route.sourceId.startsWith("data:bounty/tau/")
+        && route.evidence.some((e) => e.source === "official" && e.dataset === "Warframe Update 45")) return "permanent";
     // The generic Nightwave source contains both permanent and rotating offerings.
     // A source-wide rotation label would incorrectly hide the permanent ones.
     if (route.sourceKind === "nightwave") {

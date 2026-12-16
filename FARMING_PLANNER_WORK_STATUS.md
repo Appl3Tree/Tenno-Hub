@@ -1,6 +1,62 @@
 # Farming Planner overhaul work status
 
-## Current functional acceptance — December 16
+## Current functional release candidate — December 16
+
+Branch `codex/farming-planner-overhaul`, draft
+[PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473). Starting checkpoint
+`f9dd4062`. Keep draft, unmerged and undeployed until the user reviews the
+functional acceptance report and explicitly approves delivery.
+
+1. Recursive support is 3,252 / 5,215 candidates, with 553 additional
+   owned-vaulted-relic paths. This is a candidate rate, with uncertain
+   eligibility remaining. See the audit for category totals and blockers.
+2. Grandmother exchanges, Kuva, fish processing and Shrine Defense have
+   evidence-backed paths. All 70 standalone non-Prime Warframes have supported
+   paths. Helminth and Orion are internal/inherent. Excalibur Prime is
+   unavailable. The 33 vaulted Prime paths remain conditional on ownership.
+3. The default planner retains unverified sources separately. Local replay
+   cannot verify progression. Synthetic tests and browser review cover access
+   distinctions and shared goal targets.
+4. Five production navigation cycles completed in the browser. Cold blocking
+   and large chunks remain limitations. Memory stability for long populated
+   sessions is unproven.
+5. Focused data, production, source, build, determinism and changed-module
+   lint checks pass locally. The 22 paired optimizer timeouts remain
+   inconclusive. The proposed exception below remains unapproved.
+6. Clean checkout generation uses the approved contribution. A read-only
+   pull-request workflow was added because existing workflows did not run
+   on this branch. Confirm the remote check for the new checkpoint.
+7. Remaining acquisition gaps and unknown gates are documented in the audit.
+   The next task is to verify remote CI, review populated navigation memory,
+   and investigate high-impact blockers when new evidence exists. Review the
+   proposed exception and player-facing limitations before release approval.
+
+## Proposed exception scope — approval required
+
+Only the following baseline-matched assertions are proposed for exception.
+Exact messages are recorded in the linked reports.
+
+Optimizer assertions
+- build optimizer scoring drops a rank-zero Cedo mod when its removal improves finite Expected TTK
+- build optimizer scoring keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement
+- build optimizer scoring keeps a finite-TTK elemental and fire-rate pair with an alternate outgoing slot choice
+- build optimizer scoring keeps slot alternatives across outgoing effect families in melee Expected TTK refinement
+- build optimizer scoring keeps the exact best Laetum full-pool finite-TTK score
+- build optimizer scoring retains a long-duration multi-element DoT package in mixed-defense Expected TTK
+- build optimizer scoring retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking
+- fixed-window DPS objective runs the exact fixed-window closeout after mixed-pool proxy convergence
+
+Damage assertions
+- Eximus Advantage Wiki effect parses all ranks and applies only to sustained headshots against an Eximus target
+- Combat Reload active-buff snapshot parses every rank and leaves pellet-trigger probability inactive in Realistic
+- Range Advantage Wiki modeling parses all six Wiki ranks for Akjagara variants
+- Range Advantage Wiki modeling activates only beyond 10m and applies the additive bonus in Initial state
+
+The 22 paired process timeouts and 16 explicit test timeouts remain inconclusive.
+Their exact cases are recorded in `scripts/data/farmingRegression-production-optimizer-extended.v1.json`.
+No new failure, changed signature, material slowdown or Farming Planner regression is covered.
+
+## Previous checkpoint — December 16 (historical)
 
 Branch `codex/farming-planner-overhaul`, draft
 [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473). Starting checkpoint

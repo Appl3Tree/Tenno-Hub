@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5998,
     "legacyItemsWithHints": 4460,
-    "direct": 3013,
+    "direct": 3023,
     "craftableOnly": 982,
-    "internal": 722,
-    "inherent": 36,
+    "internal": 723,
+    "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1222
+    "unresolved": 1210
   },
   "byCategory": {
     "Arch-Gun": {
@@ -68,9 +68,9 @@
     },
     "component": {
       "total": 1376,
-      "direct": 784,
+      "direct": 794,
       "craftableOnly": 455,
-      "unresolved": 130,
+      "unresolved": 120,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
@@ -113,9 +113,9 @@
     },
     "Gear": {
       "total": 184,
-      "direct": 103,
+      "direct": 104,
       "craftableOnly": 42,
-      "unresolved": 37,
+      "unresolved": 36,
       "internal": 2,
       "inherent": 0,
       "unavailable": 0
@@ -383,9 +383,9 @@
     },
     "Misc": {
       "total": 1320,
-      "direct": 384,
+      "direct": 391,
       "craftableOnly": 119,
-      "unresolved": 546,
+      "unresolved": 539,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -554,18 +554,18 @@
     },
     "resource": {
       "total": 323,
-      "direct": 188,
+      "direct": 196,
       "craftableOnly": 45,
-      "unresolved": 84,
+      "unresolved": 76,
       "internal": 0,
       "inherent": 0,
       "unavailable": 6
     },
     "Resources": {
       "total": 257,
-      "direct": 156,
+      "direct": 158,
       "craftableOnly": 32,
-      "unresolved": 69,
+      "unresolved": 67,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -664,9 +664,9 @@
       "total": 125,
       "direct": 66,
       "craftableOnly": 56,
-      "unresolved": 2,
-      "internal": 0,
-      "inherent": 0,
+      "unresolved": 0,
+      "internal": 1,
+      "inherent": 1,
       "unavailable": 1
     },
     "weapon": {
@@ -704,17 +704,17 @@
     "event": 58,
     "invasion": 49,
     "market": 587,
-    "mission": 597,
+    "mission": 600,
     "nightwave": 61,
-    "other": 156,
-    "quest": 60,
+    "other": 163,
+    "quest": 61,
     "relic": 607,
-    "vendor": 673
+    "vendor": 679
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 612,
-    "no-source-evidence": 562,
+    "legacy-source-without-exact-route": 601,
+    "no-source-evidence": 561,
     "unclassified-blueprint": 47
   },
   "gaps": [
@@ -1897,8 +1897,8 @@
       "categories": [
         "Warframes"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
@@ -2068,8 +2068,8 @@
       "categories": [
         "Warframes"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "inherent",
+      "rootCause": "inherent",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -7120,22 +7120,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitA",
-      "name": "Desus Antigen Fass Residue",
-      "categories": [
-        "Gear",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:bounty/deimos/level-30-40-cambion-drift-bounty",
-        "data:vendor/deimos/daughter"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitBBlueprint",
       "name": "Processed Fass Residue Blueprint",
       "categories": [
@@ -9804,22 +9788,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Deimos/EntratiFragmentRareA",
-      "name": "Grandmother Token",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:tokens/deimos/grandmother"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Deimos/EntratiFragmentUncommonA",
       "name": "Father Token",
       "categories": [
@@ -9833,22 +9801,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:tokens/deimos/father"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Deimos/EntratiFragmentUncommonB",
-      "name": "Mother Token",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:tokens/deimos/mother"
       ]
     },
     {
@@ -10131,56 +10083,8 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericInfestedFishPartItem",
-      "name": "Ferment Bladder",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericOrokinFishPartItem",
-      "name": "Tubercular Gill System",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishAPartItem",
       "name": "Pustulent Cognitive Nodule",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishBPartItem",
-      "name": "Dendrite Blastoma",
       "categories": [
         "Misc",
         "component",
@@ -10259,22 +10163,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
-      "name": "Spinal Core Section",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishCPartItem",
       "name": "Cranial Foremount",
       "categories": [
@@ -10323,40 +10211,8 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishMuonBatteryItem",
-      "name": "Brickie Muon Battery",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishVenedoCaseItem",
       "name": "Sapcaddy Venedo Case",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishDissipatorCoilItem",
-      "name": "Tink Dissipator Coil",
       "categories": [
         "Misc",
         "component",
@@ -13893,21 +13749,6 @@
         "data:node/saturn/variant-cephalon-capture-extra",
         "data:node/saturn/variant-team-annihilation",
         "data:node/saturn/variant-team-annihilation-extra"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/ShrineFragment",
-      "name": "Fate Pearl",
-      "categories": [
-        "Misc",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/duviri/shrines"
       ]
     },
     {

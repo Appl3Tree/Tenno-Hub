@@ -9,8 +9,8 @@ import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
 import { PRODUCTION_CRAFTING_RECIPES } from "../items/productionFarmingRecipes";
-import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../items/internalFarmingRecord";
-import { evaluateSourcePrerequisiteAccess, evaluateScopedFarmingPrerequisites } from "./sourcePrerequisiteAccess";
+import { isInternalFarmingRecord, isInherentFarmingRecord, isMissionLaunchDescriptor } from "../items/internalFarmingRecord";
+import { evaluateFarmingRouteAccess } from "./sourcePrerequisiteAccess";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
 import type { VaultTrader } from "../../lib/worldStateCache";
@@ -120,7 +120,6 @@ function sourceOptionsForCatalogId(
         const accessKey = `${catalogId}\0${sourceId}`;
         let sourceAccess = accessCache.get(accessKey);
         if (!sourceAccess) {
-            const access = evaluateSourcePrerequisiteAccess(sourceId as never, completedPrereqs);
             const scoped = getCompactFarmingRouteAccess(routeAccess, catalogId, sourceId);
             const globalAvailability = getAcquisitionSourceAvailability(sourceId, vaultTrader);
             const knownWindows = scoped.map((row) => row.availability).filter((value) => value !== "unknown");
@@ -130,25 +129,25 @@ function sourceOptionsForCatalogId(
                 : knownWindows.includes("permanent") ? "permanent"
                 : knownWindows.length && knownWindows.every((value) => value === knownWindows[0]) ? knownWindows[0]!
                 : "unknown");
-            const routeGates = evaluateScopedFarmingPrerequisites(scoped, completedPrereqs, trackedPrerequisites);
-            const sourceGatesKnown = source?.prereqIds !== undefined;
-            const missingPrereqs = [...new Set([...access.missingPrereqs, ...routeGates.missing])];
+            const sourceGates = source?.prereqIds ?? (source && scoped.length ? [] : undefined);
+            const access = evaluateFarmingRouteAccess(sourceGates, scoped, completedPrereqs, trackedPrerequisites);
+            const missingPrereqs = [...new Set(access.missing)];
             const ownedRelic = relicIds.some((id) => (counts[id] ?? 0) > 0) ? true
                 : relicIds.length && relicIds.every((id) => Object.prototype.hasOwnProperty.call(counts, id)) ? false : undefined;
-            let state: RequirementAcquisitionOption["state"] = access.missingPrereqs.length || routeGates.locked ? "progression-locked"
-                : (routeGates.completeAccessible || (scoped.length === 0 && sourceGatesKnown)) && access.known ? "available" : "unknown";
+            let state: RequirementAcquisitionOption["state"] = access.state;
             if (relic && (ownedRelic || availability === "permanent" || availability === "vaulted" || isActiveRelicOffer(sourceId, vaultTrader))) {
-                const segmentMissing = completedPrereqs[PR.JUNCTION_EARTH_MARS] !== true;
-                state = segmentMissing ? "progression-locked" : "available";
-                if (segmentMissing) missingPrereqs.push(PR.JUNCTION_EARTH_MARS);
+                const segment = completedPrereqs[PR.JUNCTION_EARTH_MARS];
+                state = segment === false ? "progression-locked" : segment === true ? "available" : "unknown";
+                if (segment === false) missingPrereqs.push(PR.JUNCTION_EARTH_MARS);
             }
             if (availability === "retired" || availability === "currently-inaccessible") state = "unavailable";
             else if (availability === "vaulted") {
                 if (ownedRelic === false) state = "unavailable";
                 else if (ownedRelic === undefined) state = "unknown";
             } else if ((availability === "event-limited" || availability === "rotational") && !ownedRelic && !isActiveRelicOffer(sourceId, vaultTrader)) {
-                state = "unknown";
+                if (state !== "progression-locked") state = "unknown";
             }
+            if (availability === "unknown" && state === "available" && !(relic && ownedRelic)) state = "unknown";
             sourceAccess = { state, availability, ...(missingPrereqs.length ? { missingPrereqs } : {}) };
             accessCache.set(accessKey, sourceAccess);
         }
@@ -210,7 +209,7 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
     const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs">>();
     for (const itemId of itemIds) {
         const record = FULL_CATALOG.recordsById[itemId as CatalogId];
-        const isInternal = internalRecordIds.has(itemId) || isInternalFarmingRecord(itemId, record?.displayName)
+        const isInternal = internalRecordIds.has(itemId) || isInternalFarmingRecord(itemId, record?.displayName) || isInherentFarmingRecord(itemId)
             || isMissionLaunchDescriptor(itemId, record?.categories ?? []);
         const sourceResolution = sourceOptionsForCatalogId(itemId, args.completedPrereqs, explicitCompletedPrereqs, spoilerProtection, args.vaultTrader, args.inventory.counts, accessCache);
         items[itemId] = {

@@ -1,5 +1,5 @@
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
-import { getAbilityOverrideResult, isInternalFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey } from "../../src/domain/items/internalFarmingRecord";
+import { getAbilityOverrideResult, isInternalFarmingRecord, isInherentFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey } from "../../src/domain/items/internalFarmingRecord";
 
 type CoverageItem = { displayName?: string | null; categories?: string[]; raw?: unknown };
 type CoverageInput = {
@@ -39,7 +39,7 @@ export function buildFarmingCoverageReport(input: CoverageInput) {
         let cause: "direct" | "craftableOnly" | "internal" | "inherent" | "unavailable" | "unresolved";
         if (abilityResult) { cause = "internal"; internal++; internalAbilityOverrides.push({ id, resultItemType: abilityResult }); }
         else if (internalHint) { cause = "internal"; internal++; }
-        else if (raw.type === "Exalted Weapon") { cause = "inherent"; inherent++; }
+        else if (raw.type === "Exalted Weapon" || isInherentFarmingRecord(id)) { cause = "inherent"; inherent++; }
         else if (kinds?.size) { cause = "direct"; direct++; for (const kind of kinds) bySourceKind[kind] = (bySourceKind[kind] ?? 0) + 1; }
         else if (unavailableHint || isRetiredTowerKey(id, categories)) { cause = "unavailable"; unavailable++; }
         else if (input.recipeOutputs.has(id)) { cause = "craftableOnly"; craftableOnly++; }

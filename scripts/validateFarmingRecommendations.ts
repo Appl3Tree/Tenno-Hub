@@ -1,7 +1,7 @@
 import { strict as assert } from "node:assert";
 import { PR } from "../src/domain/ids/prereqIds";
 import { buildCatalogSharedRequirementPlan } from "../src/domain/logic/sharedRequirementCatalog";
-import { buildFarmingSnapshot, buildRequirementsSnapshot } from "../src/domain/logic/requirementEngine";
+import { buildFarmingSnapshot, buildRequirementsSnapshot, isUsefulUnverifiedFarmingSource } from "../src/domain/logic/requirementEngine";
 import { buildRelicGoalItemIds } from "../src/domain/logic/relicGoalExpansion";
 import { scoreRelicsForItems } from "../src/domain/catalog/relicCatalog";
 import { readFile } from "node:fs/promises";
@@ -59,12 +59,19 @@ if (snapshotIndex >= 0) {
     const counts: Record<string, number> = {};
     for (const row of inventory.records) counts[row.catalogId] = (counts[row.catalogId] ?? 0) + row.quantity;
     // The snapshot supplies inventory here. Progression is deliberately left unknown.
-    const account = { goals, inventory: { counts }, completedPrereqs: {}, spoilerProtection: true };
+    const account = { goals, inventory: { counts }, completedPrereqs: {}, spoilerProtection: true,
+        accessibilityMode: "prioritize-accessible" as const };
     const accountPlan = buildCatalogSharedRequirementPlan(account);
     const accountRequirements = buildRequirementsSnapshot({ ...account, syndicates: [] });
-    const accountFarming = buildFarmingSnapshot({ requirements: accountRequirements, completedPrereqs: {}, spoilerProtection: true });
+    const accountFarming = buildFarmingSnapshot({ requirements: accountRequirements, completedPrereqs: {}, spoilerProtection: true,
+        accessibilityMode: "prioritize-accessible" });
     const needs = new Map(accountPlan.itemNeeds.map((row) => [row.itemId, row.remainingToPlan]));
     for (const line of accountFarming.targeted) assert.equal(needs.get(String(line.key)), line.remaining);
+    const unverifiedSources = new Set(accountFarming.hidden.flatMap((item) => (item.unverifiedSources ?? [])
+        .filter((source) => isUsefulUnverifiedFarmingSource(source.sourceId, source.label)).map((source) => source.sourceId)));
+    assert(unverifiedSources.size > 0, "Unknown progression must retain useful sources to verify.");
     console.log(JSON.stringify({ localAccountGoals: accountPlan.goals.length, outstandingItems: accountPlan.itemNeeds.filter((row) => row.remainingToPlan > 0).length,
-        targetedItems: accountFarming.targeted.length, progression: "unknown" }, null, 2));
+        targetedItems: accountFarming.targeted.length, unverifiedSources: unverifiedSources.size,
+        unverifiedRelicSources: [...unverifiedSources].filter((id) => id.startsWith("data:relic/")).length,
+        progression: "unknown" }, null, 2));
 }
