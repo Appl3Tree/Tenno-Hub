@@ -2,7 +2,7 @@
 
 ## Current production checkpoint — December 16
 
-- Branch `codex/farming-planner-overhaul`, draft [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473); starting checkpoint `87778893`, validated implementation `3b493aaa`.
+- Branch `codex/farming-planner-overhaul`, draft [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473); starting checkpoint `87778893`, validated implementations `3b493aaa` and `6d032e9b`.
 - Maintainer-managed AlecaFrame production integration remains the architecture.
   Personal inventory stays local. No archive or personal save is committed.
 - Production: 2,958 / 5,998 direct IDs, 1,280 unresolved, 42,326 routes,
