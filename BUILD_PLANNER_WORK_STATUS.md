@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## D456 - Rapid Heat refresh and armor-status oracle
+
+Fixed a shared encounter bug that discarded the start of an active Heat proc during its initial zero-strip phase. Rapid refreshes now preserve the ramp start, including with increased status duration. Independent enumerations cover Viral, Corrosive and Heat at three armor values, independent status expiry, Corrosive's ten-stack cap and the duration-scaled Heat ramp. Four calculator/oracle files pass 613 tests. The rejected Magnetic eligibility experiment was reverted because the available sources do not establish the precise proc-selection behavior. This change does not establish native Underframe parity.
+
 ## D452 - Half-open finite status tick counts
 
 The shared finite independent-DoT helper now excludes ticks exactly at the encounter endpoint, matching the planner's strict window. This helper is currently exported for calculation checks and is not used by the optimizer's encounter scorer. Boundary tests, the damage calculator and mixed-pool oracles pass (242 tests), along with TypeScript and focused lint. The in-app browser completed a Braton Prime five-second optimization and populated seven slots. Underframe's selector did not offer Caustic Induction, preventing an exact native replay of that candidate.

@@ -2370,11 +2370,13 @@ export function simulateExpectedWeaponEncounter(
                         corrosiveStackExpiries: armorStatusHistory.corrosiveStackExpiries.filter(
                             (expiresAt) => isAfterEncounterTime(expiresAt, statusTime),
                         ),
-                        heatArmorStripState: getHeatArmorStripAtTime(
-                            statusTime,
-                            activeHeatState,
-                            durationMultiplier,
-                        ) > 1e-9
+                        // An active Heat proc can still be in its initial
+                        // zero-strip ramp step. Retain its start time so a
+                        // subsequent proc refreshes the ramp instead of restarting it.
+                        heatArmorStripState: (activeHeatState !== null &&
+                            !isAfterEncounterTime(statusTime,
+                                activeHeatState.lastAppliedAt + activeHeatState.durationSeconds)) ||
+                            getHeatArmorStripAtTime(statusTime, activeHeatState, durationMultiplier) > 1e-9
                             ? activeHeatState === null
                                 ? null
                                 : {

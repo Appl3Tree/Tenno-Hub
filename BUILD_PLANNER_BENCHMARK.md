@@ -1,3 +1,7 @@
+# D456-RAPID-HEAT-REFRESH-ARMOR-ORACLE-20261216
+
+The exact encounter history now retains an active Heat proc during the initial zero-strip step. At 0.5-second attack intervals and double status duration, six 100-damage hits against 2,700 armor deal 103.449395 direct damage, matching the independent ramp calculation. Previously they dealt 60 because each refresh restarted the ramp. The oracle also checks 81 mixed Viral/Corrosive/Heat histories at three armor values, separate expirations and the Corrosive cap. Run `npx vitest run src/domain/logic/__tests__/sharedArmorStatusOracle.test.ts --maxWorkers=1`. Four focused calculator/oracle files pass 613 tests. This is a bounded model check and does not establish native Underframe parity.
+
 # D452-HALF-OPEN-STATUS-TICK-COUNTS-20261216
 
 The independent Slash/Toxin tick-count helper now uses [0, duration) like the fixed-window encounter scorer. At one shot per second, a two-second window includes the Slash tick at 1s and excludes the tick at 2s. Tests cover exact and nearby boundaries, including fractional cadence. The helper is not called by the optimizer's encounter scorer. Three focused files pass 242 tests. The in-app browser completed a Braton Prime five-second optimization with seven slots filled. Underframe's mod selector did not offer Caustic Induction for a matched replay.
