@@ -268,6 +268,7 @@ describe("Damage 3.0 shared rules", () => {
         expect(countFiniteEncounterStatusTicks("slash", 6, 1, 1)).toBe(0);
         expect(countFiniteEncounterStatusTicks("slash", 6, 2, 1)).toBe(1);
         expect(countFiniteEncounterStatusTicks("electricity", 6, 0.5, 1)).toBe(1);
+        expect(countFiniteEncounterStatusTicks("electricity", 6, Number.MIN_VALUE, 1)).toBe(1);
         expect(countFiniteEncounterStatusTicks("toxin", 6, 100, 2)).toBe(1158);
     });
 

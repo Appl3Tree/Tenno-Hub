@@ -346,7 +346,7 @@ export function countFiniteEncounterStatusTicks(
         if (latestProcTime <= 0) continue;
         // Proc opportunities occur at 0, 1/r, 2/r, ... . A tick at the
         // encounter endpoint is outside the window, including at integer cadence.
-        total += Math.ceil(snapTickBoundary(latestProcTime * procsPerSecond));
+        total += Math.max(1, Math.ceil(snapTickBoundary(latestProcTime * procsPerSecond)));
     }
     return total;
 }
