@@ -31,6 +31,13 @@ in `scripts/data/farmingRegression-failure-signatures.v1.json`. No optimizer
 timeouts were rerun. The proposed exception in work status requires approval
 and excludes changed signatures, material slowdowns and all farming failures.
 
+Git checkpoint `427201c0` contains the implementation. The first
+[GitHub check](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49775850618) failed
+during regeneration because the acquisition snapshot and audit differed
+from the committed output. Local generation used Node 22.16.0 while CI used
+Node 20. All workflows now pin Node 22.16.0. Cross-platform regeneration
+still requires verification on the next run.
+
 ## Previous checkpoint — December 16 (historical)
 
 Production validation passes for 46,450 routes and 1,829 recipes, including

@@ -56,6 +56,13 @@ The 22 paired process timeouts and 16 explicit test timeouts remain inconclusive
 Their exact cases are recorded in `scripts/data/farmingRegression-production-optimizer-extended.v1.json`.
 No new failure, changed signature, material slowdown or Farming Planner regression is covered.
 
+Git checkpoint `427201c0` contains the implementation. The first
+[GitHub check](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49775850618) failed
+during regeneration because the acquisition snapshot and audit differed
+from the committed output. Local generation used Node 22.16.0 while CI used
+Node 20. All workflows now pin Node 22.16.0. Cross-platform regeneration
+still requires verification on the next run.
+
 ## Previous checkpoint — December 16 (historical)
 
 Branch `codex/farming-planner-overhaul`, draft
