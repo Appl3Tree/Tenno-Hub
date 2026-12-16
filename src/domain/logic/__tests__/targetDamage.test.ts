@@ -1819,8 +1819,12 @@ describe("target damage progress across defense pools", () => {
             faction: "",
         };
         const stripped = calculateDirectDamageToInitialPools({ ...input, armorDamageReductionMultiplier: 0.5 });
+        const strippedSequence = simulateDirectAttackSequence({
+            ...input, armorDamageReductionMultiplier: 0.5, attackIntervalSeconds: 1, attackCountLimit: 1,
+        });
         // 2700 initial armor, then 50% strip, gives 1350 armor.
         expect(stripped.uncappedDamageByPool.health).toBeCloseTo(1_000 * (1 - 0.9 * Math.sqrt(0.5)), 10);
+        expect(strippedSequence.damageByPool.health).toBeCloseTo(stripped.uncappedDamageByPool.health, 10);
         const encounter = simulateExpectedWeaponEncounter({ ...input, attackIntervalSeconds: 1, maxAttacks: 1 });
         const sequence = simulateDirectAttackSequence({ ...input, attackIntervalSeconds: 1, attackCountLimit: 1 });
         expect(encounter.directDamageByPool.health).toBeCloseTo(100, 10);

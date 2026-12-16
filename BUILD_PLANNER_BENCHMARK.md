@@ -1,3 +1,7 @@
+# D437-FINITE-ARMOR-PREVIEW-AND-TEST-SCOPE-20261216
+
+The finite direct-hit preview now takes armor stripping from the finite build. The custom armor regression compares the direct sequence with the initial-hit 50% strip calculation. The Tennokai full-pool test now accepts any cataloged enabling effect, including Condition’s Perfection, which the optimizer selected in the observed run. The full suite was stopped after multiple failures and has no final report. TypeScript and focused ESLint passed. The high-armor replay fallback reached 3,125 states and exceeded the 8,192-transition budget at the sixth attack; the budget remains unchanged.
+
 # D436-GRINEER-ARMOR-CAP-CROSS-CLASS-REPLAY-20261215
 
 On Grineer / 2M Health / 3,000 requested armor (capped to 2,700) / Realistic, strict [0,5s) captured-list versus optimizer DPS are Braton Prime 34,024.61 vs 74,861.90, Lex Prime 16,733.81 vs 39,179.50, and Gram Prime 3,779.66 vs 12,015.06. An independent candidate replay found no better legal one-mod neighbor in 223 / 293 / 374 moves. Best neighbors scored 72,037.62 / 38,391.14 / 11,723.42. All lists fit eight slots and three Forma. Captured Braton and Lex use bounded pool-history fallback. Desktop optimizer times were 100.6 / 127.2 / 331.8 seconds. These comparisons use the local scorer and do not establish native parity, global optimality or browser latency.

@@ -5688,6 +5688,7 @@ export default function ModBuilder() {
         const stats = finiteMetrics.modded;
         return {
             ...activeTargetAttackInput,
+            armorDamageReductionMultiplier: (1 - stats.heatArmorStrip) * (1 - stats.corrosiveArmorStrip),
             expectedHitDamageMultiplier: avgHitDamageMultiplier(
                 stats.critChance + stats.punctureCritChanceBonus,
                 stats.critMultiplier + stats.coldCritDamageBonus,

@@ -1953,7 +1953,7 @@ describe("Tennokai Cycle DPS objective", () => {
             conditionalState,
         });
         expect(optimized.capacityValid).toBe(true);
-        expect(optimized.slots.some((mod) => ["Master's Edge", "Dreamer's Wrath", "Discipline's Merit", "Opportunity's Reach"].includes(mod?.name ?? ""))).toBe(true);
+        expect(optimized.slots.some((mod) => mod?.effect.tennokaiEnabled === true)).toBe(true);
         expect(optimizerScore).toBeGreaterThan(0);
     });
 });

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D437 - Finite preview armor and test scope
+
+The finite direct-hit preview now uses the finite build’s Heat and Corrosive strip values. The direct-sequence cap regression checks the same 50% strip as the initial-hit calculation. A Tennokai test assumed only four named enablers; the optimizer selected Condition’s Perfection, a valid cataloged enabler. The test now checks the actual enabling effect. TypeScript and focused ESLint passed. The full suite was stopped after reporting failures without a final report, so complete suite validation remains open. The bounded history fallback was traced to the per-event transition budget and left unchanged.
+
 ## D436 - Refreshed high-armor cross-class optimizer audit
 
 After the armor cap correction, Braton Prime, Lex Prime and Gram Prime score 74,861.90 / 39,179.50 / 12,015.06 strict-window DPS on Grineer / 2M Health / 3,000 requested armor / Realistic. Captured Underframe lists score 34,024.61 / 16,733.81 / 3,779.66 in the same model. Independent candidate neighborhood replays found no improvement across 223 / 293 / 374 legal one-mod moves. All candidates fit within three Forma. Braton and Lex captured-list scores use bounded pool-history fallback. Desktop optimizer calls took 100.6 / 127.2 / 331.8 seconds. These are local model results and do not establish native Underframe parity or browser latency. Reproduction is in D436 in the benchmark.
