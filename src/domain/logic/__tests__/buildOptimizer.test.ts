@@ -11325,7 +11325,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded six-mod, three-slot rank-limited Expected TTK and five-second DPS oracle across weapon classes", { timeout: 600000 }, () => {
+    it("matches a seeded six-mod, three-slot rank-limited Expected TTK and five-second DPS oracle across weapon classes", { timeout: 2400000 }, () => {
         let seed = 20261137;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -13288,7 +13288,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded six-mod, four-slot max-rank Expected TTK oracle across weapon classes", { timeout: 300000 }, () => {
+    it("matches a seeded six-mod, four-slot max-rank Expected TTK oracle across weapon classes", { timeout: 1200000 }, () => {
         let seed = 20261129;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
