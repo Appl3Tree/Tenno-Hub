@@ -1,3 +1,9 @@
+# D433-INDEPENDENT-MIXED-STATUS-DEFENSE-POOL-ORACLE-20261215
+
+`src/domain/logic/__tests__/encounterMixedStatusPoolOracle.test.ts` independently enumerates all 27 equally likely status histories across three attacks. A single 100% status roll chooses Viral, Toxin, or Slash. The target has 10,000 Shields and 1,000,000 Health; three Impact hits deal 300 total direct Shield damage. Each Slash proc contributes six 20-damage ticks to Shields. Each Toxin proc contributes six 20-damage ticks to Health, multiplied by Viral stacks active at each tick. The enumerator independently obtains 120 Slash damage to Shields and 155.555556 Toxin damage to Health; all status application means are one. The encounter scorer matches all values and reports no pool-history fallback. This exact bounded oracle validates event/status/pool ordering and Viral/Toxin interaction, not damage-seed derivation, critical outcomes, armor, global optimizer quality, or native Underframe parity.
+
+Reproduce with `npx vitest run src/domain/logic/__tests__/encounterMixedStatusPoolOracle.test.ts --maxWorkers=1`. No production formula changed.
+
 # D432-LEX-MIXED-DEFENSE-EXPECTED-TTK-FOUR-MOD-SAMPLE-20261215
 
 Seed `20261222` sampled 64 exact legal four-mod replacements around the saved D423 Lex Prime / Normal Attack candidate on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The saved candidate reproduced at 3.771255061s Expected TTK. No sample improved; the best sampled build scored 25.259615135s. The sampler examined 224 of 41,696,550 raw tuples (0.000537%, rounded to 0.001%), and all sampled builds were legal within three Forma. Scoring took about 29s in local Node with optimizer search skipped; this is not browser Worker timing. Fixture: `scripts/fixtures/tennohubD432LexCorpusExpectedTtkFourModSample20261215.json`.

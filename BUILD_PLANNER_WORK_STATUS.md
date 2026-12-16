@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D433 - Independent mixed-status defense-pool oracle
+
+Added an independent 27-history enumeration for three attacks with a 100% single-proc roll among Viral, Toxin, and Slash. It checks the shared encounter model on a mixed Shield/Health target: 300 direct Impact damage and 120 Slash-tick damage remain on Shields, while Toxin ticks bypass Shields and total 155.555556 Health damage after Viral amplification. All three status application means equal one, and the bounded pool-history path stays exact (`poolHistoryFallbackUsed: false`). The exact oracle passes; TypeScript, focused ESLint, and `git diff --check` pass. This validates this bounded status/pool interaction only; it does not independently verify catalog damage seeds, critical outcomes, armor, broad optimizer quality, or native Underframe parity. Regression: `src/domain/logic/__tests__/encounterMixedStatusPoolOracle.test.ts`; reproduction is in D433 in the benchmark.
+
 ## D432 - Seeded Lex mixed-defense Expected TTK four-mod sample
 
 Seed `20261222` sampled 64 exact legal four-mod replacements around the saved D423 Lex Prime candidate on Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic. The saved candidate reproduced at 3.771255s Expected TTK; none of the sampled builds improved it. The sample examined 224 of 41,696,550 raw proposals (0.000537%); its best build scored 25.259615s. All 64 builds were legal within three Forma. This sparse package sample is not exhaustive optimality, independent scorer validation, or native Underframe parity. Results and reproduction are in `scripts/fixtures/tennohubD432LexCorpusExpectedTtkFourModSample20261215.json` and D432 in the benchmark.
