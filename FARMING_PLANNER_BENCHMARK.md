@@ -1,6 +1,33 @@
 # Farming Planner correctness and performance benchmark
 
-## Production build measurements
+## Current production workflow measurement
+
+The browser benchmark includes a separate **Measure planning workflow** action.
+It calls the production planner and on-demand detail loader with synthetic
+goals, without loading the full route snapshot. It reports module load, first
+plan, cold and warm detail requests, 1/3/25-goal recomputation, bucket requests,
+browser heap and timer lag. Heap readings do not force garbage collection.
+The full parity stress benchmark remains available separately.
+
+On December 16, the in-app browser at 1280×720 measured 1,282 ms module load,
+66 ms first plan, 11 ms cold detail and less than 1 ms warm detail. Recomputing
+1 / 3 / 25 goals took 41 / 41 / 54 ms. One bucket and no full dataset were
+requested. A repeat measured 14 ms module access and 40 ms first plan.
+Browser heap rose from about 10 MB to 324 MB; maximum timer lag was 583 ms.
+
+A 390×844 iframe measured 1,353 ms module load, 64 ms first plan, 97 ms cold
+detail and less than 1 ms warm detail. Recomputing 1 / 3 / 25 goals took
+41 / 40 / 50 ms. It requested one bucket and no full dataset. Heap reached
+370 MB and timer lag 629 ms. This is a desktop browser at phone dimensions;
+physical phone performance and post-navigation heap reclamation remain open.
+
+Production navigation retains at most eight decoded acquisition buckets. The
+benchmark does not establish memory reclamation after leaving the page; that
+requires a browser memory trace. The build still produces large catalog chunks
+(approximately 22.5 MB and 23.8 MB uncompressed), so catalog loading remains a
+performance risk even when acquisition details are requested on demand.
+
+## Earlier production build measurements (historical)
 
 ### Compact route access index
 

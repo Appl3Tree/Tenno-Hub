@@ -1,6 +1,29 @@
 # Farming Planner overhaul work status
 
-## Current production checkpoint
+## Current production checkpoint — December 16
+
+- Branch `codex/farming-planner-overhaul`, draft [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473); starting checkpoint `87778893`, validated implementation `3b493aaa`.
+- Maintainer-managed AlecaFrame production integration remains the architecture.
+  Personal inventory stays local. No archive or personal save is committed.
+- Production: 2,948 / 5,998 direct IDs, 1,370 unresolved, 42,316 routes,
+  1,829 recipes and 139 unclassified blueprints. See the audit for comparable
+  counts, evidence and remaining root causes. The three targeted blueprint and
+  four recipe-input gaps were resolved before this checkpoint.
+- Source gates are inherited conservatively. Unverified sources can be shown
+  separately without being ranked as accessible. See validation for real-account
+  and cross-feature evidence and limitations.
+- M1/M3 have implementation and focused checks; M2 remains open for unresolved
+  source evidence, M4 for incomplete access and availability evidence, M5 for
+  remaining functional and release acceptance. M0 retains 22 paired optimizer
+  timeouts as inconclusive and matching baseline failures as separate debt.
+- The new source suggestions were checked in the production browser. Desktop
+  and phone-size workflow measurements are in the benchmark; memory release
+  and physical phone performance remain unverified.
+- Next task: review remaining blueprint identity groups and source-specific
+  availability using evidence, and trace memory after navigation. Keep the PR in draft; no merge or
+  deployment until acceptance and the user's review of release limitations.
+
+## Earlier production checkpoint (historical)
 
 - Branch `codex/farming-planner-overhaul`, draft [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473).
 - The browser game-data import and IndexedDB overlay were removed. Personal

@@ -1,5 +1,21 @@
 # Farming Planner data architecture
 
+## Current source access and recommendation model
+
+The build inherits exact source gates into the compact route access index.
+Route gates are combined with source gates; alternatives are evaluated as OR
+choices, with all gates required within each alternative. Partial evidence
+stays partial. Source availability is promoted only when the source records
+agree, and explicit route windows take precedence. Nightwave rotating helmet
+offers retain their cost and provenance without marking all Nightwave offers
+as rotating.
+
+Requirements uses the same shared allocation as Goals and Relic Planner.
+When no accessible overlap is available, it can show sources to verify without
+ranking them as accessible. Source and item spoiler filters also apply there.
+Detailed route evidence is loaded by item on demand; the full route snapshot
+is not needed for normal planning. Personal inventory remains browser local.
+
 ## Production deployment model
 
 The deployed application uses one catalog, recipe graph, acquisition index and

@@ -1,6 +1,44 @@
 # Farming Planner data audit
 
-## Approved production contribution
+## Current audit: source and blueprint reconciliation
+
+The same 5,998 displayable IDs yield 2,948 direct, 979 craftable only,
+642 internal, 36 inherent, 23 explicitly unavailable and 1,370 unresolved.
+Compared with commit `87778893` (2,872 direct and 1,445 unresolved), this
+adds 76 direct IDs and removes 75 unresolved IDs; one former craftable-only
+ID now has a direct route. Categories are exclusive; source-kind counts overlap.
+Production contains 42,316 routes and 1,829 recipes. The approved AlecaFrame
+snapshot and personal-data boundary remain unchanged.
+
+The remaining unresolved IDs comprise 665 legacy hints without exact routes,
+565 without source evidence, 139 unclassified blueprints and one other blueprint.
+Blueprint diagnostics group 80 ability override records, 11 ambiguous names,
+3 names not ending in Blueprint, 24 same-name unresolved records, 9 same-name
+records with another direct route and 12 unlinked blueprints. These are review
+groups, not proof of internal status or equivalence. The report retains IDs.
+
+Nightwave alternate helmet listings now use exact identities and 35 Cred
+costs. For the documented legacy conversion/statless pairs, only the statless
+blueprint receives the rotating offer. See the [offerings](https://wiki.warframe.com/w/Nightwave/Offerings)
+and [legacy helmet explanation](https://wiki.warframe.com/w/Arcane_Helmet).
+This resolves 27 blueprint IDs beyond the preceding targeted checkpoint.
+
+Of 16,531 initially unclassified eligible AlecaFrame rows, 11,319 now map
+to exact source families and 5,212 remain diagnostic. Official reconciliation
+checks 44,169 rows: 33,141 match before additions, 75 added routes cover 105
+more rows, and 10,923 remain. Residual groups: 5,142 ambiguous identities,
+4,283 unmapped labels, 1,252 missing source routes, 283 conflicting rows,
+130 context mismatches, 10 unregistered sources and 8 missing reward routes.
+The stricter context matching is not directly comparable to the older match count.
+Absence from the official tables does not establish unavailability.
+
+The availability audit counts 14,790 routes with inherited gates: 135 have
+known prerequisites, 15,239 partial and 26,942 unknown. Availability is 5,970
+permanent, 18,428 vaulted, 1,173 event limited, 385 rotational, 23 retired,
+1 currently inaccessible and 16,336 unknown. Source gates establish necessary
+conditions only; they do not establish complete access.
+
+## Earlier approved production contribution (historical)
 
 The maintainer confirmed written permission to publish AlecaFrame-derived global
 data in Tenno-Hub. The approved normalized snapshot contains 20,260 identities,

@@ -1,6 +1,29 @@
 # Farming Planner validation
 
-## Production data validation
+## Current validation checkpoint
+
+Production validation passes for 42,316 routes and 1,829 recipes, including
+compact access parity, five scenario groups and six aggregate account groups.
+The local snapshot was read in memory; no personal records were written to
+shared data. The browser was checked using an isolated profile seeded through
+a temporary local harness with the real inventory and public goals. Farming,
+Goals, Requirements, Relic Planner and Inventory were inspected. The file picker
+itself remains unverified after it stalled in the automation environment.
+The final production build was also checked in the in-app browser with isolated
+Prime test goals. The new Sources to verify section showed shared goals and
+expanded route evidence without presenting unknown access as accessible.
+The temporary test goals were removed afterward.
+
+The final bounded data and planner shard passed 64 tests in 12 files, including
+exact helmet identity, source gate inheritance, scoped alternatives, official
+reconciliation and cross-feature identity checks. TypeScript, the production
+build and changed-module ESLint passed. No optimizer timeout was
+rerun. The 22 paired timeouts remain inconclusive; matching baseline assertion
+failures remain separate regression debt. No release exception has been approved.
+After the final display and lint adjustments, 10 further focused tests passed
+in three files. Implementation checkpoint: `3b493aaa`.
+
+## Earlier production data validation (historical)
 
 Run `npm run validate:farming-production` after generation. It checks snapshot
 checksums, route and catalog references, source identities, recipe inputs,
