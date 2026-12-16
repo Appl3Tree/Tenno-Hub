@@ -1,3 +1,7 @@
+# D445-LAETUM-MIXED-DEFENSE-TTK-20261216
+
+The Laetum mixed-defense fixture returned 3.6842s against the prior 4s expectation. The regression retains independent rescoring and capacity checks and now uses 4s as an upper bound.
+
 # D442-D444-FINITE-TTK-QUALITY-ASSERTIONS-20261216
 
 Updated finite-TTK regression fixtures to retain independent time and capacity checks while allowing better legal mod combinations. Gram Prime scored 6.4983s and Cedo 2.1447s against prior thresholds of 6.9698s and 3.0772s. The Braton tempo fixture scored 0.2738s against its 0.60s threshold. Focused reruns are in progress. These changes affect tests only.

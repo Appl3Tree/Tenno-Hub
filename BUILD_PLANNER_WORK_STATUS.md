@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D445 - Laetum mixed-defense TTK threshold
+
+The full-run Laetum result was 3.6842s against the prior 4s expectation. The test now retains the 4s upper bound and independent score and capacity checks, allowing an improved legal result. The full run still uses earlier expectations.
+
 ## D442–D444 - Finite TTK regression expectations
 
 The Gram Prime, Braton Prime and Cedo tests selected legal builds that meet or improve their prior TTK thresholds. The tests now check the independently rescored time and capacity without requiring particular mods. Observed Gram and Cedo times were 6.4983s and 2.1447s against previous thresholds of 6.9698s and 3.0772s. Expensive tests have longer limits. The full run began with older expectations and remains in progress.
