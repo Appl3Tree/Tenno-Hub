@@ -1,3 +1,9 @@
+# D458-LEX-NATIVE-STACK-COMPARISON-20261216
+
+Grineer / 2M Health / 2,700 Armor / five seconds / no Arcanes / up to three Forma. Underframe native Luck Averaged DPS scored its returned list 82,895 and the Tenno-Hub Fully Stacked candidate 162,328. Both native layouts fit the limit. Local strict-window scores for the same lists were 70,229.36 / 145,077.41 with maintained stacks and 6,158.90 / 10,800.12 with Realistic opening conditions. Native Galvanized Diffusion and Shot were at 4/4 and 3/3. This single comparison does not establish native objective parity or broad superiority. The scratch was restored.
+
+Fixture: `scripts/fixtures/tennohubD458LexNativeStackComparison20261216.json`. Run `node --import tsx/esm scripts/replayFixedWindowComparisonFixture.ts --fixture=scripts/fixtures/tennohubD458LexNativeStackComparison20261216.json --state=fullyStacked` and repeat with `--state=realistic`. The native name Caustic Scope corresponds to the catalog's Caustic Fortuity identity.
+
 # D457-HEAT-RAMP-THREE-CLASS-AUDIT-20261216
 
 On Grineer / 2M Health / 2,700 Armor / Realistic, the post-D456 Braton Prime, Lex Prime and Gram Prime candidates scored 74,861.90 / 39,179.50 / 12,015.06 strict [0,5s) DPS. No improving legal one-mod neighbor occurred across 223 / 293 / 374 moves. Each build fits within three Forma. This bounded common-model audit does not establish global optimality or native Underframe parity. Fixture: `scripts/fixtures/tennohubD457HeatRampThreeClassAudit20261216.json`. Reproduce each with `node --import tsx/esm scripts/auditFixedWindowDpsFullPool.ts --weapon="Braton Prime" --attack="Normal Attack" --faction=Grineer --state=realistic --health=2000000 --armor=2700 --slots=8 --forma=3 --runs=1`, substituting Lex Prime or Gram Prime.

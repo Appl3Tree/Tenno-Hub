@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## D458 - Matched Lex native stack comparison
+
+On Grineer / 2M Health / 2,700 Armor, Underframe's native Luck Averaged DPS was 82,895 for its returned list and 162,328 for the Tenno-Hub Fully Stacked candidate. Both fit within three Forma. The local strict-window scorer gives 70,229 / 145,077 DPS with maintained stacks and 6,159 / 10,800 with Realistic opening conditions. The different states and objectives limit this to one build-choice comparison. The Underframe scratch was restored. The replay script now accepts `--state=fullyStacked` or `--state=realistic`.
+
 ## D457 - Heat-ramp cross-class audit
 
 After the Heat refresh fix, Braton Prime, Lex Prime and Gram Prime scored 74,861.90 / 39,179.50 / 12,015.06 strict-window DPS on Grineer with 2M Health and 2,700 Armor. No improving legal one-mod neighbor was found across 223 / 293 / 374 moves. All three builds fit within three Forma. The bounded audit does not prove global optimality or native Underframe parity. The production build passed with the existing large-chunk warning.

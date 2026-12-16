@@ -27,6 +27,8 @@ const fixture = JSON.parse(await readFile(fixturePath, "utf8")) as { profiles?: 
 if (!Array.isArray(fixture.profiles)) throw new Error("Fixture must contain a profiles array");
 const requestedWeapon = process.argv.find((argument) => argument.startsWith("--weapon="))?.slice("--weapon=".length);
 const auditCandidateNeighbors = process.argv.includes("--audit-candidate-neighbors");
+const state = process.argv.find((argument) => argument.startsWith("--state="))?.slice("--state=".length) ?? "realistic";
+if (state !== "realistic" && state !== "fullyStacked") throw new Error("--state must be realistic or fullyStacked");
 const profiles = requestedWeapon
     ? fixture.profiles.filter((profile) => profile.weapon.toLowerCase() === requestedWeapon.toLowerCase())
     : fixture.profiles;
@@ -80,12 +82,12 @@ for (const profile of profiles) {
             effects,
             profile.faction,
             { ...profile.target, description: "Saved-build current-source replay" },
-            { mode: "realistic" },
+            { mode: state },
             null,
             { includeStrictWindowBreakdown: true },
         ).strictWindowBreakdown?.damagePerSecond ?? 0;
         scores[label] = score;
-        console.log(JSON.stringify({ weapon: profile.weapon, label, score, capacityUsed, forma, legal }));
+        console.log(JSON.stringify({ weapon: profile.weapon, state, label, score, capacityUsed, forma, legal }));
     }
 
     console.log(JSON.stringify({
@@ -130,7 +132,7 @@ for (const profile of profiles) {
                 effects,
                 profile.faction,
                 { ...profile.target, description: "Saved-build exact one-mod neighbor" },
-                { mode: "realistic" },
+                { mode: state },
                 null,
                 { includeStrictWindowBreakdown: true },
             ).strictWindowBreakdown?.damagePerSecond ?? 0;
