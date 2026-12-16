@@ -2945,6 +2945,10 @@ export function calculateBuild(
         conditionalState.attackFalloffDistanceMeters,
     );
     const moddedMultishot = pelletHitEstimate?.nominalExpectedHits ?? projectileCount;
+    const mergedBeamTick = weapon.tags.includes("BEAM") && weapon.trigger === "Held" && pelletHitEstimate === null;
+    // Forced beam effects are resolved once after on-target beams merge. They
+    // do not scale with the number of beams in that combined damage tick.
+    const forcedProcCountMultiplier = mergedBeamTick ? 1 : moddedMultishot;
     const energyChannelNextHitBonusDamage = weapon.category === "Melee" &&
         weapon.selectedAttackIsAreaDamage === false &&
         Math.abs(moddedMultishot - 1) < 1e-9
@@ -3252,7 +3256,7 @@ export function calculateBuild(
     for (const [type, countPerHit] of Object.entries(weapon.forcedProcs ?? {}) as Array<[WeaponForcedProcType, number]>) {
         if (!Number.isFinite(countPerHit)) continue;
         const countPerShot = attackCanHitTarget
-            ? Math.max(0, moddedMultishot) * Math.max(0, countPerHit)
+            ? Math.max(0, forcedProcCountMultiplier) * Math.max(0, countPerHit)
             : 0;
         if (countPerShot <= 0 || statusImmuneTypes.has(type)) continue;
         forcedProcsPerShot[type] = countPerShot;
@@ -3277,7 +3281,7 @@ export function calculateBuild(
         : [];
     for (const distribution of [...(weapon.forcedProcDistributions ?? []), ...comboTriggeredProcDistributions]) {
         if (!attackCanHitTarget) continue;
-        const countPerShot = Math.max(0, moddedMultishot) * Math.max(0, distribution.count);
+        const countPerShot = Math.max(0, forcedProcCountMultiplier) * Math.max(0, distribution.count);
         if (!Number.isFinite(countPerShot) || countPerShot <= 0) continue;
         if (distribution.mode === "damageWeighted") {
             // A weighted forced roll is independent of ordinary status chance,
@@ -3298,7 +3302,7 @@ export function calculateBuild(
     const impactProcsPerShot = baseProcsPerShot * impactProcChance + (forcedProcsPerShot.impact ?? 0);
     addExtraProc("magnetic", impactProcsPerShot * impactStatusAppliesMagneticChance * impactStatusMultiplier);
     addExtraProc("slash", impactProcsPerShot * impactStatusAppliesSlashChance * impactStatusMultiplier);
-    addExtraProc("slash", moddedMultishot * Math.min(1, critChance) * critAppliesSlashChance);
+    addExtraProc("slash", forcedProcCountMultiplier * Math.min(1, critChance) * critAppliesSlashChance);
 
     const statusDurationMultiplier = Math.max(0, 1 + mods.reduce((sum, effect) => sum + (effect?.statusDurationBonus ?? 0), 0));
     const expectedStacksForRate = (type: StatusDamageType, ratePerSecond: number): number => {

@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D416 - Forced proc counts on merged beam ticks
+
+Weapon and critical-triggered forced effects now count once per held merged beam tick instead of once per beam. Ordinary projectile attacks retain multishot scaling. Calculator regressions cover Hunter's Munitions-style Slash, a weapon forced proc, and ordinary-projectile controls. Quanta and Amprex retained their prior mixed-defense builds with no improving legal one-mod neighbor across 291 and 243 checks. The four shared test files pass 615 tests, and TypeScript, focused lint, diff validation and the production build pass. In the local port-80 checkout, target-damage tests pass 392/392 and damage-calculation tests pass 219/220. Its one failure is a Nagantaka Prime quantization expectation on an ordinary projectile path, outside this merged-beam calculation.
+
 ## D415 - Keep ordinary beam status combined with forced effects
 
 Ordinary status chance stays combined across the rolled beam count when a separate forced status effect also applies. The fixed forced effect is resolved independently. A fractional two-hit Viral oracle with one forced Slash proc now scores 292.5 damage, while the former independent-projectile fallback scored 278.4. The shared four-file suite passes 614 tests, and TypeScript, focused lint, diff validation, and the production build pass. Weapon-generated forced-proc counts are a separate calculation and are not covered by this correction.

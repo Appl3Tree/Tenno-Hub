@@ -46,6 +46,29 @@ function makeWeapon(damage: Partial<WeaponEntry["damage"]>): WeaponEntry {
 }
 
 describe("held beam status damage", () => {
+    it("applies forced status effects once per merged beam tick", () => {
+        const weapon = {
+            ...makeWeapon({ impact: 100 }),
+            critChance: 0.5,
+            statusChance: 0.5,
+            multishot: 2,
+            trigger: "Held",
+            tags: ["BEAM"],
+        };
+        const hunterMunitions = emptyEffect();
+        hunterMunitions.critAppliesSlashChance = 0.3;
+
+        const hunterMunitionsStats = calculateBuild(weapon, [hunterMunitions]).modded;
+        expect(hunterMunitionsStats.unfilteredExtraProcsPerShot.slash).toBeCloseTo(0.15, 10);
+        const ordinaryProjectileStats = calculateBuild({ ...weapon, trigger: "Auto" }, [hunterMunitions]).modded;
+        expect(ordinaryProjectileStats.unfilteredExtraProcsPerShot.slash).toBeCloseTo(0.3, 10);
+
+        const forcedProcStats = calculateBuild({ ...weapon, forcedProcs: { slash: 1 } }, []).modded;
+        expect(forcedProcStats.unfilteredExtraProcsPerShot.slash).toBeCloseTo(1, 10);
+        const ordinaryForcedProcStats = calculateBuild({ ...weapon, trigger: "Auto", forcedProcs: { slash: 1 } }, []).modded;
+        expect(ordinaryForcedProcStats.unfilteredExtraProcsPerShot.slash).toBeCloseTo(2, 10);
+    });
+
     it("scales each proc seed by the proc-weighted rolled multishot", () => {
         const weapon = { ...makeWeapon({ heat: 100 }), critChance: 0, statusChance: 0.5,
             trigger: "Held", tags: ["BEAM"] };
