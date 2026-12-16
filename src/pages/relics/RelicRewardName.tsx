@@ -1,0 +1,98 @@
+import React, { useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import type { RelicEntry, RelicRarity } from "../../domain/catalog/relicCatalog";
+
+const RARITIES: readonly RelicRarity[] = ["Common", "Uncommon", "Rare"];
+const RARITY_COLORS: Record<RelicRarity, string> = {
+    Common: "text-slate-300",
+    Uncommon: "text-sky-300",
+    Rare: "text-amber-300",
+};
+
+export function RelicRewardName({ relic, className }: { relic: RelicEntry; className: string }) {
+    const id = useId();
+    const nameRef = useRef<HTMLSpanElement>(null);
+    const tooltipRef = useRef<HTMLDivElement>(null);
+    const [hovered, setHovered] = useState(false);
+    const [focused, setFocused] = useState(false);
+    const [dismissed, setDismissed] = useState(false);
+    const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
+    const open = (hovered || focused) && !dismissed;
+
+    useLayoutEffect(() => {
+        if (!open) {
+            setPosition(null);
+            return;
+        }
+        const placeTooltip = () => {
+            const name = nameRef.current?.getBoundingClientRect();
+            const tooltip = tooltipRef.current;
+            if (!name || !tooltip) return;
+            const gap = 10;
+            const margin = 8;
+            const right = name.right + gap;
+            const left = right + tooltip.offsetWidth <= window.innerWidth - margin
+                ? right
+                : name.left - tooltip.offsetWidth - gap >= margin
+                    ? name.left - tooltip.offsetWidth - gap
+                    : Math.max(margin, Math.min(name.left, window.innerWidth - tooltip.offsetWidth - margin));
+            const top = Math.max(margin, Math.min(name.top, window.innerHeight - tooltip.offsetHeight - margin));
+            setPosition({ left, top });
+        };
+        placeTooltip();
+        window.addEventListener("resize", placeTooltip);
+        window.addEventListener("scroll", placeTooltip, true);
+        return () => {
+            window.removeEventListener("resize", placeTooltip);
+            window.removeEventListener("scroll", placeTooltip, true);
+        };
+    }, [open]);
+
+    return (
+        <>
+            <span
+                ref={nameRef}
+                className={className}
+                tabIndex={0}
+                aria-describedby={open ? id : undefined}
+                onMouseEnter={() => { setHovered(true); setDismissed(false); }}
+                onMouseLeave={() => setHovered(false)}
+                onFocus={() => { setFocused(true); setDismissed(false); }}
+                onBlur={() => setFocused(false)}
+                onKeyDown={(event) => { if (event.key === "Escape") setDismissed(true); }}
+            >
+                {relic.displayName}
+            </span>
+            {open && createPortal(
+                <div
+                    ref={tooltipRef}
+                    id={id}
+                    role="tooltip"
+                    className="pointer-events-none fixed z-[1000] w-72 max-w-[calc(100vw-16px)] rounded-xl border border-slate-600 bg-slate-950 p-3 text-xs text-slate-200 shadow-xl"
+                    style={{ left: position?.left ?? 0, top: position?.top ?? 0, visibility: position ? "visible" : "hidden" }}
+                >
+                    <div className="font-semibold text-slate-100">{relic.displayName}</div>
+                    <div className="mt-0.5 text-[10px] text-slate-400">Intact drop chances</div>
+                    <div className="mt-2 space-y-2">
+                        {RARITIES.map((rarity) => {
+                            const rewards = relic.rewards.filter((reward) => reward.rarity === rarity);
+                            if (!rewards.length) return null;
+                            return (
+                                <div key={rarity}>
+                                    <div className={`font-semibold ${RARITY_COLORS[rarity]}`}>{rarity}</div>
+                                    {rewards.map((reward, index) => (
+                                        <div key={`${reward.itemName}-${index}`} className="flex justify-between gap-2 pl-2">
+                                            <span>{reward.itemName}</span>
+                                            <span className="shrink-0 font-mono text-slate-400">{reward.chance.toFixed(2)}%</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>,
+                document.body,
+            )}
+        </>
+    );
+}

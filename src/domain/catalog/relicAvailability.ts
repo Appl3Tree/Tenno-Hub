@@ -3,6 +3,9 @@ import vaultStatus from "../../data/_generated/relic-vault-status.v1.auto.json";
 
 export type RelicAvailabilityStatus = "available" | "prime_resurgence" | "baro" | "vaulted" | "unknown";
 const vaultedKeys = new Set(vaultStatus.vaulted);
+// The Epitaph Prime page explicitly marks Lith E2 as vaulted.
+// https://wiki.warframe.com/w/Epitaph_Prime (checked 2026-12-16)
+vaultedKeys.add("lith e2");
 const baroKeys = new Set(vaultStatus.baro);
 
 const RELIC_NAME_RE = /\b(Lith|Meso|Neo|Axi)\s+([A-Za-z0-9]+)\s+Relic\b/i;
