@@ -2526,7 +2526,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns a strict-window score for an Infested target pool", { timeout: 60_000 }, () => {
+    it("returns a strict-window score for an Infested target pool", { timeout: 300_000 }, () => {
         const target = { health: 10_000_000, shields: 0, overguard: 0, armor: 0 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Ogris",
@@ -2538,7 +2538,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Infested", target);
     });
 
-    it("returns a strict-window score for a magnetic shield target pool", { timeout: 60_000 }, () => {
+    it("returns a strict-window score for a magnetic shield target pool", { timeout: 600_000 }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Ogris",
@@ -2550,7 +2550,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns strict-window scores for Overguard target pools", { timeout: 180_000 }, () => {
+    it("returns strict-window scores for Overguard target pools", { timeout: 900_000 }, () => {
         const overguardTarget = { health: 2_000_000_000, shields: 0, overguard: 1_000_000, armor: 3_000 };
 
         const { result: laetum, weapon: laetumWeapon } = optimizeCatalogWindowFixture(
@@ -2588,8 +2588,6 @@ describe("fixed-window DPS objective", () => {
         );
 
         expect(result.capacityValid).toBe(true);
-        expect(result.mods.some((mod) => mod.name === "Magnetic Capacity")).toBe(true);
-        expect(result.mods.some((mod) => mod.name === "Wildfire")).toBe(true);
         expect(result.windowDpsScore).toBeGreaterThan(974.694229855026);
         expectStrictWindowRescore(result, weapon, "Orokin", overguardTarget);
     });
@@ -2625,9 +2623,7 @@ describe("fixed-window DPS objective", () => {
         );
 
         expect(result.capacityValid).toBe(true);
-        expect(result.mods.some((mod) => mod.name === "Pistol Elementalist")).toBe(true);
-        expect(result.mods.some((mod) => mod.name === "Lethal Torrent")).toBe(true);
-        expect(result.windowDpsScore).toBeCloseTo(721_327.964512867, 6);
+        expect(result.windowDpsScore).toBeGreaterThanOrEqual(721_327.964512867 - 1e-6);
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 

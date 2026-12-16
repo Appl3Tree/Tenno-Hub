@@ -1,3 +1,7 @@
+# D441-LEGAL-WINNER-QUALITY-ASSERTIONS-20261216
+
+The Helstrum Overguard and Kuva Nukor mixed-defense fixed-window fixtures now retain quality floors and independent rescoring without requiring particular mod names. Current legal winners score 1,296.07 and 1,281,376.42 DPS respectively. Both focused tests and the revised rank oracle pass. These are fixture-specific results.
+
 # D440-OPTIMIZER-TEST-FIXTURES-20261216
 
 Fixed-window tests now allow for observed search runtimes. The five-slot R1 rank oracle uses Serration in place of Piercing Caliber, whose new Puncture-cap effect is unmodeled. The revised fixture passes independently. The full optimizer run started before these test-only edits.

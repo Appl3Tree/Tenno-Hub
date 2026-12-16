@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D441 - Quality assertions follow legal winners
+
+Two fixed-window tests required specific mods despite higher-scoring legal builds. Helstrum now scores 1,296.07 DPS and Kuva Nukor 1,281,376.42 DPS in their respective fixtures. Their tests retain capacity and independent score checks with quality floors. The rank oracle and both revised quality tests pass in a focused run. The earlier full run started before these corrections.
+
 ## D440 - Optimizer regression test maintenance
 
 The full optimizer run passed the corrected fixed-window quality checks and exposed short timeouts on several expensive searches. Updated their limits and replaced the rank-allocation fixture’s unscored Piercing Caliber with Serration. The revised rank oracle passes independently. The full run began before these test-only changes, so its timeout results do not validate the revised suite.
