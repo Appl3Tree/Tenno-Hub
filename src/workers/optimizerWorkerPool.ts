@@ -57,7 +57,9 @@ export class OptimizerWorkerPool {
                     else job.reject(new Error("The optimizer worker returned no result."));
                     this.dispatch();
                 };
-                worker.onerror = (event) => this.dispose(new Error(event.message || "The optimizer worker failed."));
+                worker.onerror = (event) => this.dispose(new Error(
+                    event.message || `The optimizer worker failed to start${event.filename ? ` (${event.filename}:${event.lineno})` : ""}.`,
+                ));
                 worker.onmessageerror = () => this.dispose(new Error("The optimizer worker returned an unreadable message."));
             }
             if (!slot) return;

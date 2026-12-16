@@ -1,4 +1,3 @@
-import { optimizeBuildCore } from "../domain/logic/buildOptimizerCore";
 import type { OptimizeRequest, OptimizeResponse } from "./optimizerProtocol";
 
 const workerScope = self as unknown as {
@@ -6,9 +5,12 @@ const workerScope = self as unknown as {
     postMessage: (message: OptimizeResponse) => void;
 };
 
-workerScope.onmessage = (event) => {
+workerScope.onmessage = async (event) => {
     const request = event.data;
     try {
+        // Load the large calculation module inside the error boundary so
+        // startup failures can be reported to the planner.
+        const { optimizeBuildCore } = await import("../domain/logic/buildOptimizerCore");
         const result = optimizeBuildCore(
             request.weapon,
             request.availableMods,
