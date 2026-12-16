@@ -1,3 +1,11 @@
+# Optimizer worker scheduling and cache — 2026-12-16
+
+With the development server running, open `scripts/benchmarkOptimizerBrowser.html` under the app base URL in the in-app browser. Choose three or eight slots and run the benchmark. It compares identical independent searches with one worker, the hardware-bounded pool, and the same requests served from cache. It checks slot selections, ranks, polarities, capacity validity and scores.
+
+The three-slot browser run took 16.58 s sequentially, 9.99 s in parallel and 45 ms cached. Other validation ran concurrently. The three full eight-slot profiles reproduced their prior builds and scores. Gram Prime single-search A/B/B/A timings were 298.5/322.6/249.1/248.2 s under concurrent load. These timings do not establish a single-search speedup.
+
+After `npm run build`, run `node --import tsx/esm scripts/verifyBuildOptimizerWorker.ts` to check the emitted worker against the core scorer. The browser benchmark uses the development server and is excluded from production entry points.
+
 # D463-FINAL-VALIDATION-20261216
 
 The suite excluding `buildOptimizer.test.ts` completed with 67 files passing, two failing, and 1,156 tests passing. The failures were in world-state cache and quest catalog. Six focused optimizer tests passed separately. The full run was stopped after over an hour in the large optimizer file. TypeScript, focused lint and the production build passed. The in-app browser completed a local Braton Prime 5s optimization with four slots at its default capacity; the run took several minutes. Browser timing was not controlled. Shared histories remain bounded and native Underframe evidence is limited to the recorded comparisons.

@@ -11,6 +11,17 @@ describe("curated acquisition source integrity", () => {
         expect(validateSources().issues).toEqual([]);
     });
 
+    it("uses individual Grendel locator missions for component blueprints", () => {
+        const expected = [
+            ["GrendelChassisBlueprint", "data:grendel/icefields-of-riddah"],
+            ["GrendelHelmetBlueprint", "data:grendel/archaeo-freighter"],
+            ["GrendelSystemsBlueprint", "data:grendel/mines-of-karishh"],
+        ];
+        for (const [blueprint, source] of expected) {
+            const id = `items:/Lotus/Types/Recipes/WarframeRecipes/${blueprint}` as CatalogId;
+            expect(getAcquisitionByCatalogId(id)?.sources).toEqual([source]);
+        }
+    });
     it("maps current Nightwave and Cephalon Melica recipes to their actual blueprint vendors", () => {
         const vendorId = "data:vendor/zariman/cephalon-melica";
         expect(CURATED_SOURCES.find((source) => source.id === vendorId)?.prereqIds)

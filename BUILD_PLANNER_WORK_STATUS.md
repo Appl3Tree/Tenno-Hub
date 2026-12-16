@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-16
 
+## Optimizer worker performance and validation
+
+Independent searches now use a bounded worker pool, with exact-input result caching for repeated requests. The production worker is built as an ES module and reports startup failures to the UI. Search objectives and scoring remain unchanged by the worker scheduling changes.
+
+In the in-app browser, a three-slot Braton Prime, Lex Prime and Gram Prime batch took 16.58 s sequentially, 9.99 s in parallel and 45 ms from cache. Builds and scores matched. Other tests ran concurrently, so these are indicative timings. Full eight-slot searches reproduced the prior builds and scores. A single Gram Prime search showed no reliable speed improvement in the controlled comparison. Full encounter histories remain bounded.
+
+The production build and emitted-worker parity check passed. See the benchmark notes for the browser reproduction and suite results.
+
 ## D463 - Final validation and remaining limits
 
 The production build, TypeScript and focused lint pass. The shared calculator and hit-location oracles pass, as do six focused optimizer regressions. The separate suite excluding the large optimizer test file completed with 1,156 passing tests and two failures in world-state cache and quest catalog. A full-suite attempt was stopped after over an hour in the optimizer file, so a complete passing suite is unverified. The in-app browser completed a local Braton Prime five-second optimization with four slots under its default 30-capacity settings. That run took several minutes and does not establish typical Worker latency.
