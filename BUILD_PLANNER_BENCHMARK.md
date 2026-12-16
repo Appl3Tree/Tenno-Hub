@@ -1,3 +1,9 @@
+# D427-SEEDED-GRAM-MIXED-DEFENSE-EXPECTED-TTK-PAIR-SAMPLE-20261215
+
+Seed `20261216` sampled 64 exact legal two-mod replacements around the D426 Gram Prime / Normal Attack candidate under Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor / Realistic. The optimizer reproduced the D426 build at 23.999986s Expected TTK (93.101s local Node optimizer time). No sampled pair improved. The sampler examined 119 of 47,908 possible pairs (0.248%); all 64 selected builds were legal within three Forma. The best sampled build scored 32.000000s and is not an improvement. Fixture: `scripts/fixtures/tennohubD427GramCorpusExpectedTtkPairSample20261215.json`.
+
+Reproduce with `npx tsx scripts/auditExpectedTtkPairSample.ts --worker --weapon="Gram Prime" --attack="Normal Attack" --samples=64 --swap-size=2 --seed=20261216 --state=realistic --faction=Corpus --health=2000000 --shields=500000 --overguard=500000 --armor=300 --output=scripts/fixtures/tennohubD427GramCorpusExpectedTtkPairSample20261215.json`. The sample is sparse local evidence, not exhaustive optimality, independent validation of the shared scorer, native Underframe parity, or a broad superiority claim.
+
 # D426-GRAM-MIXED-DEFENSE-CURRENT-SOURCE-TTK-REPLAY-20261215
 
 Current-source Realistic Expected TTK comparison for Gram Prime / Normal Attack on Corpus / 2,000,000 Health / 500,000 Shields / 500,000 Overguard / 300 Armor. The captured Underframe list scores 69.999718s (95 attacks); the current Tenno-Hub candidate scores 23.999986s (30 attacks), a 65.71% modeled TTK reduction. The candidate is Galvanized Steel R10, Primed Pressure Point R10, Volcanic Edge R3, Molten Impact R5, Primed Smite Corpus R10, Galvanized Elementalist R10, Organ Shatter R5, and Primed Fury R10. Both builds are legal within three Forma at 60/60 and 57/60 capacity. The optimizer evaluated 561 candidates in 92.789s of local Node time.
