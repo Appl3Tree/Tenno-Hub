@@ -3,7 +3,7 @@
 ## Current release-candidate validation — December 16
 
 Production validation passes for 46,513 routes and 1,829 recipes. The focused
-farming data shard passes 97 tests in 21 files. Shared requirements and source
+farming data shard passes 98 tests in 22 files. Shared requirements and source
 access tests passed 21 tests. Expected eligible-roll estimates have focused tests. Source validation, changed-module lint,
 TypeScript and the production build pass. Earlier same-platform regeneration
 matched 198 checked files byte for byte. Final regeneration verification is
@@ -31,12 +31,11 @@ in `scripts/data/farmingRegression-failure-signatures.v1.json`. No optimizer
 timeouts were rerun. The proposed exception in work status requires approval
 and excludes changed signatures, material slowdowns and all farming failures.
 
-Git checkpoint `427201c0` contains the implementation. The first
-[GitHub check](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49775850618) failed
-during regeneration because the acquisition snapshot and audit differed
-from the committed output. Local generation used Node 22.16.0 while CI used
-Node 20. All workflows now pin Node 22.16.0. Cross-platform regeneration
-still requires verification on the next run.
+Git checkpoint `427201c0` contains the implementation. The first two GitHub
+checks failed during regeneration. The second identified source checksums
+that differed with Git line endings. Source text hashes now normalize CRLF
+to LF, with a focused regression test. Workflows also pin Node 22.16.0.
+Verify the next clean Linux run before release review.
 
 ## Previous checkpoint — December 16 (historical)
 

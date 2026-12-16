@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { gunzipSync, gzipSync } from "node:zlib";
 import path from "node:path";
@@ -38,6 +37,7 @@ import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosReso
 import { buildEntratiTokenExchangeRoutes } from "../lib/entratiTokenExchangeRoutes";
 import { buildSpecialWarframeRoutes } from "../lib/specialWarframeRoutes";
 import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
+import { sha256SourceText } from "../lib/sourceTextHash";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
 import relicVaultStatus from "../../src/data/_generated/relic-vault-status.v1.auto.json";
 import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
@@ -230,8 +230,7 @@ function catalogAliases(
 }
 
 async function sha256File(filePath: string): Promise<string> {
-    const bytes = await readFile(filePath);
-    return createHash("sha256").update(bytes).digest("hex");
+    return sha256SourceText(await readFile(filePath, "utf8"));
 }
 
 async function main(): Promise<void> {
@@ -252,7 +251,7 @@ async function main(): Promise<void> {
         sourceManifests.push({
             source: name === "syndicates.json" ? "warframe-wiki" as const : "wfcd" as const,
             dataset: `external/warframe-drop-data/raw/${name}`,
-            sha256: createHash("sha256").update(content, "utf8").digest("hex"),
+            sha256: sha256SourceText(content),
             observedDate: "2026-12-12",
             sourceUrl: DROP_SOURCE_URLS[name] ?? WFCD_REPOSITORY_URL,
             licenseDisposition: "permitted" as const,
@@ -267,7 +266,7 @@ async function main(): Promise<void> {
         sourceManifests.push({
             source: "wfcd" as const,
             dataset: `external/warframe-items/raw/${name}`,
-            sha256: createHash("sha256").update(content, "utf8").digest("hex"),
+            sha256: sha256SourceText(content),
             observedDate: "2026-12-13",
             sourceUrl: "https://github.com/WFCD/warframe-items",
             licenseDisposition: "permitted" as const,
@@ -281,7 +280,7 @@ async function main(): Promise<void> {
     sourceManifests.push({
         source: "wfcd" as const,
         dataset: "external/warframe-items/raw/All.json",
-        sha256: createHash("sha256").update(identitiesContent, "utf8").digest("hex"),
+        sha256: sha256SourceText(identitiesContent),
         observedDate: "2026-12-13",
         sourceUrl: "https://github.com/WFCD/warframe-items",
         licenseDisposition: "permitted" as const,

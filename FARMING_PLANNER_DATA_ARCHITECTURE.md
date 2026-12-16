@@ -34,6 +34,10 @@ CI regenerates from the approved checked-in contribution and validates
 production data without an installed AlecaFrame application. Compressed
 files are compared by decoded payload if platform compression differs.
 
+Source text checksums normalize CRLF to LF so Git checkouts on Windows
+and Linux produce the same provenance hashes. Binary archive checksums
+remain byte-exact.
+
 ## Previous checkpoint — December 16 (historical)
 
 The approved maintainer-managed AlecaFrame contribution remains a build input.
