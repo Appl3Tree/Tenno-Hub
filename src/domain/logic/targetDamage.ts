@@ -1818,18 +1818,30 @@ export function simulateExpectedWeaponEncounter(
             : sortedActiveDotStatusSlots;
         // Histories with different exact pools cannot share a full state key.
         // Avoid formatting the much larger status history for unique pools.
-        const poolKeys = states.length > 8
-            ? states.map((state) => `${state.pools.overguard}|${state.pools.shields}|${state.pools.health}`)
+        const poolKeyCounts = states.length > 8
+            ? new Map<number, Map<number, Map<number, number>>>()
             : undefined;
-        const poolKeyCounts = new Map<string, number>();
-        if (poolKeys) {
-            for (const key of poolKeys) poolKeyCounts.set(key, (poolKeyCounts.get(key) ?? 0) + 1);
+        if (poolKeyCounts) {
+            for (const state of states) {
+                let shieldCounts = poolKeyCounts.get(state.pools.overguard);
+                if (!shieldCounts) {
+                    shieldCounts = new Map();
+                    poolKeyCounts.set(state.pools.overguard, shieldCounts);
+                }
+                let healthCounts = shieldCounts.get(state.pools.shields);
+                if (!healthCounts) {
+                    healthCounts = new Map();
+                    shieldCounts.set(state.pools.shields, healthCounts);
+                }
+                const healthCount = healthCounts.get(state.pools.health) ?? 0;
+                healthCounts.set(state.pools.health, healthCount + 1);
+            }
         }
         const merged = new Map<string, EncounterPoolState>();
         const result: EncounterPoolState[] = [];
-        for (const [index, state] of states.entries()) {
+        for (const state of states) {
             if (state.probability <= 0 || isEncounterTargetDefeated(initialHealth, state.pools)) continue;
-            if (poolKeys && poolKeyCounts.get(poolKeys[index]) === 1) {
+            if (poolKeyCounts?.get(state.pools.overguard)?.get(state.pools.shields)?.get(state.pools.health) === 1) {
                 result.push({ ...state, pools: { ...state.pools } });
                 continue;
             }

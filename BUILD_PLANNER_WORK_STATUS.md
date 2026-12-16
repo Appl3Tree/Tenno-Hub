@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D420 - Reduce pool-state key allocation
+
+The shared encounter-state merge now counts exact Overguard/Shield/Health tuples with nested numeric Maps instead of allocating a delimited string for every tuple. A prior Braton CPU profile placed substantial sampled time in this duplicate-detection path and garbage collection. All 392 `targetDamage.test.ts` cases pass; TypeScript, focused lint, diff validation and the 1,003-module production build pass. Braton's full-catalog run returned the identical 72,455.8688 DPS build (375 candidates); one run measured 98.011s versus the prior 102.172s run. This is a small, uncontrolled directional change, not a measured general speedup. The six saved Braton/Lex/Gram builds reproduce their exact prior scores and legality. Browser Worker latency and native Underframe parity remain unmeasured.
+
 ## D419 - Current-source full-catalog Underframe build-choice replay
 
 Reran the full-catalog optimizer on the saved Braton Prime / Grineer, Lex Prime / mixed Corpus, and Gram Prime / Grineer profiles from D401. The current optimizer reproduced the saved Tenno-Hub lists and scores: 72,455.87 / 320,619.35 / 12,015.06 strict-window DPS versus captured Underframe lists at 30,700.01 / 99,561.30 / 3,779.66 (+136.0% / +222.0% / +217.9%). All lists fit eight slots within three Forma; the candidate used 59/60, 58/60, and 60/60 capacity (the Gram candidate used one Forma). Runs evaluated 375 / 2,692 / 1,070 candidates in 102.2s / 132.3s / 457.6s of desktop Node time. `--optimizer-only` skips exact neighborhood checks; this confirms current-source reproducibility, not a new local-optimum or native Underframe comparison. The captured Braton and Lex results report bounded pool-history fallback; Gram does not. See D401 for list details and D419 in the benchmark for reproduction.
