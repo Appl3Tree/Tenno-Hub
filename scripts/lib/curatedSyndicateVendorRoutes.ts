@@ -3,6 +3,7 @@ import { SY, type SyndicateId } from "../../src/domain/ids/syndicateIds";
 import { SYNDICATE_VENDOR_CATALOG, type SyndicateCostLine } from "../../src/domain/catalog/syndicates/syndicateVendorCatalog";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import { resolveExactCatalogAlias, type CatalogAliasCandidate } from "./normalizedAcquisitionRoutes";
+import { getProductionRecipesForBlueprint } from "../../src/domain/items/productionFarmingRecipes";
 
 type SourceRecord = { id: string; label: string; type: string; prereqIds?: string[] };
 type VendorRouteSource = {
@@ -13,10 +14,16 @@ type VendorRouteSource = {
     recordKey: string;
     sourceUrl: string;
     field: string;
-    offeringType?: "nightwave-alt-helmet";
+    offeringType?: "nightwave-alt-helmet" | "prospecting-blueprint";
 };
 
 const WIKI_VENDOR_SOURCES: readonly VendorRouteSource[] = [
+    { syndicateId: SY.SOLARIS_UNITED, vendorId: "smokefinger", sourceId: "data:vendor/fortuna/smokefinger",
+        dataset: "Warframe Wiki: Smokefinger", recordKey: "Wares", sourceUrl: "https://wiki.warframe.com/w/Smokefinger",
+        field: "rank and Standing cost", offeringType: "prospecting-blueprint" },
+    { syndicateId: SY.ENTRATI, vendorId: "otak", sourceId: "data:vendor/deimos/otak",
+        dataset: "Warframe Wiki: Otak", recordKey: "Wares", sourceUrl: "https://wiki.warframe.com/w/Otak",
+        field: "rank and Standing cost", offeringType: "prospecting-blueprint" },
     {
         syndicateId: SY.NIGHTWAVE,
         vendorId: null,
@@ -132,7 +139,19 @@ export function buildCuratedSyndicateVendorRoutes(
                 && (offering.notes !== "Alt Helmet Blueprint (Temporary)" || offering.costs.length !== 1
                     || offering.costs[0].kind !== "item" || offering.costs[0].name !== "Nightwave Cred"
                     || offering.costs[0].qty !== 35)) continue;
-            let reward = resolveExactCatalogAlias(aliasIndex, offering.name);
+            const prospecting = configuredSource.offeringType === "prospecting-blueprint"
+                ? offering.name.match(/^(.+) X(\d+) Blueprint$/i) : null;
+            if (configuredSource.offeringType === "prospecting-blueprint" && !prospecting) continue;
+            const prospectingPrefix = configuredSource.syndicateId === SY.SOLARIS_UNITED
+                ? "/Lotus/Types/Recipes/SolarisRecipes/Prospecting/" : "/Lotus/Types/Recipes/DeimosRecipes/Prospecting/";
+            let reward = prospecting ? resolveExactCatalogAlias(aliasIndex, `${prospecting[1]} Blueprint`, (candidate) =>
+                candidate.lotusPath.startsWith(prospectingPrefix)
+                && getProductionRecipesForBlueprint(candidate.catalogId).some((recipe) => recipe.blueprintRequirements.some((bp) =>
+                    bp.itemId === candidate.catalogId && bp.consumption === "reusable"))) : resolveExactCatalogAlias(aliasIndex, offering.name);
+            if (prospecting && reward.kind === "resolved") {
+                const recipes = getProductionRecipesForBlueprint(reward.candidate.catalogId);
+                if (!recipes.some((recipe) => recipe.outputQuantity === Number(prospecting[2]))) continue;
+            }
             let excludedLegacyConversion = false;
             if (configuredSource.offeringType === "nightwave-alt-helmet" && reward.kind === "ambiguous") {
                 // Legacy conversion recipes share the cosmetic blueprint's name.
@@ -178,7 +197,9 @@ export function buildCuratedSyndicateVendorRoutes(
                 || Number(a.amount) - Number(b.amount));
             const rank = offering.rankRequired ?? 0;
             const prerequisites: AcquisitionRoute["prerequisites"] = rank > 0
-                ? [{ kind: "syndicate-rank", id: configuredSource.syndicateId, minimum: rank }]
+                ? configuredSource.offeringType === "prospecting-blueprint"
+                    ? [{ kind: "syndicate-rank", id: `${configuredSource.syndicateId}_rank${rank}` }]
+                    : [{ kind: "syndicate-rank", id: configuredSource.syndicateId, minimum: rank }]
                 : [];
             const routeContext: AcquisitionRoute["context"] = {
                 vendorId: configuredSource.sourceId,
@@ -203,14 +224,14 @@ export function buildCuratedSyndicateVendorRoutes(
                 sourceId: configuredSource.sourceId,
                 sourceKind: configuredSource.offeringType === "nightwave-alt-helmet" ? "nightwave" : "vendor",
                 context: routeContext,
-                quantityMin: null,
-                quantityMax: null,
+                quantityMin: configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
+                quantityMax: configuredSource.offeringType === "prospecting-blueprint" ? 1 : null,
                 chance: { kind: "known", value: 1, semantics: "guaranteed" },
                 inputDisposition: normalizedInputs.length ? "known" : "none",
                 inputs: normalizedInputs,
                 costsDisposition: normalizedCosts.length ? "known" : "none",
                 costs: normalizedCosts,
-                prerequisitesDisposition: rank > 0 ? "partially-known" : "known",
+                prerequisitesDisposition: rank > 0 && configuredSource.offeringType !== "prospecting-blueprint" ? "partially-known" : "known",
                 prerequisites,
                 availability: "available",
                 evidence: [evidence, reward.candidate.evidence, ...(excludedLegacyConversion ? [{

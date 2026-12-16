@@ -14,6 +14,18 @@ function route(overrides: Partial<AcquisitionRoute> = {}): AcquisitionRoute {
 }
 
 describe("official drop reconciliation", () => {
+    it("keeps different rewards in the same official mission context", () => {
+        const row = { section: "Missions", sourceId: "data:node/mercury/apollodorus", label: "First Reward",
+            gameMode: "Survival", isEvent: false, rotation: "A", chance: 0.25 };
+        const resolve = (name: string) => ({ id: `items:/Lotus/Test/${name}`,
+            evidence: { source: "wfcd" as const, dataset: "test", confidence: "verified" as const } });
+        const sources = { [row.sourceId]: { label: "Mercury/Apollodorus (Survival)" } };
+        const report = buildOfficialRouteAdditionReport([], [row, { ...row, label: "Second Reward", chance: 0.1 }], resolve, sources);
+        expect(report.routes).toHaveLength(2);
+        expect(new Set(report.routes.map((route) => route.id)).size).toBe(2);
+        expect(report.coveredRowIndexes).toEqual([0, 1]);
+        expect(report.conflictingRowIndexes).toEqual([]);
+    });
     it("adds flat official rewards only to an unambiguous established table", () => {
         const anchor = route({ sourceId: "data:sortie", context: { tableId: "sortieRewards" } });
         const row = { section: "Sorties", sourceId: "data:sortie", label: "New Reward", chance: 0.025 };

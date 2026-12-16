@@ -1,6 +1,37 @@
 # Farming Planner validation
 
-## Current validation checkpoint
+## Current validation — December 16
+
+Production validation passes for 46,450 routes and 1,829 recipes, including
+compact access parity, five deterministic scenario groups and six local-account
+scenario groups. The personal snapshot is read in memory. No personal records
+are written to shared data. Source validation and the TypeScript and production
+build pass.
+
+The bounded farming data shard passes 86 tests in 16 files. Changed TypeScript
+files pass ESLint. Rebuilding the source catalog and routes and comparing SHA-256
+hashes verifies deterministic outputs. The official reward test covers distinct
+rewards in the same context and conflicting rows for the same reward. Resource
+tests keep the Lanthorn bundle separate and verify fish size inputs and yields.
+
+`npm run validate:farming-recommendations` checks three Prime goals, an Aklex
+recipe with two Lex inputs, an owned crafted chassis and a separately requested
+chassis blueprint. It checks Requirements agreement and shared relic and farming
+sources. Local snapshot replay leaves progression unknown, so no accessible
+targets were ranked in that replay. The unlocked synthetic scenario exercises
+ranking independently.
+
+The in-app browser opened Farming and Relic Planner at desktop size and showed
+the phone navigation and Farming layout at 390 × 844. The local profile showed
+unverified sources with unknown progression. Visual validation used the production
+preview, and the synthetic benchmark measured planning separately.
+
+The 22 paired optimizer timeouts remain inconclusive. Matching base-branch
+assertion failures and four baseline-matched damage failures remain separate
+regression debt. No optimizer timeouts were rerun for this change. The proposed
+exception requires user approval and does not waive farming regressions.
+
+## Earlier validation checkpoint
 
 Production validation passes for 42,326 routes and 1,829 recipes, including
 compact access parity, five scenario groups and six aggregate account groups.

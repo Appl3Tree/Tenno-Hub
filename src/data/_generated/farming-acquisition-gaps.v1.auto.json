@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 5998,
     "legacyItemsWithHints": 4460,
-    "direct": 2958,
-    "craftableOnly": 979,
+    "direct": 3013,
+    "craftableOnly": 982,
     "internal": 722,
     "inherent": 36,
     "explicitlyUnavailable": 23,
-    "unresolved": 1280
+    "unresolved": 1222
   },
   "byCategory": {
     "Arch-Gun": {
@@ -68,18 +68,18 @@
     },
     "component": {
       "total": 1376,
-      "direct": 754,
-      "craftableOnly": 452,
-      "unresolved": 163,
+      "direct": 784,
+      "craftableOnly": 455,
+      "unresolved": 130,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
     },
     "Components": {
       "total": 1936,
-      "direct": 1316,
-      "craftableOnly": 398,
-      "unresolved": 218,
+      "direct": 1332,
+      "craftableOnly": 401,
+      "unresolved": 199,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -131,9 +131,9 @@
     },
     "LevelKeys": {
       "total": 513,
-      "direct": 0,
+      "direct": 3,
       "craftableOnly": 0,
-      "unresolved": 90,
+      "unresolved": 87,
       "internal": 412,
       "inherent": 0,
       "unavailable": 11
@@ -383,9 +383,9 @@
     },
     "Misc": {
       "total": 1320,
-      "direct": 373,
+      "direct": 384,
       "craftableOnly": 119,
-      "unresolved": 557,
+      "unresolved": 546,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -554,18 +554,18 @@
     },
     "resource": {
       "total": 323,
-      "direct": 156,
+      "direct": 188,
       "craftableOnly": 45,
-      "unresolved": 116,
+      "unresolved": 84,
       "internal": 0,
       "inherent": 0,
       "unavailable": 6
     },
     "Resources": {
       "total": 257,
-      "direct": 134,
+      "direct": 156,
       "craftableOnly": 32,
-      "unresolved": 91,
+      "unresolved": 69,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -635,9 +635,9 @@
     },
     "unclassified": {
       "total": 444,
-      "direct": 398,
+      "direct": 401,
       "craftableOnly": 0,
-      "unresolved": 46,
+      "unresolved": 43,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -704,18 +704,18 @@
     "event": 58,
     "invasion": 49,
     "market": 587,
-    "mission": 592,
+    "mission": 597,
     "nightwave": 61,
-    "other": 118,
+    "other": 156,
     "quest": 60,
     "relic": 607,
-    "vendor": 651
+    "vendor": 673
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 664,
-    "no-source-evidence": 565,
-    "unclassified-blueprint": 50
+    "legacy-source-without-exact-route": 612,
+    "no-source-evidence": 562,
+    "unclassified-blueprint": 47
   },
   "gaps": [
     {
@@ -9324,73 +9324,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanDogTagBounty",
-      "name": "Voidplume Quill",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/zariman"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanMiscItemB",
-      "name": "Entrati Lanthorn",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:additionalitembyavatar/entrati-netracell-coffer",
-        "data:bounty/zariman/level-50-55-zariman-bounty",
-        "data:bounty/zariman/level-60-65-zariman-bounty",
-        "data:bounty/zariman/level-70-75-zariman-bounty",
-        "data:drop:node:deimos:cambire",
-        "data:drop:node:deimos:munio",
-        "data:drop:node:deimos:persto",
-        "data:drop:node:zariman:everview-arc",
-        "data:drop:node:zariman:halako-perimeter",
-        "data:drop:node:zariman:oro-works",
-        "data:drop:node:zariman:the-greenway",
-        "data:drop:node:zariman:tuvul-commons",
-        "data:missionreward/deimos/cambire",
-        "data:missionreward/deimos/cambire/rotationb",
-        "data:missionreward/deimos/munio",
-        "data:missionreward/deimos/munio/rotationb",
-        "data:missionreward/deimos/persto",
-        "data:missionreward/deimos/persto/rotationb",
-        "data:missionreward/zariman/everview-arc",
-        "data:missionreward/zariman/everview-arc/rotationb",
-        "data:missionreward/zariman/oro-works",
-        "data:missionreward/zariman/oro-works/rotationb",
-        "data:missionreward/zariman/tuvul-commons",
-        "data:missionreward/zariman/tuvul-commons/rotationb",
-        "data:node/deimos/cambire",
-        "data:node/deimos/munio",
-        "data:node/deimos/persto",
-        "data:node/zariman/everview-arc",
-        "data:node/zariman/halako-perimeter",
-        "data:node/zariman/oro-works",
-        "data:node/zariman/the-greenway",
-        "data:node/zariman/tuvul-commons",
-        "data:openworld/zariman",
-        "data:wfitems:loc:entrati-netracell-coffer",
-        "data:wfitems:loc:zariman-ten-zero-level-50-55-zariman-bounty-rotation-c",
-        "data:wfitems:loc:zariman-ten-zero-level-60-65-zariman-bounty-rotation-c",
-        "data:wfitems:loc:zariman-ten-zero-level-70-75-zariman-bounty-rotation-c"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTile",
       "name": "Dangerroomtile",
       "categories": [
@@ -10230,22 +10163,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericSharedFishPartItem",
-      "name": "Benign Infested Tumor",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishAPartItem",
       "name": "Pustulent Cognitive Nodule",
       "categories": [
@@ -10264,22 +10181,6 @@
     {
       "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishBPartItem",
       "name": "Dendrite Blastoma",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishCPartItem",
-      "name": "Saturated Muscle Mass",
       "categories": [
         "Misc",
         "component",
@@ -10358,22 +10259,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishAPartItem",
-      "name": "Biotic Filter",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/deimos/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
       "name": "Spinal Core Section",
       "categories": [
@@ -10438,70 +10323,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishMeatItem",
-      "name": "Fish Meat",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/cetus/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishOilItem",
-      "name": "Fish Oil",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/cetus/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishAnoscopicSensorItem",
-      "name": "Echowinder Anoscopic Sensor",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishExaBrainItem",
-      "name": "Scrubber Exa Brain",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishMuonBatteryItem",
       "name": "Brickie Muon Battery",
       "categories": [
@@ -10518,72 +10339,8 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishParralelBiodeItem",
-      "name": "Mirewinder Parallel Biode",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishRotobladeItem",
-      "name": "Eye-Eye Rotoblade",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishThermalLaserItem",
-      "name": "Kriller Thermal Laser",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishVenedoCaseItem",
       "name": "Sapcaddy Venedo Case",
-      "categories": [
-        "Misc",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:fishing/fortuna/processing"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Fish/Solaris/FishParts/GenericFishScrapItem",
-      "name": "Scrap",
       "categories": [
         "Misc",
         "component",
@@ -10670,22 +10427,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosCommonGemAItem",
-      "name": "Tiametrite",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosCommonGemBCutItem",
       "name": "Purged Dagonic",
       "categories": [
@@ -10699,22 +10440,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosCommonGemBItem",
-      "name": "Dagonic",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
       ]
     },
     {
@@ -10734,22 +10459,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosCommonOreAItem",
-      "name": "Adramalium",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosCommonOreBAlloyItem",
       "name": "Tempered Bapholite",
       "categories": [
@@ -10763,22 +10472,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosCommonOreBItem",
-      "name": "Bapholite",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
       ]
     },
     {
@@ -10798,22 +10491,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosEidolonGemAItem",
-      "name": "Xenorhast",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosEidolonGemBCutItem",
       "name": "Cabochon Embolos",
       "categories": [
@@ -10827,22 +10504,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosEidolonGemBItem",
-      "name": "Embolos",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
       ]
     },
     {
@@ -10862,22 +10523,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosRareGemAItem",
-      "name": "Necrathene",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosRareOreAAlloyItem",
       "name": "Thaumic Distillate",
       "categories": [
@@ -10891,22 +10536,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosRareOreAItem",
-      "name": "Thaumica",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
       ]
     },
     {
@@ -10926,22 +10555,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosUncommonGemAItem",
-      "name": "Heciphron",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosUncommonOreAAlloyItem",
       "name": "Devolved Namalon",
       "categories": [
@@ -10955,38 +10568,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Deimos/DeimosUncommonOreAItem",
-      "name": "Namalon",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/deimos/mining"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreBItem",
-      "name": "Coprun",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/cetus/mining"
       ]
     },
     {
@@ -11022,22 +10603,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisCommonGemAItem",
-      "name": "Phasmin",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/fortuna/mining"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisCommonGemBCutItem",
       "name": "Heart Noctrul",
       "categories": [
@@ -11051,22 +10616,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisCommonGemBItem",
-      "name": "Noctrul",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/fortuna/mining"
       ]
     },
     {
@@ -11086,22 +10635,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreAItem",
-      "name": "Travoride",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/fortuna/mining"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreBAlloyItem",
       "name": "Axidrol Alloy",
       "categories": [
@@ -11115,22 +10648,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreBItem",
-      "name": "Axidite",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/fortuna/mining"
       ]
     },
     {
@@ -11182,22 +10699,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisRareGemAItem",
-      "name": "Amarast",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/fortuna/mining"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisRareOreAAlloyItem",
       "name": "Hespazym Alloy",
       "categories": [
@@ -11211,22 +10712,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisRareOreAItem",
-      "name": "Hesperon",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/fortuna/mining"
       ]
     },
     {
@@ -11246,23 +10731,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisUncommonGemAItem",
-      "name": "Goblite",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/fortuna/mining",
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisUncommonOreAAlloyItem",
       "name": "Venerdo Alloy",
       "categories": [
@@ -11276,22 +10744,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/Gems/Solaris/SolarisUncommonOreItem",
-      "name": "Venerol",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/fortuna/mining"
       ]
     },
     {
@@ -15833,22 +15285,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Items/Research/EnergyFragment",
-      "name": "Fieldron Sample",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:resource/fieldron-sample"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Items/ShipChristmasifier",
       "name": "Festive Interior Decorations",
       "categories": [
@@ -18924,42 +18360,6 @@
       ],
       "cause": "internal",
       "rootCause": "internal",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Keys/GrendelKeyA",
-      "name": "Grendel Chassis Locator",
-      "categories": [
-        "LevelKeys"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Keys/GrendelKeyB",
-      "name": "Grendel Neuroptics Locator",
-      "categories": [
-        "LevelKeys"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Keys/GrendelKeyC",
-      "name": "Grendel Systems Locator",
-      "categories": [
-        "LevelKeys"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -25510,134 +24910,8 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonGemACutBlueprint",
-      "name": "Faceted Tiametrite Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonGemBCutBlueprint",
-      "name": "Purged Dagonic Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonOreAAlloyBlueprint",
-      "name": "Adramal Alloy Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonOreBAlloyBlueprint",
-      "name": "Tempered Bapholite Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosEidolonGemACutBlueprint",
-      "name": "Trapezium Xenorhast Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosEidolonGemBCutBlueprint",
-      "name": "Cabochon Embolos Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosRareGemACutBlueprint",
       "name": "Stellated Necrathene Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosRareOreAAlloyBlueprint",
-      "name": "Thaumic Distillate Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosUncommonGemACutBlueprint",
-      "name": "Purified Heciphron Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/deimos/otak"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosUncommonOreAAlloyBlueprint",
-      "name": "Devolved Namalon Blueprint",
       "categories": [
         "Components"
       ],
@@ -27511,146 +26785,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonGemACutBlueprint",
-      "name": "Smooth Phasmin Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonGemBCutBlueprint",
-      "name": "Heart Noctrul Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreAAlloyBlueprint",
-      "name": "Travocyte Alloy Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreBAlloyBlueprint",
-      "name": "Axidrol Alloy Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisEidolonGemACutBlueprint",
-      "name": "Radiant Zodian Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisEidolonGemBCutBlueprint",
-      "name": "Marquise Thyst Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisRareGemACutBlueprint",
-      "name": "Star Amarast Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisRareOreAAlloyBlueprint",
-      "name": "Hespazym Alloy Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisUncommonGemACutBlueprint",
-      "name": "Goblite Tears Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisUncommonOreAAlloyBlueprint",
-      "name": "Venerdo Alloy Blueprint",
-      "categories": [
-        "Components"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:vendor/fortuna/smokefinger"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/SynthicatorRecipes/FlareBlueBlueprint",
       "name": "Fosfor Blau Blueprint",
       "categories": [
@@ -29336,31 +28470,33 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisBlueprint",
-      "name": "Chassis Blueprint",
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisComponent",
+      "name": "Grendel Chassis",
       "categories": [
-        "unclassified"
+        "Components",
+        "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
       "legacyHints": [
-        "data:blueprint/unclassified"
+        "data:arbitrations/grendel"
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetBlueprint",
-      "name": "Neuroptics Blueprint",
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetComponent",
+      "name": "Grendel Neuroptics",
       "categories": [
-        "unclassified"
+        "Components",
+        "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
       "legacyHints": [
-        "data:blueprint/unclassified"
+        "data:arbitrations/grendel"
       ]
     },
     {
@@ -29421,17 +28557,18 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsBlueprint",
-      "name": "Systems Blueprint",
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsComponent",
+      "name": "Grendel Systems",
       "categories": [
-        "unclassified"
+        "Components",
+        "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "unclassified-blueprint",
-      "craftable": false,
-      "usedInRecipe": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
       "legacyHints": [
-        "data:blueprint/unclassified"
+        "data:arbitrations/grendel"
       ]
     },
     {
@@ -47810,7 +46947,7 @@
   "blueprintDiagnostics": {
     "methodology": "Candidates for review only; matching names do not establish identical identities or availability.",
     "byReason": {
-      "ambiguous-name": 11,
+      "ambiguous-name": 8,
       "name-not-blueprint": 3,
       "same-name-unresolved": 14,
       "same-name-with-direct-route": 10,
@@ -48078,427 +47215,6 @@
         "craftable": false
       },
       {
-        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisBlueprint",
-        "name": "Chassis Blueprint",
-        "reason": "ambiguous-name",
-        "sameNameIds": [
-          "items:/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint",
-          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint"
-        ],
-        "sameNameWithDirectRoute": [
-          "items:/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint",
-          "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint"
-        ],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetBlueprint",
-        "name": "Neuroptics Blueprint",
-        "reason": "ambiguous-name",
-        "sameNameIds": [
-          "items:/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint"
-        ],
-        "sameNameWithDirectRoute": [
-          "items:/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint"
-        ],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
-        "id": "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsBlueprint",
-        "name": "Systems Blueprint",
-        "reason": "ambiguous-name",
-        "sameNameIds": [
-          "items:/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint"
-        ],
-        "sameNameWithDirectRoute": [
-          "items:/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint",
-          "items:/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint"
-        ],
-        "usedInRecipe": false,
-        "craftable": false
-      },
-      {
         "id": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
         "name": "Chassis Blueprint",
         "reason": "ambiguous-name",
@@ -48589,6 +47305,7 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
@@ -48727,6 +47444,7 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
@@ -48872,6 +47590,7 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
@@ -49010,6 +47729,7 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
@@ -49148,6 +47868,7 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
@@ -49293,6 +48014,7 @@
           "items:/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
+          "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
           "items:/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",

@@ -271,7 +271,9 @@ export function buildOfficialRouteAdditionReport(
         if (!context) continue;
         const candidateIdentity = { sourceId: row.sourceId, sourceKind, context };
         if (routes.some((route) => route.rewardItemId === identity.id && officialContextIdentity(route) === officialContextIdentity(candidateIdentity))) continue;
-        const id = "official-route:" + createHash("sha256").update(officialContextIdentity({ ...candidateIdentity, context })).digest("hex").slice(0, 24);
+        const id = "official-route:" + createHash("sha256")
+            .update(JSON.stringify([identity.id, officialContextIdentity(candidateIdentity)]))
+            .digest("hex").slice(0, 24);
         const evidence = { source: "official" as const, dataset: "Digital Extremes published drop tables", recordKey: row.section, sourceUrl: OFFICIAL_DROP_TABLE_URL, confidence: "verified" as const };
         const chance: AcquisitionRoute["chance"] = row.trigger === undefined
             ? { kind: "known", value: row.chance, semantics: "table-slot" }

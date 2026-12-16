@@ -2,6 +2,7 @@ import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferenc
 import type { AcquisitionAvailability } from "../items/routeAvailabilityClassification";
 
 export type RequirementAcquisitionState = "available" | "progression-locked" | "unavailable" | "unknown";
+export type AcquisitionInputOption = { outputQuantity: number | null; inputs: RequirementComponent[] };
 export type RequirementStatus =
     | "complete"
     | "craftable-now"
@@ -20,6 +21,7 @@ export type RequirementAcquisitionOption = {
     state: RequirementAcquisitionState;
     availability?: AcquisitionAvailability;
     missingPrereqs?: string[];
+    inputOptions?: AcquisitionInputOption[];
 };
 
 export type RequirementItemDefinition = {
@@ -507,8 +509,10 @@ function planReusableBlueprint(args: {
     goalId: string;
     itemId: string;
     quantity: number;
+    ancestry: Set<string>;
+    depth: number;
 }): PlannedDemand {
-    const { input, state, goalId, itemId, quantity } = args;
+    const { input, state, budget, goalId, itemId, quantity, ancestry, depth } = args;
     const needed = Math.max(1, safeQuantity(quantity, 1));
     const previouslyRequired = state.reusableBlueprintNeeds.get(itemId) ?? 0;
     const additionalNeeded = Math.max(0, needed - previouslyRequired);
@@ -556,9 +560,15 @@ function planReusableBlueprint(args: {
         node = makeNode({ input, itemId, requested: needed, owned, planned: 0, pending: needed - owned, inventoryRecorded: state.inventoryRecorded.has(itemId), status: "pending", action: "none", sources });
     } else if (accessible.length > 0) {
         const acquisitionQuantity = Math.max(0, remaining);
+        const nextAncestry = new Set(ancestry); nextAncestry.add(itemId);
+        const acquisition = planAcquisitionInputs({ input, state, budget, goalId, itemId, quantity: acquisitionQuantity,
+            sources: accessible, ancestry: nextAncestry, depth });
         const missingPrereqs = Array.from(new Set(accessible.flatMap((source) => source.missingPrereqs ?? []))).sort();
         addAcquisitionNeed({ state, input, goalId, itemId, quantity: acquisitionQuantity, sources: accessible });
-        node = makeNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), planned: Math.min(needed - owned, planned), pending: Math.min(needed - owned, pending), inventoryRecorded: state.inventoryRecorded.has(itemId), status: "missing-inputs", action: "acquire", sources: accessible, missingPrereqs });
+        node = makeNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), planned: Math.min(needed - owned, planned), pending: Math.min(needed - owned, pending), inventoryRecorded: state.inventoryRecorded.has(itemId),
+            status: acquisition.uncertainties.length ? "acquisition-unknown" : acquisition.children.find((child) =>
+                ["cycle", "work-limit", "internal", "acquisition-unknown", "unavailable", "progression-locked"].includes(child.status))?.status ?? "missing-inputs",
+            action: "acquire", sources: accessible, children: acquisition.children, uncertainties: acquisition.uncertainties, missingPrereqs });
     } else {
         node = blockedNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), pending: Math.min(needed - Math.min(needed, owned), pending), status: acquisitionFallbackStatus(item, input), sources });
         node.inventoryRecorded = state.inventoryRecorded.has(itemId);
@@ -624,7 +634,7 @@ function planRecipe(args: {
     for (const blueprint of recipe.blueprints) {
         const bpQuantity = blueprint.count * (blueprint.consumption === "reusable" ? 1 : runs);
         if (blueprint.consumption === "reusable") {
-            const result = planReusableBlueprint({ input, state, budget, goalId, itemId: blueprint.itemId, quantity: bpQuantity });
+            const result = planReusableBlueprint({ input, state, budget, goalId, itemId: blueprint.itemId, quantity: bpQuantity, ancestry, depth: depth + 1 });
             children.push(result.node);
             Object.assign(state, result.state);
             if (result.node.status !== "complete") allInputsOwned = false;
@@ -730,6 +740,38 @@ function planRecipe(args: {
     };
 }
 
+/** Expand the inputs of the selected acquisition method using the same inventory allocation. */
+function planAcquisitionInputs(args: {
+    input: SharedRequirementInput; state: State; budget: Budget; goalId: string; itemId: string; quantity: number;
+    sources: RequirementAcquisitionOption[]; ancestry: Set<string>; depth: number;
+}): { children: RequirementPlanNode[]; uncertainties: string[]; selectedSourceId?: string } {
+    const { input, state, budget, goalId, itemId, quantity, sources, ancestry, depth } = args;
+    const options = sources.flatMap((source) => (source.inputOptions ?? [{ outputQuantity: 1, inputs: [] }])
+        .map((option) => ({ sourceId: source.sourceId, ...option })));
+    if (!options.length) return { children: [], uncertainties: [] };
+    const ranked = options.filter((option) => !option.inputs.length || (option.outputQuantity ?? 0) > 0).map((option) => {
+        const runs = Math.ceil(quantity / (option.outputQuantity ?? 1));
+        const missing = option.inputs.reduce((sum, part) => sum + Math.max(0, part.count * runs - (state.ownedRemaining.get(part.itemId) ?? 0)), 0);
+        return { ...option, runs, missing };
+    }).sort((a, b) => a.missing - b.missing || a.runs - b.runs || a.inputs.length - b.inputs.length || a.sourceId.localeCompare(b.sourceId));
+    const chosen = ranked[0];
+    if (!chosen) return { children: [], uncertainties: ["The acquisition output quantity is unknown."] };
+    const children: RequirementPlanNode[] = [];
+    for (const part of chosen.inputs) {
+        const result = planItem({ input, state, budget, goalId, itemId: part.itemId, quantity: part.count * chosen.runs,
+            ancestry, depth: depth + 1, usage: "ingredient" });
+        children.push(result.node); Object.assign(state, result.state);
+    }
+    const extra = Math.max(0, chosen.runs * (chosen.outputQuantity ?? 1) - quantity);
+    if (extra > 0 && !children.some((child) => ["cycle", "work-limit", "internal", "acquisition-unknown", "unavailable", "progression-locked"].includes(child.status))) {
+        state.plannedRemaining.set(itemId, (state.plannedRemaining.get(itemId) ?? 0) + extra);
+    }
+    // Relic rewards are alternatives for the same outstanding need. Keep them
+    // available to overlap ranking even when one relic is used for the input estimate.
+    return { children, uncertainties: [], ...(chosen.inputs.length && !chosen.sourceId.startsWith("data:relic/")
+        ? { selectedSourceId: chosen.sourceId } : {}) };
+}
+
 function planItem(args: {
     input: SharedRequirementInput;
     state: State;
@@ -823,8 +865,12 @@ function planItem(args: {
         .sort((a, b) => a.id.localeCompare(b.id));
 
     if (availableSources.length > 0 && preference !== "craft") {
+        const nextAncestry = new Set(ancestry); nextAncestry.add(itemId);
+        const acquisition = planAcquisitionInputs({ input, state, budget, goalId, itemId, quantity: remainingToPlan,
+            sources: availableSources, ancestry: nextAncestry, depth });
         const missingPrereqs = Array.from(new Set(availableSources.flatMap((source) => source.missingPrereqs ?? []))).sort();
-        addAcquisitionNeed({ state, input, goalId, itemId, quantity: remainingToPlan, sources: availableSources });
+        addAcquisitionNeed({ state, input, goalId, itemId, quantity: remainingToPlan,
+            sources: acquisition.selectedSourceId ? availableSources.filter((source) => source.sourceId === acquisition.selectedSourceId) : availableSources });
         recordDemand({ state, input, goalId, itemId, requested: quantity, owned, planned, pending, remainingToPlan });
         return {
             state,
@@ -836,13 +882,14 @@ function planItem(args: {
                 planned,
                 pending,
                 inventoryRecorded,
-                status: blueprintGoalHasConsumptionUncertainty ? "acquisition-unknown" : "missing-inputs",
+                status: blueprintGoalHasConsumptionUncertainty || acquisition.uncertainties.length ? "acquisition-unknown"
+                    : acquisition.children.find((child) => ["cycle", "work-limit", "internal", "acquisition-unknown", "unavailable", "progression-locked"].includes(child.status))?.status ?? "missing-inputs",
                 action: "acquire",
                 sources: availableSources,
+                children: acquisition.children,
                 missingPrereqs,
-                uncertainties: blueprintGoalHasConsumptionUncertainty
-                    ? [`Prior planned crafts use ${itemId} with unknown blueprint consumption.`]
-                    : [],
+                uncertainties: [...acquisition.uncertainties, ...(blueprintGoalHasConsumptionUncertainty
+                    ? [`Prior planned crafts use ${itemId} with unknown blueprint consumption.`] : [])],
             }),
         };
     }
@@ -888,11 +935,18 @@ function planItem(args: {
     }
 
     if (availableSources.length > 0) {
-        addAcquisitionNeed({ state, input, goalId, itemId, quantity: remainingToPlan, sources: availableSources });
+        const nextAncestry = new Set(ancestry); nextAncestry.add(itemId);
+        const acquisition = planAcquisitionInputs({ input, state, budget, goalId, itemId, quantity: remainingToPlan,
+            sources: availableSources, ancestry: nextAncestry, depth });
+        addAcquisitionNeed({ state, input, goalId, itemId, quantity: remainingToPlan,
+            sources: acquisition.selectedSourceId ? availableSources.filter((source) => source.sourceId === acquisition.selectedSourceId) : availableSources });
         recordDemand({ state, input, goalId, itemId, requested: quantity, owned, planned, pending, remainingToPlan });
         return {
             state,
-            node: makeNode({ input, itemId, requested: quantity, owned, planned, pending, inventoryRecorded, status: "missing-inputs", action: "acquire", sources: availableSources }),
+            node: makeNode({ input, itemId, requested: quantity, owned, planned, pending, inventoryRecorded,
+                status: acquisition.uncertainties.length ? "acquisition-unknown" : acquisition.children.find((child) =>
+                    ["cycle", "work-limit", "internal", "acquisition-unknown", "unavailable", "progression-locked"].includes(child.status))?.status ?? "missing-inputs",
+                action: "acquire", sources: availableSources, children: acquisition.children, uncertainties: acquisition.uncertainties }),
         };
     }
 

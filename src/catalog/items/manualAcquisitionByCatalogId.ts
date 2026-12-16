@@ -520,10 +520,6 @@ export const MANUAL_ACQUISITION_BY_CATALOG_ID: Record<string, string[]> = {
     "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent": ["data:abyssal-zone/dagath"],
     "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent": ["data:abyssal-zone/dagath"],
 
-    "items:/Lotus/Powersuits/Devourer/Devourer": ["data:arbitrations/grendel"],
-    "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisComponent": ["data:arbitrations/grendel"],
-    "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetComponent": ["data:arbitrations/grendel"],
-    "items:/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsComponent": ["data:arbitrations/grendel"],
 
     "items:/Lotus/Powersuits/Yareli/Yareli": ["data:quest/the-waverider"],
     "items:/Lotus/Types/Recipes/WarframeRecipes/YareliChassisComponent": ["data:quest/the-waverider"],

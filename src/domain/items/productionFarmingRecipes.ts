@@ -5,6 +5,7 @@ import type { RequirementRecipe } from "../logic/sharedRequirementEngine";
 export const PRODUCTION_CRAFTING_RECIPES = recipes as Record<string, RequirementRecipe[]>;
 type PreferredRecipe = {
     id: string;
+    outputQuantity: number | null;
     provenance: "alecaframe" | "wfcd" | "wiki-blueprint";
     ingredients: RequirementRecipe["ingredients"];
     blueprintRequirements: Array<{ itemId: string; count: number }>;
@@ -15,7 +16,7 @@ for (const rows of Object.values(PRODUCTION_CRAFTING_RECIPES)) {
     for (const recipe of rows) {
         const provenance = recipe.id.startsWith("alecaframe:") ? "alecaframe" as const
             : recipe.id.startsWith("warframe-wiki:") ? "wiki-blueprint" as const : "wfcd" as const;
-        const preferred = { id: recipe.id, provenance, ingredients: recipe.ingredients, blueprintRequirements: recipe.blueprints };
+        const preferred = { id: recipe.id, outputQuantity: recipe.outputQuantity, provenance, ingredients: recipe.ingredients, blueprintRequirements: recipe.blueprints };
         const outputs = byOutput.get(recipe.outputItemId) ?? [];
         outputs.push(preferred);
         byOutput.set(recipe.outputItemId, outputs);

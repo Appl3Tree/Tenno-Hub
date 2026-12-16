@@ -1,6 +1,34 @@
 # Farming Planner data architecture
 
-## Current source access and recommendation model
+## Current recursive production model — December 16
+
+The approved maintainer-managed AlecaFrame contribution remains a build input.
+All features share exact catalog, recipe and acquisition identities. Personal
+inventory stays in the browser. Visitors need no game-data import.
+
+The fixed-point audit proves an item through a supported route and all of its
+inputs, or through a recipe and all of its ingredients and blueprints. Vaulted
+relics require ownership. Unknown access and timing remain separate from proof
+of a source. The audit does not establish a particular player's progression or
+affordability.
+
+The shared planner expands processing and item-denominated vendor costs, keeps
+batch yields and reusable blueprints, and retains alternative relic sources.
+Exact relic identities are interned by source, including refinements. Reserving
+a relic for an estimated attempt never guarantees a random reward.
+
+Standard official missions inherit established node gates. Events and special
+modes retain partial or unknown gates. Regional pickups have unknown rates.
+Resource processing and Zariman activities retain their evidence and inputs.
+Official addition IDs include both reward and source context. The Lanthorn
+identity override is scoped to official mission and bounty rewards and excludes
+the separately identified bundle.
+
+Compact access is checked against the full production routes. Detailed evidence
+loads by item on demand, without requesting the full route snapshot for normal
+planning. Unknown gates remain unverified in recommendations.
+
+## Earlier source access and recommendation model
 
 The build inherits exact source gates into the compact route access index.
 Route gates are combined with source gates; alternatives are evaluated as OR

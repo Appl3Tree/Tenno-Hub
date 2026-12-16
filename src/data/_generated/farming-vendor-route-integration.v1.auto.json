@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedRoutes": 155,
+  "generatedRoutes": 174,
   "alreadyRepresented": 9,
   "bySource": {
+    "data:vendor/fortuna/smokefinger": 10,
+    "data:vendor/deimos/otak": 9,
     "data:nightwave/cred-offerings": 100,
     "data:vendor/fortuna/nightcap": 43,
     "data:vendor/deimos/grandmother": 21

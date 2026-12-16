@@ -28,6 +28,14 @@ import { buildReconciledRelicTables } from "../lib/buildReconciledRelicTables";
 import { buildAlecaFrameRouteDiagnostics } from "../lib/alecaFrameRouteDiagnostics";
 import { buildCuratedSyndicateVendorRoutes } from "../lib/curatedSyndicateVendorRoutes";
 import { buildCuratedMarketBlueprintRoutes } from "../lib/curatedMarketBlueprintRoutes";
+import { buildCuratedGrendelRoutes } from "../lib/curatedGrendelRoutes";
+import { buildOfficialRelicAcquisitionRoutes } from "../lib/officialRelicAcquisition";
+import { resolveVerifiedOfficialIdentity } from "../lib/officialRewardIdentityOverrides";
+import { buildCetusFishProcessingRoutes, buildFortunaFishProcessingRoutes, buildOpenWorldMiningRoutes } from "../lib/openWorldResourceRoutes";
+import { buildAcquisitionInputIndex } from "../lib/buildAcquisitionInputIndex";
+import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
+import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosResourceRoutes";
+import relicVaultStatus from "../../src/data/_generated/relic-vault-status.v1.auto.json";
 import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
 import { packFarmingRouteAccess } from "../../src/domain/items/compactFarmingRouteAccess";
 import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, normalizeOfficialMissionRows, reconcileOfficialDropTables, type OfficialRow } from "../lib/officialDropTables";
@@ -381,11 +389,20 @@ async function main(): Promise<void> {
         !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
     const uniqueMarketBlueprintRoutes = buildCuratedMarketBlueprintRoutes(effectiveCatalog.recordsById)
         .filter((route) => !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
+    const resourceRows: unknown = JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Resources.json"), "utf8"));
+    const miningRoutes = buildOpenWorldMiningRoutes(resourceRows, effectiveCatalog.recordsById)
+        .filter((route) => !existingRoutePairs.has(`${route.rewardItemId}\u0000${route.sourceId}`));
     const reconciliation = reconcileSemanticRouteDuplicates([
         ...routesBeforeMaintainer,
         ...uniqueMaintainerRoutes,
         ...uniqueCuratedVendorRoutes,
         ...uniqueMarketBlueprintRoutes,
+        ...buildCuratedGrendelRoutes(effectiveCatalog.recordsById),
+        ...miningRoutes,
+        ...buildCetusFishProcessingRoutes(effectiveCatalog.recordsById),
+        ...buildFortunaFishProcessingRoutes(effectiveCatalog.recordsById),
+        ...buildPlanetaryResourceRoutes(effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
+        ...buildZarimanAndDeimosResourceRoutes(effectiveCatalog.recordsById),
     ]);
     const prerequisiteRecords: Record<string, unknown> = {};
     for (const route of reconciliation.acquisitionRoutes) {
@@ -505,6 +522,8 @@ async function main(): Promise<void> {
             }
         }
         if (eligiblePaths.length > 1) {
+            const verified = resolveVerifiedOfficialIdentity(name, row, eligiblePaths.map((record) => record.id));
+            if (verified) return { status: "resolved" as const, ...verified };
             return { status: "ambiguous" as const, candidateIds: [...new Set(eligiblePaths.map((record) => record.id))].sort() };
         }
 
@@ -555,7 +574,9 @@ async function main(): Promise<void> {
     }, {});
     const officialRoutes = [...verifiedRoutes, ...officialAdditions];
     const storeRoutes = projectRecipeStoreRoutes(officialRoutes, Object.values(effectiveCatalog.recordsById));
-    const finalReconciliation = reconcileProductionAcquisition([...officialRoutes, ...storeRoutes]);
+    const relicAcquisitionRoutes = buildOfficialRelicAcquisitionRoutes(officialRows, officialRoutes, effectiveSourceIndex,
+        new Set(relicVaultStatus.vaulted), new Set(relicVaultStatus.baro));
+    const finalReconciliation = reconcileProductionAcquisition([...officialRoutes, ...storeRoutes, ...relicAcquisitionRoutes]);
     const finalRouteOverrides = applyFarmingPlannerOverrides({
         route: Object.fromEntries(finalReconciliation.routes.map((route) => [route.id, route])),
     }, overrideSet, { onlyEntities: ["route"] });
@@ -563,7 +584,28 @@ async function main(): Promise<void> {
     if (staleRoutes.length) throw new Error(`Stale route overrides: ${staleRoutes.map((entry) => `${entry.id}: ${entry.message}`).join("; ")}`);
     const publishableRoutes = Object.values(finalRouteOverrides.collections.route ?? {})
         .map((route) => AcquisitionRouteSchema.parse(route)).sort((a, b) => a.id.localeCompare(b.id));
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-inputs.v1.auto.json"),
+        JSON.stringify(buildAcquisitionInputIndex(publishableRoutes)));
     const relicTables = buildReconciledRelicTables(publishableRoutes, effectiveCatalog.recordsById);
+    const relicInventoryIds: Record<string, string[]> = {};
+    const relicBaseIds = new Map<string, string>();
+    for (const route of publishableRoutes) {
+        if (route.sourceKind !== "relic" || !route.context.baseRelicId) continue;
+        const previousBase = relicBaseIds.get(route.sourceId);
+        if (previousBase && previousBase !== route.context.baseRelicId && /^data:relic\//.test(route.sourceId))
+            throw new Error(`Conflicting base relic identities for ${route.sourceId}`);
+        relicBaseIds.set(route.sourceId, route.context.baseRelicId);
+        const ids = relicInventoryIds[route.sourceId] ??= [];
+        for (const id of [route.context.baseRelicId, ...route.inputs.map((input) => input.itemId)]) {
+            if (!ids.includes(id)) ids.push(id);
+        }
+    }
+    for (const [sourceId, ids] of Object.entries(relicInventoryIds)) {
+        const base = relicBaseIds.get(sourceId);
+        ids.sort((a, b) => Number(b === base) - Number(a === base) || a.localeCompare(b));
+    }
+    await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-relic-inventory-ids.v1.auto.json"),
+        JSON.stringify(Object.fromEntries(Object.entries(relicInventoryIds).sort(([a], [b]) => a.localeCompare(b)))));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-relics.v1.auto.json"), JSON.stringify(relicTables));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-route-access.v2.auto.json"), JSON.stringify(packFarmingRouteAccess(buildFarmingRouteAccess(publishableRoutes, effectiveSourceIndex))));
     console.log(`AlecaFrame reconciliation: ${unresolvedAlecaRoutes} unclassified source rows retained in the build report, ${productionReconciliation.merged} duplicate contexts merged, ${productionReconciliation.conflicts} unresolved field conflicts, ${productionReconciliation.resolvedConflicts} conflicts resolved by priority.`);

@@ -10,6 +10,11 @@ export type CuratedRawSource = {
 };
 
 export const CURATED_SOURCES: CuratedRawSource[] = [
+    { id: "data:zariman/melica-cache", label: "Deliver a Zarium Accolade to Cephalon Melica", type: "other", prereqIds: ["hub_zariman"] },
+    { id: "data:zariman/quinn-bounties", label: "Complete a Zariman bounty for Quinn", type: "other", prereqIds: ["hub_zariman"] },
+    { id: "data:fishing/deimos/caves", label: "Fish in Cambion Drift cave hotspots", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:fishing/fortuna/warm-lakes", label: "Fish in Orb Vallis lakes during warm weather", type: "other", prereqIds: ["hub_fortuna"] },
+    { id: "data:fishing/fortuna/warm-ponds", label: "Fish in Orb Vallis ponds during warm weather", type: "other", prereqIds: ["hub_fortuna"] },
     // Pets / companions
     { id: "data:pets/kavat", label: "Breed a Kavat (Incubator)", type: "other", prereqIds: ["segment_incubator"] },
     { id: "data:pets/kubrow", label: "Breed a Kubrow (Incubator)", type: "other", prereqIds: ["quest_howl_of_the_kubrow", "segment_incubator"] },
@@ -118,6 +123,9 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     // Dagath / Arbitrations
     { id: "data:abyssal-zone/dagath", label: "Farm Dagath in the Abyssal Zone", type: "drop", prereqIds: ["activity_abyssal_zone", "system_clan_dojo_access"] },
     { id: "data:arbitrations/grendel", label: "Farm Grendel via Arbitration locators", type: "drop", prereqIds: ["activity_arbitrations"] },
+    { id: "data:grendel/icefields-of-riddah", label: "Europa / Icefields of Riddah (Grendel Chassis Locator)", type: "drop" },
+    { id: "data:grendel/archaeo-freighter", label: "Europa / Archaeo-freighter (Grendel Neuroptics Locator)", type: "drop" },
+    { id: "data:grendel/mines-of-karishh", label: "Europa / Mines of Karishh (Grendel Systems Locator)", type: "drop" },
     { id: "data:vendor/arbitrations/galatea", label: "Buy from Arbitration Honors (Arbiters of Hexis)", type: "vendor", prereqIds: ["activity_arbitrations"] },
 
     // Invasions
@@ -277,6 +285,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:legacy/railjack-resource/pustrels", label: "Farm Pustrels in legacy Empyrean missions or from Infested Eximus on Eris (removed in Update 29.10)", type: "drop" },
 
     // Fishing processing: include the NPC name (so the user does not have to leave the app)
+    { id: "data:fishing/cetus/charc-eel", label: "Fish for Charc Eel at Gara Toht Lake (Cetus)", type: "drop", prereqIds: ["hub_cetus"] },
+    { id: "data:fishing/fortuna/caves", label: "Fish in Orb Vallis cave pools", type: "drop", prereqIds: ["hub_fortuna"] },
     // (Open world fishing NPCs: Hai-Luk, The Business, Daughter)
     { id: "data:fishing/cetus/processing", label: "Process fish with Hai-Luk (Cetus)", type: "drop", prereqIds: ["hub_cetus"] },
     { id: "data:fishing/fortuna/processing", label: "Process fish with The Business (Fortuna)", type: "drop", prereqIds: ["hub_fortuna"] },

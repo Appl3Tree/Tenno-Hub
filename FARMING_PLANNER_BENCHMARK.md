@@ -1,6 +1,28 @@
 # Farming Planner correctness and performance benchmark
 
-## Current production workflow measurement
+## Current production preview — December 16
+
+At 1280 × 720 the rebuilt preview measured 1,170 ms cold module load, 82 ms
+first plan, 10 ms cold detail and under 1 ms warm detail. The 1/3/25-goal
+recomputations took 56/56/61 ms. One acquisition bucket and zero full snapshots
+were requested. Browser heap was 9.6 MB before, 361.2 MB after the first plan
+and 357.9 MB after goal changes. Maximum timer lag was 505 ms. Long tasks
+included 511, 227 and 174 ms.
+
+A warm repeat measured 8.7 ms module load and 53.7 ms first plan with no new
+bucket. At 390 × 844, a warm run measured 67.7 ms for the first plan and
+58.5/46.7/56.9 ms for 1/3/25 goals. Phone layout and navigation were checked
+visually. These are browser viewport results, not physical phone measurements.
+
+The full catalog and lean item chunks remain about 22.5 MB and 23.8 MB
+uncompressed. The shared requirement chunk is about 3.46 MB. Heap collection
+was not forced. Navigation reclamation and long-session memory growth remain
+unverified, and cold main-thread blocking is a practical limitation.
+
+The benchmark uses production planning functions with synthetic goals. Earlier
+measurements below are historical and may use different datasets.
+
+## Earlier production workflow measurement
 
 The browser benchmark includes a separate **Measure planning workflow** action.
 It calls the production planner and on-demand detail loader with synthetic

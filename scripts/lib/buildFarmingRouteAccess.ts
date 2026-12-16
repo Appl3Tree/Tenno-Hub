@@ -9,7 +9,15 @@ export function buildFarmingRouteAccess(
     const byItem = new Map<string, Map<string, FarmingRouteAccess>>();
     for (const route of routes) {
         const availability = classifyRouteAvailability(route);
-        const inherited = inheritFarmingSourcePrerequisites(route, sources[route.sourceId]);
+        const source = sources[route.sourceId];
+        // Standard official Star Chart missions inherit the node's tracked unlock.
+        // Special modes, events and contextual variants retain their own uncertainty.
+        const standardMission = route.sourceKind === "mission" && route.context.isEvent === false
+            && route.context.nodeId === route.sourceId && Boolean(source?.prereqIds?.length)
+            && /^(?:Capture|Exterminate|Survival|Defense|Mobile Defense|Spy|Sabotage|Rescue|Hijack|Interception|Excavation|Disruption|Assassination|Defection|Infested Salvage|Arena|Pursuit|Rush|Exterminate \(Archwing\))$/i.test(route.context.gameMode ?? "")
+            && route.evidence.some((e) => e.source === "official" && e.recordKey === "Missions");
+        const inherited = inheritFarmingSourcePrerequisites(standardMission
+            ? { ...route, prerequisitesDisposition: "known" } : route, source);
         const row: FarmingRouteAccess = { sourceId: route.sourceId, availability,
             prerequisitesDisposition: inherited.prerequisitesDisposition, prerequisites: inherited.prerequisites };
         const items = byItem.get(route.rewardItemId) ?? new Map<string, FarmingRouteAccess>();

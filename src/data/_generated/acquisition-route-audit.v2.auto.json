@@ -212,14 +212,14 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
-      "sha256": "0ad2fe4457679153c7aba56120ca65e6c61b56c980b7f37e86389aeb02bb7a24",
+      "sha256": "f696241c889cf2085102e91c36212a480bd7dbc9fd7fb8dd86e6dc175a5cb5eb",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "be11b95cd80a6dc6f0dfc98e6783b7ab78aeeca885c8940eb37c839aaa982595",
+      "sha256": "f32a9330c44ba90dd119eeb6253ce761f27f35ab7df95686a15259a7a6c798f5",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 7597,
     "unmatchedLabels": -7860,
     "ambiguousLabels": 263,
-    "rawDropRouteCount": 6933,
-    "allRouteCount": 7942,
-    "routeRewardCatalogIds": 2437,
+    "rawDropRouteCount": 11061,
+    "allRouteCount": 12066,
+    "routeRewardCatalogIds": 2517,
     "displayableCoverage": null
   },
   "current": {
@@ -416,21 +416,21 @@
     "unmatchedLabels": 4893,
     "ambiguousLabels": 8685,
     "addedMarketRoutes": 581,
-    "addedMaintainerRoutes": 428,
+    "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 511,
-    "routeCount": 42326,
-    "routeRewardCatalogIds": 5029,
-    "routeRewardCatalogIdsOutsideDisplayable": 2047,
+    "routeCount": 46450,
+    "routeRewardCatalogIds": 5109,
+    "routeRewardCatalogIdsOutsideDisplayable": 2072,
     "displayableCatalogItems": 5998,
-    "catalogItemsWithRoutes": 2982,
-    "catalogItemsWithoutRoutes": 3016,
+    "catalogItemsWithRoutes": 3037,
+    "catalogItemsWithoutRoutes": 2961,
     "explicitlyUnavailableCatalogItems": 14,
     "catalogItemsWithRetiredRoutes": 23,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 3009
+      "unclassifiedGap": 2954
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -465,13 +465,13 @@
       },
       "component": {
         "total": 1376,
-        "withRoutes": 761,
-        "withoutRoutes": 615
+        "withRoutes": 791,
+        "withoutRoutes": 585
       },
       "Components": {
         "total": 1936,
-        "withRoutes": 1326,
-        "withoutRoutes": 610
+        "withRoutes": 1342,
+        "withoutRoutes": 594
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -500,8 +500,8 @@
       },
       "LevelKeys": {
         "total": 513,
-        "withRoutes": 0,
-        "withoutRoutes": 513
+        "withRoutes": 3,
+        "withoutRoutes": 510
       },
       "mech": {
         "total": 2,
@@ -640,8 +640,8 @@
       },
       "Misc": {
         "total": 1320,
-        "withRoutes": 377,
-        "withoutRoutes": 943
+        "withRoutes": 388,
+        "withoutRoutes": 932
       },
       "MiscItems": {
         "total": 2,
@@ -735,13 +735,13 @@
       },
       "resource": {
         "total": 323,
-        "withRoutes": 162,
-        "withoutRoutes": 161
+        "withRoutes": 194,
+        "withoutRoutes": 129
       },
       "Resources": {
         "total": 257,
-        "withRoutes": 141,
-        "withoutRoutes": 116
+        "withRoutes": 163,
+        "withoutRoutes": 94
       },
       "secondary": {
         "total": 163,
@@ -780,8 +780,8 @@
       },
       "unclassified": {
         "total": 444,
-        "withRoutes": 398,
-        "withoutRoutes": 46
+        "withRoutes": 401,
+        "withoutRoutes": 43
       },
       "unique": {
         "total": 22,
@@ -821,35 +821,35 @@
       "event": 146,
       "invasion": 75,
       "market": 592,
-      "mission": 12619,
+      "mission": 16627,
       "nightwave": 136,
-      "other": 143,
+      "other": 237,
       "quest": 60,
       "relic": 20372,
-      "vendor": 2788
+      "vendor": 2810
     },
     "byChanceKnowledge": {
       "conditional": 4704,
-      "known": 30804,
-      "unknown": 6818
+      "known": 34844,
+      "unknown": 6902
     },
     "byCostKnowledge": {
-      "known": 2374,
-      "none": 20400,
+      "known": 2396,
+      "none": 24309,
       "partially-known": 36,
-      "unknown": 19516
+      "unknown": 19709
     },
     "byPrerequisiteKnowledge": {
-      "known": 141,
+      "known": 265,
       "none": 4,
-      "partially-known": 993,
-      "unknown": 41188
+      "partially-known": 1025,
+      "unknown": 45156
     },
     "byAvailability": {
-      "available": 174,
+      "available": 4079,
       "retired": 23,
       "temporarily-unavailable": 1,
-      "unknown": 42128
+      "unknown": 42347
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

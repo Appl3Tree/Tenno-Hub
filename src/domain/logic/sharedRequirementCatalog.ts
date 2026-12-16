@@ -1,5 +1,7 @@
 import acquisitionRouteSourcesJson from "../../data/_generated/acquisition-route-sources.v2.auto.json";
 import routeAccessJson from "../../data/_generated/farming-route-access.v2.auto.json";
+import relicInventoryIds from "../../data/_generated/farming-relic-inventory-ids.v1.auto.json";
+import acquisitionInputsJson from "../../data/_generated/farming-acquisition-inputs.v1.auto.json";
 import { getCompactFarmingRouteAccess, type CompactFarmingRouteAccess } from "../items/compactFarmingRouteAccess";
 import { PR } from "../ids/prereqIds";
 import internalFarmingRecords from "../../data/_generated/internal-farming-exceptions.v1.auto.json";
@@ -62,6 +64,10 @@ type CatalogRecipeIndex = {
 let catalogRecipeIndex: CatalogRecipeIndex | null = null;
 const internalRecordIds = new Set(internalFarmingRecords.ids);
 const routeAccess = routeAccessJson as unknown as CompactFarmingRouteAccess;
+const acquisitionInputs = acquisitionInputsJson as unknown as Record<string, Record<string, import("./sharedRequirementEngine").AcquisitionInputOption[]>>;
+const acquisitionInputIds = new Set<string>();
+for (const sources of Object.values(acquisitionInputs)) for (const options of Object.values(sources))
+    for (const option of options) for (const part of option.inputs) acquisitionInputIds.add(part.itemId);
 const trackedPrerequisites = new Set<string>(Object.values(PR));
 
 type CompactRouteSourceIndex = { sourcePool?: unknown; byCatalogId?: unknown };
@@ -109,6 +115,8 @@ function sourceOptionsForCatalogId(
             continue;
         }
         nonSpoilerSourceCount += 1;
+        const relic = sourceId.match(/^data:relic\/(lith|meso|neo|axi)\/([a-z0-9]+)$/i);
+        const relicIds = relic ? (relicInventoryIds as Record<string, string[]>)[sourceId] ?? [] : [];
         const accessKey = `${catalogId}\0${sourceId}`;
         let sourceAccess = accessCache.get(accessKey);
         if (!sourceAccess) {
@@ -125,27 +133,34 @@ function sourceOptionsForCatalogId(
             const routeGates = evaluateScopedFarmingPrerequisites(scoped, completedPrereqs, trackedPrerequisites);
             const sourceGatesKnown = source?.prereqIds !== undefined;
             const missingPrereqs = [...new Set([...access.missingPrereqs, ...routeGates.missing])];
-            const relic = sourceId.match(/^data:relic\/(lith|meso|neo|axi)\/([a-z0-9]+)$/i);
-            const relicName = relic ? `${relic[1]} ${relic[2]} relic`.toLowerCase() : null;
-            const relicIds = relicName ? (FULL_CATALOG.nameIndex[relicName] ?? []).filter((id) =>
-                FULL_CATALOG.recordsById[id]?.displayName.toLowerCase() === relicName) : [];
-            const ownedRelic = relicIds.length === 1 ? counts[relicIds[0]!] : undefined;
+            const ownedRelic = relicIds.some((id) => (counts[id] ?? 0) > 0) ? true
+                : relicIds.length && relicIds.every((id) => Object.prototype.hasOwnProperty.call(counts, id)) ? false : undefined;
             let state: RequirementAcquisitionOption["state"] = access.missingPrereqs.length || routeGates.locked ? "progression-locked"
-                : (routeGates.completeAccessible || (sourceGatesKnown && routeGates.supportedAccessible)) && access.known ? "available" : "unknown";
+                : (routeGates.completeAccessible || (scoped.length === 0 && sourceGatesKnown)) && access.known ? "available" : "unknown";
+            if (relic && (ownedRelic || availability === "permanent" || availability === "vaulted" || isActiveRelicOffer(sourceId, vaultTrader))) {
+                const segmentMissing = completedPrereqs[PR.JUNCTION_EARTH_MARS] !== true;
+                state = segmentMissing ? "progression-locked" : "available";
+                if (segmentMissing) missingPrereqs.push(PR.JUNCTION_EARTH_MARS);
+            }
             if (availability === "retired" || availability === "currently-inaccessible") state = "unavailable";
             else if (availability === "vaulted") {
-                if (ownedRelic === 0) state = "unavailable";
+                if (ownedRelic === false) state = "unavailable";
                 else if (ownedRelic === undefined) state = "unknown";
-            } else if ((availability === "event-limited" || availability === "rotational") && !isActiveRelicOffer(sourceId, vaultTrader)) {
+            } else if ((availability === "event-limited" || availability === "rotational") && !ownedRelic && !isActiveRelicOffer(sourceId, vaultTrader)) {
                 state = "unknown";
             }
             sourceAccess = { state, availability, ...(missingPrereqs.length ? { missingPrereqs } : {}) };
             accessCache.set(accessKey, sourceAccess);
         }
+        const ownedRelicId = relicIds.find((id) => (counts[id] ?? 0) > 0);
+        const inputOptions = relic && relicIds[0]
+            ? [{ outputQuantity: 1, inputs: [{ itemId: ownedRelicId ?? relicIds[0], count: 1 }] }]
+            : acquisitionInputs[catalogId]?.[sourceId];
         output.push({
             sourceId: String(sourceId),
             label,
             ...sourceAccess,
+            ...(inputOptions ? { inputOptions } : {}),
         });
     }
 
@@ -186,6 +201,7 @@ function inventoryCountWasRecorded(itemId: string, inventory: SharedCatalogInven
 function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequirementInput {
     const index = buildCatalogRecipeIndex();
     const itemIds = new Set(index.itemIds);
+    for (const itemId of acquisitionInputIds) itemIds.add(itemId);
     for (const goal of args.goals) itemIds.add(goal.catalogId);
 
     const items: Record<string, RequirementItemDefinition> = Object.create(null) as Record<string, RequirementItemDefinition>;

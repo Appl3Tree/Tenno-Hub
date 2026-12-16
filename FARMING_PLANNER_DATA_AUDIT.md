@@ -1,6 +1,54 @@
 # Farming Planner data audit
 
-## Current audit: source and blueprint reconciliation
+## Current recursive audit — December 16
+
+`npm run audit:farming-obtainability` produces the deterministic exact-ID report
+in `src/data/_generated/farming-obtainability-audit.v1.auto.json`. It follows
+all recipe and acquisition inputs, including reusable blueprints and alternatives.
+Cycles and missing identities remain unresolved. The report lists blockers and
+category counts for each item.
+
+Of 5,998 displayable IDs, 722 are internal, 36 inherent and 23 explicitly
+unavailable. Of 5,217 candidates, 3,181 (60.97%) have a complete supported
+dependency path without requiring an owned vaulted relic. This is a candidate
+rate. Unknown eligibility prevents a definitive percentage of all legitimate
+items. Another 553 require an owned vaulted relic. The remaining statuses are
+121 missing blueprint, 110 missing ingredient, 29 unresolved recipe, 1,222
+unknown and one currently inaccessible. Supported paths include event and
+rotation cases and unknown timing or access. Proof of a source does not
+establish current player access.
+
+Production contains 46,450 routes and 1,829 recipes. Direct coverage is
+3,013 IDs versus 2,958 at 83eeacb7, an increase of 55. The separate recursive
+measure includes crafting paths. Legacy gaps comprise 47 unclassified
+blueprints, one other blueprint, 612 hints without exact routes and 562 IDs
+without evidence. Classification changes are tracked separately from new routes.
+
+Grendel's component blueprints use the three specific locator missions. Official
+addition IDs include the reward identity, preventing different rewards in one
+mission context from colliding. The individual Entrati Lanthorn is resolved
+against the exact [resource identity](https://wiki.warframe.com/w/Module:Resources/data)
+and kept separate from its bundle. [Voidplume Quill](https://wiki.warframe.com/w/Voidplume_Quill)
+and [fish processing](https://wiki.warframe.com/w/Fishing) now have supported
+paths. Fortuna warm-weather fish retain their weather restrictions. The largest
+remaining blocker is Grandmother Token, affecting 10 transitive IDs, followed
+by several resources at 9 each. These are catalog dependencies, not counts of
+actual player goals.
+
+The 5,212 unclassified AlecaFrame rows have canonical reward identities.
+Another route covers the reward in 4,974 cases. The remaining 238 have no
+other source. Location groups include 1,624 qualified labels, 1,356 plain labels,
+893 comma-delimited activities and 663 bounty or open-world activities.
+The source-family report retains examples and exact route IDs for review.
+
+The official report records 5,131 ambiguous reward identities, 4,283 unmapped
+labels and 1,252 missing source routes before the final additions. It adds 306
+routes and resolves 310 rows. Duplicate mod ranks and generic regional labels
+still need source-specific evidence. The report retains conflicting contexts and
+unregistered sources for review. It does not infer a source from an ambiguous
+name or fabricate drop rates.
+
+## Earlier audit: source and blueprint reconciliation
 
 The same 5,998 displayable IDs yield 2,958 direct, 979 craftable only,
 722 internal, 36 inherent, 23 explicitly unavailable and 1,280 unresolved.

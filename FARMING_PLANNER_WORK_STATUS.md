@@ -1,6 +1,60 @@
 # Farming Planner overhaul work status
 
-## Current production checkpoint — December 16
+## Current functional acceptance — December 16
+
+Branch `codex/farming-planner-overhaul`, draft
+[PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473). Starting checkpoint
+`83eeacb7`. The approved maintainer-managed production architecture and personal
+inventory boundary remain unchanged.
+
+1. Recursive support is 3,181 / 5,217 candidates (60.97%). Another 553 depend
+   on owned vaulted relics. Unknown eligibility prevents a definitive percentage
+   of all legitimate items.
+2. Common resources now include Lanthorn, Quill and Tumor routes. Remaining
+   high-impact blockers include Grandmother Token and several remaining resources.
+   There are 47 unclassified blueprints and one other blueprint.
+3. Of 72 non-Prime Warframes, 68 have supported paths. Of 53 Prime Warframes,
+   19 have supported paths, 33 require vaulted relic ownership and one is
+   explicitly unavailable. Progression and timing still apply.
+4. Production validation and local inventory replay pass. Five synthetic
+   scenario groups check partial crafting, shared relics and resources, and
+   Requirements agreement. Local progression was unknown, so the account replay
+   did not establish accessible recommendations.
+5. Farming and Relic Planner navigation were checked in the in-app browser.
+   Unknown source access stays unverified and evidence loads on demand.
+6. Desktop and phone-size preview measurements are recorded in the benchmark.
+   Large chunks, cold blocking and navigation heap reclamation remain open.
+7. The 22 paired optimizer timeouts remain inconclusive. Matching baseline
+   assertion failures and four baseline-matched damage failures remain separate.
+   The proposed exception covers only documented inherited cases and needs
+   user approval. It does not waive farming regressions.
+8. Clean checkouts use the approved generated contribution without AlecaFrame.
+   Source, integrity, production build and the 86-test farming shard pass.
+9. Recommendation quality is demonstrated for synthetic unlocked goals.
+   Account-specific access still depends on the user's tracked progression.
+10. Release acceptance remains open for user review of these limitations.
+    Keep the PR draft, unmerged and undeployed. The next task is review of the
+    exception and remaining player-facing limitations, followed by targeted
+    verification of the highest-impact unresolved dependencies.
+
+The non-Prime audit still flags Brysko's component blueprints and Excalibur
+Umbra's projection inputs. Helminth and Orion & Sirius also need identity or
+recipe review. The next source task is to verify Grandmother Token acquisition
+and its exchange costs for the ten affected catalog records. The availability
+audit reports 27,818 unknown and 18,363 partially known prerequisite records.
+These require source-specific evidence before promotion.
+
+## Proposed release exception — approval required
+
+Consider accepting the documented baseline-matched assertion failures and the
+22 paired optimizer timeouts only after reviewing the linked paired reports in
+the validation history. The timeouts are inconclusive on both revisions and
+provide no evidence of a pass. The exception would cover only those named cases
+and the four matching damage failures. It would exclude new failures, changed
+failure signatures, materially worse timing and all Farming Planner regressions.
+Keep the PR in draft until the user approves the scope and functional limitations.
+
+## Earlier production checkpoint — December 16
 
 - Branch `codex/farming-planner-overhaul`, draft [PR #473](https://github.com/Appl3Tree/Tenno-Hub/pull/473); starting checkpoint `87778893`, validated implementations `3b493aaa` and `6d032e9b`.
 - Maintainer-managed AlecaFrame production integration remains the architecture.
