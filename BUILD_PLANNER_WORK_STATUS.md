@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-15
 
+## D439 - Coordinated faction and elemental capacity changes
+
+Fixed a mixed-defense fixed-window search miss by checking coordinated faction and elemental replacements when the current build lacks a faction mod. Proposals must fit the configured capacity and Forma budget and are accepted only after exact encounter scoring. The Acceltra Prime regression now reaches the 600,000 DPS five-second pool ceiling with a legal build. Updated the Braton quality floor after the armor cap correction, retained the Kuva Ogris quality floor, and increased the Nataruk test timeout for its observed runtime. Focused regressions, TypeScript and ESLint pass. The wider non-optimizer suite had two unrelated failures in unchanged quest and cache tests. The full optimizer suite did not finish, so full-suite validation remains open.
+
 ## D437 - Finite preview armor and test scope
 
 The finite direct-hit preview now uses the finite build’s Heat and Corrosive strip values. The direct-sequence cap regression checks the same 50% strip as the initial-hit calculation. A Tennokai test assumed only four named enablers; the optimizer selected Condition’s Perfection, a valid cataloged enabler. The test now checks the actual enabling effect. TypeScript and focused ESLint passed. The full suite was stopped after reporting failures without a final report, so complete suite validation remains open. The bounded history fallback was traced to the per-event transition budget and left unchanged.

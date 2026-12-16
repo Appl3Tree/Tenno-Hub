@@ -1,3 +1,9 @@
+# D439-COORDINATED-FACTION-ELEMENT-CAPACITY-20261216
+
+On Corpus / 2M Health / 500k Shields / 500k Overguard / 300 Armor / Realistic, the Acceltra Prime Rocket Explosion fixed-window search previously returned 412,756.90 DPS. A coordinated faction and elemental replacement reaches the 600,000 DPS pool ceiling within eight slots and three Forma. The search screens legal coordinated proposals and exact-scores up to 512 proxy leaders. This is a bounded local regression, not evidence of global optimality or native Underframe parity. Focused Acceltra, Braton, Kuva Ogris and Nataruk tests pass. The complete optimizer suite did not finish. The non-optimizer suite had two failures in unchanged quest and cache tests.
+
+Reproduce with `npx vitest run src/domain/logic/__tests__/buildOptimizer.test.ts -t 'finds the fixed-window damage ceiling for Acceltra Prime|selects the audited locally stable Braton Prime multishot build|runs the exact fixed-window closeout after mixed-pool proxy convergence|returns a legal strict-window build for shielded Nataruk Perfect Shot' --maxWorkers=2`.
+
 # D437-FINITE-ARMOR-PREVIEW-AND-TEST-SCOPE-20261216
 
 The finite direct-hit preview now takes armor stripping from the finite build. The custom armor regression compares the direct sequence with the initial-hit 50% strip calculation. The Tennokai full-pool test now accepts any cataloged enabling effect, including Condition’s Perfection, which the optimizer selected in the observed run. The full suite was stopped after multiple failures and has no final report. TypeScript and focused ESLint passed. The high-armor replay fallback reached 3,125 states and exceeded the 8,192-transition budget at the sixth attack; the budget remains unchanged.

@@ -6932,6 +6932,67 @@ function refineBuildByExpectedEncounter(
         }
     }
 
+    if (goal === "windowDps" && hasMixedFiniteDefensePools && refineAlternateWindowSeeds &&
+        !lockedSlots.some(Boolean) && !opts.lockedSlotMask?.some(Boolean) &&
+        !slots.some((mod, index) => mod && expectedEncounterCandidateFamilies({ mod, rank: ranks[index] ?? mod.fusionLimit }).includes("faction-damage"))) {
+        // A faction mod and an elemental change can jointly fit the capacity
+        // budget even when neither replacement improves the current build alone.
+        const highestByName = new Map<string, Candidate>();
+        for (const candidate of candidates) {
+            const prior = highestByName.get(candidate.mod.uniqueName);
+            if (!prior || candidate.rank > prior.rank) highestByName.set(candidate.mod.uniqueName, candidate);
+        }
+        const faction = [...highestByName.values()].filter((candidate) =>
+            expectedEncounterCandidateFamilies(candidate).includes("faction-damage"));
+        const elements = [...highestByName.values()].filter((candidate) =>
+            expectedEncounterCandidateFamilies(candidate).includes("elemental"));
+        const proposals: Array<{ slots: (ModEntry | null)[]; ranks: number[]; proxy: number }> = [];
+        const seen = new Set<string>();
+        for (let left = 0; left < slots.length; left++) for (let right = 0; right < slots.length; right++) {
+            if (left === right || !slots[left] || !slots[right]) continue;
+            for (const factionMod of faction) for (const element of elements) {
+                const trial = [...slots];
+                const trialRanks = [...ranks];
+                trial[left] = factionMod.mod; trialRanks[left] = factionMod.rank;
+                trial[right] = element.mod; trialRanks[right] = element.rank;
+                const selected = trial.filter((mod): mod is ModEntry => !!mod);
+                const groups = selected.map((mod) => mod.incompatibilityGroup).filter(Boolean);
+                if (new Set(selected.map((mod) => mod.uniqueName)).size !== selected.length || new Set(groups).size !== groups.length) continue;
+                const signature = getBeamStateSignature(trial, trialRanks, true);
+                if (seen.has(signature)) continue;
+                seen.add(signature);
+                if (capacityConfig && allowForma && !fitsReassignableCapacity(selected,
+                    trial.flatMap((mod, index) => mod ? [trialRanks[index]] : []), slots.length, opts)) continue;
+                proposals.push({ slots: trial, ranks: trialRanks, proxy: scoreSlots(
+                    weapon, trial, trialRanks, goal, targetFaction, undefined, preEquippedEffects,
+                    opts.conditionalState, opts.targetProfileOverride, undefined, opts.meleeStanceCombo,
+                ) });
+            }
+        }
+        proposals.sort((a, b) => b.proxy - a.proxy);
+        let best = current;
+        let layout: { slots: (ModEntry | null)[]; ranks: number[]; polarities: string[]; arcane: Partial<ModEffect> | null } | null = null;
+        for (const proposal of proposals.slice(0, 512)) {
+            const selected = proposal.slots.filter((mod): mod is ModEntry => !!mod);
+            const selectedRanks = proposal.slots.flatMap((mod, index) => mod ? [proposal.ranks[index]] : []);
+            const assigned = assignModsToSlots(selected, selectedRanks, assignmentPolarities, slots.length, allowForma, opts.maxFormaCount);
+            const polarities = allowForma ? minimizePolaritiesByCapacity(defaultPolarities, assigned.slotMods, assigned.slotRanks,
+                capacityConfig, capacitySlots, undefined, opts.maxFormaCount, opts.lockedSlotMask ?? []).mainPolarities : assigned.resultPolarities;
+            if (assigned.slotMods.filter(Boolean).length !== selected.length ||
+                capacityConfig && !fitsCapacity(assigned.slotMods, assigned.slotRanks, capacityConfig, polarities, capacitySlots)) continue;
+            const arcane = selectProposalArcaneEffect(assigned.slotMods, assigned.slotRanks);
+            const evaluation = exactScore(assigned.slotMods, assigned.slotRanks, arcane);
+            candidatesEvaluated++;
+            if (!isFiniteObjectiveBetter(goal, evaluation, best)) continue;
+            best = evaluation;
+            layout = { slots: assigned.slotMods, ranks: assigned.slotRanks, polarities, arcane };
+        }
+        if (layout) {
+            slots = layout.slots; ranks = layout.ranks; polarities = layout.polarities;
+            current = best; currentArcaneEffect = layout.arcane; refined = true;
+        }
+    }
+
     if (goal === "windowDps" && hasMixedFiniteDefensePools && refineAlternateWindowSeeds) {
         // Two elemental replacements can change the combined damage types and
         // their order. Proxy-ranked pairs can miss both incoming cards, so
