@@ -34,6 +34,12 @@ See the PR for the current commit's result. The paired optimizer report
 remains inconclusive for 22 timeouts; the exact baseline-matched assertion
 signatures and unapproved exception are retained in work status.
 
+After integrating current `main`, [PR run 49848020898](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49848020898)
+and [push run 49847992644](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49847992644)
+passed at `eb209105`, including clean regeneration, focused tests and build.
+The following documentation checkpoint has no runtime changes; check its PR run
+for the final result.
+
 ## Previous validation — historical
 
 ## Current release-candidate validation — December 16

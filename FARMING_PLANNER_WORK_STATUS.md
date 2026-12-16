@@ -8,13 +8,14 @@ checkpoint `3b618dd7` regenerated identically from the committed data. Keep unme
 undeployed until explicit approval. The current audit and validation sections
 record the final candidate evidence; earlier checkpoints below are historical.
 
-Current `main` introduced a Vite configuration conflict that prevented GitHub
-from starting pull-request validation. The feature branch incorporates `main`
-and retains both ES worker output and the benchmark entry points. The combined
-production build, 99 farming data tests, 13 focused tests, production data
-validation and recommendation checks passed locally at `872e5a80`. GitHub
-reports the PR is now mergeable, but no new validation run was visible for that
-commit at the last check. Verify the new PR run before release.
+The feature branch incorporates current `main` and retains both ES worker
+output and the benchmark entry points. A Vite conflict had prevented PR runs;
+after resolving it, a branch push trigger also made validation explicit.
+The combined production build, 99 farming data tests, 13 focused tests,
+production data validation and recommendation checks passed locally. At
+`eb209105`, [PR validation](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49848020898)
+and [push validation](https://github.com/Appl3Tree/Tenno-Hub/actions/runs/49847992644)
+both passed. The documentation checkpoint requires its own final PR check.
 
 The maintainer managed production contribution remains the only global
 AlecaFrame integration. Resource family corrections and explicit personal
