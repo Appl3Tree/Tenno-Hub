@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+  "sourceSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
   "parsedBySection": {
     "Missions": 10560,
     "Relics": 20048,
@@ -19,10 +19,10 @@
     "Additional Item Drops by Source": 76
   },
   "matched": 33141,
-  "unchangedRoutes": 30904,
+  "unchangedRoutes": 30846,
   "unmatched": 11028,
   "ambiguous": 0,
-  "correctedRoutes": 1395,
+  "correctedRoutes": 1453,
   "conflictingOfficialContexts": 185,
   "gapCountsByReason": {
     "reward-label-not-mapped": 4283,

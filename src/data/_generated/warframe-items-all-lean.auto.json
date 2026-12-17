@@ -39328,7 +39328,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
-    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneBarricade.png?19c89",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneBarricade.png?45232",
     "wikiaUrl": "https://wiki.warframe.com/w/Arcane_Barricade",
     "levelStats": [
       {
@@ -41836,7 +41836,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
-    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneExcision.png?b595b",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneExcision.png?26806",
     "wikiaUrl": "https://wiki.warframe.com/w/Arcane_Excision",
     "levelStats": [
       {
@@ -42502,7 +42502,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
-    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneGlacier.png?2abb0",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneGlacier.png?e60f8",
     "wikiaUrl": "https://wiki.warframe.com/w/Arcane_Glacier",
     "levelStats": [
       {
@@ -48265,7 +48265,7 @@
     },
     "releaseDate": "2026-12-09",
     "tradable": true,
-    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneTransposition.png?66621",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/ArcaneTransposition.png?b7a3a",
     "wikiaUrl": "https://wiki.warframe.com/w/Arcane_Transposition",
     "levelStats": [
       {
@@ -267294,7 +267294,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Clocked_In",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Types/Items/ShipDecos/JS2MAshPoster",
@@ -305821,6 +305825,7 @@
     "releaseDate": "2012-12-18",
     "tradable": false,
     "description": "This short blade weapon forged using dark metals has limited range but comes out fast.",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/DarkDagger.png?7fd23",
     "wikiaUrl": "https://wiki.warframe.com/w/Dark_Dagger",
     "masteryReq": 2,
     "damage": {
@@ -514912,7 +514917,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Front_Page_News",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Types/Items/Titles/HardFragmentedTitle",
@@ -594749,7 +594758,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Larynde's_Front_Row",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "ClanNode6",
@@ -981635,6 +981648,7 @@
     "releaseDate": "2026-04-08",
     "tradable": false,
     "description": "Voruna Prime's signature axe is adorned with Orokin gold. She personally ensured that the former owners would have no further use for it.",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/SarofangPrime.png?a466a",
     "wikiaUrl": "https://wiki.warframe.com/w/Sarofang_Prime",
     "masteryReq": 16,
     "vaulted": false,
@@ -982008,6 +982022,7 @@
     "releaseDate": "2016-08-19",
     "tradable": false,
     "description": "Makes sweeping cuts punctuated by bursts of heavy gunfire.",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/Sarpa.png?5a43c",
     "wikiaUrl": "https://wiki.warframe.com/w/Sarpa",
     "masteryReq": 8,
     "polarities": [
@@ -1124388,7 +1124403,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#The_Last_'Frame_of_Fornax",
+    "tags": [
+      "Miscellaneous"
+    ]
   },
   {
     "uniqueName": "/Lotus/Types/Items/ShipDecos/Community10YearDasterDisplay",
@@ -1181250,6 +1181269,7 @@
     "releaseDate": "2021-12-15",
     "tradable": false,
     "description": "Caliban’s signature scythe, forged from a limb wrenched off a fallen Eidolon centuries ago. 50% increased Melee Combo Counter Chance when wielded by Caliban.",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/Venato.png?56f40",
     "wikiaUrl": "https://wiki.warframe.com/w/Venato",
     "masteryReq": 9,
     "damage": {
@@ -1181791,6 +1181811,7 @@
     "releaseDate": "2025-08-26",
     "tradable": false,
     "description": "Fashioned from the willingly donated bone of the Sentient Ur-Hatho and embellished by Orokin luxurator Sembik Vol, Venato Prime was to be wielded against 'common enemies' of the united peoples – had any ever emerged from the darkness beyond Tau.",
+    "wikiaThumbnail": "https://wiki.warframe.com/images/VenatoPrime.png?eb0e1",
     "wikiaUrl": "https://wiki.warframe.com/w/Venato_Prime",
     "masteryReq": 14,
     "vaulted": false,

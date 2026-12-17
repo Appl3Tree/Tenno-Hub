@@ -164,7 +164,7 @@
     {
       "source": "wfcd",
       "dataset": "external/warframe-items/raw/Arcanes.json",
-      "sha256": "02b96cb5565ed7be328cea911b0a24aa28a8205c13a8897137bdc0764692def3",
+      "sha256": "5356b0869e9aedb5a1fb9a78378d63918e38ec57521de531cdc5cb6d83a82ee3",
       "observedDate": "2026-12-13",
       "sourceUrl": "https://github.com/WFCD/warframe-items",
       "licenseDisposition": "permitted"
@@ -172,7 +172,7 @@
     {
       "source": "wfcd",
       "dataset": "external/warframe-items/raw/All.json",
-      "sha256": "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb",
+      "sha256": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
       "observedDate": "2026-12-13",
       "sourceUrl": "https://github.com/WFCD/warframe-items",
       "licenseDisposition": "permitted"
@@ -233,7 +233,7 @@
     {
       "source": "official",
       "dataset": "Digital Extremes published drop tables",
-      "sha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+      "sha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
       "observedDate": "2026-12-14",
       "sourceUrl": "https://www.warframe.com/droptables",
       "licenseDisposition": "permitted"

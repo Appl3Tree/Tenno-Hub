@@ -54559,7 +54559,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -99001,7 +99003,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -113978,7 +113982,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -223440,7 +223446,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "Miscellaneous"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
